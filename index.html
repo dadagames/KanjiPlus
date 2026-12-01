@@ -1420,6 +1420,7 @@ function viewWatch(){
       <div class="seg" role="group" aria-label="Type">${[['all','All'],['r','Radicals'],['k','Kanji'],['v','Vocab']].map(t=>`<button data-act="wtype" data-t="${t[0]}" aria-pressed="${W.type===t[0]}">${t[1]}</button>`).join('')}</div>
       <input type="search" id="wq" placeholder="Search meaning, reading or character" value="${esc(W.q)}" aria-label="Search" style="flex:1 1 200px">
       <button class="btn sm" data-act="selTop">Select top 15</button>
+      <button class="btn sm" data-act="selAll" title="Select every item that matches the filter and search above">Select all</button>
     </div>
     <div id="wlist">${watchListHtml()}</div></section>
   ${S.sel.size?selBar():''}`;
@@ -1442,10 +1443,10 @@ function viewPractice(){
   <section class="card"><header><h3>Your practice record</h3><span class="sub">Saved in this browser.</span></header>
     <div class="facts"><div class="fact"><b>${done}</b><span>items practiced</span></div><div class="fact"><b>${right+wrong?Math.round(100*right/(right+wrong)):0}%</b><span>of practiced items answered without a slip</span></div></div></section>`;
 }
-function startPractice(items){
+function startPractice(items,whole){   // whole: the items were picked by hand, so the session length setting does not cut them down
   const pool=practiceItems(items);
   if(!pool.length){toast('Nothing to practice in that group.');return}
-  const picked=S.cfg.size?pool.slice(0,S.cfg.size):pool;
+  const picked=S.cfg.size&&!whole?pool.slice(0,S.cfg.size):pool;
   startQuiz({title:'Practice',label:'Practice',badge:'WaniKani is not affected',badgeClass:'name',items:picked.map(wkQItem),
     onItem:(q,mistake)=>{const k=q.key,r=S.prac[k]||[0,0,0];mistake?r[1]++:r[0]++;r[2]=nowS();S.prac[k]=r;persistLater('prac',()=>S.prac)}});
 }
@@ -3370,11 +3371,12 @@ document.addEventListener('click',e=>{
     case'wtype':S.watch.type=d.t;S.watch.limit=40;render();break;
     case'wmore':S.watch.limit+=40;$('#wlist').innerHTML=watchListHtml();break;
     case'selTop':watchItems().slice(0,15).forEach(i=>S.sel.add(i.id));render();break;
+    case'selAll':watchItems().forEach(i=>S.sel.add(i.id));render();break;
     case'clearSel':S.sel.clear();render();break;
     case'open':openItem(d.id);break;
     case'closeModal':closeModal();break;
     case'practiceCat':startPractice(S.D.cats[d.cat].items);break;
-    case'practiceSel':startPractice([...S.sel].map(id=>S.D.by.get(id)).filter(Boolean));break;
+    case'practiceSel':startPractice([...S.sel].map(id=>S.D.by.get(id)).filter(Boolean),true);break;
     case'practiceOne':closeModal();startPractice([S.D.by.get(+d.id)]);break;
     case'size':setCfg('size',+d.n);break;
     case'range':setCfg('range',+d.n);break;
