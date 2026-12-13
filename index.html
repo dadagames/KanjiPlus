@@ -324,6 +324,7 @@ small.faint{display:block;font-size:12px;line-height:1.2;margin-top:1px}
 .rtip[hidden]{display:none}
 /* the two big section buttons on the Vocab & Reading page */
 .bigtabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+a.bigtab{text-decoration:none;color:inherit}
 .bigtab{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:16px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;min-width:0}
 .bigtab b{font-size:18px}
 .bigtab span{font-size:13px;color:var(--ink3);line-height:1.35}
@@ -546,7 +547,7 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 <div class="wrap">
 <header class="top">
   <a class="brand" href="#dashboard"><i>漢</i>KanjiPlus</a>
-  <nav class="tabs" aria-label="Sections"><a href="#dashboard" data-r="dashboard"><span class="lg">Dashboard</span><span class="sh">Home</span></a><a href="#watchlist" data-r="watchlist">Watchlist</a><a href="#practice" data-r="practice">Practice</a><a href="#extra-kanji" data-r="extra-kanji"><span class="lg">Extra Kanji</span><span class="sh">Extra</span></a><a href="#vocab" data-r="vocab"><span class="lg">Vocab &amp; Reading</span><span class="sh">Vocab</span></a><a href="#writing" data-r="writing">Writing</a><a href="#library" data-r="library">Library</a><a href="#stats" data-r="stats">Stats</a><a href="#settings" data-r="settings">Settings</a></nav>
+  <nav class="tabs" aria-label="Sections"><a href="#dashboard" data-r="dashboard"><span class="lg">Dashboard</span><span class="sh">Home</span></a><a href="#watchlist" data-r="watchlist">Watchlist</a><a href="#practice" data-r="practice">Practice</a><a href="#extra-kanji" data-r="extra-kanji">Extra</a><a href="#reading" data-r="reading">Reading</a><a href="#writing" data-r="writing">Writing</a><a href="#library" data-r="library">Library</a><a href="#stats" data-r="stats">Stats</a><a href="#settings" data-r="settings">Settings</a></nav>
   <div class="chips"><button class="btn sm" id="refbtn" data-act="refresh" hidden>Refresh</button><span id="srcchip" class="chip">Not connected</span></div>
 </header>
 <main id="app"></main>
@@ -1126,7 +1127,7 @@ async function refreshLive(manual){
 const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdStoryRead:[],hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdSeen:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
 const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},syn:{},synT:{},cfg:defaultCfg(),
   sel:new Set(),token:'',storeNote:'',watch:{cat:'leeches',type:'all',q:'',limit:40},lesson:null,quiz:null,loading:true,xq:'',xlimit:90,armed:false,vtab:'words',vq:'',vlimit:60,rd:null,hw:null};
-const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','writing','library','stats','settings'];
+const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','library','stats','settings'];
 const NEEDS_DATA=['dashboard','watchlist','practice','stats'];
 
 /* ---------- derived numbers ---------- */
@@ -1483,7 +1484,8 @@ function viewWelcome(){
     ['Watchlist',need,'Eight lists of items worth a second look: leeches, critical condition, reading trouble, meaning trouble, stuck in Apprentice, close to burning, flawless, and burned the hard way. Every item says why it is on the list. Tap an item for its details and your history with it, or tick several to practice them together.'],
     ['Practice',need,'A WaniKani-style quiz on any watchlist, or on the items you ticked. Type meanings in English and readings in romaji, which turns into kana as you type. It never changes your WaniKani SRS, so it is a safe place to drill what keeps slipping.'],
     ['Extra Kanji',free,'WaniKani teaches about 2,000 kanji. This section teaches the common ones it leaves out, from the joyo, newspaper-frequency and JLPT lists, with lessons, reviews, built-in mnemonics and room for your own. It has its own review schedule and never touches WaniKani.'],
-    ['Vocab &amp; Reading',free,'<b>Vocab:</b> JLPT words WaniKani does not teach, offered first from kanji you already know, each with a memory hook. <b>Reading:</b> short Japanese sentences chosen to fit the kanji you know. Hover a sentence (or tap it) for the English. Kanji you have not learned yet always show their reading; known kanji show it blurred until you hover. It gets sharper once you connect, because it can then see which kanji you know.'],
+    ['Extra vocabulary',free,'Under the Extra tab, next to Extra Kanji: JLPT words WaniKani does not teach, offered first from kanji you already know, each with a memory hook, with its own lessons and reviews.'],
+    ['Reading',free,'Long stories at every JLPT level, or short sentences chosen to fit the kanji you know. Hover a word (or tap it) to see how it is read, and use the Translate button after a sentence for the English. Kanji you have not learned yet always show their reading; known kanji show it blurred until you hover. It gets sharper once you connect, because it can then see which kanji you know.'],
     ['Writing',free,'Learn to write the kanji WaniKani teaches, level by level. You trace each stroke, then write it from numbered start points with less help each round, then from memory. Later it comes back as reviews with WaniKani-like timings. It is a separate system from WaniKani. The Library tab lists every kanji by level with its writing stage and next review, and forecasts when the next level can open.'],
     ['Library',free,'Every WaniKani kanji and then every KanjiPlus kanji in one place, coloured by your SRS stage. Organise them by WaniKani level, JLPT level (N5 to N1), joyo grade or frequency to see which kanji you know where. Tap one for readings, meaning, stroke order, the mnemonic and when it is next due. With your WaniKani data connected you can also list radicals and vocabulary when organised by level. Works without connecting, but the colours need your data.'],
     ['Stats',need,'Item totals by type (radicals, kanji, vocabulary) for WaniKani and for KanjiPlus, then days per level, accuracy per level and per day, the hours you review at, a forecast of upcoming reviews, and a coverage chart: how much of the joyo grades, JLPT levels and frequency bands you already know, from WaniKani and from Extra Kanji together.']
@@ -1495,7 +1497,7 @@ function viewWelcome(){
     ['What are Apprentice, Guru, Master, Enlightened and Burned?','WaniKani\'s SRS stages. Apprentice has four steps and is where new items start. Guru has two steps and counts as learned for leveling up. Master and Enlightened are longer gaps, and Burned means you are done with it.'],
     ['Why is the first load slow?','WaniKani limits how fast data can be read, so an account with a long history can take a few minutes the first time. After that only new reviews are fetched.'],
     ['Does my progress follow me to another device?',SYNC_URL?'Only once a WaniKani account is connected. Your Extra Kanji, Vocab, Reading and Writing progress is tied to your WaniKani username, so connecting the same account on another device brings it along. Without an account it stays in this browser only. What you did before connecting moves over to the first account you connect in this browser.':'No. It is saved in this browser only. Use Settings, Download backup to move it to another browser.'],
-    ['Do I have to connect?','No. Extra Kanji, Vocab &amp; Reading and Writing work without WaniKani, and you can look around with demo data. Connecting adds the Dashboard, Watchlist, Practice, Stats and the level-up planner, and lets the other sections match what you know.']
+    ['Do I have to connect?','No. Extra Kanji, Extra Vocab, Reading and Writing work without WaniKani, and you can look around with demo data. Connecting adds the Dashboard, Watchlist, Practice, Stats and the level-up planner, and lets the other sections match what you know.']
   ];
   return`<section class="card hero"><h2>KanjiPlus</h2>
     <p class="lead">A free companion for WaniKani. See which kanji and words keep slipping, drill them, plan your level-ups, and study the useful kanji WaniKani does not teach.</p>
@@ -1507,7 +1509,7 @@ function viewWelcome(){
       <p>The token stays in this browser and is sent only to wanikani.com${SYNC_URL?', plus the sync server if you leave syncing on':''}.</p></div></details>
     ${syncChoiceHtml()}
     <div class="tools" style="margin-top:14px"><a class="btn" href="#extra-kanji" style="text-decoration:none">Study extra kanji without connecting</a><button class="btn" data-act="useSample">Look around with demo data</button></div>
-    <p class="hint">Without connecting, Extra Kanji, Vocab &amp; Reading and Writing work, but your progress is saved in this browser only${SYNC_URL?' and does not follow you to other devices. To keep it across devices, connect a WaniKani account':''}.</p></section>
+    <p class="hint">Without connecting, Extra Kanji, Extra Vocab, Reading and Writing work, but your progress is saved in this browser only${SYNC_URL?' and does not follow you to other devices. To keep it across devices, connect a WaniKani account':''}.</p></section>
   ${supportCardHtml()}
   <div class="sectionhead"><h2>What is in here</h2><span class="muted">Every part, in a few lines</span></div>
   <div class="grid">${feats.map(f=>`<section class="card feat"><header><h3>${f[0]}</h3>${f[1]}</header><p class="muted">${f[2]}</p></section>`).join('')}</div>
@@ -1752,7 +1754,7 @@ function viewExtra(){
     <li><span class="tag jlpt">JLPT</span> kanji from the widely used JLPT level lists.</li>
     <li><span class="tag name">Name kanji</span> kanji the government approves for people's names. Rarer in everyday text, so this list is switched off until you turn it on.</li></ul>
     <p>Lessons and reviews work like WaniKani's, with the same review timings. This is a separate system, so nothing here changes your WaniKani progress.</p></section>`;
-  return`<div class="sectionhead"><h2>Extra Kanji</h2><span class="muted">${S.cfg.hideIntro?'<button class="linkbtn" data-act="showIntro">What is this?</button> · ':''}Kanji that WaniKani does not teach</span></div>${guestNote()}
+  return`<div class="sectionhead"><h2>Extra</h2><span class="muted">${S.cfg.hideIntro?'<button class="linkbtn" data-act="showIntro">What is this?</button> · ':''}Kanji that WaniKani does not teach</span></div>${guestNote()}${extraTabs('kanji')}
   ${intro}
   <div class="bigs">
     <button class="big pink" data-act="startLessons"${batch?'':' disabled'}><span><span class="bl">Lessons</span><br><span class="bt">${batch?'Learn '+batch+' new kanji':'All lessons done'}</span></span><span class="bn">${batch}</span></button>
@@ -1974,8 +1976,14 @@ function vSubTabs(){
   const t=[['words','Vocabulary','Learn words WaniKani does not teach, with lessons and reviews'],['read','Reading practice','Long stories and short sentences, with hover readings and translations']];
   return`<div class="bigtabs" role="group" aria-label="Vocab section">${t.map(s=>`<button class="bigtab" data-act="vsub" data-v="${s[0]}" aria-pressed="${S.vtab===s[0]}"><b>${s[1]}</b><span>${s[2]}</span></button>`).join('')}</div>`;
 }
+function extraTabs(cur){
+  const t=[['kanji','extra-kanji','Extra kanji','Kanji WaniKani does not teach, with lessons and reviews'],['vocab','vocab','Extra vocabulary','JLPT words WaniKani does not teach, with lessons and reviews']];
+  return`<div class="bigtabs" role="group" aria-label="Extra section">${t.map(s=>`<a class="bigtab" href="#${s[1]}" aria-pressed="${cur===s[0]}"><b>${s[2]}</b><span>${s[3]}</span></a>`).join('')}</div>`;
+}
+function viewReading(){
+  return`<div class="sectionhead"><h2>Reading</h2><span class="muted">Stories and sentences in Japanese</span></div>${guestNote()}${viewReader()}`;
+}
 function viewVocab(){
-  if(S.vtab==='read')return`<div class="sectionhead"><h2>Vocab &amp; Reading</h2><span class="muted">Words and texts beyond WaniKani</span></div>${guestNote()}${vSubTabs()}${viewReader()}`;
   if(S.lesson&&S.lesson.kind==='v')return viewVLesson();
   const xs=vStats(),pool=vPool(),batch=Math.min(S.cfg.vbatch,pool.length),c=vctx();
   const all=vocabAll();
@@ -1987,8 +1995,8 @@ function viewVocab(){
     <p>${fmtN(VW.length)} words from the JLPT N5 to N1 vocabulary lists that WaniKani does not teach. Words it already covers are left out, and once you connect your account any it covers beyond that are hidden too.</p>
     <p>Words are offered in the order that suits you: first the ones made only of kanji you have already met, then the ones with a few new kanji. Words marked <span class="tag freq">Uses extra kanji</span> contain a kanji WaniKani never teaches, so they are always new. Each word shows how it is built from its kanji and comes with a short memory hook. You can write your own too.</p>
     <p>Reviews use the same timings as WaniKani, in a separate system that never touches your WaniKani progress.</p></section>`;
-  return`<div class="sectionhead"><h2>Vocab &amp; Reading</h2><span class="muted">${S.cfg.hideVIntro?'<button class="linkbtn" data-act="showVIntro">What is this?</button> · ':''}Words beyond WaniKani</span></div>${guestNote()}
-  ${vSubTabs()}${intro}
+  return`<div class="sectionhead"><h2>Extra</h2><span class="muted">${S.cfg.hideVIntro?'<button class="linkbtn" data-act="showVIntro">What is this?</button> · ':''}Words beyond WaniKani</span></div>${guestNote()}
+  ${extraTabs('vocab')}${intro}
   ${c.live?'':'<div class="banner"><span><b>Not connected.</b> Connect WaniKani in Settings so words are offered in the order that suits the kanji you already know.</span><a class="btn sm primary" href="#settings" style="text-decoration:none">Connect</a></div>'}
   <div class="bigs">
     <button class="big pink" data-act="startVLessons"${batch?'':' disabled'}><span><span class="bl">Lessons</span><br><span class="bt">${batch?'Learn '+batch+' new words':'All lessons done'}</span></span><span class="bn">${batch}</span></button>
@@ -3412,14 +3420,16 @@ document.addEventListener('click',e=>{
 },true);
 
 /* ---------- shell and routing ---------- */
+/* the Vocab page lives under the Extra tab */
+const tabOf=r=>r==='vocab'?'extra-kanji':r;
 function render(){
   const app=$('#app');
-  $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===S.route?'page':'false'));
+  $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===tabOf(S.route)?'page':'false'));
   renderChip();
   if(S.loading){app.innerHTML='<section class="card"><p class="muted">Loading…</p></section>';return}
   let html;
   if(NEEDS_DATA.includes(S.route)&&!S.D)html=viewWelcome();
-  else html={dashboard:viewDashboard,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,writing:viewWriting,library:viewLibrary,stats:viewStats,settings:viewSettings}[S.route]();
+  else html={dashboard:viewDashboard,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,reading:viewReading,writing:viewWriting,library:viewLibrary,stats:viewStats,settings:viewSettings}[S.route]();
   app.innerHTML=html;
 }
 function setRoute(h){
@@ -3444,7 +3454,7 @@ let _navTok=0;
 function goSoft(h,push){
   setRoute(h);
   try{if(push&&location.hash!=='#'+S.route)history.pushState(null,'','#'+S.route)}catch(e){}
-  $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===S.route?'page':'false'));
+  $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===tabOf(S.route)?'page':'false'));
   const app=$('#app'),tok=++_navTok;
   app.classList.add('busy');scrollTo(0,0);
   requestAnimationFrame(()=>setTimeout(()=>{if(tok!==_navTok)return;app.classList.remove('busy');render();scrollTo(0,0)},0));
