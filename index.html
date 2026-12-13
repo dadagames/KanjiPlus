@@ -1124,7 +1124,7 @@ async function refreshLive(manual){
 }
 
 /* ---------- app state ---------- */
-const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdStoryRead:[],hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdSeen:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
+const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdSeen:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
 const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},syn:{},synT:{},cfg:defaultCfg(),
   sel:new Set(),token:'',storeNote:'',watch:{cat:'leeches',type:'all',q:'',limit:40},lesson:null,quiz:null,loading:true,xq:'',xlimit:90,armed:false,vtab:'words',vq:'',vlimit:60,rd:null,hw:null};
 const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','library','stats','settings'];
@@ -2178,6 +2178,10 @@ const STORIES=(window.STORIES||[]).map(a=>({lv:a[0],title:a[1],en:a[2],blurb:a[3
 const stText=e=>e.title.map(tokBase).join('')+'|'+e.paras.map(p=>p.map(s=>s.t.map(tokBase).join('')).join('')).join('|');
 const stId=e=>{if(!e._id){let h=5381;const t=stText(e);for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;e._id=(h>>>0).toString(36)}return e._id};
 const stSents=e=>e.paras.reduce((a,p)=>a+p.length,0);
+/* length classes: short under 60 sentences, medium 60 to 250, long over 250 */
+const stLenOf=e=>{const n=stSents(e);return n<60?'short':n<250?'medium':'long'};
+const ST_LENS=[['all','Any length'],['short','Short'],['medium','Medium'],['long','Long']];
+const ST_LEN_TXT={short:'under 60 sentences',medium:'60 to 250 sentences',long:'over 250 sentences'};
 function stKanji(e){if(!e._k){const set=new Set();for(const p of e.paras)for(const s of p)for(const t of s.t)for(const c of tokBase(t))if(isKanjiCh(c))set.add(c);e._k=[...set]}return e._k}
 function stChars(e){if(e._n==null){let n=0;for(const p of e.paras)for(const s of p)for(const t of s.t)n+=[...tokBase(t)].length;e._n=n}return e._n}
 const stMins=e=>Math.max(1,Math.round(stChars(e)/170));
@@ -2185,12 +2189,13 @@ const stRead=()=>new Set(S.cfg.rdStoryRead||[]);
 const stTitleHtml=(e,c,hide)=>e.title.map(t=>rdTok(t,c,hide)).join('');
 const rdSrc=()=>S.cfg.rdKind!=='sentences'&&S.rs?S.rs:S.rd;
 /* "My progress" shows the stories that use few kanji you have not met; "A JLPT level" shows that level in reading order */
-function stList(){
-  const cfg=S.cfg,c=vctx(),rd=stRead(),noProfile=!c.live&&!c.known.size;
+function stList(skipLen){
+  const cfg=S.cfg,c=vctx(),rd=stRead(),noProfile=!c.live&&!c.known.size,lf=cfg.rdSLen||'all';
   let L=STORIES.map((e,i)=>({e,i,u:noProfile?0:stKanji(e).filter(k=>!c.seen(k)).length,read:rd.has(stId(e))}));
-  if(cfg.rdMode==='jlpt')L=L.filter(x=>x.e.lv===cfg.rdLevel);
-  else if(noProfile)L.sort((a,b)=>b.e.lv-a.e.lv||a.i-b.i);
+  if(cfg.rdMode==='jlpt'){L=L.filter(x=>x.e.lv===cfg.rdLevel);L.sort((a,b)=>stSents(a.e)-stSents(b.e)||a.i-b.i)}
+  else if(noProfile)L.sort((a,b)=>b.e.lv-a.e.lv||stSents(a.e)-stSents(b.e)||a.i-b.i);
   else{L=L.filter(x=>x.u<=cfg.rdSNew||cfg.rdSNew>=99);L.sort((a,b)=>a.u-b.u||b.e.lv-a.e.lv||a.i-b.i)}
+  if(!skipLen&&lf!=='all')L=L.filter(x=>stLenOf(x.e)===lf);
   return L;
 }
 function rdKindSwitch(){
@@ -2206,11 +2211,14 @@ function rdChipsHtml(kan,c,hideUnk){
 function viewStories(){
   rdHideTr();
   if(S.rs)return viewStory();
-  const cfg=S.cfg,c=vctx(),noProfile=!c.live&&!c.known.size,L=stList();
+  const cfg=S.cfg,c=vctx(),noProfile=!c.live&&!c.known.size,L=stList(),Lb=stList(true),lf=cfg.rdSLen||'all';
   const lvN=n=>STORIES.filter(e=>e.lv===n).length;
+  const lenN=k=>k==='all'?Lb.length:Lb.filter(x=>stLenOf(x.e)===k).length;
+  const lenMin=k=>{const m=STORIES.filter(e=>stLenOf(e)===k).map(stMins);return m.length?Math.min(...m)+' to '+Math.max(...m):''};
   const ctl=`<section class="card"><header><h3>Stories</h3><span class="sub">${STORIES.length} stories, ${STORIES.reduce((a,e)=>a+stSents(e),0)} sentences</span></header>
     <p class="muted" style="margin:0 0 10px;max-width:62ch">Real stories with a beginning and an end, at every JLPT level. Hover a word to see how it is read, tap the Translate button after a sentence for the English.</p>
     ${rdKindSwitch()}
+    <div class="optrow"><span class="muted">Length</span><div class="seg" role="group" aria-label="Story length">${ST_LENS.map(s=>`<button data-act="stlen" data-v="${s[0]}" aria-pressed="${lf===s[0]}">${s[1]} (${lenN(s[0])})</button>`).join('')}</div><span class="hint" style="margin:0">${lf==='all'?(cfg.rdMode==='jlpt'?'listed from short to long':''):ST_LEN_TXT[lf]+', about '+lenMin(lf)+' min'}</span></div>
     <div class="optrow"><span class="muted">Based on</span><div class="seg" role="group" aria-label="Story source">${[['me','My progress'],['jlpt','A JLPT level']].map(s=>`<button data-act="rdmode" data-v="${s[0]}" aria-pressed="${cfg.rdMode===s[0]}">${s[1]}</button>`).join('')}</div></div>
     ${cfg.rdMode==='me'?`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${[[10,'10'],[20,'20'],[40,'40'],[99,'Any']].map(n=>`<button data-act="stnew" data-n="${n[0]}" aria-pressed="${cfg.rdSNew===n[0]}">${n[1]}</button>`).join('')}</div><span class="hint" style="margin:0">per story, on top of kanji you know</span></div>`
     :`<div class="optrow"><span class="muted">Level</span><div class="seg" role="group" aria-label="JLPT level">${[5,4,3,2,1].map(n=>`<button data-act="rdlevel" data-n="${n}" aria-pressed="${cfg.rdLevel===n}">N${n}</button>`).join('')}</div><span class="hint" style="margin:0">${lvN(cfg.rdLevel)} stories at N${cfg.rdLevel}</span></div>`}
@@ -2219,7 +2227,7 @@ function viewStories(){
   const card=x=>{const e=x.e,n=stSents(e);
     return`<button type="button" class="stcard${x.read?' done':''}" data-act="stopen" data-i="${x.i}"><span class="stlv l${e.lv}">N${e.lv}</span><span class="sttitle jp fg-all">${stTitleHtml(e,c,false)}</span><span class="sen sten">${esc(e.en)}</span><span class="stbl">${esc(e.blurb)}</span><span class="stmeta">${n} sentences · about ${stMins(e)} min${noProfile?'':' · '+(x.u?x.u+' new kanji':'no new kanji')}${x.read?' · ✓ read':''}</span></button>`};
   const body=L.length?`<div class="stgrid">${L.map(card).join('')}</div>`
-    :`<section class="card" style="margin-top:14px"><p class="muted">No story fits with that few new kanji. Allow more new kanji, or pick a JLPT level.</p></section>`;
+    :`<section class="card" style="margin-top:14px"><p class="muted">${lf!=='all'&&cfg.rdMode==='jlpt'?`There are no ${lf} stories at N${cfg.rdLevel}. Try another length or level.`:lf!=='all'&&Lb.length?`No ${lf} story fits with that few new kanji. Try another length, or allow more new kanji.`:'No story fits with that few new kanji. Allow more new kanji, or pick a JLPT level.'}</p></section>`;
   return`${ctl}${body}`;
 }
 function openStory(i){
@@ -2313,6 +2321,7 @@ document.addEventListener('click',e=>{
     case'rdmake':makeText();render();break;
     case'rdkind':S.rs=null;setCfg('rdKind',d.v);break;
     case'stnew':setCfg('rdSNew',+d.n);break;
+    case'stlen':setCfg('rdSLen',d.v);break;
     case'stopen':openStory(+d.i);break;
     case'stback':{const y=S.rs&&S.rs._y;S.rs=null;render();scrollTo(0,y||0);break}
     case'stdone':{if(!S.rs)break;const id=stId(STORIES[S.rs.i]),a=new Set(S.cfg.rdStoryRead||[]);if(a.has(id))a.delete(id);else a.add(id);S.cfg.rdStoryRead=[...a];persistLater('cfg',()=>S.cfg);render();break}
