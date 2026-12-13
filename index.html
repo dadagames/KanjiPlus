@@ -412,12 +412,12 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .faq p{margin:8px 0 0;max-width:70ch;line-height:1.5}
 
 /* the Translate button after each sentence: the only thing that shows the English */
-.trbtn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;position:relative;width:22px;height:22px;margin:-2px 4px 0 1px;padding:0;color:var(--ink3);background:transparent;border:0;border-radius:6px;cursor:pointer;user-select:none;opacity:.5;transition:opacity .15s,color .15s,background .15s}
+.trbtn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;position:relative;width:26px;height:18px;margin:-2px 5px 0 2px;padding:0;color:var(--ink3);background:transparent;border:1px solid var(--line);border-radius:5px;cursor:pointer;user-select:none;opacity:.7;transition:opacity .15s,color .15s,background .15s,border-color .15s}
 .trbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .trbtn svg{flex:none;width:14px;height:14px}
-.sent:hover+.trbtn{opacity:.85}
-.trbtn:hover,.trbtn:focus-visible{opacity:1;color:var(--ink);background:var(--card2);outline:none}
-@media (pointer:coarse){.trbtn{width:26px;height:26px;margin:-4px 2px 0 0;opacity:.6}}
+.sent:hover+.trbtn{opacity:.95;color:var(--ink2)}
+.trbtn:hover,.trbtn:focus-visible{opacity:1;color:var(--ink);background:var(--card2);border-color:var(--ink3);outline:none}
+@media (pointer:coarse){.trbtn{width:32px;height:24px;margin:-4px 3px 0 2px}.trbtn svg{width:16px;height:16px}}
 
 /* no layout jumps while loading: nothing shows until the first page is built, and the page keeps a minimum height so the footer never moves */
 body:not(.ready) .wrap{visibility:hidden}
@@ -1488,7 +1488,7 @@ function viewWelcome(){
     ['Practice',need,'A WaniKani-style quiz on any watchlist, or on the items you ticked. Type meanings in English and readings in romaji, which turns into kana as you type. It never changes your WaniKani SRS, so it is a safe place to drill what keeps slipping.'],
     ['Extra Kanji',free,'WaniKani teaches about 2,000 kanji. This section teaches the common ones it leaves out, from the joyo, newspaper-frequency and JLPT lists, with lessons, reviews, built-in mnemonics and room for your own. It has its own review schedule and never touches WaniKani.'],
     ['Extra vocabulary',free,'Under the Extra tab, next to Extra Kanji: JLPT words WaniKani does not teach, offered first from kanji you already know, each with a memory hook, with its own lessons and reviews.'],
-    ['Reading',free,'Long stories at every JLPT level, or short sentences chosen to fit the kanji you know. Hover a word (or tap it) to see how it is read, and use the small speech bubble after a sentence for the English. Kanji you have not learned yet always show their reading; known kanji show it blurred until you hover. It gets sharper once you connect, because it can then see which kanji you know.'],
+    ['Reading',free,'Long stories at every JLPT level, or short sentences chosen to fit the kanji you know. Hover a word (or tap it) to see how it is read, and use the small 文A translate button after a sentence for the English. Kanji you have not learned yet always show their reading; known kanji show it blurred until you hover. It gets sharper once you connect, because it can then see which kanji you know.'],
     ['Writing',free,'Learn to write the kanji WaniKani teaches, level by level. You trace each stroke, then write it from numbered start points with less help each round, then from memory. Later it comes back as reviews with WaniKani-like timings. It is a separate system from WaniKani. The Library tab lists every kanji by level with its writing stage and next review, and forecasts when the next level can open.'],
     ['Library',free,'Every WaniKani kanji and then every KanjiPlus kanji in one place, coloured by your SRS stage. Organise them by WaniKani level, JLPT level (N5 to N1), joyo grade or frequency to see which kanji you know where. Tap one for readings, meaning, stroke order, the mnemonic and when it is next due. With your WaniKani data connected you can also list radicals and vocabulary when organised by level. Works without connecting, but the colours need your data.'],
     ['Stats',need,'Item totals by type (radicals, kanji, vocabulary) for WaniKani and for KanjiPlus, then days per level, accuracy per level and per day, the hours you review at, a forecast of upcoming reviews, and a coverage chart: how much of the joyo grades, JLPT levels and frequency bands you already know, from WaniKani and from Extra Kanji together.']
@@ -2159,7 +2159,7 @@ function rdTok(t,c,hideUnk){
 }
 function rdTextHtml(){
   const R=S.rd,c=vctx(),hideUnk=!c.live&&!c.known.size;
-  const sents=R.sents.map((s,i)=>`<span class="sent" data-i="${i}">${s.t.map(t=>rdTok(t,c,hideUnk)).join('')}</span><button type="button" class="trbtn" data-i="${i}" aria-label="Show the English translation" title="Show the English translation"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 2.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H8l-3.2 2.7a.4.4 0 0 1-.65-.3V11h-1.65a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg><span>Translate</span></button>`);
+  const sents=R.sents.map((s,i)=>`<span class="sent" data-i="${i}">${s.t.map(t=>rdTok(t,c,hideUnk)).join('')}</span><button type="button" class="trbtn" data-i="${i}" aria-label="Show the English translation" title="Show the English translation"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg><span>Translate</span></button>`);
   const kan=[...new Set(R.sents.flatMap(s=>s.t.flatMap(t=>[...tokBase(t)].filter(isKanjiCh))))];
   const chips=kan.map(ch=>{
     const m=kanjiGloss(ch),st=kanjiState(ch),g=stateGroup(st),unk=!hideUnk&&!c.seen(ch);
@@ -2169,7 +2169,7 @@ function rdTextHtml(){
   const newN=hideUnk?0:kan.filter(k=>!c.seen(k)).length;
   return`<section class="card reader"><header><h3>${esc(R.title||(R.lv?'JLPT N'+R.lv+' sentences':'Sentences for you'))}</h3><span class="sub">${R.lv?'N'+R.lv+' practice':'Matched to your progress'}${hideUnk?'':' · '+(newN?newN+' kanji you have not started (dotted)':'every kanji is one you know')}</span></header>
     <div class="jp ${R.list?'jlist':''} fg-${S.cfg.rdFg}" id="jp">${R.list?sents.map(x=>`<div>${x}</div>`).join(''):`<p>${sents.join('')}</p>`}</div>
-    <p class="hint rthint">${hideUnk?'Hover over a blurred word, or tap it, to see how it is read.':'Words with a kanji you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.'} Hover over (or tap) the small speech bubble after a sentence to see its English. Hovering a word only shows its reading.</p>
+    <p class="hint rthint">${hideUnk?'Hover over a blurred word, or tap it, to see how it is read.':'Words with a kanji you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.'} Hover over (or tap) the small 文A translate button after a sentence to see its English. Hovering a word only shows its reading.</p>
     <details style="margin-top:10px"><summary>Show the full translation</summary><div class="fulltr">${R.sents.map(s=>`<p>${esc(s.tr)}</p>`).join('')}</div></details>
     <h4 class="subhead">Kanji in this text</h4><div class="tiles">${chips}</div>
     <div class="legend" style="margin:10px 0 0">${[0,1,2,3,4,5].map(i=>legendBox(STAGE_COL[i],GROUP_NAMES[i])).join('')}</div>
@@ -2219,7 +2219,7 @@ function viewStories(){
   const lenN=k=>k==='all'?Lb.length:Lb.filter(x=>stLenOf(x.e)===k).length;
   const lenMin=k=>{const m=STORIES.filter(e=>stLenOf(e)===k).map(stMins);return m.length?Math.min(...m)+' to '+Math.max(...m):''};
   const ctl=`<section class="card"><header><h3>Stories</h3><span class="sub">${STORIES.length} stories, ${STORIES.reduce((a,e)=>a+stSents(e),0)} sentences</span></header>
-    <p class="muted" style="margin:0 0 10px;max-width:62ch">Real stories with a beginning and an end, at every JLPT level. Hover a word to see how it is read, tap the small speech bubble after a sentence for the English.</p>
+    <p class="muted" style="margin:0 0 10px;max-width:62ch">Real stories with a beginning and an end, at every JLPT level. Hover a word to see how it is read, tap the small 文A translate button after a sentence for the English.</p>
     ${rdKindSwitch()}
     <div class="optrow"><span class="muted">Length</span><div class="seg" role="group" aria-label="Story length">${ST_LENS.map(s=>`<button data-act="stlen" data-v="${s[0]}" aria-pressed="${lf===s[0]}">${s[1]} (${lenN(s[0])})</button>`).join('')}</div><span class="hint" style="margin:0">${lf==='all'?(cfg.rdMode==='jlpt'?'listed from short to long':''):ST_LEN_TXT[lf]+', about '+lenMin(lf)+' min'}</span></div>
     <div class="optrow"><span class="muted">Based on</span><div class="seg" role="group" aria-label="Story source">${[['me','My progress'],['jlpt','A JLPT level']].map(s=>`<button data-act="rdmode" data-v="${s[0]}" aria-pressed="${cfg.rdMode===s[0]}">${s[1]}</button>`).join('')}</div></div>
@@ -2242,7 +2242,7 @@ function viewStory(){
   const R=S.rs,e=STORIES[R.i],c=vctx(),hideUnk=!c.live&&!c.known.size,rd=stRead(),isRead=rd.has(stId(e));
   let n=0;
   const paras=e.paras.map(p=>`<p>${p.map(s=>{const i=n++;
-    return`<span class="sent" data-i="${i}">${s.t.map(t=>rdTok(t,c,hideUnk)).join('')}</span><button type="button" class="trbtn" data-i="${i}" aria-label="Show the English translation" title="Show the English translation"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 2.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H8l-3.2 2.7a.4.4 0 0 1-.65-.3V11h-1.65a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg><span>Translate</span></button>`}).join('')}</p>`).join('');
+    return`<span class="sent" data-i="${i}">${s.t.map(t=>rdTok(t,c,hideUnk)).join('')}</span><button type="button" class="trbtn" data-i="${i}" aria-label="Show the English translation" title="Show the English translation"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg><span>Translate</span></button>`}).join('')}</p>`).join('');
   const kan=stKanji(e).slice().sort((a,b)=>(!hideUnk&&(c.seen(a)?1:0)-(c.seen(b)?1:0))||0);
   const newN=hideUnk?0:kan.filter(k=>!c.seen(k)).length;
   const nxt=stNext(R.i);
@@ -2250,7 +2250,7 @@ function viewStory(){
   <section class="card reader"><h2 class="sttitleh jp fg-all">${stTitleHtml(e,c,false)}</h2><div class="sen sten">${esc(e.en)}</div>
     <div class="jp story fg-${S.cfg.rdFg}" id="jp">${paras}</div>
     <div class="stend"><button class="btn${isRead?'':' primary'}" data-act="stdone">${isRead?'✓ Read · mark as unread':'I finished it · mark as read'}</button>${nxt!=null?`<button class="btn${isRead?' primary':''}" data-act="stnext">Next story →</button>`:''}<button class="btn" data-act="stback">Back to the list</button></div>
-    <p class="hint rthint">${hideUnk?'Hover over a blurred word, or tap it, to see how it is read.':'Words with a kanji you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.'} Hover over (or tap) the small speech bubble after a sentence to see its English.</p>
+    <p class="hint rthint">${hideUnk?'Hover over a blurred word, or tap it, to see how it is read.':'Words with a kanji you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.'} Hover over (or tap) the small 文A translate button after a sentence to see its English.</p>
     <details style="margin-top:10px"><summary>Show the full translation</summary><div class="fulltr">${e.paras.map(p=>`<p>${esc(p.map(s=>s.tr).join(' '))}</p>`).join('')}</div></details>
     <h4 class="subhead">Kanji in this story</h4><div class="tiles">${rdChipsHtml(kan,c,hideUnk)}</div>
     <div class="legend" style="margin:10px 0 0">${[0,1,2,3,4,5].map(i=>legendBox(STAGE_COL[i],GROUP_NAMES[i])).join('')}</div>
