@@ -348,6 +348,7 @@ a.bigtab{text-decoration:none;color:inherit}
 .hwmsg.bad{color:var(--bad);font-weight:600}.hwmsg.okt{color:var(--good);font-weight:600}
 .support{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .support .btn{text-decoration:none}
+.supbtns{display:flex;gap:8px;flex-wrap:wrap}
 
 /* writing: lesson chips, step banner, level list */
 .hwbatch{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:center}
@@ -566,6 +567,7 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 window.KANJI_SYNC_URL = 'https://kanji-sync.daanvanooyen60.workers.dev';
 window.KANJI_ANALYTICS = true;
 window.KANJI_DONATE_URL = 'https://ko-fi.com/kanjiplus';
+window.KANJI_DONATE_LINKS = [['Ko-fi (PayPal)','https://ko-fi.com/kanjiplus'],['iDEAL, Wero or card','https://bunq.me/kanjiplus']];
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "89df23c428fe44e188352666baadf8b6"}'></script>
 <script>
@@ -1245,8 +1247,10 @@ function guestNote(){
   return`<p class="hint guestnote"><b>Not connected.</b> Your progress here is saved in this browser only and will not follow you to another device. <a href="#settings">Connect WaniKani</a> to keep it across devices.</p>`;
 }
 function supportCardHtml(){
-  const u=window.KANJI_DONATE_URL;if(!u)return'';
-  return`<section class="card support"><div><h3>Support KanjiPlus</h3><p class="muted" style="margin-top:4px;max-width:62ch">KanjiPlus is free and has no ads. If it helps your studies and you would like to chip in toward keeping it running, you can do that on an external page. It is entirely optional.</p></div><a class="btn primary" href="${esc(u)}" target="_blank" rel="noopener">Support KanjiPlus</a></section>`;
+  const links=(window.KANJI_DONATE_LINKS&&window.KANJI_DONATE_LINKS.length)?window.KANJI_DONATE_LINKS:(window.KANJI_DONATE_URL?[['Support KanjiPlus',window.KANJI_DONATE_URL]]:[]);
+  if(!links.length)return'';
+  const multi=links.length>1;
+  return`<section class="card support"><div><h3>Support KanjiPlus</h3><p class="muted" style="margin-top:4px;max-width:62ch">KanjiPlus is free and has no ads. If it helps your studies and you would like to chip in toward keeping it running, you can do that on an external page${multi?', whichever way suits you best':''}. It is entirely optional.</p></div><div class="supbtns">${links.map((l,n)=>`<a class="btn${n===0?' primary':''}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(multi?l[0]:'Support KanjiPlus')}</a>`).join('')}</div></section>`;
 }
 
 /* ---------- charts for stats ---------- */
