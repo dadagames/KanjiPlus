@@ -965,10 +965,31 @@ const cleanReading=r=>r.replace(/^[-!]/,'').replace(/-$/,'');
 
 /* ---------- readings of every kanji: on'yomi, kun'yomi and nanori (KANJIDIC2) ---------- */
 const KRN=window.KRN||{},_krc=new Map();
+/* Kun'yomi are shown as base readings, the way WaniKani does: くだ.る, くだ.り and くだ.す become one くだ.
+   Forms that only occur as a suffix (-づ.ける) are left out when the kanji has ordinary readings, and a reading
+   written without the dot that is just another spelling of a dotted one (うまれ = う.まれ) is not listed twice. */
+function baseKun(list){
+  const L=(list||[]).map(x=>String(x).replace(/^!/,'')).filter(Boolean);
+  const dotted=new Set(L.filter(r=>r.includes('.')&&!r.startsWith('-')).map(r=>r.replace(/[.\-]/g,'')));
+  const run=plain=>{
+    const out=[],seen=new Set();
+    for(const r of L){
+      if(plain&&r.startsWith('-'))continue;
+      if(plain&&!r.includes('.')&&dotted.has(r.replace(/-/g,'')))continue;
+      const b=r.replace(/^-+/,'').split('.')[0].replace(/-/g,'');
+      if(b&&!seen.has(b)){seen.add(b);out.push(b)}
+    }
+    return out;
+  };
+  const a=run(true);
+  return a.length?a:run(false);
+}
 function kanjiReadings(ch){
   let r=_krc.get(ch);if(r)return r;
   const k=NEW_BY.get(ch),p=(KRN[ch]||'').split('|'),sp=x=>x?x.split(','):[];
-  r={on:k?k.on.slice():sp(p[0]),kun:(k?k.kun:sp(p[1])).map(cleanReading),nan:sp(p[2])};
+  const rawKun=k?k.kun:sp(p[1]);
+  /* kun = what is shown; kunAll = every form with its okurigana, kept so that searching for the full word still finds the kanji */
+  r={on:k?k.on.slice():sp(p[0]),kun:baseKun(rawKun),kunAll:rawKun.map(cleanReading),nan:sp(p[2])};
   _krc.set(ch,r);return r;
 }
 const rdNorm=x=>String(x).replace(/[.\-!]/g,'');
@@ -1000,7 +1021,7 @@ function readText(ch){
   return[r.on.length?"On: "+r.on.join('、'):'',r.kun.length?"Kun: "+r.kun.join('、'):'',r.nan.length?"Nanori: "+r.nan.join('、'):''].filter(Boolean).join(' · ');
 }
 /* everything a reading search should match, with and without the okurigana dots */
-const readSearch=ch=>{const r=kanjiReadings(ch),a=[...r.on,...r.kun,...r.nan];return a.join(' ')+' '+a.map(rdNorm).join(' ')};
+const readSearch=ch=>{const r=kanjiReadings(ch),a=[...r.on,...r.kunAll,...r.nan];return a.join(' ')+' '+a.map(rdNorm).join(' ')};
 function srcTags(k){
   const t=[];
   if(k.joyo)t.push({c:'joyo',t:k.gr===8?'Joyo · secondary school':'Joyo · grade '+k.gr});
@@ -1019,7 +1040,7 @@ function whyHere(k){
   return p.join(' ');
 }
 function kanjiFacts(k){
-  return[['Meanings',k.m.join(', ')||'–'],["On'yomi",k.on.join('、')||'–'],["Kun'yomi",k.kun.map(cleanReading).join('、')||'–'],['Nanori',kanjiReadings(k.ch).nan.join('、')||'–'],['Strokes',k.st||'–']];
+  return[['Meanings',k.m.join(', ')||'–'],["On'yomi",k.on.join('、')||'–'],["Kun'yomi",kanjiReadings(k.ch).kun.join('、')||'–'],['Nanori',kanjiReadings(k.ch).nan.join('、')||'–'],['Strokes',k.st||'–']];
 }
 
 /* ---------- local SRS for extra kanji (same timings as WaniKani) ---------- */
@@ -1031,8 +1052,9 @@ function applySrs(rec,mistake){
   return{s,n:s>=9?null:t+SRS_HOURS[s]*HOUR,c,w,u:t};
 }
 function newQItem(k){
-  const rd=[...k.on,...k.kun].map(cleanReading);
-  return{key:'n'+k.ch,t:'k',ch:k.ch,meanings:k.m,readings:rd,on:k.on,kun:k.kun.map(cleanReading),extra:true,k};
+  const kr=kanjiReadings(k.ch),rd=[...k.on,...kr.kun];
+  /* readings is what the screen shows; accept also holds the forms with okurigana so typing くだる still counts */
+  return{key:'n'+k.ch,t:'k',ch:k.ch,meanings:k.m,readings:rd,accept:[...k.on,...kr.kunAll],on:k.on,kun:kr.kun,extra:true,k};
 }
 function wkQItem(it){return{key:'w'+it.id,t:it.t,ch:it.ch,meanings:it.nm,readings:it.t==='r'?[]:it.rd,ref:it}}
 
@@ -4014,7 +4036,7 @@ function openKanji(ch){
   const st=kanjiState(ch);if(st.kind==='none')return;
   const wk=st.kind==='wk',it=st.it,k=st.k,d=KWd[ch],r=wk?null:S.srs[ch],m=$('#modal');
   const meanings=wk?(it?it.nm:[d[1]]):k.m;
-  const readings=wk?(it&&it.rd.length?it.rd:[d[2]]):[...k.on,...k.kun.map(cleanReading)];
+  const readings=wk?(it&&it.rd.length?it.rd:[d[2]]):[...k.on,...kanjiReadings(k.ch).kun];
   const rows=[];
   if(wk){
     rows.push(['WaniKani stage',it?stageName(it.srs):'Connect WaniKani to see this']);
@@ -4067,7 +4089,7 @@ function libEntries(){
   const add=(src,o)=>{o.src=src;o.g=o.s!=null&&o.s>=1?stageGroup(o.s):0;o.locked=o.s===-1;out.push(o)};
   for(const [ch,it] of map){seen.add(ch);add('wk',{ty:'k',ch,it,lv:it.lv,s:it.srs,m:it.nm.join(', '),rd:it.rd.join('、')})}
   for(const ch in KWd){if(seen.has(ch))continue;seen.add(ch);const d=KWd[ch];add('wk',{ty:'k',ch,it:null,lv:d[0],s:null,m:d[1],rd:d[2]})}
-  for(const k of visibleNew()){const r=S.srs[k.ch];add('kp',{ty:'k',ch:k.ch,k,s:r?r.s:null,m:k.m.join(', '),rd:[...k.on,...k.kun.map(cleanReading)].join('、')})}
+  for(const k of visibleNew()){const r=S.srs[k.ch];add('kp',{ty:'k',ch:k.ch,k,s:r?r.s:null,m:k.m.join(', '),rd:[...k.on,...kanjiReadings(k.ch).kun].join('、')})}
   for(const e of out){
     const a=AKM.get(e.ch);
     e.gr=e.src==='kp'?(e.k.joyo?e.k.gr:0):(a&&LIB_JOYO.includes(a.gr)?a.gr:0);
@@ -4505,7 +4527,7 @@ function gotRight(Q,it,st){
 function answerQ(){
   const Q=S.quiz,q=Q.cur,it=q.it,val=$('#qa').value;
   if(!val.trim())return;
-  const r=q.k==='meaning'?checkMeaning(val,qMeanings(it)):checkReading(val,it.readings);
+  const r=q.k==='meaning'?checkMeaning(val,qMeanings(it)):checkReading(val,it.accept||it.readings);
   const st=Q.stat.get(it.key);
   Q.last={r,shown:q.k==='reading'?toKana(val,true):val};Q.phase='result';
   if(r)gotRight(Q,it,st);
