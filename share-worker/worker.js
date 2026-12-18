@@ -12,7 +12,7 @@
   KanjiPlus deck code and is not too big. Nothing about the person is stored: the visitor's
   address is only hashed and kept for one hour so one person cannot upload endlessly.
 
-  Bindings (see wrangler.toml / README.md):
+  Bindings (set in the Cloudflare dashboard, on the worker's Settings page):
     DECKS            KV namespace (required)
     ALLOWED_ORIGINS  comma-separated list of sites allowed to call this worker
                      (default https://dadagames.github.io)
