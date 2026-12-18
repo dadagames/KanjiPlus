@@ -23,12 +23,14 @@ It runs on Cloudflare's free plan, has no server to look after, and stores nothi
 ## Set it up (about 10 minutes, no command line)
 
 1. Log in at <https://dash.cloudflare.com>.
-2. **Storage & databases → KV → Create a namespace.** Name it `kanjiplus-decks`.
-3. **Workers & Pages → Create → Create Worker.** Name it `kanjiplus-share` and press **Deploy**
-   (it deploys a "Hello World" first, that is fine).
-4. Press **Edit code**, delete what is there, paste the whole of `worker.js` from this folder and press **Deploy**.
-5. Open the worker's **Settings → Bindings → Add → KV namespace.**
-   Variable name: `DECKS` (exactly, capital letters). Namespace: `kanjiplus-decks`. Save and deploy.
+2. Open the **KV** page (left menu, under **Storage & databases**) and press **Create instance**.
+   Name it `kanjiplus-decks`.
+3. Open **Workers & Pages**, press **Create application**, choose **Start with Hello World!** and **Get started**.
+   Name it `kanjiplus-share` and press **Deploy** (it deploys a "Hello World" first, that is fine).
+4. On the worker's page press **Edit code**, delete what is there, paste the whole of `worker.js` from this
+   folder and press **Deploy**.
+5. Back on the worker's page open **Settings → Bindings → Add → KV namespace.**
+   Variable name: `DECKS` (exactly, capital letters). KV namespace: `kanjiplus-decks`. Then **Deploy**.
 6. Open the worker's address in your browser (it looks like `https://kanjiplus-share.YOURNAME.workers.dev`).
    You should see `{"ok":true,"service":"kanjiplus-share"}`.
 7. Put that address in `index.html`, in the small script near the top of the page:
@@ -38,6 +40,10 @@ It runs on Cloudflare's free plan, has no server to look after, and stores nothi
    ```
 
    (No slash at the end.) Commit it. From then on the share screen shows short codes.
+
+Cloudflare renames buttons now and then. If one looks different, their own guide has the current wording
+(<https://developers.cloudflare.com/kv/get-started/>). Only three things matter: a KV namespace exists, the worker
+contains `worker.js`, and the worker has that namespace bound under the variable name `DECKS`.
 
 Optional, under **Settings → Variables and secrets**:
 
