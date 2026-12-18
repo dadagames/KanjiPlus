@@ -559,6 +559,34 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 .rr3{display:flex;flex-wrap:wrap;gap:1px 14px;font-family:var(--jp);font-size:13px;color:var(--ink2);margin-top:1px}
 .rr3 .rg{display:inline}
 .rr3 .rl{font-family:var(--font);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-right:5px}
+
+/* mnemonic decks, previous mnemonics */
+.deckbadge{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:11.5px;font-weight:500;padding:1px 8px 1px 6px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--ink2);max-width:200px;vertical-align:1px;line-height:1.5}
+.deckbadge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.deckbadge .dkic{flex:none}
+.mnfoot{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:13px}
+.mnhist{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.mnh{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.mnh p{margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mnh .mnhm{display:flex;gap:8px;align-items:center;font-size:12px}.mnh .deckbadge{margin-left:0}
+.sheet.wide{max-width:760px}
+.mnquick{position:sticky;top:-18px;background:var(--card);padding:12px 0 8px;z-index:2;border-bottom:1px solid var(--line);margin-top:10px}
+.mnchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chipbtn{font-size:12.5px;padding:4px 11px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--ink2)}
+.chipbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chipbtn[aria-pressed=true] .faint{color:inherit;opacity:.7}
+.chipbtn:disabled{opacity:.45;cursor:default}
+.mnrow{display:grid;grid-template-columns:auto 52px minmax(0,1fr);gap:10px;align-items:start;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.mnrow.dis{opacity:.55;cursor:default}
+.mnrow input{margin-top:6px;width:18px;height:18px}
+.mnch{font-size:26px;line-height:1.2;text-align:center;overflow-wrap:anywhere}.mnch.w{font-size:15px}
+.mnmain{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mnt{font-size:14px}
+.mntext{color:var(--ink2);font-size:13.5px;overflow-wrap:anywhere;white-space:pre-line}
+.mnmine{font-size:12.5px;color:var(--ink3);overflow-wrap:anywhere}.mnmine b{font-weight:600}
+.mnbar{position:sticky;bottom:-18px;background:var(--card);border-top:1px solid var(--line);padding:10px 0 2px;margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;z-index:2}
+.mnbox2{margin-top:14px}
+.mncode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;letter-spacing:.14em;font-weight:700}
+.mnro{font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </style>
 </head>
 <body>
@@ -891,7 +919,7 @@ const LS={
   set(k,v){try{localStorage.setItem(LS_NEW+k,JSON.stringify(v));try{localStorage.removeItem(LS_OLD+k)}catch(e){}return true}catch(e){return false}},
   del(k){try{localStorage.removeItem(LS_NEW+k);localStorage.removeItem(LS_OLD+k)}catch(e){}}
 };
-const DOCS=['srs','mnem','mnemT','syn','synT','prac','cfg'];
+const DOCS=['srs','mnem','mnemT','mnemS','mnemH','syn','synT','prac','cfg'];
 const ukey=n=>'u:'+S.user+':'+n;
 const timers={},pending={};
 function persistLater(name,getter){
@@ -1183,7 +1211,7 @@ async function refreshLive(manual){
 
 /* ---------- app state ---------- */
 const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdSeen:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
-const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},syn:{},synT:{},cfg:defaultCfg(),
+const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},mnemS:{},mnemH:{},syn:{},synT:{},cfg:defaultCfg(),
   sel:new Set(),token:'',storeNote:'',watch:{cat:'leeches',type:'all',q:'',limit:40},lesson:null,quiz:null,loading:true,xq:'',xlimit:90,armed:false,vtab:'words',vq:'',vlimit:60,rd:null,hw:null};
 const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','library','stats','settings'];
 const NEEDS_DATA=['dashboard','watchlist','practice','stats'];
@@ -1587,6 +1615,9 @@ function viewSettings(){
   <section class="card"><header><h3>Updating</h3><span class="sub">${S.importedAt&&real?'Last updated '+esc(agoText(S.importedAt))+'.':'Not loaded yet.'}</span></header>
     <div class="tools"><button class="btn" data-act="refresh"${has?'':' disabled'}>Refresh now</button><span class="muted" id="connMsg">${esc(live.busy?live.msg:'')}</span></div>
     <p class="hint">The page also refreshes itself when you open it and the data is more than 30 minutes old. The first load can take a few minutes on an account with a long history, because WaniKani limits how fast data can be read. After that, only new reviews are fetched.</p></section>
+  <section class="card"><header><h3>Mnemonic decks</h3><span class="sub">Share your own mnemonics, or load someone else's</span></header>
+    <p class="muted" style="max-width:70ch">Pick the mnemonics you wrote, turn them into a link or code, and post it on the forum. Anyone can load it and choose which of your mnemonics to take, like an Anki deck. Mnemonics they replace are kept under Previous mnemonics.</p>
+    <div class="tools" style="margin-top:10px"><button class="btn primary" data-act="mnShare">Share my mnemonics</button><button class="btn" data-act="mnImport">Import shared mnemonics</button></div></section>
   <section class="card"><header><h3>Your data</h3><span class="sub">Saved in this browser${S.user==='_guest'?'':' for '+esc(S.user)}.${S.storeNote?' '+esc(S.storeNote):''}</span></header>
     <p class="muted">Mnemonics, accepted meanings, extra-kanji progress and practice history. ${SYNC_URL?'With syncing on, they also follow you to other browsers. A backup file is still a good safety net.':'Back them up if you switch browsers or clear site data.'}${SYNC_URL?' Deleting here also deletes the synced copy.':''}</p>
     <div class="tools" style="margin-top:10px"><button class="btn" data-act="exportBackup">Download backup</button><label class="btn" style="cursor:pointer">Restore from backup<input type="file" id="backupIn" accept=".json,application/json" hidden></label>
@@ -1864,27 +1895,418 @@ function aidsHtml(ch){
     <p class="hint" style="margin-top:6px">${named?'These use WaniKani\'s own radical names, so you can build your story from words you already know.':'These parts have no WaniKani name.'}</p>`:''}
     ${hints.length?`<p class="sndhint">${hints.join(' · ')}.</p><p class="hint" style="margin-top:2px">Every reading always gets the same hint, so you can reuse it on other kanji.</p>`:''}`;
 }
-function mnemHtml(key,extra,rows=3){
-  const kind=key[0]==='n'?'k':(key[0]==='v'&&VW_BY.has(key))?'v':'w',sug=builtinMn(key);
-  const ph={k:'Write your own story that links the shape of the kanji to its meaning and sound. It is shown again whenever you miss it.',
-    v:'Write your own memory hook for this word. It is shown again whenever you miss it.',w:'Add a note for yourself. It is shown when you miss this item in practice.'}[kind];
-  const built=sug?`<div class="builtin"><b>Suggested ${kind==='k'?'mnemonic':'memory hook'}</b><p>${esc(sug)}</p>${S.mnem[key]===sug?'':`<button class="btn sm" data-act="useMn" data-key="${esc(key)}">Use as my own</button>`}</div>`:'';
-  return`${built}<label class="flabel">${kind==='w'?'Your note':'Your '+(kind==='k'?'mnemonic':'memory hook')}
-    <textarea class="field wide" data-mn="${esc(key)}" rows="${rows}" placeholder="${ph}">${esc(S.mnem[key]||'')}</textarea></label>`;
-}
 function synHtml(key){
   const syn=S.syn[key]||[];
   return`<div class="flabel">Extra accepted meanings</div>
     <div class="tiles">${syn.map((s,i)=>`<span class="chip">${esc(s)} <button class="x" data-act="delSyn" data-key="${esc(key)}" data-i="${i}" aria-label="Remove ${esc(s)}">×</button></span>`).join('')||'<span class="faint">None yet. Add any answer you would use that the list does not accept.</span>'}</div>
     <div class="tools" style="margin-top:8px"><input class="field" id="synIn" placeholder="Another way you would answer" aria-label="Extra accepted meaning" style="flex:1 1 200px"><button class="btn sm" data-act="addSynModal" data-key="${esc(key)}">Add</button></div>`;
 }
-const personalHtml=(key,extra)=>`<div id="pers">${mnemHtml(key,extra)}<div style="margin-top:12px">${synHtml(key)}</div></div>`;
+/* mkey: where the mnemonic is stored; skey: where the extra accepted meanings are stored (null hides them) */
+const personalHtml=(mkey,extra,skey)=>{const sk=skey===undefined?mkey:skey;return`<div id="pers" data-skey="${esc(sk||'')}">${mnemHtml(mkey,extra)}${sk?`<div style="margin-top:12px">${synHtml(sk)}</div>`:''}</div>`};
 function addSynonym(key,val){
   val=(val||'').trim();if(!val)return false;
   const a=S.syn[key]||(S.syn[key]=[]);
   if(!a.some(x=>x.toLowerCase()===val.toLowerCase()))a.push(val);
   S.synT[key]=nowS();persistLater('syn',()=>S.syn);persistLater('synT',()=>S.synT);return true;
 }
+
+/* ---------- personal mnemonics: keys, previous versions and shared decks ----------
+   Keys in S.mnem: n+kanji (extra kanji), k+kanji (WaniKani kanji), v+word (extra vocabulary), w+id (WaniKani radicals and vocabulary).
+   WaniKani ids are the same for everybody, so a w+id key means the same thing in a shared deck.
+   S.mnemS[key]={d:deck name,x:hash of the imported text,t} says a mnemonic came from a deck; the badge disappears once the text is edited.
+   S.mnemH[key]=[{x:old text,t,d?}] keeps whatever an import, "use as my own" or an edit replaced. */
+const DECK_ICON='<svg class="dkic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="8" y="3" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="8" width="13" height="13" rx="2.5" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2"/></svg>';
+/* a WaniKani kanji is stored by its character, so it can be shared and used without an account; older notes were stored by WaniKani id */
+const canonKey=key=>{
+  if(key[0]==='w'&&S.D&&S.D.by){const it=S.D.by.get(+key.slice(1));if(it&&it.t==='k'&&it.ch)return'k'+it.ch}
+  return key;
+};
+const legacyKeyOf=key=>{if(key[0]==='k'&&S.D){const it=wkKanjiMap().get(key.slice(1));if(it)return'w'+it.id}return null};
+function mnGet(key){
+  key=canonKey(key);let v=S.mnem[key];
+  if(v==null){const lk=legacyKeyOf(key);if(lk)v=S.mnem[lk]}
+  return v||'';
+}
+const mnHash=t=>{t=String(t);let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const mnSrc=key=>{const s=S.mnemS[key];return s&&s.x===mnHash(mnGet(key))?s:null};
+const deckBadgeHtml=(key)=>{const s=mnSrc(key);return s?`<span class="deckbadge" title="Imported from the deck “${esc(s.d)}”">${DECK_ICON}<span>${esc(s.d)}</span></span>`:''};
+function mnSave(){for(const n of ['mnem','mnemT','mnemS','mnemH'])persistLater(n,()=>S[n])}
+function mnPushHist(key,text,deck){
+  if(!text||!String(text).trim())return;
+  const h=S.mnemH[key]||(S.mnemH[key]=[]),i=h.findIndex(e=>e.x===text);
+  if(i>=0)h.splice(i,1);
+  const e={x:text,t:nowS()};if(deck)e.d=deck;
+  h.unshift(e);if(h.length>12)h.length=12;
+}
+/* replaces a mnemonic on purpose (import, use as my own, restore): what was there is kept under Previous mnemonics */
+function mnReplace(key,val,deck){
+  key=canonKey(key);
+  const old=mnGet(key),od=mnSrc(key);
+  if(old.trim()&&old!==val)mnPushHist(key,old,od&&od.d);
+  S.mnem[key]=val;S.mnemT[key]=nowS();
+  if(deck&&val)S.mnemS[key]={d:deck,x:mnHash(val),t:nowS()};else delete S.mnemS[key];
+  mnSave();
+}
+function mnRestore(key,i){
+  key=canonKey(key);
+  const h=S.mnemH[key]||[],e=h[i];if(!e)return false;
+  h.splice(i,1);
+  const cur=mnGet(key),cd=mnSrc(key);
+  if(cur.trim()&&cur!==e.x)mnPushHist(key,cur,cd&&cd.d);
+  S.mnem[key]=e.x;S.mnemT[key]=nowS();
+  if(e.d)S.mnemS[key]={d:e.d,x:mnHash(e.x),t:nowS()};else delete S.mnemS[key];
+  if(!h.length)delete S.mnemH[key];
+  mnSave();return true;
+}
+/* what kind of thing a key belongs to decides the wording: radicals and kanji get a mnemonic, vocabulary a memory hook */
+function mnKind(key){
+  if(key[0]==='n'||key[0]==='k')return'k';
+  if(key[0]==='v')return VW_BY.has(key)?'v':'w';
+  if(key[0]==='w'&&S.D&&S.D.by){const it=S.D.by.get(+key.slice(1));if(it)return it.t==='v'?'v':it.t==='r'?'r':'k'}
+  return'w';
+}
+function mnemInner(key,extra,rows){
+  const kind=mnKind(key),sug=builtinMn(key),my=mnGet(key);
+  const ph={k:'Write your own story that links the shape of the kanji to its meaning and sound. It is shown again whenever you miss it.',
+    r:'Write your own story for this radical. It is shown again whenever you miss it.',
+    v:'Write your own memory hook for this word. It is shown again whenever you miss it.',w:'Add a note for yourself. It is shown when you miss this item in practice.'}[kind];
+  const word=kind==='k'||kind==='r'?'mnemonic':kind==='v'?'memory hook':'note';
+  const built=sug?`<div class="builtin"><b>Suggested ${word}</b><p>${esc(sug)}</p>${my===sug?'':`<button class="btn sm" data-act="useMn" data-key="${esc(key)}">Use as my own</button>`}</div>`:'';
+  return`${built}<label class="flabel">Your ${word}${deckBadgeHtml(key)}
+    <textarea class="field wide" data-mn="${esc(key)}" rows="${rows}" placeholder="${ph}">${esc(my)}</textarea></label>
+    <div class="mnfoot"><button type="button" class="linkbtn" data-act="mnHist" data-key="${esc(key)}" aria-expanded="false">Previous mnemonics</button><button type="button" class="linkbtn" data-act="mnShare">Share mnemonics</button></div><div class="mnhist" hidden></div>`;
+}
+function mnemHtml(key,extra,rows=3){
+  key=canonKey(key);
+  return`<div class="mnbox" data-key="${esc(key)}" data-extra="${extra?1:0}" data-rows="${rows}">${mnemInner(key,extra,rows)}</div>`;
+}
+function mnHistHtml(key){
+  const h=S.mnemH[key]||[];
+  if(!h.length)return'<p class="faint" style="margin:0">No previous mnemonics.</p>';
+  return h.map((e,i)=>`<div class="mnh"><div class="mnhm">${e.d?`<span class="deckbadge" title="From the deck “${esc(e.d)}”">${DECK_ICON}<span>${esc(e.d)}</span></span>`:''}<span class="faint">${esc(agoText(e.t))}</span></div><p>${esc(e.x)}</p><button type="button" class="btn sm" data-act="mnRestore" data-key="${esc(key)}" data-i="${i}">Restore this one</button></div>`).join('');
+}
+function mnToggleHist(box,force){
+  const p=box.querySelector('.mnhist'),btn=box.querySelector('[data-act="mnHist"]');if(!p)return;
+  const open=force!=null?force:p.hidden;
+  if(open){p.innerHTML=mnHistHtml(box.dataset.key);p.hidden=false}else p.hidden=true;
+  if(btn)btn.setAttribute('aria-expanded',open?'true':'false');
+}
+function refreshMn(key,openHist){
+  document.querySelectorAll('.mnbox').forEach(b=>{
+    if(b.dataset.key!==canonKey(key))return;
+    b.innerHTML=mnemInner(b.dataset.key,b.dataset.extra==='1',+b.dataset.rows||3);
+    if(openHist)mnToggleHist(b,true);
+  });
+}
+/* an edit made by hand keeps what was there before as a previous version, once you leave the box */
+document.addEventListener('focusin',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.mn!==undefined){const k=canonKey(t.dataset.mn);S._mnf={key:k,text:mnGet(k),d:(mnSrc(k)||{}).d}}
+});
+document.addEventListener('focusout',e=>{
+  const t=e.target,f=S._mnf;
+  if(!f||!t.dataset||t.dataset.mn===undefined)return;
+  S._mnf=null;
+  const k=canonKey(t.dataset.mn);
+  if(f.key===k&&f.text.trim()&&f.text!==mnGet(k)){mnPushHist(k,f.text,f.d);persistLater('mnemH',()=>S.mnemH)}
+});
+
+/* --- deck codes: JSON, deflated and written in URL-safe base64 --- */
+const MN_MAX=4e6;
+const SHARE_URL=String(window.KANJI_SHARE_URL||'').replace(/\/+$/,'');
+const b64uEnc=bytes=>{let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64uDec=str=>{str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const bin=atob(str),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+async function streamBytes(stream,cap){
+  const rd=stream.getReader(),parts=[];let n=0;
+  for(;;){const r=await rd.read();if(r.done)break;n+=r.value.length;if(n>cap){try{rd.cancel()}catch(e){}throw new Error('This deck is too large.')}parts.push(r.value)}
+  const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out;
+}
+async function deckEncode(deck){
+  const raw=new TextEncoder().encode(JSON.stringify(deck));
+  if(typeof CompressionStream==='function'){
+    try{return'KP1.'+b64uEnc(await streamBytes(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw')),MN_MAX))}catch(e){}
+  }
+  return'KP0.'+b64uEnc(raw);
+}
+async function deckDecode(code){
+  const m=/^KP([01])\.([A-Za-z0-9_-]+)$/.exec(String(code).trim());
+  if(!m)throw new Error('That does not look like a KanjiPlus deck code.');
+  const bad='That deck code is damaged. Copy it again, all of it.';
+  let bytes,raw;
+  try{bytes=b64uDec(m[2])}catch(e){throw new Error(bad)}
+  if(m[1]==='1'){
+    if(typeof DecompressionStream!=='function')throw new Error('This browser cannot open compressed deck codes. Try a newer browser.');
+    try{raw=await streamBytes(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')),MN_MAX)}
+    catch(e){throw new Error(e&&e.message==='This deck is too large.'?e.message:bad)}
+  }else raw=bytes;
+  try{return JSON.parse(new TextDecoder().decode(raw))}catch(e){throw new Error(bad)}
+}
+/* everything that comes from a deck is treated as plain text: keys are checked against a strict pattern, text is trimmed and capped, and it is only ever shown through esc() */
+const MN_KEY=/^(?:[nk][\u3400-\u9fff\u{20000}-\u{2ffff}\u3005]|v[^\s]{1,30}|w\d{1,8})$/u;
+function mnValidate(raw){
+  if(!raw||typeof raw!=='object'||raw.v!==1||!raw.i||typeof raw.i!=='object'||Array.isArray(raw.i))throw new Error('That is not a KanjiPlus deck.');
+  const clean=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+  const items=[];let skipped=0;
+  for(const k of Object.keys(raw.i)){
+    const t=raw.i[k];
+    if(items.length>=3000||!MN_KEY.test(k)||typeof t!=='string'){skipped++;continue}
+    const text=t.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,2000);
+    if(!text){skipped++;continue}
+    const lb=raw.l&&typeof raw.l==='object'?raw.l[k]:null;
+    items.push({key:k,text,lb:Array.isArray(lb)?lb.slice(0,3).map(x=>clean(x,60)):null});
+  }
+  if(!items.length)throw new Error('That deck has no mnemonics in it.');
+  return{name:clean(raw.n,40)||'Shared deck',at:+raw.t||0,items,skipped};
+}
+async function shareUpload(code){
+  const r=await fetch(SHARE_URL+'/decks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok||!j||!j.id)throw new Error((j&&j.error)||'The share server answered with error '+r.status+'.');
+  return j.id;
+}
+async function shareDownload(id){
+  const r=await fetch(SHARE_URL+'/decks/'+encodeURIComponent(id));
+  let j=null;try{j=await r.json()}catch(e){}
+  if(r.status===404)throw new Error('No deck was found under that short code. Check it, or it may have expired.');
+  if(!r.ok||!j||!j.code)throw new Error((j&&j.error)||'The share server answered with error '+r.status+'.');
+  return j.code;
+}
+const SHORT_RE=/^([A-Za-z0-9]{4})[-\s]?([A-Za-z0-9]{4})$/;
+async function mnReadInput(text){
+  text=String(text||'').trim();
+  if(!text)throw new Error('Paste a share link or code first.');
+  if(text[0]==='{'){let j;try{j=JSON.parse(text)}catch(e){throw new Error('That deck file is damaged.')}return mnValidate(j)}
+  const m=/(KP[01]\.[A-Za-z0-9_-]+)/.exec(text);
+  if(m)return mnValidate(await deckDecode(m[1]));
+  const s=SHORT_RE.exec(text.replace(/[`"'“”]/g,'').trim());
+  if(s){
+    if(!SHARE_URL)throw new Error('Short codes need the share server, which this site has not switched on yet. Use the long link or code instead.');
+    return mnValidate(await deckDecode(await shareDownload((s[1]+s[2]).toUpperCase())));
+  }
+  throw new Error('That does not look like a deck link or code.');
+}
+
+/* --- what you have written, and how it is listed --- */
+const MN_GROUPS=[['wk','Kanji'],['rad','Radicals'],['wv','Vocabulary'],['xk','Extra kanji'],['xv','Extra vocabulary'],['wo','Other WaniKani items']];
+function mnMine(){
+  const ks=new Set();for(const k in S.mnem)ks.add(canonKey(k));
+  const out=[];
+  for(const k of ks){
+    const text=mnGet(k);if(!text.trim())continue;
+    const lk=legacyKeyOf(k);
+    out.push({key:k,text,t:Math.max(S.mnemT[k]||0,lk?S.mnemT[lk]||0:0)});
+  }
+  out.sort((a,b)=>b.t-a.t);
+  return out;
+}
+function mnInfo(key,lb){
+  const c=key[0],rest=key.slice(1);
+  if(c==='n'){const k=NEW_BY.get(rest);return{g:'xk',ch:rest,m:k?k.m.slice(0,2).join(', '):(lb&&lb[1])||''}}
+  if(c==='k')return{g:'wk',ch:rest,m:kanjiGloss(rest)||(lb&&lb[1])||''};
+  if(c==='v'){const v=VW_BY.get(key);return{g:'xv',ch:rest,m:v?v.m:(lb&&lb[1])||''}}
+  if(c==='w'){
+    const it=S.D&&S.D.by?S.D.by.get(+rest):null;
+    if(it)return{g:it.t==='r'?'rad':it.t==='k'?'wk':'wv',ch:it.ch||(it.nm&&it.nm[0])||'#'+rest,m:(it.nm||[]).slice(0,2).join(', ')};
+    const ty=lb&&lb[2];
+    return{g:ty==='r'?'rad':ty==='v'?'wv':'wo',ch:(lb&&lb[0])||'#'+rest,m:(lb&&lb[1])||''};
+  }
+  return{g:'wo',ch:key,m:''};
+}
+const mnClip=(t,n)=>{t=String(t).replace(/\s+/g,' ');return t.length>n?t.slice(0,n-1)+'…':t};
+const mnByGroup=rows=>{const g={};for(const r of rows)(g[r.g]=g[r.g]||[]).push(r);return g};
+function mnQuickHtml(X){
+  const g=mnByGroup(X.rows);
+  const chips=MN_GROUPS.filter(x=>g[x[0]]).map(x=>{
+    const rs=g[x[0]].filter(r=>!r.same),all=rs.length>0&&rs.every(r=>X.sel.has(r.key));
+    return`<button type="button" class="chipbtn" data-act="mnGrp" data-g="${x[0]}" aria-pressed="${all}"${rs.length?'':' disabled'}>${x[1]} <span class="faint">${rs.length}</span></button>`}).join('');
+  return`<div class="mnquick"><div class="tools"><button type="button" class="btn sm" data-act="mnAll">Select all</button><button type="button" class="btn sm" data-act="mnNone">Deselect all</button>${X.mode==='import'?'<button type="button" class="btn sm" data-act="mnNew" title="Select only the ones where you have not written your own, so nothing of yours is replaced">Only where I have none</button>':''}<input type="search" class="field" id="mnQ" placeholder="Filter" aria-label="Filter the list" value="${esc(X.q||'')}" style="flex:1 1 120px;min-width:0"></div>
+    <div class="mnchips" role="group" aria-label="Select a whole type">${chips}</div></div>`;
+}
+function mnRowHtml(r,X){
+  const tag=X.mode==='import'?(r.same?'<span class="tag">Same as yours</span>':r.have?'<span class="tag freq">Replaces yours</span>':'<span class="tag jlpt">New</span>'):(r.src?`<span class="deckbadge" title="Imported from the deck “${esc(r.src.d)}”">${DECK_ICON}<span>${esc(r.src.d)}</span></span>`:'');
+  return`<label class="mnrow${r.same?' dis':''}"><input type="checkbox" data-mnk="${esc(r.key)}"${X.sel.has(r.key)?' checked':''}${r.same?' disabled':''}>
+    <span class="mnch jp${[...r.ch].length>2?' w':''}">${esc(r.ch)}</span>
+    <span class="mnmain"><span class="mnt"><b>${esc(r.m||'')}</b> ${tag}</span><span class="mntext">${esc(mnClip(r.text,X.mode==='import'?260:200))}</span>${r.mine?`<span class="mnmine"><b>Yours now:</b> ${esc(mnClip(r.mine,180))}</span>`:''}</span></label>`;
+}
+function mnRowsHtml(X){
+  const q=(X.q||'').trim().toLowerCase(),g=mnByGroup(X.rows.filter(r=>!q||r.ch.toLowerCase().includes(q)||(r.m||'').toLowerCase().includes(q)||r.text.toLowerCase().includes(q)));
+  const html=MN_GROUPS.filter(x=>g[x[0]]).map(x=>`<h5 class="lsub">${x[1]} · ${g[x[0]].length}</h5>${g[x[0]].map(r=>mnRowHtml(r,X)).join('')}`).join('');
+  return html||'<p class="muted" style="padding:10px 2px">Nothing matches.</p>';
+}
+function mnCountText(X){
+  const n=X.sel.size;if(!n)return X.mode==='import'?'Nothing selected, so nothing will change':'Nothing selected yet';
+  let t=n+' selected';
+  if(X.mode==='import'){const o=X.rows.filter(r=>X.sel.has(r.key)&&r.have&&!r.same).length;if(o)t+=` · ${o} will replace your own (kept under Previous mnemonics)`}
+  return t;
+}
+function mnSyncSel(){
+  const X=S.mnx;if(!X)return;
+  document.querySelectorAll('#modal [data-mnk]').forEach(c=>{c.checked=X.sel.has(c.dataset.mnk)});
+  const g=mnByGroup(X.rows);
+  document.querySelectorAll('#modal [data-act="mnGrp"]').forEach(b=>{const rs=(g[b.dataset.g]||[]).filter(r=>!r.same);b.setAttribute('aria-pressed',rs.length>0&&rs.every(r=>X.sel.has(r.key))?'true':'false')});
+  const c=$('#mnCount');if(c)c.textContent=mnCountText(X);
+  const go=$('#mnGo');if(go)go.disabled=!X.sel.size;
+}
+
+/* --- sharing: choose, make a code --- */
+function mnOpenShare(){
+  const m=$('#modal'),mine=mnMine();
+  if(!mine.length){
+    m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Share mnemonics"><h3>Share my mnemonics</h3><p class="muted" style="margin-top:10px">You have not written any mnemonics yet. Write one in any kanji, radical or vocabulary sheet and it shows up here, ready to share. Empty ones never appear.</p>
+      <div class="tools" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-act="mnImport">Import a deck instead</button><button class="btn primary" data-act="closeModal">Close</button></div></div>`;
+    m.hidden=false;return;
+  }
+  const rows=mine.map(x=>{const inf=mnInfo(x.key);return{key:x.key,g:inf.g,ch:inf.ch,m:inf.m,text:x.text,src:mnSrc(x.key)}});
+  S.mnx={mode:'export',rows,sel:new Set(),q:'',result:null};
+  mnRenderShare();
+}
+function mnRenderShare(){
+  const X=S.mnx,m=$('#modal');
+  m.innerHTML=`<div class="sheet wide mnshare" role="dialog" aria-modal="true" aria-label="Share mnemonics"><h3>Share my mnemonics</h3>
+    <p class="muted" style="margin-top:6px">These are the mnemonics you wrote or changed yourself. Pick the ones to put in a deck. Other people can load the deck and choose which of your mnemonics to use. Nothing is shared until you make a code.</p>
+    <label class="flabel" for="mnDeckName" style="margin-top:12px">Deck name <span class="faint">(shown to the people who load it)</span></label>
+    <input class="field wide" id="mnDeckName" maxlength="40" value="${esc(X.name||'My mnemonics')}" autocomplete="off">
+    ${mnQuickHtml(X)}
+    <div id="mnList">${mnRowsHtml(X)}</div>
+    <div class="mnbar"><span id="mnCount" class="muted">${esc(mnCountText(X))}</span><span class="tools"><button class="btn" data-act="mnImport">Import instead</button><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="mnGo" data-act="mnMake"${X.sel.size?'':' disabled'}>Make a share code</button></span></div></div>`;
+  m.hidden=false;
+}
+function mnBuildDeck(name,keys){
+  const mine=new Map(mnMine().map(x=>[x.key,x])),items={},labels={};
+  for(const k of keys){
+    const x=mine.get(k);if(!x)continue;items[k]=x.text;
+    if(k[0]==='w'){const inf=mnInfo(k);labels[k]=[inf.ch,inf.m,inf.g==='rad'?'r':inf.g==='wv'?'v':'']}
+  }
+  const d={v:1,n:name,t:nowS(),i:items};
+  if(Object.keys(labels).length)d.l=labels;
+  return d;
+}
+async function mnMake(){
+  const X=S.mnx;if(!X||X.mode!=='export')return;
+  const keys=X.rows.filter(r=>X.sel.has(r.key)).map(r=>r.key);if(!keys.length)return;
+  const nameEl=$('#mnDeckName');
+  X.name=((nameEl&&nameEl.value)||'').replace(/[\u0000-\u001f<>\[\]]/g,' ').replace(/\s+/g,' ').trim().slice(0,40)||'My mnemonics';
+  const deck=mnBuildDeck(X.name,keys);
+  const go=$('#mnGo');if(go){go.disabled=true;go.textContent='Making…'}
+  let code;
+  try{code=await deckEncode(deck)}catch(e){toast('Could not make the code.');if(go){go.disabled=false;go.textContent='Make a share code'}return}
+  X.result={name:X.name,count:Object.keys(deck.i).length,code,deck,short:'',err:'',pending:!!SHARE_URL};
+  mnRenderResult();
+  if(SHARE_URL){
+    try{const id=await shareUpload(code);X.result.short=id.slice(0,4)+'-'+id.slice(4)}catch(e){X.result.err=e&&e.message||'The share server could not be reached.'}
+    X.result.pending=false;
+    if(S.mnx===X&&X.result)mnRenderResult();
+  }
+}
+const mnLinkOf=code=>location.href.split('#')[0]+'#deck='+code;
+function mnRenderResult(){
+  const X=S.mnx,R=X&&X.result,m=$('#modal');if(!R)return;
+  const link=mnLinkOf(R.code),nm=R.name.replace(/[\[\]()]/g,''),n=R.count+' mnemonic'+(R.count===1?'':'s');
+  const md=(R.short?`KanjiPlus mnemonic deck “${nm}” (${n}). Short code: ${R.short}\n`:'')+`[KanjiPlus deck: ${nm} (${n})](${link})`;
+  m.innerHTML=`<div class="sheet wide mnshare" role="dialog" aria-modal="true" aria-label="Your deck is ready"><h3>“${esc(R.name)}” is ready</h3>
+    <p class="muted" style="margin-top:6px">${esc(n)} in this deck. Post the link or the code on the forum. Whoever opens it can choose which ones to take.</p>
+    ${SHARE_URL?(R.short?`<div class="mnbox2"><div class="flabel">Short code</div><div class="mncode">${esc(R.short)}</div><div class="tools" style="margin-top:6px"><button class="btn sm" data-act="mnCopy" data-w="short">Copy short code</button></div><p class="hint">Type it in Settings, Import. It is kept for about a year.</p></div>`
+      :R.pending?'<p class="hint">Getting a short code…</p>':`<p class="hint">${esc(R.err||'No short code this time.')} The link below still works.</p>`):''}
+    <div class="mnbox2"><label class="flabel" for="mnLink">Link <span class="faint">(opens KanjiPlus and loads the deck)</span></label><input class="field wide mnro" readonly id="mnLink" value="${esc(link)}"><div class="tools" style="margin-top:6px"><button class="btn sm" data-act="mnCopy" data-w="link">Copy link</button></div></div>
+    <div class="mnbox2"><label class="flabel" for="mnMd">For a forum post <span class="faint">(the link sits behind a short title, so the post stays tidy)</span></label><textarea class="field wide mnro" readonly rows="${R.short?3:2}" id="mnMd">${esc(md)}</textarea><div class="tools" style="margin-top:6px"><button class="btn sm" data-act="mnCopy" data-w="md">Copy for the forum</button></div></div>
+    <details style="margin-top:10px"><summary>The code on its own, or a file</summary><textarea class="field wide mnro" readonly rows="3" id="mnCode" style="margin-top:8px">${esc(R.code)}</textarea><div class="tools" style="margin-top:6px"><button class="btn sm" data-act="mnCopy" data-w="code">Copy code</button><button class="btn sm" data-act="mnFile">Download as a file</button></div></details>
+    <p class="hint" style="margin-top:12px">Anyone who has the link or code can read these mnemonics, so only share what you are happy to make public.</p>
+    <div class="tools" style="margin-top:14px;justify-content:space-between"><button class="btn" data-act="mnBack">Back to the list</button><button class="btn primary" data-act="closeModal">Done</button></div></div>`;
+  m.hidden=false;
+}
+async function mnCopy(text){
+  try{await navigator.clipboard.writeText(text);toast('Copied.');return}catch(e){}
+  try{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;left:-9999px';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Copied.')}catch(e){toast('Select the text and copy it yourself.')}
+}
+function mnDownload(){
+  const R=S.mnx&&S.mnx.result;if(!R)return;
+  const blob=new Blob([JSON.stringify(R.deck)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='kanjiplus-deck-'+(R.name.replace(/[^\w\u3040-\u9fff]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase()||'mnemonics')+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+/* --- importing: read a deck, choose what to take --- */
+function mnOpenImport(code){
+  const m=$('#modal');
+  S.mnx=null;
+  m.innerHTML=`<div class="sheet wide" role="dialog" aria-modal="true" aria-label="Import mnemonics"><h3>Import shared mnemonics</h3>
+    <p class="muted" style="margin-top:6px">Paste a deck link or code from the forum, or open a deck file. You choose which mnemonics to take, and nothing of yours changes until you press Import.</p>
+    <label class="flabel" for="mnIn" style="margin-top:12px">Deck link or code</label>
+    <textarea class="field wide mnro" id="mnIn" rows="3" placeholder="Paste a link, a code that starts with KP1., or a short code" spellcheck="false" autocomplete="off"></textarea>
+    <div class="tools" style="margin-top:10px"><button class="btn primary" data-act="mnLoad">Load the deck</button><label class="btn" style="cursor:pointer">Open a deck file<input type="file" id="mnFile" accept=".json,application/json" hidden></label><button class="btn" data-act="closeModal">Cancel</button></div>
+    <p class="bad" id="mnErr" role="alert" style="margin-top:10px"></p></div>`;
+  m.hidden=false;
+  const i=$('#mnIn');
+  if(code){i.value=code;mnLoad()}else if(i)i.focus();
+}
+async function mnLoad(text){
+  const err=$('#mnErr'),inp=$('#mnIn');if(err)err.textContent='';
+  try{
+    const deck=await mnReadInput(text!=null?text:(inp?inp.value:''));
+    const rows=deck.items.map(it=>{
+      const inf=mnInfo(it.key,it.lb),cur=mnGet(it.key),same=!!cur.trim()&&cur.trim()===it.text;
+      return{key:it.key,g:inf.g,ch:inf.ch,m:inf.m,text:it.text,mine:cur.trim()&&!same?cur:'',have:!!cur.trim(),same};
+    });
+    S.mnx={mode:'import',deck,rows,sel:new Set(),q:''};
+    mnRenderImport();
+  }catch(e){if(err)err.textContent=e&&e.message||'Could not read that deck.'}
+}
+function mnRenderImport(){
+  const X=S.mnx,D=X.deck,m=$('#modal'),nNew=X.rows.filter(r=>!r.have).length,nRep=X.rows.filter(r=>r.have&&!r.same).length,nSame=X.rows.filter(r=>r.same).length;
+  m.innerHTML=`<div class="sheet wide mnshare" role="dialog" aria-modal="true" aria-label="Import mnemonics"><h3>${DECK_ICON} ${esc(D.name)}</h3>
+    <p class="muted" style="margin-top:6px">${X.rows.length} mnemonic${X.rows.length===1?'':'s'} in this deck: ${nNew} new to you, ${nRep} that would replace yours${nSame?', '+nSame+' the same as yours':''}.${D.skipped?' '+D.skipped+' entr'+(D.skipped===1?'y was':'ies were')+' skipped because they were not valid.':''} Pick the ones to take. Anything you replace is kept under Previous mnemonics.</p>
+    ${mnQuickHtml(X)}
+    <div id="mnList">${mnRowsHtml(X)}</div>
+    <div class="mnbar"><span id="mnCount" class="muted">${esc(mnCountText(X))}</span><span class="tools"><button class="btn" data-act="mnImport">Load another</button><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="mnGo" data-act="mnApply"${X.sel.size?'':' disabled'}>Import selected</button></span></div></div>`;
+  m.hidden=false;
+}
+function mnApply(){
+  const X=S.mnx;if(!X||X.mode!=='import')return;
+  let n=0,rep=0;
+  for(const r of X.rows){
+    if(!X.sel.has(r.key)||r.same)continue;
+    const had=mnGet(r.key).trim();
+    mnReplace(r.key,r.text,X.deck.name);n++;if(had)rep++;
+  }
+  const name=X.deck.name;
+  S.mnx=null;closeModal();render();
+  toast(n?`Imported ${n} mnemonic${n===1?'':'s'} from “${name}”.${rep?' '+rep+' of yours '+(rep===1?'was':'were')+' replaced and '+(rep===1?'is':'are')+' kept under Previous mnemonics.':''}`:'Nothing was selected.');
+}
+
+/* --- events --- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const d=el.dataset,X=S.mnx;
+  switch(d.act){
+    case'mnHist':{const b=el.closest('.mnbox');if(b)mnToggleHist(b);break}
+    case'mnRestore':{if(mnRestore(d.key,+d.i)){refreshMn(d.key,true);toast('Restored. What was there before is in the list now.')}break}
+    case'mnShare':mnOpenShare();break;
+    case'mnImport':mnOpenImport();break;
+    case'mnAll':if(X){for(const r of X.rows)if(!r.same)X.sel.add(r.key);mnSyncSel()}break;
+    case'mnNone':if(X){X.sel.clear();mnSyncSel()}break;
+    case'mnNew':if(X){X.sel.clear();for(const r of X.rows)if(!r.have)X.sel.add(r.key);mnSyncSel()}break;
+    case'mnGrp':if(X){const rs=X.rows.filter(r=>r.g===d.g&&!r.same),all=rs.length&&rs.every(r=>X.sel.has(r.key));for(const r of rs)all?X.sel.delete(r.key):X.sel.add(r.key);mnSyncSel()}break;
+    case'mnMake':mnMake();break;
+    case'mnBack':if(X&&X.mode==='export'){X.result=null;mnRenderShare()}break;
+    case'mnLoad':mnLoad();break;
+    case'mnApply':mnApply();break;
+    case'mnFile':mnDownload();break;
+    case'mnCopy':{const R=X&&X.result;if(!R)break;const v={short:R.short,link:mnLinkOf(R.code),md:($('#mnMd')||{}).value||'',code:R.code}[d.w];if(v)mnCopy(v);break}
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.mnk!==undefined&&S.mnx){t.checked?S.mnx.sel.add(t.dataset.mnk):S.mnx.sel.delete(t.dataset.mnk);mnSyncSel();return}
+  if(t.id==='mnFile'&&t.files&&t.files[0]){
+    const f=t.files[0],err=$('#mnErr');if(err)err.textContent='';
+    if(f.size>MN_MAX){if(err)err.textContent='That file is too large to be a deck.';return}
+    const r=new FileReader();r.onload=()=>mnLoad(String(r.result));r.onerror=()=>{if(err)err.textContent='Could not read that file.'};r.readAsText(f);
+    t.value='';
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='mnQ'&&S.mnx){S.mnx.q=e.target.value;const l=$('#mnList');if(l)l.innerHTML=mnRowsHtml(S.mnx)}
+});
 
 /* ---------- lessons ---------- */
 const jishoLinks=ch=>`<a href="https://jisho.org/search/${encodeURIComponent(ch)}%20%23kanji" target="_blank" rel="noopener">Stroke order on Jisho</a> · <a href="https://jisho.org/search/*${encodeURIComponent(ch)}*" target="_blank" rel="noopener">Example words on Jisho</a>`;
@@ -1950,7 +2372,7 @@ function openItem(id){
     ${it.ch?'':`<p class="hint" style="margin:10px 0 0">${symDrawn(it)?'WaniKani draws this radical as a picture, because it has no character of its own. KanjiPlus redraws it here from the kanji it appears in.':it.img?'This radical has no text symbol, so WaniKani gives it a picture, but its picture server did not let this page show it.':''}</p>`}
     <dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
     <div id="wkmn" data-id="${it.id}" style="margin-top:12px">${wkMnBox(it)}</div>
-    ${it.ch?`<div style="margin-top:14px">${personalHtml('w'+it.id,false)}</div>`:''}
+    <div style="margin-top:14px">${personalHtml('w'+it.id,false)}</div>
     <div class="tools" style="margin-top:16px;justify-content:space-between"><span>${link?`<a href="${link}" target="_blank" rel="noopener">View on WaniKani</a>`:''}</span><span style="display:flex;gap:8px">${it.ch&&it.srs>=1?`<button class="btn" data-act="practiceOne" data-id="${it.id}">Practice this</button>`:''}<button class="btn primary" data-act="closeModal">Close</button></span></div></div>`;
   m.hidden=false;
   ensureWkMn(it);
@@ -2164,7 +2586,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;
   const d=el.dataset,a=d.act;
   switch(a){
-    case'useMn':{const t=builtinMn(d.key);if(t){S.mnem[d.key]=t;S.mnemT[d.key]=nowS();persistLater('mnem',()=>S.mnem);persistLater('mnemT',()=>S.mnemT);refreshPers(d.key)}break}
+    case'useMn':{const t=builtinMn(d.key);if(t){mnReplace(d.key,t);refreshPers(d.key)}break}
     case'vsub':S.vtab=d.v;S.lesson=null;render();break;
     case'vopen':openVocab(d.key);break;
     case'vmore':S.vlimit+=60;$('#vlist').innerHTML=vListHtml();break;
@@ -3009,8 +3431,8 @@ function openKanji(ch){
   }
   const tags=wk?`<span class="tag wk">WaniKani level ${it?it.lv:d[0]}</span>${listTags(AKM.get(ch))}`:tagsHtml(k);
   const mn=wk
-    ?(it?`<div id="wkmn" data-id="${it.id}">${wkMnBox(it)}</div><div style="margin-top:14px">${personalHtml('w'+it.id,false)}</div>`
-        :`<p class="hint">Connect WaniKani in Settings to see WaniKani's own mnemonic and write your own. Until then it is <a href="${WK_SITE}kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener">on its WaniKani page</a>.</p>`)
+    ?(it?`<div id="wkmn" data-id="${it.id}">${wkMnBox(it)}</div>`
+        :`<p class="hint">Connect WaniKani in Settings to see WaniKani's own mnemonic here. Until then it is <a href="${WK_SITE}kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener">on its WaniKani page</a>.</p>`)+`<div style="margin-top:14px">${personalHtml('k'+ch,false,it?'w'+it.id:null)}</div>`
     :`<div style="margin-top:14px">${personalHtml('n'+ch,true)}</div>`;
   const stroke=wk?strokeOrderHtml(ch):`<h4 class="subhead">Stroke order</h4><p class="hint">${k.st?k.st+' strokes. ':''}No diagram is stored for this kanji. ${jishoLinks(ch)}</p>`;
   const links=wk?`<a href="${WK_SITE}kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener">View on WaniKani</a> · ${jishoLinks(ch)}`:jishoLinks(ch);
@@ -3131,6 +3553,7 @@ function viewLibrary(){
     <div class="optrow"><span class="muted">Show</span>${seg('lsrc',S.cfg.lsrc,[['all','Everything'],['wk','WaniKani'],['kp','KanjiPlus']],'Show')}${seg('lstat',S.cfg.lstat,[['all','Any stage'],['new','Not started'],['learning','Apprentice'],['known','Guru and up']],'Stage')}</div>
     <div class="optrow"><span class="muted">Also list</span><div class="seg" role="group" aria-label="Also list radicals and vocabulary">${[[false,'Kanji only'],[true,'Radicals and vocabulary']].map(o=>`<button data-act="lvr" data-v="${o[0]}" aria-pressed="${!!S.cfg.lvr===o[0]}"${vrDis?' disabled':''}>${o[1]}</button>`).join('')}</div>
       ${vrDis?`<span class="faint">${!conn?'Connect WaniKani to list radicals and vocabulary.':'Only when organised by WaniKani level, because radicals and vocabulary are not in the JLPT, Joyo or frequency lists.'}</span>`:''}</div>
+    <div class="optrow"><span class="muted">Mnemonics</span><button class="btn sm" data-act="mnShare">Share my mnemonics</button><button class="btn sm" data-act="mnImport">Import a deck</button></div>
     <div class="optrow"><input type="search" class="field" id="lq" placeholder="Search kanji, meaning or reading" value="${esc(S.lq||'')}" aria-label="Search the library" style="flex:1 1 220px"></div>
   </section>
   <div id="liblist">${(S._libStamp=libStamp(),libListHtml())}</div>`;
@@ -3302,11 +3725,17 @@ document.addEventListener('input',e=>{
 
 /* ---------- optional cross-device sync (needs the sync server URL set at the top of the page) ---------- */
 const SYNC_URL=String(window.KANJI_SYNC_URL||'').replace(/\/+$/,'');
-const SYNCED=new Set(['srs','mnem','mnemT','syn','synT','prac']);
+const SYNCED=new Set(['srs','mnem','mnemT','syn','synT','prac','mnemS','mnemH']);
 const sync={busy:false,again:false,last:0,err:'',timer:null};
 const syncHost=()=>{try{return new URL(SYNC_URL).host}catch(e){return SYNC_URL}};
 const syncActive=()=>!!SYNC_URL&&!LS.get('syncoff')&&S.token.trim().length>0&&S.user!=='_guest';
-const localDoc=()=>({srs:S.srs,mnem:S.mnem,mnemT:S.mnemT,syn:S.syn,synT:S.synT,prac:S.prac});
+/* deck badges and previous mnemonics are only sent when there are some, and not at all if the sync server ever refuses them */
+const localDoc=()=>{
+  const d={srs:S.srs,mnem:S.mnem,mnemT:S.mnemT,syn:S.syn,synT:S.synT,prac:S.prac};
+  if(!LS.get('synclite')){if(Object.keys(S.mnemS).length)d.mnemS=S.mnemS;if(Object.keys(S.mnemH).length)d.mnemH=S.mnemH}
+  return d;
+};
+const syncCore=o=>{const c=Object.assign({},o);delete c.mnemS;delete c.mnemH;return c};
 const stable=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
 
 /* Merge two copies of the study data. Per item the newer edit wins, so edits on different devices combine. */
@@ -3330,6 +3759,22 @@ function mergeDocs(a,b){
   for(const k of keys(a.prac,b.prac)){
     const x=(a.prac||{})[k],y=(b.prac||{})[k];
     out.prac[k]=!x?y:!y?x:((x[2]||0)>=(y[2]||0)?x:y);
+  }
+  /* deck badges follow whichever copy of the mnemonic won; previous versions from both copies are combined */
+  if(a.mnemS||b.mnemS){
+    out.mnemS={};
+    for(const k of keys(a.mnem,b.mnem)){
+      const tx=(a.mnemT||{})[k]||0,ty=(b.mnemT||{})[k]||0,hx=!!a.mnem&&k in a.mnem,hy=!!b.mnem&&k in b.mnem;
+      const src=(hx&&(!hy||tx>=ty)?a.mnemS:b.mnemS)||{};
+      if(src[k])out.mnemS[k]=src[k];
+    }
+  }
+  if(a.mnemH||b.mnemH){
+    out.mnemH={};
+    for(const k of keys(a.mnemH,b.mnemH)){
+      const seen=new Set(),all=[...((a.mnemH||{})[k]||[]),...((b.mnemH||{})[k]||[])].filter(e=>{const id=e.t+'|'+e.x;if(seen.has(id))return false;seen.add(id);return true}).sort((u,v)=>v.t-u.t).slice(0,12);
+      if(all.length)out.mnemH[k]=all;
+    }
   }
   return out;
 }
@@ -3357,14 +3802,16 @@ async function syncNow(){
       const remote=g.json&&g.json.data?g.json:null;
       const local=localDoc();
       const merged=remote?mergeDocs(local,remote.data):local;
+      if(LS.get('synclite')){delete merged.mnemS;delete merged.mnemH}
       if(stable(merged)!==stable(local)){
-        for(const k of SYNCED){S[k]=merged[k];LS.set(ukey(k),S[k])}
+        for(const k of SYNCED){if(merged[k]===undefined)continue;S[k]=merged[k];LS.set(ukey(k),S[k])}
         changed=true;
       }
-      if(remote&&stable(merged)===stable(remote.data))break;
-      if(!remote&&[...SYNCED].every(k=>!Object.keys(local[k]).length))break;
+      if(remote&&stable(syncCore(merged))===stable(syncCore(remote.data)))break;
+      if(!remote&&[...SYNCED].every(k=>!Object.keys(local[k]||{}).length))break;
       const p=await syncFetch('PUT',{baseRev:remote?remote.rev:0,data:merged});
       if(p.status===409)continue;
+      if([400,413,422].includes(p.status)&&!LS.get('synclite')){LS.set('synclite',true);continue}
       if(p.status!==200)throw new Error('Sync server answered with error '+p.status+'.');
       break;
     }
@@ -3437,7 +3884,7 @@ function renderQuiz(){
     else if(it.extra&&it.on)info='Accepted: on\'yomi or kun\'yomi';
     else info='Readings: '+esc([...readingSet(it.readings)].slice(0,6).join('、'));
     const syn=(q.k==='meaning'&&!last.r&&last.shown.trim())?`<div><button class="btn sm" data-act="addSyn" style="margin-top:8px">My answer was right: accept “${esc(last.shown.trim())}”</button></div>`:'';
-    const note=it.extra||!last.r||S.mnem[it.key];
+    const note=it.extra||!last.r||mnGet(it.key);
     fb=`<div class="qfb"><b class="${last.r?'okt':'bad'}">${verdict}</b><div class="muted" style="margin-top:4px">${info}</div>${it.t==='k'&&it.ch?`<div style="margin-top:6px">${readCompactHtml(it.ch,8)}</div>`:''}${last.r?'':'<div class="faint" style="margin-top:4px">You will see this one again shortly.</div>'}${syn}${note?`<div style="margin-top:10px">${mnemHtml(it.key,!!it.extra,2)}</div>`:''}</div>`;
   }
   const hint=q.k==='reading'&&it.on?` <span class="faint">on'yomi or kun'yomi</span>`:'';
@@ -3493,7 +3940,7 @@ function switchUser(name){
       if(LS.get(u)==null&&LS.get(g)!=null){LS.set(u,LS.get(g));LS.del(g)}
     }
   }
-  S.srs=LS.get(ukey('srs'))||{};S.mnem=LS.get(ukey('mnem'))||{};S.mnemT=LS.get(ukey('mnemT'))||{};
+  S.srs=LS.get(ukey('srs'))||{};S.mnem=LS.get(ukey('mnem'))||{};S.mnemT=LS.get(ukey('mnemT'))||{};S.mnemS=LS.get(ukey('mnemS'))||{};S.mnemH=LS.get(ukey('mnemH'))||{};
   S.syn=LS.get(ukey('syn'))||{};S.synT=LS.get(ukey('synT'))||{};S.prac=LS.get(ukey('prac'))||{};
   const c=LS.get(ukey('cfg'))||{};
   S.cfg=Object.assign(defaultCfg(),c);S.cfg.src=Object.assign({joyo:true,freq:true,jlpt:true},c.src||{});S.cfg.vlv=Object.assign(defaultCfg().vlv,c.vlv||{});
@@ -3555,7 +4002,10 @@ function goSoft(h,push){
   app.classList.add('busy');scrollTo(0,0);
   requestAnimationFrame(()=>setTimeout(()=>{if(tok!==_navTok)return;app.classList.remove('busy');render();scrollTo(0,0)},0));
 }
-const routeSoft=()=>{let h='';try{h=location.hash.replace('#','')}catch(e){}goSoft(h,false)};
+const routeSoft=()=>{
+  let h='';try{h=location.hash.replace('#','')}catch(e){}
+  if(/^deck=KP[01]\./.test(h)){const c=h.slice(5);try{history.replaceState(null,'',location.pathname+location.search+'#'+(ROUTES.includes(S.route)?S.route:'dashboard'))}catch(e){}mnOpenImport(c);return}
+  goSoft(h,false)};
 addEventListener('hashchange',routeSoft);
 addEventListener('popstate',routeSoft);
 document.addEventListener('click',e=>{
@@ -3572,7 +4022,11 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- events ---------- */
-function refreshPers(key){const p=$('#pers');if(p)p.innerHTML=mnemHtml(key,key[0]==='n',3)+`<div style="margin-top:12px">${synHtml(key)}</div>`}
+function refreshPers(key){
+  const p=$('#pers');
+  if(p){const sk=p.dataset.skey;p.innerHTML=mnemHtml(key,key[0]==='n',3)+(sk?`<div style="margin-top:12px">${synHtml(sk)}</div>`:'')}
+  else refreshMn(key);
+}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(!el){if(e.target.id==='modal')closeModal();return}
@@ -3641,7 +4095,7 @@ document.addEventListener('click',e=>{
     case'useSample':S.D=parseSnapshot(makeSample());S.source='sample';S.importedAt=null;render();break;
     case'exportBackup':{
       flushAll();
-      const data={kanjiPlus:1,user:S.user,exported:nowS(),srs:S.srs,mnem:S.mnem,mnemT:S.mnemT,syn:S.syn,synT:S.synT,prac:S.prac,cfg:S.cfg};
+      const data={kanjiPlus:1,user:S.user,exported:nowS(),srs:S.srs,mnem:S.mnem,mnemT:S.mnemT,mnemS:S.mnemS,mnemH:S.mnemH,syn:S.syn,synT:S.synT,prac:S.prac,cfg:S.cfg};
       const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob);
       const link=document.createElement('a');link.href=url;link.download='kanjiplus-backup-'+(S.user==='_guest'?'guest':S.user)+'.json';
       document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);break}
@@ -3650,7 +4104,7 @@ document.addEventListener('click',e=>{
       S.armed=false;Object.keys(pending).forEach(k=>{delete pending[k];clearTimeout(timers[k])});
       const wasSyncing=syncActive();
       for(const dd of [...DOCS,'snap'])LS.del(ukey(dd));
-      S.srs={};S.mnem={};S.mnemT={};S.syn={};S.synT={};S.prac={};S.cfg=defaultCfg();S.D=null;S.raw=null;S.source='none';S.importedAt=null;
+      S.srs={};S.mnem={};S.mnemT={};S.mnemS={};S.mnemH={};S.syn={};S.synT={};S.prac={};S.cfg=defaultCfg();S.D=null;S.raw=null;S.source='none';S.importedAt=null;
       if(wasSyncing)syncDeleteRemote();
       toast(wasSyncing?'Saved data deleted here and on the sync server.':'Saved data deleted.');render();break}
   }
@@ -3661,8 +4115,9 @@ document.addEventListener('input',e=>{
   else if(t.id==='xq'){S.xq=t.value;S.xlimit=90;clearTimeout(S._xq);S._xq=setTimeout(softRefreshList,120)}
   else if(t.dataset&&t.dataset.mn!==undefined){
     /* an emptied note is kept as an empty string with a timestamp, so the deletion also reaches other devices */
-    const k=t.dataset.mn;S.mnem[k]=t.value.trim()?t.value:'';S.mnemT[k]=nowS();
+    const k=canonKey(t.dataset.mn);S.mnem[k]=t.value.trim()?t.value:'';S.mnemT[k]=nowS();
     persistLater('mnem',()=>S.mnem);persistLater('mnemT',()=>S.mnemT);
+    const bx=t.closest('.mnbox'),bd=bx&&bx.querySelector('.deckbadge');if(bd&&!mnSrc(k))bd.remove();
   }
 });
 document.addEventListener('change',e=>{
@@ -3679,9 +4134,11 @@ document.addEventListener('change',e=>{
       const t=nowS();
       for(const ch in j.srs||{})S.srs[ch]=Object.assign({},j.srs[ch],{u:t});
       for(const k in j.mnem||{}){S.mnem[k]=j.mnem[k];S.mnemT[k]=t}
+      for(const k in j.mnemS||{})S.mnemS[k]=j.mnemS[k];
+      for(const k in j.mnemH||{}){const a=S.mnemH[k]||(S.mnemH[k]=[]);for(const e of j.mnemH[k])if(!a.some(x=>x.x===e.x))a.push(e);a.sort((x,y)=>y.t-x.t);a.length=Math.min(a.length,12)}
       for(const k in j.syn||{}){const a=S.syn[k]||(S.syn[k]=[]);let add=false;for(const v of j.syn[k])if(!a.includes(v)){a.push(v);add=true}if(add)S.synT[k]=t}
       Object.assign(S.prac,j.prac||{});
-      for(const n of ['srs','mnem','mnemT','syn','synT','prac'])persistLater(n,()=>S[n]);flushAll();
+      for(const n of ['srs','mnem','mnemT','mnemS','mnemH','syn','synT','prac'])persistLater(n,()=>S[n]);flushAll();
       toast('Backup restored.');render();
     }catch(err){toast('That file is not a KanjiPlus backup.')}
   };
@@ -3712,7 +4169,10 @@ function boot(){
   switchUser(LS.get('last')||'_guest');
   const snap=LS.get(ukey('snap'));
   if(snap){try{S.D=parseSnapshot(snap);S.raw=snap;S.source='import';S.importedAt=snap.generated}catch(e){S.D=null}}
+  const dm=/^#deck=(KP[01]\.[A-Za-z0-9_-]+)$/.exec(location.hash||'');
+  if(dm){S._pendingDeck=dm[1];try{history.replaceState(null,'',location.pathname+location.search+'#settings')}catch(e){}}
   S.loading=false;route();
+  if(S._pendingDeck){const c=S._pendingDeck;S._pendingDeck=null;setTimeout(()=>mnOpenImport(c),0)}
   document.body.classList.add('ready');
   if(S.token.trim()&&(!S.D||S.source!=='import'||nowS()-(S.importedAt||0)>30*60))refreshLive(false);
   else{syncNow();ensureRadicalImages()}
