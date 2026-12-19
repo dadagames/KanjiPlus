@@ -772,6 +772,23 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 .gsum{margin-top:12px;color:var(--ink2);font-size:14px}
 .gwork{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink2);max-width:70ch}
 /* ==/FEAT:p3css== */
+/* ==FEAT:p4css== */
+.mytxt .mtlist{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.mtrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card2)}
+.mtopen{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:0;text-align:left;background:none;border:0;padding:2px;cursor:pointer;color:var(--ink);font:inherit}
+.mtopen:hover .mttitle{text-decoration:underline}
+.mttitle{font-family:var(--jp);font-size:19px;line-height:2;font-weight:700;overflow-wrap:anywhere}
+.mttitle ruby rt{font-size:.5em;font-weight:400;color:var(--ink2)}
+.mtask{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger:hover{background:var(--bad);color:#fff}
+.mtdet summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--ink)}
+.mtform{margin-top:6px}
+.mtform textarea{font-size:16px;min-height:140px}
+.mtform input.field{font-size:16px}
+.mterr{color:var(--bad)}
+.stlv.lmy{background:var(--ink2)}
+/* ==/FEAT:p4css== */
 </style>
 </head>
 <body>
@@ -1143,7 +1160,7 @@ const LS={
   set(k,v){try{localStorage.setItem(LS_NEW+k,JSON.stringify(v));try{localStorage.removeItem(LS_OLD+k)}catch(e){}return true}catch(e){return false}},
   del(k){try{localStorage.removeItem(LS_NEW+k);localStorage.removeItem(LS_OLD+k)}catch(e){}}
 };
-const DOCS=['srs','mnem','mnemT','mnemS','mnemH','syn','synT','prac','cfg'];
+const DOCS=['srs','mnem','mnemT','mnemS','mnemH','syn','synT','prac','cfg','texts'];
 const ukey=n=>'u:'+S.user+':'+n;
 const timers={},pending={};
 function persistLater(name,getter){
@@ -1811,6 +1828,7 @@ function viewWelcome(){
     ['Extra Kanji',free,'WaniKani teaches about 2,000 kanji. This section teaches the common ones it leaves out, from the joyo, newspaper-frequency and JLPT lists, with lessons, reviews, built-in mnemonics and room for your own. Each kanji shows its parts under WaniKani\'s radical names, and every on\'yomi has one fixed sound-alike hint (こう is always Koichi), so the stories feel like WaniKani\'s. It has its own review schedule and never touches WaniKani.'],
     ['Extra vocabulary',free,'Under the Extra tab, next to Extra Kanji: JLPT words WaniKani does not teach, offered first from kanji you already know, each with a memory hook, with its own lessons and reviews.'],
     ['Reading',free,'Long stories at every JLPT level, or short sentences chosen to fit the kanji you know. Hover a word (or tap it) to see how it is read, and use the small 文A translate button after a sentence for the English. Kanji you have not learned yet always show their reading; known kanji show it blurred until you hover. It gets sharper once you connect, because it can then see which kanji you know.'],
+    ['Your own texts',free,'Paste any Japanese text on the Reading page and KanjiPlus adds the readings above the kanji, the meaning of every word and notes on the particles and verb endings. The text opens like a story, with the same word cards, grammar panel and readings that fade as you learn the words. It is analysed on your device and saved there; nothing is sent anywhere.'],
     ['Writing',free,'Learn to write the kanji WaniKani teaches, level by level. You trace each stroke, then write it from numbered start points with less help each round, then from memory. Later it comes back as reviews with WaniKani-like timings. It is a separate system from WaniKani. The Library tab lists every kanji by level with its writing stage and next review, and forecasts when the next level can open.'],
     ['Reviews',free,'One page for everything you review beyond WaniKani: Extra Kanji, Extra Vocab, Writing and the words you save while reading. Tick the sections you want and review them in one session. It also finds words that sit in two places so you can remove the extra copy, and it exports your saved words for Anki.'],
     ['Goals and streaks',free,'Pick what you want to practise, such as Extra Kanji, Extra Vocab, Writing, saved words or stories, and how much per day. KanjiPlus counts it for you and keeps a streak for every goal and one for all of them together.'],
@@ -1882,6 +1900,11 @@ function viewHelp(){
       <li><b>Short sentences.</b> Switch Read from Stories to Short sentences to make a text from example sentences that fit your kanji, or a JLPT level. Pick Short, Medium or Long and press Make a new text. Nothing repeats until you have seen them all.</li>
       <li><b>Saving words.</b> Point at a word (or tap it) and choose Save word to learn it later under Reviews.</li>
       <li>Tap a kanji below a story for its stroke order, readings and mnemonic.</li></ul>`),
+    T('Your own texts',free,`<p>Read anything in Japanese with help, not only the built-in stories.</p><ul>
+      <li><b>Adding a text.</b> On the Reading page, open Your own texts, paste the text and press Add readings and grammar. The first time, your browser downloads the Japanese analyser (about 20 MB) and keeps it, so later texts start at once. A text can have up to 20,000 characters, and you can keep up to 12.</li>
+      <li><b>What you get.</b> Readings above the kanji, the meaning of each word when you point at it or tap it, notes on particles and on verb and adjective endings, and the sentence structure under the 文法 button. Your reading style, fading readings and saved words work exactly as in the stories. Marking a text as read counts toward your Reading goal.</li>
+      <li><b>How accurate is it?</b> It is automatic, so some readings, meanings and word breaks will be wrong, especially in text written only in hiragana, in names and in unusual words. There is no English translation, and the bigger sentence patterns (like ～なければならない) are not explained.</li>
+      <li><b>Privacy.</b> Everything is worked out on your device. Your texts are saved in this browser only and are not synced to other devices. Delete a text any time from the list.</li></ul>`),
     T('Writing',free,`<p>Learn to write the kanji WaniKani teaches, level by level. It is a separate system from WaniKani.</p><ul>
       <li>A lesson gives you 3, 5 or 8 kanji at a time. First you trace each stroke. Then you write from numbered start points, and every round shows less help, until you write each kanji once with no help at all.</li>
       <li>After that the kanji come back as reviews with WaniKani-like timings. You see the meaning and reading and write the kanji from memory. One wrong stroke counts as a mistake, but you always get to finish the kanji, and it goes back a step.</li>
@@ -1953,7 +1976,7 @@ function viewSettings(){
     <div class="tools" style="margin-top:10px"><button class="btn" data-act="exportWkWords">Save word list</button></div></section>`:''}
   <section class="card"><header><h3>About</h3></header>
     <p class="muted" style="max-width:70ch">KanjiPlus is an unofficial, free companion for WaniKani and is not affiliated with WaniKani or Tofugu. It reads your data with the token you give it.${SYNC_URL||SHARE_URL?(SYNC_URL?' The optional sync store run by this page\'s author keeps your mnemonics and extra-kanji progress under your WaniKani username and does not keep your token.':'')+(SHARE_URL?' Short codes for shared mnemonic decks are kept on a small store run by the author, which holds only the deck you shared.':''):' It has no server of its own.'}</p>
-    <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
+    <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). The texts you add yourself are split into words in your browser with <a href="https://github.com/takuyaa/kuromoji.js" target="_blank" rel="noopener">kuromoji.js</a> (Apache 2.0) and its IPADIC dictionary (NAIST), and their meanings come from a compact copy of JMdict. Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
     <p class="muted" style="max-width:70ch;margin-top:8px">Vocabulary lists are the JLPT lists compiled by Jonathan Waller (<a href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">tanos.co.uk</a>, CC BY), as packaged in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>. Stroke data is from <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), simplified for this page. The mnemonics, memory hooks and reading texts were written for KanjiPlus.</p>${window.KANJI_ANALYTICS?'<p class="muted" style="max-width:70ch;margin-top:8px">Visits to this page are counted with Cloudflare Web Analytics, which uses no cookies and does not see your token or your study data.</p>':''}</section>`;
 }
 
@@ -3029,7 +3052,7 @@ const rdSrc=()=>S.cfg.rdKind!=='sentences'&&S.rs?S.rs:S.rd;
 /* "My progress" shows the stories that use few kanji you have not met; "A JLPT level" shows that level in reading order */
 function stList(skipLen){
   const cfg=S.cfg,c=vctx(),rd=stRead(),noProfile=!c.live&&!c.known.size,lf=cfg.rdSLen||'all';
-  let L=STORIES.map((e,i)=>({e,i,u:noProfile?0:stKanji(e).filter(k=>!c.seen(k)).length,read:rd.has(stId(e))}));
+  let L=STORIES.map((e,i)=>({e,i,u:noProfile?0:stKanji(e).filter(k=>!c.seen(k)).length,read:rd.has(stId(e))})).filter(x=>!x.e.my);
   if(cfg.rdMode==='jlpt'){L=L.filter(x=>x.e.lv===cfg.rdLevel);L.sort((a,b)=>stSents(a.e)-stSents(b.e)||a.i-b.i)}
   else if(noProfile)L.sort((a,b)=>b.e.lv-a.e.lv||stSents(a.e)-stSents(b.e)||a.i-b.i);
   else{L=L.filter(x=>x.u<=cfg.rdSNew||cfg.rdSNew>=99);L.sort((a,b)=>a.u-b.u||b.e.lv-a.e.lv||a.i-b.i)}
@@ -3052,8 +3075,8 @@ function viewStories(){
   const cfg=S.cfg,c=vctx(),noProfile=!c.live&&!c.known.size,L=stList(),Lb=stList(true),lf=cfg.rdSLen||'all';
   const lvN=n=>STORIES.filter(e=>e.lv===n).length;
   const lenN=k=>k==='all'?Lb.length:Lb.filter(x=>stLenOf(x.e)===k).length;
-  const lenMin=k=>{const m=STORIES.filter(e=>stLenOf(e)===k).map(stMins);return m.length?Math.min(...m)+' to '+Math.max(...m):''};
-  const ctl=`<section class="card"><header><h3>Stories</h3><span class="sub">${STORIES.length} stories, ${STORIES.reduce((a,e)=>a+stSents(e),0)} sentences</span></header>
+  const lenMin=k=>{const m=STORIES.filter(e=>!e.my&&stLenOf(e)===k).map(stMins);return m.length?Math.min(...m)+' to '+Math.max(...m):''};
+  const ctl=`<section class="card"><header><h3>Stories</h3><span class="sub">${STB().length} stories, ${STB().reduce((a,e)=>a+stSents(e),0)} sentences</span></header>
     <p class="muted" style="margin:0 0 10px;max-width:62ch">Real stories with a beginning and an end, at every JLPT level. When you open one you choose how to read it: sentence by sentence or all at once, with word and kanji cards, grammar explanations and optional challenges.</p>
     ${rdKindSwitch()}
     <div class="optrow"><span class="muted">Length</span><div class="seg" role="group" aria-label="Story length">${ST_LENS.map(s=>`<button data-act="stlen" data-v="${s[0]}" aria-pressed="${lf===s[0]}">${s[1]} (${lenN(s[0])})</button>`).join('')}</div><span class="hint" style="margin:0">${lf==='all'?(cfg.rdMode==='jlpt'?'listed from short to long':''):ST_LEN_TXT[lf]+', about '+lenMin(lf)+' min'}</span></div>
@@ -3063,10 +3086,10 @@ function viewStories(){
     <div class="optrow"><span class="muted">Readings</span><div class="seg" role="group" aria-label="Furigana for words you know">${[['hover','Hover to reveal'],['all','Always show'],['none',rdNoneLabel()],['off','Hide all']].map(s=>`<button data-act="rdfg" data-v="${s[0]}" aria-pressed="${cfg.rdFg===s[0]}">${s[1]}</button>`).join('')}</div></div>${rdFadeRows()}
     ${cfg.rdMode==='me'&&noProfile?'<p class="hint">Connect WaniKani in Settings so stories can be matched to the kanji you know. Until then they are listed from easiest to hardest.</p>':''}</section>`;
   const card=x=>{const e=x.e,n=stSents(e);
-    return`<button type="button" class="stcard${x.read?' done':''}" data-act="stopen" data-i="${x.i}"><span class="stlv l${e.lv}">N${e.lv}</span><span class="sttitle jp fg-all">${stTitleHtml(e,c,false)}</span><span class="sen sten">${esc(e.en)}</span><span class="stbl">${esc(e.blurb)}</span><span class="stmeta">${n} sentences · about ${stMins(e)} min${noProfile?'':' · '+(x.u?x.u+' new kanji':'no new kanji')}${x.read?' · ✓ read':''}</span></button>`};
+    return`<button type="button" class="stcard${x.read?' done':''}" data-act="stopen" data-i="${x.i}">${stPill(e)}<span class="sttitle jp fg-all">${stTitleHtml(e,c,false)}</span><span class="sen sten">${esc(e.en)}</span><span class="stbl">${esc(e.blurb)}</span><span class="stmeta">${n} sentences · about ${stMins(e)} min${noProfile?'':' · '+(x.u?x.u+' new kanji':'no new kanji')}${x.read?' · ✓ read':''}</span></button>`};
   const body=L.length?`<div class="stgrid">${L.map(card).join('')}</div>`
     :`<section class="card" style="margin-top:14px"><p class="muted">${lf!=='all'&&cfg.rdMode==='jlpt'?`There are no ${lf} stories at N${cfg.rdLevel}. Try another length or level.`:lf!=='all'&&Lb.length?`No ${lf} story fits with that few new kanji. Try another length, or allow more new kanji.`:'No story fits with that few new kanji. Allow more new kanji, or pick a JLPT level.'}</p></section>`;
-  return`${ctl}${body}`;
+  return`${p4CardHtml()}${ctl}${body}`;
 }
 /* the next story in the list you are using that you have not read yet, starting after this one */
 function stNext(cur){
@@ -3133,7 +3156,7 @@ const rdHash=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i)
 function rdAn(s){
   if(s._an!==undefined)return s._an;
   s._an=null;const D=rdD();if(!D)return null;
-  const txt=s.t.map(tokBase).join(''),rec=D.S[rdHash(txt)];
+  const txt=s.t.map(tokBase).join(''),rec=s._rec||D.S[rdHash(txt)];
   if(!rec)return null;
   let tot=0;const off=[];for(const u of rec[0]){off.push(tot);tot+=u[0]}
   if(tot!==txt.length)return null;
@@ -3196,7 +3219,7 @@ function rdUnitsHtml(s,an,c,hideUnk,o){
 function rdSentHtml(s,i,c,hideUnk,o){
   const an=rdAn(s);
   const body=an?rdUnitsHtml(s,an,c,hideUnk,o):s.t.map(t=>rdTok(t,c,hideUnk)).join('');
-  const covered=o.cover&&!s._rev,trm=o.trm;
+  const covered=o.cover&&!s._rev&&!!s.tr,trm=s.tr?o.trm:'never';
   const grOK=!!an&&o.gram!=='off';
   const btns=covered?'':(trm==='button'?RD_TRBTN(i):'')+(grOK?RD_GRBTN(i):'');
   const eng=trm==='always'?`<span class="trline">${esc(s.tr)}</span>`:'';
@@ -3571,8 +3594,8 @@ function viewStoryOpts(){
   if(pi<0)pi=0;
   const pres=Object.keys(RD2_PRE).map(k=>`<button type="button" class="rdpre" data-act="rdpre" data-v="${k}" aria-pressed="${raw.preset===k}"><b>${RD2_PRE_TXT[k][0]}</b><span>${RD2_PRE_TXT[k][1]}</span></button>`).join('');
   const started=!!R.started;
-  return`<div class="stbar"><button class="btn sm" data-act="stback">← All stories</button><span class="stlv l${e.lv}">N${e.lv}</span><span class="muted">${stSents(e)} sentences · about ${stMins(e)} min</span></div>
-  <section class="card reader rdopts"><h2 class="sttitleh jp fg-all">${stTitleHtml(e,c,false)}</h2><div class="sen sten">${esc(e.en)}</div>
+  return`<div class="stbar"><button class="btn sm" data-act="stback">← All stories</button>${stPill(e)}<span class="muted">${stSents(e)} sentences · about ${stMins(e)} min</span></div>
+  <section class="card reader rdopts"><h2 class="sttitleh jp fg-all">${stTitleHtml(e,c,false)}</h2>${e.en?`<div class="sen sten">${esc(e.en)}</div>`:''}
     <h3 style="margin-top:16px">How do you want to read this?</h3>
     <p class="muted" style="margin:4px 0 12px;max-width:62ch">Pick a style to start from, then change anything you like. Every choice is remembered, and you can come back to this screen at any time with “Reading options”.</p>
     <div class="rdpres" role="group" aria-label="Reading style">${pres}</div>
@@ -3583,7 +3606,7 @@ function viewStoryOpts(){
       ${rdoSeg('Show','view',[['story','The whole story'],['sentence','One sentence at a time']],raw.view,raw.view==='sentence'?'Use the arrow keys to move on':'')}
       ${rdoSeg('Readings','fg',[['all','Always'],['hover','Hover to reveal'],['none',rdNoneLabel()],['off','Hide all']],fg,fg==='none'?(raw.fw!==false?'words you have not learned still show theirs':'kanji you have not learned still show theirs'):fg==='off'?'click a word to see it':'')}
       ${rdFadeRows()}
-      ${rdoSeg('English','tr',[['button','Translate button'],['always','Always shown'],['never','Never']],raw.cover?'always':raw.tr,raw.cover?'shown first while sentences are hidden':'')}
+      ${e.my?'':rdoSeg('English','tr',[['button','Translate button'],['always','Always shown'],['never','Never']],raw.cover?'always':raw.tr,raw.cover?'shown first while sentences are hidden':'')}
       <h4 class="subhead">Help while reading</h4>
       <div class="rdmos" role="group" aria-label="Word help">
         <button type="button" class="rdmo rdoff" data-act="rdo" data-k="help" data-v="off" aria-pressed="${raw.help==='off'}"${has?'':' disabled'}><span class="rdm rdm-off" aria-hidden="true"><span class="jp rdm-line">私は魚を食べる</span></span><b>Off</b><span>Nothing pops up. Just you and the text.</span></button>
@@ -3593,8 +3616,8 @@ function viewStoryOpts(){
       ${rdoSeg('Grammar','gram',[['off','Off'],['click','Click a sentence'],['always','Always open']],raw.gram,raw.gram==='off'?'':'explains the particles, verb forms and patterns',!has)}
       <h4 class="subhead">Look and feel</h4>
       <div class="optrow"><span class="muted">Aids</span>${rdoTg('Colour the particles','hl',raw.hl,!has)}${rdoTg('Meaning under every word','gloss',raw.gloss,!has)}${rdoTg('Space between words','sp',raw.sp,!has)}${rdoTg('Romaji line','rom',raw.rom)}</div>
-      <h4 class="subhead">Challenge</h4>
-      <div class="optrow">${rdoTg('Hide each sentence until I click it','cover',raw.cover,!has)}<span class="hint" style="margin:0">the English comes first; try to read it before you reveal it</span></div>
+      ${e.my?'':`<h4 class="subhead">Challenge</h4>
+      <div class="optrow">${rdoTg('Hide each sentence until I click it','cover',raw.cover,!has)}<span class="hint" style="margin:0">the English comes first; try to read it before you reveal it</span></div>`}
     </div>
     <h4 class="subhead">Try it on the first sentence</h4>
     ${rdLegend(o)}<div class="${rdJpClass(o,'story rdprev')}" id="rdprev">${R.sents.length?rdSentHtml(R.sents[pi],pi,c,hideUnk,o):''}</div>
@@ -3615,14 +3638,14 @@ function viewStory(){
   const e=STORIES[R.i],c=vctx(),hideUnk=!c.live&&!c.known.size,rd=stRead(),isRead=rd.has(stId(e)),o=rdoEff();
   const kan=stKanji(e).slice().sort((a,b)=>(!hideUnk&&(c.seen(a)?1:0)-(c.seen(b)?1:0))||0);
   const newN=hideUnk?0:kan.filter(k=>!c.seen(k)).length;
-  const nxt=stNext(R.i);
-  return`<div class="stbar"><button class="btn sm" data-act="stback">← All stories</button><span class="stlv l${e.lv}">N${e.lv}</span><span class="muted">${stSents(e)} sentences · about ${stMins(e)} min${hideUnk?'':' · '+(newN?newN+' kanji you have not started'+(o.fw!==false?'':' (dotted)'):'every kanji is one you know')}</span><button type="button" class="btn sm" data-act="rdopts" style="margin-left:auto">⚙ Reading options</button></div>
-  <section class="card reader"><h2 class="sttitleh jp fg-all">${stTitleHtml(e,c,false)}</h2><div class="sen sten">${esc(e.en)}</div>
+  const nxt=e.my?null:stNext(R.i);
+  return`<div class="stbar"><button class="btn sm" data-act="stback">← All stories</button>${stPill(e)}<span class="muted">${stSents(e)} sentences · about ${stMins(e)} min${hideUnk?'':' · '+(newN?newN+' kanji you have not started'+(o.fw!==false?'':' (dotted)'):'every kanji is one you know')}</span><button type="button" class="btn sm" data-act="rdopts" style="margin-left:auto">⚙ Reading options</button></div>
+  <section class="card reader"><h2 class="sttitleh jp fg-all">${stTitleHtml(e,c,false)}</h2>${e.en?`<div class="sen sten">${esc(e.en)}</div>`:''}
     <div id="rdStage">${rdStageInner()}</div>
     <div class="stend"><button class="btn${isRead?'':' primary'}" data-act="stdone">${isRead?'✓ Read · mark as unread':'I finished it · mark as read'}</button>${nxt!=null?`<button class="btn${isRead?' primary':''}" data-act="stnext">Next story →</button>`:''}<button class="btn" data-act="stback">Back to the list</button></div>
     <p class="hint rthint">${esc(rdHintText(o,hideUnk))}</p>
-    <details style="margin-top:10px"><summary>Show the full translation</summary><div class="fulltr">${e.paras.map(p=>`<p>${esc(p.map(s=>s.tr).join(' '))}</p>`).join('')}</div></details>
-    <h4 class="subhead">Kanji in this story</h4><div class="tiles">${rdChipsHtml(kan,c,hideUnk)}</div>
+    ${e.my?'':`<details style="margin-top:10px"><summary>Show the full translation</summary><div class="fulltr">${e.paras.map(p=>`<p>${esc(p.map(s=>s.tr).join(' '))}</p>`).join('')}</div></details>`}
+    <h4 class="subhead">Kanji in this ${e.my?'text':'story'}</h4><div class="tiles">${rdChipsHtml(kan,c,hideUnk)}</div>
     <div class="legend" style="margin:10px 0 0">${[0,1,2,3,4,5].map(i=>legendBox(STAGE_COL[i],GROUP_NAMES[i])).join('')}</div>
     <p class="hint" style="margin-top:4px">Colours show your stage for each kanji. Tap one for its stroke order, readings, mnemonic and when it is next due.</p></section>`;
 }
@@ -4791,7 +4814,7 @@ function switchUser(name){
   S.syn=LS.get(ukey('syn'))||{};S.synT=LS.get(ukey('synT'))||{};S.prac=LS.get(ukey('prac'))||{};
   const c=LS.get(ukey('cfg'))||{};
   S.cfg=Object.assign(defaultCfg(),c);S.cfg.src=Object.assign({joyo:true,freq:true,jlpt:true},c.src||{});S.cfg.vlv=Object.assign(defaultCfg().vlv,c.vlv||{});
-  S.sel.clear();S.lesson=null;
+  S.sel.clear();S.lesson=null;p4Reload();
 }
 function migrateLegacy(){
   for(const n of ['srs','prac','mnem','cfg']){
@@ -4809,6 +4832,641 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
+/* ==FEAT:p4== */
+/* ===================== Your own texts: furigana, word meanings and grammar notes made in the browser ===================== */
+/* The analysis runs here, on your device: kuromoji (a Japanese word splitter, Apache 2.0) cuts a text into words and gives each one's reading,
+   a small dictionary made from JMdict gives the meanings, and the notes for particles, verb endings and adjectives are the same wording the stories use.
+   A text is analysed once; the result is stored with your other saved data on this device, so reading it again needs no download. */
+const P4_LIM={chars:20000,texts:12,store:1200000};
+const P4={tok:null,jm:null,ready:false,loading:null};
+const p4Hira=s=>String(s||'').replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const P4_KRUN=/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆]/;
+const P4_HASK=/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+const P4_JP=/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/;
+
+/* ---- reading above kanji: line the reader's katakana up with the kanji and kana runs of the word ---- */
+function p4Ruby(surf,rdKata){
+  if(!rdKata||!P4_HASK.test(surf))return[surf];
+  const rd=p4Hira(rdKata),runs=[];let cur='',isK=null;
+  for(const ch of surf){const k=P4_KRUN.test(ch);if(isK===null||k===isK){cur+=ch;isK=k}else{runs.push([cur,isK]);cur=ch;isK=k}}
+  runs.push([cur,isK]);
+  let re='^';
+  for(const r of runs)re+=r[1]?'(.+?)':p4Hira(r[0]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const m=new RegExp(re+'$').exec(rd);
+  if(!m||m.slice(1).some(x=>!x))return[[surf,rd]];
+  const out=[];let g=1;
+  for(const r of runs)out.push(r[1]?[r[0],m[g++]]:r[0]);
+  return out;
+}
+/* join neighbouring plain pieces so a sentence is a short list of tokens */
+function p4Join(arr){
+  const out=[];
+  for(const t of arr){if(typeof t==='string'&&out.length&&typeof out[out.length-1]==='string')out[out.length-1]+=t;else out.push(t)}
+  return out;
+}
+
+/* ---- cutting a text into paragraphs and sentences ---- */
+function p4Split(text){
+  const paras=[],OPEN='「『（(【〈《［[',CLOSE='」』）)】〉》］]',END='。！？!?';
+  for(const line of String(text).replace(/\r\n?/g,'\n').split('\n')){
+    const L=line.replace(/^[\s\u3000]+|[\s\u3000]+$/g,'');if(!L)continue;
+    const a=[...L],sents=[];let cur='',depth=0;
+    for(let i=0;i<a.length;i++){
+      const ch=a[i];cur+=ch;
+      if(OPEN.includes(ch))depth++;
+      else if(CLOSE.includes(ch))depth=Math.max(0,depth-1);
+      else if(END.includes(ch)){
+        while(i+1<a.length&&(END.includes(a[i+1])||CLOSE.includes(a[i+1]))){cur+=a[++i];if(CLOSE.includes(a[i]))depth=Math.max(0,depth-1)}
+        if(depth===0){sents.push(cur);cur=''}
+      }else if(depth===0&&((cur.length>=140&&ch==='、')||(cur.length>=260&&(ch==='，'||ch===','||/[\s\u3000]/.test(ch)))||cur.length>=420)){sents.push(cur);cur=''}
+    }
+    if(cur.trim())sents.push(cur);
+    const s2=sents.map(s=>s.trim()).filter(Boolean);
+    if(s2.length)paras.push(s2);
+  }
+  return paras;
+}
+
+/* ---- local tables: every word and note a text uses is stored once with the text, so it can be read again without the dictionary ---- */
+const p4Tab=()=>({E:[],N:[],em:new Map(),nm:new Map()});
+function p4AddE(T,e){const k=JSON.stringify(e);let i=T.em.get(k);if(!i){T.E.push(e);i=T.E.length;T.em.set(k,i)}return i}
+function p4AddN(T,n){const k=JSON.stringify(n);let i=T.nm.get(k);if(!i){T.N.push(n);i=T.N.length;T.nm.set(k,i)}return i}
+
+/* lookups into the stories' own data: glosses of particles and helper words, and the wording of their grammar notes */
+let _p4M=null;
+function p4Maps(){
+  if(_p4M)return _p4M;
+  const D=rdD(),m={P:new Map(),C:new Map(),nt:new Map(),part:new Map(),aux:new Map()};
+  if(D){
+    D.P.forEach((p,i)=>m.P.set(p,i));
+    D.C.forEach((c,i)=>{if(!m.C.has(c[0]))m.C.set(c[0],i)});
+    D.N.forEach((n,i)=>{if(!m.nt.has(n[1]))m.nt.set(n[1],i)});
+    const pp=m.P.get('p'),pa=m.P.get('ax');
+    m.kana=new Map();
+    D.E.forEach(e=>{
+      if(e[3]===pp){if(!m.part.has(e[0]))m.part.set(e[0],e[2])}else if(e[3]===pa&&!m.aux.has(e[0]))m.aux.set(e[0],e[2]);
+      else if(e[1]===''&&e[2]&&!/^helper verb|^\(/.test(e[2])&&!/^[ァ-ヶー]+$/.test(e[0])){
+        const pc=D.P[e[3]],cl=/^v/.test(pc)?'v':pc==='a'?'a':'o',k=e[0]+'|'+cl;
+        if(!m.kana.has(k))m.kana.set(k,e[2]);
+      }
+    });
+  }
+  return _p4M=m;
+}
+/* a few small words the stories' notes do not cover */
+const P4_X={
+  'because (ので)':['cnj','ので = “because / so”: it gives a reason, a little softer than から. Before ので, a noun or a な-adjective takes な (雨なので = because it is raining).'],
+  'although (のに)':['cnj','のに = “although / even though …” (often with surprise or regret), or “in order to …” after a verb (行くのに = in order to go).'],
+  'even / or something (でも)':['adv','でも after a noun = “even …” or “… or something”: お茶でも = tea or something. At the start of a sentence it means “but”.'],
+  'such as / or (とか)':['adv','とか lists examples: A とか B とか = “things like A and B”, or “A or B”.']
+};
+/* a note of the stories, found by its title and copied into the text's own table */
+function p4Note(T,title){
+  if(P4_X[title])return{i:p4AddN(T,[P4_X[title][0],title,P4_X[title][1],[],-1]),lab:null};
+  const D=rdD(),m=p4Maps(),gi=m.nt.get(title);
+  if(!D||gi===undefined)return{i:0,lab:null};
+  const n=D.N[gi],lab=n[4]>=0&&D.C[n[4]]?D.C[n[4]][0]:null;
+  return{i:p4AddN(T,[D.T[n[0]],n[1],n[2],n[3],-1]),lab};
+}
+
+/* ---- the endings of verbs and adjectives: the wording is the stories' wording ---- */
+const P4_F={
+  'polite (ます)':'ます makes the verb polite.',
+  'polite past (ました)':'まし + た = polite past.',
+  'polite negative (ません)':'ませ + ん = polite negative.',
+  'polite past negative (ませんでした)':'ませんでした = polite negative in the past.',
+  'let’s… (ましょう)':'ましょう = “let’s …” or “shall we …?”, the polite volitional.',
+  'polite te-form (まして)':'まして = the polite て-form, used to link polite clauses.',
+  'polite command (ませ)':'The polite command form (as in いらっしゃいませ).',
+  'negative (ない)':'ない makes the verb negative (“doesn’t / don’t …”).',
+  'past negative (なかった)':'なかった = “didn’t …”: negative in the past.',
+  'negative te-form (なくて)':'なくて = “not doing, and …” or “because (it) doesn’t …”.',
+  'if not (なければ)':'なければ = “if (it) isn’t …”. With ならない / いけない it means “must”.',
+  'negative (ぬ・ず)':'ぬ / ず is the literary negative: “not …”.',
+  'past (た)':'た marks the past tense (“did …”), or a finished state.',
+  'te-form (て)':'The て-form links actions (“…and then …”), gives reasons, makes requests (てください) and builds many patterns (ている, てから).',
+  'if / when (たら)':'たら = “if / when …”: the condition is thought of as already happened.',
+  'if (ば)':'ば = “if …”: the conditional form, from the conditional stem + ば.',
+  'want to (たい)':'たい = “want to …”. It behaves like an い-adjective (たくない, たかった).',
+  'wanted to (たかった)':'たかった = “wanted to …”.',
+  'passive / potential (れる / られる)':'れる / られる mean “be done to” (passive: 食べられる = be eaten), “can do” (potential: 食べられる = can eat), or are respectful.',
+  'causative (せる / させる)':'せる / させる mean “make / let someone do …”.',
+  'let’s / will (う・よう)':'う / よう = “let’s …”, “I will …”, or “probably …”.',
+  'will not (まい)':'まい = “will not …” or “probably not …”.',
+  'command':'The command form: “do …!”.',
+  'stem (連用形)':'The stem (the form that ます attaches to). On its own it links clauses (“…, and …”) or acts as a noun.',
+  'past (かった)':'かった is the past of an い-adjective: “was …”.',
+  'te-form (くて)':'くて links an い-adjective to what follows: “… and …”, “because it is …”.',
+  'negative (くない)':'くない makes an い-adjective negative: “isn’t …”.',
+  'past negative (くなかった)':'くなかった = “wasn’t …”.',
+  'if (ければ)':'ければ = “if it is …”.',
+  'adverb form (く)':'The く form turns an い-adjective into an adverb (“in an … way”), and it is the base for くて / くない / くなる.'
+};
+/* how the て / た form of this verb is made (the hint under the form) */
+function p4Hint(h){
+  const ct=h.ct||'',b=h.b;
+  if(/一段/.test(ct))return' Ichidan verb: drop る and add て / た (食べる → 食べて / 食べた).';
+  if(/^サ変/.test(ct))return' する → して / した.';
+  if(/^カ変/.test(ct))return' 来る → 来て / 来た (きて / きた).';
+  if(/カ行促音便/.test(ct))return' 行く is an exception: 行く → 行って / 行った.';
+  if(/カ行/.test(ct))return' Godan verb: く → いて / いた (書く → 書いて).';
+  if(/ガ行/.test(ct))return' Godan verb: ぐ → いで / いだ (泳ぐ → 泳いで).';
+  if(/サ行/.test(ct))return' Godan verb: す → して / した (話す → 話して).';
+  if(/タ行/.test(ct))return' Godan verb: つ → って / った (待つ → 待って).';
+  if(/ナ行/.test(ct))return' Godan verb: ぬ → んで / んだ (死ぬ → 死んで).';
+  if(/バ行/.test(ct))return' Godan verb: ぶ → んで / んだ (遊ぶ → 遊んで).';
+  if(/マ行/.test(ct))return' Godan verb: む → んで / んだ (読む → 読んで).';
+  if(/ラ行/.test(ct))return' Godan verb: る → って / った (帰る → 帰って).';
+  if(/ワ行/.test(ct))return' Godan verb: う → って / った (買う → 買って).';
+  return'';
+}
+const p4FormText=(lab,h)=>(P4_F[lab]||'')+((lab==='past (た)'||lab==='te-form (て)'||lab==='polite te-form (まして)')&&h&&h.p==='動詞'?p4Hint(h):'');
+
+/* one step of what can follow a verb or adjective inside the same word: ます, ない, た, れる, て … -> {n tokens, label} */
+function p4Aux(T,j,isAdj){
+  const x=T[j],y=T[j+1],z=T[j+2],w=T[j+3],pv=T[j-1];
+  const ax=(t,b)=>!!t&&t.p==='助動詞'&&t.b===b;
+  if(x.p==='動詞'&&x.d==='接尾'){
+    if(x.b==='れる'||x.b==='られる')return{n:1,l:'passive / potential (れる / られる)'};
+    if(x.b==='せる'||x.b==='させる')return{n:1,l:'causative (せる / させる)'};
+    return null;
+  }
+  if(x.p==='助動詞'){
+    switch(x.b){
+      case'ます':
+        if(x.s==='ませ'){
+          if(y&&y.p==='助動詞'&&y.s==='ん')return ax(z,'です')&&ax(w,'た')?{n:4,l:'polite past negative (ませんでした)'}:{n:2,l:'polite negative (ません)'};
+          return{n:1,l:'polite command (ませ)'};
+        }
+        if(x.s==='まし'){
+          if(ax(y,'た'))return{n:2,l:'polite past (ました)'};
+          if(y&&y.p==='助詞'&&y.s==='て')return{n:2,l:'polite te-form (まして)',stop:1};
+          return{n:1,l:'polite (ます)'};
+        }
+        if(x.s==='ましょ'&&ax(y,'う'))return{n:2,l:'let’s… (ましょう)'};
+        return{n:1,l:'polite (ます)'};
+      case'ない':
+        if(x.s==='なかっ')return ax(y,'た')?{n:2,l:'past negative (なかった)'}:{n:1,l:'past negative (なかった)'};
+        if(x.s==='なく')return y&&y.p==='助詞'&&y.s==='て'?{n:2,l:'negative te-form (なくて)',stop:1}:{n:1,l:'negative (ない)'};
+        if(x.s==='なけれ')return y&&y.p==='助詞'&&y.s==='ば'?{n:2,l:'if not (なければ)',stop:1}:{n:1,l:'negative (ない)'};
+        return{n:1,l:'negative (ない)'};
+      case'ぬ':return{n:1,l:'negative (ぬ・ず)'};
+      case'た':
+        if(x.s==='たり'||x.s==='だり')return null;
+        if(x.s==='たら'||x.s==='だら')return{n:1,l:'if / when (たら)',stop:1};
+        return{n:1,l:'past (た)'};
+      case'れる':case'られる':return{n:1,l:'passive / potential (れる / られる)'};
+      case'せる':case'させる':return{n:1,l:'causative (せる / させる)'};
+      case'たい':return x.s==='たかっ'?(ax(y,'た')?{n:2,l:'wanted to (たかった)'}:{n:1,l:'want to (たい)'}):{n:1,l:'want to (たい)'};
+      case'う':case'よう':return{n:1,l:'let’s / will (う・よう)'};
+      case'まい':return{n:1,l:'will not (まい)'};
+    }
+    return null;
+  }
+  if(x.p==='助詞'&&x.d==='接続助詞'&&pv){
+    if((x.s==='て'||x.s==='で')&&/連用/.test(pv.cf||''))return{n:1,l:isAdj?'te-form (くて)':'te-form (て)',stop:1};
+    if(x.s==='ば'&&pv.cf==='仮定形')return{n:1,l:isAdj?'if (ければ)':'if (ば)',stop:1};
+  }
+  return null;
+}
+const p4Len=(T,a,b)=>{let s=0;for(let k=a;k<b;k++)s+=T[k].s.length;return s};
+function p4Verb(T,i){
+  const h=T[i];let j=i+1;const forms=[],segs=[h.s.length];
+  while(j<T.length){
+    const x=p4Aux(T,j,false);if(!x)break;
+    forms.push(x.l);segs.push(p4Len(T,j,j+x.n));j+=x.n;
+    if(x.stop)break;
+  }
+  if(!forms.length){
+    if(/^命令/.test(h.cf||''))forms.push('command');
+    else if(h.cf==='連用形'||h.cf==='連用タ接続')forms.push('stem (連用形)');
+  }
+  return{a:i,b:j,kind:3,head:h,forms,segs:forms.length&&j>i+1?segs:null,lem:h.b};
+}
+function p4Adj(T,i){
+  const h=T[i];let j=i+1;const forms=[],segs=[h.s.length],x=T[j],y=T[j+1];
+  const ax=(t,b)=>!!t&&t.p==='助動詞'&&t.b===b;
+  const add=(l,n)=>{forms.push(l);segs.push(p4Len(T,j,j+n));j+=n};
+  if(x&&x.p==='形容詞'&&x.d==='非自立'&&x.b==='ない'){
+    if(x.s==='なかっ')add('past negative (くなかった)',ax(y,'た')?2:1);
+    else if(x.s==='なく'&&y&&y.p==='助詞'&&y.s==='て')add('negative te-form (なくて)',2);
+    else if(x.s==='なけれ'&&y&&y.p==='助詞'&&y.s==='ば')add('if not (なければ)',2);
+    else add('negative (くない)',1);
+  }else if(h.cf==='連用タ接続'&&ax(x,'た'))add('past (かった)',1);
+  else if(h.cf==='連用テ接続'&&x&&x.p==='助詞'&&x.s==='て')add('te-form (くて)',1);
+  else if(h.cf==='仮定形'&&x&&x.p==='助詞'&&x.s==='ば')add('if (ければ)',1);
+  else if(h.cf==='連用テ接続')forms.push('adverb form (く)');
+  return{a:i,b:j,kind:4,head:h,forms,segs:forms.length&&j>i+1?segs:null,lem:h.b};
+}
+/* だ / です and friends */
+function p4Cop(T,i){
+  const x=T[i],y=T[i+1],ax=(t,b)=>!!t&&t.p==='助動詞'&&t.b===b;
+  let j=i+1,title=null;
+  if(x.b==='です'){
+    if(x.s==='でし'&&ax(y,'た')){j=i+2;title='was (polite)'}
+    else if(x.s==='でしょ'&&ax(y,'う')){j=i+2;title='probably / right?'}
+    else title='is (polite)';
+  }else if(x.b==='だ'){
+    if(x.s==='だっ'&&ax(y,'た')){j=i+2;title='was (plain)'}
+    else if(x.s==='だろ'&&ax(y,'う')){j=i+2;title='probably / right?'}
+    else if(x.s==='で')title='is … and (で)';
+    else if(x.s==='な')title='な (links to a noun)';
+    else if(x.s==='なら')title='if (なら)';
+    else if(x.s==='に')title='に (adverb / result)';
+    else if(x.s==='じゃ')title='じゃ (= では)';
+    else if(x.s==='だ')title='is (plain)';
+  }else if(x.b==='らしい')title='seems / apparently';
+  return{a:i,b:j,kind:5,head:x,lem:x.b,cop:title};
+}
+/* nouns: a number with its counter is one word, and neighbouring nouns join when the dictionary knows the whole word */
+function p4Noun(T,i,JM){
+  const t=T[i];
+  if(t.p==='名詞'&&t.d==='非自立'&&(t.s==='の'||t.s==='ん'))return{a:i,b:i+1,kind:2,nom:true};
+  let j=i+1;
+  if(t.p==='名詞'&&t.d==='数'){
+    while(j<T.length&&T[j].p==='名詞'&&T[j].d==='数')j++;
+    if(j<T.length&&T[j].p==='名詞'&&T[j].d==='接尾'&&T[j].d2==='助数詞')j++;
+    return{a:i,b:j,kind:1,pos:'nu'};
+  }
+  let e=i+1;
+  while(e<T.length&&e-i<6&&(T[e].p==='名詞'&&!(T[e].d==='非自立'&&(T[e].s==='の'||T[e].s==='ん'))))e++;
+  for(let L=e-i;L>=2;L--){
+    let s='',r='';for(let k=i;k<i+L;k++){s+=T[k].s;r+=p4Hira(T[k].r)}
+    const c=JM&&JM.w[s];
+    if(c&&r&&c.split('\n').some(x=>x.slice(0,x.indexOf('|'))===r))return{a:i,b:i+L,kind:1};
+  }
+  return{a:i,b:i+1,kind:1};
+}
+function p4Group(T,JM){
+  const U=[],n=T.length,punct=t=>t.p==='記号'||/^[\s\u3000]+$/.test(t.s);
+  let i=0;
+  while(i<n){
+    const t=T[i];let u;
+    if(punct(t)){let j=i+1;while(j<n&&punct(T[j]))j++;u={a:i,b:j,kind:0}}
+    else if(t.p==='動詞')u=p4Verb(T,i);
+    else if(t.p==='形容詞')u=p4Adj(T,i);
+    else if(t.p==='助動詞')u=p4Cop(T,i);
+    else if(t.p==='助詞')u={a:i,b:i+1,kind:2};
+    else if(t.p==='名詞'||t.p==='接頭詞')u=p4Noun(T,i,JM);
+    else u={a:i,b:i+1,kind:(t.p==='副詞'||t.p==='連体詞')?6:1};
+    u.t=t;u.surf=T.slice(u.a,u.b).map(x=>x.s).join('');
+    U.push(u);i=u.b;
+  }
+  return U;
+}
+
+/* ---- meanings ---- */
+const P4_HELP={'いる':'helper verb: ～ている (is …ing; state)','ある':'helper verb: ～てある (state left by an action)','しまう':'helper verb: ～てしまう (finish; end up doing)','くる':'helper verb: ～てくる (comes to; starts to)','来る':'helper verb: ～てくる (comes to; starts to)','いく':'helper verb: ～ていく (keeps on; goes away)','行く':'helper verb: ～ていく (keeps on; goes away)','みる':'helper verb: ～てみる (try doing)','見る':'helper verb: ～てみる (try doing)','あげる':'helper verb: ～てあげる (do it for someone)','くれる':'helper verb: ～てくれる (does it for me)','もらう':'helper verb: ～てもらう (get someone to do it)','おく':'helper verb: ～ておく (do in advance)','置く':'helper verb: ～ておく (do in advance)','くださる':'helper verb: ～てくださる (please do)','ください':'helper verb: ～てください (please do)'};
+function p4Cands(JM,key){const v=JM.w[key];return v?v.split('\n').map(x=>{const i=x.indexOf('|');return[x.slice(0,i),x.slice(i+1)]}):null}
+const p4Code=(t,u)=>{
+  if(u&&u.pos)return u.pos;
+  switch(t.p){
+    case'動詞':return/一段/.test(t.ct)?'v1':/^五段/.test(t.ct)?'v5':/^サ変/.test(t.ct)?'vs':/^カ変/.test(t.ct)?'vk':'v';
+    case'形容詞':return'a';case'副詞':return'adv';case'連体詞':return'pa';case'接続詞':return'cj';case'感動詞':return'in';
+    case'接頭詞':return'pf';case'助詞':return'p';case'助動詞':return'ax';
+    case'名詞':return t.d==='代名詞'?'pn':t.d==='固有名詞'?'nm':t.d==='形容動詞語幹'?'na':t.d==='サ変接続'?'ns':t.d==='接尾'?'sf':'n';
+  }
+  return'x';
+};
+/* the meaning of a word: the dictionary candidate with the same reading; for a word written in kana, the likely spellings with their meanings */
+function p4Gloss(JM,lemma,rd,code){
+  const verb=/^v/.test(code),adj=code==='a',isTo=g=>/^to /.test(g);
+  let c=p4Cands(JM,lemma);
+  if(c){
+    if(P4_HASK.test(lemma)){
+      const m=rd&&c.find(x=>x[0]===rd);
+      if(m)return m[1];
+      if(!rd&&c.length)return c[0][1];
+      return(verb||adj)&&c.length===1?c[0][1]:'';
+    }
+    const f=c.filter(x=>verb?isTo(x[1]):!isTo(x[1]));
+    return(f[0]||c[0])[1];
+  }
+  const v=JM.k&&JM.k[lemma];if(!v)return'';
+  let r=v.split('\n').map(x=>{const i=x.indexOf('|');return[x.slice(0,i),x.slice(i+1)]});
+  r=r.filter(x=>verb?isTo(x[1]):adj?(/い$/.test(x[0])&&!isTo(x[1])):!isTo(x[1]));
+  if(!r.length)return'';
+  if(r.length===1)return r[0][1];
+  return r.slice(0,3).map(x=>x[0]+' '+x[1].split(';')[0]).join(' / ');
+}
+/* a verb's dictionary reading from the reading of the form in the text (行っ いっ -> いく) */
+function p4LemmaRd(h){
+  const s=h.s,b=h.b;
+  if(!P4_HASK.test(b)||!h.r)return'';
+  if(b==='来る')return'くる';
+  let k=0;while(k<s.length&&k<b.length&&s[k]===b[k])k++;
+  const tail=s.length-k,rd=p4Hira(h.r);
+  if(tail>rd.length)return'';
+  return rd.slice(0,rd.length-tail)+b.slice(k);
+}
+function p4Entry(T,JM,U,u){
+  const m=p4Maps(),t=u.t;let lemma,rd='',code;
+  if(u.kind===3||u.kind===4){
+    const h=u.head;lemma=h.b;rd=p4LemmaRd(h);code=p4Code(h,u);
+    let g=u.kind===3&&h.d==='非自立'&&P4_HELP[lemma]?P4_HELP[lemma]:(!P4_HASK.test(lemma)&&m.kana.get(lemma+'|'+(u.kind===4?'a':'v')))||p4Gloss(JM,lemma,rd,code);
+    if(!g&&lemma==='する')g='to do; to carry out; to perform';
+    return p4AddE(T,[lemma,rd,g||'',m.P.get(code)||0]);
+  }
+  if(u.kind===2){
+    const s=u.surf;if(u.nom)return p4AddE(T,['の','','the one that…; the act of…',m.P.get('p')||0]);
+    return p4AddE(T,[s,'',m.part.get(s)||'',m.P.get('p')||0]);
+  }
+  if(u.kind===5){
+    const s=u.cop?u.surf:u.surf,g=m.aux.get(s)||m.aux.get(u.head.b)||'';
+    return p4AddE(T,[s,'',g,m.P.get('ax')||0]);
+  }
+  /* nouns, adverbs and the rest: the word as written */
+  lemma=u.surf;code=p4Code(t,u);
+  if(/[^\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆ー]/.test(lemma))return 0;
+  const rdAll=T_reading(U,u);
+  rd=P4_HASK.test(lemma)?rdAll:'';
+  const cur=!P4_HASK.test(lemma)&&m.kana.get(lemma+'|o');
+  return p4AddE(T,[lemma,rd,cur||p4Gloss(JM,lemma,rd,code),m.P.get(code)||0]);
+}
+let _p4TK=null;
+const T_reading=(U,u)=>(_p4TK||[]).slice(u.a,u.b).map(x=>p4Hira(x.r)).join('');
+
+/* ---- the note under a particle: which of the stories' notes fits this one ---- */
+function p4PartTitle(U,k){
+  const u=U[k],t=u.t,s=u.surf,d=t.d,prev=U[k-1],next=U[k+1];
+  const nl=next&&(next.kind===3||next.kind===4)?next.lem:'';
+  const nf=next&&next.kind===3&&next.forms&&next.forms.some(f=>/られる/.test(f));
+  const prevTime=!!prev&&prev.kind===1&&/(?:時|時間|日|月|年|曜日|朝|昼|夜|晩|今|昨|明|週|分|秒|後|前|頃|午前|午後)$/.test(prev.surf);
+  if(u.nom)return'the one that… / the act of…';
+  switch(s){
+    case'は':return prev&&prev.kind===2&&prev.surf!=='の'?'topic / contrast':'topic marker';
+    case'も':return'also / too';
+    case'が':return d==='接続助詞'?'but / and':/^(ある|いる|いらっしゃる|ない)$/.test(nl)?'subject (what exists)':'subject marker';
+    case'を':return/^(歩く|走る|渡る|通る|出る|降りる|飛ぶ|あるく|はしる|わたる|とおる|でる)$/.test(nl)?'place passed through / left':'object marker';
+    case'の':return d==='終助詞'?'softly asking / explaining':'of / ’s';
+    case'に':
+      if(d==='副詞化')return'makes an adverb';
+      if(nf)return'by (in a passive sentence)';
+      if(/^(なる|する|なれる)$/.test(nl)&&prev&&prev.kind===1)return'into (a result)';
+      if(/^(行く|来る|帰る|戻る|向かう|入る|着く|いく|くる|かえる|もどる|はいる|つく|出かける)$/.test(nl))return'to (destination)';
+      if(/^(ある|いる|住む|すむ|居る|泊まる|いらっしゃる)$/.test(nl))return'at / in (where something is)';
+      if(prevTime)return'at (a time)';
+      if(/^(会う|聞く|話す|言う|あげる|くれる|もらう|渡す|見せる|教える|あう|きく|はなす|いう|わたす|みせる|おしえる|頼む|たのむ)$/.test(nl))return'to / from (the other party)';
+      return'to / at / in / for';
+    case'で':return prevTime&&/^(終わる|おわる|止まる|とまる)$/.test(nl)?'at (an age / time limit)':'at / in / by / with';
+    case'と':
+      if(d==='引用'||/^(言う|思う|いう|おもう|考える|かんがえる|話す|聞く|書く|叫ぶ|答える|つぶやく)$/.test(nl))return'quote marker';
+      if(d==='並立助詞')return'and';if(d==='副詞化')return'adverb marker';if(d==='接続助詞')return'when / if';
+      return'and / with';
+    case'から':return d==='接続助詞'?'because / so':'from';
+    case'まで':return'until / up to';case'より':return'than';case'へ':return'toward';case'や':return'and (and others)';
+    case'ね':case'ねえ':return'right? / isn’t it';case'よ':return'I’m telling you';
+    case'か':return!next||next.kind===0||(next.kind===2&&next.surf==='な')?'question marker':(prev&&/^(何|誰|だれ|どこ|いつ|どれ|どの|なに|なん)$/.test(prev.surf)?'some- / or':'question marker');
+    case'な':return prev&&prev.kind===3&&prev.forms&&!prev.forms.length?'don’t! (casual)':'casual emphasis';
+    case'わ':return'soft emphasis';case'さ':return'casual statement';case'ぞ':case'ぜ':return'strong emphasis';
+    case'かな':case'かしら':return'I wonder';
+    case'けど':case'けれど':case'けれども':return'but / although';
+    case'ので':return'because (ので)';case'のに':return'although (のに)';case'でも':return d==='副助詞'?'even / or something (でも)':null;case'とか':return'such as / or (とか)';
+    case'ながら':return'while doing';case'つつ':return'while / although';case'し':return'and what’s more';
+    case'たり':case'だり':return'doing things like …';
+    case'だけ':return'only / just';case'しか':return'only (with a negative)';case'ばかり':return'only / just / about';case'ほど':return'about / to the extent of';
+    case'くらい':case'ぐらい':return'about / as much as';case'ずつ':return'each / at a time';
+    case'など':case'なんか':case'なんて':return'such as';case'さえ':return'even';case'こそ':return'precisely';case'って':return'quote (casual)';
+    case'て':case'で':return'te-form (and)';
+  }
+  return null;
+}
+/* the first letters of a sentence that sit before this particle and belong to its phrase (units back) */
+function p4Back(U,k){
+  let c=0;
+  for(let q=k-1;q>=0;q--){
+    const v=U[q];
+    if(v.kind===0||v.kind===3||v.kind===5)break;
+    if(v.kind===2&&v.surf!=='の')break;
+    c++;
+  }
+  return c;
+}
+
+/* ---- one sentence: ruby tokens, units, notes and the structure strip ---- */
+function p4Norm(k){
+  const star=x=>x&&x!=='*'?x:'';
+  return{s:k.surface_form,p:k.pos,d:star(k.pos_detail_1),d2:star(k.pos_detail_2),ct:star(k.conjugated_type),cf:star(k.conjugated_form),b:star(k.basic_form)||k.surface_form,r:star(k.reading)};
+}
+function p4Sentence(tok,JM,str,T){
+  let raw;try{raw=tok.tokenize(str)}catch(e){return{t:[str]}}
+  const K=raw.map(p4Norm);
+  if(K.map(x=>x.s).join('')!==str)return{t:[str]};
+  _p4TK=K;
+  const U=p4Group(K,JM),m=p4Maps(),D=rdD();
+  /* tokens: ruby over the kanji of each word */
+  const toks=[];
+  for(const x of K)for(const t of p4Ruby(x.s,x.r))toks.push(t);
+  const out=p4Join(toks);
+  if(!D)return{t:out};
+  /* particles and endings: pick their notes */
+  U.forEach((u,k)=>{
+    u.entry=0;u.note=0;u.lab=null;
+    if(u.kind===0)return;
+    u.entry=p4Entry(T,JM,U,u);
+  });
+  U.forEach((u,k)=>{
+    if(u.kind===2){const ti=p4PartTitle(U,k);if(ti){const n=p4Note(T,ti);u.note=n.i;u.lab=n.lab}u.lb=p4Back(U,k)}
+    else if(u.kind===5&&u.cop){const n=p4Note(T,u.cop);u.note=n.i;u.lab=null}
+    else if((u.kind===3||u.kind===4)&&u.forms&&u.forms.length){
+      const fm=u.forms.map(l=>[l,p4FormText(l,u.head)]);
+      u.note=p4AddN(T,['pred',u.forms.join(' · '),'',fm,-1]);
+    }
+  });
+  const units=U.map(u=>{
+    const r=[u.surf.length,u.kind,u.entry||0,u.note||0,u.lb||0];
+    if(u.segs)r.push(u.segs.join(','));
+    return r;
+  });
+  /* the structure strip: a block ends at each particle, the verb or adjective makes the last block */
+  const ch=[];let start=0;
+  U.forEach((u,k)=>{
+    if(u.kind===0){if(start===k)start=k+1;return}
+    if(u.kind===2){
+      if(u.lab&&u.lb>0){ch.push([Math.max(start,k-u.lb),k+1,u.lab]);start=k+1}
+      else if(start<=k&&u.lb===0)start=k+1;
+    }
+  });
+  let last=U.length-1;while(last>=0&&U[last].kind===0)last--;
+  if(last>=0&&last>=start){const u=U[last];const lab=u.kind===3?'verb':u.kind===4?'adjective':u.kind===5&&u.cop&&/^(is|was)/.test(u.cop)?'is …':null;if(lab&&m.C.has(lab)){let a=start;while(a<last&&U[a].kind===0)a++;ch.push([a,last+1,lab])}}
+  return{t:out,u:units,c:ch};
+}
+
+/* the title: readings only */
+function p4Title(tok,str){
+  try{const out=[];for(const k of tok.tokenize(str)){const x=p4Norm(k);for(const t of p4Ruby(x.s,x.r))out.push(t)}return p4Join(out)}catch(e){return[str]}
+}
+
+/* ---- the whole text ---- */
+async function p4Analyse(title,text,onProgress){
+  const tok=P4.tok,JM=P4.jm,paras=p4Split(text),T=p4Tab(),S=[],P=[];
+  const total=paras.reduce((a,p)=>a+p.length,0);let n=0;
+  for(const para of paras){
+    for(const str of para){
+      S.push(p4Sentence(tok,JM,str,T));n++;
+      if(n%20===0){if(onProgress)onProgress(n,total);await new Promise(r=>setTimeout(r,0))}
+    }
+    P.push(para.length);
+  }
+  let h=5381;const joined=paras.map(p=>p.join('')).join('|');
+  for(let i=0;i<joined.length;i++)h=((h<<5)+h+joined.charCodeAt(i))|0;
+  return{id:(h>>>0).toString(36)+Date.now().toString(36).slice(-4),ti:p4Title(tok,title),at:Math.floor(Date.now()/1000),n:[...joined].length,P,S,E:T.E,N:T.N};
+}
+/* ---- your texts: storage, the card on the Reading page, and the way a text joins the reader ---- */
+/* A text is stored on this device only (it is not synced). Each saved text keeps its sentences with the readings and grammar already worked out,
+   so reading it again never needs the analyser. In the reader it is a story with my:true, so it opens with the same word cards, grammar panel and fading readings. */
+const STB=()=>STORIES.filter(e=>!e.my);
+const stPill=e=>e.my?'<span class="stlv lmy">Your text</span>':`<span class="stlv l${e.lv}">N${e.lv}</span>`;
+function p4Texts(){
+  if(!S.texts){const d=LS.get(ukey('texts'));S.texts=d&&Array.isArray(d.items)?d:{v:1,items:[]}}
+  return S.texts;
+}
+let _p4gE=null,_p4gN=null;
+/* make a saved text readable: its words and notes join the reader's tables, and each sentence carries its own analysis */
+function p4Install(rec){
+  const D=rdD();let mE=null,mN=null,mC=null;
+  if(D){
+    if(!_p4gE){_p4gE=new Map(D.E.map((e,i)=>[JSON.stringify(e),i+1]));_p4gN=new Map(D.N.map((n,i)=>[JSON.stringify(n),i+1]))}
+    mE=rec.E.map(e=>{const k=JSON.stringify(e);let i=_p4gE.get(k);if(!i){D.E.push(e);i=D.E.length;_p4gE.set(k,i)}return i});
+    mN=rec.N.map(n=>{const ci=D.T.indexOf(n[0]);if(ci<0)return 0;const g=[ci,n[1],n[2],n[3],n[4]],k=JSON.stringify(g);let i=_p4gN.get(k);if(!i){D.N.push(g);i=D.N.length;_p4gN.set(k,i)}return i});
+    mC=p4Maps().C;
+  }
+  let q=0;
+  const paras=rec.P.map(c=>{
+    const p=[];
+    for(let i=0;i<c;i++){
+      const s=rec.S[q++],o={t:s.t,tr:''};
+      if(D&&s.u){
+        const units=s.u.map(u=>{const r=[u[0],u[1],u[2]?mE[u[2]-1]:0,u[3]?mN[u[3]-1]:0,u[4]];if(u[5])r.push(u[5]);return r});
+        const ch=[];for(const c of s.c||[]){const li=mC.get(c[2]);if(li!==undefined)ch.push(c[0],c[1],li)}
+        o._rec=[units,[],ch];
+      }
+      p.push(o);
+    }
+    return p;
+  });
+  STORIES.push({lv:0,my:true,id:rec.id,title:rec.ti,en:'',blurb:'',paras});
+}
+function p4Reload(){
+  for(let i=STORIES.length-1;i>=0;i--)if(STORIES[i].my)STORIES.splice(i,1);
+  S.texts=null;S.rs=S.rs&&S.rs.my?null:S.rs;
+  const T=p4Texts();
+  for(const r of T.items){try{p4Install(r)}catch(e){}}
+}
+function p4Cov(e){
+  const c=vctx(),k=stKanji(e),hide=!c.live&&!c.known.size,seen=hide?0:k.filter(x=>c.seen(x)).length;
+  return{n:k.length,seen,hide,pct:k.length?Math.round(100*seen/k.length):100};
+}
+function p4AutoTitle(text){
+  const line=(String(text).split('\n').map(x=>x.trim()).find(Boolean)||'').replace(/[「」『』]/g,''),m=/^.*?[。！？!?]/.exec(line),first=m&&[...m[0]].length<=24?m[0]:line,a=[...first];
+  return a.slice(0,22).join('')+(a.length>22?'…':'');
+}
+
+/* ---- loading the analyser the first time it is needed ---- */
+function p4Script(src){
+  return new Promise((res,rej)=>{
+    if(window.kuromoji)return res();
+    const s=document.createElement('script');s.src=src;s.onload=()=>res();s.onerror=()=>rej(new Error('could not load '+src));
+    document.head.appendChild(s);
+  });
+}
+function p4Load(msg){
+  if(P4.ready)return Promise.resolve();
+  if(P4.loading)return P4.loading;
+  P4.loading=(async()=>{
+    if(msg)msg('Loading the Japanese analyser (about 20 MB, first time only). This can take half a minute…');
+    await p4Script('lib/kuromoji.js');
+    const jm=fetch('lib/jm-lite.json').then(r=>{if(!r.ok)throw new Error('dictionary '+r.status);return r.json()});
+    const tok=await new Promise((res,rej)=>kuromoji.builder({dicPath:'lib/dict/'}).build((e,t)=>e?rej(e):res(t)));
+    P4.tok=tok;P4.jm=await jm;P4.ready=true;
+  })().catch(e=>{P4.loading=null;throw e});
+  return P4.loading;
+}
+
+/* ---- the card on the Reading page ---- */
+const p4Num=n=>Number(n).toLocaleString('en');
+function p4CardHtml(){
+  const M=S.my=S.my||{busy:false,msg:'',err:false,title:'',text:'',del:null,open:false},c=vctx();
+  const items=STORIES.map((e,i)=>({e,i})).filter(x=>x.e.my);
+  const rows=items.map(({e,i})=>{
+    const cv=p4Cov(e),n=stSents(e);
+    const meta=`${n} sentence${n===1?'':'s'} · ${p4Num(stChars(e))} characters · ${cv.n} kanji${cv.hide?'':' · '+cv.pct+'% of them started'+(cv.n-cv.seen?' ('+(cv.n-cv.seen)+' new)':'')}`;
+    const del=M.del===e.id?`<span class="mtask">Delete this text? <button type="button" class="btn sm danger" data-act="mtdel2" data-id="${esc(e.id)}">Yes, delete</button> <button type="button" class="btn sm" data-act="mtkeep">Keep it</button></span>`
+      :`<button type="button" class="btn sm" data-act="mtdel" data-id="${esc(e.id)}" aria-label="Delete this text">Delete</button>`;
+    return`<div class="mtrow"><button type="button" class="mtopen" data-act="stopen" data-i="${i}"><span class="mttitle jp fg-all">${stTitleHtml(e,c,false)}</span><span class="stmeta">${esc(meta)}</span></button>${del}</div>`;
+  }).join('');
+  const len=[...String(M.text||'')].length;
+  return`<section class="card mytxt" id="myTxtCard"><header><h3>Your own texts</h3><span class="sub">${items.length?items.length+' saved on this device':'paste any Japanese text'}</span></header>
+    <p class="muted" style="margin:0 0 10px;max-width:62ch">Paste a news article, a chapter, a message or anything else in Japanese. KanjiPlus adds the readings, the meaning of each word and notes on the particles and verb endings, and you read it like a story, with the same word cards and fading readings.</p>
+    ${rows?`<div class="mtlist">${rows}</div>`:''}
+    <details class="mtdet"${M.open||!items.length?' open':''}><summary>Add a text</summary>
+      <div class="mtform">
+        <label class="flabel" for="myTitleIn">Title (optional)</label>
+        <input class="field wide" id="myTitleIn" type="text" maxlength="60" placeholder="for example: News, 7 December" value="${esc(M.title)}" autocomplete="off">
+        <label class="flabel" for="myTxtIn" style="margin-top:10px">Japanese text</label>
+        <textarea class="field wide jp" id="myTxtIn" rows="7" lang="ja" spellcheck="false" placeholder="Paste Japanese text here…">${esc(M.text)}</textarea>
+        <div class="tools" style="margin-top:10px"><button type="button" class="btn primary" data-act="mtgo"${M.busy?' disabled':''}>Add readings and grammar</button><span class="muted" id="myTxtMsg" role="status" aria-live="polite">${esc(M.msg)}</span><span class="hint" style="margin:0 0 0 auto" id="myTxtCount">${len?p4Num(len)+' of '+p4Num(P4_LIM.chars)+' characters':''}</span></div>
+        <p class="hint">The first time, your browser downloads the Japanese analyser (about 20 MB, kept for next time). Everything is worked out on your device, and the text never leaves it. Your texts are saved here only and are not synced. The automatic analysis can contain mistakes, especially for text written only in hiragana, and there is no English translation.</p>
+      </div>
+    </details></section>`;
+}
+function p4Msg(t,err){
+  const M=S.my;if(M){M.msg=t;M.err=!!err}
+  const el=document.getElementById('myTxtMsg');if(el){el.textContent=t;el.classList.toggle('mterr',!!err)}
+}
+async function p4Go(){
+  const M=S.my;if(!M||M.busy)return;
+  const text=String(M.text||'').trim(),title=String(M.title||'').trim();
+  if(!P4_JP.test(text)){p4Msg('Paste some Japanese text first.',1);return}
+  const len=[...text].length;
+  if(len>P4_LIM.chars){p4Msg('That text has '+p4Num(len)+' characters. One text can have up to '+p4Num(P4_LIM.chars)+'; paste a shorter part.',1);return}
+  const T=p4Texts();
+  if(T.items.length>=P4_LIM.texts){p4Msg('You have '+P4_LIM.texts+' saved texts. Delete one to add another.',1);return}
+  M.busy=true;
+  const btn=document.querySelector('[data-act="mtgo"]');if(btn)btn.disabled=true;
+  try{
+    await p4Load(m=>p4Msg(m));
+    p4Msg('Analysing…');
+    const rec=await p4Analyse(title||p4AutoTitle(text),text,(a,b)=>p4Msg('Analysing sentence '+a+' of '+b+'…'));
+    const next={v:1,items:T.items.concat([rec])};
+    if(JSON.stringify(next).length>P4_LIM.store||!LS.set(ukey('texts'),next)){p4Msg('There is not enough room on this device to keep this text. Delete one of your saved texts and try again.',1);return}
+    S.texts=next;p4Install(rec);
+    M.title='';M.text='';M.msg='';M.err=false;M.open=false;
+    openStory(STORIES.length-1);
+  }catch(e){
+    p4Msg('That did not work ('+((e&&e.message)||e)+'). Check your connection and try again.',1);
+  }finally{
+    M.busy=false;const b=document.querySelector('[data-act="mtgo"]');if(b)b.disabled=false;
+  }
+}
+function p4Del(id){
+  const T=p4Texts();T.items=T.items.filter(r=>r.id!==id);
+  LS.set(ukey('texts'),T);
+  if(S.my)S.my.del=null;
+  const e=S.rs&&STORIES[S.rs.i];if(e&&e.id===id)S.rs=null;
+  p4Reload();
+}
+document.addEventListener('input',e=>{
+  const t=e.target;if(!t||!t.id)return;
+  const M=S.my=S.my||{busy:false,msg:'',err:false,title:'',text:'',del:null,open:false};
+  if(t.id==='myTitleIn')M.title=t.value;
+  else if(t.id==='myTxtIn'){
+    M.text=t.value;const n=[...t.value].length,el=document.getElementById('myTxtCount');
+    if(el)el.textContent=n?p4Num(n)+' of '+p4Num(P4_LIM.chars)+' characters':'';
+  }
+});
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mtdet')&&S.my)S.my.open=t.open},true);
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;
+  const d=el.dataset;
+  switch(d.act){
+    case'mtgo':p4Go();break;
+    case'mtdel':if(S.my)S.my.del=d.id;render();break;
+    case'mtkeep':if(S.my)S.my.del=null;render();break;
+    case'mtdel2':p4Del(d.id);toast('Text deleted.');render();break;
+  }
+});
+/* ==/FEAT:p4== */
 /* ==FEAT:p3== */
 /* ===================== Daily goals and streaks ===================== */
 /* Everything lives in the progress store (S.srs), so it is saved in this browser for everybody and follows connected people to their
@@ -5544,7 +6202,7 @@ document.addEventListener('click',e=>{
       S.armed=false;Object.keys(pending).forEach(k=>{delete pending[k];clearTimeout(timers[k])});
       const wasSyncing=syncActive();
       for(const dd of [...DOCS,'snap'])LS.del(ukey(dd));
-      S.srs={};S.mnem={};S.mnemT={};S.mnemS={};S.mnemH={};S.syn={};S.synT={};S.prac={};S.cfg=defaultCfg();S.D=null;S.raw=null;S.source='none';S.importedAt=null;
+      S.srs={};S.mnem={};S.mnemT={};S.mnemS={};S.mnemH={};S.syn={};S.synT={};S.prac={};p4Reload();S.cfg=defaultCfg();S.D=null;S.raw=null;S.source='none';S.importedAt=null;
       if(wasSyncing)syncDeleteRemote();
       toast(wasSyncing?'Saved data deleted here and on the sync server.':'Saved data deleted.');render();break}
   }
