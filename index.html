@@ -736,6 +736,42 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 .rvrem summary{cursor:pointer}
 @media(max-width:720px){.tabs{grid-template-columns:repeat(6,1fr)}.tabs a{font-size:12px}}
 /* ==/FEAT:p1css== */
+/* ==FEAT:p3css== */
+.gchip{text-decoration:none;color:var(--ink2);cursor:pointer}
+.gchip:hover{background:var(--card);color:var(--ink)}
+.gchip.ok{color:var(--good);border-color:var(--good);background:transparent}
+.gchip .sh{display:none}
+@media(max-width:720px){.gchip .lg{display:none}.gchip .sh{display:inline}}
+.gprompt{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.gprompt h3{margin-bottom:4px}
+.gtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}
+.gtile{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gtile.on{border-color:var(--s1);background:var(--card)}
+.gsel{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:0;padding:0;width:100%;min-width:0}
+.gsel i{flex:0 0 20px;height:20px;margin-top:1px;border:2px solid var(--ink3);border-radius:6px;position:relative}
+.gsel[aria-pressed="true"] i{background:var(--s1);border-color:var(--s1)}
+.gsel[aria-pressed="true"] i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gsel b{display:block;font-weight:700}
+.gsel small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.35;margin-top:2px}
+.gamt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-left:30px}
+.gamt .field{width:76px;text-align:center}
+.grows{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.ghead{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-bottom:6px}
+.ghead .gst{margin-left:auto;font-size:13px;color:var(--ink2)}
+.grow.ok .ghead b{color:var(--good)}
+.gok{color:var(--good);font-weight:700}
+.gfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.gdots{display:inline-flex;gap:5px}
+.gd{width:12px;height:12px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:inline-block}
+.gd.part{background:var(--card);border-color:var(--good);box-shadow:inset 0 0 0 3px var(--card2)}
+.gd.on{background:var(--good);border-color:var(--good)}
+.gdots.xl{gap:7px}.gdots.xl .gd{width:20px;height:20px}
+.gstreakcard{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.gbig{display:flex;align-items:center;gap:12px}
+.gbig b{font-size:46px;line-height:1;color:var(--good)}
+.gsum{margin-top:12px;color:var(--ink2);font-size:14px}
+.gwork{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink2);max-width:70ch}
+/* ==/FEAT:p3css== */
 </style>
 </head>
 <body>
@@ -743,7 +779,7 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 <header class="top">
   <a class="brand" href="#dashboard"><i>漢</i>KanjiPlus</a>
   <nav class="tabs" aria-label="Sections"><a href="#dashboard" data-r="dashboard"><span class="lg">Dashboard</span><span class="sh">Home</span></a><a href="#watchlist" data-r="watchlist"><span class="lg">Watchlist</span><span class="sh">Watch</span></a><a href="#practice" data-r="practice">Practice</a><a href="#extra-kanji" data-r="extra-kanji">Extra</a><a href="#reading" data-r="reading">Reading</a><a href="#writing" data-r="writing">Writing</a><a href="#review" data-r="review">Reviews</a><a href="#library" data-r="library">Library</a><a href="#stats" data-r="stats">Stats</a><a href="#settings" data-r="settings">Settings</a><a href="#help" data-r="help">Help</a></nav>
-  <div class="chips"><button class="btn sm" id="refbtn" data-act="refresh" hidden>Refresh</button><span id="srcchip" class="chip">Not connected</span></div>
+  <div class="chips"><button class="btn sm" id="refbtn" data-act="refresh" hidden>Refresh</button><a id="goalchip" class="chip gchip" href="#goals">Goals</a><span id="srcchip" class="chip">Not connected</span></div>
 </header>
 <main id="app"></main>
 <p class="foot">Unofficial fan-made companion for WaniKani, not affiliated with WaniKani or Tofugu. Kanji data from KANJIDIC2 via kanji-data.</p>
@@ -1340,6 +1376,7 @@ function renderChip(){
   else{chip.className='chip ok';chip.textContent=S.D.user.name+' · Level '+S.D.user.level+(S.importedAt?' · '+agoText(S.importedAt):'')}
   if(btn){btn.hidden=!S.token.trim();btn.disabled=live.busy;btn.textContent=live.busy?'Updating…':'Refresh'}
   const c=$('#connMsg');if(c)c.textContent=live.busy?live.msg:'';
+  gChipUpdate();
 }
 function softRender(){
   if(S.quiz||S.lesson||!$('#modal').hidden||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)))renderChip();
@@ -1402,7 +1439,7 @@ async function refreshLive(manual){
 const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdSeen:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
 const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},mnemS:{},mnemH:{},syn:{},synT:{},cfg:defaultCfg(),
   sel:new Set(),token:'',storeNote:'',watch:{cat:'leeches',type:'all',q:'',limit:40},lesson:null,quiz:null,loading:true,xq:'',xlimit:90,armed:false,vtab:'words',vq:'',vlimit:60,rd:null,hw:null};
-const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','review','library','stats','settings','help'];
+const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','review','goals','library','stats','settings','help'];
 const NEEDS_DATA=['dashboard','watchlist','practice','stats'];
 
 /* ---------- derived numbers ---------- */
@@ -1495,6 +1532,7 @@ function viewDashboard(){
   ].map(f=>`<div class="fact"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
   return`${S.source==='sample'?demoBanner():''}
   ${availNowCard(D)}
+  ${gTopHtml()}
   <div class="bigs">
     <button class="big pink" data-act="practiceCat" data-cat="leeches"${practicable?'':' disabled'}><span><span class="bl">Leech practice</span><br><span class="bt">Fix what keeps slipping</span></span><span class="bn">${practicable}</span></button>
   </div>
@@ -1774,6 +1812,8 @@ function viewWelcome(){
     ['Extra vocabulary',free,'Under the Extra tab, next to Extra Kanji: JLPT words WaniKani does not teach, offered first from kanji you already know, each with a memory hook, with its own lessons and reviews.'],
     ['Reading',free,'Long stories at every JLPT level, or short sentences chosen to fit the kanji you know. Hover a word (or tap it) to see how it is read, and use the small 文A translate button after a sentence for the English. Kanji you have not learned yet always show their reading; known kanji show it blurred until you hover. It gets sharper once you connect, because it can then see which kanji you know.'],
     ['Writing',free,'Learn to write the kanji WaniKani teaches, level by level. You trace each stroke, then write it from numbered start points with less help each round, then from memory. Later it comes back as reviews with WaniKani-like timings. It is a separate system from WaniKani. The Library tab lists every kanji by level with its writing stage and next review, and forecasts when the next level can open.'],
+    ['Reviews',free,'One page for everything you review beyond WaniKani: Extra Kanji, Extra Vocab, Writing and the words you save while reading. Tick the sections you want and review them in one session. It also finds words that sit in two places so you can remove the extra copy, and it exports your saved words for Anki.'],
+    ['Goals and streaks',free,'Pick what you want to practise, such as Extra Kanji, Extra Vocab, Writing, saved words or stories, and how much per day. KanjiPlus counts it for you and keeps a streak for every goal and one for all of them together.'],
     ['Library',free,'Every WaniKani kanji and then every KanjiPlus kanji in one place, coloured by your SRS stage. Organise them by WaniKani level, JLPT level (N5 to N1), joyo grade or frequency to see which kanji you know where. Tap one for readings, meaning, stroke order, the mnemonic and when it is next due. With your WaniKani data connected you can also list radicals and vocabulary when organised by level. Works without connecting, but the colours need your data.'],
     ['Stats',need,'Item totals by type (radicals, kanji, vocabulary) for WaniKani and for KanjiPlus, then days per level, accuracy per level and per day, the hours you review at, a forecast of upcoming reviews, and a coverage chart: how much of the joyo grades, JLPT levels and frequency bands you already know, from WaniKani and from Extra Kanji together.']
   ];
@@ -1789,6 +1829,7 @@ function viewWelcome(){
     ${syncChoiceHtml()}
     <div class="tools" style="margin-top:14px"><a class="btn" href="#extra-kanji" style="text-decoration:none">Study extra kanji without connecting</a><button class="btn" data-act="useSample">Look around with demo data</button></div>
     <p class="hint">Without connecting, Extra Kanji, Extra Vocab, Reading and Writing work, but your progress is saved in this browser only${SYNC_URL?' and does not follow you to other devices. To keep it across devices, connect a WaniKani account':''}.</p></section>
+  ${gTopHtml(true)}
   ${supportCardHtml()}
   <div class="sectionhead"><h2>What is in here</h2><span class="muted">Every part, in a few lines. <a href="#help">Read the full help</a></span></div>
   <div class="grid">${feats.map(f=>`<section class="card feat"><header><h3>${f[0]}</h3>${f[1]}</header><p class="muted">${f[2]}</p></section>`).join('')}</div>
@@ -1827,6 +1868,12 @@ function viewHelp(){
       <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
       <li><b>Duplicates.</b> If the same word is in two places (a saved word that is also in Extra Vocab, or a word that WaniKani has taught you since), both copies would turn up in your reviews. Duplicates lists them and lets you remove the copy you do not want, or tidy them all up at once. A removed copy is only hidden, and you can bring it back.</li>
       <li><b>Export.</b> Your saved words can be downloaded as a CSV file for Anki or a spreadsheet.</li></ul>`),
+    T('Goals and streaks',free,`<p>Pick what you want to do each day and KanjiPlus keeps score.</p><ul>
+      <li><b>Choosing goals.</b> On the welcome page, on the Goals page or with the small Goals button at the top right, tick what you want to practise (Extra Kanji, Extra Vocab, Writing, the words you saved, stories) and set an amount per day. You can pick several, change the amounts whenever you like, or turn it all off.</li>
+      <li><b>What counts.</b> Lessons and reviews both count toward Extra Kanji, Extra Vocab, Writing and Saved words, from the moment you set the goal. A story counts when you mark it as finished.</li>
+      <li><b>Streaks.</b> Every goal has its own streak, the number of days in a row you reached it, and there is one big streak for days when you reached every goal. A day runs from midnight to midnight on your device's clock. While today is still open, yesterday's streak stays alive.</li>
+      <li><b>Changing amounts.</b> A new amount applies from today. Earlier days keep the amount they had, so raising a goal never breaks a streak you already built.</li>
+      <li><b>Where it is saved.</b> With the rest of your progress: in this browser, and on your other devices if you are connected.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
       <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read.</li>
       <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first.</li>
@@ -1898,7 +1945,7 @@ function viewSettings(){
     <p class="muted" style="max-width:70ch">Pick the mnemonics you wrote, turn them into a short code, and post it on the forum. Anyone can load it and choose which of your mnemonics to take, like an Anki deck. Mnemonics they replace are kept under Previous mnemonics.</p>
     <div class="tools" style="margin-top:10px"><button class="btn primary" data-act="mnShare">Share my mnemonics</button><button class="btn" data-act="mnImport">Import shared mnemonics</button></div></section>
   <section class="card"><header><h3>Your data</h3><span class="sub">Saved in this browser${S.user==='_guest'?'':' for '+esc(S.user)}.${S.storeNote?' '+esc(S.storeNote):''}</span></header>
-    <p class="muted">Mnemonics, accepted meanings, extra-kanji progress and practice history. ${SYNC_URL?'With syncing on, they also follow you to other browsers. A backup file is still a good safety net.':'Back them up if you switch browsers or clear site data.'}${SYNC_URL?' Deleting here also deletes the synced copy.':''}</p>
+    <p class="muted">Mnemonics, accepted meanings, extra-kanji progress, saved words, goals and practice history. ${SYNC_URL?'With syncing on, they also follow you to other browsers. A backup file is still a good safety net.':'Back them up if you switch browsers or clear site data.'}${SYNC_URL?' Deleting here also deletes the synced copy.':''}</p>
     <div class="tools" style="margin-top:10px"><button class="btn" data-act="exportBackup">Download backup</button><label class="btn" style="cursor:pointer">Restore from backup<input type="file" id="backupIn" accept=".json,application/json" hidden></label>
       <button class="btn" data-act="wipe">${S.armed?'Click again to delete everything':'Delete my saved data'}</button></div></section>
   ${real?`<section class="card"><header><h3>WaniKani word list</h3><span class="sub">Optional</span></header>
@@ -3630,7 +3677,7 @@ document.addEventListener('click',e=>{
     case'stlen':setCfg('rdSLen',d.v);break;
     case'stopen':openStory(+d.i);break;
     case'stback':{const y=S.rs&&S.rs._y;S.rs=null;render();scrollTo(0,y||0);break}
-    case'stdone':{if(!S.rs)break;const id=stId(STORIES[S.rs.i]),a=new Set(S.cfg.rdStoryRead||[]);if(a.has(id))a.delete(id);else a.add(id);S.cfg.rdStoryRead=[...a];persistLater('cfg',()=>S.cfg);render();break}
+    case'stdone':{if(!S.rs)break;const id=stId(STORIES[S.rs.i]),a=new Set(S.cfg.rdStoryRead||[]);if(a.has(id))a.delete(id);else{a.add(id);gCount('rd')}S.cfg.rdStoryRead=[...a];persistLater('cfg',()=>S.cfg);render();break}
     case'stnext':{if(!S.rs)break;const n=stNext(S.rs.i);if(n!=null){const y=S.rs._y;openStory(n,true);S.rs._y=y}break}
   }
 });
@@ -3864,7 +3911,7 @@ function hwLessonResolve(it,clean,c){
   if(clean){
     if(idx>=it.steps.length-1){
       it.done=true;it.step=it.steps.length;
-      const t=nowS();S.srs['h'+it.ch]={s:1,n:t+SRS_HOURS[1]*HOUR,c:0,w:0,u:t};hwSave();
+      const t=nowS();S.srs['h'+it.ch]={s:1,n:t+SRS_HOURS[1]*HOUR,c:0,w:0,u:t};hwSave();gCount('wr');
       H.results.push({ch:it.ch,slips:it.slips});
       c.after='Written with no help at all. It joins your reviews.';
     }else{it.step=idx+1;c.after='Clean. The next round has less help.'}
@@ -3878,7 +3925,7 @@ function hwReviewResolve(it,clean,c){
   const H=S.hw,key='h'+it.ch;
   if(it.retry){c.after='Good. That was extra practice, your schedule is already updated.';return}
   const before=S.srs[key]?S.srs[key].s:1;
-  S.srs[key]=applySrs(S.srs[key],!clean);hwSave();
+  S.srs[key]=applySrs(S.srs[key],!clean);hwSave();gCount('wr');
   H.doneN++;H.results.push({ch:it.ch,clean,from:before,to:S.srs[key].s,misses:c.misses,hints:c.hints});
   if(clean)c.after='Correct. Now '+stageName(S.srs[key].s)+'.';
   else{H.q.push({ch:it.ch,retry:true});c.after='That counts as wrong, so it drops to '+stageName(S.srs[key].s)+'. You will write it once more at the end.'}
@@ -3941,7 +3988,7 @@ function hwSummaryHtml(root,H){
   const title={lesson:'Lesson complete',review:'Reviews complete',free:'Practice complete'}[H.mode];
   root.innerHTML=`<div class="qwrap"><div class="qtop"><b style="flex:1">${title}</b></div>
     <div class="qsum"><div class="facts">${facts}</div>${body}
-    <div class="tools">${next}<button class="btn${next?'':' primary'}" data-act="hwQuit">Done</button></div></div></div>`;
+    ${gSumHtml()}<div class="tools">${next}<button class="btn${next?'':' primary'}" data-act="hwQuit">Done</button></div></div></div>`;
 }
 
 /* ---------- drawing ---------- */
@@ -4671,7 +4718,7 @@ function renderQuiz(){
     root.innerHTML=`<div class="qwrap"><div class="qtop"><b style="flex:1">${esc(Q.cfg.title)} complete</b></div>
       <div class="qsum"><div class="facts"><div class="fact"><b>${Q.finished.length-slips.length} / ${Q.finished.length}</b><span>items with no slips</span></div><div class="fact"><b>${Q.wrong}</b><span>wrong answers along the way</span></div></div>
       ${slips.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${slips.map(f=>`<div class="row" style="cursor:default">${tile(f.it)}<div class="rmain"><div class="rn">${esc(f.it.meanings.slice(0,4).join(', '))}</div><div class="rr">${esc(f.it.readings.slice(0,4).join('、'))}</div>${S.mnem[f.it.mk||f.it.key]?`<div class="why" style="white-space:pre-wrap">${esc(S.mnem[f.it.mk||f.it.key])}</div>`:''}</div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>'}
-      <div class="tools">${nxt?`<button class="btn primary" data-act="qnext">${esc(nxt.label)}</button>`:''}<button class="btn${nxt?'':' primary'}" data-act="quitQuiz">Done</button></div></div></div>`;
+      ${gSumHtml()}<div class="tools">${nxt?`<button class="btn primary" data-act="qnext">${esc(nxt.label)}</button>`:''}<button class="btn${nxt?'':' primary'}" data-act="quitQuiz">Done</button></div></div></div>`;
     return;
   }
   const q=Q.cur,it=q.it,res=Q.phase==='result',last=Q.last;
@@ -4698,7 +4745,7 @@ function renderQuiz(){
 }
 function gotRight(Q,it,st){
   st.got++;Q.correct++;Q.done++;
-  if(st.got>=st.need){Q.cfg.onItem(it,st.slips>0);Q.finished.push({it,mistake:st.slips>0})}
+  if(st.got>=st.need){Q.cfg.onItem(it,st.slips>0);gQuizDone(it);Q.finished.push({it,mistake:st.slips>0})}
 }
 function answerQ(){
   const Q=S.quiz,q=Q.cur,it=q.it,val=$('#qa').value;
@@ -4762,6 +4809,200 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
+/* ==FEAT:p3== */
+/* ===================== Daily goals and streaks ===================== */
+/* Everything lives in the progress store (S.srs), so it is saved in this browser for everybody and follows connected people to their
+   other devices without any change on the server:
+     'Gcfg'         the goals you picked:  {s:0,u,v:1,g:{ek:{n:10},…}}
+     'G2026-12-19'  one record per day:    {s:0,u,c:{ek:3,…},t:{ek:10,…}}   what you did, and the amounts that were set at the time */
+const G_DEFS=[
+  {id:'ek',name:'Extra Kanji',ask:'Learn Extra Kanji',sub:'Kanji that WaniKani does not teach. Lessons and reviews both count.',unit:'kanji',def:10,max:200,href:'extra-kanji'},
+  {id:'ev',name:'Extra Vocab',ask:'Learn Extra Vocab',sub:'JLPT words that WaniKani does not teach. Lessons and reviews both count.',unit:'words',def:10,max:200,href:'vocab'},
+  {id:'wr',name:'Writing',ask:'Practise writing kanji',sub:'Write kanji stroke by stroke, then from memory. Lessons and reviews both count.',unit:'kanji',def:5,max:100,href:'writing'},
+  {id:'sw',name:'Saved words',ask:'Learn the words I save while reading',sub:'Words you saved from the reader. Lessons and reviews both count.',unit:'words',def:5,max:100,href:'review'},
+  {id:'rd',name:'Reading',ask:'Read stories',sub:'Every story you mark as finished counts.',unit:'stories',def:1,max:20,href:'reading'}
+];
+const G_BY=new Map(G_DEFS.map(d=>[d.id,d]));
+const gPad=n=>(n<10?'0':'')+n;
+const gKey=d=>d.getFullYear()+'-'+gPad(d.getMonth()+1)+'-'+gPad(d.getDate());
+const gToday=()=>gKey(new Date(nowS()*1000));
+const gIdx=k=>Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))/86400000;
+const gBack=(k,n)=>gKey(new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)-(n===undefined?1:n),12));
+const gIsDay=k=>k.length===11&&k.charCodeAt(0)===71&&k.charCodeAt(5)===45;
+const gDayLabel=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10),12).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const gCfg=()=>{const r=S.srs&&S.srs.Gcfg;return r&&r.g?r:null};
+function gTargets(){
+  const r=gCfg(),o={};
+  if(r)for(const d of G_DEFS){const x=r.g[d.id];if(x)o[d.id]=Math.max(1,Math.min(d.max,Math.round(+x.n)||d.def))}
+  return o;
+}
+/* today's numbers, every goal's streak, and the streak for "every goal on the same day" */
+function gData(){
+  const tg=gTargets(),ids=G_DEFS.map(d=>d.id).filter(id=>tg[id]);
+  const out={n:ids.length,goals:[],done:0,allDone:false,streak:0,best:0,week:[]};
+  if(!ids.length||!S.srs)return out;
+  const days=new Map();
+  for(const k in S.srs)if(gIsDay(k))days.set(k.slice(1),S.srs[k]);
+  const today=gToday();
+  const cnt=(k,id)=>{const r=days.get(k);return r&&r.c?+r.c[id]||0:0};
+  const tgt=(k,id)=>k===today?(tg[id]||0):(+((days.get(k)||{}).t||{})[id]||0);
+  const metG=(k,id)=>{const t=tgt(k,id);return t>0&&cnt(k,id)>=t};
+  const metAll=k=>{
+    const ts=k===today?tg:((days.get(k)||{}).t||{});
+    const L=Object.keys(ts).filter(i=>ts[i]>0);
+    return L.length>0&&L.every(i=>cnt(k,i)>=ts[i]);
+  };
+  /* a streak runs back from today, or from yesterday while today is still open */
+  const streak=pred=>{let k=today,n=pred(k)?1:0;k=gBack(k);while(pred(k)){n++;k=gBack(k)}return n};
+  const best=pred=>{
+    const ks=new Set(days.keys());ks.add(today);
+    const idx=[...ks].filter(pred).map(gIdx).sort((a,b)=>a-b);
+    let b=0,run=0,prev=null;
+    for(const i of idx){run=prev!==null&&i===prev+1?run+1:1;if(run>b)b=run;prev=i}
+    return b;
+  };
+  const wk=[];for(let i=6;i>=0;i--)wk.push(gBack(today,i));
+  for(const id of ids){
+    const def=G_BY.get(id),count=cnt(today,id),target=tg[id];
+    out.goals.push({id,name:def.name,unit:def.unit,href:def.href,target,count,done:count>=target,
+      streak:streak(k=>metG(k,id)),best:best(k=>metG(k,id)),week:wk.map(k=>({k,met:metG(k,id),n:cnt(k,id)}))});
+  }
+  out.done=out.goals.filter(g=>g.done).length;out.allDone=out.done===out.n;
+  out.streak=streak(metAll);out.best=best(metAll);
+  out.week=wk.map(k=>{const r=days.get(k);return{k,state:metAll(k)?'all':(r&&r.c&&Object.keys(r.c).some(i=>r.c[i]>0))?'some':'none'}});
+  return out;
+}
+/* one more done (a lesson, a review, a finished story). Only goals that are switched on are counted. */
+function gCount(id,n){
+  const tg=gTargets();if(!tg[id]||!S.srs)return;
+  const t=nowS(),dk=gToday(),key='G'+dk,old=S.srs[key],c=Object.assign({},old&&old.c),before=c[id]||0;
+  c[id]=before+(n||1);
+  S.srs[key]={s:0,u:t,c,t:tg};
+  if(!old){const lim=gIdx(dk)-400;for(const k in S.srs)if(gIsDay(k)&&gIdx(k.slice(1))<lim)delete S.srs[k]}
+  persistLater('srs',()=>S.srs);
+  gChipUpdate();
+  if(before<tg[id]&&c[id]>=tg[id]){
+    const D=gData(),g=D.goals.find(x=>x.id===id);
+    toast(G_BY.get(id).name+' goal reached.'+(D.allDone?' All goals done today'+(D.streak?', '+D.streak+'-day streak':'')+'.':(g&&g.streak?' '+g.streak+'-day streak.':'')));
+  }
+}
+/* the quiz engine tells us when an item is finished; work out which goal it belongs to */
+function gQuizDone(it){
+  let id=null;
+  if(it.sk&&isRwKey(it.sk))id='sw';
+  else if(it.extra&&it.t==='k')id='ek';
+  else if(it.extra&&it.t==='v')id='ev';
+  if(id)gCount(id);
+}
+function gSave(){
+  const dr=S.gdraft||{},g={};
+  for(const id of Object.keys(dr)){const d=G_BY.get(id);if(d)g[id]={n:Math.max(1,Math.min(d.max,Math.round(+dr[id])||d.def))}}
+  S.srs.Gcfg={s:0,u:nowS(),v:1,g};
+  persistLater('srs',()=>S.srs);
+  S.gdraft=null;S.gedit=false;
+}
+const gDraft=()=>S.gdraft||(S.gdraft=Object.assign({},gTargets()));
+const gStepOf=v=>v>=50?10:v>=20?5:1;
+
+/* ---- the header chip ---- */
+function gChipUpdate(){
+  const el=document.getElementById('goalchip');if(!el)return;
+  const D=gData();
+  if(!D.n){
+    el.className='chip gchip';el.innerHTML='<span class="lg">Set daily goals</span><span class="sh">Goals</span>';
+    el.setAttribute('aria-label','Set daily goals');return;
+  }
+  el.className='chip gchip'+(D.allDone?' ok':'');
+  el.innerHTML=`<span class="lg">Goals ${D.done}/${D.n}${D.streak?' · '+D.streak+'-day streak':''}</span><span class="sh">Goals ${D.done}/${D.n}</span>`;
+  el.setAttribute('aria-label',`Daily goals: ${D.done} of ${D.n} done today`+(D.streak?', '+D.streak+' day streak':''));
+}
+
+/* ---- pieces of the page ---- */
+function gPickerHtml(){
+  const dr=gDraft(),cur=Object.keys(gTargets()).length>0,n=Object.keys(dr).length;
+  const tiles=G_DEFS.map(d=>{
+    const on=dr[d.id]!==undefined;
+    return`<div class="gtile${on?' on':''}">
+      <button type="button" class="gsel" data-act="gtog" data-id="${d.id}" aria-pressed="${on}"><i aria-hidden="true"></i><span><b>${esc(d.ask)}</b><small>${esc(d.sub)}</small></span></button>
+      ${on?`<div class="gamt"><button type="button" class="btn sm" data-act="gstep" data-id="${d.id}" data-d="-1" aria-label="Less ${esc(d.name)}">−</button><input type="number" class="field" min="1" max="${d.max}" step="1" value="${dr[d.id]}" data-gid="${d.id}" aria-label="${esc(d.name)} per day"><button type="button" class="btn sm" data-act="gstep" data-id="${d.id}" data-d="1" aria-label="More ${esc(d.name)}">+</button><span class="muted">${d.unit} a day</span></div>`:''}
+    </div>`}).join('');
+  const label=n?(cur?'Save goals':'Start with these goals'):'Turn goals off';
+  return`<div class="gtiles">${tiles}</div>
+    <div class="tools" style="margin-top:12px"><button type="button" class="btn primary" data-act="gsave"${n||cur?'':' disabled'}>${label}</button>${cur&&S.gedit?'<button type="button" class="btn" data-act="gcancel">Cancel</button>':''}${cur?'':'<button type="button" class="btn" data-act="gnot">Not now</button>'}</div>`;
+}
+function gRowsHtml(D,full){
+  return`<div class="grows">${D.goals.map(g=>{
+    const pct=Math.min(100,100*g.count/g.target);
+    return`<div class="grow${g.done?' ok':''}" data-g="${g.id}"><div class="ghead"><b>${esc(g.name)}</b><span class="num muted">${g.count} / ${g.target} ${esc(g.unit)}</span>${g.done?'<span class="gok" aria-label="Done">✓</span>':''}${full?`<span class="gst">${g.streak?g.streak+'-day streak':'No streak yet'}${g.best>g.streak?' · best '+g.best:''}</span>`:''}</div>
+      ${meterSeg([{v:g.count,w:pct,c:g.done?'var(--good)':'var(--s1)'}])}
+      ${full?`<div class="gfoot"><span class="gdots" role="img" aria-label="The last 7 days, oldest first">${g.week.map(w=>`<i class="gd${w.met?' on':w.n?' part':''}" title="${esc(gDayLabel(w.k))}: ${w.n}"></i>`).join('')}</span><a class="btn sm" href="#${g.href}" style="text-decoration:none">${g.done?'Do more':'Go'}</a></div>`:''}</div>`}).join('')}</div>`;
+}
+function gCardHtml(D){
+  return`<section class="card gcard"><header><h3>Today's goals</h3><span class="sub">${D.allDone?'All done for today':D.done+' of '+D.n+' done'}${D.streak?' · '+D.streak+'-day streak':''}</span><a class="btn sm" href="#goals" style="text-decoration:none">Goals</a></header>${gRowsHtml(D,false)}</section>`;
+}
+/* shown on the welcome page, the dashboard and the Reviews page: progress once goals are set, otherwise a way to set them */
+function gTopHtml(wel){
+  const D=gData();
+  if(D.n)return gCardHtml(D);
+  if(S.cfg.gHide)return'';
+  if(wel)return`<section class="card gpick" id="gpick"><header><h3>What are you here for?</h3><span class="sub">Pick what you want to practise and how much per day</span></header>
+    <p class="muted" style="max-width:68ch">KanjiPlus turns your picks into daily goals and keeps your streaks. Pick as many as you like, change the amounts, and change everything later.</p>
+    <div id="gpickbox">${gPickerHtml()}</div>${guestNote()}</section>`;
+  return`<section class="card gprompt"><div><h3>Set a daily goal</h3><p class="muted">Pick what you want to practise and how much each day. KanjiPlus keeps your streaks.</p></div>
+    <div class="tools"><a class="btn primary" href="#goals" style="text-decoration:none">Choose goals</a><button type="button" class="btn" data-act="gnot">Not now</button></div></section>`;
+}
+/* a line for the end of a quiz or writing session */
+function gSumHtml(){
+  const D=gData();if(!D.n)return'';
+  return`<p class="gsum">Today's goals: ${D.goals.map(g=>`${esc(g.name)} <b>${g.count}/${g.target}</b>${g.done?' ✓':''}`).join(' · ')}${D.streak?' · '+D.streak+'-day streak':''}</p>`;
+}
+function viewGoals(){
+  const D=gData(),set=D.n>0,edit=!set||S.gedit;
+  if(edit&&!S.gdraft)S.gdraft=Object.assign({},gTargets());
+  return`<div class="sectionhead"><h2>Goals</h2><span class="muted">${set?'Daily goals and streaks':'Pick what you want to do each day'}</span></div>
+  ${set?`<section class="card gstreakcard"><div class="gbig"><b class="num">${D.streak}</b><span>day streak<br><small class="muted">${D.allDone?'Every goal is done today':'Reach every goal today to keep it going'}</small></span></div>
+    <span class="gdots xl" role="img" aria-label="The last 7 days, oldest first">${D.week.map(w=>`<i class="gd${w.state==='all'?' on':w.state==='some'?' part':''}" title="${esc(gDayLabel(w.k))}"></i>`).join('')}</span>
+    <span class="muted">Best: ${D.best} day${D.best===1?'':'s'}</span></section>
+  <section class="card"><header><h3>Today</h3><span class="sub">${D.done} of ${D.n} done</span>${S.gedit?'':'<button type="button" class="btn sm" data-act="gedit">Change goals</button>'}</header>${gRowsHtml(D,true)}</section>`:''}
+  ${edit?`<section class="card gpick"><header><h3>${set?'Change your goals':'What are you here for?'}</h3><span class="sub">${set?'Your streaks are kept':'Pick as many as you like'}</span></header>
+    ${set?'':'<p class="muted" style="max-width:68ch">KanjiPlus turns your picks into daily goals and keeps your streaks. Change the amounts to what suits you, and change everything later.</p>'}
+    <div id="gpickbox">${gPickerHtml()}</div>${guestNote()}</section>`:''}
+  <section class="card"><header><h3>How goals work</h3></header>
+    <ul class="gwork">
+      <li>Lessons and reviews both count toward a goal, from the moment you set it. A story counts when you mark it as finished.</li>
+      <li>A day runs from midnight to midnight on your device's clock. The streak is the number of days in a row you reached a goal. While today is still open, yesterday's streak stays alive.</li>
+      <li>The big streak needs every goal you had that day. Changing an amount only changes today and the days after it, earlier days keep the amount they had.</li>
+      <li>Goals and streaks are saved with the rest of your progress${S.user==='_guest'?': in this browser only until you connect WaniKani':', so they follow you to your other devices'}.</li></ul></section>`;
+}
+
+/* ---- clicks ---- */
+function gRepaintPicker(){
+  const b=document.getElementById('gpickbox');
+  if(b)b.innerHTML=gPickerHtml();else render();
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;
+  const d=el.dataset;
+  switch(d.act){
+    case'gtog':{const dr=gDraft(),def=G_BY.get(d.id);if(!def)break;if(dr[d.id]!==undefined)delete dr[d.id];else dr[d.id]=def.def;gRepaintPicker();break}
+    case'gstep':{
+      const dr=gDraft(),def=G_BY.get(d.id);if(!def||dr[d.id]===undefined)break;
+      const v=dr[d.id],st=gStepOf(+d.d<0?v-1:v),nv=Math.max(1,Math.min(def.max,v+(+d.d)*st));
+      dr[d.id]=nv;gRepaintPicker();break}
+    case'gsave':gSave();render();break;
+    case'gedit':S.gedit=true;S.gdraft=Object.assign({},gTargets());render();break;
+    case'gcancel':S.gedit=false;S.gdraft=null;render();break;
+    case'gnot':S.cfg.gHide=true;persistLater('cfg',()=>S.cfg);render();break;
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target;if(!el||!el.dataset||!el.dataset.gid)return;
+  const def=G_BY.get(el.dataset.gid);if(!def)return;
+  const dr=gDraft();if(dr[def.id]===undefined)return;
+  dr[def.id]=Math.max(1,Math.min(def.max,Math.round(+el.value)||def.def));
+  gRepaintPicker();
+});
+/* ==/FEAT:p3== */
 /* ==FEAT:p2== */
 /* ===================== Readings that fade word by word ===================== */
 /* A word is known once its stage reaches the one you chose, on WaniKani, in Extra Vocab or in your saved words (the highest of them counts).
@@ -5056,6 +5297,7 @@ function viewReview(){
     <p>To save a word, point at it while you read (or tap it) and choose “Save word”.</p></section>`;
   return`<div class="sectionhead"><h2>Reviews</h2><span class="muted">${S.cfg.rvHideIntro?'<button class="linkbtn" data-act="rvShowIntro">What is this?</button> · ':''}Everything beyond WaniKani, in one place</span></div>${guestNote()}
   ${intro}
+  ${gTopHtml()}
   <section class="card"><header><h3>What to review</h3><span class="sub">Tick the sections to include</span></header>
     <div class="rvsecs" role="group" aria-label="Sections to include">${tiles}</div></section>
   <div class="bigs">
@@ -5169,7 +5411,7 @@ function render(){
   if(S.loading){app.innerHTML='<section class="card"><p class="muted">Loading…</p></section>';return}
   let html;
   if(NEEDS_DATA.includes(S.route)&&!S.D)html=viewWelcome();
-  else html={dashboard:viewDashboard,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,reading:viewReading,writing:viewWriting,review:viewReview,library:viewLibrary,stats:viewStats,settings:viewSettings,help:viewHelp}[S.route]();
+  else html={dashboard:viewDashboard,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,reading:viewReading,writing:viewWriting,review:viewReview,goals:viewGoals,library:viewLibrary,stats:viewStats,settings:viewSettings,help:viewHelp}[S.route]();
   app.innerHTML=html;
 }
 function setRoute(h){
