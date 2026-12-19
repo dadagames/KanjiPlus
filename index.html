@@ -1111,6 +1111,7 @@ const DOCS=['srs','mnem','mnemT','mnemS','mnemH','syn','synT','prac','cfg'];
 const ukey=n=>'u:'+S.user+':'+n;
 const timers={},pending={};
 function persistLater(name,getter){
+  if(name==='srs')_wmap=null;
   pending[name]=getter;clearTimeout(timers[name]);
   timers[name]=setTimeout(()=>flushOne(name),400);
   if(name!=='cfg'&&typeof syncSoon==='function')syncSoon();
@@ -1830,7 +1831,7 @@ function viewHelp(){
       <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read.</li>
       <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first.</li>
       <li><b>Your own style.</b> Every option can be changed one by one: readings, English, word help, grammar, colours, a romaji line. Your choices are remembered, and Reading options brings them back at any time. In sentence-by-sentence view the arrow keys move on.</li>
-      <li><b>Readings and translation.</b> Kanji you have not learned always show their reading. Known kanji follow your Readings setting. The small translate button after a sentence shows its English.</li>
+      <li><b>Readings and translation.</b> Words you have not learned yet always show their reading (dotted line). A word counts as learned once it reaches Guru on WaniKani, in Extra Vocab or in your saved words, and then its reading fades the way your Readings setting says. Words in none of those lists go by their kanji instead, except readings that cannot be worked out from the kanji (今日 is きょう), which stay until you know the word. In Reading options you can change the stage, or fade by kanji as before. The small translate button after a sentence shows its English.</li>
       <li><b>Short sentences.</b> Switch Read from Stories to Short sentences to make a text from example sentences that fit your kanji, or a JLPT level. Pick Short, Medium or Long and press Make a new text. Nothing repeats until you have seen them all.</li>
       <li><b>Saving words.</b> Point at a word (or tap it) and choose Save word to learn it later under Reviews.</li>
       <li>Tap a kanji below a story for its stroke order, readings and mnemonic.</li></ul>`),
@@ -2939,9 +2940,9 @@ function kanjiGloss(ch){
   if(KWd[ch]&&KWd[ch][1])return KWd[ch][1];
   return KXd[ch]||'';
 }
-function rdTok(t,c,hideUnk){
+function rdTok(t,c,hideUnk,wk){
   if(!Array.isArray(t))return esc(t);
-  const unk=!hideUnk&&[...t[0]].some(ch=>isKanjiCh(ch)&&!c.seen(ch));
+  const unk=!hideUnk&&(wk===true?false:wk===false?[...t[0]].some(isKanjiCh):[...t[0]].some(ch=>isKanjiCh(ch)&&!c.seen(ch)));
   return`<ruby class="${unk?'unk':''}" tabindex="0">${esc(t[0])}<rt>${esc(t[1])}</rt></ruby>`;
 }
 function rdTextHtml(){
@@ -2954,7 +2955,7 @@ function rdTextHtml(){
     const tip=m+(readText(ch)?' · '+readText(ch):'')+' · '+(g?stageName(st.s):'Not started')+(st.next?' · '+(st.next<=nowS()?'due now':'next review in '+fmtIn(st.next-nowS())):'');
     return`<button type="button" class="chip kchip k${g}${unk?' unkchip':''}" data-act="kanji" data-ch="${esc(ch)}" title="${esc(tip)}"><span class="jpc">${esc(ch)}</span> ${esc(m)}</button>`}).join('');
   const newN=hideUnk?0:kan.filter(k=>!c.seen(k)).length;
-  return`<section class="card reader"><header><h3>${esc(R.title||(R.lv?'JLPT N'+R.lv+' sentences':'Sentences for you'))}</h3><span class="sub">${R.lv?'N'+R.lv+' practice':'Matched to your progress'}${hideUnk?'':' · '+(newN?newN+' kanji you have not started (dotted)':'every kanji is one you know')}</span></header>
+  return`<section class="card reader"><header><h3>${esc(R.title||(R.lv?'JLPT N'+R.lv+' sentences':'Sentences for you'))}</h3><span class="sub">${R.lv?'N'+R.lv+' practice':'Matched to your progress'}${hideUnk?'':' · '+(newN?newN+' kanji you have not started'+(o.fw!==false?'':' (dotted)'):'every kanji is one you know')}</span></header>
     ${rdLegend(o)}<div class="${rdJpClass(o,R.list?'jlist':'')}" id="jp">${R.list?sents.map(x=>`<div>${x}</div>`).join(''):`<p>${sents.join('')}</p>`}</div>
     <p class="hint rthint">${esc(rdHintText(o,hideUnk))}</p>
     <details style="margin-top:10px"><summary>Show the full translation</summary><div class="fulltr">${R.sents.map(s=>`<p>${esc(s.tr)}</p>`).join('')}</div></details>
@@ -3012,7 +3013,7 @@ function viewStories(){
     <div class="optrow"><span class="muted">Based on</span><div class="seg" role="group" aria-label="Story source">${[['me','My progress'],['jlpt','A JLPT level']].map(s=>`<button data-act="rdmode" data-v="${s[0]}" aria-pressed="${cfg.rdMode===s[0]}">${s[1]}</button>`).join('')}</div></div>
     ${cfg.rdMode==='me'?`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${[[10,'10'],[20,'20'],[40,'40'],[99,'Any']].map(n=>`<button data-act="stnew" data-n="${n[0]}" aria-pressed="${cfg.rdSNew===n[0]}">${n[1]}</button>`).join('')}</div><span class="hint" style="margin:0">per story, on top of kanji you know</span></div>`
     :`<div class="optrow"><span class="muted">Level</span><div class="seg" role="group" aria-label="JLPT level">${[5,4,3,2,1].map(n=>`<button data-act="rdlevel" data-n="${n}" aria-pressed="${cfg.rdLevel===n}">N${n}</button>`).join('')}</div><span class="hint" style="margin:0">${lvN(cfg.rdLevel)} stories at N${cfg.rdLevel}</span></div>`}
-    <div class="optrow"><span class="muted">Readings</span><div class="seg" role="group" aria-label="Furigana for kanji you know">${[['hover','Hover to reveal'],['all','Always show'],['none','Hide for kanji I know'],['off','Hide all']].map(s=>`<button data-act="rdfg" data-v="${s[0]}" aria-pressed="${cfg.rdFg===s[0]}">${s[1]}</button>`).join('')}</div></div>
+    <div class="optrow"><span class="muted">Readings</span><div class="seg" role="group" aria-label="Furigana for words you know">${[['hover','Hover to reveal'],['all','Always show'],['none',rdNoneLabel()],['off','Hide all']].map(s=>`<button data-act="rdfg" data-v="${s[0]}" aria-pressed="${cfg.rdFg===s[0]}">${s[1]}</button>`).join('')}</div></div>${rdFadeRows()}
     ${cfg.rdMode==='me'&&noProfile?'<p class="hint">Connect WaniKani in Settings so stories can be matched to the kanji you know. Until then they are listed from easiest to hardest.</p>':''}</section>`;
   const card=x=>{const e=x.e,n=stSents(e);
     return`<button type="button" class="stcard${x.read?' done':''}" data-act="stopen" data-i="${x.i}"><span class="stlv l${e.lv}">N${e.lv}</span><span class="sttitle jp fg-all">${stTitleHtml(e,c,false)}</span><span class="sen sten">${esc(e.en)}</span><span class="stbl">${esc(e.blurb)}</span><span class="stmeta">${n} sentences · about ${stMins(e)} min${noProfile?'':' · '+(x.u?x.u+' new kanji':'no new kanji')}${x.read?' · ✓ read':''}</span></button>`};
@@ -3036,7 +3037,7 @@ function viewReader(){
     ${cfg.rdMode==='me'?`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${[0,1,2,3].map(n=>`<button data-act="rdnew" data-n="${n}" aria-pressed="${cfg.rdNew===n}">${n}</button>`).join('')}</div><span class="hint" style="margin:0">per text, on top of kanji you know</span></div>`
     :`<div class="optrow"><span class="muted">Level</span><div class="seg" role="group" aria-label="JLPT level">${[5,4,3,2,1].map(n=>`<button data-act="rdlevel" data-n="${n}" aria-pressed="${cfg.rdLevel===n}">N${n}</button>`).join('')}</div><span class="hint" style="margin:0">${lvCount(cfg.rdLevel)} sentences at N${cfg.rdLevel}</span></div>`}
     <div class="optrow"><span class="muted">Sentences</span><div class="seg" role="group" aria-label="Number of sentences">${[[3,'Short'],[5,'Medium'],[8,'Long']].map(s=>`<button data-act="rdlen" data-n="${s[0]}" aria-pressed="${cfg.rdLen===s[0]}">${s[1]}</button>`).join('')}</div></div>
-    <div class="optrow"><span class="muted">Readings</span><div class="seg" role="group" aria-label="Furigana for kanji you know">${[['hover','Hover to reveal'],['all','Always show'],['none','Hide for kanji I know'],['off','Hide all']].map(s=>`<button data-act="rdfg" data-v="${s[0]}" aria-pressed="${cfg.rdFg===s[0]}">${s[1]}</button>`).join('')}</div></div>
+    <div class="optrow"><span class="muted">Readings</span><div class="seg" role="group" aria-label="Furigana for words you know">${[['hover','Hover to reveal'],['all','Always show'],['none',rdNoneLabel()],['off','Hide all']].map(s=>`<button data-act="rdfg" data-v="${s[0]}" aria-pressed="${cfg.rdFg===s[0]}">${s[1]}</button>`).join('')}</div></div>${rdFadeRows()}
     ${rdAidsRows()}
     <div class="tools" style="margin-top:14px"><button class="btn primary" data-act="rdmake">Make a new text</button><span class="muted">${(()=>{const i=rdSeenInfo();return i.tot?'You have seen '+i.got+' of '+i.tot+' sentences here. Nothing repeats until you have seen them all.':''})()}</span></div>
     ${cfg.rdMode==='me'&&!c.live&&!c.known.size?'<p class="hint">Connect WaniKani in Settings so texts can match the kanji you know. Until then, pick a JLPT level.</p>':''}</section>`;
@@ -3045,7 +3046,7 @@ function viewReader(){
 }
 /* ==== reader2 js begin ==== */
 /* ---------- Reader 2: choose how to read, word and kanji help, grammar explanations ---------- */
-const RD2_DEF={preset:'intermediate',view:'story',help:'click',hw:true,hk:true,gram:'click',tr:'button',hl:false,gloss:false,sp:false,rom:false,cover:false,skip:false};
+const RD2_DEF={preset:'intermediate',view:'story',help:'click',hw:true,hk:true,gram:'click',tr:'button',hl:false,gloss:false,sp:false,rom:false,cover:false,skip:false,fw:true,fs:5};
 const RD2_PRE={
   beginner:{view:'sentence',help:'hover',hw:true,hk:true,gram:'click',tr:'button',hl:true,gloss:false,sp:true,rom:false,cover:false,fg:'all'},
   intermediate:{view:'story',help:'click',hw:true,hk:true,gram:'click',tr:'button',hl:false,gloss:false,sp:false,rom:false,cover:false,fg:'hover'},
@@ -3069,7 +3070,7 @@ function rdoApply(name){
 function rdoSet(k,v){
   if(k==='fg')S.cfg.rdFg=v;
   else S.cfg.rd2=Object.assign({},rdo(),{[k]:v});
-  S.cfg.rd2=Object.assign({},rdo(),{preset:'custom'});
+  S.cfg.rd2=Object.assign({},rdo(),k==='fw'||k==='fs'?{}:{preset:'custom'});
   persistLater('cfg',()=>S.cfg);
 }
 const RD_POS={n:'noun',v1:'verb · ichidan',v1t:'verb · ichidan, transitive',v1i:'verb · ichidan, intransitive',v5:'verb · godan',v5t:'verb · godan, transitive',v5i:'verb · godan, intransitive',vk:'verb · irregular (来る)',vs:'する-verb',v:'verb',a:'い-adjective',na:'な-adjective',adv:'adverb',advto:'adverb (with と)',pn:'pronoun',cj:'conjunction',in:'interjection',ct:'counter',nu:'number',pa:'adnominal (before a noun)',pf:'prefix',sf:'suffix',ns:'noun · also a する-verb',x:'expression',p:'particle',ax:'helper word',nm:'name'};
@@ -3136,7 +3137,7 @@ const RD_GRBTN=i=>`<button type="button" class="grbtn" data-i="${i}" aria-label=
 function rdUnitsHtml(s,an,c,hideUnk,o){
   const D=rdD();let h='';
   an.u.forEach((u,k)=>{
-    const kind=u[1]&7,inner=s._pt[k].map(t=>rdTok(t,c,hideUnk)).join('');
+    const kind=u[1]&7,wk=hideUnk?null:rdWordState(u,s._pt[k],o),inner=s._pt[k].map(t=>rdTok(t,c,hideUnk,wk)).join('');
     if(kind===0){h+=inner;return}
     let cls='w k'+kind,at='';
     if(o.hl&&(kind===2||kind===5)){const n=rdNote(u),ct=rdCatOf(n);if(ct&&ct!=='pat')cls+=' gp gc-'+ct}
@@ -3508,7 +3509,7 @@ function rdAidsRows(){
     `<div class="optrow"><span class="muted">Aids</span>${rdoTg('Colour the particles','hl',o.hl)}${rdoTg('Meaning under each word','gloss',o.gloss)}</div>`;
 }
 function rdHintText(o,hideUnk){
-  const a=[hideUnk?'Hover over a blurred word, or tap it, to see how it is read.':'Words with a kanji you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.'];
+  const a=[hideUnk?'Hover over a blurred word, or tap it, to see how it is read.':(o.fw!==false?'Words you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.':'Words with a kanji you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.')];
   if(o.help==='hover')a.push('Point at a word to see what it means and the kanji in it.');
   else if(o.help==='click')a.push('Click a word to see what it means and the kanji in it.');
   if(o.gram==='click')a.push('Click a sentence, or its small 文法 button, for the grammar.');
@@ -3533,7 +3534,8 @@ function viewStoryOpts(){
     <div class="rdgrp">
       <h4 class="subhead">Reading</h4>
       ${rdoSeg('Show','view',[['story','The whole story'],['sentence','One sentence at a time']],raw.view,raw.view==='sentence'?'Use the arrow keys to move on':'')}
-      ${rdoSeg('Readings','fg',[['all','Always'],['hover','Hover to reveal'],['none','Hide for kanji I know'],['off','Hide all']],fg,fg==='none'?'kanji you have not learned still show theirs':fg==='off'?'click a word to see it':'')}
+      ${rdoSeg('Readings','fg',[['all','Always'],['hover','Hover to reveal'],['none',rdNoneLabel()],['off','Hide all']],fg,fg==='none'?(raw.fw!==false?'words you have not learned still show theirs':'kanji you have not learned still show theirs'):fg==='off'?'click a word to see it':'')}
+      ${rdFadeRows()}
       ${rdoSeg('English','tr',[['button','Translate button'],['always','Always shown'],['never','Never']],raw.cover?'always':raw.tr,raw.cover?'shown first while sentences are hidden':'')}
       <h4 class="subhead">Help while reading</h4>
       <div class="rdmos" role="group" aria-label="Word help">
@@ -3567,7 +3569,7 @@ function viewStory(){
   const kan=stKanji(e).slice().sort((a,b)=>(!hideUnk&&(c.seen(a)?1:0)-(c.seen(b)?1:0))||0);
   const newN=hideUnk?0:kan.filter(k=>!c.seen(k)).length;
   const nxt=stNext(R.i);
-  return`<div class="stbar"><button class="btn sm" data-act="stback">← All stories</button><span class="stlv l${e.lv}">N${e.lv}</span><span class="muted">${stSents(e)} sentences · about ${stMins(e)} min${hideUnk?'':' · '+(newN?newN+' kanji you have not started (dotted)':'every kanji is one you know')}</span><button type="button" class="btn sm" data-act="rdopts" style="margin-left:auto">⚙ Reading options</button></div>
+  return`<div class="stbar"><button class="btn sm" data-act="stback">← All stories</button><span class="stlv l${e.lv}">N${e.lv}</span><span class="muted">${stSents(e)} sentences · about ${stMins(e)} min${hideUnk?'':' · '+(newN?newN+' kanji you have not started'+(o.fw!==false?'':' (dotted)'):'every kanji is one you know')}</span><button type="button" class="btn sm" data-act="rdopts" style="margin-left:auto">⚙ Reading options</button></div>
   <section class="card reader"><h2 class="sttitleh jp fg-all">${stTitleHtml(e,c,false)}</h2><div class="sen sten">${esc(e.en)}</div>
     <div id="rdStage">${rdStageInner()}</div>
     <div class="stend"><button class="btn${isRead?'':' primary'}" data-act="stdone">${isRead?'✓ Read · mark as unread':'I finished it · mark as read'}</button>${nxt!=null?`<button class="btn${isRead?' primary':''}" data-act="stnext">Next story →</button>`:''}<button class="btn" data-act="stback">Back to the list</button></div>
@@ -4760,6 +4762,40 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
+/* ==FEAT:p2== */
+/* ===================== Readings that fade word by word ===================== */
+/* A word is known once its stage reaches the one you chose, on WaniKani, in Extra Vocab or in your saved words (the highest of them counts).
+   A word that is in none of those lists falls back to the old rule (every kanji in it started), except a reading that cannot be worked out
+   from its kanji (今日 きょう), which stays until the word itself is known. */
+var _wmap=null;
+function rdWordMap(){
+  if(_wmap)return _wmap;
+  const m=new Map(),put=(w,s)=>{if(!w)return;const n=wnorm(w),o=m.get(n);if(o===undefined||s>o)m.set(n,s)};
+  if(S.D&&S.source==='import')for(const i of S.D.items)if(i.t==='v'&&i.ch)put(i.ch,i.srs>0?i.srs:0);
+  for(const key in S.srs){
+    const r=S.srs[key];if(!r||r.x)continue;
+    if(key[0]==='v'){const v=VW_BY.get(key);if(v)put(v.w,r.s||0)}
+    else if(isRwKey(key))put(rwSplit(key).w,r.s||0);
+  }
+  return _wmap=m;
+}
+/* true: the word is known, so its reading may fade. false: not known yet, the reading stays. null: no word data, the kanji decide. */
+function rdWordState(u,toks,o){
+  if(o.fw===false)return null;
+  if(!toks.some(Array.isArray))return null;
+  const e=rdEnt(u);
+  if(e){const st=rdWordMap().get(wnorm(e[0]));if(st!==undefined)return st>=(+o.fs||5)}
+  for(const t of toks)if(Array.isArray(t)&&rdIrr(t[0],t[1]))return false;
+  return null;
+}
+const rdNoneLabel=()=>rdo().fw===false?'Hide for kanji I know':'Hide for words I know';
+function rdFadeRows(){
+  const fg=S.cfg.rdFg;if(fg!=='hover'&&fg!=='none')return'';
+  const o=rdo(),w=o.fw!==false;
+  return rdoSeg('Fade readings','fw',[[true,'As I learn each word'],[false,'As I learn each kanji']],w,w?'a word fades once you know it':'a reading fades once you know every kanji in it')
+    +(w?rdoSeg('A word counts as known at','fs',[[1,'Started'],[5,'Guru'],[7,'Master'],[8,'Enlightened']],+o.fs||5,'on WaniKani, in Extra Vocab or in your saved words'):'');
+}
+/* ==/FEAT:p2== */
 /* ==FEAT:p1== */
 /* ===================== Reviews: one page for every extra study list, plus words saved from the reader ===================== */
 /* Saved words live in the same progress store as Extra Kanji, Extra Vocab and Writing (S.srs, which already syncs), under keys like R食べる|たべる.
@@ -5126,7 +5162,7 @@ document.addEventListener('input',e=>{
 /* the Vocab page lives under the Extra tab */
 const tabOf=r=>r==='vocab'?'extra-kanji':r;
 function render(){
-  wcHide();
+  _wmap=null;wcHide();
   const app=$('#app');
   $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===tabOf(S.route)?'page':'false'));
   renderChip();
