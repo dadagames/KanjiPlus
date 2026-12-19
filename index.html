@@ -715,13 +715,34 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 .mnbox2{margin-top:14px}
 .mncode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;letter-spacing:.14em;font-weight:700}
 .mnro{font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+/* ==FEAT:p1css== */
+.rvsecs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.rvsec{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer}
+.rvsec:hover{background:var(--card2)}
+.rvsec input{width:18px;height:18px;accent-color:var(--kan);flex:none;margin-top:3px}
+.rvsec.off{opacity:.6}
+.rvt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rvn{font-weight:700;font-size:15px}
+.rvl{font-size:13px;color:var(--ink2)}
+.rvd{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);margin-right:2px}
+.rvgo{font-size:13px;margin-top:4px}
+.duprow{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-top:1px solid var(--line)}
+.duprow:first-child{border-top:0}
+.dupcopies{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.dupcopy{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:13px;background:var(--card2)}
+.wc-s{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.wcs-ok{font-weight:600;color:var(--good)}
+.rvrem{padding:12px 16px}
+.rvrem summary{cursor:pointer}
+@media(max-width:720px){.tabs{grid-template-columns:repeat(6,1fr)}.tabs a{font-size:12px}}
+/* ==/FEAT:p1css== */
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <a class="brand" href="#dashboard"><i>漢</i>KanjiPlus</a>
-  <nav class="tabs" aria-label="Sections"><a href="#dashboard" data-r="dashboard"><span class="lg">Dashboard</span><span class="sh">Home</span></a><a href="#watchlist" data-r="watchlist">Watchlist</a><a href="#practice" data-r="practice">Practice</a><a href="#extra-kanji" data-r="extra-kanji">Extra</a><a href="#reading" data-r="reading">Reading</a><a href="#writing" data-r="writing">Writing</a><a href="#library" data-r="library">Library</a><a href="#stats" data-r="stats">Stats</a><a href="#settings" data-r="settings">Settings</a><a href="#help" data-r="help">Help</a></nav>
+  <nav class="tabs" aria-label="Sections"><a href="#dashboard" data-r="dashboard"><span class="lg">Dashboard</span><span class="sh">Home</span></a><a href="#watchlist" data-r="watchlist"><span class="lg">Watchlist</span><span class="sh">Watch</span></a><a href="#practice" data-r="practice">Practice</a><a href="#extra-kanji" data-r="extra-kanji">Extra</a><a href="#reading" data-r="reading">Reading</a><a href="#writing" data-r="writing">Writing</a><a href="#review" data-r="review">Reviews</a><a href="#library" data-r="library">Library</a><a href="#stats" data-r="stats">Stats</a><a href="#settings" data-r="settings">Settings</a><a href="#help" data-r="help">Help</a></nav>
   <div class="chips"><button class="btn sm" id="refbtn" data-act="refresh" hidden>Refresh</button><span id="srcchip" class="chip">Not connected</span></div>
 </header>
 <main id="app"></main>
@@ -1380,7 +1401,7 @@ async function refreshLive(manual){
 const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdSeen:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
 const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},mnemS:{},mnemH:{},syn:{},synT:{},cfg:defaultCfg(),
   sel:new Set(),token:'',storeNote:'',watch:{cat:'leeches',type:'all',q:'',limit:40},lesson:null,quiz:null,loading:true,xq:'',xlimit:90,armed:false,vtab:'words',vq:'',vlimit:60,rd:null,hw:null};
-const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','library','stats','settings','help'];
+const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','review','library','stats','settings','help'];
 const NEEDS_DATA=['dashboard','watchlist','practice','stats'];
 
 /* ---------- derived numbers ---------- */
@@ -1800,12 +1821,18 @@ function viewHelp(){
       <li>Reviews use the same timings as WaniKani and run as one session with everything that is due. Press Stop whenever you like: every answer is already saved.</li>
       <li>It is a separate system, so nothing here changes your WaniKani progress.</li></ul>
       <p><b>Extra Vocabulary</b> sits under the same tab. It teaches JLPT N5 to N1 words that WaniKani does not. You can have the words made only of kanji you already know offered first, show only those, or go by JLPT level alone. Words with a kanji WaniKani never teaches are marked Uses extra kanji. Each word shows how it is built and has a memory hook, and you can write your own. Lessons are 3, 5 or 10 words, and reviews use the same timings.</p>`),
+    T('Reviews',free,`<p>One page for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p><ul>
+      <li><b>Pick your sections.</b> Tick the sections you want in this session. You can review only your Extra Kanji, or Extra Kanji and Writing without the saved words, or any mix. Kanji, vocabulary and saved words come mixed in one quiz, and Writing follows it.</li>
+      <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
+      <li><b>Duplicates.</b> If the same word is in two places (a saved word that is also in Extra Vocab, or a word that WaniKani has taught you since), both copies would turn up in your reviews. Duplicates lists them and lets you remove the copy you do not want, or tidy them all up at once. A removed copy is only hidden, and you can bring it back.</li>
+      <li><b>Export.</b> Your saved words can be downloaded as a CSV file for Anki or a spreadsheet.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
       <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read.</li>
       <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first.</li>
       <li><b>Your own style.</b> Every option can be changed one by one: readings, English, word help, grammar, colours, a romaji line. Your choices are remembered, and Reading options brings them back at any time. In sentence-by-sentence view the arrow keys move on.</li>
       <li><b>Readings and translation.</b> Kanji you have not learned always show their reading. Known kanji follow your Readings setting. The small translate button after a sentence shows its English.</li>
       <li><b>Short sentences.</b> Switch Read from Stories to Short sentences to make a text from example sentences that fit your kanji, or a JLPT level. Pick Short, Medium or Long and press Make a new text. Nothing repeats until you have seen them all.</li>
+      <li><b>Saving words.</b> Point at a word (or tap it) and choose Save word to learn it later under Reviews.</li>
       <li>Tap a kanji below a story for its stroke order, readings and mnemonic.</li></ul>`),
     T('Writing',free,`<p>Learn to write the kanji WaniKani teaches, level by level. It is a separate system from WaniKani.</p><ul>
       <li>A lesson gives you 3, 5 or 8 kanji at a time. First you trace each stroke. Then you write from numbered start points, and every round shows less help, until you write each kanji once with no help at all.</li>
@@ -2679,12 +2706,12 @@ function vocabAll(){
   return out.map(x=>x.v);
 }
 const vPool=()=>vocabAll().filter(v=>!S.srs[v.key]);
-function vDue(){const t=nowS(),out=[];for(const key in S.srs){const v=VW_BY.get(key);if(!v)continue;const r=S.srs[key];if(r.s<9&&r.n&&r.n<=t)out.push(v)}return out}
+function vDue(){const t=nowS(),out=[];for(const key in S.srs){const v=VW_BY.get(key);if(!v)continue;const r=S.srs[key];if(r.x)continue;if(r.s<9&&r.n&&r.n<=t)out.push(v)}return out}
 function vStats(){
   const t=nowS();let started=0,due=0,burned=0,nextAt=null;const groups=[0,0,0,0,0,0];
   for(const key in S.srs){
     const v=VW_BY.get(key);if(!v)continue;
-    const r=S.srs[key];started++;groups[stageGroup(r.s)]++;
+    const r=S.srs[key];if(r.x)continue;started++;groups[stageGroup(r.s)]++;
     if(r.s>=9)burned++;else if(r.n){if(r.n<=t)due++;else if(nextAt==null||r.n<nextAt)nextAt=r.n}
   }
   return{started,due,burned,groups,nextAt};
@@ -2718,8 +2745,8 @@ function vFiltered(){
   return list.filter(v=>{
     const r=S.srs[v.key];
     if(st==='new'&&r)return false;
-    if(st==='learning'&&!(r&&r.s<5))return false;
-    if(st==='known'&&!(r&&r.s>=5))return false;
+    if(st==='learning'&&!(r&&r.s<5&&!r.x))return false;
+    if(st==='known'&&!(r&&r.s>=5&&!r.x))return false;
     return !q||v.w.includes(q)||v.rd.includes(q)||v.m.toLowerCase().includes(q);
   });
 }
@@ -2730,7 +2757,7 @@ function vListHtml(){
   const rows=shown.map(v=>{const r=S.srs[v.key],u=v.kj.filter(k=>!c.seen(k)).length;
     return`<div class="row" data-act="vopen" data-key="${esc(v.key)}"><span class="tile t-v tw">${esc(v.w)}</span>
       <div class="rmain"><div class="rn">${esc(v.m)}</div><div class="rr">${esc(v.rd)}</div><div class="tags">${vTags(v)}${u&&c.live?`<span class="tag name">${u} new kanji</span>`:''}</div></div>
-      <div class="rside">${r?pillSrs(r.s):'<span class="pill s0">Not started</span>'}</div></div>`}).join('');
+      <div class="rside">${r?(r.x?'<span class="pill s0">Removed</span>':pillSrs(r.s)):'<span class="pill s0">Not started</span>'}</div></div>`}).join('');
   return`<div class="rows">${rows}</div>`+(list.length>shown.length?`<div style="text-align:center;margin-top:12px"><button class="btn" data-act="vmore">Show ${Math.min(60,list.length-shown.length)} more of ${list.length-shown.length}</button></div>`:'');
 }
 
@@ -2828,13 +2855,13 @@ function openVocab(key){
   const v=VW_BY.get(key);if(!v)return;const r=S.srs[key],m=$('#modal');
   const rec=r?((r.c+r.w?`${r.c} right, ${r.w} slips`:'')+(r.n&&r.s<9?((r.c+r.w?', n':'N')+'ext review '+(r.n<=nowS()?'now':'in '+inText(r.n))):'')):'';
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Word details">
-    <div style="display:flex;gap:14px;align-items:center"><span class="tile t-v tw lg">${esc(v.w)}</span><div style="min-width:0"><h3>${esc(v.m)}</h3><div class="muted" style="margin-top:2px">${esc(v.rd)} · ${r?esc(stageName(r.s)):'Not started'}</div></div></div>
+    <div style="display:flex;gap:14px;align-items:center"><span class="tile t-v tw lg">${esc(v.w)}</span><div style="min-width:0"><h3>${esc(v.m)}</h3><div class="muted" style="margin-top:2px">${esc(v.rd)} · ${r?(r.x?'Removed':esc(stageName(r.s))):'Not started'}</div></div></div>
     <div class="tags" style="margin-top:12px">${vTags(v)}</div>
     ${rec?`<p class="hint">Your record: ${esc(rec)}</p>`:''}
     <div style="margin-top:12px">${vBreakdown(v)}</div>
     <p class="hint"><a href="https://jisho.org/search/${encodeURIComponent(v.w)}" target="_blank" rel="noopener">Example sentences on Jisho</a></p>
     <div style="margin-top:14px">${personalHtml(key,true)}</div>
-    <div class="tools" style="margin-top:16px;justify-content:flex-end">${!r?`<button class="btn" data-act="vlearn" data-key="${esc(key)}">Learn this now</button>`:''}${r&&r.s<9?`<button class="btn" data-act="vreset" data-key="${esc(key)}">Restart at Apprentice 1</button>`:''}${!r||r.s<5?`<button class="btn" data-act="vknow" data-key="${esc(key)}">I already know this</button>`:''}<button class="btn primary" data-act="closeModal">Close</button></div></div>`;
+    <div class="tools" style="margin-top:16px;justify-content:flex-end">${!r?`<button class="btn" data-act="vlearn" data-key="${esc(key)}">Learn this now</button>`:''}${r&&r.x?`<button class="btn" data-act="vback" data-key="${esc(key)}">Bring back</button>`:''}${r&&r.s<9&&!r.x?`<button class="btn" data-act="vreset" data-key="${esc(key)}">Restart at Apprentice 1</button>`:''}${(!r||r.s<5)&&!(r&&r.x)?`<button class="btn" data-act="vknow" data-key="${esc(key)}">I already know this</button>`:''}<button class="btn primary" data-act="closeModal">Close</button></div></div>`;
   m.hidden=false;
 }
 
@@ -3314,6 +3341,7 @@ function wcHtml(s,an,k,o){
         if(f){let p0=0;const segs=[];f.forEach((len,j)=>{const t=surf.slice(p0,p0+len);p0+=len;if(t)segs.push(t)});if(segs.length>1)brk=`<span class="jp">${esc(segs.join(' + '))}</span> · `}
         h+=`<div class="wc-f">${surf!==e[0]?`<b class="jp">${esc(surf)}</b> is ${brk?'':'the '}`:''}${brk}<b>${esc(note[1])}</b>${surf!==e[0]?` of <span class="jp">${esc(e[0])}</span>`:''}</div>`;
       }
+      h+=wcSaveHtml(u,e,k);
     }else if(surf.trim()){
       h+=`<div class="wc-h"><span class="wc-w jp">${esc(surf)}</span></div>`;
     }
@@ -4622,7 +4650,7 @@ function syncCardHtml(){
 }
 
 /* ---------- quiz ---------- */
-const qMeanings=it=>it.meanings.concat(S.syn[it.key]||[]);
+const qMeanings=it=>it.meanings.concat(S.syn[it.mk||it.key]||[]);
 function startQuiz(cfg){
   const qs=[];
   for(const it of cfg.items){qs.push({it,k:'meaning'});if(it.readings.length)qs.push({it,k:'reading'})}
@@ -4640,7 +4668,7 @@ function renderQuiz(){
     Q.nextFn=nxt&&nxt.fn;
     root.innerHTML=`<div class="qwrap"><div class="qtop"><b style="flex:1">${esc(Q.cfg.title)} complete</b></div>
       <div class="qsum"><div class="facts"><div class="fact"><b>${Q.finished.length-slips.length} / ${Q.finished.length}</b><span>items with no slips</span></div><div class="fact"><b>${Q.wrong}</b><span>wrong answers along the way</span></div></div>
-      ${slips.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${slips.map(f=>`<div class="row" style="cursor:default">${tile(f.it)}<div class="rmain"><div class="rn">${esc(f.it.meanings.slice(0,4).join(', '))}</div><div class="rr">${esc(f.it.readings.slice(0,4).join('、'))}</div>${S.mnem[f.it.key]?`<div class="why" style="white-space:pre-wrap">${esc(S.mnem[f.it.key])}</div>`:''}</div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>'}
+      ${slips.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${slips.map(f=>`<div class="row" style="cursor:default">${tile(f.it)}<div class="rmain"><div class="rn">${esc(f.it.meanings.slice(0,4).join(', '))}</div><div class="rr">${esc(f.it.readings.slice(0,4).join('、'))}</div>${S.mnem[f.it.mk||f.it.key]?`<div class="why" style="white-space:pre-wrap">${esc(S.mnem[f.it.mk||f.it.key])}</div>`:''}</div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>'}
       <div class="tools">${nxt?`<button class="btn primary" data-act="qnext">${esc(nxt.label)}</button>`:''}<button class="btn${nxt?'':' primary'}" data-act="quitQuiz">Done</button></div></div></div>`;
     return;
   }
@@ -4654,12 +4682,12 @@ function renderQuiz(){
     else if(it.extra&&it.on){const kk=keyReadings(it.ch);info='Accepted: on\'yomi or kun\'yomi'+(kk.length?'. Most used: '+esc(kk.join('、')):'')}
     else info='Readings: '+esc([...readingSet(it.readings)].slice(0,6).join('、'));
     const syn=(q.k==='meaning'&&!last.r&&last.shown.trim())?`<div><button class="btn sm" data-act="addSyn" style="margin-top:8px">My answer was right: accept “${esc(last.shown.trim())}”</button></div>`:'';
-    const note=it.extra||!last.r||mnGet(it.key);
-    fb=`<div class="qfb"><b class="${last.r?'okt':'bad'}">${verdict}</b><div class="muted" style="margin-top:4px">${info}</div>${it.t==='k'&&it.ch?`<div style="margin-top:6px">${readCompactHtml(it.ch,8)}</div>`:''}${last.r?'':'<div class="faint" style="margin-top:4px">You will see this one again shortly.</div>'}${syn}${note?`<div style="margin-top:10px">${mnemHtml(it.key,!!it.extra,2)}</div>`:''}</div>`;
+    const note=it.extra||!last.r||mnGet(it.mk||it.key);
+    fb=`<div class="qfb"><b class="${last.r?'okt':'bad'}">${verdict}</b><div class="muted" style="margin-top:4px">${info}</div>${it.t==='k'&&it.ch?`<div style="margin-top:6px">${readCompactHtml(it.ch,8)}</div>`:''}${last.r?'':'<div class="faint" style="margin-top:4px">You will see this one again shortly.</div>'}${syn}${note?`<div style="margin-top:10px">${mnemHtml(it.mk||it.key,!!it.extra,2)}</div>`:''}</div>`;
   }
   const hint=q.k==='reading'&&it.on?` <span class="faint">on'yomi or kun'yomi</span>`:'';
   root.innerHTML=`<div class="qwrap"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="Stop here. Everything you answered is already saved.">Stop</button>${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
-    <div class="qmeta"><span class="muted">${esc(Q.cfg.label)}</span><span class="tag ${Q.cfg.badgeClass||'name'}">${esc(Q.cfg.badge||'')}</span></div>
+    <div class="qmeta"><span class="muted">${esc(Q.cfg.label)}</span>${(it.sec||Q.cfg.badge)?`<span class="tag ${it.sec?(it.secCls||'name'):(Q.cfg.badgeClass||'name')}">${esc(it.sec||Q.cfg.badge||'')}</span>`:''}</div>
     <div class="qcard t-${it.t}"><div class="qchar">${esc(it.ch)}</div></div>
     <div class="qprompt">${TYN[it.t]} <b>${label}</b>${hint}</div>
     <form class="qform" id="qform" autocomplete="off"><input id="qa" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.k==='reading'?'ここに答え':'Your response'}" aria-label="${label} answer" class="${res?(last.r?'ok':'no'):''}"${res?' readonly':''} value="${res?esc(last.shown):''}"><button type="submit" aria-label="${res?'Continue':'Submit'}" title="${res?'Continue (Enter)':'Submit (Enter)'}">→</button></form>${fb}</div>`;
@@ -4684,7 +4712,7 @@ function answerQ(){
 function overrideAsRight(){
   const Q=S.quiz;if(!Q||Q.phase!=='result'||Q.last.r)return;
   const q=Q.cur,it=q.it;if(q.k!=='meaning')return;
-  if(!addSynonym(it.key,Q.last.shown))return;
+  if(!addSynonym(it.mk||it.key,Q.last.shown))return;
   const st=Q.stat.get(it.key);st.slips--;Q.wrong--;
   const idx=Q.queue.indexOf(q);if(idx>=0)Q.queue.splice(idx,1);
   Q.last.r=2;gotRight(Q,it,st);renderQuiz();
@@ -4732,6 +4760,368 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
+/* ==FEAT:p1== */
+/* ===================== Reviews: one page for every extra study list, plus words saved from the reader ===================== */
+/* Saved words live in the same progress store as Extra Kanji, Extra Vocab and Writing (S.srs, which already syncs), under keys like R食べる|たべる.
+   A record is {s,n,c,w,u} like all the others, plus g (the meaning), q (the sentence it was saved from), a (when it was saved) and x (1 once it is removed:
+   the record stays, hidden, so the removal also reaches your other devices and can be undone). s:0 means saved but not learned yet.
+   An Extra Vocab record can carry x too, for a word that was removed as a duplicate. */
+const RW_P='R';
+const rwKey=(w,r)=>RW_P+w+'|'+(r||w);
+const isRwKey=k=>typeof k==='string'&&k.charCodeAt(0)===82&&k.indexOf('|')>1;
+const rwSplit=key=>{const i=key.indexOf('|');return{w:key.slice(1,i),r:key.slice(i+1)}};
+function rwItem(key,r){const p=rwSplit(key);return{key,w:p.w,rd:p.r,m:r.g||'',q:r.q||'',a:r.a||r.u||0,r,kj:[...p.w].filter(isKanjiCh)}}
+function rwAll(){const out=[];for(const key in S.srs){if(!isRwKey(key))continue;const r=S.srs[key];if(r&&!r.x)out.push(rwItem(key,r))}return out}
+function rwRemovedList(){
+  const out=[];
+  for(const key in S.srs){
+    const r=S.srs[key];if(!r||!r.x)continue;
+    if(isRwKey(key)){const it=rwItem(key,r);out.push({key,sec:'Saved words',w:it.w,m:it.m,rd:it.rd,r})}
+    else if(key[0]==='v'&&VW_BY.has(key)){const v=VW_BY.get(key);out.push({key,sec:'Extra Vocab',w:v.w,m:v.m,rd:v.rd,r})}
+  }
+  return out;
+}
+function rwStats(){
+  const t=nowS();let saved=0,fresh=0,started=0,due=0,burned=0,nextAt=null;const groups=[0,0,0,0,0,0];
+  for(const it of rwAll()){
+    const r=it.r;saved++;
+    if(!(r.s>=1)){fresh++;continue}
+    started++;groups[stageGroup(r.s)]++;
+    if(r.s>=9)burned++;else if(r.n){if(r.n<=t)due++;else if(nextAt==null||r.n<nextAt)nextAt=r.n}
+  }
+  return{saved,fresh,started,due,burned,groups,nextAt};
+}
+const rwDue=()=>{const t=nowS();return rwAll().filter(it=>it.r.s>=1&&it.r.s<9&&it.r.n&&it.r.n<=t)};
+const rwPool=()=>rwAll().filter(it=>!(it.r.s>=1)).sort((a,b)=>a.a-b.a);
+function rwGloss(g){
+  g=String(g||'').replace(/\s+/g,' ').trim();
+  if(g.length<=100)return g;
+  let out='';
+  for(const p of g.split('; ')){const n=out?out+'; '+p:p;if(n.length>100)break;out=n}
+  return out||g.slice(0,99)+'…';
+}
+function rwSave(w,rd,gloss,sent){
+  const key=rwKey(w,rd),t=nowS(),old=S.srs[key];
+  if(old&&!old.x)return false;
+  const rec=Object.assign({s:0,n:null,c:0,w:0,a:t},old||{});
+  delete rec.x;rec.u=t;
+  if(gloss)rec.g=gloss;
+  if(sent)rec.q=sent;
+  S.srs[key]=rec;persistLater('srs',()=>S.srs);return true;
+}
+/* removing keeps the record (hidden) so the removal syncs; bringing it back keeps the progress it had */
+function srsRemove(key){const old=S.srs[key];if(!old||old.x)return false;S.srs[key]=Object.assign({},old,{x:1,u:nowS()});persistLater('srs',()=>S.srs);return true}
+function srsBack(key){const old=S.srs[key];if(!old||!old.x)return false;const rec=Object.assign({},old);delete rec.x;rec.u=nowS();S.srs[key]=rec;persistLater('srs',()=>S.srs);return true}
+/* a saved word answers like Extra Vocab: meaning, and the reading when the word has kanji. The hook and extra meanings are shared with the Extra Vocab word of the same spelling. */
+function rwQItem(it){
+  const rd=it.kj.length&&it.rd&&it.rd!==it.w?[it.rd]:[];
+  return{key:it.key,sk:it.key,mk:'v'+it.w,t:'v',ch:it.w,meanings:splitMeanings(it.m||''),readings:rd,extra:true,sec:'Saved word',secCls:'name',vocab:it};
+}
+/* the new record after an answer: keeps the extra fields (meaning, sentence) that applySrs does not know about */
+function rwApply(key,mistake){
+  const old=S.srs[key]||{};
+  S.srs[key]=Object.assign({},old,applySrs(old.s>=1?old:null,mistake));
+  persistLater('srs',()=>S.srs);
+}
+const rwStart=(key)=>{const t=nowS();S.srs[key]=Object.assign({},S.srs[key],{s:1,n:t+SRS_HOURS[1]*HOUR,c:0,w:0,u:t});persistLater('srs',()=>S.srs)};
+
+/* ---- WaniKani vocabulary on the connected account (for spotting duplicates) ---- */
+let _wvf=null,_wvfD=null;
+function wkVocabFind(w){
+  if(!(S.D&&S.source==='import'))return null;
+  if(_wvfD!==S.D){
+    _wvfD=S.D;const ex=new Map(),sk=new Map();
+    for(const i of S.D.items)if(i.t==='v'&&i.ch){const n=wnorm(i.ch);if(!ex.has(n))ex.set(n,i);const k=wskel(n);if(k.length>=2&&!sk.has(k))sk.set(k,i)}
+    _wvf={ex,sk};
+  }
+  const n=wnorm(w);if(_wvf.ex.has(n))return _wvf.ex.get(n);
+  const k=wskel(n);return k.length>=2?(_wvf.sk.get(k)||null):null;
+}
+
+/* ---- the Save button on the word card in the reader ---- */
+function rwCanSave(u,e){const kind=u[1]&7;return !!e&&!!e[2]&&(kind===1||kind===3||kind===4||kind===6)&&!(u[1]>>3)}
+function wcSaveInner(k,e){
+  const key=rwKey(e[0],e[1]||e[0]),r=S.srs[key],on=r&&!r.x;
+  return on?`<span class="wcs-ok">✓ Saved</span><button type="button" class="linkbtn" data-act="wunsave" data-u="${k}">Remove</button><a class="linkbtn" href="#review">Open Reviews</a>`
+    :`<button type="button" class="btn sm" data-act="wsave" data-u="${k}" title="Keep this word to learn and review later">+ Save word</button>`;
+}
+function wcSaveHtml(u,e,k){return rwCanSave(u,e)?`<div class="wc-s" data-u="${k}">${wcSaveInner(k,e)}</div>`:''}
+function wcEntryOf(btn){
+  const c=btn.closest('.wcard'),R=typeof rdSrc==='function'?rdSrc():null;if(!c||!R||!R.sents)return null;
+  const s=R.sents[+c.dataset.i];if(!s)return null;
+  const an=rdAn(s);if(!an)return null;
+  const k=+btn.dataset.u,u=an.u[k],e=u&&rdEnt(u);
+  return e&&rwCanSave(u,e)?{s,an,u,e,k}:null;
+}
+
+/* ---- sections, and what is due in each ---- */
+const RV_SECS=['kanji','vocab','write','read'];
+const rvSel=()=>Object.assign({kanji:true,vocab:true,write:true,read:true},S.cfg.rvSec||{});
+function rvInfo(){
+  const xs=xStats(),vs=vStats(),hs=hwStats(),rs=rwStats();
+  return[
+    {id:'kanji',name:'Extra Kanji',route:'extra-kanji',due:xs.due,started:xs.started,next:xs.nextAt,note:'Kanji WaniKani does not teach'},
+    {id:'vocab',name:'Extra Vocab',route:'vocab',due:vs.due,started:vs.started,next:vs.nextAt,note:'JLPT words WaniKani does not teach'},
+    {id:'write',name:'Writing',route:'writing',due:hs.due,started:hs.started,next:hs.nextAt,note:'Writing kanji by hand'},
+    {id:'read',name:'Saved words',route:'',due:rs.due,started:rs.started,next:rs.nextAt,fresh:rs.fresh,note:'Words you saved while reading'}
+  ];
+}
+function rvDueItems(sel){
+  const items=[],t=nowS();
+  if(sel.kanji)for(const ch in S.srs){const r=S.srs[ch],k=NEW_BY.get(ch);if(k&&r&&!wkHas(ch)&&!r.x&&r.s<9&&r.n&&r.n<=t)items.push(Object.assign(newQItem(k),{sec:'Extra Kanji',secCls:'freq'}))}
+  if(sel.vocab)for(const v of vDue())items.push(Object.assign(vQItem(v),{sec:'Extra Vocab',secCls:'jlpt'}));
+  if(sel.read)for(const it of rwDue())items.push(rwQItem(it));
+  return items;
+}
+function rvOnItem(q,mistake){
+  const key=q.sk||q.ch;
+  if(isRwKey(key))rwApply(key,mistake);
+  else{S.srs[key]=applySrs(S.srs[key],mistake);persistLater('srs',()=>S.srs)}
+}
+function rvStart(){
+  const sel=rvSel();
+  const writeLeft=()=>sel.write?hwDueList().length:0;
+  const run=()=>{
+    const items=rvDueItems(sel);
+    if(!items.length){
+      S.quiz=null;renderQuiz();
+      if(writeLeft()){hwStartReviews();return}
+      render();return;
+    }
+    startQuiz({title:'Reviews',label:'Reviews',badge:'',items:shuffle(items),onItem:rvOnItem,
+      next:()=>{
+        const n=rvDueItems(sel).length;
+        if(n)return{label:'Review '+n+' more that came due',fn:run};
+        const w=writeLeft();
+        return w?{label:'Continue with Writing reviews ('+w+')',fn:()=>{S.quiz=null;renderQuiz();hwStartReviews()}}:null;
+      }});
+  };
+  if(!rvDueItems(sel).length&&!writeLeft()){toast('Nothing is due in the sections you ticked.');return}
+  run();
+}
+
+/* ---- duplicates: the same word in two places ---- */
+function rvDups(){
+  const out=[],seen=new Set();
+  for(const it of rwAll()){
+    const parts=[{sec:'read',key:it.key,r:it.r}];
+    const vk='v'+it.w,vr=S.srs[vk],vw=VW_BY.get(vk);
+    if(vr&&!vr.x&&vw&&(!it.rd||it.rd===it.w||kata2hira(vw.rd)===kata2hira(it.rd))){parts.push({sec:'vocab',key:vk,r:vr});seen.add(vk)}
+    const wk=wkVocabFind(it.w);if(wk)parts.push({sec:'wk',it:wk});
+    if(parts.length>1)out.push({w:it.w,rd:it.rd,m:it.m,parts});
+  }
+  if(S.D&&S.source==='import')for(const key in S.srs){
+    if(key[0]!=='v'||seen.has(key))continue;
+    const v=VW_BY.get(key),r=S.srs[key];if(!v||!r||r.x)continue;
+    const wk=wkVocabFind(v.w);if(wk)out.push({w:v.w,rd:v.rd,m:v.m,parts:[{sec:'vocab',key,r},{sec:'wk',it:wk}]});
+  }
+  return out;
+}
+const RV_SECNAME={read:'Saved words',vocab:'Extra Vocab',wk:'WaniKani'};
+/* the copies a tidy-up would remove: everything WaniKani has, otherwise the copy that is less far along (a tie keeps Extra Vocab) */
+function rvTidyPlan(){
+  const rm=[];
+  for(const g of rvDups()){
+    const mine=g.parts.filter(p=>p.sec!=='wk');
+    if(g.parts.some(p=>p.sec==='wk')){mine.forEach(p=>rm.push(p.key));continue}
+    const best=mine.slice().sort((a,b)=>((b.r.s||0)-(a.r.s||0))||(a.sec==='vocab'?-1:1))[0];
+    mine.forEach(p=>{if(p!==best)rm.push(p.key)});
+  }
+  return rm;
+}
+function rvDupsHtml(){
+  const d=rvDups();
+  if(!d.length)return`<p class="muted">No duplicates. Nothing is in two places at once.</p>`;
+  const rows=d.slice(0,60).map(g=>{
+    const copies=g.parts.map(p=>{
+      if(p.sec==='wk'){const st=p.it&&p.it.srs>=1?stageName(p.it.srs):'On your account';return`<span class="dupcopy"><b>WaniKani</b><span class="muted">${esc(st)}</span><span class="faint">kept, cannot be removed here</span></span>`}
+      const st=p.r.s>=1?stageName(p.r.s):'Not started';
+      return`<span class="dupcopy"><b>${RV_SECNAME[p.sec]}</b><span class="muted">${esc(st)}</span><button class="btn sm" data-act="rvRm" data-key="${esc(p.key)}" aria-label="Remove ${esc(g.w)} from ${RV_SECNAME[p.sec]}">Remove</button></span>`;
+    }).join('');
+    return`<div class="duprow"><span class="tile t-v tw">${esc(g.w)}</span><div class="rmain"><div class="rn">${esc(g.m)}</div>${g.rd&&g.rd!==g.w?`<div class="rr">${esc(g.rd)}</div>`:''}<div class="dupcopies">${copies}</div></div></div>`;
+  }).join('');
+  const plan=rvTidyPlan();
+  const tidy=S.rvConfirm
+    ?`<div class="tools" style="margin-top:12px"><span class="muted">Remove ${plan.length} cop${plan.length===1?'y':'ies'}? Where WaniKani has the word, the other copies go. Otherwise the copy that is further along stays.</span><button class="btn sm primary" data-act="rvTidyYes">Yes, tidy up</button><button class="btn sm" data-act="rvTidyNo">Cancel</button></div>`
+    :`<div class="tools" style="margin-top:12px"><button class="btn sm" data-act="rvTidy">Tidy up all duplicates</button></div>`;
+  return`<div class="duplist">${rows}</div>${d.length>60?`<p class="hint">Showing 60 of ${d.length}. Tidying up deals with all of them.</p>`:''}${tidy}`;
+}
+
+/* ---- saved words: the list ---- */
+function rwFiltered(){
+  const q=(S.rvq||'').trim().toLowerCase(),st=S.cfg.rvStatus||'all';
+  return rwAll().filter(it=>{
+    const r=it.r;
+    if(st==='new'&&r.s>=1)return false;
+    if(st==='learning'&&!(r.s>=1&&r.s<5))return false;
+    if(st==='known'&&!(r.s>=5))return false;
+    return !q||it.w.includes(q)||it.rd.includes(q)||it.m.toLowerCase().includes(q);
+  }).sort((a,b)=>b.a-a.a);
+}
+function rwListHtml(){
+  const list=rwFiltered(),lim=S.rvlimit||60,shown=list.slice(0,lim);
+  if(!list.length)return`<p class="muted" style="padding:10px 2px">${rwAll().length?'No saved words match.':'Nothing saved yet. While you read, point at a word (or tap it) and choose “Save word”.'}</p>`;
+  const rows=shown.map(it=>{
+    const r=it.r,vr=S.srs['v'+it.w],inV=!!(vr&&!vr.x&&VW_BY.has('v'+it.w)),onWk=!!wkVocabFind(it.w);
+    return`<div class="row" data-act="rwopen" data-key="${esc(it.key)}"><span class="tile t-v tw">${esc(it.w)}</span>
+      <div class="rmain"><div class="rn">${esc(it.m)}</div>${it.rd&&it.rd!==it.w?`<div class="rr">${esc(it.rd)}</div>`:''}${it.q?`<div class="why jp">${esc(it.q)}</div>`:''}
+      ${inV||onWk?`<div class="tags">${inV?'<span class="tag freq">Also in Extra Vocab</span>':''}${onWk?'<span class="tag jlpt">On WaniKani</span>':''}</div>`:''}</div>
+      <div class="rside">${r.s>=1?pillSrs(r.s):'<span class="pill s0">Not started</span>'}</div></div>`;
+  }).join('');
+  return`<div class="rows">${rows}</div>`+(list.length>shown.length?`<div style="text-align:center;margin-top:12px"><button class="btn" data-act="rvmore">Show ${Math.min(60,list.length-shown.length)} more of ${list.length-shown.length}</button></div>`:'');
+}
+function rwOpen(key){
+  const r=S.srs[key];if(!r)return;
+  const it=rwItem(key,r),m=$('#modal');
+  const rec=r.s>=1?((r.c+r.w?`${r.c} right, ${r.w} slips`:'')+(r.n&&r.s<9?((r.c+r.w?', n':'N')+'ext review '+(r.n<=nowS()?'now':'in '+inText(r.n))):'')):'';
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Saved word">
+    <div style="display:flex;gap:14px;align-items:center"><span class="tile t-v tw lg">${esc(it.w)}</span><div style="min-width:0"><h3>${esc(it.m)}</h3><div class="muted" style="margin-top:2px">${it.rd&&it.rd!==it.w?esc(it.rd)+' · ':''}${r.s>=1?esc(stageName(r.s)):'Not started'}</div></div></div>
+    ${it.q?`<p class="why jp" style="margin-top:12px">${esc(it.q)}</p>`:''}
+    ${rec?`<p class="hint">Your record: ${esc(rec)}</p>`:''}
+    <div style="margin-top:12px">${vBreakdown(it)}</div>
+    <p class="hint"><a href="https://jisho.org/search/${encodeURIComponent(it.w)}" target="_blank" rel="noopener">Example sentences on Jisho</a></p>
+    <div style="margin-top:14px">${personalHtml('v'+it.w,true)}</div>
+    <div class="tools" style="margin-top:16px;justify-content:flex-end">${r.s<1?`<button class="btn" data-act="rwlearn" data-key="${esc(key)}">Learn this now</button>`:''}${r.s>=1&&r.s<9?`<button class="btn" data-act="rwreset" data-key="${esc(key)}">Restart at Apprentice 1</button>`:''}${r.s<5?`<button class="btn" data-act="rwknow" data-key="${esc(key)}">I already know this</button>`:''}<button class="btn" data-act="rvRm" data-key="${esc(key)}">Remove</button><button class="btn primary" data-act="closeModal">Close</button></div></div>`;
+  m.hidden=false;
+}
+function rvRemovedHtml(){
+  const list=rwRemovedList();
+  if(!list.length)return'';
+  return`<details class="card rvrem"><summary><b>Removed (${list.length})</b> <span class="muted">Hidden from reviews. Bring one back and it carries on where it was.</span></summary>
+    <div class="rows" style="margin-top:8px">${list.map(x=>`<div class="row" style="cursor:default"><span class="tile t-v tw">${esc(x.w)}</span><div class="rmain"><div class="rn">${esc(x.m)}</div><div class="rr">${esc(x.sec)}${x.r.s>=1?' · '+esc(stageName(x.r.s)):''}</div></div><div class="rside"><button class="btn sm" data-act="rvBack" data-key="${esc(x.key)}">Bring back</button></div></div>`).join('')}</div></details>`;
+}
+function rvCsv(){
+  const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  return rwAll().sort((a,b)=>a.a-b.a).map(it=>[it.w,it.rd===it.w?'':it.rd,it.m,it.q].map(q).join(',')).join('\r\n')+'\r\n';
+}
+function rvDownload(name,text,mime){
+  try{
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime||'text/plain'}));
+    a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return true;
+  }catch(e){return false}
+}
+
+/* ---- the page ---- */
+function viewReview(){
+  if(S.lesson&&S.lesson.kind==='r')return viewRLesson();
+  const info=rvInfo(),sel=rvSel(),rs=rwStats();
+  const on=info.filter(x=>sel[x.id]),dueSel=on.reduce((a,x)=>a+x.due,0);
+  const nexts=on.map(x=>x.next).filter(Boolean),nextAt=nexts.length?Math.min(...nexts):null;
+  const sub=!on.length?'Tick at least one section':dueSel?dueSel+' due now':nextAt?'Next review in '+inText(nextAt):'Nothing to review yet';
+  const batch=Math.min(S.cfg.rwBatch||5,rs.fresh);
+  const tiles=info.map(x=>{
+    const line=x.due?`<span class="rvd">${x.due}</span> due now`:x.next?`Next in ${esc(inText(x.next))}`:x.started?'Nothing due':'Nothing started';
+    return`<label class="rvsec${sel[x.id]?'':' off'}"><input type="checkbox" data-rvsec="${x.id}"${sel[x.id]?' checked':''} aria-label="Include ${esc(x.name)}"><span class="rvt"><span class="rvn">${esc(x.name)}</span><span class="rvl">${line}</span><span class="muted">${x.started} started${x.id==='read'&&x.fresh?` · ${x.fresh} new`:''}</span><span class="faint">${esc(x.note)}</span>${x.route?`<a class="rvgo" href="#${x.route}">Open ${esc(x.name)}</a>`:''}</span></label>`;
+  }).join('');
+  const dups=rvDups();
+  const intro=S.cfg.rvHideIntro?'':`<section class="card intro"><header><h3>What is this page?</h3><button class="btn sm" data-act="rvHideIntro">Got it</button></header>
+    <p>One place for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing, and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p>
+    <p>Tick the sections you want, then start one session. Typing reviews (kanji, vocabulary, saved words) come mixed together, and Writing follows. Lessons for Extra Kanji, Extra Vocab and Writing are on their own pages. Saved words have their lessons here.</p>
+    <p>To save a word, point at it while you read (or tap it) and choose “Save word”.</p></section>`;
+  return`<div class="sectionhead"><h2>Reviews</h2><span class="muted">${S.cfg.rvHideIntro?'<button class="linkbtn" data-act="rvShowIntro">What is this?</button> · ':''}Everything beyond WaniKani, in one place</span></div>${guestNote()}
+  ${intro}
+  <section class="card"><header><h3>What to review</h3><span class="sub">Tick the sections to include</span></header>
+    <div class="rvsecs" role="group" aria-label="Sections to include">${tiles}</div></section>
+  <div class="bigs">
+    <button class="big blue" data-act="rvStart"${dueSel?'':' disabled'}><span><span class="bl">Reviews</span><br><span class="bt">${esc(sub)}</span></span><span class="bn">${dueSel}</span></button>
+    <button class="big pink" data-act="rwLessons"${batch?'':' disabled'}><span><span class="bl">Saved words</span><br><span class="bt">${batch?'Learn '+batch+' new word'+(batch===1?'':'s'):'No new saved words'}</span></span><span class="bn">${rs.fresh}</span></button>
+  </div>
+  <p class="hint" style="margin:-4px 2px 0">Press Stop whenever you like, every answer you gave is already saved.</p>
+  <section class="card" id="rvdups"><header><h3>Duplicates</h3><span class="sub">${dups.length?dups.length+' word'+(dups.length===1?' is':'s are')+' in more than one place':'None right now'}</span></header>
+    <p class="hint" style="margin-top:0">A duplicate is the same word in two places: a saved word that is also in Extra Vocab, or a word you started here that WaniKani has since taught. Both copies would turn up in your reviews. Remove the one you do not want. Its progress is kept, hidden, and you can bring it back.</p>
+    ${rvDupsHtml()}</section>
+  <section class="card"><header><h3>Saved words</h3><span class="sub">${rs.saved} saved · ${rs.started} learning or known</span></header>
+    <div class="tools" style="margin-bottom:12px">
+      <div class="seg" role="group" aria-label="Show">${[['all','All'],['new','Not started'],['learning','Learning'],['known','Guru and up']].map(s=>`<button data-act="rvstatus" data-v="${s[0]}" aria-pressed="${(S.cfg.rvStatus||'all')===s[0]}">${s[1]}</button>`).join('')}</div>
+      <input type="search" id="rvq" placeholder="Search a word, reading or meaning" value="${esc(S.rvq||'')}" aria-label="Search saved words" style="flex:1 1 200px"></div>
+    <div id="rwlist">${rwListHtml()}</div>
+    <div class="optrow"><span class="muted">Lesson size</span><div class="seg" role="group" aria-label="Lesson size">${[3,5,10].map(n=>`<button data-act="rwbatch" data-n="${n}" aria-pressed="${(S.cfg.rwBatch||5)===n}">${n} words</button>`).join('')}</div></div>
+    <div class="tools" style="margin-top:12px"><button class="btn sm" data-act="rvExport"${rs.saved?'':' disabled'}>Export saved words (CSV)</button><span class="hint" style="margin:0">Word, reading, meaning and sentence, one per line. In Anki use File, Import.</span></div></section>
+  ${rvRemovedHtml()}`;
+}
+
+/* ---- lessons for saved words ---- */
+function viewRLesson(){
+  const L=S.lesson,it=L.items[L.i],last=L.i===L.items.length-1;
+  return`<div class="sectionhead"><h2>Lesson ${L.i+1} of ${L.items.length}</h2><button class="btn sm" data-act="endLesson">Back</button></div>
+  <section class="card lesson">
+    <div class="lhead"><span class="tile t-v tw lg">${esc(it.w)}</span><div style="min-width:0"><h3>${esc(it.m)}</h3><div class="muted" style="margin-top:2px">${it.rd&&it.rd!==it.w?esc(it.rd):''}</div><div class="tags" style="margin-top:6px"><span class="tag name">Saved word</span></div></div></div>
+    ${it.q?`<p class="why jp" style="margin-top:12px">${esc(it.q)}</p>`:''}
+    <div style="margin-top:14px">${vBreakdown(it)}</div>
+    <p class="hint"><a href="https://jisho.org/search/${encodeURIComponent(it.w)}" target="_blank" rel="noopener">Example sentences on Jisho</a></p>
+    <div style="margin-top:14px">${mnemHtml('v'+it.w,true,3)}</div>
+    <div class="tools" style="margin-top:16px;justify-content:space-between">
+      <button class="btn sm" data-act="lessonKnow">I already know this one</button>
+      <span style="display:flex;gap:8px"><button class="btn" data-act="lessonPrev"${L.i?'':' disabled'}>Previous</button>
+      <button class="btn primary" data-act="${last?'lessonQuiz':'lessonNext'}">${last?'Start quiz':'Next word'}</button></span></div>
+    ${last?`<p class="hint" style="text-align:right">The quiz asks the meaning${L.items.some(x=>x.kj.length)?' and the reading':''} of each word. Passing it starts the words in your review schedule.</p>`:''}</section>`;
+}
+function startRLessons(list){
+  const items=(list&&list.length?list:rwPool().slice(0,S.cfg.rwBatch||5));
+  if(!items.length){toast('No new saved words to learn.');return}
+  S.lesson={kind:'r',items:items.slice(),i:0,route:'review'};
+  if(S.route!=='review')go('review');else render();
+  scrollTo(0,0);
+}
+function startRLessonQuiz(){
+  const items=S.lesson.items;S.lesson=null;
+  startQuiz({title:'Lesson quiz',label:'Saved words · Lesson quiz',badge:'Saved word',badgeClass:'name',items:items.map(rwQItem),
+    onItem:q=>rwStart(q.sk),
+    next:()=>{const p=rwPool();return p.length?{label:'Next '+Math.min(S.cfg.rwBatch||5,p.length)+' lessons',fn:()=>{S.quiz=null;renderQuiz();startRLessons()}}:null}});
+}
+
+/* ---- events ---- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;
+  const d=el.dataset;
+  switch(d.act){
+    case'wsave':case'wunsave':{
+      const x=wcEntryOf(el);if(!x)break;
+      const w=x.e[0],rd=x.e[1]||w,key=rwKey(w,rd);
+      if(d.act==='wsave'){
+        const sent=x.an.text.length<=80?x.an.text:'';
+        rwSave(w,rd,rwGloss(x.e[2]),sent);
+      }else srsRemove(key);
+      const box=el.closest('.wc-s');if(box)box.innerHTML=wcSaveInner(x.k,x.e);
+      break}
+    case'rvStart':rvStart();break;
+    case'rwLessons':startRLessons();break;
+    case'rvHideIntro':setCfg('rvHideIntro',true);break;
+    case'rvShowIntro':setCfg('rvHideIntro',false);break;
+    case'rvstatus':S.rvlimit=60;setCfg('rvStatus',d.v);break;
+    case'rvmore':S.rvlimit=(S.rvlimit||60)+60;{const l=$('#rwlist');if(l)l.innerHTML=rwListHtml()}break;
+    case'rwbatch':setCfg('rwBatch',+d.n);break;
+    case'rwopen':rwOpen(d.key);break;
+    case'rwlearn':{const r=S.srs[d.key];if(!r)break;closeModal();startRLessons([rwItem(d.key,r)]);break}
+    case'rwknow':{const t=nowS();S.srs[d.key]=Object.assign({},S.srs[d.key],{s:5,n:t+SRS_HOURS[5]*HOUR,c:0,w:0,u:t});persistLater('srs',()=>S.srs);closeModal();render();break}
+    case'rwreset':{const t=nowS();S.srs[d.key]=Object.assign({},S.srs[d.key],{s:1,n:t,c:0,w:0,u:t});persistLater('srs',()=>S.srs);closeModal();render();toast('Restarted at Apprentice 1. It is due for review now.');break}
+    case'rvRm':{
+      const k=d.key,name=isRwKey(k)?rwSplit(k).w:(VW_BY.get(k)||{}).w||'';
+      srsRemove(k);
+      if(!$('#modal').hidden)closeModal();
+      S.rvConfirm=false;render();toast('Removed '+name+'. You can bring it back under “Removed”.');break}
+    case'rvBack':{srsBack(d.key);render();toast('Brought back.');break}
+    case'rvTidy':S.rvConfirm=true;render();break;
+    case'rvTidyNo':S.rvConfirm=false;render();break;
+    case'rvTidyYes':{const plan=rvTidyPlan();plan.forEach(k=>srsRemove(k));S.rvConfirm=false;render();toast('Removed '+plan.length+' duplicate cop'+(plan.length===1?'y':'ies')+'.');break}
+    case'rvExport':{
+      const n=rwAll().length;
+      if(rvDownload('kanjiplus-saved-words.csv',rvCsv(),'text/csv'))toast('Saved '+n+' word'+(n===1?'':'s')+'.');else toast('Could not save the file here.');
+      break}
+    case'vback':{srsBack(d.key);closeModal();render();break}
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.rvsec){
+    const s=Object.assign({},rvSel());s[t.dataset.rvsec]=t.checked;
+    S.cfg.rvSec=s;persistLater('cfg',()=>S.cfg);render();
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='rvq'){S.rvq=e.target.value;S.rvlimit=60;clearTimeout(S._rvq);S._rvq=setTimeout(()=>{const l=$('#rwlist');if(l)l.innerHTML=rwListHtml()},120)}
+});
+/* ==/FEAT:p1== */
 /* ---------- shell and routing ---------- */
 /* the Vocab page lives under the Extra tab */
 const tabOf=r=>r==='vocab'?'extra-kanji':r;
@@ -4743,7 +5133,7 @@ function render(){
   if(S.loading){app.innerHTML='<section class="card"><p class="muted">Loading…</p></section>';return}
   let html;
   if(NEEDS_DATA.includes(S.route)&&!S.D)html=viewWelcome();
-  else html={dashboard:viewDashboard,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,reading:viewReading,writing:viewWriting,library:viewLibrary,stats:viewStats,settings:viewSettings,help:viewHelp}[S.route]();
+  else html={dashboard:viewDashboard,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,reading:viewReading,writing:viewWriting,review:viewReview,library:viewLibrary,stats:viewStats,settings:viewSettings,help:viewHelp}[S.route]();
   app.innerHTML=html;
 }
 function setRoute(h){
@@ -4844,9 +5234,9 @@ document.addEventListener('click',e=>{
     case'startReviews':startNewReviews();break;
     case'lessonNext':S.lesson.i++;render();scrollTo(0,0);break;
     case'lessonPrev':S.lesson.i--;render();scrollTo(0,0);break;
-    case'lessonQuiz':S.lesson.kind==='v'?startVLessonQuiz():startLessonQuiz();break;
+    case'lessonQuiz':S.lesson.kind==='r'?startRLessonQuiz():S.lesson.kind==='v'?startVLessonQuiz():startLessonQuiz();break;
     case'lessonKnow':{
-      const L=S.lesson,k=L.items[L.i];S.srs[L.kind==='v'?k.key:k.ch]={s:5,n:nowS()+SRS_HOURS[5]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs);
+      const L=S.lesson,k=L.items[L.i];if(L.kind==='r'){const t=nowS();S.srs[k.key]=Object.assign({},S.srs[k.key],{s:5,n:t+SRS_HOURS[5]*HOUR,c:0,w:0,u:t})}else S.srs[L.kind==='v'?k.key:k.ch]={s:5,n:nowS()+SRS_HOURS[5]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs);
       L.items.splice(L.i,1);
       if(!L.items.length){S.lesson=null;toast('Marked as known. That was the last one in this lesson.')}else if(L.i>=L.items.length)L.i=L.items.length-1;
       render();scrollTo(0,0);break}
