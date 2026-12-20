@@ -2018,10 +2018,10 @@ function viewHelp(){
       <li>It is a separate system, so nothing here changes your WaniKani progress.</li></ul>
       <p><b>Extra Vocabulary</b> sits under the same tab. It teaches JLPT N5 to N1 words that WaniKani does not. You can have the words made only of kanji you already know offered first, show only those, or go by JLPT level alone. Words with a kanji WaniKani never teaches are marked Uses extra kanji. Each word shows how it is built and has a memory hook, and you can write your own. Lessons are 3, 5 or 10 words, and reviews use the same timings.</p>`),
     T('Example sentences',free,`<p>Every kanji card and every word card has an Example sentences box, and so do the lessons for Extra Kanji, Extra Vocab and saved words.</p><ul>
-      <li><b>What you see.</b> Up to three short sentences with the kanji or word marked, and the English underneath. Most come from the Tanaka Corpus, the sentence collection of Tatoeba, and were picked to be short and to use as few kanji as possible beyond the ones you are likely to know. A few were written for KanjiPlus.</li>
-      <li><b>Name kanji and old forms.</b> These hardly ever turn up in everyday sentences, so for many of them the box shows a short note written for KanjiPlus instead, for example which modern kanji an old form stands for, or a name or place they are used in.</li>
-      <li><b>WaniKani vocabulary.</b> When you are connected, a WaniKani vocabulary card also shows the sentences WaniKani itself gives for that word. They are fetched with your own token when you open the card, together with its mnemonic.</li>
-      <li><b>Loading.</b> The sentences are one file (about half a megabyte) that your browser downloads the first time a card needs it and then usually keeps.</li></ul>`),
+      <li><b>What you see.</b> Up to three short, easy sentences with the kanji or word marked and the English underneath. The word is a word of its own in the sentence, not hidden inside a longer one, and the other words and kanji are ones you probably know. Most come from the Tanaka Corpus, the sentence collection of Tatoeba; the others were written for KanjiPlus.</li>
+      <li><b>Rare kanji.</b> Name kanji and old forms hardly ever turn up in everyday sentences, so for some of them the box shows fewer than three, or a short note written for KanjiPlus, for example which modern kanji an old form stands for.</li>
+      <li><b>WaniKani vocabulary.</b> A WaniKani vocabulary card shows easy examples from KanjiPlus first and, below them, the sentences WaniKani itself gives for the word. Those are fetched with your own token when you open the card.</li>
+      <li><b>Loading.</b> The sentences are in two files that your browser downloads the first time a card needs them (about half a megabyte each) and then usually keeps: one for kanji and Extra Vocab, one for WaniKani vocabulary.</li></ul>`),
     T('Reviews',free,`<p>One page for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p><ul>
       <li><b>Pick your sections.</b> Tick the sections you want in this session. You can review only your Extra Kanji, or Extra Kanji and Writing without the saved words, or any mix. Kanji, vocabulary and saved words come mixed in one quiz, and Writing follows it.</li>
       <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
@@ -2125,7 +2125,7 @@ function viewSettings(){
   <section class="card"><header><h3>About</h3></header>
     <p class="muted" style="max-width:70ch">KanjiPlus is an unofficial, free companion for WaniKani and is not affiliated with WaniKani or Tofugu. It reads your data with the token you give it.${SYNC_URL||SHARE_URL?(SYNC_URL?' The optional sync store run by this page\'s author keeps your mnemonics and extra-kanji progress under your WaniKani username and does not keep your token.':'')+(SHARE_URL?' Short codes for shared mnemonic decks are kept on a small store run by the author, which holds only the deck you shared.':''):' It has no server of its own.'}</p>
     <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). The texts you add yourself are split into words in your browser with <a href="https://github.com/takuyaa/kuromoji.js" target="_blank" rel="noopener">kuromoji.js</a> (Apache 2.0) and its IPADIC dictionary (NAIST), and their meanings come from a compact copy of JMdict. The news sentences are from the Recent events page of Japanese Wikipedia (CC BY-SA 4.0), and the news articles are from the archive of Japanese Wikinews (CC BY). Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
-    <p class="muted" style="max-width:70ch;margin-top:8px">Vocabulary lists are the JLPT lists compiled by Jonathan Waller (<a href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">tanos.co.uk</a>, CC BY), as packaged in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>. Stroke data is from <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), simplified for this page. The mnemonics, memory hooks and reading texts were written for KanjiPlus. The example sentences are from the <a href="https://www.edrdg.org/wiki/index.php/Tanaka_Corpus" target="_blank" rel="noopener">Tanaka Corpus</a> (Tatoeba contributors, CC BY 2.0 FR) as cleaned up in <a href="https://github.com/marmooo/tanaka-corpus-plus" target="_blank" rel="noopener">tanaka-corpus-plus</a> (CC BY 4.0), and a few were written for KanjiPlus. The sentences on WaniKani vocabulary cards are WaniKani's own, fetched with your token.</p>${window.KANJI_ANALYTICS?'<p class="muted" style="max-width:70ch;margin-top:8px">Visits to this page are counted with Cloudflare Web Analytics, which uses no cookies and does not see your token or your study data.</p>':''}</section>`;
+    <p class="muted" style="max-width:70ch;margin-top:8px">Vocabulary lists are the JLPT lists compiled by Jonathan Waller (<a href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">tanos.co.uk</a>, CC BY), as packaged in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>. Stroke data is from <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), simplified for this page. The mnemonics, memory hooks and reading texts were written for KanjiPlus. Most example sentences are from the <a href="https://www.edrdg.org/wiki/index.php/Tanaka_Corpus" target="_blank" rel="noopener">Tanaka Corpus</a> (Tatoeba contributors, CC BY 2.0 FR) as cleaned up in <a href="https://github.com/marmooo/tanaka-corpus-plus" target="_blank" rel="noopener">tanaka-corpus-plus</a> (CC BY 4.0); the others were written for KanjiPlus. The sentences marked From WaniKani on vocabulary cards are WaniKani's own, fetched with your token.</p>${window.KANJI_ANALYTICS?'<p class="muted" style="max-width:70ch;margin-top:8px">Visits to this page are counted with Cloudflare Web Analytics, which uses no cookies and does not see your token or your study data.</p>':''}</section>`;
 }
 
 /* ---------- level-up planner ----------
@@ -5012,21 +5012,36 @@ document.addEventListener('change',e=>{
 /* ==/FEAT:p11== */
 /* ==FEAT:p10== */
 /* Example sentences on the kanji and word cards.
-   lib/ex.json holds up to three short sentences for nearly every kanji and JLPT word in KanjiPlus. Most are from the Tanaka Corpus
-   (Tatoeba, CC BY), picked so that the kanji in them are ones a learner can know; a few were written for KanjiPlus (third item 1).
-   The file is fetched the first time a card needs it. A WaniKani vocabulary card also shows the sentences WaniKani itself gives for the word,
-   fetched with your own token together with its mnemonic. */
-var EXD=null,EXP=null,EXFAIL=false;
+   lib/ex.json holds up to three easy sentences for nearly every kanji and every word of Extra Vocab; lib/exw.json holds two for common words, for the WaniKani vocabulary cards.
+   They are from the Tanaka Corpus (Tatoeba, CC BY) and from sentences written for KanjiPlus (third item 1). Only sentences are used in which the word stands on its own
+   and the other words and kanji are easy. A file is fetched the first time a card needs it. A WaniKani vocabulary card also shows the sentences WaniKani itself gives
+   for the word, fetched with your own token together with its mnemonic. */
+var EXD=null,EXP=null,EXFAIL=false,EXW=null,EXWP=null,EXWFAIL=false;
+function exGet(url,ok){
+  return fetch(url).then(r=>{if(!r.ok)throw new Error(url+' '+r.status);return r.json()}).then(d=>{if(!ok(d))throw new Error('shape');return d});
+}
 function exLoad(){
   if(EXD)return Promise.resolve(EXD);
   if(!EXP){
     EXFAIL=false;
-    EXP=fetch('lib/ex.json').then(r=>{if(!r.ok)throw new Error('ex '+r.status);return r.json()})
-      .then(d=>{if(!d||!Array.isArray(d.s)||!d.k||!d.w)throw new Error('ex shape');EXD=d;return d})
+    EXP=exGet('lib/ex.json',d=>d&&Array.isArray(d.s)&&d.k&&d.w)
+      .then(d=>{EXD=d;return d})
       .catch(()=>{EXFAIL=true;return null})
       .then(d=>{EXP=null;return d});
   }
   return EXP;
+}
+/* the sentences for WaniKani vocabulary cards come in a file of their own */
+function exwLoad(){
+  if(EXW)return Promise.resolve(EXW);
+  if(!EXWP){
+    EXWFAIL=false;
+    EXWP=exGet('lib/exw.json',d=>d&&Array.isArray(d.s)&&d.w)
+      .then(d=>{EXW=d;return d})
+      .catch(()=>{EXWFAIL=true;return null})
+      .then(d=>{EXWP=null;return d});
+  }
+  return EXWP;
 }
 /* where a word sits in a sentence that has it in another form (WaniKani writes 食べます for 食べる) */
 function exFind(ja,w){
@@ -5039,34 +5054,34 @@ function exFind(ja,w){
   }
   return[];
 }
-/* the sentences to show: {k:'丼'} for a kanji, {w:'字引'} for a word, plus id for a WaniKani subject */
+/* the sentences to show: {k:'丼'} for a kanji, {w:'字引'} for a word, plus id for a WaniKani subject. KanjiPlus's easy sentences come first, WaniKani's after them */
 function exItems(o){
-  const out=[];
+  const out=[],wk=[];
   if(o.id){
     const c=WKMN[o.id];
-    if(c&&typeof c==='object'&&Array.isArray(c.cs))for(const x of c.cs)out.push({ja:x.ja,en:x.en,src:'wk',hl:exFind(x.ja,o.w)});
+    if(c&&typeof c==='object'&&Array.isArray(c.cs))for(const x of c.cs)wk.push({ja:x.ja,en:x.en,src:'wk',hl:exFind(x.ja,o.w)});
   }
-  if(EXD){
+  const D=o.id?EXW:EXD;
+  if(D){
     const own=s=>s[2]?'own':'tc';
     if(o.k){
-      const ids=EXD.k[o.k];
+      const ids=D.k&&D.k[o.k];
       for(const i of Array.isArray(ids)?ids:[]){
-        const s=EXD.s[i];if(!s)continue;
+        const s=D.s[i];if(!s)continue;
         const hl=[];let p=s[0].indexOf(o.k);
         while(p>=0){hl.push([p,p+1]);p=s[0].indexOf(o.k,p+1)}
         out.push({ja:s[0],en:s[1],src:own(s),hl});
       }
     }else if(o.w){
-      let n=0;
-      const L=EXD.w[o.w];
+      const L=D.w[o.w];
       for(const x of Array.isArray(L)?L:[]){
-        const s=EXD.s[x[0]];if(!s)continue;
-        if(o.id&&n>=2)break;
-        n++;out.push({ja:s[0],en:s[1],src:own(s),hl:[[x[1],x[2]]]});
+        if(out.length>=3)break;
+        const s=D.s[x[0]];if(!s)continue;
+        out.push({ja:s[0],en:s[1],src:own(s),hl:[[x[1],x[2]]]});
       }
     }
   }
-  return out;
+  return out.concat(wk);
 }
 function exLi(x){
   let h='',p=0;
@@ -5076,7 +5091,7 @@ function exLi(x){
 }
 function exNone(o){
   const jl=w=>`<a href="https://jisho.org/search/${encodeURIComponent(w)}%20%23sentences" target="_blank" rel="noopener">Jisho</a>`;
-  if(EXFAIL)return`<p class="hint">The example sentences could not be loaded. Check your connection and open this card again.</p>`;
+  if(o.id?EXWFAIL:EXFAIL)return`<p class="hint">The example sentences could not be loaded. Check your connection and open this card again.</p>`;
   if(o.k)return`<p class="hint">KanjiPlus has no example sentence for this kanji yet. You can look for one on ${jl(o.k)}.</p>`;
   if(o.id)return`<p class="hint">WaniKani shows its own example sentences for this word on <a href="${WK_SITE}vocabulary/${encodeURIComponent(o.w)}" target="_blank" rel="noopener">its page on WaniKani</a>. ${jl(o.w)} has more.</p>`;
   return`<p class="hint">KanjiPlus has no example sentence for this word yet. You can look for one on ${jl(o.w)}.</p>`;
@@ -5085,12 +5100,12 @@ function exNone(o){
 function exWkPending(id){if(!id)return false;const c=WKMN[id];return c==='load'||(c===undefined&&!!S.token&&S.source==='import')}
 /* the inside of a box, or null while something it waits for is still on its way */
 function exInner(o){
-  const pendTc=!EXD&&!!EXP,pendWk=exWkPending(o.id),items=exItems(o);
+  const pendTc=o.id?(!EXW&&!!EXWP):(!EXD&&!!EXP),pendWk=exWkPending(o.id),items=exItems(o);
   if((pendTc||pendWk)&&!items.length)return null;
   let h='';
   const wk=items.filter(x=>x.src==='wk'),rest=items.filter(x=>x.src!=='wk');
+  if(rest.length)h+=(wk.length?`<div class="exlab">Easy examples</div>`:'')+`<ul class="exlist">${rest.map(exLi).join('')}</ul>`;
   if(wk.length)h+=`<div class="exlab">From WaniKani</div><ul class="exlist">${wk.map(exLi).join('')}</ul>`;
-  if(rest.length)h+=(wk.length?`<div class="exlab">More examples</div>`:'')+`<ul class="exlist">${rest.map(exLi).join('')}</ul>`;
   if(rest.some(x=>x.src==='tc'))h+=`<p class="hint exsrc">Sentences from the Tanaka Corpus (Tatoeba, CC BY).</p>`;
   if(pendWk||pendTc)h+=`<p class="hint">Loading more sentences…</p>`;
   if(!items.length)h+=exNone(o);
@@ -5098,7 +5113,8 @@ function exInner(o){
   return h;
 }
 function exBox(o){
-  if(!EXD)exLoad().then(exFillAll);
+  if(o.id){if(!EXW)exwLoad().then(exFillAll)}
+  else if(!EXD)exLoad().then(exFillAll);
   const inner=exInner(o);
   const at=(o.k?` data-k="${esc(o.k)}"`:'')+(o.w?` data-w="${esc(o.w)}"`:'')+(o.id?` data-id="${+o.id}"`:'');
   return`<h4 class="subhead">Example sentences</h4><div class="exbox"${at}${inner===null?'':' data-done="1"'}>${inner===null?'<p class="hint">Loading example sentences…</p>':inner}</div>`;
