@@ -1514,7 +1514,7 @@ async function refreshLive(manual){
 }
 
 /* ---------- app state ---------- */
-const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdSeen:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
+const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],rdHideRead:false,hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdSeen:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
 const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},mnemS:{},mnemH:{},syn:{},synT:{},cfg:defaultCfg(),
   sel:new Set(),token:'',storeNote:'',watch:{cat:'leeches',type:'all',q:'',limit:40},lesson:null,quiz:null,loading:true,xq:'',xlimit:90,armed:false,vtab:'words',vq:'',vlimit:60,rd:null,hw:null};
 const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','review','goals','library','stats','settings','help'];
@@ -1955,7 +1955,7 @@ function viewHelp(){
       <li><b>Changing amounts.</b> A new amount applies from today. Earlier days keep the amount they had, so raising a goal never breaks a streak you already built.</li>
       <li><b>Where it is saved.</b> With the rest of your progress: in this browser, and on your other devices if you are connected.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
-      <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read.</li>
+      <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read. Once you have finished some, set Finished stories to Hide and they leave the list, so you do not have to scroll past them. Show brings them back with a ✓.</li>
       <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first. Under the style you can pick the text size, from extra small to extra extra large.</li>
       <li><b>Reading settings.</b> The same settings are on the Stories, Short sentences and News pages and before every text, so you can set them wherever you are. Open a group to change the details: readings, word help, grammar, English, colours and spacing, one sentence at a time, and the challenge. Each group says what is chosen right now, a sentence above the groups shows the effect, and your choices apply to everything you read. While you read, A− and A+ change the text size and Reading options brings the full screen back. In sentence-by-sentence view the arrow keys move on.</li>
       <li><b>Readings and translation.</b> Words you have not learned yet always show their reading (dotted line). A word counts as learned once it reaches Guru on WaniKani, in Extra Vocab or in your saved words, and then its reading fades the way your Readings setting says. Words in none of those lists go by their kanji instead, except readings that cannot be worked out from the kanji (今日 is きょう), which stay until you know the word. In the Readings group of the reading settings you can change the stage, or fade by kanji as before. The small translate button after a sentence shows its English.</li>
@@ -3118,13 +3118,14 @@ const stRead=()=>new Set(S.cfg.rdStoryRead||[]);
 const stTitleHtml=(e,c,hide)=>e.title.map(t=>rdTok(t,c,hide)).join('');
 const rdSrc=()=>S.cfg.rdKind!=='sentences'&&S.rs?S.rs:S.rd;
 /* "My progress" shows the stories that use few kanji you have not met; "A JLPT level" shows that level in reading order */
-function stList(skipLen){
+function stList(skipLen,keepRead){
   const cfg=S.cfg,c=vctx(),rd=stRead(),noProfile=!c.live&&!c.known.size,lf=cfg.rdSLen||'all';
   let L=STORIES.map((e,i)=>({e,i,u:noProfile?0:stKanji(e).filter(k=>!c.seen(k)).length,read:rd.has(stId(e))})).filter(x=>!x.e.my);
   if(cfg.rdMode==='jlpt'){L=L.filter(x=>x.e.lv===cfg.rdLevel);L.sort((a,b)=>stSents(a.e)-stSents(b.e)||a.i-b.i)}
   else if(noProfile)L.sort((a,b)=>b.e.lv-a.e.lv||stSents(a.e)-stSents(b.e)||a.i-b.i);
   else{L=L.filter(x=>x.u<=cfg.rdSNew||cfg.rdSNew>=99);L.sort((a,b)=>a.u-b.u||b.e.lv-a.e.lv||a.i-b.i)}
   if(!skipLen&&lf!=='all')L=L.filter(x=>stLenOf(x.e)===lf);
+  if(!keepRead&&cfg.rdHideRead)L=L.filter(x=>!x.read);
   return L;
 }
 function rdKindSwitch(){
@@ -3140,7 +3141,8 @@ function rdChipsHtml(kan,c,hideUnk){
 function viewStories(){
   rdHideTr();
   if(S.rs)return viewStory();
-  const cfg=S.cfg,c=vctx(),noProfile=!c.live&&!c.known.size,L=stList(),Lb=stList(true),lf=cfg.rdSLen||'all';
+  const cfg=S.cfg,c=vctx(),noProfile=!c.live&&!c.known.size,L=stList(),Lb=stList(true),Lf=stList(false,true),lf=cfg.rdSLen||'all';
+  const rdSet=stRead(),finAll=STB().reduce((a,e)=>a+(rdSet.has(stId(e))?1:0),0),finHere=Lf.filter(x=>x.read).length,hideRd=!!cfg.rdHideRead;
   const lvN=n=>STORIES.filter(e=>e.lv===n).length;
   const lenN=k=>k==='all'?Lb.length:Lb.filter(x=>stLenOf(x.e)===k).length;
   const lenMin=k=>{const m=STORIES.filter(e=>!e.my&&stLenOf(e)===k).map(stMins);return m.length?Math.min(...m)+' to '+Math.max(...m):''};
@@ -3151,17 +3153,18 @@ function viewStories(){
     <div class="optrow"><span class="muted">Based on</span><div class="seg" role="group" aria-label="Story source">${[['me','My progress'],['jlpt','A JLPT level']].map(s=>`<button data-act="rdmode" data-v="${s[0]}" aria-pressed="${cfg.rdMode===s[0]}">${s[1]}</button>`).join('')}</div></div>
     ${cfg.rdMode==='me'?`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${[[10,'10'],[20,'20'],[40,'40'],[99,'Any']].map(n=>`<button data-act="stnew" data-n="${n[0]}" aria-pressed="${cfg.rdSNew===n[0]}">${n[1]}</button>`).join('')}</div><span class="hint" style="margin:0">per story, on top of kanji you know</span></div>`
     :`<div class="optrow"><span class="muted">Level</span><div class="seg" role="group" aria-label="JLPT level">${[5,4,3,2,1].map(n=>`<button data-act="rdlevel" data-n="${n}" aria-pressed="${cfg.rdLevel===n}">N${n}</button>`).join('')}</div><span class="hint" style="margin:0">${lvN(cfg.rdLevel)} stories at N${cfg.rdLevel}</span></div>`}
+    ${finAll||hideRd?`<div class="optrow"><span class="muted">Finished stories</span><div class="seg" role="group" aria-label="Finished stories">${[[0,'Show'],[1,'Hide']].map(b=>`<button data-act="sthide" data-v="${b[0]}" aria-pressed="${hideRd===!!b[0]}">${b[1]}</button>`).join('')}</div><span class="hint" id="stFinHint" style="margin:0">${hideRd?(finHere?finHere+' finished '+(finHere===1?'story':'stories')+' hidden':'none of these is finished yet'):(finHere?finHere+(finHere===1?' of these is':' of these are')+' finished and marked ✓':'')}</span></div>`:''}
     ${rdSettingsHtml('stories')}
     ${cfg.rdMode==='me'&&noProfile?'<p class="hint">Connect WaniKani in Settings so stories can be matched to the kanji you know. Until then they are listed from easiest to hardest.</p>':''}</section>`;
   const card=x=>{const e=x.e,n=stSents(e);
     return`<button type="button" class="stcard${x.read?' done':''}" data-act="stopen" data-i="${x.i}">${stPill(e)}<span class="sttitle jp fg-all">${stTitleHtml(e,c,false)}</span><span class="sen sten">${esc(e.en)}</span><span class="stbl">${esc(e.blurb)}</span><span class="stmeta">${n} sentences · about ${stMins(e)} min${noProfile?'':' · '+(x.u?x.u+' new kanji':'no new kanji')}${x.read?' · ✓ read':''}</span></button>`};
   const body=L.length?`<div class="stgrid">${L.map(card).join('')}</div>`
-    :`<section class="card" style="margin-top:14px"><p class="muted">${lf!=='all'&&cfg.rdMode==='jlpt'?`There are no ${lf} stories at N${cfg.rdLevel}. Try another length or level.`:lf!=='all'&&Lb.length?`No ${lf} story fits with that few new kanji. Try another length, or allow more new kanji.`:'No story fits with that few new kanji. Allow more new kanji, or pick a JLPT level.'}</p></section>`;
+    :`<section class="card" style="margin-top:14px"><p class="muted">${hideRd&&Lf.length?'You have finished every story that fits these settings. Show the finished stories again, or change the length, the new kanji or the level.':lf!=='all'&&cfg.rdMode==='jlpt'?`There are no ${lf} stories at N${cfg.rdLevel}. Try another length or level.`:lf!=='all'&&Lb.length?`No ${lf} story fits with that few new kanji. Try another length, or allow more new kanji.`:'No story fits with that few new kanji. Allow more new kanji, or pick a JLPT level.'}</p>${hideRd&&Lf.length?'<div class="tools"><button type="button" class="btn" data-act="sthide" data-v="0">Show finished stories</button></div>':''}</section>`;
   return`${p4CardHtml()}${ctl}${body}`;
 }
 /* the next story in the list you are using that you have not read yet, starting after this one */
 function stNext(cur){
-  const L=stList(),k=L.findIndex(x=>x.i===cur),order=k<0?L:L.slice(k+1).concat(L.slice(0,k));
+  const L=stList(false,true),k=L.findIndex(x=>x.i===cur),order=k<0?L:L.slice(k+1).concat(L.slice(0,k));
   const x=order.find(x=>!x.read&&x.i!==cur);return x?x.i:null;
 }
 function viewReader(){
@@ -3726,6 +3729,7 @@ document.addEventListener('click',e=>{
     case'rdkind':S.rs=null;setCfg('rdKind',d.v);break;
     case'stnew':setCfg('rdSNew',+d.n);break;
     case'stlen':setCfg('rdSLen',d.v);break;
+    case'sthide':setCfg('rdHideRead',!!+d.v);break;
     case'stopen':openStory(+d.i);break;
     case'stback':{const y=S.rs&&S.rs._y;S.rs=null;render();scrollTo(0,y||0);break}
     case'stdone':{if(!S.rs)break;const id=stId(STORIES[S.rs.i]),a=new Set(S.cfg.rdStoryRead||[]);if(a.has(id))a.delete(id);else{a.add(id);gCount('rd')}S.cfg.rdStoryRead=[...a];persistLater('cfg',()=>S.cfg);render();break}
