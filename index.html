@@ -850,6 +850,25 @@ select.field#nwTag,select.field#nwSort{max-width:100%;font-size:16px}
 .nwtxt{font-size:calc(18px*var(--rtl,1))}
 @media (max-width:560px){.rsg>summary .rdsum{margin-left:0;text-align:left;flex-basis:100%}}
 /* ==/FEAT:p6css== */
+/* ==FEAT:p9css== */
+/* phone keyboard: a smaller tile in the quiz while the keyboard is open, and on any short screen */
+#quiz.kb,.modal.kb{overscroll-behavior:contain}
+#quiz.kb .qwrap{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+#quiz.kb .qcard{margin-top:8px;padding:10px 16px}
+#quiz.kb .qchar{font-size:clamp(44px,13vw,72px);line-height:1.05}
+#quiz.kb .qprompt{margin-top:8px;padding:6px 10px;font-size:15px}
+#quiz.kb .qform{margin-top:8px}
+#quiz.kb .qform input{padding:9px 12px;font-size:20px}
+#quiz.kb .qfb{margin-top:8px}
+@media (max-height:560px){
+  #quiz .qcard{margin-top:8px;padding:10px 16px}
+  #quiz .qchar{font-size:clamp(44px,13vw,72px);line-height:1.05}
+  #quiz .qprompt{margin-top:8px;padding:6px 10px;font-size:15px}
+  #quiz .qform{margin-top:8px}
+  #quiz .qform input{padding:9px 12px;font-size:20px}
+  #quiz .qfb{margin-top:8px}
+}
+/* ==/FEAT:p9css== */
 </style>
 </head>
 <body>
@@ -4864,6 +4883,33 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
+/* ==FEAT:p9== */
+/* Phone keyboard. While the on-screen keyboard is open, the quiz and the dialogs follow the part of the screen that
+   can still be seen, so their top is not pushed out of sight, and the quiz uses a smaller tile (see the css). */
+const KB_MIN=140;
+function kbOpen(){const v=window.visualViewport;return !!v&&v.scale<=1.02&&window.innerHeight-v.height>KB_MIN}
+function kbFit(){
+  const v=window.visualViewport,open=kbOpen();
+  for(const id of['quiz','modal']){
+    const el=document.getElementById(id);
+    if(!el)continue;
+    if(open&&!el.hidden){
+      el.classList.add('kb');
+      el.style.top=Math.max(0,Math.round(v.offsetTop))+'px';
+      el.style.height=Math.round(v.height)+'px';
+      el.style.bottom='auto';
+    }else if(el.classList.contains('kb')){
+      el.classList.remove('kb');
+      el.style.top='';el.style.height='';el.style.bottom='';
+    }
+  }
+}
+if(window.visualViewport){
+  for(const ev of['resize','scroll'])window.visualViewport.addEventListener(ev,kbFit);
+  for(const ev of['focusin','focusout'])window.addEventListener(ev,()=>{setTimeout(kbFit,250);setTimeout(kbFit,700)});
+  for(const id of['quiz','modal']){const el=document.getElementById(id);if(el)new MutationObserver(kbFit).observe(el,{attributes:true,attributeFilter:['hidden']})}
+}
+/* ==/FEAT:p9== */
 /* ==FEAT:p6== */
 /* ===================== Reading settings: one panel for Stories, Short sentences, News and the screen before a text opens ===================== */
 /* The same choices, in the same words, wherever you read. A style and a text size come first, with a live sentence to try them on.
