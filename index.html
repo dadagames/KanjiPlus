@@ -924,6 +924,32 @@ select.field#nwTag,select.field#nwSort{max-width:100%;font-size:16px}
 .lsmore{margin-top:6px}
 @media(max-width:520px){.lsrow .seg button{padding:10px 11px}.lsstep button{width:44px;min-height:42px}.lsstep input{width:64px;font-size:17px}}
 /* ==/FEAT:p11css== */
+/* ==FEAT:p12css== */
+.stgwrap{min-width:0}
+button.srsbox{display:block;width:100%;border:0;font:inherit;line-height:1.25;cursor:pointer;touch-action:manipulation;transition:filter .12s,transform .12s}
+button.srsbox:hover{filter:brightness(1.08)}
+button.srsbox:active{transform:translateY(1px)}
+button.srsbox:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.stghint{margin-top:10px}
+.stgpanel{margin-top:14px;padding:12px;background:var(--card2);border:1px solid var(--line);border-top:4px solid var(--stc,var(--line));border-radius:10px;min-width:0}
+.stgpanel.s1{--stc:var(--app)}.stgpanel.s2{--stc:var(--guru)}.stgpanel.s3{--stc:var(--mas)}.stgpanel.s4{--stc:var(--enl)}.stgpanel.s5{--stc:var(--bur)}
+.stghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stghead .pill{font-size:13px;padding:3px 11px}
+.stghead .sub{flex:1 1 auto;color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums}
+.stginfo{margin:8px 0 0}
+.stgbar{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.stgtiles{gap:6px}
+.stgtiles button.tile{border:0;cursor:pointer;touch-action:manipulation}
+.stgtiles button.tile:hover{filter:brightness(1.1)}
+.stgtiles button.tile.tw{max-width:100%}
+.stgpanel .row:hover{background:var(--card)}
+.stgpanel .row:focus-visible{outline:2px solid var(--s1);outline-offset:-2px}
+.stgmore{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stgempty{padding:8px 2px 2px;margin:0}
+.grid:has(.stgpanel){align-items:start}
+@media(max-width:520px){.stgbar .seg button{padding:9px 12px}.stghead .btn{padding:8px 14px}.stgpanel{padding:10px}}
+/* ==/FEAT:p12css== */
 </style>
 </head>
 <body>
@@ -1671,7 +1697,7 @@ function viewDashboard(){
     return`<div class="lvrow"><span class="lab"><i class="dot" style="background:${colr(t)}"></i>${TYN[t]}</span>
       ${meterSeg([{v:p.passed,w,c:colr(t)}])}<span class="num muted">${p.passed}/${p.total}</span></div>`}).join('');
   const groups=[0,0,0,0,0,0];D.items.forEach(i=>{if(i.srs>=1)groups[stageGroup(i.srs)]++});
-  const srsBoxes=[1,2,3,4,5].map(g=>`<div class="srsbox s${g}"><b>${fmtN(groups[g])}</b><span>${GROUP_NAMES[g]}</span></div>`).join('');
+  const srsBoxes=stgBoxes('dash',groups);
   const top=c.leeches.items.slice(0,8);
   const chips=['critical','reading','meaning','stuck','almost','flawless'].map(id=>`<a class="chip" href="#watchlist" data-act="cat" data-cat="${id}">${esc(c[id].label)} · ${c[id].items.length}</a>`).join('');
   const facts=[
@@ -1690,7 +1716,7 @@ function viewDashboard(){
   </div>
   <div class="grid">
     <section class="card"><header><h3>Level ${D.user.level}</h3><span class="sub">${lp.k.total?`${lp.k.passed} of ${lp.k.total} kanji at Guru. Level ${D.user.level+1} unlocks at ${kNeed}.`:''}</span></header>${lvBars}</section>
-    <section class="card"><header><h3>SRS stages</h3><span class="sub">${fmtN(D.items.filter(i=>i.srs>=1).length)} items started</span></header><div class="srsgrid">${srsBoxes}</div></section>
+    <section class="card"><header><h3>SRS stages</h3><span class="sub">${fmtN(D.items.filter(i=>i.srs>=1).length)} items started</span></header>${srsBoxes}</section>
   </div>
   ${levelUpCard(D)}
   <section class="card"><header><h3>Worth a look</h3><span class="sub">${c.leeches.items.length} leeches right now</span><a class="btn sm" href="#watchlist" style="text-decoration:none">Open watchlist</a></header>
@@ -1948,7 +1974,7 @@ function helpFaq(){return [
     ['What does the token do, and is it safe?','A token is a password that lets KanjiPlus read your WaniKani data. Make it with every permission box unticked and it can only read: it cannot do reviews, start lessons or change anything. It stays in this browser and is sent only to wanikani.com'+(SYNC_URL?', plus the sync server if you leave syncing on':'')+'. Do not save it on a shared computer.'],
     ['Will this change my WaniKani progress?','No. KanjiPlus only reads. Practice, Extra Kanji, Vocab and Writing keep their own progress in this browser, completely apart from your WaniKani SRS.'],
     ['What is a leech?','An item you keep getting wrong, even though you have seen it many times. KanjiPlus scores each item as its mistakes divided by its current streak to the power 1.5, so a high score means you miss it a lot and cannot keep a streak going. The Watchlist explains each list in the same way.'],
-    ['What are Apprentice, Guru, Master, Enlightened and Burned?','WaniKani\'s SRS stages. Apprentice has four steps and is where new items start. Guru has two steps and counts as learned for leveling up. Master and Enlightened are longer gaps, and Burned means you are done with it.'],
+    ['What are Apprentice, Guru, Master, Enlightened and Burned?','WaniKani\'s SRS stages. Apprentice has four steps and is where new items start. Guru has two steps and counts as learned for leveling up. Master and Enlightened are longer gaps, and Burned means you are done with it. Tap a stage tile on the Dashboard, Extra Kanji, Extra Vocab or Writing page to see which items are in it.'],
     ['Why is the first load slow?','WaniKani limits how fast data can be read, so an account with a long history can take a few minutes the first time. After that only new reviews are fetched.'],
     ['Does my progress follow me to another device?',SYNC_URL?'Only once a WaniKani account is connected. Your Extra Kanji, Vocab, Reading and Writing progress is tied to your WaniKani username, so connecting the same account on another device brings it along. Without an account it stays in this browser only. What you did before connecting moves over to the first account you connect in this browser.':'No. It is saved in this browser only. Use Settings, Download backup to move it to another browser.'],
     ['Do I have to connect?','No. Extra Kanji, Extra Vocab, Reading and Writing work without WaniKani, and you can look around with demo data. Connecting adds the Dashboard, Watchlist, Practice, Stats and the level-up planner, and lets the other sections match what you know.']
@@ -1956,7 +1982,7 @@ function helpFaq(){return [
 function viewWelcome(){
   const need='<span class="chip">Needs your WaniKani data</span>',free='<span class="chip ok">Works without connecting</span>';
   const feats=[
-    ['Dashboard',need,'An Available now card with the reviews and lessons waiting on WaniKani next to the ones waiting in KanjiPlus, each clearly labelled. Then your level at a glance: how many kanji are at Guru and how many you need for the next level, how your items spread over the SRS stages, your most-missed items, and the highlights of your history. The level-up planner and the kanji coverage chart sit here too.'],
+    ['Dashboard',need,'An Available now card with the reviews and lessons waiting on WaniKani next to the ones waiting in KanjiPlus, each clearly labelled. Then your level at a glance: how many kanji are at Guru and how many you need for the next level, how your items spread over the SRS stages (tap a stage to list its items), your most-missed items, and the highlights of your history. The level-up planner and the kanji coverage chart sit here too.'],
     ['Level-up planner',need,'Shows the earliest moment you could reach the next level, if you did every level-up-blocking item the second it opened and answered everything right. It also lists when each of those items opens, so you know when a review session actually speeds you up. You level up when 90% of the level\'s kanji are at Guru, and a kanji only unlocks once its radicals are at Guru, so the planner follows both. Press Refresh first, so it works from your latest reviews.'],
     ['Watchlist',need,'Eight lists of items worth a second look: leeches, critical condition, reading trouble, meaning trouble, stuck in Apprentice, close to burning, flawless, and burned the hard way. Every item says why it is on the list. Tap an item for its details and your history with it, or tick several to practice them together.'],
     ['Practice',need,'A WaniKani-style quiz on any watchlist, or on the items you ticked. Type meanings in English and readings in romaji, which turns into kana as you type. It never changes your WaniKani SRS, so it is a safe place to drill what keeps slipping.'],
@@ -1997,7 +2023,7 @@ function viewHelp(){
     T('Dashboard',need,`<p>Your WaniKani account at a glance.</p><ul>
       <li><b>Available now.</b> The reviews and lessons waiting on WaniKani, next to the ones waiting in KanjiPlus, each clearly labelled.</li>
       <li><b>Your level.</b> How many kanji are at Guru and how many you need for the next level.</li>
-      <li><b>SRS stages, Worth a look and Highlights.</b> How your items spread from Apprentice to Burned, your most-missed items, and the highlights of your history.</li>
+      <li><b>SRS stages, Worth a look and Highlights.</b> How your items spread from Apprentice to Burned (tap a stage to see which items are in it), your most-missed items, and the highlights of your history.</li>
       <li><b>Level-up planner.</b> The earliest moment you could reach the next level, if you did every level-up-blocking item the second it opened and answered everything right, and when each of those items opens. You level up when 90% of the level's kanji are at Guru, and a kanji only unlocks once its radicals are at Guru, so the planner follows both. Press Refresh first so it works from your latest reviews.</li>
       <li><b>Kanji coverage.</b> How much of the joyo grades, JLPT levels and newspaper-frequency bands you already know.</li></ul>`),
     T('Watchlist',need,`<p>Eight lists of items worth a second look. Every item says why it is on its list.</p><ul>
@@ -2332,7 +2358,7 @@ function viewExtra(){
   const jl=[...new Set(vis.filter(k=>k.jl>0).map(k=>'N'+k.jl))].sort().join(', ');
   const inTotal=vis.filter(inSet).length;
   const srcBtn=(id,name,desc)=>`<button class="cat" data-act="xsrc" data-k="${id}" aria-pressed="${!!src[id]}"><b>${fmtN(cnt[id])}</b><span><strong>${name}</strong><br>${desc}</span></button>`;
-  const boxes=[1,2,3,4,5].map(g=>`<div class="srsbox s${g}"><b>${xs.groups[g]}</b><span>${GROUP_NAMES[g]}</span></div>`).join('');
+  const boxes=stgBoxes('xk',xs.groups);
   const nextUp=pool.slice(0,Math.min(batch,LS_SHOW)).map(k=>`<button class="tile t-k" style="border:0;cursor:pointer" data-act="nopen" data-ch="${esc(k.ch)}" title="${esc(k.m[0]||'')}">${esc(k.ch)}</button>`).join('');
   const reviewSub=xs.due?`${xs.due} due now`:xs.nextAt?'Next review in '+inText(xs.nextAt):'Nothing to review yet';
   const intro=S.cfg.hideIntro?'':`<section class="card intro"><header><h3>What is Extra Kanji?</h3><button class="btn sm" data-act="hideIntro">Got it</button></header>
@@ -2350,7 +2376,7 @@ function viewExtra(){
   </div>
   <div class="grid">
     <section class="card"><header><h3>Your progress</h3><span class="sub">${xs.started} of ${inTotal} started · ${xs.burned} burned</span></header>
-      <div class="srsgrid">${boxes}</div>
+      ${boxes}
       ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>${lsMoreNote(batch)}`:''}</section>
     <section class="card"><header><h3>What to study</h3><span class="sub">${fmtN(inTotal)} kanji in your selection</span></header>
       <div class="catgrid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
@@ -2999,7 +3025,7 @@ function viewVocab(){
   const xs=vStats(),pool=vPool(),batch=Math.min(lsz('vbatch'),pool.length),c=vctx();
   const all=vocabAll();
   const lvBtn=n=>{const cnt=VW.filter(v=>v.lv===n&&!(c.wkv&&c.wkv.has(v.w))).length;return`<button class="cat" data-act="vlv" data-n="${n}" aria-pressed="${!!S.cfg.vlv[n]}"><b>${fmtN(cnt)}</b><span><strong>JLPT N${n}</strong><br>words</span></button>`};
-  const boxes=[1,2,3,4,5].map(g=>`<div class="srsbox s${g}"><b>${xs.groups[g]}</b><span>${GROUP_NAMES[g]}</span></div>`).join('');
+  const boxes=stgBoxes('xv',xs.groups);
   const nextUp=pool.slice(0,Math.min(batch,LS_SHOW)).map(v=>`<button class="tile t-v tw" style="border:0;cursor:pointer" data-act="vopen" data-key="${esc(v.key)}" title="${esc(v.m)}">${esc(v.w)}</button>`).join('');
   const reviewSub=xs.due?`${xs.due} due now`:xs.nextAt?'Next review in '+inText(xs.nextAt):'Nothing to review yet';
   const intro=S.cfg.hideVIntro?'':`<section class="card intro"><header><h3>What is Vocab?</h3><button class="btn sm" data-act="hideVIntro">Got it</button></header>
@@ -3015,7 +3041,7 @@ function viewVocab(){
   </div>
   <div class="grid">
     <section class="card"><header><h3>Your progress</h3><span class="sub">${xs.started} started · ${xs.burned} burned</span></header>
-      <div class="srsgrid">${boxes}</div>
+      ${boxes}
       ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>${lsMoreNote(batch)}`:''}</section>
     <section class="card"><header><h3>What to study</h3><span class="sub">${fmtN(all.length)} words in your selection</span></header>
       <div class="catgrid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${[5,4,3,2,1].map(lvBtn).join('')}</div>
@@ -3927,7 +3953,7 @@ function viewWriting(){
   const firstLocked=levels.find(l=>!l.open),lockNote=firstLocked?(()=>{const p=levels[firstLocked.lv-2];return p?`Level ${firstLocked.lv} opens when ${Math.max(0,p.need-p.guru)} more level ${p.lv} kanji reach Guru.`:''})():'';
   const lessonSub=batch?'Learn '+batch+' new kanji':(lockNote||'Every kanji is started');
   const reviewSub=st.due?st.due+' due now':st.nextAt?'Next review in '+inText(st.nextAt):'Nothing to review yet';
-  const boxes=[1,2,3,4,5].map(g=>`<div class="srsbox s${g}"><b>${st.g[g]}</b><span>${GROUP_NAMES[g]}</span></div>`).join('');
+  const boxes=stgBoxes('hw',st.g);
   const nextUp=pool.slice(0,Math.min(batch,LS_SHOW)).map(ch=>`<span class="tile t-k" title="${esc(hwMean(ch))}">${esc(ch)}</span>`).join('');
   const intro=S.cfg.hwHideIntro?'':`<section class="card intro"><header><h3>How Writing works</h3><button class="btn sm" data-act="hwHideIntro">Got it</button></header>
     <p>Learn to write the kanji WaniKani teaches, level by level. A lesson gives you a few kanji at a time. First you copy each stroke. Then you write them from numbered start points, and every round shows fewer of them, until you can write each kanji once with no help at all.</p>
@@ -3943,7 +3969,7 @@ function viewWriting(){
   </div>
   <div class="grid">
     <section class="card"><header><h3>Your progress</h3><span class="sub">${st.started} kanji started · ${st.burned} burned</span></header>
-      <div class="srsgrid">${boxes}</div>
+      ${boxes}
       ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>${lsMoreNote(batch)}`:''}</section>
     <section class="card"><header><h3>Settings</h3></header>
       ${lsCtl('hwBatch')}
@@ -4946,6 +4972,158 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
+/* ==FEAT:p12== */
+/* ===================== Stage lists: tap a stage to see the items in it ===================== */
+/* The five coloured tiles (Apprentice to Burned) on the Dashboard, Extra Kanji, Extra Vocab and Writing pages are buttons now. Tapping one opens the list of the items in
+   that stage right under the tiles. Tapping it again, or Close, shuts it. The list shows tiles or rows (the choice is remembered), and tapping an item opens its card.
+   It only reads the data the tile counts come from, so a list always holds as many items as its tile says, and nothing here changes any progress. */
+const STG_NAMES={dash:['item','items'],xk:['kanji','kanji'],xv:['word','words'],hw:['kanji','kanji']};
+const STG_TYPES={r:'Radicals',k:'Kanji',v:'Vocabulary'};
+const STG_INFO=['',
+  'Every new item starts here. Four steps, with reviews after 4 hours, 8 hours, 1 day and 2 days.',
+  'Counts as learned for leveling up. Two steps, with reviews after 1 week and 2 weeks.',
+  'Comes back for review after about a month.',
+  'Comes back for review after about four months.',
+  'Done, with no more reviews.'];
+const stgView=()=>S.cfg&&S.cfg.stgView==='list'?'list':'tiles';
+const stgPage=()=>stgView()==='list'?40:150;
+/* the list that is open, if it belongs to the page you are on */
+function stgOpenState(scope){const o=S.stg;return o&&o.scope===scope&&o.route===S.route?o:null}
+const stgWhen=(s,n)=>s>=9?'Burned, no more reviews':!n?'':n<=nowS()?'Due for review now':'Next review in '+inText(n);
+
+/* the items of one stage, in a sensible order. The filters are the ones the tile counts use. */
+function stgCollect(scope,g){
+  const out=[];
+  if(scope==='dash'){
+    const D=S.D;if(!D)return out;
+    for(const it of D.items)if(it.srs>=1&&stageGroup(it.srs)===g)out.push(it);
+    const ord={r:0,k:1,v:2};
+    return out.sort((a,b)=>(a.lv-b.lv)||(ord[a.t]-ord[b.t])||(a.id-b.id));
+  }
+  if(scope==='xk'){
+    for(const ch in S.srs){
+      const k=NEW_BY.get(ch);if(!k||wkHas(ch))continue;
+      const r=S.srs[ch];if(r&&stageGroup(r.s)===g)out.push({ch,k,r});
+    }
+    const rank=new Map(sortNew(out.map(x=>x.k)).map((k,i)=>[k.ch,i]));
+    return out.sort((a,b)=>rank.get(a.ch)-rank.get(b.ch));
+  }
+  if(scope==='xv'){
+    for(const key in S.srs){
+      const v=VW_BY.get(key);if(!v)continue;
+      const r=S.srs[key];if(r&&!r.x&&stageGroup(r.s)===g)out.push({key,v,r});
+    }
+    return out.sort((a,b)=>(b.v.lv-a.v.lv)||(a.key<b.key?-1:a.key>b.key?1:0));
+  }
+  if(scope==='hw'){
+    for(const key in S.srs){
+      if(key[0]!=='h')continue;
+      const ch=key.slice(1),r=S.srs[key];if(!KWd[ch]||!r||r.s<1)continue;
+      if(stageGroup(r.s)===g)out.push({ch,r});
+    }
+    const pos=new Map(hwAll().map((c,i)=>[c,i]));
+    return out.sort((a,b)=>(hwLv(a.ch)-hwLv(b.ch))||((pos.has(a.ch)?pos.get(a.ch):1e9)-(pos.has(b.ch)?pos.get(b.ch):1e9)));
+  }
+  return out;
+}
+
+function stgTile(scope,x){
+  if(scope==='dash')return`<button type="button" class="tile t-${x.t}${hasSym(x)?'':' tn'}" data-act="open" data-id="${x.id}" title="${esc(x.nm.join(', ')+' · '+stageName(x.srs))}">${symHtml(x)}</button>`;
+  if(scope==='xk')return`<button type="button" class="tile t-k" data-act="nopen" data-ch="${esc(x.ch)}" title="${esc((x.k.m[0]||'')+' · '+stageName(x.r.s))}">${esc(x.ch)}</button>`;
+  if(scope==='xv')return`<button type="button" class="tile t-v tw" data-act="vopen" data-key="${esc(x.key)}" title="${esc(x.v.m+' · '+stageName(x.r.s))}">${esc(x.v.w)}</button>`;
+  return`<button type="button" class="tile t-k" data-act="wkanji" data-ch="${esc(x.ch)}" title="${esc(hwMean(x.ch)+' · '+stageName(x.r.s))}">${esc(x.ch)}</button>`;
+}
+function stgRow(scope,x){
+  const row=(attrs,sym,main,s,side)=>`<div class="row" role="button" tabindex="0" ${attrs}>${sym}<div class="rmain">${main}</div><div class="rside">${pillSrs(s)}${side}</div></div>`;
+  if(scope==='dash')return row(`data-act="open" data-id="${x.id}"`,tile(x),
+    `<div class="rn">${esc(x.nm.join(', '))}</div>${x.t!=='r'?`<div class="rr">${esc((x.rd||[]).map(r=>String(r).replace(/^[!^-]/,'')).join('、'))}</div>`:''}<div class="why">${esc(stgWhen(x.srs,x.next))}</div>`,x.srs,`<span>Level ${x.lv}</span>`);
+  if(scope==='xk')return row(`data-act="nopen" data-ch="${esc(x.ch)}"`,`<span class="tile t-k">${esc(x.ch)}</span>`,
+    `<div class="rn">${esc(x.k.m.slice(0,3).join(', '))}</div>${readCompactHtml(x.ch,3)}<div class="why">${esc(stgWhen(x.r.s,x.r.n))}</div>`,x.r.s,'');
+  if(scope==='xv')return row(`data-act="vopen" data-key="${esc(x.key)}"`,`<span class="tile t-v tw">${esc(x.v.w)}</span>`,
+    `<div class="rn">${esc(x.v.m)}</div><div class="rr">${esc(x.v.rd)}</div><div class="why">${esc(stgWhen(x.r.s,x.r.n))}</div>`,x.r.s,`<span>JLPT N${x.v.lv}</span>`);
+  return row(`data-act="wkanji" data-ch="${esc(x.ch)}"`,`<span class="tile t-k">${esc(x.ch)}</span>`,
+    `<div class="rn">${esc(hwMean(x.ch))}</div><div class="rr">${esc(hwRead(x.ch))}</div><div class="why">${esc(stgWhen(x.r.s,x.r.n))}</div>`,x.r.s,`<span>Level ${hwLv(x.ch)}</span>`);
+}
+
+/* what sits under the tiles: a hint while nothing is open, the list when a stage is */
+function stgSlotHtml(scope){
+  const o=stgOpenState(scope),nm=STG_NAMES[scope];
+  if(!o)return`<p class="hint stghint">Tap a stage to see which ${nm[1]} are in it.</p>`;
+  const g=o.g,all=stgCollect(scope,g);
+  let list=all,types='';
+  if(scope==='dash'){
+    const c={r:0,k:0,v:0};all.forEach(i=>c[i.t]++);
+    const present=['r','k','v'].filter(t=>c[t]);
+    if(o.type!=='all'&&!c[o.type])o.type='all';
+    if(o.type!=='all')list=all.filter(i=>i.t===o.type);
+    if(present.length>1)types=`<div class="seg" role="group" aria-label="Type">${[['all','All',all.length]].concat(present.map(t=>[t,STG_TYPES[t],c[t]])).map(s=>`<button type="button" data-act="stgType" data-t="${s[0]}" aria-pressed="${o.type===s[0]}">${s[1]} ${fmtN(s[2])}</button>`).join('')}</div>`;
+  }
+  const view=stgView(),page=stgPage(),shown=list.slice(0,Math.max(o.lim||0,page));
+  const view2=`<div class="seg" role="group" aria-label="View">${[['tiles','Tiles'],['list','List']].map(s=>`<button type="button" data-act="stgView" data-v="${s[0]}" aria-pressed="${view===s[0]}">${s[1]}</button>`).join('')}</div>`;
+  const body=!list.length?`<p class="muted stgempty">Nothing is in this stage yet.</p>`
+    :view==='list'?`<div class="rows">${shown.map(x=>stgRow(scope,x)).join('')}</div>`
+    :`<div class="tiles stgtiles">${shown.map(x=>stgTile(scope,x)).join('')}</div>`;
+  const left=list.length-shown.length;
+  const more=left<=0?'':`<div class="stgmore">${left>page?`<button type="button" class="btn" data-act="stgMore">Show ${page} more of ${fmtN(left)}</button><button type="button" class="btn" data-act="stgMore" data-all="1">Show all ${fmtN(left)}</button>`:`<button type="button" class="btn" data-act="stgMore">Show the last ${fmtN(left)}</button>`}</div>`;
+  const n=list.length;
+  return`<div class="stgpanel s${g}" role="region" aria-label="${esc(GROUP_NAMES[g])}, ${n} ${n===1?nm[0]:nm[1]}" data-g="${g}">
+    <div class="stghead"><span class="pill s${g}">${GROUP_NAMES[g]}</span><span class="sub">${fmtN(n)} ${n===1?nm[0]:nm[1]}</span><button type="button" class="btn sm" data-act="stgClose">Close</button></div>
+    <p class="hint stginfo">${STG_INFO[g]}</p>
+    ${n?`<div class="stgbar">${types}${view2}</div>`:''}
+    ${body}${more}</div>`;
+}
+
+/* the five tiles plus the place the list opens. scope: dash, xk (Extra Kanji), xv (Extra Vocab) or hw (Writing). */
+function stgBoxes(scope,groups){
+  const o=stgOpenState(scope);
+  const btns=[1,2,3,4,5].map(g=>`<button type="button" class="srsbox s${g}" data-act="stgOpen" data-g="${g}" aria-expanded="${!!(o&&o.g===g)}" aria-controls="stg-${scope}"><b>${fmtN(groups[g])}</b><span>${GROUP_NAMES[g]}</span></button>`).join('');
+  return`<div class="stgwrap" data-scope="${scope}"><div class="srsgrid">${btns}</div><div class="stgslot" id="stg-${scope}">${stgSlotHtml(scope)}</div></div>`;
+}
+
+/* change only the list, never the whole page, so nothing jumps or flickers */
+function stgRefresh(wrap){
+  const scope=wrap.dataset.scope,o=stgOpenState(scope);
+  wrap.querySelectorAll('.srsbox').forEach(b=>b.setAttribute('aria-expanded',String(!!(o&&o.g===+b.dataset.g))));
+  const slot=wrap.querySelector('.stgslot');if(slot)slot.innerHTML=stgSlotHtml(scope);
+}
+/* when a list opens below the fold, bring it into view */
+function stgReveal(wrap){
+  const slot=wrap.querySelector('.stgslot');if(!slot)return;
+  const r=slot.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight||0;
+  if(r.top>vh*.62||r.top<80){
+    const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({top:r.top-vh*.3,behavior:calm?'auto':'smooth'});
+  }
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-act^="stg"]');if(!el)return;
+  const wrap=el.closest('.stgwrap');if(!wrap)return;
+  const scope=wrap.dataset.scope,d=el.dataset,o=stgOpenState(scope);
+  switch(d.act){
+    case'stgOpen':{
+      const g=+d.g;
+      if(o&&o.g===g)S.stg=null;
+      else S.stg={scope,g,type:o?o.type:'all',lim:0,route:S.route};
+      stgRefresh(wrap);
+      if(S.stg)stgReveal(wrap);
+      break}
+    case'stgClose':{
+      const g=o&&o.g;S.stg=null;stgRefresh(wrap);
+      const b=g&&wrap.querySelector('.srsbox[data-g="'+g+'"]');if(b)b.focus({preventScroll:true});
+      break}
+    case'stgType':if(o){o.type=d.t;o.lim=0;stgRefresh(wrap)}break;
+    case'stgView':
+      S.cfg.stgView=d.v==='list'?'list':'tiles';persistLater('cfg',()=>S.cfg);
+      if(o)o.lim=0;
+      stgRefresh(wrap);break;
+    case'stgMore':if(o){o.lim=d.all?1e9:Math.max(o.lim||0,stgPage())+stgPage();stgRefresh(wrap)}break;
+  }
+});
+/* rows are buttons for the keyboard too */
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('.stgwrap .row[role="button"]')){e.preventDefault();e.target.click()}
+});
+/* ==/FEAT:p12== */
 /* ==FEAT:p11== */
 /* ===================== Lesson size: any number, or as big as the daily goal ===================== */
 /* A lesson used to be 3, 5 or 10. Now it can be any whole number (the buttons stay as shortcuts), and when a daily goal is set for the section
@@ -6934,6 +7112,7 @@ function setRoute(h){
   if(h==='connect')h='settings';
   S.route=ROUTES.includes(h)?h:'dashboard';
   if(S.lesson&&S.lesson.route!==S.route)S.lesson=null;
+  if(S.stg&&S.stg.route!==S.route)S.stg=null;
 }
 function route(){
   let h='';try{h=location.hash.replace('#','')}catch(e){}
