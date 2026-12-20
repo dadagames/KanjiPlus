@@ -804,7 +804,11 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 .nwtools{margin-top:6px;align-items:center}
 .nwlink{font-size:13px;color:var(--ink2)}
 .srcline a{color:inherit}
-select.field#nwTag{max-width:100%;font-size:16px}
+select.field#nwTag,select.field#nwSort{max-width:100%;font-size:16px}
+.nwtitle{font-family:var(--jp);font-size:calc(19px*var(--rtl,1));line-height:1.7;font-weight:700;margin:6px 0 0;overflow-wrap:anywhere}
+.nwart .nwpv{font-size:calc(16px*var(--rtl,1));color:var(--ink2);margin-top:2px}
+.nwmore{align-self:center;font-size:13px}
+.mtcov{font-weight:600}
 @media(max-width:520px){.nwcov{margin-left:0;width:100%}}
 /* ==/FEAT:p5css== */
 /* ==FEAT:p6css== */
@@ -1886,7 +1890,7 @@ function viewWelcome(){
     ['Extra vocabulary',free,'Under the Extra tab, next to Extra Kanji: JLPT words WaniKani does not teach, offered first from kanji you already know, each with a memory hook, with its own lessons and reviews.'],
     ['Reading',free,'Long stories at every JLPT level, or short sentences chosen to fit the kanji you know. Hover a word (or tap it) to see how it is read, and use the small 文A translate button after a sentence for the English. Kanji you have not learned yet always show their reading; known kanji show it blurred until you hover. It gets sharper once you connect, because it can then see which kanji you know.'],
     ['Your own texts',free,'Paste any Japanese text on the Reading page and KanjiPlus adds the readings above the kanji, the meaning of every word and notes on the particles and verb endings. The text opens like a story, with the same word cards, grammar panel and readings that fade as you learn the words. It is analysed on your device and saved there; nothing is sent anywhere.'],
-    ['News',free,'Open Reading and choose News for real Japanese news sentences, loaded live from the Recent events page of Japanese Wikipedia. They are ordered by how many kanji you have not started, and any sentence opens in the reader with readings, word meanings and grammar notes.'],
+    ['News',free,'Open Reading and choose News for full Japanese news articles from the Wikinews archive, or for daily news sentences loaded live from Japanese Wikipedia. Sort them by how many kanji you know, by date or by length, and open any of them in the reader with readings, word meanings and grammar notes.'],
     ['Writing',free,'Learn to write the kanji WaniKani teaches, level by level. You trace each stroke, then write it from numbered start points with less help each round, then from memory. Later it comes back as reviews with WaniKani-like timings. It is a separate system from WaniKani. The Library tab lists every kanji by level with its writing stage and next review, and forecasts when the next level can open.'],
     ['Reviews',free,'One page for everything you review beyond WaniKani: Extra Kanji, Extra Vocab, Writing and the words you save while reading. Tick the sections you want and review them in one session. It also finds words that sit in two places so you can remove the extra copy, and it exports your saved words for Anki.'],
     ['Goals and streaks',free,'Pick what you want to practise, such as Extra Kanji, Extra Vocab, Writing, saved words or stories, and how much per day. KanjiPlus counts it for you and keeps a streak for every goal and one for all of them together.'],
@@ -1964,10 +1968,11 @@ function viewHelp(){
       <li><b>How accurate is it?</b> It is automatic, so some readings, meanings and word breaks will be wrong, especially in text written only in hiragana, in names and in unusual words. There is no English translation, and the bigger sentence patterns (like ～なければならない) are not explained.</li>
       <li><b>Privacy.</b> Everything is worked out on your device. Your texts are saved in this browser only and are not synced to other devices. Delete a text any time from the list.</li></ul>`),
     T('News',free,`<p>Real news from Japan, to read with the same help as the stories.</p><ul>
-      <li><b>Where it comes from.</b> On the Reading page, choose News. The sentences come from the Recent events page of Japanese Wikipedia, which its editors update every day, one sentence per event with its topic and the news agency it came from. Your browser loads them straight from Wikipedia when you open News, so they are always current. The text is available under CC BY-SA 4.0, and every sentence links to its page.</li>
-      <li><b>Sorting by your kanji.</b> Each sentence shows how many of its kanji you have not started (dotted, with their meaning underneath) and the share you know. Choose how many new kanji you allow, and list the easiest first or the newest first. A topic list narrows it to politics, sport, the economy and so on. Load older news goes back a month at a time.</li>
-      <li><b>Read with grammar.</b> This opens the sentence in the reader with readings, word meanings and notes on the particles and verb endings, like a text of your own. The first time it downloads the Japanese analyser (about 20 MB), as for your own texts. Read the first 10 together makes one text of the easiest ones. News texts are kept on this device and count towards your Reading goal when you finish them; the oldest saved news text is removed when you have 8.</li>
-      <li><b>NHK News Web Easy.</b> NHK does not let other websites list its Easy articles, so KanjiPlus cannot show them here. Open an article on NHK, copy the text and paste it in Your own texts to get the same help and the same count of new kanji.</li></ul>`),
+      <li><b>Articles.</b> On the Reading page, choose News. Articles shows full news articles, so you read each one with its context. They come from the archive of Japanese Wikinews, which was written by volunteers. That site closed in May 2026, so the archive no longer grows, but its roughly 4,000 articles stay available, newest first. Your browser loads them straight from Wikinews, 100 at first and 50 more each time you ask. The text is available under a Creative Commons Attribution licence (CC BY), and every article links to its page on Wikinews.</li>
+      <li><b>Daily sentences.</b> Switch Show to Daily sentences for one sentence per event from the Recent events page of Japanese Wikipedia, which its editors update every day, so this part is always current. The text is available under CC BY-SA 4.0, and every sentence links to its page.</li>
+      <li><b>Sorting and filtering.</b> Each article or sentence shows how many of its kanji you have not started (dotted, with their meaning underneath) and the share you know. Choose how many new kanji you allow, then sort by the share you know, by fewest or most new kanji, by newest or oldest, or by shortest or longest. A topic list narrows it to politics, sport, the economy and so on, and for articles a length filter picks short, medium or long ones. Sorting by what you know needs your kanji, so connect WaniKani or practise some extra kanji first.</li>
+      <li><b>Read with grammar.</b> This opens the article or sentence in the reader with readings, word meanings and notes on the particles and verb endings, like a text of your own. The first time it downloads the Japanese analyser (about 20 MB), as for your own texts. With Daily sentences, Read the first 10 together makes one text of the first ten in the list. News texts are kept on this device and count towards your Reading goal when you finish them; the oldest saved news text is removed when you have 8.</li>
+      <li><b>NHK News Web Easy.</b> NHK does not share its list of Easy articles with other websites, so KanjiPlus cannot list them here. Open an article on NHK, copy its text (with furigana switched off) and paste it in Your own texts. Before you add it, the box shows how many of its kanji you know, and afterwards the text gets the same help as everything else.</li></ul>`),
     T('Writing',free,`<p>Learn to write the kanji WaniKani teaches, level by level. It is a separate system from WaniKani.</p><ul>
       <li>A lesson gives you 3, 5 or 8 kanji at a time. First you trace each stroke. Then you write from numbered start points, and every round shows less help, until you write each kanji once with no help at all.</li>
       <li>After that the kanji come back as reviews with WaniKani-like timings. You see the meaning and reading and write the kanji from memory. One wrong stroke counts as a mistake, but you always get to finish the kanji, and it goes back a step.</li>
@@ -2039,7 +2044,7 @@ function viewSettings(){
     <div class="tools" style="margin-top:10px"><button class="btn" data-act="exportWkWords">Save word list</button></div></section>`:''}
   <section class="card"><header><h3>About</h3></header>
     <p class="muted" style="max-width:70ch">KanjiPlus is an unofficial, free companion for WaniKani and is not affiliated with WaniKani or Tofugu. It reads your data with the token you give it.${SYNC_URL||SHARE_URL?(SYNC_URL?' The optional sync store run by this page\'s author keeps your mnemonics and extra-kanji progress under your WaniKani username and does not keep your token.':'')+(SHARE_URL?' Short codes for shared mnemonic decks are kept on a small store run by the author, which holds only the deck you shared.':''):' It has no server of its own.'}</p>
-    <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). The texts you add yourself are split into words in your browser with <a href="https://github.com/takuyaa/kuromoji.js" target="_blank" rel="noopener">kuromoji.js</a> (Apache 2.0) and its IPADIC dictionary (NAIST), and their meanings come from a compact copy of JMdict. The news sentences are from the Recent events page of Japanese Wikipedia (CC BY-SA 4.0). Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
+    <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). The texts you add yourself are split into words in your browser with <a href="https://github.com/takuyaa/kuromoji.js" target="_blank" rel="noopener">kuromoji.js</a> (Apache 2.0) and its IPADIC dictionary (NAIST), and their meanings come from a compact copy of JMdict. The news sentences are from the Recent events page of Japanese Wikipedia (CC BY-SA 4.0), and the news articles are from the archive of Japanese Wikinews (CC BY). Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
     <p class="muted" style="max-width:70ch;margin-top:8px">Vocabulary lists are the JLPT lists compiled by Jonathan Waller (<a href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">tanos.co.uk</a>, CC BY), as packaged in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>. Stroke data is from <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), simplified for this page. The mnemonics, memory hooks and reading texts were written for KanjiPlus.</p>${window.KANJI_ANALYTICS?'<p class="muted" style="max-width:70ch;margin-top:8px">Visits to this page are counted with Cloudflare Web Analytics, which uses no cookies and does not see your token or your study data.</p>':''}</section>`;
 }
 
@@ -5010,9 +5015,11 @@ function viewStoryOpts(){
 }
 /* ==/FEAT:p6== */
 /* ==FEAT:p5== */
-/* ---- News: sentences from the "Recent events" page of Japanese Wikipedia (text under CC BY-SA 4.0), ordered by how many of their kanji you know ---- */
-/* The list is loaded straight from Wikipedia by your browser when you open News; nothing is stored on a server. A sentence you open with
-   "Read with grammar" is kept on this device like any text of your own (Part: your own texts). */
+/* ---- News: two kinds, both read by your browser straight from Wikimedia sites when you open News (nothing is stored on a server) ----
+   Articles: full articles from the archive of Japanese Wikinews (text under CC BY; the site closed in May 2026, so the archive no longer grows).
+   Daily sentences: one sentence per event from the "Recent events" page of Japanese Wikipedia (text under CC BY-SA 4.0), updated every day.
+   Both are listed by how many of their kanji you know and can be sorted and filtered. Whatever you open with "Read with grammar" is kept
+   on this device like any text of your own (Part: your own texts). */
 const NW_API='https://ja.wikipedia.org/w/api.php';
 const NW_PAGE=(y,m)=>'Portal:最近の出来事/'+y+'年'+m+'月';
 const NW_URL=(y,m,d)=>'https://ja.wikipedia.org/wiki/'+encodeURI(NW_PAGE(y,m))+(d?'#'+encodeURIComponent(y+'年'+m+'月'+d+'日'):'');
@@ -5072,12 +5079,84 @@ function nwNowJst(){const d=new Date(Date.now()+9*3600000);return[d.getUTCFullYe
 const nwShift=(y,m,k)=>{const t=y*12+(m-1)-k;return[Math.floor(t/12),t%12+1]};
 const nwMerge=a=>{const seen=new Set();return a.filter(x=>!seen.has(x.id)&&seen.add(x.id)).sort((p,q)=>p.iso<q.iso?1:p.iso>q.iso?-1:p.i-q.i)};
 
-/* ---- loading ---- */
+/* ---- Wikinews: full articles from the archive of Japanese Wikinews (text under CC BY; the site closed in May 2026, so nothing new is added) ---- */
+const WN_API='https://ja.wikinews.org/w/api.php';
+const WN_FIRST=100,WN_STEP=50;
+async function wnQ(p){
+  const r=await fetch(WN_API+'?'+new URLSearchParams(Object.assign({format:'json',formatversion:'2',origin:'*'},p)));
+  if(!r.ok)throw new Error('Wikinews answered '+r.status);
+  const j=await r.json();
+  if(j.error)throw new Error(j.error.info||j.error.code);
+  return j;
+}
+/* the wikitext of an article becomes plain paragraphs: no references, templates, links, pictures, tables or the lists at the end */
+function wnClean(src){
+  let t=String(src||'');
+  t=t.replace(/<!--[\s\S]*?-->/g,'');
+  t=t.replace(/<ref\b[^>]*\/>/gi,'').replace(/<ref\b[^>]*>[\s\S]*?<\/ref>/gi,'');
+  t=t.replace(/<(gallery|noinclude|includeonly|nowiki|references|math|timeline|imagemap|poem|score)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+  const cut=t.search(/^={2,}\s*(出典|関連項目|外部リンク|脚注|注釈|関連記事|関連ニュース|参考|ソース|情報源|関連リンク|参照|報道|各国の反応)\s*={2,}\s*$/m);
+  if(cut>=0)t=t.slice(0,cut);
+  for(let i=0;i<8;i++){const n=t.replace(/\{\{[^{}]*\}\}/g,'');if(n===t)break;t=n}
+  t=t.replace(/\{\|[\s\S]*?\|\}/g,'');
+  for(let i=0;i<3;i++)t=t.replace(/\[\[(?:ファイル|File|画像|Image|イメージ|カテゴリ|Category)\s*:[^\[\]]*(?:\[\[[^\[\]]*\]\][^\[\]]*)*\]\]/gi,'');
+  t=t.replace(/\[\[([^\[\]|]*)\|([^\[\]]*)\]\]/g,'$2').replace(/\[\[([^\[\]]*)\]\]/g,(m,a)=>a.replace(/^[a-z]{1,3}:/i,'').replace(/^:/,''));
+  t=t.replace(/\[(?:https?:)?\/\/[^\s\]]+\s+([^\]]*)\]/g,'$1').replace(/\[(?:https?:)?\/\/[^\s\]]+\]/g,'');
+  t=t.replace(/'{2,5}/g,'');
+  t=t.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'');
+  t=t.replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+  const paras=[];
+  for(let line of t.split(/\n+/)){
+    line=line.replace(/^[*#:;]+\s*/,'').replace(/^={2,}\s*(.*?)\s*={2,}$/,'$1').replace(/[ \t]+/g,' ').trim();
+    if(line)paras.push(line);
+  }
+  return paras;
+}
+/* the day of an article is written in its {{日付|2026年4月15日}} line (or, failing that, in its date category) */
+function wnDate(src,cats){
+  let m=/\{\{日付\|\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/.exec(src||'');
+  if(!m)for(const c of cats||[]){m=/^(\d{4})年(\d{1,2})月(\d{1,2})日$/.exec(c);if(m)break}
+  return m?m[1]+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[3]).padStart(2,'0'):'';
+}
+const WN_SKIPCAT=/^(?:公開中|自動アーカイブ済|アーカイブ済|半保護|全保護|保護|\d{4}年(?:\d{1,2}月(?:\d{1,2}日)?)?)$|を呼び出しているページ$|^Missing-image/;
+const WN_URL=t=>'https://ja.wikinews.org/wiki/'+encodeURIComponent(String(t).replace(/ /g,'_')).replace(/%2F/g,'/');
+function wnItem(o){
+  const paras=wnClean(o.src),text=paras.join('\n'),n=[...text.replace(/\s/g,'')].length;
+  if(n<40||!P4_JP.test(text))return null;
+  const cats=o.cats.map(c=>c.replace(/^[^:]+:/,'')),iso=wnDate(o.src,cats),d=iso?iso.split('-').map(Number):[0,1,1];
+  return{id:'wn'+o.id,title:o.title,iso:iso||'0000-00-00',i:0,date:d,tags:cats.filter(c=>!WN_SKIPCAT.test(c)),src:'',text,paras,n,url:WN_URL(o.title)};
+}
+/* one batch: the next articles in the order they were written (newest first), then their text and categories */
+async function wnFetch(offset,n){
+  const s=await wnQ({action:'query',list:'search',srsearch:'incategory:公開中',srnamespace:'0',srsort:'create_timestamp_desc',srlimit:String(n),sroffset:String(offset)});
+  const q=s.query||{},hits=q.search||[],total=(q.searchinfo&&q.searchinfo.totalhits)||0;
+  if(!hits.length)return{hits:0,total,items:[]};
+  const pages={},base={action:'query',pageids:hits.map(h=>h.pageid).join('|'),prop:'revisions|categories',rvprop:'content',rvslots:'main',cllimit:'max'};
+  let cont=null;
+  for(let g=0;g<8;g++){
+    const j=await wnQ(Object.assign({},base,cont||{}));
+    for(const p of(j.query&&j.query.pages)||[]){
+      const o=pages[p.pageid]=pages[p.pageid]||{id:p.pageid,title:p.title,src:'',cats:[]};
+      const rv=p.revisions&&p.revisions[0],m=rv&&rv.slots&&rv.slots.main;
+      if(m&&m.content)o.src=m.content;
+      for(const c of p.categories||[])o.cats.push(c.title);
+    }
+    cont=j.continue&&(j.continue.clcontinue||j.continue.rvcontinue)?j.continue:null;
+    if(!cont)break;
+  }
+  return{hits:hits.length,total,items:hits.map(h=>pages[h.pageid]).filter(Boolean).map(wnItem).filter(Boolean)};
+}
+
+/* ---- the two kinds of news and their state ---- */
+const NW_MODES=[['articles','Articles'],['sentences','Daily sentences']];
+const nwMode=()=>S.cfg.nwMode==='sentences'?'sentences':'articles';
 const nwState=()=>S.nw=S.nw||{items:[],back:0,loading:false,busy:false,err:'',at:0,shown:NW_STEP,msg:''};
+const nwaState=()=>S.nwa=S.nwa||{items:[],offset:0,total:0,loading:false,busy:false,err:'',at:0,shown:NW_STEP,msg:''};
+const nwCur=()=>nwMode()==='articles'?nwaState():nwState();
 const nwWatching=()=>S.route==='reading'&&S.cfg.rdKind==='news'&&!S.rs;
 function nwUpdate(){if(nwWatching())softRender()}
 function nwMsg(t,err){
-  const N=nwState();N.msg=t||'';N.msgErr=!!err;
+  const N=nwCur();N.msg=t||'';N.msgErr=!!err;
   const el=document.getElementById('nwMsg');if(el){el.textContent=N.msg;el.classList.toggle('mterr',!!err)}
 }
 async function nwLoad(force){
@@ -5105,79 +5184,148 @@ async function nwOlder(){
   }catch(e){N.err=(e&&e.message)||String(e)}
   finally{N.loading=false;nwUpdate()}
 }
+/* the first call loads the newest 100 articles, later calls 50 more each */
+async function nwaLoad(more){
+  const A=nwaState();if(A.loading)return;
+  A.loading=true;A.err='';nwUpdate();
+  try{
+    const want=more?WN_STEP:WN_FIRST;let got=0;
+    while(got<want){
+      const r=await wnFetch(A.offset,Math.min(WN_STEP,want-got));
+      A.total=r.total;A.offset+=r.hits;got+=r.hits;
+      const seen=new Set(A.items.map(x=>x.id));
+      A.items=A.items.concat(r.items.filter(x=>!seen.has(x.id)));
+      A.at=Date.now();
+      if(!r.hits||A.offset>=A.total)break;
+      if(got<want)nwUpdate();
+    }
+  }catch(e){A.err=(e&&e.message)||String(e)}
+  finally{A.loading=false;nwUpdate()}
+}
 
-/* ---- how well you know the kanji of a sentence ---- */
+/* ---- how well you know the kanji of a sentence or an article, and how the list is sorted and filtered ---- */
 function nwCov(it,c){
-  if(!it.k)it.k=[...new Set([...it.text].filter(isKanjiCh))];
+  if(!it.k)it.k=[...new Set([...(it.title||'')+it.text].filter(isKanjiCh))];
   return{n:it.k.length,nw:it.k.filter(x=>!c.seen(x))};
 }
+const nwLen=it=>it.n!=null?it.n:(it.n=[...it.text.replace(/\s/g,'')].length);
+const nwLenOf=it=>{const n=nwLen(it);return n<300?'short':n<700?'medium':'long'};
+/* [value, label, how the list is described, needs to know your kanji] */
+const NW_SORTS=[
+  ['known','Most you know (% known)','highest share of known kanji first',1],
+  ['easy','Fewest new kanji','fewest new kanji first',1],
+  ['hard','Most new kanji','most new kanji first',1],
+  ['new','Newest first','newest first',0],
+  ['old','Oldest first','oldest first',0],
+  ['short','Shortest first','shortest first',0],
+  ['long','Longest first','longest first',0]
+];
+const nwSortList=hide=>NW_SORTS.filter(s=>!hide||!s[3]);
+function nwSortFn(sort){
+  const date=(a,b)=>a.it.iso<b.it.iso?1:a.it.iso>b.it.iso?-1:(a.it.i||0)-(b.it.i||0);
+  const nn=x=>x.cv.nw.length,pct=x=>x.cv.n?(x.cv.n-x.cv.nw.length)/x.cv.n:1;
+  return{
+    known:(a,b)=>pct(b)-pct(a)||nn(a)-nn(b)||date(a,b),
+    easy:(a,b)=>nn(a)-nn(b)||date(a,b),
+    hard:(a,b)=>nn(b)-nn(a)||date(a,b),
+    new:date,
+    old:(a,b)=>date(b,a),
+    short:(a,b)=>nwLen(a.it)-nwLen(b.it)||date(a,b),
+    long:(a,b)=>nwLen(b.it)-nwLen(a.it)||date(a,b)
+  }[sort]||date;
+}
 function nwList(){
-  const N=nwState(),cfg=S.cfg,c=vctx(),hide=!c.live&&!c.known.size;
-  const max=cfg.nwNew==null?99:cfg.nwNew,sort=hide?'new':(cfg.nwSort||'easy'),tag=cfg.nwTag||'';
+  const A=nwMode()==='articles',N=nwCur(),cfg=S.cfg,c=vctx(),hide=!c.live&&!c.known.size;
+  const mx=A?cfg.nwaNew:cfg.nwNew,max=mx==null?99:mx,tag=(A?cfg.nwaTag:cfg.nwTag)||'',len=A?(cfg.nwaLen||'all'):'all';
+  let sort=cfg.nwSort||(A?'known':'easy');
+  if(!nwSortList(hide).some(s=>s[0]===sort))sort=hide?'new':(A?'known':'easy');
   let L=N.items.map(it=>({it,cv:nwCov(it,c)}));
   if(tag)L=L.filter(x=>x.it.tags.includes(tag));
+  if(len!=='all')L=L.filter(x=>nwLenOf(x.it)===len);
   const total=L.length;
   if(!hide&&max<99)L=L.filter(x=>x.cv.nw.length<=max);
-  if(sort==='easy')L.sort((a,b)=>a.cv.nw.length-b.cv.nw.length||(a.it.iso<b.it.iso?1:a.it.iso>b.it.iso?-1:a.it.i-b.it.i));
-  return{L,total,hide,c,sort,max};
+  L.sort(nwSortFn(sort));
+  return{L,total,hide,c,sort,max,tag,len,A,N};
 }
-const nwLabel=it=>it.date[2]+' '+NW_MON[it.date[1]-1]+(it.date[0]!==new Date().getFullYear()?' '+it.date[0]:'');
+const nwLabel=it=>it.date[0]?it.date[2]+' '+NW_MON[it.date[1]-1]+(it.date[0]!==new Date().getFullYear()?' '+it.date[0]:''):'';
+const nwHot=(s,c)=>[...s].map(ch=>isKanjiCh(ch)&&!c.seen(ch)?`<span class="nwnew">${esc(ch)}</span>`:esc(ch)).join('');
 function nwItemHtml(x,c,hide){
   const it=x.it,n=x.cv.n,nn=x.cv.nw.length;
-  const txt=hide?esc(it.text):[...it.text].map(ch=>isKanjiCh(ch)&&!c.seen(ch)?`<span class="nwnew">${esc(ch)}</span>`:esc(ch)).join('');
   const cov=hide||!n?'':`<span class="nwcov${nn?'':' ok'}">${nn?nn+' new kanji':'no new kanji'} · ${Math.round(100*(n-nn)/n)}% known</span>`;
+  const chips=nn&&!hide?`<div class="tiles nwchips">${rdChipsHtml(x.cv.nw.slice(0,8),c,false)}${nn>8?`<span class="muted nwmore">+${nn-8} more</span>`:''}</div>`:'';
+  if(it.title){
+    const p0=[...(it.paras[0]||'')],pv=p0.slice(0,120).join('')+(p0.length>120?'…':'');
+    return`<article class="nwitem nwart"><div class="nwhead"><span class="nwdate">${esc(nwLabel(it))}</span>${it.tags.slice(0,3).map(t=>`<span class="nwtag">${esc(t)}</span>`).join('')}<span class="nwsrc">${p4Num(it.n)} characters · about ${Math.max(1,Math.round(it.n/170))} min</span>${cov}</div>
+    <h4 class="nwtitle jp" lang="ja">${hide?esc(it.title):nwHot(it.title,c)}</h4>
+    <p class="nwtxt nwpv jp" lang="ja">${esc(pv)}</p>
+    ${chips}
+    <div class="tools nwtools"><button type="button" class="btn sm primary" data-act="nwread" data-id="${esc(it.id)}">Read with grammar</button><a class="nwlink" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">Wikinews ↗</a></div></article>`;
+  }
   return`<article class="nwitem"><div class="nwhead"><span class="nwdate">${esc(nwLabel(it))}</span>${it.tags.slice(0,3).map(t=>`<span class="nwtag">${esc(t)}</span>`).join('')}${it.src?`<span class="nwsrc">${esc(it.src)}</span>`:''}${cov}</div>
-    <p class="nwtxt jp" lang="ja">${txt}</p>
-    ${nn&&!hide?`<div class="tiles nwchips">${rdChipsHtml(x.cv.nw,c,false)}</div>`:''}
+    <p class="nwtxt jp" lang="ja">${hide?esc(it.text):nwHot(it.text,c)}</p>
+    ${chips}
     <div class="tools nwtools"><button type="button" class="btn sm primary" data-act="nwread" data-id="${esc(it.id)}">Read with grammar</button><a class="nwlink" href="${esc(NW_URL(it.date[0],it.date[1],it.date[2]))}" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a></div></article>`;
 }
 function viewNews(){
-  const N=nwState(),cfg=S.cfg;
-  if(!N.loading&&!N.err&&(!N.at||Date.now()-N.at>NW_FRESH))setTimeout(nwLoad,0);
-  const{L,total,hide,c,sort,max}=nwList(),tag=cfg.nwTag||'';
+  const{L,total,hide,c,sort,max,tag,len,A,N}=nwList();
+  if(A){if(!N.loading&&!N.err&&!N.at)setTimeout(()=>nwaLoad(false),0)}
+  else if(!N.loading&&!N.err&&(!N.at||Date.now()-N.at>NW_FRESH))setTimeout(nwLoad,0);
+  const noun=A?'article':'sentence';
   const tc={};for(const it of N.items)for(const t of it.tags)tc[t]=(tc[t]||0)+1;
-  const tags=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]||a.localeCompare(b,'ja')).slice(0,18);
+  const tags=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]||a.localeCompare(b,'ja')).slice(0,A?24:18);
   if(tag&&!tags.includes(tag))tags.push(tag);
-  const together=Math.min(NW_TOGETHER,L.length);
-  const ctl=`<section class="card"><header><h3>News</h3><span class="sub">${N.items.length?N.items.length+' sentences from the last '+N.back+' months':'live from Japanese Wikipedia'}</span></header>
-    <p class="muted" style="margin:0 0 10px;max-width:62ch">Real news from Japan, one sentence each, taken live from the “Recent events” page of Japanese Wikipedia, which its editors update every day. Choose how many new kanji you will allow and the list starts with the sentences you can read best. A new kanji is one you have not started yet. Press Read with grammar to open a sentence in the reader, with readings, word meanings and notes on the grammar.</p>
+  const together=A?0:Math.min(NW_TOGETHER,L.length);
+  const steps=A?[[0,'0'],[5,'5'],[10,'10'],[20,'20'],[40,'40'],[99,'Any']]:[[0,'0'],[1,'1'],[2,'2'],[3,'3'],[5,'5'],[99,'Any']];
+  const lc={short:0,medium:0,long:0};if(A)for(const it of N.items)lc[nwLenOf(it)]++;
+  const LENS=[['all','Any length'],['short','Short'],['medium','Medium'],['long','Long']];
+  const sorts=nwSortList(hide),sortTxt=(NW_SORTS.find(s=>s[0]===sort)||NW_SORTS[3])[2];
+  const sub=A?(N.items.length?N.items.length+' of '+p4Num(N.total)+' archive articles loaded':'full articles from the Wikinews archive'):(N.items.length?N.items.length+' sentences from the last '+N.back+' months':'live from Japanese Wikipedia');
+  const intro=A?'Full news articles from Japan, so you read each one with its context. They come from the Japanese Wikinews archive. That site closed in May 2026, so no new articles are added, but about 4,000 stay available. The list starts with the articles you can read best, based on the kanji you have started. Press Read with grammar to open one in the reader, with readings, word meanings and notes on the grammar.'
+    :'One sentence per news event, taken live from the “Recent events” page of Japanese Wikipedia, which its editors update every day. The list starts with the sentences you can read best, based on the kanji you have started. Press Read with grammar to open one in the reader, with readings, word meanings and notes on the grammar.';
+  const ctl=`<section class="card"><header><h3>News</h3><span class="sub">${esc(sub)}</span></header>
+    <p class="muted" style="margin:0 0 10px;max-width:62ch">${intro}</p>
     ${rdKindSwitch()}
-    ${hide?'':`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${[[0,'0'],[1,'1'],[2,'2'],[3,'3'],[5,'5'],[99,'Any']].map(n=>`<button data-act="nwnew" data-n="${n[0]}" aria-pressed="${max===n[0]}">${n[1]}</button>`).join('')}</div></div>
-    <div class="optrow"><span class="muted">Order</span><div class="seg" role="group" aria-label="Order of the sentences">${[['easy','Fewest new kanji'],['new','Newest first']].map(s=>`<button data-act="nwsort" data-v="${s[0]}" aria-pressed="${sort===s[0]}">${s[1]}</button>`).join('')}</div></div>`}
+    <div class="optrow"><span class="muted">Show</span><div class="seg" role="group" aria-label="Kind of news">${NW_MODES.map(m=>`<button data-act="nwmode" data-v="${m[0]}" aria-pressed="${(A?'articles':'sentences')===m[0]}">${m[1]}</button>`).join('')}</div><span class="hint" style="margin:0">${A?'full articles, from the archive':'one sentence per event, live'}</span></div>
+    ${hide?'':`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${steps.map(n=>`<button data-act="nwnew" data-n="${n[0]}" aria-pressed="${max===n[0]}">${n[1]}</button>`).join('')}</div><span class="hint" style="margin:0">kanji you have not started yet, per ${noun}</span></div>`}
+    ${A?`<div class="optrow"><span class="muted">Length</span><div class="seg" role="group" aria-label="Article length">${LENS.map(l=>`<button data-act="nwlen" data-v="${l[0]}" aria-pressed="${len===l[0]}">${l[1]}${l[0]==='all'?'':' ('+lc[l[0]]+')'}</button>`).join('')}</div><span class="hint" style="margin:0">${len==='short'?'under 300 characters':len==='medium'?'300 to 700 characters':len==='long'?'over 700 characters':''}</span></div>`:''}
+    <div class="optrow"><span class="muted"><label for="nwSort">Sort by</label></span><select class="field" id="nwSort">${sorts.map(s=>`<option value="${s[0]}"${s[0]===sort?' selected':''}>${s[1]}</option>`).join('')}</select></div>
     ${tags.length?`<div class="optrow"><span class="muted"><label for="nwTag">Topic</label></span><select class="field" id="nwTag"><option value="">All topics</option>${tags.map(t=>`<option value="${esc(t)}"${t===tag?' selected':''}>${esc(t)} (${tc[t]||0})</option>`).join('')}</select></div>`:''}
     ${rdSettingsHtml('news')}
-    ${hide&&N.items.length?'<p class="hint">Connect WaniKani in Settings, or practise some extra kanji, so the news can be matched to the kanji you know. Until then it is listed newest first.</p>':''}
-    <div class="tools" style="margin-top:12px"><button type="button" class="btn" data-act="nwrefresh"${N.loading?' disabled':''}>${N.loading?'Loading…':'Refresh'}</button>${together>1?`<button type="button" class="btn" data-act="nwreadall"${N.busy?' disabled':''}>Read the first ${together} together</button>`:''}<span class="muted" id="nwMsg" role="status" aria-live="polite">${esc(N.msg)}</span></div></section>`;
+    ${hide&&N.items.length?`<p class="hint">Connect WaniKani in Settings, or practise some extra kanji, so the news can be matched to the kanji you know. Until then it can be sorted by date and length.</p>`:''}
+    <div class="tools" style="margin-top:12px">${A?(N.err&&N.items.length?`<button type="button" class="btn" data-act="nwrefresh"${N.loading?' disabled':''}>Try again</button>`:''):`<button type="button" class="btn" data-act="nwrefresh"${N.loading?' disabled':''}>${N.loading?'Loading…':'Refresh'}</button>`}${together>1?`<button type="button" class="btn" data-act="nwreadall"${N.busy?' disabled':''}>Read the first ${together} together</button>`:''}<span class="muted" id="nwMsg" role="status" aria-live="polite">${esc(N.msg)}</span></div></section>`;
   let body;
   if(!N.items.length){
-    body=`<section class="card" style="margin-top:14px">${N.loading?'<p class="muted">Loading the news from Wikipedia…</p>':N.err?`<p class="muted">The news could not be loaded (${esc(N.err)}). Check your connection and try again.</p><div class="tools"><button type="button" class="btn primary" data-act="nwrefresh">Try again</button></div>`:N.at?'<p class="muted">Wikipedia’s list has no sentences right now. Try again later.</p>':''}</section>`;
+    body=`<section class="card" style="margin-top:14px">${N.loading?`<p class="muted">Loading the ${A?'articles from Wikinews':'news from Wikipedia'}…</p>`:N.err?`<p class="muted">The ${A?'articles':'news'} could not be loaded (${esc(N.err)}). Check your connection and try again.</p><div class="tools"><button type="button" class="btn primary" data-act="nwrefresh">Try again</button></div>`:N.at?`<p class="muted">${A?'The Wikinews archive returned no articles right now.':'Wikipedia’s list has no sentences right now.'} Try again later.</p>`:''}</section>`;
   }else if(!L.length){
-    body=`<section class="card" style="margin-top:14px"><p class="muted">No sentence${tag?' under “'+esc(tag)+'”':''} has ${max} new kanji or fewer. Allow more new kanji${tag?' or pick another topic':''}.</p></section>`;
+    body=`<section class="card" style="margin-top:14px"><p class="muted">No ${noun}${tag?' under “'+esc(tag)+'”':''}${len!=='all'?' of that length':''} has ${max} new kanji or fewer. Allow more new kanji${tag||len!=='all'?' or change the filters':''}.</p></section>`;
   }else{
-    const N2=Math.min(N.shown,L.length);
-    body=`<section class="card nwlist" style="margin-top:14px"><header><h3>${L.length===total?total+' sentences':L.length+' of '+total+' sentences'}</h3><span class="sub">${sort==='easy'?'fewest new kanji first':'newest first'}</span></header>
+    const N2=Math.min(N.shown,L.length),more=A?(N.offset<N.total&&!N.err):(N.back<NW_BACK&&!N.err);
+    body=`<section class="card nwlist" style="margin-top:14px"><header><h3>${L.length===total?total+' '+noun+'s':L.length+' of '+total+' '+noun+'s'}</h3><span class="sub">${esc(sortTxt)}</span></header>
       ${L.slice(0,N2).map(x=>nwItemHtml(x,c,hide)).join('')}
-      <div class="tools" style="margin-top:12px">${L.length>N2?`<button type="button" class="btn" data-act="nwmore">Show ${Math.min(NW_STEP,L.length-N2)} more</button>`:''}${N.back<NW_BACK&&!N.err?`<button type="button" class="btn"${N.loading?' disabled':''} data-act="nwolder">Load older news</button>`:''}</div>
+      <div class="tools" style="margin-top:12px">${L.length>N2?`<button type="button" class="btn" data-act="nwmore">Show ${Math.min(NW_STEP,L.length-N2)} more</button>`:''}${more?(A?`<button type="button" class="btn"${N.loading?' disabled':''} data-act="nwamore">${N.loading?'Loading…':'Load '+Math.min(WN_STEP,N.total-N.offset)+' more from the archive'}</button>`:`<button type="button" class="btn"${N.loading?' disabled':''} data-act="nwolder">Load older news</button>`):''}</div>
       ${N.err?`<p class="muted mterr" style="margin-top:8px">Could not load more (${esc(N.err)}).</p>`:''}</section>`;
   }
-  const paste=`<section class="card" style="margin-top:14px"><header><h3>A longer article?</h3></header>
-    <p class="muted" style="margin:0 0 10px;max-width:62ch">NHK’s Easy news list can’t be read by other websites, so open an article on <a href="https://news.web.nhk/news/easy/" target="_blank" rel="noopener noreferrer">NHK News Web Easy</a> (or any other site), copy its text (with its furigana switched off, so the readings are not copied too) and paste it into Your own texts. KanjiPlus adds the readings and the grammar notes, and shows how many of its kanji you already know.</p>
-    <div class="tools"><button type="button" class="btn" data-act="nwpaste">Paste an article</button></div>
-    <p class="hint" style="margin-top:10px">The sentences above come from the Japanese Wikipedia page 最近の出来事 (Recent events) and are available under CC BY-SA 4.0; each one links to its page. Your browser loads them from Wikipedia when you open News.</p></section>`;
+  const paste=`<section class="card" style="margin-top:14px"><header><h3>NHK News Web Easy, and any other article</h3></header>
+    <p class="muted" style="margin:0 0 10px;max-width:62ch">NHK does not share its list of Easy articles with other websites, so KanjiPlus cannot list them here with your coverage. You can still use them in three steps: open <a href="https://news.web.nhk/news/easy/" target="_blank" rel="noopener noreferrer">NHK News Web Easy</a> and choose an article, copy its text (with its furigana switched off, so the readings are not copied too), and paste it into Your own texts. Before you add it, the box tells you how many of its kanji you know, and afterwards the text gets readings, word meanings and grammar notes. It works the same for any other article or page.</p>
+    <div class="tools"><a class="btn" href="https://news.web.nhk/news/easy/" target="_blank" rel="noopener noreferrer">Open NHK News Web Easy ↗</a><button type="button" class="btn" data-act="nwpaste">Paste an article</button></div>
+    <p class="hint" style="margin-top:10px">${A?'The articles above are from Japanese Wikinews (ja.wikinews.org) and are available under the Creative Commons Attribution licence (CC BY, version 2.5 or later; Wikinews now offers 4.0). Each one links to its Wikinews page, whose history lists its authors. Your browser loads them from Wikinews when you open this list.':'The sentences above come from the Japanese Wikipedia page 最近の出来事 (Recent events) and are available under CC BY-SA 4.0; each one links to its page. Your browser loads them from Wikipedia when you open News.'}</p></section>`;
   return`${ctl}${body}${paste}`;
 }
 
 /* ---- opening news in the reader ---- */
 async function nwRead(ids){
-  const N=nwState();if(N.busy)return;
+  const A=nwMode()==='articles',N=nwCur();if(N.busy)return;
   const its=ids.map(id=>N.items.find(x=>x.id===id)).filter(Boolean);if(!its.length)return;
   N.busy=true;nwMsg('');
   const dis=v=>document.querySelectorAll('[data-act="nwread"],[data-act="nwreadall"]').forEach(b=>b.disabled=v);
   dis(true);
   try{
     const text=its.map(x=>x.text).join('\n'),one=its.length===1,first=its[0];
-    const src=one?{u:NW_URL(first.date[0],first.date[1],first.date[2]),d:first.iso}:{u:NW_URL(first.date[0],first.date[1]),d:''};
-    const title=one?p4AutoTitle(text):'News, '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const src=A?{u:first.url,d:first.iso==='0000-00-00'?'':first.iso}:one?{u:NW_URL(first.date[0],first.date[1],first.date[2]),d:first.iso}:{u:NW_URL(first.date[0],first.date[1]),d:''};
+    src.h=rdHash(text);
+    const saved=STORIES.findIndex(e=>e.my&&e.news&&e.src&&e.src.h===src.h);
+    if(saved>=0){N.msg='';toast('Opened your saved copy.');openStory(saved);return}
+    const title=A?first.title:one?p4AutoTitle(text):'News, '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
     const r=await p4Make(title,text,{news:true,src,msg:nwMsg,prog:(a,b)=>nwMsg('Analysing sentence '+a+' of '+b+'…')});
     N.msg='';
     if(r.dropped)toast('Your oldest saved news text was removed to make room.');
@@ -5194,17 +5342,26 @@ function nwPaste(){
   render();
   requestAnimationFrame(()=>{const t=document.getElementById('myTxtIn');if(t){t.scrollIntoView({block:'center'});t.focus()}});
 }
+/* a choice in a list is drawn again at once; the keyboard stays on the same list afterwards */
+function nwPick(id,key,v){
+  nwCur().shown=NW_STEP;setCfg(key,v);
+  setTimeout(()=>{const e=document.getElementById(id);if(e)e.focus({preventScroll:true})},80);
+}
 document.addEventListener('change',e=>{
-  const t=e.target;if(t&&t.id==='nwTag'){nwState().shown=NW_STEP;setCfg('nwTag',t.value)}
+  const t=e.target;if(!t||!t.id)return;
+  if(t.id==='nwTag')nwPick('nwTag',nwMode()==='articles'?'nwaTag':'nwTag',t.value);
+  else if(t.id==='nwSort')nwPick('nwSort','nwSort',t.value);
 });
 document.addEventListener('click',e=>{
   const el=e.target.closest&&e.target.closest('[data-act^="nw"]');if(!el)return;
-  const d=el.dataset,N=nwState();
+  const d=el.dataset,A=nwMode()==='articles',N=nwCur();
   switch(d.act){
-    case'nwsort':N.shown=NW_STEP;setCfg('nwSort',d.v);break;
-    case'nwnew':N.shown=NW_STEP;setCfg('nwNew',+d.n);break;
+    case'nwmode':N.shown=NW_STEP;setCfg('nwMode',d.v);break;
+    case'nwnew':N.shown=NW_STEP;setCfg(A?'nwaNew':'nwNew',+d.n);break;
+    case'nwlen':N.shown=NW_STEP;setCfg('nwaLen',d.v);break;
     case'nwmore':N.shown+=NW_STEP;softRender();break;
-    case'nwrefresh':nwLoad(true);break;
+    case'nwrefresh':if(A)nwaLoad(N.offset>0);else nwLoad(true);break;
+    case'nwamore':nwaLoad(true);break;
     case'nwolder':nwOlder();break;
     case'nwread':nwRead([d.id]);break;
     case'nwreadall':nwRead(nwList().L.slice(0,NW_TOGETHER).map(x=>x.it.id));break;
@@ -5742,6 +5899,16 @@ function p4Cov(e){
   const c=vctx(),k=stKanji(e),hide=!c.live&&!c.known.size,seen=hide?0:k.filter(x=>c.seen(x)).length;
   return{n:k.length,seen,hide,pct:k.length?Math.round(100*seen/k.length):100};
 }
+/* what the pasted text would ask of you, shown under the box before it is added */
+function p4CovHtml(text){
+  const k=[...new Set([...String(text||'')].filter(isKanjiCh))];
+  if(!k.length)return'';
+  const c=vctx();
+  if(!c.live&&!c.known.size)return`<p class="hint" style="margin:6px 0 0">${k.length} different kanji. Connect WaniKani in Settings to see how many of them you know.</p>`;
+  const nw=k.filter(x=>!c.seen(x));
+  const line=k.length+' different kanji · '+(nw.length?nw.length+' you have not started yet':'you have started all of them')+' · '+Math.round(100*(k.length-nw.length)/k.length)+'% known';
+  return`<p class="hint mtcov" style="margin:6px 0 0">${esc(line)}</p>`+(nw.length?`<div class="tiles nwchips">${rdChipsHtml(nw.slice(0,12),c,false)}${nw.length>12?`<span class="muted nwmore">+${nw.length-12} more</span>`:''}</div>`:'');
+}
 function p4AutoTitle(text){
   const line=(String(text).split('\n').map(x=>x.trim()).find(Boolean)||'').replace(/[「」『』]/g,''),m=/^.*?[。！？!?]/.exec(line),first=m&&[...m[0]].length<=24?m[0]:line,a=[...first];
   return a.slice(0,22).join('')+(a.length>22?'…':'');
@@ -5794,6 +5961,7 @@ function p4CardHtml(){
         <input class="field wide" id="myTitleIn" type="text" maxlength="60" placeholder="for example: News, 7 December" value="${esc(M.title)}" autocomplete="off">
         <label class="flabel" for="myTxtIn" style="margin-top:10px">Japanese text</label>
         <textarea class="field wide jp" id="myTxtIn" rows="7" lang="ja" spellcheck="false" placeholder="Paste Japanese text here…">${esc(M.text)}</textarea>
+        <div id="myTxtCov" aria-live="polite">${p4CovHtml(M.text)}</div>
         <div class="tools" style="margin-top:10px"><button type="button" class="btn primary" data-act="mtgo"${M.busy?' disabled':''}>Add readings and grammar</button><span class="muted" id="myTxtMsg" role="status" aria-live="polite">${esc(M.msg)}</span><span class="hint" style="margin:0 0 0 auto" id="myTxtCount">${len?p4Num(len)+' of '+p4Num(P4_LIM.chars)+' characters':''}</span></div>
         <p class="hint">The first time, your browser downloads the Japanese analyser (about 20 MB, kept for next time). Everything is worked out on your device, and the text never leaves it. Your texts are saved here only and are not synced. The automatic analysis can contain mistakes, especially for text written only in hiragana, and there is no English translation. If the page you copy from shows furigana, switch it off first, or the readings are copied into the text.</p>
       </div>
@@ -5861,6 +6029,7 @@ document.addEventListener('input',e=>{
   else if(t.id==='myTxtIn'){
     M.text=t.value;const n=[...t.value].length,el=document.getElementById('myTxtCount');
     if(el)el.textContent=n?p4Num(n)+' of '+p4Num(P4_LIM.chars)+' characters':'';
+    const cv=document.getElementById('myTxtCov');if(cv)cv.innerHTML=p4CovHtml(t.value);
   }
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mtdet')&&S.my)S.my.open=t.open},true);
@@ -5878,9 +6047,13 @@ document.addEventListener('click',e=>{
 
 /* the line under the title of a text that came from the news */
 function p4SrcHtml(e){
-  const r=e&&e.src;if(!r||!/^https:\/\/ja\.wikipedia\.org\//.test(r.u||''))return'';
+  const r=e&&e.src;if(!r||!r.u)return'';
   const d=/^(\d{4})-(\d\d)-(\d\d)$/.exec(r.d||''),when=d?', '+(+d[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d[2]-1]+' '+d[1]:'';
-  return`<p class="hint srcline">From <a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Japanese Wikipedia, 最近の出来事</a>${when}. Text available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>`;
+  if(/^https:\/\/ja\.wikipedia\.org\//.test(r.u))
+    return`<p class="hint srcline">From <a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Japanese Wikipedia, 最近の出来事</a>${when}. Text available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>`;
+  if(/^https:\/\/ja\.wikinews\.org\//.test(r.u))
+    return`<p class="hint srcline">From <a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Japanese Wikinews</a>${when}. Text available under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY</a> (version 2.5 or later); the article's history on Wikinews lists its authors.</p>`;
+  return'';
 }
 /* ==/FEAT:p4== */
 /* ==FEAT:p3== */
