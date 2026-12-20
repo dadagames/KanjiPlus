@@ -807,6 +807,45 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 select.field#nwTag{max-width:100%;font-size:16px}
 @media(max-width:520px){.nwcov{margin-left:0;width:100%}}
 /* ==/FEAT:p5css== */
+/* ==FEAT:p6css== */
+/* reading settings panel */
+.rdset{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+.rdset>summary,.rsg>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.rdset>summary::-webkit-details-marker,.rsg>summary::-webkit-details-marker{display:none}
+.rdset>summary::before,.rsg>summary::before{content:"";width:7px;height:7px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(-45deg);display:inline-block;flex:none;align-self:center;margin-right:2px;transition:transform .15s}
+.rdset[open]>summary::before,.rsg[open]>summary::before{transform:rotate(45deg)}
+.rdset>summary{padding:10px 0;font-size:15px}
+.rdset>summary:focus-visible,.rsg>summary:focus-visible{outline:2px solid var(--rad);outline-offset:2px;border-radius:6px}
+.rdsum{color:var(--ink2);font-size:13px;font-weight:400}
+.rsg{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card2)}
+.rsg>summary{padding:11px 14px}
+.rsg>summary .rdsum{margin-left:auto;text-align:right}
+.rsg[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.rsgb{padding:2px 14px 12px}
+.rdset .optrow{flex-wrap:wrap}
+.rdsetin .subhead:first-child{margin-top:8px}
+.tsz{display:flex;flex-wrap:wrap;gap:6px}
+.tsz button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:54px;padding:6px 8px 5px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.tsz .aa{line-height:1.1;font-weight:600}
+.tsz small{font-size:11px;color:var(--ink2)}
+.tsz button:hover{border-color:var(--ink3)}
+.tsz button[aria-pressed="true"]{border-color:var(--rad);box-shadow:0 0 0 2px color-mix(in srgb,var(--rad) 30%,transparent)}
+.stbtns{margin-left:auto;display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tsq{display:inline-flex;gap:4px}
+/* the text size: --rts scales the reading text, --rtl the titles and list rows */
+.jp.rdtx{font-size:calc(clamp(20px,4.6vw,26px)*var(--rts,1))}
+.jp.story.rdtx{font-size:calc(19px*var(--rts,1))}
+.jp.sentmode.rdtx{font-size:calc(clamp(24px,5.6vw,34px)*var(--rts,1))}
+.jp.rdtx .trline{font-size:calc(15px*var(--rts,1))}
+.jp.sentmode.rdtx .trline{font-size:calc(16px*var(--rts,1))}
+.jp.rdtx .romline{font-size:calc(14px*var(--rts,1))}
+.jp.rdtx.ig .w[data-g]::after{font-size:calc(12px*var(--rts,1))}
+.stcard .sttitle{font-size:calc(20px*var(--rtl,1))}
+.sttitleh{font-size:calc(26px*var(--rtl,1))}
+.mttitle{font-size:calc(19px*var(--rtl,1))}
+.nwtxt{font-size:calc(18px*var(--rtl,1))}
+@media (max-width:560px){.rsg>summary .rdsum{margin-left:0;text-align:left;flex-basis:100%}}
+/* ==/FEAT:p6css== */
 </style>
 </head>
 <body>
@@ -1913,9 +1952,9 @@ function viewHelp(){
       <li><b>Where it is saved.</b> With the rest of your progress: in this browser, and on your other devices if you are connected.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
       <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read.</li>
-      <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first.</li>
-      <li><b>Your own style.</b> Every option can be changed one by one: readings, English, word help, grammar, colours, a romaji line. Your choices are remembered, and Reading options brings them back at any time. In sentence-by-sentence view the arrow keys move on.</li>
-      <li><b>Readings and translation.</b> Words you have not learned yet always show their reading (dotted line). A word counts as learned once it reaches Guru on WaniKani, in Extra Vocab or in your saved words, and then its reading fades the way your Readings setting says. Words in none of those lists go by their kanji instead, except readings that cannot be worked out from the kanji (今日 is きょう), which stay until you know the word. In Reading options you can change the stage, or fade by kanji as before. The small translate button after a sentence shows its English.</li>
+      <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first. Under the style you can pick the text size, from extra small to extra extra large.</li>
+      <li><b>Reading settings.</b> The same settings are on the Stories, Short sentences and News pages and before every text, so you can set them wherever you are. Open a group to change the details: readings, word help, grammar, English, colours and spacing, one sentence at a time, and the challenge. Each group says what is chosen right now, a sentence above the groups shows the effect, and your choices apply to everything you read. While you read, A− and A+ change the text size and Reading options brings the full screen back. In sentence-by-sentence view the arrow keys move on.</li>
+      <li><b>Readings and translation.</b> Words you have not learned yet always show their reading (dotted line). A word counts as learned once it reaches Guru on WaniKani, in Extra Vocab or in your saved words, and then its reading fades the way your Readings setting says. Words in none of those lists go by their kanji instead, except readings that cannot be worked out from the kanji (今日 is きょう), which stay until you know the word. In the Readings group of the reading settings you can change the stage, or fade by kanji as before. The small translate button after a sentence shows its English.</li>
       <li><b>Short sentences.</b> Switch Read from Stories to Short sentences to make a text from example sentences that fit your kanji, or a JLPT level. Pick Short, Medium or Long and press Make a new text. Nothing repeats until you have seen them all.</li>
       <li><b>Saving words.</b> Point at a word (or tap it) and choose Save word to learn it later under Reviews.</li>
       <li>Tap a kanji below a story for its stroke order, readings and mnemonic.</li></ul>`),
@@ -3107,7 +3146,7 @@ function viewStories(){
     <div class="optrow"><span class="muted">Based on</span><div class="seg" role="group" aria-label="Story source">${[['me','My progress'],['jlpt','A JLPT level']].map(s=>`<button data-act="rdmode" data-v="${s[0]}" aria-pressed="${cfg.rdMode===s[0]}">${s[1]}</button>`).join('')}</div></div>
     ${cfg.rdMode==='me'?`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${[[10,'10'],[20,'20'],[40,'40'],[99,'Any']].map(n=>`<button data-act="stnew" data-n="${n[0]}" aria-pressed="${cfg.rdSNew===n[0]}">${n[1]}</button>`).join('')}</div><span class="hint" style="margin:0">per story, on top of kanji you know</span></div>`
     :`<div class="optrow"><span class="muted">Level</span><div class="seg" role="group" aria-label="JLPT level">${[5,4,3,2,1].map(n=>`<button data-act="rdlevel" data-n="${n}" aria-pressed="${cfg.rdLevel===n}">N${n}</button>`).join('')}</div><span class="hint" style="margin:0">${lvN(cfg.rdLevel)} stories at N${cfg.rdLevel}</span></div>`}
-    <div class="optrow"><span class="muted">Readings</span><div class="seg" role="group" aria-label="Furigana for words you know">${[['hover','Hover to reveal'],['all','Always show'],['none',rdNoneLabel()],['off','Hide all']].map(s=>`<button data-act="rdfg" data-v="${s[0]}" aria-pressed="${cfg.rdFg===s[0]}">${s[1]}</button>`).join('')}</div></div>${rdFadeRows()}
+    ${rdSettingsHtml('stories')}
     ${cfg.rdMode==='me'&&noProfile?'<p class="hint">Connect WaniKani in Settings so stories can be matched to the kanji you know. Until then they are listed from easiest to hardest.</p>':''}</section>`;
   const card=x=>{const e=x.e,n=stSents(e);
     return`<button type="button" class="stcard${x.read?' done':''}" data-act="stopen" data-i="${x.i}">${stPill(e)}<span class="sttitle jp fg-all">${stTitleHtml(e,c,false)}</span><span class="sen sten">${esc(e.en)}</span><span class="stbl">${esc(e.blurb)}</span><span class="stmeta">${n} sentences · about ${stMins(e)} min${noProfile?'':' · '+(x.u?x.u+' new kanji':'no new kanji')}${x.read?' · ✓ read':''}</span></button>`};
@@ -3132,8 +3171,7 @@ function viewReader(){
     ${cfg.rdMode==='me'?`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${[0,1,2,3].map(n=>`<button data-act="rdnew" data-n="${n}" aria-pressed="${cfg.rdNew===n}">${n}</button>`).join('')}</div><span class="hint" style="margin:0">per text, on top of kanji you know</span></div>`
     :`<div class="optrow"><span class="muted">Level</span><div class="seg" role="group" aria-label="JLPT level">${[5,4,3,2,1].map(n=>`<button data-act="rdlevel" data-n="${n}" aria-pressed="${cfg.rdLevel===n}">N${n}</button>`).join('')}</div><span class="hint" style="margin:0">${lvCount(cfg.rdLevel)} sentences at N${cfg.rdLevel}</span></div>`}
     <div class="optrow"><span class="muted">Sentences</span><div class="seg" role="group" aria-label="Number of sentences">${[[3,'Short'],[5,'Medium'],[8,'Long']].map(s=>`<button data-act="rdlen" data-n="${s[0]}" aria-pressed="${cfg.rdLen===s[0]}">${s[1]}</button>`).join('')}</div></div>
-    <div class="optrow"><span class="muted">Readings</span><div class="seg" role="group" aria-label="Furigana for words you know">${[['hover','Hover to reveal'],['all','Always show'],['none',rdNoneLabel()],['off','Hide all']].map(s=>`<button data-act="rdfg" data-v="${s[0]}" aria-pressed="${cfg.rdFg===s[0]}">${s[1]}</button>`).join('')}</div></div>${rdFadeRows()}
-    ${rdAidsRows()}
+    ${rdSettingsHtml('sentences')}
     <div class="tools" style="margin-top:14px"><button class="btn primary" data-act="rdmake">Make a new text</button><span class="muted">${(()=>{const i=rdSeenInfo();return i.tot?'You have seen '+i.got+' of '+i.tot+' sentences here. Nothing repeats until you have seen them all.':''})()}</span></div>
     ${cfg.rdMode==='me'&&!c.live&&!c.known.size?'<p class="hint">Connect WaniKani in Settings so texts can match the kanji you know. Until then, pick a JLPT level.</p>':''}</section>`;
   const body=S.rd&&S.rd.empty?`<section class="card"><p class="muted">${cfg.rdMode==='me'?'No text in the library fits your kanji with that few new kanji. Allow more new kanji, or pick a JLPT level.':'There is no text at that level yet.'}</p></section>`:rdTextHtml();
@@ -3141,7 +3179,7 @@ function viewReader(){
 }
 /* ==== reader2 js begin ==== */
 /* ---------- Reader 2: choose how to read, word and kanji help, grammar explanations ---------- */
-const RD2_DEF={preset:'intermediate',view:'story',help:'click',hw:true,hk:true,gram:'click',tr:'button',hl:false,gloss:false,sp:false,rom:false,cover:false,skip:false,fw:true,fs:5};
+const RD2_DEF={preset:'intermediate',view:'story',help:'click',hw:true,hk:true,gram:'click',tr:'button',hl:false,gloss:false,sp:false,rom:false,cover:false,skip:false,fw:true,fs:5,ts:'m'};
 const RD2_PRE={
   beginner:{view:'sentence',help:'hover',hw:true,hk:true,gram:'click',tr:'button',hl:true,gloss:false,sp:true,rom:false,cover:false,fg:'all'},
   intermediate:{view:'story',help:'click',hw:true,hk:true,gram:'click',tr:'button',hl:false,gloss:false,sp:false,rom:false,cover:false,fg:'hover'},
@@ -3165,7 +3203,7 @@ function rdoApply(name){
 function rdoSet(k,v){
   if(k==='fg')S.cfg.rdFg=v;
   else S.cfg.rd2=Object.assign({},rdo(),{[k]:v});
-  S.cfg.rd2=Object.assign({},rdo(),k==='fw'||k==='fs'?{}:{preset:'custom'});
+  S.cfg.rd2=Object.assign({},rdo(),k==='fw'||k==='fs'||k==='ts'?{}:{preset:'custom'});
   persistLater('cfg',()=>S.cfg);
 }
 const RD_POS={n:'noun',v1:'verb · ichidan',v1t:'verb · ichidan, transitive',v1i:'verb · ichidan, intransitive',v5:'verb · godan',v5t:'verb · godan, transitive',v5i:'verb · godan, intransitive',vk:'verb · irregular (来る)',vs:'する-verb',v:'verb',a:'い-adjective',na:'な-adjective',adv:'adverb',advto:'adverb (with と)',pn:'pronoun',cj:'conjunction',in:'interjection',ct:'counter',nu:'number',pa:'adnominal (before a noun)',pf:'prefix',sf:'suffix',ns:'noun · also a する-verb',x:'expression',p:'particle',ax:'helper word',nm:'name'};
@@ -3253,7 +3291,7 @@ function rdSentHtml(s,i,c,hideUnk,o){
   return`<span class="sw${covered?' cov':''}${open?' gopen':''}${trm==='always'?' tra':''}" data-i="${i}"><span class="sent" data-i="${i}">${body}</span>${btns}${rom}${eng}${open}</span>`;
 }
 function rdJpClass(o,extra){
-  return'jp '+(extra||'')+' fg-'+S.cfg.rdFg+(o.hl?' hl':'')+(o.sp?' sp':'')+(o.gloss?' ig':'')+(o.help!=='off'?' help':'')+(o.trm==='always'?' tra':'')+(o.cover?' cvr':'');
+  return'jp rdtx '+(extra||'')+' fg-'+S.cfg.rdFg+(o.hl?' hl':'')+(o.sp?' sp':'')+(o.gloss?' ig':'')+(o.help!=='off'?' help':'')+(o.trm==='always'?' tra':'')+(o.cover?' cvr':'');
 }
 function rdLegend(o){
   if(!o.hl)return'';
@@ -3342,7 +3380,7 @@ function rdGramToggle(i,force){
   const ex=sw.querySelector(':scope > .gpanel');
   if(ex){if(force!==true){ex.remove();sw.classList.remove('gopen')}return}
   if(force===false)return;
-  const R=rdSrc(),s=R&&R.sents&&R.sents[i],an=s&&rdAn(s);if(!an)return;
+  const s=rdSentAt(i),an=s&&rdAn(s);if(!an)return;
   sw.insertAdjacentHTML('beforeend',rdGramHtml(s,an,i));sw.classList.add('gopen');
 }
 function rdLit(row,on){
@@ -3353,9 +3391,9 @@ function rdLit(row,on){
   sw.querySelectorAll('.sent .w').forEach(w=>{const u=+w.dataset.u;if(u>=a&&u<b)w.classList.add('lit')});
 }
 function rdReveal(i){
-  const R=rdSrc();if(!R||!R.sents[i])return;
+  const s=rdSentAt(i);if(!s)return;
   const sw=document.querySelector(`.jp .sw[data-i="${i}"]`);if(!sw)return;
-  const s=R.sents[i];s._rev=true;
+  s._rev=true;
   const c=vctx(),hideUnk=!c.live&&!c.known.size;
   sw.outerHTML=rdSentHtml(s,i,c,hideUnk,rdoEff());
 }
@@ -3471,8 +3509,7 @@ function wcPlace(c,w){
 }
 function wcShow(wEl,pin){
   const sw=wEl.closest('.sw');if(!sw)return;
-  const R=rdSrc();if(!R||!R.sents)return;
-  const s=R.sents[+sw.dataset.i];if(!s)return;
+  const s=rdSentAt(+sw.dataset.i);if(!s)return;
   const an=rdAn(s);if(!an)return;
   const html=wcHtml(s,an,+wEl.dataset.u,rdoEff());if(!html){wcHide();return}
   rdHideTr();
@@ -3520,6 +3557,7 @@ document.addEventListener('click',e=>{
     switch(d.act){
       case'rdo':{let v=d.v;if(v==='true')v=true;else if(v==='false')v=false;rdoSet(d.k,v);rdRefresh();return}
       case'rdpre':rdoApply(d.v);rdRefresh();return;
+      case'rdts':rdTsStep(+d.d);return;
       case'rdstart':if(S.rs){S.rs.opts=false;render();scrollTo(0,0)}return;
       case'rdopts':if(S.rs){wcHide();S.rs.opts=true;render();scrollTo(0,0)}return;
       case'rdskip':{S.cfg.rd2=Object.assign({},rdo(),{skip:!rdo().skip});persistLater('cfg',()=>S.cfg);rdRefresh();return}
@@ -3584,7 +3622,11 @@ function rdGo(p){
   const st=document.getElementById('rdStage');if(st)st.innerHTML=rdStageInner();
 }
 function rdRefresh(){
-  requestAnimationFrame(()=>{const y=scrollY;render();scrollTo(0,y)});
+  const a=document.activeElement,k=a&&a.dataset&&a.dataset.act==='rdo'?a.dataset.k:'',v=a&&a.dataset?a.dataset.v:'',tg=!!(a&&a.classList&&a.classList.contains('tgb'));
+  requestAnimationFrame(()=>{
+    const y=scrollY;render();scrollTo(0,y);
+    if(k){const n=document.querySelector(`[data-act="rdo"][data-k="${k}"]`+(tg?'':`[data-v="${v}"]`));if(n&&!n.disabled)n.focus({preventScroll:true})}
+  });
 }
 
 /* ---- the "how do you want to read this?" screen ---- */
@@ -3597,12 +3639,6 @@ function rdDemo(kind,cur,dis){
     <span class="rdm" data-m="${kind}" aria-hidden="true"><span class="rdm-line jp">私は<span class="rdm-w">魚${RD_CUR}${hov?'':'<span class="rdm-rip"></span>'}<span class="rdm-card"><b class="jp">魚</b> さかな<br>fish</span></span>を食べる</span></span>
     <b>${hov?'Hover':'Click'}</b><span>${hov?'Point at a word and its card appears. Move away and it closes.':'Click a word to open its card. Click anywhere else to close it.'}</span></button>`;
 }
-function rdAidsRows(){
-  const o=rdo();if(!rdD())return'';
-  return rdoSeg('Word help','help',[['off','Off'],['hover','Hover'],['click','Click']],o.help,'')+
-    rdoSeg('Grammar','gram',[['off','Off'],['click','Click a sentence']],o.gram==='always'?'click':o.gram,'')+
-    `<div class="optrow"><span class="muted">Aids</span>${rdoTg('Colour the particles','hl',o.hl)}${rdoTg('Meaning under each word','gloss',o.gloss)}</div>`;
-}
 function rdHintText(o,hideUnk){
   const a=[hideUnk?'Hover over a blurred word, or tap it, to see how it is read.':(o.fw!==false?'Words you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.':'Words with a kanji you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.')];
   if(o.help==='hover')a.push('Point at a word to see what it means and the kanji in it.');
@@ -3611,44 +3647,6 @@ function rdHintText(o,hideUnk){
   if(o.trm==='button')a.push('Hover over (or tap) the small 文A translate button after a sentence to see its English.');
   if(o.cover)a.push('Sentences are blurred: click one to reveal it.');
   return a.join(' ');
-}
-function viewStoryOpts(){
-  const R=S.rs,e=STORIES[R.i],raw=rdo(),o=rdoEff(),c=vctx(),hideUnk=!c.live&&!c.known.size,has=!!rdD(),fg=S.cfg.rdFg;
-  let pi=-1;
-  for(let i=0;i<Math.min(R.sents.length,40)&&pi<0;i++){const an=rdAn(R.sents[i]);if(an&&an.u.filter(u=>(u[1]&7)!==0).length>=5&&an.u.length<=26)pi=i}
-  if(pi<0)pi=0;
-  const pres=Object.keys(RD2_PRE).map(k=>`<button type="button" class="rdpre" data-act="rdpre" data-v="${k}" aria-pressed="${raw.preset===k}"><b>${RD2_PRE_TXT[k][0]}</b><span>${RD2_PRE_TXT[k][1]}</span></button>`).join('');
-  const started=!!R.started;
-  return`<div class="stbar"><button class="btn sm" data-act="stback">${e.my?'← Back':'← All stories'}</button>${stPill(e)}<span class="muted">${stSents(e)} sentences · about ${stMins(e)} min</span></div>
-  <section class="card reader rdopts"><h2 class="sttitleh jp fg-all">${stTitleHtml(e,c,false)}</h2>${e.en?`<div class="sen sten">${esc(e.en)}</div>`:''}
-    <h3 style="margin-top:16px">How do you want to read this?</h3>
-    <p class="muted" style="margin:4px 0 12px;max-width:62ch">Pick a style to start from, then change anything you like. Every choice is remembered, and you can come back to this screen at any time with “Reading options”.</p>
-    <div class="rdpres" role="group" aria-label="Reading style">${pres}</div>
-    ${raw.preset==='custom'?'<p class="hint" style="margin-top:8px">You changed some settings, so this is your own style now.</p>':''}
-    ${has?'':'<p class="hint" style="margin-top:8px">The word and grammar data did not load in this copy of the page, so only the display options are available.</p>'}
-    <div class="rdgrp">
-      <h4 class="subhead">Reading</h4>
-      ${rdoSeg('Show','view',[['story','The whole story'],['sentence','One sentence at a time']],raw.view,raw.view==='sentence'?'Use the arrow keys to move on':'')}
-      ${rdoSeg('Readings','fg',[['all','Always'],['hover','Hover to reveal'],['none',rdNoneLabel()],['off','Hide all']],fg,fg==='none'?(raw.fw!==false?'words you have not learned still show theirs':'kanji you have not learned still show theirs'):fg==='off'?'click a word to see it':'')}
-      ${rdFadeRows()}
-      ${e.my?'':rdoSeg('English','tr',[['button','Translate button'],['always','Always shown'],['never','Never']],raw.cover?'always':raw.tr,raw.cover?'shown first while sentences are hidden':'')}
-      <h4 class="subhead">Help while reading</h4>
-      <div class="rdmos" role="group" aria-label="Word help">
-        <button type="button" class="rdmo rdoff" data-act="rdo" data-k="help" data-v="off" aria-pressed="${raw.help==='off'}"${has?'':' disabled'}><span class="rdm rdm-off" aria-hidden="true"><span class="jp rdm-line">私は魚を食べる</span></span><b>Off</b><span>Nothing pops up. Just you and the text.</span></button>
-        ${rdDemo('hover',raw.help,!has)}${rdDemo('click',raw.help,!has)}
-      </div>
-      <div class="optrow"><span class="muted">The card shows</span>${rdoTg('What the word means',  'hw',raw.hw,!has||raw.help==='off')}${rdoTg('Cards for its kanji','hk',raw.hk,!has||raw.help==='off')}</div>
-      ${rdoSeg('Grammar','gram',[['off','Off'],['click','Click a sentence'],['always','Always open']],raw.gram,raw.gram==='off'?'':'explains the particles, verb forms and patterns',!has)}
-      <h4 class="subhead">Look and feel</h4>
-      <div class="optrow"><span class="muted">Aids</span>${rdoTg('Colour the particles','hl',raw.hl,!has)}${rdoTg('Meaning under every word','gloss',raw.gloss,!has)}${rdoTg('Space between words','sp',raw.sp,!has)}${rdoTg('Romaji line','rom',raw.rom)}</div>
-      ${e.my?'':`<h4 class="subhead">Challenge</h4>
-      <div class="optrow">${rdoTg('Hide each sentence until I click it','cover',raw.cover,!has)}<span class="hint" style="margin:0">the English comes first; try to read it before you reveal it</span></div>`}
-    </div>
-    <h4 class="subhead">Try it on the first sentence</h4>
-    ${rdLegend(o)}<div class="${rdJpClass(o,'story rdprev')}" id="rdprev">${R.sents.length?rdSentHtml(R.sents[pi],pi,c,hideUnk,o):''}</div>
-    <p class="hint" style="margin-top:2px">${esc(rdHintText(o,hideUnk))}</p>
-    <div class="stend"><button type="button" class="btn primary" data-act="rdstart">${started?'Back to the story':'Start reading'}</button><button type="button" class="tgb" data-act="rdskip" aria-pressed="${!!raw.skip}"><i aria-hidden="true"></i><span>Don't show this screen when I open a story</span></button></div>
-  </section>`;
 }
 function openStory(i,direct){
   const e=STORIES[i];if(!e)return;
@@ -3664,7 +3662,7 @@ function viewStory(){
   const kan=stKanji(e).slice().sort((a,b)=>(!hideUnk&&(c.seen(a)?1:0)-(c.seen(b)?1:0))||0);
   const newN=hideUnk?0:kan.filter(k=>!c.seen(k)).length;
   const nxt=e.my?null:stNext(R.i);
-  return`<div class="stbar"><button class="btn sm" data-act="stback">${e.my?'← Back':'← All stories'}</button>${stPill(e)}<span class="muted">${stSents(e)} sentences · about ${stMins(e)} min${hideUnk?'':' · '+(newN?newN+' kanji you have not started'+(o.fw!==false?'':' (dotted)'):'every kanji is one you know')}</span><button type="button" class="btn sm" data-act="rdopts" style="margin-left:auto">⚙ Reading options</button></div>
+  return`<div class="stbar"><button class="btn sm" data-act="stback">${e.my?'← Back':'← All stories'}</button>${stPill(e)}<span class="muted">${stSents(e)} sentences · about ${stMins(e)} min${hideUnk?'':' · '+(newN?newN+' kanji you have not started'+(o.fw!==false?'':' (dotted)'):'every kanji is one you know')}</span><span class="stbtns">${rdTsQuick()}<button type="button" class="btn sm" data-act="rdopts">⚙ Reading options</button></span></div>
   <section class="card reader"><h2 class="sttitleh jp fg-all">${stTitleHtml(e,c,false)}</h2>${e.en?`<div class="sen sten">${esc(e.en)}</div>`:''}${p4SrcHtml(e)}
     <div id="rdStage">${rdStageInner()}</div>
     <div class="stend"><button class="btn${isRead?'':' primary'}" data-act="stdone">${isRead?'✓ Read · mark as unread':'I finished it · mark as read'}</button>${nxt!=null?`<button class="btn${isRead?' primary':''}" data-act="stnext">Next story →</button>`:''}<button class="btn" data-act="stback">Back to the list</button></div>
@@ -3690,10 +3688,10 @@ function rdPlace(el){
   t.classList.toggle('up',hitsBottom&&(!hitsTop||h-bot<top));
 }
 function rdShowTr(i){
-  const R=rdSrc();if(!R||!R.sents||!R.sents[i])return;
+  const s=rdSentAt(i);if(!s)return;
   $$('.sent.hot').forEach(z=>z.classList.remove('hot'));
   const el=$(`.sent[data-i="${i}"]`);if(el)el.classList.add('hot');
-  const t=rdTip();t.innerHTML='<span class="rtl">English</span>'+esc(R.sents[i].tr);t.hidden=false;
+  const t=rdTip();t.innerHTML='<span class="rtl">English</span>'+esc(s.tr);t.hidden=false;
   rdPlace(el);
 }
 document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.trbtn');if(b)rdShowTr(+b.dataset.i)});
@@ -4857,6 +4855,160 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
+/* ==FEAT:p6== */
+/* ===================== Reading settings: one panel for Stories, Short sentences, News and the screen before a text opens ===================== */
+/* The same choices, in the same words, wherever you read. A style and a text size come first, with a live sentence to try them on.
+   Everything else sits in groups that each say what is chosen right now. Text size is kept with the reading options (rd2.ts)
+   but is not part of a style, so picking another style never changes how big the text is. */
+const RD_TS=[['xs','XS','Extra small',.82,13],['s','S','Small',.91,15],['m','M','Medium',1,18],['l','L','Large',1.2,21],['xl','XL','Extra large',1.45,25],['xxl','XXL','Extra extra large',1.75,30]];
+const rdTsIdx=()=>{const i=RD_TS.findIndex(x=>x[0]===rdo().ts);return i<0?2:i};
+/* the text size is a pair of CSS variables on the page: --rts for the reading text itself, --rtl for titles and list rows (they grow a little less) */
+function rdApplyScale(){
+  const sc=RD_TS[rdTsIdx()][3],st=document.documentElement.style;
+  st.setProperty('--rts',String(sc));
+  st.setProperty('--rtl',String(Math.round((1+(sc-1)*.6)*100)/100));
+}
+/* a short example sentence for the preview when no text is open (from the Short sentences library, the first one with a few words to point at) */
+let _rdSample;
+function rdSample(){
+  if(_rdSample!==undefined)return _rdSample;
+  _rdSample=null;
+  const ok=s=>{const an=rdAn(s);return!!an&&an.u.filter(u=>(u[1]&7)!==0).length>=5&&an.u.length<=26};
+  try{
+    for(const lv of[5,4,3])for(const e of RD){if(e.lv!==lv)continue;for(const s of e.s)if(ok(s)){_rdSample=s;return s}}
+    const e0=RD[0];_rdSample=e0&&e0.s[0]||null;
+  }catch(_){_rdSample=null}
+  return _rdSample;
+}
+/* the sentence behind a data-i: the one in the open text, or the example in the preview (index -1) */
+function rdSentAt(i){
+  if(i===-1)return rdSample();
+  const R=rdSrc();return R&&R.sents&&R.sents[i]||null;
+}
+function rdPrevHtml(x){
+  const o=rdoEff(),c=vctx(),hideUnk=!c.live&&!c.known.size;
+  let p=x&&x.prev;
+  if(!p){const s=rdSample();if(s){s._rev=false;p={s,i:-1}}}
+  if(!p)return'';
+  return`${rdLegend(o)}<div class="${rdJpClass(o,'story rdprev')}" id="rdprev">${rdSentHtml(p.s,p.i,c,hideUnk,o)}</div><p class="hint" style="margin-top:2px">${esc(rdHintText(o,hideUnk))}</p>`;
+}
+
+/* ---- what each group says about the current choice ---- */
+const RD_STYLE_NAME={beginner:'Beginner',intermediate:'Intermediate',challenge:'Challenge',custom:'Your own style'};
+function rdSumFg(){
+  const fg=S.cfg.rdFg,w=rdo().fw!==false;
+  const a={all:'Always shown',hover:'Hover to reveal',none:w?'Hidden for words I know':'Hidden for kanji I know',off:'All hidden'}[fg]||'';
+  return a+(fg==='hover'||fg==='none'?(w?' · fades by word':' · fades by kanji'):'');
+}
+function rdSumHelp(){
+  const r=rdo();if(r.help==='off')return'Off';
+  const p=[r.hw?'meaning':'',r.hk?'kanji cards':''].filter(Boolean);
+  return(r.help==='hover'?'On hover':'On click')+(p.length?' · '+p.join(' + '):'');
+}
+function rdSumLook(){
+  const r=rdo(),p=[r.hl&&'particles coloured',r.gloss&&'meaning under words',r.sp&&'spaced words',r.rom&&'romaji'].filter(Boolean);
+  return p.length?p.join(' · '):'Plain';
+}
+function rdSumLine(){
+  const r=rdo(),fg=S.cfg.rdFg;
+  const rs={all:'readings always shown',hover:'readings on hover',none:'readings hidden for what you know',off:'readings hidden'}[fg]||'';
+  const hs={off:'no word help',hover:'word help on hover',click:'word help on click'}[r.help]||'';
+  return[RD_STYLE_NAME[r.preset]||RD_STYLE_NAME.custom,'text '+RD_TS[rdTsIdx()][1],rs,hs].filter(Boolean).join(' · ');
+}
+
+/* ---- the groups. x.where says which section it is shown in; x.my says the open text has no English (your own text or the news) ---- */
+const rdGroupHtml=(id,title,sum,body)=>`<details class="rsg" data-g="${id}"${S.rdOpen&&S.rdOpen[id]?' open':''}><summary><b>${title}</b><span class="rdsum">${esc(sum)}</span></summary><div class="rsgb">${body}</div></details>`;
+function rdSetGroups(x){
+  const r=rdo(),has=!!rdD(),fg=S.cfg.rdFg,w=r.fw!==false,off=r.help==='off';
+  const noEn=x.where==='news'||!!x.my;
+  const G=[];
+  G.push(['fg','Readings',rdSumFg(),
+    rdoSeg('Show','fg',[['all','Always'],['hover','Hover to reveal'],['none',rdNoneLabel()],['off','Hide all']],fg,fg==='none'?(w?'words you have not learned still show theirs':'kanji you have not learned still show theirs'):fg==='off'?'click a word to see it':'')+rdFadeRows()]);
+  G.push(['help','Word help',rdSumHelp(),
+    `<div class="rdmos" role="group" aria-label="Word help">
+        <button type="button" class="rdmo rdoff" data-act="rdo" data-k="help" data-v="off" aria-pressed="${r.help==='off'}"${has?'':' disabled'}><span class="rdm rdm-off" aria-hidden="true"><span class="jp rdm-line">私は魚を食べる</span></span><b>Off</b><span>Nothing pops up. Just you and the text.</span></button>
+        ${rdDemo('hover',r.help,!has)}${rdDemo('click',r.help,!has)}
+      </div>
+      <div class="optrow"><span class="muted">The card shows</span>${rdoTg('What the word means','hw',r.hw,!has||off)}${rdoTg('Cards for its kanji','hk',r.hk,!has||off)}</div>`]);
+  G.push(['gram','Grammar',{off:'Off',click:'Click a sentence',always:'Always open'}[r.gram]||'',
+    rdoSeg('Notes','gram',[['off','Off'],['click','Click a sentence'],['always','Always open']],r.gram,r.gram==='off'?'':'explains the particles, verb forms and patterns',!has)]);
+  if(!noEn)G.push(['tr','English',r.cover?'Shown first (challenge)':{button:'Translate button',always:'Always shown',never:'Never'}[r.tr]||'',
+    rdoSeg('Show','tr',[['button','Translate button'],['always','Always shown'],['never','Never']],r.cover?'always':r.tr,r.cover?'shown first while sentences are hidden':'')
+    +(x.where==='stories'?'<p class="hint" style="margin:4px 0 0">Texts you add yourself, and the news, have no English.</p>':'')]);
+  G.push(['look','Look',rdSumLook(),
+    `<div class="optrow"><span class="muted">Aids</span>${rdoTg('Colour the particles','hl',r.hl,!has)}${rdoTg('Meaning under every word','gloss',r.gloss,!has)}${rdoTg('Space between words','sp',r.sp,!has)}${rdoTg('Romaji line','rom',r.rom)}</div>`]);
+  if(x.where!=='sentences')G.push(['view','Layout',r.view==='sentence'?'One sentence at a time':'Whole text',
+    rdoSeg('Show','view',[['story','The whole text'],['sentence','One sentence at a time']],r.view,r.view==='sentence'?'use the arrow keys to move on':'')]);
+  if(!noEn)G.push(['chal','Challenge',r.cover?'On':'Off',
+    `<div class="optrow">${rdoTg('Hide each sentence until I click it','cover',r.cover,!has)}<span class="hint" style="margin:0">the English comes first; try to read it before you reveal it</span></div>`]);
+  return G;
+}
+
+/* ---- the panel: style, text size, preview, then the groups ---- */
+function rdSettingsInner(x){
+  const raw=rdo(),has=!!rdD(),ti=rdTsIdx();
+  const pres=Object.keys(RD2_PRE).map(k=>`<button type="button" class="rdpre" data-act="rdpre" data-v="${k}" aria-pressed="${raw.preset===k}"><b>${RD2_PRE_TXT[k][0]}</b><span>${RD2_PRE_TXT[k][1]}</span></button>`).join('');
+  const sizes=RD_TS.map((t,i)=>`<button type="button" data-act="rdo" data-k="ts" data-v="${t[0]}" aria-pressed="${i===ti}" aria-label="${t[2]}"><span class="aa" style="font-size:${t[4]}px">Aa</span><small>${t[1]}</small></button>`).join('');
+  return`<div class="rdsetin">
+    <h4 class="subhead">Style</h4>
+    <div class="rdpres" role="group" aria-label="Reading style">${pres}</div>
+    ${raw.preset==='custom'?'<p class="hint" style="margin-top:8px">You changed some settings, so this is your own style now.</p>':''}
+    ${has?'':'<p class="hint" style="margin-top:8px">The word and grammar data did not load in this copy of the page, so only the display options are available.</p>'}
+    <h4 class="subhead">Text size</h4>
+    <div class="optrow"><div class="tsz" role="group" aria-label="Text size">${sizes}</div><span class="hint" style="margin:0">for all your reading, in every section</span></div>
+    <h4 class="subhead">Try it</h4>
+    <div class="rdprevwrap">${rdPrevHtml(x)}</div>
+    <h4 class="subhead">More options</h4>
+    <div class="rdgroups">${rdSetGroups(x).map(g=>rdGroupHtml(g[0],g[1],g[2],g[3])).join('')}</div>
+  </div>`;
+}
+/* on the list pages the panel folds away, and its summary says what is chosen */
+function rdSettingsHtml(where){
+  const open=!!(S.rdOpen&&S.rdOpen.set);
+  return`<details class="rdset" data-g="set" data-where="${where}"${open?' open':''}><summary><b>Reading settings</b><span class="rdsum">${esc(rdSumLine())}</span></summary><div class="rdsetbody">${open?rdSettingsInner({where}):''}</div></details>`;
+}
+/* the panel is only drawn once it is opened (it holds a preview sentence and many buttons that the closed page does not need) */
+function rdFillSet(d){
+  const b=d.querySelector(':scope>.rdsetbody');
+  if(b&&!b.firstChild)b.innerHTML=rdSettingsInner({where:d.dataset.where});
+}
+document.addEventListener('click',e=>{
+  const sm=e.target&&e.target.closest&&e.target.closest('details.rdset>summary');
+  if(sm&&!sm.parentElement.open)rdFillSet(sm.parentElement);
+},true);
+/* the two small buttons in the bar above a text that step the size up and down */
+function rdTsQuick(){
+  const i=rdTsIdx();
+  return`<span class="tsq" role="group" aria-label="Text size"><button type="button" class="btn sm" data-act="rdts" data-d="-1" aria-label="Smaller text"${i<=0?' disabled':''}>A−</button><button type="button" class="btn sm" data-act="rdts" data-d="1" aria-label="Larger text"${i>=RD_TS.length-1?' disabled':''}>A+</button></span>`;
+}
+function rdTsStep(d){
+  const k=Math.max(0,Math.min(RD_TS.length-1,rdTsIdx()+d));
+  rdoSet('ts',RD_TS[k][0]);rdRefresh();
+}
+/* which groups are open survives every redraw (the panel is drawn again after each choice) */
+document.addEventListener('toggle',e=>{
+  const d=e.target;
+  if(!d||d.nodeType!==1||!d.matches||!d.matches('details.rdset[data-g],details.rsg[data-g]'))return;
+  (S.rdOpen=S.rdOpen||{})[d.dataset.g]=d.open;
+  if(d.open&&d.classList.contains('rdset'))rdFillSet(d);
+},true);
+
+/* the screen before a text opens: the same panel, open */
+function viewStoryOpts(){
+  const R=S.rs,e=STORIES[R.i],c=vctx();
+  let pi=-1;
+  for(let i=0;i<Math.min(R.sents.length,40)&&pi<0;i++){const an=rdAn(R.sents[i]);if(an&&an.u.filter(u=>(u[1]&7)!==0).length>=5&&an.u.length<=26)pi=i}
+  if(pi<0)pi=0;
+  const started=!!R.started,raw=rdo();
+  return`<div class="stbar"><button class="btn sm" data-act="stback">${e.my?'← Back':'← All stories'}</button>${stPill(e)}<span class="muted">${stSents(e)} sentences · about ${stMins(e)} min</span></div>
+  <section class="card reader rdopts"><h2 class="sttitleh jp fg-all">${stTitleHtml(e,c,false)}</h2>${e.en?`<div class="sen sten">${esc(e.en)}</div>`:''}
+    <h3 style="margin-top:16px">How do you want to read this?</h3>
+    <p class="muted" style="margin:4px 0 12px;max-width:62ch">Pick a style and a text size, then open any group below to change the details. Every choice is remembered for all your reading, and you can come back to this screen at any time with “Reading options”.</p>
+    ${rdSettingsInner({where:'story',my:!!e.my,prev:R.sents.length?{s:R.sents[pi],i:pi}:null})}
+    <div class="stend"><button type="button" class="btn primary" data-act="rdstart">${started?'Back to the story':'Start reading'}</button><button type="button" class="tgb" data-act="rdskip" aria-pressed="${!!raw.skip}"><i aria-hidden="true"></i><span>Don't show this screen when I open a story</span></button></div>
+  </section>`;
+}
+/* ==/FEAT:p6== */
 /* ==FEAT:p5== */
 /* ---- News: sentences from the "Recent events" page of Japanese Wikipedia (text under CC BY-SA 4.0), ordered by how many of their kanji you know ---- */
 /* The list is loaded straight from Wikipedia by your browser when you open News; nothing is stored on a server. A sentence you open with
@@ -4993,6 +5145,7 @@ function viewNews(){
     ${hide?'':`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${[[0,'0'],[1,'1'],[2,'2'],[3,'3'],[5,'5'],[99,'Any']].map(n=>`<button data-act="nwnew" data-n="${n[0]}" aria-pressed="${max===n[0]}">${n[1]}</button>`).join('')}</div></div>
     <div class="optrow"><span class="muted">Order</span><div class="seg" role="group" aria-label="Order of the sentences">${[['easy','Fewest new kanji'],['new','Newest first']].map(s=>`<button data-act="nwsort" data-v="${s[0]}" aria-pressed="${sort===s[0]}">${s[1]}</button>`).join('')}</div></div>`}
     ${tags.length?`<div class="optrow"><span class="muted"><label for="nwTag">Topic</label></span><select class="field" id="nwTag"><option value="">All topics</option>${tags.map(t=>`<option value="${esc(t)}"${t===tag?' selected':''}>${esc(t)} (${tc[t]||0})</option>`).join('')}</select></div>`:''}
+    ${rdSettingsHtml('news')}
     ${hide&&N.items.length?'<p class="hint">Connect WaniKani in Settings, or practise some extra kanji, so the news can be matched to the kanji you know. Until then it is listed newest first.</p>':''}
     <div class="tools" style="margin-top:12px"><button type="button" class="btn" data-act="nwrefresh"${N.loading?' disabled':''}>${N.loading?'Loading…':'Refresh'}</button>${together>1?`<button type="button" class="btn" data-act="nwreadall"${N.busy?' disabled':''}>Read the first ${together} together</button>`:''}<span class="muted" id="nwMsg" role="status" aria-live="polite">${esc(N.msg)}</span></div></section>`;
   let body;
@@ -6045,8 +6198,8 @@ function wcSaveInner(k,e){
 }
 function wcSaveHtml(u,e,k){return rwCanSave(u,e)?`<div class="wc-s" data-u="${k}">${wcSaveInner(k,e)}</div>`:''}
 function wcEntryOf(btn){
-  const c=btn.closest('.wcard'),R=typeof rdSrc==='function'?rdSrc():null;if(!c||!R||!R.sents)return null;
-  const s=R.sents[+c.dataset.i];if(!s)return null;
+  const c=btn.closest('.wcard');if(!c)return null;
+  const s=rdSentAt(+c.dataset.i);if(!s)return null;
   const an=rdAn(s);if(!an)return null;
   const k=+btn.dataset.u,u=an.u[k],e=u&&rdEnt(u);
   return e&&rwCanSave(u,e)?{s,an,u,e,k}:null;
@@ -6325,7 +6478,7 @@ document.addEventListener('input',e=>{
 /* the Vocab page lives under the Extra tab */
 const tabOf=r=>r==='vocab'?'extra-kanji':r;
 function render(){
-  _wmap=null;wcHide();
+  _wmap=null;wcHide();if(typeof rdApplyScale==='function')rdApplyScale();
   const app=$('#app');
   $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===tabOf(S.route)?'page':'false'));
   renderChip();
