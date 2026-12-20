@@ -851,24 +851,28 @@ select.field#nwTag,select.field#nwSort{max-width:100%;font-size:16px}
 @media (max-width:560px){.rsg>summary .rdsum{margin-left:0;text-align:left;flex-basis:100%}}
 /* ==/FEAT:p6css== */
 /* ==FEAT:p9css== */
-/* phone keyboard: the quiz content and the dialogs sit in the visible part of the screen, the background still covers all of it */
-#quiz.kb{overflow:hidden;overscroll-behavior:contain}
-#quiz.kb .qwrap{box-sizing:border-box;flex:none;height:var(--kh);margin-top:var(--kt);overflow-y:auto;overscroll-behavior:contain;padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:8px}
-.modal.kb{overscroll-behavior:contain;padding-top:calc(16px + var(--kt));padding-bottom:calc(16px + var(--kbm))}
-/* a smaller tile in the quiz while the keyboard is open, and on any short screen */
-#quiz.kb .qcard{margin-top:8px;padding:10px 16px}
-#quiz.kb .qchar{font-size:clamp(44px,13vw,72px);line-height:1.05}
-#quiz.kb .qprompt{margin-top:8px;padding:6px 10px;font-size:15px}
-#quiz.kb .qform{margin-top:8px}
-#quiz.kb .qform input{padding:9px 12px;font-size:20px}
-#quiz.kb .qfb{margin-top:8px}
-@media (max-height:560px){
-  #quiz .qcard{margin-top:8px;padding:10px 16px}
-  #quiz .qchar{font-size:clamp(44px,13vw,72px);line-height:1.05}
-  #quiz .qprompt{margin-top:8px;padding:6px 10px;font-size:15px}
-  #quiz .qform{margin-top:8px}
-  #quiz .qform input{padding:9px 12px;font-size:20px}
-  #quiz .qfb{margin-top:8px}
+/* Phones: the quiz is always laid out compactly, with the answer box high on the screen.
+   When the keyboard opens, an iPhone scrolls the view so that the answer box ends up in the middle of what is left above the keyboard.
+   A low answer box made it scroll a long way, and that pushed the top of the quiz out of sight.
+   With the answer box this high there is nothing to scroll, so nothing moves when the keyboard opens or closes.
+   The size stays the same for the question and the answer, so nothing jumps between them either. */
+@media (max-width:600px),(max-height:560px){
+  #quiz .qwrap{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #quiz .qcard{margin-top:8px;padding:8px 16px}
+  #quiz .qchar{font-size:clamp(44px,13vw,60px);line-height:1.05}
+  #quiz .qprompt{margin-top:6px;padding:5px 10px;font-size:14px}
+  #quiz .qform{margin-top:6px}
+  #quiz .qform input{padding:7px 12px;font-size:20px}
+  #quiz .qform button{padding:0 16px}
+  #quiz .qmeta{order:1;margin-top:8px;font-size:12.5px}
+  #quiz .qfb{order:2;margin-top:8px}
+}
+/* shorter phones (iPhone SE and the like) have even less room above the keyboard */
+@media (max-width:600px) and (max-height:700px){
+  #quiz .qcard{padding:5px 16px}
+  #quiz .qchar{font-size:clamp(40px,12vw,52px)}
+  #quiz .qprompt{margin-top:5px;padding:4px 10px;font-size:13.5px}
+  #quiz .qform{margin-top:5px}
 }
 /* ==/FEAT:p9css== */
 </style>
@@ -4885,34 +4889,6 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
-/* ==FEAT:p9== */
-/* Phone keyboard. While the on-screen keyboard is open, the content of the quiz and of the dialogs moves into the part of
-   the screen that can still be seen, so its top is not pushed out of sight. The dark background of the quiz and the dim layer
-   of the dialogs keep covering the whole screen, so nothing of the page behind shows through the keyboard.
-   The quiz also uses a smaller tile while the keyboard is open (see the css). */
-const KB_MIN=140;
-function kbOpen(){const v=window.visualViewport;return !!v&&v.scale<=1.02&&window.innerHeight-v.height>KB_MIN}
-function kbFit(){
-  const v=window.visualViewport,open=kbOpen();
-  for(const id of['quiz','modal']){
-    const el=document.getElementById(id);
-    if(!el)continue;
-    if(open&&!el.hidden){
-      const t=Math.max(0,Math.round(v.offsetTop)),h=Math.round(v.height),m=Math.max(0,Math.round(window.innerHeight-t-h));
-      el.classList.add('kb');
-      el.style.setProperty('--kt',t+'px');el.style.setProperty('--kh',h+'px');el.style.setProperty('--kbm',m+'px');
-    }else if(el.classList.contains('kb')){
-      el.classList.remove('kb');
-      for(const k of['--kt','--kh','--kbm'])el.style.removeProperty(k);
-    }
-  }
-}
-if(window.visualViewport){
-  for(const ev of['resize','scroll'])window.visualViewport.addEventListener(ev,kbFit);
-  for(const ev of['focusin','focusout'])window.addEventListener(ev,()=>{setTimeout(kbFit,250);setTimeout(kbFit,700)});
-  for(const id of['quiz','modal']){const el=document.getElementById(id);if(el)new MutationObserver(kbFit).observe(el,{attributes:true,attributeFilter:['hidden']})}
-}
-/* ==/FEAT:p9== */
 /* ==FEAT:p6== */
 /* ===================== Reading settings: one panel for Stories, Short sentences, News and the screen before a text opens ===================== */
 /* The same choices, in the same words, wherever you read. A style and a text size come first, with a live sentence to try them on.
