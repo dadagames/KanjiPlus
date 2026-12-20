@@ -851,12 +851,42 @@ select.field#nwTag,select.field#nwSort{max-width:100%;font-size:16px}
 @media (max-width:560px){.rsg>summary .rdsum{margin-left:0;text-align:left;flex-basis:100%}}
 /* ==/FEAT:p6css== */
 /* ==FEAT:p9css== */
-/* Phones: the quiz is always laid out compactly, with the answer box high on the screen.
-   When the keyboard opens, an iPhone scrolls the view so that the answer box ends up in the middle of what is left above the keyboard.
-   A low answer box made it scroll a long way, and that pushed the top of the quiz out of sight.
-   With the answer box this high there is nothing to scroll, so nothing moves when the keyboard opens or closes.
-   The size stays the same for the question and the answer, so nothing jumps between them either. */
-@media (max-width:600px),(max-height:560px){
+/* The quiz on a phone.
+   The answer box has to stay high on the screen. When the keyboard opens, an iPhone scrolls the view so that the box ends up in the middle of the space
+   that is left above the keyboard, and a box lower than that pushes the top of the quiz out of sight.
+   So the card gets as tall as the screen allows: its height comes from the height of the screen (26vh is a little less than the middle of the space above
+   the keyboard), and the card, the answer box and the gaps together stay inside that. The question label sits in the card's lower part and the
+   Stop button and progress in its upper part, so they cost no extra height. Nothing is moved by script, nothing moves when the keyboard opens or closes,
+   and the size is the same for the question and for the answer. */
+@media (max-width:600px) and (min-height:561px){
+  #quiz{--qt:clamp(112px,calc(26vh - 44px),210px)}
+  #quiz .qask{position:relative;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  /* Stop, progress and count: the upper strip of the card */
+  #quiz .qask .qtop{position:absolute;z-index:2;gap:10px;align-items:center;
+    top:calc(8px + 7px + env(safe-area-inset-top,0px));
+    left:calc(max(16px,env(safe-area-inset-left,0px)) + 10px);right:calc(max(16px,env(safe-area-inset-right,0px)) + 10px)}
+  #quiz .qask .qtop .btn{height:30px;padding:0 14px;border:0;border-radius:999px;background:rgba(0,0,0,.28);color:#fff;font-size:14px;font-weight:600}
+  #quiz .qask .qtop .meter{height:6px;background:rgba(0,0,0,.28)}
+  #quiz .qask .qtop .meter>i{background:#fff!important}
+  #quiz .qask .qtop .num{height:30px;line-height:30px;padding:0 10px;border-radius:999px;background:rgba(0,0,0,.28);color:#fff;font-size:13.5px;font-weight:600}
+  /* the card */
+  #quiz .qask .qcard{margin-top:0;height:var(--qt);box-sizing:border-box;padding:36px 12px 38px;display:flex;align-items:center;justify-content:center;border-radius:18px}
+  #quiz .qask .qchar{font-size:min(max(40px,calc(var(--qt) - 84px)),calc((100vw - 56px) / var(--n,1) * .95));line-height:1;white-space:nowrap}
+  /* what to answer: a chip in the lower part of the card */
+  #quiz .qask .qprompt{position:relative;z-index:1;width:max-content;max-width:calc(100% - 24px);margin:-38px auto 0;padding:0 14px;height:26px;line-height:26px;border-radius:999px;
+    background:rgba(0,0,0,.34);color:#fff;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #quiz .qask .qprompt .faint{color:rgba(255,255,255,.78)}
+  /* the answer */
+  #quiz .qask .qform{margin-top:22px;gap:10px;height:52px}
+  #quiz .qask .qform input{height:52px;box-sizing:border-box;padding:0 14px;font-size:20px;border-radius:14px}
+  #quiz .qask .qform button{width:56px;padding:0;border-radius:14px;font-size:22px}
+  /* the rest sits under the answer box, where the keyboard is */
+  #quiz .qask .qmeta{order:1;margin-top:16px;font-size:13px}
+  #quiz .qask .qfb{order:2;margin-top:12px;padding:14px 16px;border-radius:14px;font-size:15px}
+  #quiz .qask .qfb b{font-size:17px}
+}
+/* a short screen (a phone held sideways, a small window) has even less room above the keyboard: everything compact */
+@media (max-height:560px){
   #quiz .qwrap{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   #quiz .qcard{margin-top:8px;padding:8px 16px}
   #quiz .qchar{font-size:clamp(44px,13vw,60px);line-height:1.05}
@@ -866,13 +896,6 @@ select.field#nwTag,select.field#nwSort{max-width:100%;font-size:16px}
   #quiz .qform button{padding:0 16px}
   #quiz .qmeta{order:1;margin-top:8px;font-size:12.5px}
   #quiz .qfb{order:2;margin-top:8px}
-}
-/* shorter phones (iPhone SE and the like) have even less room above the keyboard */
-@media (max-width:600px) and (max-height:700px){
-  #quiz .qcard{padding:5px 16px}
-  #quiz .qchar{font-size:clamp(40px,12vw,52px)}
-  #quiz .qprompt{margin-top:5px;padding:4px 10px;font-size:13.5px}
-  #quiz .qform{margin-top:5px}
 }
 /* ==/FEAT:p9css== */
 /* ==FEAT:p10css== */
@@ -887,6 +910,20 @@ select.field#nwTag,select.field#nwSort{max-width:100%;font-size:16px}
 .exen{font-size:13.5px;line-height:1.45;color:var(--ink2);margin-top:2px}
 .exsrc{margin-top:8px}
 /* ==/FEAT:p10css== */
+/* ==FEAT:p11css== */
+.lsrow{row-gap:8px}
+.lsrow .seg{flex-wrap:wrap}
+.lsstep{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.lsstep button{border:0;background:none;color:var(--ink2);width:38px;min-height:36px;font-size:18px;line-height:1;padding:0;cursor:pointer;touch-action:manipulation}
+.lsstep button:hover:not([disabled]){background:var(--card2);color:var(--ink)}
+.lsstep button[disabled]{opacity:.35;cursor:not-allowed}
+.lsstep input{width:58px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;background:var(--card);color:var(--ink);text-align:center;font:inherit;font-size:16px;font-weight:600;padding:5px 2px;-moz-appearance:textfield;appearance:textfield}
+.lsstep input::-webkit-outer-spin-button,.lsstep input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.lsstep input:focus-visible{outline:2px solid var(--ink2);outline-offset:-2px}
+.lshint{margin-top:8px}
+.lsmore{margin-top:6px}
+@media(max-width:520px){.lsrow .seg button{padding:10px 11px}.lsstep button{width:44px;min-height:42px}.lsstep input{width:64px;font-size:17px}}
+/* ==/FEAT:p11css== */
 </style>
 </head>
 <body>
@@ -1975,7 +2012,7 @@ function viewHelp(){
     T('Practice',need,`<p>A WaniKani-style quiz on any watchlist, or on the items you ticked in the Watchlist. Each item asks for its meaning and its reading. You choose the session length: 10, 15, 25 or everything on the list.</p>
       <p>It never changes your WaniKani SRS, so it is a safe place to drill what keeps slipping. Your practice record is saved in this browser.</p>`),
     T('Extra: kanji and vocabulary',free,`<p><b>Extra Kanji.</b> WaniKani teaches about 2,000 kanji. This teaches the common ones it leaves out, taken from four lists: the joyo kanji (the 2,136 everyday kanji), the 2,500 kanji used most in newspapers, the JLPT lists, and name kanji (switched off until you turn them on). Every kanji shows which lists it is on.</p>
-      <ul><li>A lesson gives you 3, 5 or 10 kanji at a time, most common first or by school grade, as you choose.</li>
+      <ul><li>A lesson gives you the kanji a few at a time, most common first or by school grade, as you choose. Pick 3, 5 or 10, or type any number from 1 up. With a daily goal set, “My goal” makes every lesson as big as the goal, so a goal of 1 gives lessons of 1.</li>
       <li>Each kanji shows its meanings, its readings, its parts under WaniKani's radical names, its stroke order and a built-in mnemonic. You can write your own too.</li>
       <li>Reviews use the same timings as WaniKani and run as one session with everything that is due. Press Stop whenever you like: every answer is already saved.</li>
       <li>It is a separate system, so nothing here changes your WaniKani progress.</li></ul>
@@ -1994,6 +2031,7 @@ function viewHelp(){
       <li><b>Choosing goals.</b> On the welcome page, on the Goals page or with the small Goals button at the top right, tick what you want to practise (Extra Kanji, Extra Vocab, Writing, the words you saved, stories) and set an amount per day. You can pick several, change the amounts whenever you like, or turn it all off.</li>
       <li><b>What counts.</b> Lessons and reviews both count toward Extra Kanji, Extra Vocab, Writing and Saved words, from the moment you set the goal. A story counts when you mark it as finished.</li>
       <li><b>Streaks.</b> Every goal has its own streak, the number of days in a row you reached it, and there is one big streak for days when you reached every goal. A day runs from midnight to midnight on your device's clock. While today is still open, yesterday's streak stays alive.</li>
+      <li><b>Lesson size.</b> On the Extra Kanji, Extra Vocab, Writing and Reviews pages the lesson size has a “My goal” button. It makes every lesson as big as that goal, and follows the goal when you change it. You can also type any number you like.</li>
       <li><b>Changing amounts.</b> A new amount applies from today. Earlier days keep the amount they had, so raising a goal never breaks a streak you already built.</li>
       <li><b>Where it is saved.</b> With the rest of your progress: in this browser, and on your other devices if you are connected.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
@@ -2288,14 +2326,14 @@ function xListHtml(){
 }
 function viewExtra(){
   if(S.lesson&&S.lesson.kind!=='v')return viewLesson();
-  const xs=xStats(),pool=xs.pool,batch=Math.min(S.cfg.batch,pool.length);
+  const xs=xStats(),pool=xs.pool,batch=Math.min(lsz('batch'),pool.length);
   const src=S.cfg.src,vis=visibleNew();
   const cnt={joyo:vis.filter(k=>k.joyo).length,freq:vis.filter(k=>k.freq).length,jlpt:vis.filter(k=>k.jl>0).length,name:vis.filter(k=>k.name).length};
   const jl=[...new Set(vis.filter(k=>k.jl>0).map(k=>'N'+k.jl))].sort().join(', ');
   const inTotal=vis.filter(inSet).length;
   const srcBtn=(id,name,desc)=>`<button class="cat" data-act="xsrc" data-k="${id}" aria-pressed="${!!src[id]}"><b>${fmtN(cnt[id])}</b><span><strong>${name}</strong><br>${desc}</span></button>`;
   const boxes=[1,2,3,4,5].map(g=>`<div class="srsbox s${g}"><b>${xs.groups[g]}</b><span>${GROUP_NAMES[g]}</span></div>`).join('');
-  const nextUp=pool.slice(0,batch).map(k=>`<button class="tile t-k" style="border:0;cursor:pointer" data-act="nopen" data-ch="${esc(k.ch)}" title="${esc(k.m[0]||'')}">${esc(k.ch)}</button>`).join('');
+  const nextUp=pool.slice(0,Math.min(batch,LS_SHOW)).map(k=>`<button class="tile t-k" style="border:0;cursor:pointer" data-act="nopen" data-ch="${esc(k.ch)}" title="${esc(k.m[0]||'')}">${esc(k.ch)}</button>`).join('');
   const reviewSub=xs.due?`${xs.due} due now`:xs.nextAt?'Next review in '+inText(xs.nextAt):'Nothing to review yet';
   const intro=S.cfg.hideIntro?'':`<section class="card intro"><header><h3>What is Extra Kanji?</h3><button class="btn sm" data-act="hideIntro">Got it</button></header>
     <p>WaniKani teaches about 2,000 kanji, but not every kanji you will meet. This section teaches the common ones it leaves out. They come from four lists, and every kanji shows which lists it is on:</p>
@@ -2313,12 +2351,12 @@ function viewExtra(){
   <div class="grid">
     <section class="card"><header><h3>Your progress</h3><span class="sub">${xs.started} of ${inTotal} started · ${xs.burned} burned</span></header>
       <div class="srsgrid">${boxes}</div>
-      ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>`:''}</section>
+      ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>${lsMoreNote(batch)}`:''}</section>
     <section class="card"><header><h3>What to study</h3><span class="sub">${fmtN(inTotal)} kanji in your selection</span></header>
       <div class="catgrid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
         ${srcBtn('joyo','Joyo','not on WaniKani')}${srcBtn('freq','Frequency','top 2,500, not on WaniKani')}${srcBtn('jlpt','JLPT',jl?jl+' only (WaniKani has the rest)':'not on WaniKani')}${srcBtn('name','Name kanji','used in names, rarer. Off by default')}</div>
       <div class="optrow"><span class="muted">Order</span><div class="seg" role="group" aria-label="Order">${[['freq','Most common first'],['grade','School grade first']].map(s=>`<button data-act="xorder" data-v="${s[0]}" aria-pressed="${S.cfg.order===s[0]}">${s[1]}</button>`).join('')}</div></div>
-      <div class="optrow"><span class="muted">Lesson size</span><div class="seg" role="group" aria-label="Lesson size">${[3,5,10].map(n=>`<button data-act="xbatch" data-n="${n}" aria-pressed="${S.cfg.batch===n}">${n} kanji</button>`).join('')}</div></div>
+      ${lsCtl('batch')}
       <p class="hint">Reviews run as one session with everything that is due. Press Stop whenever you like, every answer you gave is already saved.</p></section>
   </div>
   <section class="card"><header><h3>Every kanji in your selection</h3><span class="sub">Tap one for details, your mnemonic and its source lists. Colors follow Apprentice to Burned.</span></header>
@@ -2793,7 +2831,7 @@ function viewLesson(){
     ${last?`<p class="hint" style="text-align:right">The quiz asks the meaning and a reading of each kanji. Passing it starts the kanji in your review schedule.</p>`:''}</section>`;
 }
 function startLessons(list){
-  const items=(list&&list.length?list:lessonPool().slice(0,S.cfg.batch));
+  const items=(list&&list.length?list:lessonPool().slice(0,lsz('batch')));
   if(!items.length){toast('No new kanji left in your selection.');return}
   S.lesson={items:items.slice(),i:0,route:'extra-kanji'};
   if(S.route!=='extra-kanji'){go('extra-kanji')}else render();
@@ -2819,7 +2857,7 @@ function startLessonQuiz(){
   const items=S.lesson.items;S.lesson=null;
   startQuiz({title:'Lesson quiz',label:'Extra Kanji · Lesson quiz',badge:'Not on WaniKani',badgeClass:'freq',items:items.map(newQItem),
     onItem:(q)=>{S.srs[q.ch]={s:1,n:nowS()+SRS_HOURS[1]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs)},
-    next:()=>{const p=lessonPool();return p.length?{label:'Next '+Math.min(S.cfg.batch,p.length)+' lessons',fn:()=>{S.quiz=null;renderQuiz();startLessons()}}:null}});
+    next:()=>{const p=lessonPool();return p.length?{label:lsNext(Math.min(lsz('batch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startLessons()}}:null}});
 }
 
 /* ---------- detail sheets ---------- */
@@ -2958,11 +2996,11 @@ function viewReading(){
 }
 function viewVocab(){
   if(S.lesson&&S.lesson.kind==='v')return viewVLesson();
-  const xs=vStats(),pool=vPool(),batch=Math.min(S.cfg.vbatch,pool.length),c=vctx();
+  const xs=vStats(),pool=vPool(),batch=Math.min(lsz('vbatch'),pool.length),c=vctx();
   const all=vocabAll();
   const lvBtn=n=>{const cnt=VW.filter(v=>v.lv===n&&!(c.wkv&&c.wkv.has(v.w))).length;return`<button class="cat" data-act="vlv" data-n="${n}" aria-pressed="${!!S.cfg.vlv[n]}"><b>${fmtN(cnt)}</b><span><strong>JLPT N${n}</strong><br>words</span></button>`};
   const boxes=[1,2,3,4,5].map(g=>`<div class="srsbox s${g}"><b>${xs.groups[g]}</b><span>${GROUP_NAMES[g]}</span></div>`).join('');
-  const nextUp=pool.slice(0,batch).map(v=>`<button class="tile t-v tw" style="border:0;cursor:pointer" data-act="vopen" data-key="${esc(v.key)}" title="${esc(v.m)}">${esc(v.w)}</button>`).join('');
+  const nextUp=pool.slice(0,Math.min(batch,LS_SHOW)).map(v=>`<button class="tile t-v tw" style="border:0;cursor:pointer" data-act="vopen" data-key="${esc(v.key)}" title="${esc(v.m)}">${esc(v.w)}</button>`).join('');
   const reviewSub=xs.due?`${xs.due} due now`:xs.nextAt?'Next review in '+inText(xs.nextAt):'Nothing to review yet';
   const intro=S.cfg.hideVIntro?'':`<section class="card intro"><header><h3>What is Vocab?</h3><button class="btn sm" data-act="hideVIntro">Got it</button></header>
     <p>${fmtN(VW.length)} words from the JLPT N5 to N1 vocabulary lists that WaniKani does not teach. Words it already covers are left out, and once you connect your account any it covers beyond that are hidden too.</p>
@@ -2972,18 +3010,18 @@ function viewVocab(){
   ${extraTabs('vocab')}${intro}
   ${c.live?'':'<div class="banner"><span><b>Not connected.</b> Connect WaniKani in Settings so words are offered in the order that suits the kanji you already know.</span><a class="btn sm primary" href="#settings" style="text-decoration:none">Connect</a></div>'}
   <div class="bigs">
-    <button class="big pink" data-act="startVLessons"${batch?'':' disabled'}><span><span class="bl">Lessons</span><br><span class="bt">${batch?'Learn '+batch+' new words':'All lessons done'}</span></span><span class="bn">${batch}</span></button>
+    <button class="big pink" data-act="startVLessons"${batch?'':' disabled'}><span><span class="bl">Lessons</span><br><span class="bt">${batch?'Learn '+batch+' new word'+(batch===1?'':'s'):'All lessons done'}</span></span><span class="bn">${batch}</span></button>
     <button class="big blue" data-act="startVReviews"${xs.due?'':' disabled'}><span><span class="bl">Reviews</span><br><span class="bt">${esc(reviewSub)}</span></span><span class="bn">${xs.due}</span></button>
   </div>
   <div class="grid">
     <section class="card"><header><h3>Your progress</h3><span class="sub">${xs.started} started · ${xs.burned} burned</span></header>
       <div class="srsgrid">${boxes}</div>
-      ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>`:''}</section>
+      ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>${lsMoreNote(batch)}`:''}</section>
     <section class="card"><header><h3>What to study</h3><span class="sub">${fmtN(all.length)} words in your selection</span></header>
       <div class="catgrid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${[5,4,3,2,1].map(lvBtn).join('')}</div>
       <div class="optrow"><span class="muted">Order</span><div class="seg" role="group" aria-label="Order">${[['ready','Kanji I know first'],['jlpt','JLPT level only']].map(s=>`<button data-act="vorder" data-v="${s[0]}" aria-pressed="${S.cfg.vorder===s[0]}">${s[1]}</button>`).join('')}</div></div>
       <div class="optrow"><span class="muted">Only words I can already read</span><div class="seg" role="group" aria-label="Only words made of known kanji">${[[true,'Yes'],[false,'No']].map(s=>`<button data-act="vready" data-v="${s[0]}" aria-pressed="${S.cfg.vready===s[0]}">${s[1]}</button>`).join('')}</div></div>
-      <div class="optrow"><span class="muted">Lesson size</span><div class="seg" role="group" aria-label="Lesson size">${[3,5,10].map(n=>`<button data-act="vbatch" data-n="${n}" aria-pressed="${S.cfg.vbatch===n}">${n} words</button>`).join('')}</div></div>
+      ${lsCtl('vbatch')}
       <p class="hint">Reviews run as one session with every word that is due. Press Stop whenever you like, every answer you gave is already saved.</p></section>
   </div>
   <section class="card"><header><h3>Every word in your selection</h3><span class="sub">Tap a word for how it is built, its memory hook and your own notes.</span></header>
@@ -3009,7 +3047,7 @@ function viewVLesson(){
     ${last?`<p class="hint" style="text-align:right">The quiz asks the meaning and the reading of each word. Passing it starts the words in your review schedule.</p>`:''}</section>`;
 }
 function startVLessons(list){
-  const items=(list&&list.length?list:vPool().slice(0,S.cfg.vbatch));
+  const items=(list&&list.length?list:vPool().slice(0,lsz('vbatch')));
   if(!items.length){toast('No new words left in your selection.');return}
   S.lesson={kind:'v',items:items.slice(),i:0,route:'vocab'};
   S.vtab='words';
@@ -3020,7 +3058,7 @@ function startVLessonQuiz(){
   const items=S.lesson.items;S.lesson=null;
   startQuiz({title:'Lesson quiz',label:'Vocab · Lesson quiz',badge:'JLPT vocab',badgeClass:'jlpt',items:items.map(vQItem),
     onItem:q=>{S.srs[q.sk]={s:1,n:nowS()+SRS_HOURS[1]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs)},
-    next:()=>{const p=vPool();return p.length?{label:'Next '+Math.min(S.cfg.vbatch,p.length)+' lessons',fn:()=>{S.quiz=null;renderQuiz();startVLessons()}}:null}});
+    next:()=>{const p=vPool();return p.length?{label:lsNext(Math.min(lsz('vbatch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startVLessons()}}:null}});
 }
 function startVReviews(){
   if(!vDue().length){toast('Nothing is due right now.');return}
@@ -3062,7 +3100,6 @@ document.addEventListener('click',e=>{
     case'vlv':{const s=S.cfg.vlv,on=Object.values(s).filter(Boolean).length;if(s[d.n]&&on===1){toast('Keep at least one level selected.');break}s[d.n]=!s[d.n];setCfg('vlv',s);break}
     case'vorder':setCfg('vorder',d.v);break;
     case'vready':setCfg('vready',d.v==='true');break;
-    case'vbatch':setCfg('vbatch',+d.n);break;
     case'vstatus':S.vlimit=60;setCfg('vstatus',d.v);break;
     case'startVLessons':startVLessons();break;
     case'startVReviews':startVReviews();break;
@@ -3804,7 +3841,7 @@ const hwRead=ch=>{const it=hwIt(ch);return it&&it.rd.length?it.rd.join('、'):KW
 const hwMissing=()=>{const out=[];if(S.D)for(const ch of wkKanjiMap().keys())if(!KWd[ch])out.push(ch);return out};
 const hwMyLevel=()=>S.D&&S.source==='import'?S.D.user.level:0;
 const parseStrokes=s=>s.split(';').map(p=>{const n=p.split(',').map(Number),o=[];for(let i=0;i<n.length;i+=2)o.push([n[i],n[i+1]]);return o});
-const hwBatch=()=>S.cfg.hwBatch||5,hwThr=()=>S.cfg.hwThr||80;
+const hwBatch=()=>lsz('hwBatch'),hwThr=()=>S.cfg.hwThr||80;
 const hwSave=()=>persistLater('srs',()=>S.srs);
 
 /* geometry */
@@ -3891,12 +3928,12 @@ function viewWriting(){
   const lessonSub=batch?'Learn '+batch+' new kanji':(lockNote||'Every kanji is started');
   const reviewSub=st.due?st.due+' due now':st.nextAt?'Next review in '+inText(st.nextAt):'Nothing to review yet';
   const boxes=[1,2,3,4,5].map(g=>`<div class="srsbox s${g}"><b>${st.g[g]}</b><span>${GROUP_NAMES[g]}</span></div>`).join('');
-  const nextUp=pool.slice(0,batch).map(ch=>`<span class="tile t-k" title="${esc(hwMean(ch))}">${esc(ch)}</span>`).join('');
+  const nextUp=pool.slice(0,Math.min(batch,LS_SHOW)).map(ch=>`<span class="tile t-k" title="${esc(hwMean(ch))}">${esc(ch)}</span>`).join('');
   const intro=S.cfg.hwHideIntro?'':`<section class="card intro"><header><h3>How Writing works</h3><button class="btn sm" data-act="hwHideIntro">Got it</button></header>
     <p>Learn to write the kanji WaniKani teaches, level by level. A lesson gives you a few kanji at a time. First you copy each stroke. Then you write them from numbered start points, and every round shows fewer of them, until you can write each kanji once with no help at all.</p>
     <p>After that the kanji come back as reviews with the same timings as WaniKani. You see the meaning and reading and write it from memory. One wrong stroke counts as a mistake, but you always get to finish the kanji, and it goes back a step.</p>
     <p>A new level opens when ${hwThr()}% of the previous one has reached Guru. Too easy? Skip single kanji in a lesson, skip a whole level, or skip ahead below.</p></section>`;
-  const bl=[3,5,8],tl=[60,80,100];
+  const tl=[60,80,100];
   const free=hwFreeRange(),opts=n=>Array.from({length:60},(_,i)=>`<option value="${i+1}"${i+1===n?' selected':''}>${i+1}</option>`).join('');
   return`<div class="sectionhead"><h2>Writing</h2><span class="muted">${S.cfg.hwHideIntro?'<button class="linkbtn" data-act="hwShowIntro">How does this work?</button> · ':''}Write the kanji from WaniKani, level by level · <button class="linkbtn" data-act="wlJump">Library below</button></span></div>${guestNote()}
   ${intro}
@@ -3907,9 +3944,9 @@ function viewWriting(){
   <div class="grid">
     <section class="card"><header><h3>Your progress</h3><span class="sub">${st.started} kanji started · ${st.burned} burned</span></header>
       <div class="srsgrid">${boxes}</div>
-      ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>`:''}</section>
+      ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>${lsMoreNote(batch)}`:''}</section>
     <section class="card"><header><h3>Settings</h3></header>
-      <div class="optrow"><span class="muted">Lesson size</span><div class="seg" role="group" aria-label="Lesson size">${bl.map(n=>`<button data-act="hwset" data-k="hwBatch" data-n="${n}" aria-pressed="${hwBatch()===n}">${n} kanji</button>`).join('')}</div></div>
+      ${lsCtl('hwBatch')}
       <div class="optrow"><span class="muted">Next level opens at</span><div class="seg" role="group" aria-label="Guru needed to open the next level">${tl.map(n=>`<button data-act="hwset" data-k="hwThr" data-n="${n}" aria-pressed="${hwThr()===n}">${n}% at Guru</button>`).join('')}</div></div>
       <p class="hint">Guru is the stage a kanji reaches after four correct reviews, about three and a half days after you learn it.</p></section>
   </div>
@@ -4072,7 +4109,7 @@ function hwSummaryHtml(root,H){
     const slips=R.reduce((a,r)=>a+r.slips,0),when=inText(nowS()+SRS_HOURS[1]*HOUR);
     facts=`<div class="fact"><b>${R.length}</b><span>kanji learned</span></div><div class="fact"><b>${slips}</b><span>slips on the way</span></div>`;
     body=`<section class="card"><header><h3>Now in your reviews</h3><span class="sub">First review in about ${when}</span></header><div class="rows">${R.map(r=>`<div class="row" style="cursor:default"><span class="tile t-k">${esc(r.ch)}</span><div class="rmain"><div class="rn">${esc(hwMean(r.ch))}</div>${readCompactHtml(r.ch,3)}</div><div class="rside"><span class="muted">${r.slips?r.slips+' slip'+(r.slips>1?'s':''):'No slips'}</span></div></div>`).join('')}</div></section>`;
-    const p=hwPool();next=p.length?`<button class="btn primary" data-act="hwMoreLessons">Next ${Math.min(hwBatch(),p.length)} lessons</button>`:'';
+    const p=hwPool();next=p.length?`<button class="btn primary" data-act="hwMoreLessons">${lsNext(Math.min(hwBatch(),p.length))}</button>`:'';
   }else if(H.mode==='review'){
     const right=R.filter(r=>r.clean).length,wrong=R.filter(r=>!r.clean);
     facts=`<div class="fact"><b>${right} / ${R.length}</b><span>written correctly</span></div><div class="fact"><b>${R.length?Math.round(100*right/R.length):0}%</b><span>accuracy</span></div>`;
@@ -4268,8 +4305,8 @@ function availNowCard(D){
     <p class="muted avsub">${wr?'Reviews: '+esc(split(rc))+'.':'No reviews waiting.'}${wl?' Lessons: '+esc(split(lc))+'.':''}</p>
     <p class="muted avsub">${nextAt?(wr?'After these, the next review is in ':'Next review in ')+esc(fmtIn(nextAt-t))+' ('+esc(fmtWhen(nextAt))+').':''}</p></div>`;
   const rows=[
-    {name:'Extra Kanji',sub:'Kanji WaniKani does not teach',due:xs.due,les:Math.min(S.cfg.batch,xs.pool.length),rev:'startReviews',lsn:'startLessons',href:'extra-kanji'},
-    {name:'Vocab',sub:'JLPT words',due:vs.due,les:Math.min(S.cfg.vbatch,vPool().length),rev:'startVReviews',lsn:'startVLessons',href:'vocab'},
+    {name:'Extra Kanji',sub:'Kanji WaniKani does not teach',due:xs.due,les:Math.min(lsz('batch'),xs.pool.length),rev:'startReviews',lsn:'startLessons',href:'extra-kanji'},
+    {name:'Vocab',sub:'JLPT words',due:vs.due,les:Math.min(lsz('vbatch'),vPool().length),rev:'startVReviews',lsn:'startVLessons',href:'vocab'},
     {name:'Writing',sub:'Write kanji by hand',due:hs.due,les:Math.min(hwBatch(),hwPool().length),rev:'hwReviews',lsn:'hwLessons',href:'writing'}];
   const kp=`<div class="avp kp">
     <div class="avh"><span class="avbadge kp">KanjiPlus</span><span class="muted">Done here, with its own schedule</span></div>
@@ -4835,9 +4872,9 @@ function renderQuiz(){
     fb=`<div class="qfb"><b class="${last.r?'okt':'bad'}">${verdict}</b><div class="muted" style="margin-top:4px">${info}</div>${it.t==='k'&&it.ch?`<div style="margin-top:6px">${readCompactHtml(it.ch,8)}</div>`:''}${last.r?'':'<div class="faint" style="margin-top:4px">You will see this one again shortly.</div>'}${syn}${note?`<div style="margin-top:10px">${mnemHtml(it.mk||it.key,!!it.extra,2)}</div>`:''}</div>`;
   }
   const hint=q.k==='reading'&&it.on?` <span class="faint">on'yomi or kun'yomi</span>`:'';
-  root.innerHTML=`<div class="qwrap"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="Stop here. Everything you answered is already saved.">Stop</button>${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
+  root.innerHTML=`<div class="qwrap qask"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="Stop here. Everything you answered is already saved.">Stop</button>${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
     <div class="qmeta"><span class="muted">${esc(Q.cfg.label)}</span>${(it.sec||Q.cfg.badge)?`<span class="tag ${it.sec?(it.secCls||'name'):(Q.cfg.badgeClass||'name')}">${esc(it.sec||Q.cfg.badge||'')}</span>`:''}</div>
-    <div class="qcard t-${it.t}"><div class="qchar">${esc(it.ch)}</div></div>
+    <div class="qcard t-${it.t}"><div class="qchar" style="--n:${Math.max(1,[...String(it.ch)].length)}">${esc(it.ch)}</div></div>
     <div class="qprompt">${TYN[it.t]} <b>${label}</b>${hint}</div>
     <form class="qform" id="qform" autocomplete="off"><input id="qa" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.k==='reading'?'ここに答え':'Your response'}" aria-label="${label} answer" class="${res?(last.r?'ok':'no'):''}"${res?' readonly':''} value="${res?esc(last.shown):''}"><button type="submit" aria-label="${res?'Continue':'Submit'}" title="${res?'Continue (Enter)':'Submit (Enter)'}">→</button></form>${fb}</div>`;
   const inp=$('#qa');inp.focus();
@@ -4909,6 +4946,70 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
+/* ==FEAT:p11== */
+/* ===================== Lesson size: any number, or as big as the daily goal ===================== */
+/* A lesson used to be 3, 5 or 10. Now it can be any whole number (the buttons stay as shortcuts), and when a daily goal is set for the section
+   there is a "My goal" button that makes each lesson as big as that goal. The goal is read every time, so a lesson follows the goal when it changes.
+   The saved settings keep their old names ('batch', 'vbatch', 'rwBatch', 'hwBatch') and always hold a plain number;
+   S.cfg.lsGoal[name] only says "follow the goal". */
+const LS_KINDS={
+  batch:{id:'ek',one:'kanji',many:'kanji',def:5,max:200},
+  vbatch:{id:'ev',one:'word',many:'words',def:5,max:200},
+  rwBatch:{id:'sw',one:'word',many:'words',def:5,max:100},
+  hwBatch:{id:'wr',one:'kanji',many:'kanji',def:5,max:100}
+};
+const LS_SHOW=24;     /* tiles shown under "Next lessons" */
+function lsGoalN(k){const t=gTargets()[LS_KINDS[k].id];return t>0?Math.min(LS_KINDS[k].max,t):0}
+const lsFollow=k=>!!(S.cfg.lsGoal&&S.cfg.lsGoal[k]&&lsGoalN(k));
+function lsz(k){
+  const d=LS_KINDS[k];
+  if(lsFollow(k))return lsGoalN(k);
+  const n=Math.round(+S.cfg[k]);
+  return n>=1?Math.min(d.max,n):d.def;
+}
+const lsWord=(k,n)=>n===1?LS_KINDS[k].one:LS_KINDS[k].many;
+const lsNext=n=>n===1?'Next lesson':'Next '+n+' lessons';
+const lsMoreNote=n=>n>LS_SHOW?`<p class="hint lsmore">and ${n-LS_SHOW} more in the same lesson</p>`:'';
+function lsCtl(k){
+  const d=LS_KINDS[k],n=lsz(k),g=lsGoalN(k),fg=lsFollow(k);
+  const presets=[3,5,10].map(p=>`<button type="button" data-act="lsset" data-k="${k}" data-n="${p}" aria-pressed="${!fg&&n===p}">${p} ${lsWord(k,p)}</button>`).join('');
+  const goal=g?`<button type="button" data-act="lsgoal" data-k="${k}" aria-pressed="${fg}" aria-label="My goal: ${g} a day, use it as the lesson size">My goal · ${g}</button>`:'';
+  return`<div class="optrow lsrow"><span class="muted">Lesson size</span>
+    <div class="seg" role="group" aria-label="Lesson size">${presets}${goal}</div></div>
+  <div class="optrow lsrow"><span class="muted">Or any number</span>
+    <div class="lsstep" role="group" aria-label="Any number from 1 to ${d.max}"><button type="button" data-act="lsdec" data-k="${k}" aria-label="One fewer"${n<=1?' disabled':''}>−</button><input class="lsnum" type="number" inputmode="numeric" min="1" max="${d.max}" step="1" value="${n}" data-lsk="${k}" aria-label="Lesson size, any number from 1 to ${d.max}"><button type="button" data-act="lsinc" data-k="${k}" aria-label="One more"${n>=d.max?' disabled':''}>+</button></div></div>
+  <p class="hint lshint">Type or step to any number from 1 to ${d.max}. ${g?`“My goal” makes every lesson as big as your daily goal, now ${g}.`:'Once you set a daily goal for this section, a “My goal” button appears here.'}</p>`;
+}
+function lsSet(k,v){
+  const d=LS_KINDS[k];if(!d)return;
+  let n=Math.round(+v);
+  if(!(n>=1)){render();return}            /* an empty or silly entry: show the real number again */
+  n=Math.min(d.max,n);
+  S.cfg[k]=n;
+  if(S.cfg.lsGoal&&S.cfg.lsGoal[k])S.cfg.lsGoal=Object.assign({},S.cfg.lsGoal,{[k]:false});
+  persistLater('cfg',()=>S.cfg);render();
+}
+function lsFollowGoal(k){
+  const g=lsGoalN(k);if(!g)return;
+  S.cfg.lsGoal=Object.assign({},S.cfg.lsGoal,{[k]:true});
+  S.cfg[k]=g;
+  persistLater('cfg',()=>S.cfg);render();
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-act^="ls"]');if(!el)return;
+  const k=el.dataset.k;if(!LS_KINDS[k])return;
+  switch(el.dataset.act){
+    case'lsset':lsSet(k,+el.dataset.n);break;
+    case'lsdec':lsSet(k,lsz(k)-1);break;
+    case'lsinc':lsSet(k,lsz(k)+1);break;
+    case'lsgoal':lsFollowGoal(k);break;
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t&&t.classList&&t.classList.contains('lsnum'))lsSet(t.dataset.lsk,t.value);
+});
+/* ==/FEAT:p11== */
 /* ==FEAT:p10== */
 /* Example sentences on the kanji and word cards.
    lib/ex.json holds up to three short sentences for nearly every kanji and JLPT word in KanjiPlus. Most are from the Tanaka Corpus
@@ -6368,6 +6469,7 @@ function viewGoals(){
   <section class="card"><header><h3>How goals work</h3></header>
     <ul class="gwork">
       <li>Lessons and reviews both count toward a goal, from the moment you set it. A story counts when you mark it as finished.</li>
+      <li>Want lessons the size of a goal? On the Extra Kanji, Extra Vocab, Writing and Reviews pages, choose “My goal” as the lesson size. A goal of 1 then gives lessons of 1.</li>
       <li>A day runs from midnight to midnight on your device's clock. The streak is the number of days in a row you reached a goal. While today is still open, yesterday's streak stays alive.</li>
       <li>The big streak needs every goal you had that day. Changing an amount only changes today and the days after it, earlier days keep the amount they had.</li>
       <li>Goals and streaks are saved with the rest of your progress${S.user==='_guest'?': in this browser only until you connect WaniKani':', so they follow you to your other devices'}.</li></ul></section>`;
@@ -6683,7 +6785,7 @@ function viewReview(){
   const on=info.filter(x=>sel[x.id]),dueSel=on.reduce((a,x)=>a+x.due,0);
   const nexts=on.map(x=>x.next).filter(Boolean),nextAt=nexts.length?Math.min(...nexts):null;
   const sub=!on.length?'Tick at least one section':dueSel?dueSel+' due now':nextAt?'Next review in '+inText(nextAt):'Nothing to review yet';
-  const batch=Math.min(S.cfg.rwBatch||5,rs.fresh);
+  const batch=Math.min(lsz('rwBatch'),rs.fresh);
   const tiles=info.map(x=>{
     const line=x.due?`<span class="rvd">${x.due}</span> due now`:x.next?`Next in ${esc(inText(x.next))}`:x.started?'Nothing due':'Nothing started';
     return`<label class="rvsec${sel[x.id]?'':' off'}"><input type="checkbox" data-rvsec="${x.id}"${sel[x.id]?' checked':''} aria-label="Include ${esc(x.name)}"><span class="rvt"><span class="rvn">${esc(x.name)}</span><span class="rvl">${line}</span><span class="muted">${x.started} started${x.id==='read'&&x.fresh?` · ${x.fresh} new`:''}</span><span class="faint">${esc(x.note)}</span>${x.route?`<a class="rvgo" href="#${x.route}">Open ${esc(x.name)}</a>`:''}</span></label>`;
@@ -6711,7 +6813,7 @@ function viewReview(){
       <div class="seg" role="group" aria-label="Show">${[['all','All'],['new','Not started'],['learning','Learning'],['known','Guru and up']].map(s=>`<button data-act="rvstatus" data-v="${s[0]}" aria-pressed="${(S.cfg.rvStatus||'all')===s[0]}">${s[1]}</button>`).join('')}</div>
       <input type="search" id="rvq" placeholder="Search a word, reading or meaning" value="${esc(S.rvq||'')}" aria-label="Search saved words" style="flex:1 1 200px"></div>
     <div id="rwlist">${rwListHtml()}</div>
-    <div class="optrow"><span class="muted">Lesson size</span><div class="seg" role="group" aria-label="Lesson size">${[3,5,10].map(n=>`<button data-act="rwbatch" data-n="${n}" aria-pressed="${(S.cfg.rwBatch||5)===n}">${n} words</button>`).join('')}</div></div>
+    ${lsCtl('rwBatch')}
     <div class="tools" style="margin-top:12px"><button class="btn sm" data-act="rvExport"${rs.saved?'':' disabled'}>Export saved words (CSV)</button><span class="hint" style="margin:0">Word, reading, meaning and sentence, one per line. In Anki use File, Import.</span></div></section>
   ${rvRemovedHtml()}`;
 }
@@ -6733,7 +6835,7 @@ function viewRLesson(){
     ${last?`<p class="hint" style="text-align:right">The quiz asks the meaning${L.items.some(x=>x.kj.length)?' and the reading':''} of each word. Passing it starts the words in your review schedule.</p>`:''}</section>`;
 }
 function startRLessons(list){
-  const items=(list&&list.length?list:rwPool().slice(0,S.cfg.rwBatch||5));
+  const items=(list&&list.length?list:rwPool().slice(0,lsz('rwBatch')));
   if(!items.length){toast('No new saved words to learn.');return}
   S.lesson={kind:'r',items:items.slice(),i:0,route:'review'};
   if(S.route!=='review')go('review');else render();
@@ -6743,7 +6845,7 @@ function startRLessonQuiz(){
   const items=S.lesson.items;S.lesson=null;
   startQuiz({title:'Lesson quiz',label:'Saved words · Lesson quiz',badge:'Saved word',badgeClass:'name',items:items.map(rwQItem),
     onItem:q=>rwStart(q.sk),
-    next:()=>{const p=rwPool();return p.length?{label:'Next '+Math.min(S.cfg.rwBatch||5,p.length)+' lessons',fn:()=>{S.quiz=null;renderQuiz();startRLessons()}}:null}});
+    next:()=>{const p=rwPool();return p.length?{label:lsNext(Math.min(lsz('rwBatch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startRLessons()}}:null}});
 }
 
 /* ---- events ---- */
@@ -6766,7 +6868,6 @@ document.addEventListener('click',e=>{
     case'rvShowIntro':setCfg('rvHideIntro',false);break;
     case'rvstatus':S.rvlimit=60;setCfg('rvStatus',d.v);break;
     case'rvmore':S.rvlimit=(S.rvlimit||60)+60;{const l=$('#rwlist');if(l)l.innerHTML=rwListHtml()}break;
-    case'rwbatch':setCfg('rwBatch',+d.n);break;
     case'rwopen':rwOpen(d.key);break;
     case'rwlearn':{const r=S.srs[d.key];if(!r)break;closeModal();startRLessons([rwItem(d.key,r)]);break}
     case'rwknow':{const t=nowS();S.srs[d.key]=Object.assign({},S.srs[d.key],{s:5,n:t+SRS_HOURS[5]*HOUR,c:0,w:0,u:t});persistLater('srs',()=>S.srs);closeModal();render();break}
@@ -6900,7 +7001,6 @@ document.addEventListener('click',e=>{
       break}
     case'xsrc':{const s=S.cfg.src,on=Object.values(s).filter(Boolean).length;if(s[d.k]&&on===1){toast('Keep at least one list selected.');break}s[d.k]=!s[d.k];setCfg('src',s);break}
     case'xorder':S.xlimit=90;setCfg('order',d.v);break;
-    case'xbatch':setCfg('batch',+d.n);break;
     case'xview':setCfg('view',d.v);break;
     case'xstatus':S.xlimit=90;setCfg('status',d.v);break;
     case'xmore':S.xlimit+=90;softRefreshList();break;
