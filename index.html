@@ -875,6 +875,18 @@ select.field#nwTag,select.field#nwSort{max-width:100%;font-size:16px}
   #quiz .qform{margin-top:5px}
 }
 /* ==/FEAT:p9css== */
+/* ==FEAT:p10css== */
+/* example sentences on kanji and word cards */
+.exbox{margin-top:2px}
+.exlab{font-size:12px;color:var(--ink3);margin:10px 0 4px}
+.exlab:first-child{margin-top:2px}
+.exlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.exlist li{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.exja{font-family:var(--jp);font-size:17px;line-height:1.7;color:var(--ink);overflow-wrap:anywhere}
+.exja mark{background:color-mix(in srgb,var(--kan) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.exen{font-size:13.5px;line-height:1.45;color:var(--ink2);margin-top:2px}
+.exsrc{margin-top:8px}
+/* ==/FEAT:p10css== */
 </style>
 </head>
 <body>
@@ -1968,6 +1980,11 @@ function viewHelp(){
       <li>Reviews use the same timings as WaniKani and run as one session with everything that is due. Press Stop whenever you like: every answer is already saved.</li>
       <li>It is a separate system, so nothing here changes your WaniKani progress.</li></ul>
       <p><b>Extra Vocabulary</b> sits under the same tab. It teaches JLPT N5 to N1 words that WaniKani does not. You can have the words made only of kanji you already know offered first, show only those, or go by JLPT level alone. Words with a kanji WaniKani never teaches are marked Uses extra kanji. Each word shows how it is built and has a memory hook, and you can write your own. Lessons are 3, 5 or 10 words, and reviews use the same timings.</p>`),
+    T('Example sentences',free,`<p>Every kanji card and every word card has an Example sentences box, and so do the lessons for Extra Kanji, Extra Vocab and saved words.</p><ul>
+      <li><b>What you see.</b> Up to three short sentences with the kanji or word marked, and the English underneath. Most come from the Tanaka Corpus, the sentence collection of Tatoeba, and were picked to be short and to use as few kanji as possible beyond the ones you are likely to know. A few were written for KanjiPlus.</li>
+      <li><b>Name kanji and old forms.</b> These hardly ever turn up in everyday sentences, so for many of them the box shows a short note written for KanjiPlus instead, for example which modern kanji an old form stands for, or a name or place they are used in.</li>
+      <li><b>WaniKani vocabulary.</b> When you are connected, a WaniKani vocabulary card also shows the sentences WaniKani itself gives for that word. They are fetched with your own token when you open the card, together with its mnemonic.</li>
+      <li><b>Loading.</b> The sentences are one file (about half a megabyte) that your browser downloads the first time a card needs it and then usually keeps.</li></ul>`),
     T('Reviews',free,`<p>One page for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p><ul>
       <li><b>Pick your sections.</b> Tick the sections you want in this session. You can review only your Extra Kanji, or Extra Kanji and Writing without the saved words, or any mix. Kanji, vocabulary and saved words come mixed in one quiz, and Writing follows it.</li>
       <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
@@ -2070,7 +2087,7 @@ function viewSettings(){
   <section class="card"><header><h3>About</h3></header>
     <p class="muted" style="max-width:70ch">KanjiPlus is an unofficial, free companion for WaniKani and is not affiliated with WaniKani or Tofugu. It reads your data with the token you give it.${SYNC_URL||SHARE_URL?(SYNC_URL?' The optional sync store run by this page\'s author keeps your mnemonics and extra-kanji progress under your WaniKani username and does not keep your token.':'')+(SHARE_URL?' Short codes for shared mnemonic decks are kept on a small store run by the author, which holds only the deck you shared.':''):' It has no server of its own.'}</p>
     <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). The texts you add yourself are split into words in your browser with <a href="https://github.com/takuyaa/kuromoji.js" target="_blank" rel="noopener">kuromoji.js</a> (Apache 2.0) and its IPADIC dictionary (NAIST), and their meanings come from a compact copy of JMdict. The news sentences are from the Recent events page of Japanese Wikipedia (CC BY-SA 4.0), and the news articles are from the archive of Japanese Wikinews (CC BY). Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
-    <p class="muted" style="max-width:70ch;margin-top:8px">Vocabulary lists are the JLPT lists compiled by Jonathan Waller (<a href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">tanos.co.uk</a>, CC BY), as packaged in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>. Stroke data is from <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), simplified for this page. The mnemonics, memory hooks and reading texts were written for KanjiPlus.</p>${window.KANJI_ANALYTICS?'<p class="muted" style="max-width:70ch;margin-top:8px">Visits to this page are counted with Cloudflare Web Analytics, which uses no cookies and does not see your token or your study data.</p>':''}</section>`;
+    <p class="muted" style="max-width:70ch;margin-top:8px">Vocabulary lists are the JLPT lists compiled by Jonathan Waller (<a href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">tanos.co.uk</a>, CC BY), as packaged in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>. Stroke data is from <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), simplified for this page. The mnemonics, memory hooks and reading texts were written for KanjiPlus. The example sentences are from the <a href="https://www.edrdg.org/wiki/index.php/Tanaka_Corpus" target="_blank" rel="noopener">Tanaka Corpus</a> (Tatoeba contributors, CC BY 2.0 FR) as cleaned up in <a href="https://github.com/marmooo/tanaka-corpus-plus" target="_blank" rel="noopener">tanaka-corpus-plus</a> (CC BY 4.0), and a few were written for KanjiPlus. The sentences on WaniKani vocabulary cards are WaniKani's own, fetched with your token.</p>${window.KANJI_ANALYTICS?'<p class="muted" style="max-width:70ch;margin-top:8px">Visits to this page are counted with Cloudflare Web Analytics, which uses no cookies and does not see your token or your study data.</p>':''}</section>`;
 }
 
 /* ---------- level-up planner ----------
@@ -2766,6 +2783,7 @@ function viewLesson(){
     <dl class="kv">${kanjiFacts(k).map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>
     ${keyReadings(k.ch).length?`<p class="hint">Readings go from most to least used. The bold ones are used most in real words, so learn those first.${kanjiRare(k)?' The grey ones are rare, you can skip them for now.':''}</p>`:''}
     <p class="hint">${jishoLinks(k.ch)}</p>
+    ${exBox({k:k.ch})}
     ${aidsHtml(k.ch)}
     <div style="margin-top:14px">${mnemHtml('n'+k.ch,true,4)}</div>
     <div class="tools" style="margin-top:16px;justify-content:space-between">
@@ -2820,6 +2838,7 @@ function openItem(id){
     ${it.ch?'':`<p class="hint" style="margin:10px 0 0">${symDrawn(it)?'WaniKani draws this radical as a picture, because it has no character of its own. KanjiPlus redraws it here from the kanji it appears in.':it.img?'This radical has no text symbol, so WaniKani gives it a picture, but its picture server did not let this page show it.':''}</p>`}
     <dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
     <div id="wkmn" data-id="${it.id}" style="margin-top:12px">${wkMnBox(it)}</div>
+    ${it.t==='v'&&it.ch?exBox({w:it.ch,id:it.id}):''}
     <div style="margin-top:14px">${personalHtml('w'+it.id,false)}</div>
     <div class="tools" style="margin-top:16px;justify-content:space-between"><span>${link?`<a href="${link}" target="_blank" rel="noopener">View on WaniKani</a>`:''}</span><span style="display:flex;gap:8px">${it.ch&&it.srs>=1?`<button class="btn" data-act="practiceOne" data-id="${it.id}">Practice this</button>`:''}<button class="btn primary" data-act="closeModal">Close</button></span></div></div>`;
   m.hidden=false;
@@ -2981,7 +3000,7 @@ function viewVLesson(){
   <section class="card lesson">
     <div class="lhead"><span class="tile t-v tw lg">${esc(v.w)}</span><div style="min-width:0"><h3>${esc(v.m)}</h3><div class="muted" style="margin-top:2px">${esc(v.rd)}</div><div class="tags" style="margin-top:6px">${vTags(v)}</div></div></div>
     <div style="margin-top:14px">${vBreakdown(v)}</div>
-    <p class="hint"><a href="https://jisho.org/search/${encodeURIComponent(v.w)}" target="_blank" rel="noopener">Example sentences on Jisho</a></p>
+    ${exBox({w:v.w})}
     <div style="margin-top:14px">${mnemHtml(v.key,true,3)}</div>
     <div class="tools" style="margin-top:16px;justify-content:space-between">
       <button class="btn sm" data-act="lessonKnow">I already know this one</button>
@@ -3023,7 +3042,7 @@ function openVocab(key){
     <div class="tags" style="margin-top:12px">${vTags(v)}</div>
     ${rec?`<p class="hint">Your record: ${esc(rec)}</p>`:''}
     <div style="margin-top:12px">${vBreakdown(v)}</div>
-    <p class="hint"><a href="https://jisho.org/search/${encodeURIComponent(v.w)}" target="_blank" rel="noopener">Example sentences on Jisho</a></p>
+    ${exBox({w:v.w})}
     <div style="margin-top:14px">${personalHtml(key,true)}</div>
     <div class="tools" style="margin-top:16px;justify-content:flex-end">${!r?`<button class="btn" data-act="vlearn" data-key="${esc(key)}">Learn this now</button>`:''}${r&&r.x?`<button class="btn" data-act="vback" data-key="${esc(key)}">Bring back</button>`:''}${r&&r.s<9&&!r.x?`<button class="btn" data-act="vreset" data-key="${esc(key)}">Restart at Apprentice 1</button>`:''}${(!r||r.s<5)&&!(r&&r.x)?`<button class="btn" data-act="vknow" data-key="${esc(key)}">I already know this</button>`:''}<button class="btn primary" data-act="closeModal">Close</button></div></div>`;
   m.hidden=false;
@@ -4322,9 +4341,9 @@ function ensureWkMn(it){
   if(!it||WKMN[it.id]||!S.token||S.source!=='import')return;
   WKMN[it.id]='load';
   wkGet(WK_BASE+'subjects/'+it.id,S.token)
-    .then(d=>{const x=d.data;WKMN[it.id]={m:x.meaning_mnemonic||'',mh:x.meaning_hint||'',r:x.reading_mnemonic||'',rh:x.reading_hint||''}})
+    .then(d=>{const x=d.data;WKMN[it.id]={m:x.meaning_mnemonic||'',mh:x.meaning_hint||'',r:x.reading_mnemonic||'',rh:x.reading_hint||'',cs:(Array.isArray(x.context_sentences)?x.context_sentences:[]).slice(0,4).map(c=>({ja:String(c&&c.ja||''),en:String(c&&c.en||'')})).filter(c=>c.ja)}})
     .catch(()=>{WKMN[it.id]='err'})
-    .then(()=>{const b=$('#wkmn');if(b&&+b.dataset.id===it.id)b.innerHTML=wkMnBox(it)});
+    .then(()=>{const b=$('#wkmn');if(b&&+b.dataset.id===it.id)b.innerHTML=wkMnBox(it);exWkRefresh(it)});
 }
 
 /* ---------- one popup for every kanji: WaniKani's or KanjiPlus's ---------- */
@@ -4374,6 +4393,7 @@ function openKanji(ch){
     ${wk?'':`<p class="why" style="margin-top:8px">${esc(whyHere(k))}</p>`}
     ${readBlockHtml(ch)}
     <dl class="kv">${rows.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
+    ${exBox({k:ch})}
     ${stroke}
     ${wk?wkRadHtml(ch):aidsHtml(ch)}
     <h4 class="subhead">Mnemonic</h4>${mn}
@@ -4889,6 +4909,108 @@ document.addEventListener('click',e=>{
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
 },true);
 
+/* ==FEAT:p10== */
+/* Example sentences on the kanji and word cards.
+   lib/ex.json holds up to three short sentences for nearly every kanji and JLPT word in KanjiPlus. Most are from the Tanaka Corpus
+   (Tatoeba, CC BY), picked so that the kanji in them are ones a learner can know; a few were written for KanjiPlus (third item 1).
+   The file is fetched the first time a card needs it. A WaniKani vocabulary card also shows the sentences WaniKani itself gives for the word,
+   fetched with your own token together with its mnemonic. */
+var EXD=null,EXP=null,EXFAIL=false;
+function exLoad(){
+  if(EXD)return Promise.resolve(EXD);
+  if(!EXP){
+    EXFAIL=false;
+    EXP=fetch('lib/ex.json').then(r=>{if(!r.ok)throw new Error('ex '+r.status);return r.json()})
+      .then(d=>{if(!d||!Array.isArray(d.s)||!d.k||!d.w)throw new Error('ex shape');EXD=d;return d})
+      .catch(()=>{EXFAIL=true;return null})
+      .then(d=>{EXP=null;return d});
+  }
+  return EXP;
+}
+/* where a word sits in a sentence that has it in another form (WaniKani writes 食べます for 食べる) */
+function exFind(ja,w){
+  if(!w)return[];
+  let i=ja.indexOf(w);
+  if(i>=0)return[[i,i+w.length]];
+  if(w.length>=2&&/[ぁ-ん]$/.test(w)){
+    const st=w.slice(0,-1);
+    if(/[一-鿿]/.test(st)){i=ja.indexOf(st);if(i>=0)return[[i,i+st.length]]}
+  }
+  return[];
+}
+/* the sentences to show: {k:'丼'} for a kanji, {w:'字引'} for a word, plus id for a WaniKani subject */
+function exItems(o){
+  const out=[];
+  if(o.id){
+    const c=WKMN[o.id];
+    if(c&&typeof c==='object'&&Array.isArray(c.cs))for(const x of c.cs)out.push({ja:x.ja,en:x.en,src:'wk',hl:exFind(x.ja,o.w)});
+  }
+  if(EXD){
+    const own=s=>s[2]?'own':'tc';
+    if(o.k){
+      const ids=EXD.k[o.k];
+      for(const i of Array.isArray(ids)?ids:[]){
+        const s=EXD.s[i];if(!s)continue;
+        const hl=[];let p=s[0].indexOf(o.k);
+        while(p>=0){hl.push([p,p+1]);p=s[0].indexOf(o.k,p+1)}
+        out.push({ja:s[0],en:s[1],src:own(s),hl});
+      }
+    }else if(o.w){
+      let n=0;
+      const L=EXD.w[o.w];
+      for(const x of Array.isArray(L)?L:[]){
+        const s=EXD.s[x[0]];if(!s)continue;
+        if(o.id&&n>=2)break;
+        n++;out.push({ja:s[0],en:s[1],src:own(s),hl:[[x[1],x[2]]]});
+      }
+    }
+  }
+  return out;
+}
+function exLi(x){
+  let h='',p=0;
+  for(const [a,b] of x.hl){if(a<p)continue;h+=esc(x.ja.slice(p,a))+'<mark>'+esc(x.ja.slice(a,b))+'</mark>';p=b}
+  h+=esc(x.ja.slice(p));
+  return`<li><div class="exja" lang="ja">${h}</div>${x.en?`<div class="exen">${esc(x.en)}</div>`:''}</li>`;
+}
+function exNone(o){
+  const jl=w=>`<a href="https://jisho.org/search/${encodeURIComponent(w)}%20%23sentences" target="_blank" rel="noopener">Jisho</a>`;
+  if(EXFAIL)return`<p class="hint">The example sentences could not be loaded. Check your connection and open this card again.</p>`;
+  if(o.k)return`<p class="hint">KanjiPlus has no example sentence for this kanji yet. You can look for one on ${jl(o.k)}.</p>`;
+  if(o.id)return`<p class="hint">WaniKani shows its own example sentences for this word on <a href="${WK_SITE}vocabulary/${encodeURIComponent(o.w)}" target="_blank" rel="noopener">its page on WaniKani</a>. ${jl(o.w)} has more.</p>`;
+  return`<p class="hint">KanjiPlus has no example sentence for this word yet. You can look for one on ${jl(o.w)}.</p>`;
+}
+/* WaniKani's sentences are on their way: being fetched now, or about to be (the card asks for them right after it is drawn) */
+function exWkPending(id){if(!id)return false;const c=WKMN[id];return c==='load'||(c===undefined&&!!S.token&&S.source==='import')}
+/* the inside of a box, or null while something it waits for is still on its way */
+function exInner(o){
+  const pendTc=!EXD&&!!EXP,pendWk=exWkPending(o.id),items=exItems(o);
+  if((pendTc||pendWk)&&!items.length)return null;
+  let h='';
+  const wk=items.filter(x=>x.src==='wk'),rest=items.filter(x=>x.src!=='wk');
+  if(wk.length)h+=`<div class="exlab">From WaniKani</div><ul class="exlist">${wk.map(exLi).join('')}</ul>`;
+  if(rest.length)h+=(wk.length?`<div class="exlab">More examples</div>`:'')+`<ul class="exlist">${rest.map(exLi).join('')}</ul>`;
+  if(rest.some(x=>x.src==='tc'))h+=`<p class="hint exsrc">Sentences from the Tanaka Corpus (Tatoeba, CC BY).</p>`;
+  if(pendWk||pendTc)h+=`<p class="hint">Loading more sentences…</p>`;
+  if(!items.length)h+=exNone(o);
+  else if(o.w)h+=`<p class="hint"><a href="https://jisho.org/search/${encodeURIComponent(o.w)}%20%23sentences" target="_blank" rel="noopener">More example sentences on Jisho</a></p>`;
+  return h;
+}
+function exBox(o){
+  if(!EXD)exLoad().then(exFillAll);
+  const inner=exInner(o);
+  const at=(o.k?` data-k="${esc(o.k)}"`:'')+(o.w?` data-w="${esc(o.w)}"`:'')+(o.id?` data-id="${+o.id}"`:'');
+  return`<h4 class="subhead">Example sentences</h4><div class="exbox"${at}${inner===null?'':' data-done="1"'}>${inner===null?'<p class="hint">Loading example sentences…</p>':inner}</div>`;
+}
+function exFill(el){
+  if(el.dataset.done)return;
+  const h=exInner({k:el.dataset.k,w:el.dataset.w,id:el.dataset.id?+el.dataset.id:0});
+  if(h===null)return;
+  el.innerHTML=h;el.dataset.done='1';
+}
+function exFillAll(){$$('.exbox').forEach(exFill)}
+function exWkRefresh(it){$$('.exbox[data-id="'+it.id+'"]').forEach(el=>{delete el.dataset.done;exFill(el)})}
+/* ==/FEAT:p10== */
 /* ==FEAT:p6== */
 /* ===================== Reading settings: one panel for Stories, Short sentences, News and the screen before a text opens ===================== */
 /* The same choices, in the same words, wherever you read. A style and a text size come first, with a live sentence to try them on.
@@ -6532,7 +6654,7 @@ function rwOpen(key){
     ${it.q?`<p class="why jp" style="margin-top:12px">${esc(it.q)}</p>`:''}
     ${rec?`<p class="hint">Your record: ${esc(rec)}</p>`:''}
     <div style="margin-top:12px">${vBreakdown(it)}</div>
-    <p class="hint"><a href="https://jisho.org/search/${encodeURIComponent(it.w)}" target="_blank" rel="noopener">Example sentences on Jisho</a></p>
+    ${exBox({w:it.w})}
     <div style="margin-top:14px">${personalHtml('v'+it.w,true)}</div>
     <div class="tools" style="margin-top:16px;justify-content:flex-end">${r.s<1?`<button class="btn" data-act="rwlearn" data-key="${esc(key)}">Learn this now</button>`:''}${r.s>=1&&r.s<9?`<button class="btn" data-act="rwreset" data-key="${esc(key)}">Restart at Apprentice 1</button>`:''}${r.s<5?`<button class="btn" data-act="rwknow" data-key="${esc(key)}">I already know this</button>`:''}<button class="btn" data-act="rvRm" data-key="${esc(key)}">Remove</button><button class="btn primary" data-act="closeModal">Close</button></div></div>`;
   m.hidden=false;
@@ -6602,7 +6724,7 @@ function viewRLesson(){
     <div class="lhead"><span class="tile t-v tw lg">${esc(it.w)}</span><div style="min-width:0"><h3>${esc(it.m)}</h3><div class="muted" style="margin-top:2px">${it.rd&&it.rd!==it.w?esc(it.rd):''}</div><div class="tags" style="margin-top:6px"><span class="tag name">Saved word</span></div></div></div>
     ${it.q?`<p class="why jp" style="margin-top:12px">${esc(it.q)}</p>`:''}
     <div style="margin-top:14px">${vBreakdown(it)}</div>
-    <p class="hint"><a href="https://jisho.org/search/${encodeURIComponent(it.w)}" target="_blank" rel="noopener">Example sentences on Jisho</a></p>
+    ${exBox({w:it.w})}
     <div style="margin-top:14px">${mnemHtml('v'+it.w,true,3)}</div>
     <div class="tools" style="margin-top:16px;justify-content:space-between">
       <button class="btn sm" data-act="lessonKnow">I already know this one</button>
