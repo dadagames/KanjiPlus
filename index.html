@@ -851,9 +851,11 @@ select.field#nwTag,select.field#nwSort{max-width:100%;font-size:16px}
 @media (max-width:560px){.rsg>summary .rdsum{margin-left:0;text-align:left;flex-basis:100%}}
 /* ==/FEAT:p6css== */
 /* ==FEAT:p9css== */
-/* phone keyboard: a smaller tile in the quiz while the keyboard is open, and on any short screen */
-#quiz.kb,.modal.kb{overscroll-behavior:contain}
-#quiz.kb .qwrap{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+/* phone keyboard: the quiz content and the dialogs sit in the visible part of the screen, the background still covers all of it */
+#quiz.kb{overflow:hidden;overscroll-behavior:contain}
+#quiz.kb .qwrap{box-sizing:border-box;flex:none;height:var(--kh);margin-top:var(--kt);overflow-y:auto;overscroll-behavior:contain;padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:8px}
+.modal.kb{overscroll-behavior:contain;padding-top:calc(16px + var(--kt));padding-bottom:calc(16px + var(--kbm))}
+/* a smaller tile in the quiz while the keyboard is open, and on any short screen */
 #quiz.kb .qcard{margin-top:8px;padding:10px 16px}
 #quiz.kb .qchar{font-size:clamp(44px,13vw,72px);line-height:1.05}
 #quiz.kb .qprompt{margin-top:8px;padding:6px 10px;font-size:15px}
@@ -4884,8 +4886,10 @@ document.addEventListener('click',e=>{
 },true);
 
 /* ==FEAT:p9== */
-/* Phone keyboard. While the on-screen keyboard is open, the quiz and the dialogs follow the part of the screen that
-   can still be seen, so their top is not pushed out of sight, and the quiz uses a smaller tile (see the css). */
+/* Phone keyboard. While the on-screen keyboard is open, the content of the quiz and of the dialogs moves into the part of
+   the screen that can still be seen, so its top is not pushed out of sight. The dark background of the quiz and the dim layer
+   of the dialogs keep covering the whole screen, so nothing of the page behind shows through the keyboard.
+   The quiz also uses a smaller tile while the keyboard is open (see the css). */
 const KB_MIN=140;
 function kbOpen(){const v=window.visualViewport;return !!v&&v.scale<=1.02&&window.innerHeight-v.height>KB_MIN}
 function kbFit(){
@@ -4894,13 +4898,12 @@ function kbFit(){
     const el=document.getElementById(id);
     if(!el)continue;
     if(open&&!el.hidden){
+      const t=Math.max(0,Math.round(v.offsetTop)),h=Math.round(v.height),m=Math.max(0,Math.round(window.innerHeight-t-h));
       el.classList.add('kb');
-      el.style.top=Math.max(0,Math.round(v.offsetTop))+'px';
-      el.style.height=Math.round(v.height)+'px';
-      el.style.bottom='auto';
+      el.style.setProperty('--kt',t+'px');el.style.setProperty('--kh',h+'px');el.style.setProperty('--kbm',m+'px');
     }else if(el.classList.contains('kb')){
       el.classList.remove('kb');
-      el.style.top='';el.style.height='';el.style.bottom='';
+      for(const k of['--kt','--kh','--kbm'])el.style.removeProperty(k);
     }
   }
 }
