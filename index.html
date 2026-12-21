@@ -1692,7 +1692,7 @@ async function refreshLive(manual){
 }
 
 /* ---------- app state ---------- */
-const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],rdHideRead:false,hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdDone:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
+const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:-1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],rdHideRead:false,hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdDone:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
 const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},mnemS:{},mnemH:{},syn:{},synT:{},cfg:defaultCfg(),
   sel:new Set(),token:'',storeNote:'',watch:{cat:'leeches',type:'all',q:'',limit:40},lesson:null,quiz:null,loading:true,xq:'',xlimit:90,armed:false,vtab:'words',vq:'',vlimit:60,rd:null,hw:null};
 const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','review','goals','library','stats','settings','help'];
@@ -2143,7 +2143,7 @@ function viewHelp(){
       <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first. Under the style you can pick the text size, from extra small to extra extra large.</li>
       <li><b>Reading settings.</b> The same settings are on the Stories, Short sentences and News pages and before every text, so you can set them wherever you are. Open a group to change the details: readings, word help, grammar, English, colours and spacing, one sentence at a time, and the challenge. Each group says what is chosen right now, a sentence above the groups shows the effect, and your choices apply to everything you read. While you read, A− and A+ change the text size and Reading options brings the full screen back. In sentence-by-sentence view the arrow keys move on.</li>
       <li><b>Readings and translation.</b> Words you have not learned yet always show their reading (dotted line). A word counts as learned once it reaches Guru on WaniKani, in Extra Vocab or in your saved words, and then its reading fades the way your Readings setting says. Words in none of those lists go by their kanji instead, except readings that cannot be worked out from the kanji (今日 is きょう), which stay until you know the word. In the Readings group of the reading settings you can change the stage, or fade by kanji as before. The small translate button after a sentence shows its English.</li>
-      <li><b>Short sentences.</b> Switch Read from Stories to Short sentences to make a text from example sentences that fit your kanji, or a JLPT level. Pick Short, Medium or Long and press Make a new text. Tap the circle next to a sentence to mark it as done, or press Done · next text under a text to mark all of it. Done sentences are not shown again. When every sentence is done it says Everything finished, and the Finished button lists them so you can undo any of them. Your marks are saved in this browser, like the stories you have finished.</li>
+      <li><b>Short sentences.</b> Switch Read from Stories to Short sentences to make a text from example sentences that fit your kanji, or a JLPT level. Under My progress, New kanji set to Fewest always gives you the sentences with the fewest kanji you have not started, so you never run out; or cap the new kanji per text at 0 to 3. Pick Short, Medium or Long and press Make a new text. Tap the circle next to a sentence to mark it as done, or press Done · next text under a text to mark all of it. Done sentences are not shown again. When every sentence is done it says Everything finished, and the Finished button lists them so you can undo any of them. Your marks are saved in this browser, like the stories you have finished.</li>
       <li><b>Saving words.</b> Point at a word (or tap it) and choose Save word to learn it later under Reviews.</li>
       <li>Tap a kanji below a story for its stroke order, readings and mnemonic.</li></ul>`),
     T('Your own texts',free,`<p>Read anything in Japanese with help, not only the built-in stories.</p><ul>
@@ -3228,7 +3228,7 @@ function rdPick(arr,avoid){const a=arr.filter(x=>x!==avoid);return(a.length?a:ar
 const rdIdOf=e=>{if(!e._id){let h=5381;const t=e.s.map(s=>s.t.map(tokBase).join('')).join('|');for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;e._id=(h>>>0).toString(36)}return e._id};
 function rdCands(){
   const c=vctx(),cfg=S.cfg;
-  return cfg.rdMode==='jlpt'?RD.filter(e=>e.lv===cfg.rdLevel):RD.filter(e=>rdUnknown(e,c).length<=cfg.rdNew);
+  return cfg.rdMode==='jlpt'?RD.filter(e=>e.lv===cfg.rdLevel):cfg.rdNew<0?RD.slice():RD.filter(e=>rdUnknown(e,c).length<=cfg.rdNew);
 }
 /* Short sentences: new texts only use what is not done yet (see the p13 block). Within one visit a text does not come round again
    until everything that is left has been shown once; nothing is marked as done unless you do it. */
@@ -3237,12 +3237,13 @@ function makeText(){
   if(!cand.length){S.rd={empty:true};return}
   const dn=rdDoneSet(),left=cand.filter(e=>!dn.has(rdIdOf(e))),want=cfg.rdLen;
   if(!left.length){S.rd={finished:true};return}
+  const pool=rdPool(left,want);
   const rec=S.rdRecent||(S.rdRecent=new Set()),fresh=a=>a.filter(e=>!rec.has(rdIdOf(e)));
-  let up=fresh(left.filter(e=>e.title)),us=fresh(left.filter(e=>!e.title)),used=null,title='';
+  let up=fresh(pool.filter(e=>e.title)),us=fresh(pool.filter(e=>!e.title)),used=null,title='';
   if(!up.length&&us.length<want){
     /* everything left has been shown once: start a new round, but keep the few that were not shown yet in this text */
     const keep=us.slice();rec.clear();
-    up=left.filter(e=>e.title);us=left.filter(e=>!e.title&&!keep.includes(e));
+    up=pool.filter(e=>e.title);us=pool.filter(e=>!e.title&&!keep.includes(e));
     if(keep.length)used=keep.concat(shuffle(us.slice()).slice(0,want-keep.length));
   }
   if(!used){
@@ -3355,11 +3356,12 @@ function viewReader(){
   if(S.cfg.rdKind!=='sentences')return viewStories();
   rdHideTr();
   const cfg=S.cfg,c=vctx();
+  rdMigrateNew();
   if(!S.rd)makeText();
   const lvCount=n=>RD.filter(e=>e.lv===n).reduce((a,e)=>a+e.s.length,0);
   const ctl=`<section class="card"><header><h3>Make a text</h3><span class="sub">${RD.reduce((a,e)=>a+e.s.length,0)} sentences in the library</span></header>
     ${rdKindSwitch()}<div class="optrow"><span class="muted">Based on</span><div class="seg" role="group" aria-label="Text source">${[['me','My progress'],['jlpt','A JLPT level']].map(s=>`<button data-act="rdmode" data-v="${s[0]}" aria-pressed="${cfg.rdMode===s[0]}">${s[1]}</button>`).join('')}</div></div>
-    ${cfg.rdMode==='me'?`<div class="optrow"><span class="muted">New kanji allowed</span><div class="seg" role="group" aria-label="New kanji allowed">${[0,1,2,3].map(n=>`<button data-act="rdnew" data-n="${n}" aria-pressed="${cfg.rdNew===n}">${n}</button>`).join('')}</div><span class="hint" style="margin:0">per text, on top of kanji you know</span></div>`
+    ${cfg.rdMode==='me'?`<div class="optrow"><span class="muted">New kanji</span><div class="seg" role="group" aria-label="New kanji per text">${[[-1,'Fewest'],[0,'0'],[1,'1'],[2,'2'],[3,'3']].map(n=>`<button data-act="rdnew" data-n="${n[0]}" aria-pressed="${cfg.rdNew===n[0]}">${n[1]}</button>`).join('')}</div><span class="hint" style="margin:0">${cfg.rdNew<0?'the sentences with the fewest new kanji come first':'at most this many per text, on top of kanji you know'}</span></div>`
     :`<div class="optrow"><span class="muted">Level</span><div class="seg" role="group" aria-label="JLPT level">${[5,4,3,2,1].map(n=>`<button data-act="rdlevel" data-n="${n}" aria-pressed="${cfg.rdLevel===n}">N${n}</button>`).join('')}</div><span class="hint" style="margin:0">${lvCount(cfg.rdLevel)} sentences at N${cfg.rdLevel}</span></div>`}
     <div class="optrow"><span class="muted">Sentences</span><div class="seg" role="group" aria-label="Number of sentences">${[[3,'Short'],[5,'Medium'],[8,'Long']].map(s=>`<button data-act="rdlen" data-n="${s[0]}" aria-pressed="${cfg.rdLen===s[0]}">${s[1]}</button>`).join('')}</div></div>
     ${rdSettingsHtml('sentences')}
@@ -5068,6 +5070,23 @@ function rdFinList(){
 }
 function rdFinCount(){return rdFinList().reduce((a,e)=>a+e.s.length,0)}
 function rdFinS(){return S.rdFin||(S.rdFin={open:false,lim:25,arm:0})}
+/* "New kanji: Fewest" (My progress): no limit, the entries that are not done and have the fewest kanji you have not started come first.
+   The group is widened one step at a time until there is enough in it for a few texts, so the choice never runs dry before the whole library is done. */
+function rdPool(left,want){
+  const cfg=S.cfg;
+  if(cfg.rdMode!=='me'||cfg.rdNew>=0)return left;
+  const c=vctx(),u=new Map(left.map(e=>[e,rdUnknown(e,c).length])),tiers=[...new Set(u.values())].sort((a,b)=>a-b),need=Math.max(want*4,20);
+  let t=tiers[0];
+  for(const x of tiers){t=x;if(left.filter(e=>u.get(e)<=x).length>=need)break}
+  return left.filter(e=>u.get(e)<=t);
+}
+/* people who still have the old default (1 new kanji) move to Fewest once; anything they pick afterwards is kept */
+function rdMigrateNew(){
+  const c=S.cfg;
+  if(c.rdNewV===2)return;
+  c.rdNewV=2;if(c.rdNew===1)c.rdNew=-1;
+  persistLater('cfg',()=>S.cfg);
+}
 
 const RD_CHK='<path d="M5.5 12.5l4.2 4.2 8.8-8.9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
 function rdTickHtml(k,on,what){
@@ -5113,11 +5132,14 @@ function rdArmUi(){
 function rdAllHtml(){
   const cfg=S.cfg,n=rdCands().reduce((a,e)=>a+e.s.length,0);
   const all=n===1?'the only sentence':'all '+rdNS(n);
-  const what=cfg.rdMode==='jlpt'?`${all} at N${cfg.rdLevel}`
+  const jl=cfg.rdMode==='jlpt',fewest=!jl&&cfg.rdNew<0;
+  const what=jl?`${all} at N${cfg.rdLevel}`
+    :fewest?`${all} in the library`
     :`${all} that fit your kanji with ${cfg.rdNew===0?'no new kanji':cfg.rdNew===1?'up to 1 new kanji':'up to '+cfg.rdNew+' new kanji'}`;
+  const next=jl?'Pick another level above for more sentences.':fewest?'That is every sentence in the library.':'Pick Fewest above to carry on with sentences that have more new kanji.';
   return`<section class="card rdall" id="rdAll"><div class="rdallmark" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34">${RD_CHK}</svg></div><h3>Everything finished</h3>
     <p class="muted">You have finished ${what}.</p>
-    <p class="hint">${cfg.rdMode==='jlpt'?'Pick another level above for more sentences.':'Allow more new kanji above, or learn more kanji, for more sentences.'} You can also look at the finished sentences and undo any you want to read again.</p>
+    <p class="hint">${next} You can also look at the finished sentences and undo any you want to read again.</p>
     <div class="rdallbtns"><button type="button" class="btn primary" data-act="rdfin">Show finished sentences</button>${rdResetBtn('Start again','Tap again to start over')}</div></section>`;
 }
 /* the plain Japanese of a finished sentence, readings always shown (no popups here, it is a list to look through) */
