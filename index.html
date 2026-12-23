@@ -1029,10 +1029,10 @@ button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:
 @media(min-width:761px){.rdflist,.rdwide,.rdfin2{max-width:760px}.rdfin2{justify-content:flex-start}}
 /* ==/FEAT:p13css== */
 /* ==FEAT:p16css== */
-/* feedback under the answer box: short, with the answer first and the extras one tap away */
-.qv{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+/* feedback under the answer box: short, with the answer (on tabs) and the extras one tap away */
+.qv{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
+.qv.fix{min-height:40px}
 .qv b{font-size:17px}
-.qans{font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
 .qparts{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;font-size:14px}
 .qparts span{font-weight:600}
 .qbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -1044,6 +1044,13 @@ button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:
 .qpanel{margin-top:12px}
 .qpanel .subhead{display:none}
 .qagain{margin-top:10px;font-size:13px}
+.qans2{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.qans2 b{font-weight:600;color:var(--ink2)}
+.qtabs{display:flex;gap:6px;margin-bottom:8px}
+.qtab{flex:1;font:inherit;font-size:14px;font-weight:600;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);cursor:pointer;touch-action:manipulation}
+.qtab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qtabbody{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qtabbody .rr3{margin-top:6px}
 #quiz .qfb .rr3{margin-top:10px;font-size:14px}
 #quiz .qfb.ok{background:none;border-color:transparent;padding:6px 2px 0}
 .qform input.ok,.qform input.no{caret-color:transparent}
@@ -2220,7 +2227,7 @@ function viewHelp(){
       <li><b>The keyboard stays open.</b> Press Enter to check your answer and Enter again for the next card.</li>
       <li><b>Several answers.</b> Type more than one with a / or a comma between them, like relay / gradual. Every part has to be an accepted answer. A meaning you want to count can be added with My answer was right.</li>
       <li><b>Typos.</b> After a wrong answer, press Backspace or Fix typo to take the answer back and change it. It does not count as a miss.</li>
-      <li><b>The extras.</b> A right answer shows no card. After a wrong one you see the answer to the question you were asked, and nothing about the other question of the same item, so it is not given away. Memory hook and Example sentences open when you tap them.</li></ul>`),
+      <li><b>The answer.</b> Nothing is shown by itself, after a right answer or a wrong one. The Answer button shows the meaning and the reading on two tabs, and the tab of the question you were asked is open first, so you can look at one without the other. Memory hook and Examples open when you tap them too.</li></ul>`),
     T('Saving, backup and syncing','',`<p>${SYNC_URL?'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser. Once you connect a WaniKani account they are also tied to your username, so connecting the same account on another device brings them along. Without an account they stay in this browser only.':'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser only.'}</p>
       <p>Settings has Download backup and Restore from backup, which are the way to move everything to another browser${SYNC_URL?' without syncing':''}. Delete my saved data needs two clicks and wipes everything saved in this browser.</p>`)
   ];
@@ -5001,8 +5008,8 @@ function renderQuiz(){
 /* ==FEAT:p16== */
 /* The quiz on a phone, round two.
    - The answer box is never replaced between cards or between the question and the answer, so the keyboard stays open and Enter goes on to the next card.
-   - A right answer shows no card. A wrong one shows the answer to the question that was asked and nothing about the other question of the same item.
-     The memory hook and the example sentences are one tap away, so nothing is given away before you want it.
+   - Nothing is given away by itself, after a right answer or a wrong one. The Answer button shows the meaning and the reading on two tabs, the tab of the
+     question that was asked open first (like WaniKani). The memory hook and the example sentences are one tap away too.
    - Several answers can be typed with / , or ; between them. Every part has to be right.
    - Backspace (or Fix typo) after a wrong answer takes it back, so a typo does not count. */
 var QID=0;
@@ -5021,8 +5028,30 @@ function qAskOf(it){
   if(it.t==='v'&&it.ch)return it.ref&&it.ref.id?{w:it.ch,id:it.ref.id}:{w:it.ch};
   return null;
 }
-function qPanelInner(Q,p){
+/* the answer, on two tabs: Meaning and Reading. The tab of the question that was asked is open first */
+function qInfoBody(Q,t){
   const it=Q.cur.it;
+  if(t==='meaning'){
+    let h=`<div class="qans2"><b>Accepted meanings:</b> ${esc(it.meanings.slice(0,8).join(', '))}</div>`;
+    const sy=S.syn[it.mk||it.key]||[];
+    if(sy.length)h+=`<div class="faint" style="margin-top:4px">Also accepted, added by you: ${esc(sy.join(', '))}</div>`;
+    return h;
+  }
+  const any=it.extra&&it.on;
+  const main=any?keyReadings(it.ch).join('、'):[...readingSet(it.readings)].slice(0,8).join('、');
+  let h=`<div class="qans2"><b>Readings:</b> ${esc(main||"any on'yomi or kun'yomi")}</div>`;
+  if(it.t==='k'&&it.ch)h+=readCompactHtml(it.ch,8);
+  if(any)h+=`<div class="faint" style="margin-top:4px">Any on'yomi or kun'yomi counts.</div>`;
+  return h;
+}
+function qInfoHtml(Q){
+  const it=Q.cur.it,two=it.readings.length>0,t=two?(Q.tab||Q.cur.k):'meaning';
+  const tabs=two?`<div class="qtabs" role="tablist">${['meaning','reading'].map(x=>`<button type="button" role="tab" class="qtab" data-act="qtab" data-t="${x}" aria-selected="${x===t?'true':'false'}">${x==='meaning'?'Meaning':'Reading'}</button>`).join('')}</div>`:'';
+  return`${tabs}<div class="qtabbody">${qInfoBody(Q,t)}</div>`;
+}
+function qPanelInner(Q,p){
+  const q=Q.cur,it=q.it;
+  if(p==='ans')return qInfoHtml(Q);
   if(p==='hook')return mnemHtml(it.mk||it.key,!!it.extra,2);
   const o=qAskOf(it);if(!o)return'';
   if(o.id&&it.ref)ensureWkMn(it.ref);
@@ -5030,21 +5059,16 @@ function qPanelInner(Q,p){
 }
 function qFbHtml(Q){
   const q=Q.cur,it=q.it,last=Q.last,ok=!!last.r;
-  let ans;
-  if(q.k==='meaning')ans=qMeanings(it).slice(0,4).join(', ');
-  else if(it.extra&&it.on){const kk=keyReadings(it.ch);ans=kk.length?kk.join('、'):"any on'yomi or kun'yomi"}
-  else ans=[...readingSet(it.readings)].slice(0,5).join('、');
   const verdict=last.r===2?'Correct':last.r===1?'Close enough':'Not quite';
-  const head=`<div class="qv"><b class="${ok?'okt':'bad'}">${verdict}</b>${last.r===2?'':`<span class="qans">${esc(ans)}</span>`}</div>`;
+  const head=`<div class="qv${ok?'':' fix'}"><b class="${ok?'okt':'bad'}">${verdict}</b>${ok?'':`<button type="button" class="qchip pri" data-act="qundo" title="Or press Backspace">Fix typo</button>`}</div>`;
   const parts=!ok&&last.parts?`<div class="qparts">${last.parts.map(x=>`<span class="${x.r?'okt':'bad'}">${x.r?'✓':'✗'} ${esc(x.p)}</span>`).join('')}</div>`:'';
-  const ex=qAskOf(it),open=Q.open||(Q.open={hook:false,ex:false});
+  const ex=qAskOf(it),open=Q.open||(Q.open={ans:false,hook:false,ex:false});
   const chip=(p,t,al)=>`<button type="button" class="qchip${open[p]?' on':''}" data-act="qpanel" data-p="${p}" aria-expanded="${open[p]?'true':'false'}"${al?` aria-label="${al}"`:''}>${t}</button>`;
-  const chips=(ok?'':`<button type="button" class="qchip pri" data-act="qundo" title="Or press Backspace">Fix typo</button>`)+chip('hook','Memory hook')+(ex?chip('ex',ok?'Example sentences':'Examples','Example sentences'):'');
+  const chips=chip('ans','Answer','Show answer')+chip('hook','Memory hook')+(ex?chip('ex','Examples','Example sentences'):'');
   const bad=q.k==='meaning'&&!ok?(last.parts?last.parts.filter(x=>!x.r).map(x=>x.p):[last.shown.trim()]).filter(Boolean):[];
   const syn=bad.length?`<div class="qsynrow"><button type="button" class="btn sm qsyn" data-act="addSyn">My answer was right: accept “${esc(bad.join(' / '))}”</button></div>`:'';
-  const rr=!ok&&q.k==='reading'&&it.t==='k'&&it.ch?readCompactHtml(it.ch,8):'';
   const pan=p=>`<div class="qpanel" data-p="${p}"${open[p]?` data-f="1">${qPanelInner(Q,p)}`:' hidden>'}</div>`;
-  return`<div class="qfb ${ok?'ok':'no'}" role="status">${head}${parts}<div class="qbtns">${chips}</div>${syn}${rr}${pan('hook')}${pan('ex')}${ok?'':'<div class="faint qagain">You will see this one again shortly.</div>'}</div>`;
+  return`<div class="qfb ${ok?'ok':'no'}" role="status">${head}${parts}<div class="qbtns">${chips}</div>${syn}${pan('ans')}${pan('hook')}${pan('ex')}${ok?'':'<div class="faint qagain">You will see this one again shortly.</div>'}</div>`;
 }
 /* the card, the label and the feedback are swapped around the form, and the form (with the focused answer box in it) stays where it is */
 function qPatch(old,html,Q){
@@ -5091,13 +5115,10 @@ function answerQ(){
   const m=checkMulti(val,fn),r=m.r;
   const st=Q.stat.get(it.key);
   Q.last={r,shown:q.k==='reading'?toKana(val,true):val,parts:m.parts};Q.phase='result';Q.t0=Date.now();Q.draft='';
-  Q.open={hook:false,ex:false};
+  Q.open={ans:false,hook:false,ex:false};Q.tab=q.k;
   if(r)gotRight(Q,it,st);
   else{
     st.slips++;Q.wrong++;Q.queue.splice(Math.min(Q.queue.length,2+Math.floor(Math.random()*3)),0,q);
-    /* on a wide screen the hook is shown at once, as long as it cannot give away the other question of this item */
-    const other=q.k==='meaning'?'reading':'meaning';
-    if(window.matchMedia&&matchMedia('(min-width:601px)').matches&&(!it.readings.length||(st.ok||[]).includes(other)))Q.open.hook=true;
   }
   Q.ver=(Q.ver|0)+1;
   renderQuiz();
@@ -5108,7 +5129,7 @@ function undoAnswer(){
   const q=Q.cur,st=Q.stat.get(q.it.key);
   st.slips--;Q.wrong--;
   const i=Q.queue.indexOf(q);if(i>=0)Q.queue.splice(i,1);
-  Q.draft=Q.last.shown;Q.phase='ask';Q.last=null;Q.open=null;Q.ver=(Q.ver|0)+1;
+  Q.draft=Q.last.shown;Q.phase='ask';Q.last=null;Q.open=null;Q.tab=null;Q.ver=(Q.ver|0)+1;
   renderQuiz();
   return true;
 }
@@ -5126,19 +5147,30 @@ function overrideAsRight(){
 function nextQ(){
   const Q=S.quiz;
   if(!Q.queue.length){Q.ended=true;renderQuiz();syncSoon(true);return}
-  Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;Q.draft='';Q.open=null;Q.ver=(Q.ver|0)+1;renderQuiz();
+  Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;Q.draft='';Q.open=null;Q.tab=null;Q.ver=(Q.ver|0)+1;renderQuiz();
 }
-/* the Memory hook and Example sentences buttons under the answer */
+/* the Answer, Memory hook and Examples buttons under the answer box: one panel is open at a time */
 function qPanel(p){
   const Q=S.quiz;if(!Q||Q.phase!=='result')return;
   const fb=$('#quiz .qfb'),pn=fb&&fb.querySelector('.qpanel[data-p="'+p+'"]'),chip=fb&&fb.querySelector('[data-act="qpanel"][data-p="'+p+'"]');
   if(!pn||!chip)return;
   const open=pn.hidden;
-  (Q.open||(Q.open={hook:false,ex:false}))[p]=open;
+  Q.open=Q.open||{ans:false,hook:false,ex:false};
+  if(open)for(const o of['ans','hook','ex']){if(o===p)continue;
+    const op=fb.querySelector('.qpanel[data-p="'+o+'"]'),oc=fb.querySelector('[data-act="qpanel"][data-p="'+o+'"]');
+    Q.open[o]=false;if(op)op.hidden=true;if(oc){oc.setAttribute('aria-expanded','false');oc.classList.remove('on')}}
+  Q.open[p]=open;
   if(open&&!pn.dataset.f){pn.innerHTML=qPanelInner(Q,p);pn.dataset.f='1'}
   pn.hidden=!open;chip.setAttribute('aria-expanded',open?'true':'false');chip.classList.toggle('on',open);
   /* on a phone the keyboard would cover what opened: it closes, and the next tap on → or on the box brings it back */
   if(open&&window.matchMedia&&matchMedia('(max-width:600px)').matches){const a=document.activeElement;if(a&&a.id==='qa')a.blur()}
+}
+/* the Meaning / Reading tabs of the answer */
+function qTab(t){
+  const Q=S.quiz;if(!Q||Q.phase!=='result'||(t!=='meaning'&&t!=='reading'))return;
+  Q.tab=t;
+  const pn=$('#quiz .qpanel[data-p="ans"]');if(!pn||pn.hidden)return;
+  pn.innerHTML=qInfoHtml(Q);
 }
 document.addEventListener('submit',e=>{
   if(e.target.id!=='qform')return;e.preventDefault();
@@ -7648,6 +7680,7 @@ document.addEventListener('click',e=>{
     case'addSyn':overrideAsRight();break;
     case'qundo':undoAnswer();break;
     case'qpanel':qPanel(d.p);break;
+    case'qtab':qTab(d.t);break;
     case'addSynModal':{const inp=$('#synIn');if(addSynonym(d.key,inp.value))refreshPers(d.key);break}
     case'delSyn':{const arr=S.syn[d.key]||[];arr.splice(+d.i,1);S.syn[d.key]=arr;S.synT[d.key]=nowS();persistLater('syn',()=>S.syn);persistLater('synT',()=>S.synT);refreshPers(d.key);break}
     case'quitQuiz':quitQuiz();break;
