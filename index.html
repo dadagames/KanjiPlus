@@ -1028,6 +1028,36 @@ button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:
 }
 @media(min-width:761px){.rdflist,.rdwide,.rdfin2{max-width:760px}.rdfin2{justify-content:flex-start}}
 /* ==/FEAT:p13css== */
+/* ==FEAT:p16css== */
+/* feedback under the answer box: short, with the answer first and the extras one tap away */
+.qv{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.qv b{font-size:17px}
+.qans{font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.qparts{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;font-size:14px}
+.qparts span{font-weight:600}
+.qbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.qchip{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.qchip.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qchip.on{border-color:var(--ink2);background:var(--card)}
+.qsynrow{margin-top:8px}
+.qsyn{min-height:40px;text-align:left;white-space:normal;line-height:1.3;touch-action:manipulation}
+.qpanel{margin-top:12px}
+.qpanel .subhead{display:none}
+.qagain{margin-top:10px;font-size:13px}
+#quiz .qfb .rr3{margin-top:10px;font-size:14px}
+#quiz .qfb.ok{background:none;border-color:transparent;padding:6px 2px 0}
+.qform input.ok,.qform input.no{caret-color:transparent}
+#quiz button{touch-action:manipulation}
+@media (max-width:600px) and (min-height:561px){
+  /* the label row gives its place to the feedback, so the answer is right under the box, above the keyboard */
+  #quiz .qask.qres .qmeta{display:none}
+  #quiz .qask.qres .qfb{order:1;margin-top:12px;padding:12px 14px}
+  #quiz .qask.qres .qfb.ok{padding:6px 2px 0}
+  /* Stop is small, its tap area is not */
+  #quiz .qask .qtop .btn{position:relative}
+  #quiz .qask .qtop .btn::after{content:"";position:absolute;inset:-9px -8px}
+}
+/* ==/FEAT:p16css== */
 </style>
 </head>
 <body>
@@ -2186,7 +2216,11 @@ function viewHelp(){
     T('Sharing mnemonics','',`<p>Pick which of your mnemonics to share (you can select a whole type at once), name the deck and press Make a share code. You get a short code like 7KQ4-M2XB to post on the forum. Share mnemonics is in Settings, in the Library and under every mnemonic box.</p>
       <p>To load a deck, open Settings, press Import shared mnemonics and type the code. You see which mnemonics are new to you, which would replace yours and which are the same, and you choose what to take. Nothing of yours changes until you press Import, and anything replaced is kept under Previous mnemonics.</p>
       <p>Short codes are kept for at least a year on a small store run by the author. It holds only the deck, and a scrambled form of your address is kept for an hour to stop abuse. The long code and a file download are there as a fallback, folded away under the short code. Anyone who has a code can read the deck, so share only what you are happy to make public.</p>`),
-    T('Answering questions','',`<p>Lessons and reviews work the same way everywhere. Type meanings in English and readings in romaji, which turns into kana as you type. Extra kanji accept any of their on'yomi or kun'yomi.</p>`),
+    T('Answering questions','',`<p>Lessons and reviews work the same way everywhere. Type meanings in English and readings in romaji, which turns into kana as you type. Extra kanji accept any of their on'yomi or kun'yomi.</p><ul>
+      <li><b>The keyboard stays open.</b> Press Enter to check your answer and Enter again for the next card.</li>
+      <li><b>Several answers.</b> Type more than one with a / or a comma between them, like relay / gradual. Every part has to be an accepted answer. A meaning you want to count can be added with My answer was right.</li>
+      <li><b>Typos.</b> After a wrong answer, press Backspace or Fix typo to take the answer back and change it. It does not count as a miss.</li>
+      <li><b>The extras.</b> A right answer shows no card. After a wrong one you see the answer to the question you were asked, and nothing about the other question of the same item, so it is not given away. Memory hook and Example sentences open when you tap them.</li></ul>`),
     T('Saving, backup and syncing','',`<p>${SYNC_URL?'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser. Once you connect a WaniKani account they are also tied to your username, so connecting the same account on another device brings them along. Without an account they stay in this browser only.':'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser only.'}</p>
       <p>Settings has Download backup and Restore from backup, which are the way to move everything to another browser${SYNC_URL?' without syncing':''}. Delete my saved data needs two clicks and wipes everything saved in this browser.</p>`)
   ];
@@ -4962,60 +4996,180 @@ function renderQuiz(){
       ${gSumHtml()}<div class="tools">${nxt?`<button class="btn primary" data-act="qnext">${esc(nxt.label)}</button>`:''}<button class="btn${nxt?'':' primary'}" data-act="quitQuiz">Done</button></div></div></div>`;
     return;
   }
+  qRenderAsk(Q,root);
+}
+/* ==FEAT:p16== */
+/* The quiz on a phone, round two.
+   - The answer box is never replaced between cards or between the question and the answer, so the keyboard stays open and Enter goes on to the next card.
+   - A right answer shows no card. A wrong one shows the answer to the question that was asked and nothing about the other question of the same item.
+     The memory hook and the example sentences are one tap away, so nothing is given away before you want it.
+   - Several answers can be typed with / , or ; between them. Every part has to be right.
+   - Backspace (or Fix typo) after a wrong answer takes it back, so a typo does not count. */
+var QID=0;
+const Q_SEP=/\s*[\/,;，；、・|]\s*/;
+function checkMulti(val,fn){
+  const whole=fn(val);
+  if(whole)return{r:whole,parts:null};
+  const parts=val.split(Q_SEP).map(x=>x.trim()).filter(Boolean);
+  if(parts.length<2)return{r:0,parts:null};
+  const rs=parts.map(p=>({p,r:fn(p)}));
+  return{r:rs.every(x=>x.r)?Math.min(...rs.map(x=>x.r)):0,parts:rs};
+}
+/* what the example sentences box needs for a quiz item (radicals have none) */
+function qAskOf(it){
+  if(it.t==='k'&&it.ch)return{k:it.ch};
+  if(it.t==='v'&&it.ch)return it.ref&&it.ref.id?{w:it.ch,id:it.ref.id}:{w:it.ch};
+  return null;
+}
+function qPanelInner(Q,p){
+  const it=Q.cur.it;
+  if(p==='hook')return mnemHtml(it.mk||it.key,!!it.extra,2);
+  const o=qAskOf(it);if(!o)return'';
+  if(o.id&&it.ref)ensureWkMn(it.ref);
+  return exBox(o);
+}
+function qFbHtml(Q){
+  const q=Q.cur,it=q.it,last=Q.last,ok=!!last.r;
+  let ans;
+  if(q.k==='meaning')ans=qMeanings(it).slice(0,4).join(', ');
+  else if(it.extra&&it.on){const kk=keyReadings(it.ch);ans=kk.length?kk.join('、'):"any on'yomi or kun'yomi"}
+  else ans=[...readingSet(it.readings)].slice(0,5).join('、');
+  const verdict=last.r===2?'Correct':last.r===1?'Close enough':'Not quite';
+  const head=`<div class="qv"><b class="${ok?'okt':'bad'}">${verdict}</b>${last.r===2?'':`<span class="qans">${esc(ans)}</span>`}</div>`;
+  const parts=!ok&&last.parts?`<div class="qparts">${last.parts.map(x=>`<span class="${x.r?'okt':'bad'}">${x.r?'✓':'✗'} ${esc(x.p)}</span>`).join('')}</div>`:'';
+  const ex=qAskOf(it),open=Q.open||(Q.open={hook:false,ex:false});
+  const chip=(p,t,al)=>`<button type="button" class="qchip${open[p]?' on':''}" data-act="qpanel" data-p="${p}" aria-expanded="${open[p]?'true':'false'}"${al?` aria-label="${al}"`:''}>${t}</button>`;
+  const chips=(ok?'':`<button type="button" class="qchip pri" data-act="qundo" title="Or press Backspace">Fix typo</button>`)+chip('hook','Memory hook')+(ex?chip('ex',ok?'Example sentences':'Examples','Example sentences'):'');
+  const bad=q.k==='meaning'&&!ok?(last.parts?last.parts.filter(x=>!x.r).map(x=>x.p):[last.shown.trim()]).filter(Boolean):[];
+  const syn=bad.length?`<div class="qsynrow"><button type="button" class="btn sm qsyn" data-act="addSyn">My answer was right: accept “${esc(bad.join(' / '))}”</button></div>`:'';
+  const rr=!ok&&q.k==='reading'&&it.t==='k'&&it.ch?readCompactHtml(it.ch,8):'';
+  const pan=p=>`<div class="qpanel" data-p="${p}"${open[p]?` data-f="1">${qPanelInner(Q,p)}`:' hidden>'}</div>`;
+  return`<div class="qfb ${ok?'ok':'no'}" role="status">${head}${parts}<div class="qbtns">${chips}</div>${syn}${rr}${pan('hook')}${pan('ex')}${ok?'':'<div class="faint qagain">You will see this one again shortly.</div>'}</div>`;
+}
+/* the card, the label and the feedback are swapped around the form, and the form (with the focused answer box in it) stays where it is */
+function qPatch(old,html,Q){
+  const tmp=document.createElement('div');tmp.innerHTML=html;
+  const nw=tmp.firstElementChild,of=old.querySelector('#qform'),nf=nw.querySelector('#qform');
+  old.className=nw.className;
+  const oi=of.querySelector('#qa'),ni=nf.querySelector('#qa'),ob=of.querySelector('button'),nb=nf.querySelector('button');
+  for(const a of['class','placeholder','aria-label','enterkeyhint'])oi.setAttribute(a,ni.getAttribute(a)||'');
+  const vk=Q.id+':'+(Q.ver|0);
+  if(oi.dataset.ver!==vk){oi.value=ni.value;oi.dataset.ver=vk}
+  for(const a of['aria-label','title'])ob.setAttribute(a,nb.getAttribute(a)||'');
+  [...old.children].forEach(c=>{if(c!==of)c.remove()});
+  let after=false;
+  for(const c of[...nw.children]){if(c.id==='qform'){after=true;continue}after?old.appendChild(c):old.insertBefore(c,of)}
+  return oi;
+}
+function qRenderAsk(Q,root){
+  if(!Q.id)Q.id=++QID;
   const q=Q.cur,it=q.it,res=Q.phase==='result',last=Q.last;
   const label=q.k==='meaning'?'Meaning':'Reading';
-  let fb='';
-  if(res){
-    const verdict=last.r===2?'Correct':last.r===1?'Close enough, counted as correct':'Not quite';
-    let info;
-    if(q.k==='meaning')info='Accepted meanings: '+esc(qMeanings(it).slice(0,6).join(', '));
-    else if(it.extra&&it.on){const kk=keyReadings(it.ch);info='Accepted: on\'yomi or kun\'yomi'+(kk.length?'. Most used: '+esc(kk.join('、')):'')}
-    else info='Readings: '+esc([...readingSet(it.readings)].slice(0,6).join('、'));
-    const syn=(q.k==='meaning'&&!last.r&&last.shown.trim())?`<div><button class="btn sm" data-act="addSyn" style="margin-top:8px">My answer was right: accept “${esc(last.shown.trim())}”</button></div>`:'';
-    const note=it.extra||!last.r||mnGet(it.mk||it.key);
-    fb=`<div class="qfb"><b class="${last.r?'okt':'bad'}">${verdict}</b><div class="muted" style="margin-top:4px">${info}</div>${it.t==='k'&&it.ch?`<div style="margin-top:6px">${readCompactHtml(it.ch,8)}</div>`:''}${last.r?'':'<div class="faint" style="margin-top:4px">You will see this one again shortly.</div>'}${syn}${note?`<div style="margin-top:10px">${mnemHtml(it.mk||it.key,!!it.extra,2)}</div>`:''}</div>`;
-  }
   const hint=q.k==='reading'&&it.on?` <span class="faint">on'yomi or kun'yomi</span>`:'';
-  root.innerHTML=`<div class="qwrap qask"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="Stop here. Everything you answered is already saved.">Stop</button>${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
+  const val=res?last.shown:(Q.draft||'');
+  const html=`<div class="qwrap qask${res?' qres':''}"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="Stop here. Everything you answered is already saved.">Stop</button>${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
     <div class="qmeta"><span class="muted">${esc(Q.cfg.label)}</span>${(it.sec||Q.cfg.badge)?`<span class="tag ${it.sec?(it.secCls||'name'):(Q.cfg.badgeClass||'name')}">${esc(it.sec||Q.cfg.badge||'')}</span>`:''}</div>
     <div class="qcard t-${it.t}"><div class="qchar" style="--n:${Math.max(1,[...String(it.ch)].length)}">${esc(it.ch)}</div></div>
     <div class="qprompt">${TYN[it.t]} <b>${label}</b>${hint}</div>
-    <form class="qform" id="qform" autocomplete="off"><input id="qa" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.k==='reading'?'ここに答え':'Your response'}" aria-label="${label} answer" class="${res?(last.r?'ok':'no'):''}"${res?' readonly':''} value="${res?esc(last.shown):''}"><button type="submit" aria-label="${res?'Continue':'Submit'}" title="${res?'Continue (Enter)':'Submit (Enter)'}">→</button></form>${fb}</div>`;
-  const inp=$('#qa');inp.focus();
-  if(!res&&q.k==='reading')inp.addEventListener('input',()=>{const v=toKana(inp.value,false);if(v!==inp.value)inp.value=v});
+    <form class="qform" id="qform" autocomplete="off"><input id="qa" type="text" inputmode="text" enterkeyhint="${res?'next':'go'}" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.k==='reading'?'ここに答え':'Your response'}" aria-label="${label} answer" class="${res?(last.r?'ok':'no'):''}" value="${esc(val)}"><button type="submit" aria-label="${res?'Continue':'Submit'}" title="${res?'Continue (Enter)':'Submit (Enter)'}">→</button></form>${res?qFbHtml(Q):''}</div>`;
+  const old=root.querySelector('.qwrap.qask'),has=old&&old.querySelector('#qform');
+  let inp;
+  if(has){inp=qPatch(old,html,Q);if(document.activeElement!==inp)inp.focus({preventScroll:true})}
+  else{root.innerHTML=html;inp=$('#qa');inp.dataset.ver=Q.id+':'+(Q.ver|0);inp.focus()}
+  root.scrollTop=0;
+  if(!res&&Q.draft){const n=inp.value.length;try{inp.setSelectionRange(n,n)}catch(e){}}
 }
 function gotRight(Q,it,st){
   st.got++;Q.correct++;Q.done++;
+  const k=Q.cur&&Q.cur.k;if(k)(st.ok||(st.ok=[])).includes(k)||st.ok.push(k);
   if(st.got>=st.need){Q.cfg.onItem(it,st.slips>0);gQuizDone(it);Q.finished.push({it,mistake:st.slips>0})}
 }
 function answerQ(){
   const Q=S.quiz,q=Q.cur,it=q.it,val=$('#qa').value;
   if(!val.trim())return;
-  const r=q.k==='meaning'?checkMeaning(val,qMeanings(it)):checkReading(val,it.accept||it.readings);
+  const fn=q.k==='meaning'?(p=>checkMeaning(p,qMeanings(it))):(p=>checkReading(p,it.accept||it.readings));
+  const m=checkMulti(val,fn),r=m.r;
   const st=Q.stat.get(it.key);
-  Q.last={r,shown:q.k==='reading'?toKana(val,true):val};Q.phase='result';
+  Q.last={r,shown:q.k==='reading'?toKana(val,true):val,parts:m.parts};Q.phase='result';Q.t0=Date.now();Q.draft='';
+  Q.open={hook:false,ex:false};
   if(r)gotRight(Q,it,st);
-  else{st.slips++;Q.wrong++;Q.queue.splice(Math.min(Q.queue.length,2+Math.floor(Math.random()*3)),0,q)}
+  else{
+    st.slips++;Q.wrong++;Q.queue.splice(Math.min(Q.queue.length,2+Math.floor(Math.random()*3)),0,q);
+    /* on a wide screen the hook is shown at once, as long as it cannot give away the other question of this item */
+    const other=q.k==='meaning'?'reading':'meaning';
+    if(window.matchMedia&&matchMedia('(min-width:601px)').matches&&(!it.readings.length||(st.ok||[]).includes(other)))Q.open.hook=true;
+  }
+  Q.ver=(Q.ver|0)+1;
   renderQuiz();
 }
-/* "My answer was right": store it as an accepted meaning and undo the miss */
+/* Backspace or Fix typo after a wrong answer: the answer is taken back and the box is open again with what was typed */
+function undoAnswer(){
+  const Q=S.quiz;if(!Q||Q.phase!=='result'||Q.last.r)return false;
+  const q=Q.cur,st=Q.stat.get(q.it.key);
+  st.slips--;Q.wrong--;
+  const i=Q.queue.indexOf(q);if(i>=0)Q.queue.splice(i,1);
+  Q.draft=Q.last.shown;Q.phase='ask';Q.last=null;Q.open=null;Q.ver=(Q.ver|0)+1;
+  renderQuiz();
+  return true;
+}
+/* "My answer was right": store what was typed (the parts that were not accepted) as accepted meanings and undo the miss */
 function overrideAsRight(){
   const Q=S.quiz;if(!Q||Q.phase!=='result'||Q.last.r)return;
   const q=Q.cur,it=q.it;if(q.k!=='meaning')return;
-  if(!addSynonym(it.mk||it.key,Q.last.shown))return;
+  const bad=(Q.last.parts?Q.last.parts.filter(x=>!x.r).map(x=>x.p):[Q.last.shown.trim()]).filter(Boolean);
+  let added=false;for(const b of bad)if(addSynonym(it.mk||it.key,b))added=true;
+  if(!added)return;
   const st=Q.stat.get(it.key);st.slips--;Q.wrong--;
   const idx=Q.queue.indexOf(q);if(idx>=0)Q.queue.splice(idx,1);
-  Q.last.r=2;gotRight(Q,it,st);renderQuiz();
+  Q.last.r=2;Q.last.parts=null;gotRight(Q,it,st);Q.ver=(Q.ver|0)+1;renderQuiz();
 }
 function nextQ(){
   const Q=S.quiz;
   if(!Q.queue.length){Q.ended=true;renderQuiz();syncSoon(true);return}
-  Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;renderQuiz();
+  Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;Q.draft='';Q.open=null;Q.ver=(Q.ver|0)+1;renderQuiz();
+}
+/* the Memory hook and Example sentences buttons under the answer */
+function qPanel(p){
+  const Q=S.quiz;if(!Q||Q.phase!=='result')return;
+  const fb=$('#quiz .qfb'),pn=fb&&fb.querySelector('.qpanel[data-p="'+p+'"]'),chip=fb&&fb.querySelector('[data-act="qpanel"][data-p="'+p+'"]');
+  if(!pn||!chip)return;
+  const open=pn.hidden;
+  (Q.open||(Q.open={hook:false,ex:false}))[p]=open;
+  if(open&&!pn.dataset.f){pn.innerHTML=qPanelInner(Q,p);pn.dataset.f='1'}
+  pn.hidden=!open;chip.setAttribute('aria-expanded',open?'true':'false');chip.classList.toggle('on',open);
+  /* on a phone the keyboard would cover what opened: it closes, and the next tap on → or on the box brings it back */
+  if(open&&window.matchMedia&&matchMedia('(max-width:600px)').matches){const a=document.activeElement;if(a&&a.id==='qa')a.blur()}
 }
 document.addEventListener('submit',e=>{
   if(e.target.id!=='qform')return;e.preventDefault();
-  S.quiz.phase==='result'?nextQ():answerQ();
+  const Q=S.quiz;if(!Q)return;
+  if(Q.phase==='result'){if(Date.now()-(Q.t0||0)<200)return;nextQ()}else answerQ();
 });
+/* the answer box is locked while the answer is on the screen, but it keeps the focus (and so the keyboard) */
+document.addEventListener('input',e=>{
+  const t=e.target,Q=S.quiz;if(!Q||!t||t.id!=='qa')return;
+  if(Q.phase==='result'){if(Q.last&&t.value!==Q.last.shown)t.value=Q.last.shown;return}
+  if(Q.cur&&Q.cur.k==='reading'){const v=toKana(t.value,false);if(v!==t.value)t.value=v}
+});
+document.addEventListener('beforeinput',e=>{
+  const t=e.target,Q=S.quiz;if(!Q||!t||t.id!=='qa'||Q.phase!=='result')return;
+  if(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph')return;   /* Enter: the form goes on to the next card */
+  if(e.inputType==='deleteContentBackward'&&!Q.last.r){undoAnswer();return}
+  if(e.cancelable)e.preventDefault();
+});
+document.addEventListener('keydown',e=>{
+  const Q=S.quiz;if(!Q||Q.phase!=='result'||e.isComposing||e.metaKey||e.ctrlKey||e.altKey)return;
+  const t=e.target;
+  if(e.key==='Backspace'&&t&&t.id==='qa'&&!Q.last.r){undoAnswer();return}
+  if(e.key==='Enter'&&!(t&&t.closest&&t.closest('input,textarea,button,a,select,[contenteditable]'))){
+    e.preventDefault();if(Date.now()-(Q.t0||0)>=200)nextQ();
+  }
+});
+/* tapping a button in the quiz must not take the focus from the answer box, or the keyboard closes */
+document.addEventListener('mousedown',e=>{
+  if(S.quiz&&e.target&&e.target.closest&&e.target.closest('#quiz .qfb button,#quiz .qform button'))e.preventDefault();
+});
+/* ==/FEAT:p16== */
 function quitQuiz(){flushAll();S.quiz=null;renderQuiz();render();syncSoon(true)}
 
 /* ---------- accounts: all saved study data is keyed by WaniKani username ---------- */
@@ -7492,6 +7646,8 @@ document.addEventListener('click',e=>{
     case'knowKanji':S.srs[d.ch]={s:5,n:nowS()+SRS_HOURS[5]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs);closeModal();render();break;
     case'resetKanji':S.srs[d.ch]={s:1,n:nowS(),c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs);closeModal();render();toast('Restarted at Apprentice 1. It is due for review now.');break;
     case'addSyn':overrideAsRight();break;
+    case'qundo':undoAnswer();break;
+    case'qpanel':qPanel(d.p);break;
     case'addSynModal':{const inp=$('#synIn');if(addSynonym(d.key,inp.value))refreshPers(d.key);break}
     case'delSyn':{const arr=S.syn[d.key]||[];arr.splice(+d.i,1);S.syn[d.key]=arr;S.synT[d.key]=nowS();persistLater('syn',()=>S.syn);persistLater('synT',()=>S.synT);refreshPers(d.key);break}
     case'quitQuiz':quitQuiz();break;
