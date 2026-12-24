@@ -1065,13 +1065,44 @@ button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:
   #quiz .qask .qtop .btn::after{content:"";position:absolute;inset:-9px -8px}
 }
 /* ==/FEAT:p16css== */
+/* ==FEAT:p18css== */
+/* WK Reviews */
+.wkrows{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.wkrow{display:flex;gap:12px;align-items:flex-start}
+.wkrow>div{min-width:0;flex:1}
+.wkrow .wkrt{display:block;line-height:1.35}
+.wkrow .muted b{display:inline;color:var(--ink)}
+.wkrow .muted{display:block;font-size:13.5px;line-height:1.45;margin-top:2px}
+.wki{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;line-height:1;background:var(--card2);color:var(--ink2);border:1px solid var(--line)}
+.wkrow.ok .wki{background:var(--good);border-color:var(--good);color:#fff}
+.wkrow.no .wki{background:var(--bad);border-color:var(--bad);color:#fff}
+.wkrow.mid .wki,.wkrow.busy .wki{background:color-mix(in srgb,var(--warn) 16%,var(--card));border-color:color-mix(in srgb,var(--warn) 60%,var(--card));color:var(--warn)}
+.wkchk>header{flex-wrap:wrap}
+.wktok>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wktok>summary::-webkit-details-marker{display:none}
+.wktok>summary::after{content:"+";font-size:20px;color:var(--ink3);line-height:1}
+.wktok[open]>summary::after{content:"–"}
+.wktok>summary h3{margin:0}
+.wktok[open]>summary{margin-bottom:10px}
+.wktok p{max-width:70ch;color:var(--ink2)}
+.wktok .tools{margin-top:10px}
+.wkhow{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;max-width:72ch;color:var(--ink2)}
+#quiz .qnote{margin-top:10px;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.4;background:color-mix(in srgb,var(--warn) 16%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 55%,var(--card));color:var(--ink)}
+#quiz .qwarn{margin-top:10px;padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.4;background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 55%,var(--card));color:var(--ink)}
+#quiz .qask .qnote{order:2}
+#quiz .qask .qwarn{order:3}
+@keyframes wkshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+#quiz #qa.shake{animation:wkshake .35s}
+@media (prefers-reduced-motion:reduce){#quiz #qa.shake{animation:none;outline:2px solid var(--warn)}}
+.qchar img{max-height:1.1em;max-width:100%;filter:var(--imgink)}
+/* ==/FEAT:p18css== */
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <a class="brand" href="#dashboard"><i>漢</i>KanjiPlus</a>
-  <nav class="tabs" aria-label="Sections"><a href="#dashboard" data-r="dashboard"><span class="lg">Dashboard</span><span class="sh">Home</span></a><a href="#watchlist" data-r="watchlist"><span class="lg">Watchlist</span><span class="sh">Watch</span></a><a href="#practice" data-r="practice">Practice</a><a href="#extra-kanji" data-r="extra-kanji">Extra</a><a href="#reading" data-r="reading">Reading</a><a href="#writing" data-r="writing">Writing</a><a href="#review" data-r="review">Reviews</a><a href="#library" data-r="library">Library</a><a href="#stats" data-r="stats">Stats</a><a href="#settings" data-r="settings">Settings</a><a href="#help" data-r="help">Help</a></nav>
+  <nav class="tabs" aria-label="Sections"><a href="#dashboard" data-r="dashboard"><span class="lg">Dashboard</span><span class="sh">Home</span></a><a href="#wk-reviews" data-r="wk-reviews"><span class="lg">WK Reviews</span><span class="sh">WK</span></a><a href="#watchlist" data-r="watchlist"><span class="lg">Watchlist</span><span class="sh">Watch</span></a><a href="#practice" data-r="practice">Practice</a><a href="#extra-kanji" data-r="extra-kanji">Extra</a><a href="#reading" data-r="reading">Reading</a><a href="#writing" data-r="writing">Writing</a><a href="#review" data-r="review">Reviews</a><a href="#library" data-r="library">Library</a><a href="#stats" data-r="stats">Stats</a><a href="#settings" data-r="settings">Settings</a><a href="#help" data-r="help">Help</a></nav>
   <div class="chips"><button class="btn sm" id="refbtn" data-act="refresh" hidden>Refresh</button><a id="goalchip" class="chip gchip" href="#goals">Goals</a><span id="srcchip" class="chip">Not connected</span></div>
 </header>
 <main id="app"></main>
@@ -1732,7 +1763,7 @@ async function refreshLive(manual){
 const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:-1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],rdHideRead:false,hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdDone:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
 const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},mnemS:{},mnemH:{},syn:{},synT:{},cfg:defaultCfg(),
   sel:new Set(),token:'',storeNote:'',watch:{cat:'leeches',type:'all',q:'',limit:40},lesson:null,quiz:null,loading:true,xq:'',xlimit:90,armed:false,vtab:'words',vq:'',vlimit:60,rd:null,hw:null};
-const ROUTES=['dashboard','watchlist','practice','extra-kanji','vocab','reading','writing','review','goals','library','stats','settings','help'];
+const ROUTES=['dashboard','wk-reviews','watchlist','practice','extra-kanji','vocab','reading','writing','review','goals','library','stats','settings','help'];
 const NEEDS_DATA=['dashboard','watchlist','practice','stats'];
 
 /* ---------- derived numbers ---------- */
@@ -2086,8 +2117,8 @@ function startPractice(items,whole){   // whole: the items were picked by hand, 
 /* ---------- Welcome, settings ---------- */
 /* the questions and answers shared by the start page and the Help page */
 function helpFaq(){return [
-    ['What does the token do, and is it safe?','A token is a password that lets KanjiPlus read your WaniKani data. Make it with every permission box unticked and it can only read: it cannot do reviews, start lessons or change anything. It stays in this browser and is sent only to wanikani.com'+(SYNC_URL?', plus the sync server if you leave syncing on':'')+'. Do not save it on a shared computer.'],
-    ['Will this change my WaniKani progress?','No. KanjiPlus only reads. Practice, Extra Kanji, Vocab and Writing keep their own progress in this browser, completely apart from your WaniKani SRS.'],
+    ['What does the token do, and is it safe?','A token is a password that lets KanjiPlus read your WaniKani data. Make it with every permission box unticked and it can only read: it cannot do reviews, start lessons or change anything. Sending reviews from the WK Reviews page needs a second token with reviews:create ticked, which you only make if you want that. Tokens stay in this browser and is sent only to wanikani.com'+(SYNC_URL?', plus the sync server if you leave syncing on':'')+'. Do not save it on a shared computer.'],
+    ['Will this change my WaniKani progress?','Not unless you choose to. KanjiPlus only reads, except on the WK Reviews page: if you save a token there that is allowed to send reviews, each review you finish on that page is sent to WaniKani, like answering it on WaniKani. Practice, Extra Kanji, Vocab and Writing keep their own progress in this browser, completely apart from your WaniKani SRS.'],
     ['What is a leech?','An item you keep getting wrong, even though you have seen it many times. KanjiPlus scores each item as its mistakes divided by its current streak to the power 1.5, so a high score means you miss it a lot and cannot keep a streak going. The Watchlist explains each list in the same way.'],
     ['What are Apprentice, Guru, Master, Enlightened and Burned?','WaniKani\'s SRS stages. Apprentice has four steps and is where new items start. Guru has two steps and counts as learned for leveling up. Master and Enlightened are longer gaps, and Burned means you are done with it. Tap a stage tile on the Dashboard, Extra Kanji, Extra Vocab or Writing page to see which items are in it.'],
     ['Why is the first load slow?','WaniKani limits how fast data can be read, so an account with a long history can take a few minutes the first time. After that only new reviews are fetched.'],
@@ -2098,6 +2129,7 @@ function viewWelcome(){
   const need='<span class="chip">Needs your WaniKani data</span>',free='<span class="chip ok">Works without connecting</span>';
   const feats=[
     ['Dashboard',need,'An Available now card with the reviews and lessons waiting on WaniKani next to the ones waiting in KanjiPlus, each clearly labelled. Then your level at a glance: how many kanji are at Guru and how many you need for the next level, how your items spread over the SRS stages (tap a stage to list its items), your most-missed items, and the highlights of your history. The level-up planner and the kanji coverage chart sit here too.'],
+    ['WK Reviews',need,'Do your WaniKani reviews on KanjiPlus. The page first checks that it can work for you (connected, the right account, no vacation mode, a token that is allowed to send reviews, reviews waiting). Every item you finish is sent to WaniKani. Needs a second token with reviews:create ticked, which the page explains.'],
     ['Level-up planner',need,'Shows the earliest moment you could reach the next level, if you did every level-up-blocking item the second it opened and answered everything right. It also lists when each of those items opens, so you know when a review session actually speeds you up. You level up when 90% of the level\'s kanji are at Guru, and a kanji only unlocks once its radicals are at Guru, so the planner follows both. Press Refresh first, so it works from your latest reviews.'],
     ['Watchlist',need,'Eight lists of items worth a second look: leeches, critical condition, reading trouble, meaning trouble, stuck in Apprentice, close to burning, flawless, and burned the hard way. Every item says why it is on the list. Tap an item for its details and your history with it, or tick several to practice them together.'],
     ['Practice',need,'A WaniKani-style quiz on any watchlist, or on the items you ticked. Type meanings in English and readings in romaji, which turns into kana as you type. It never changes your WaniKani SRS, so it is a safe place to drill what keeps slipping.'],
@@ -2141,6 +2173,13 @@ function viewHelp(){
       <li><b>SRS stages, Worth a look and Highlights.</b> How your items spread from Apprentice to Burned (tap a stage to see which items are in it), your most-missed items, and the highlights of your history.</li>
       <li><b>Level-up planner.</b> The earliest moment you could reach the next level, if you did every level-up-blocking item the second it opened and answered everything right, and when each of those items opens. You level up when 90% of the level's kanji are at Guru, and a kanji only unlocks once its radicals are at Guru, so the planner follows both. Press Refresh first so it works from your latest reviews.</li>
       <li><b>Kanji coverage.</b> How much of the joyo grades, JLPT levels and newspaper-frequency bands you already know.</li></ul>`),
+    T('WK Reviews',need,`<p>Do your WaniKani reviews on KanjiPlus. Every item you finish is sent to WaniKani, so your levels, stages and review times there move as if you had answered on WaniKani.</p><ul>
+      <li><b>It checks first.</b> The page tells you in plain words whether it can work for you: that you are connected, that the token belongs to your account, that vacation mode is off, that your token is allowed to send reviews, and how many reviews are waiting. Anything that is wrong says what to do about it.</li>
+      <li><b>A second token.</b> The token you connect with only reads, which is the safe way. To send reviews you make a second token on WaniKani with reviews:create ticked and paste it on this page. It stays in this browser and you can remove it any time.</li>
+      <li><b>The questions.</b> The meaning and the reading of each item, in random order, like on WaniKani. A wrong answer comes back a little later. Typing Japanese for a meaning, or a reading of the wrong kind, only nudges you and is not counted against you, as on WaniKani. Your own WaniKani synonyms count as right. After a wrong answer, Backspace or Fix typo takes it back.</li>
+      <li><b>What is sent.</b> Only how many wrong answers each item had, once its meaning and its reading are both right. If the connection drops, finished items wait in this browser and are sent when it is back.</li>
+      <li><b>Stopping.</b> Press Stop whenever you like. Items you finished are already sent, and an item you only half answered is not.</li>
+      <li><b>Not included.</b> Lessons are still done on WaniKani. Reviews here do not touch your Extra Kanji, Vocab or Writing progress.</li></ul>`),
     T('Watchlist',need,`<p>Eight lists of items worth a second look. Every item says why it is on its list.</p><ul>
       <li><b>Leeches.</b> Missed often compared with how long you keep them right.</li>
       <li><b>Critical condition.</b> Accuracy under 75% over at least 8 answers.</li>
@@ -2249,7 +2288,7 @@ function viewSettings(){
   const has=S.token.trim().length>0,real=S.D&&S.source==='import';
   const who=real?`Connected as <b>${esc(S.D.user.name)}</b>, level ${S.D.user.level}.`:'Not connected.';
   return`<div class="sectionhead"><h2>Settings</h2><span class="muted">${who}</span></div>
-  <section class="card"><header><h3>WaniKani token</h3><span class="sub">Read-only. Make one at wanikani.com under Settings, API Tokens, with every permission unticked.</span></header>
+  <section class="card"><header><h3>WaniKani token</h3><span class="sub">Read-only. Make one at wanikani.com under Settings, API Tokens, with every permission unticked. To do your reviews on KanjiPlus, the <a href="#wk-reviews">WK Reviews</a> page explains the second token that needs.</span></header>
     <div class="tools"><input class="field" id="tokIn" type="password" autocomplete="off" placeholder="WaniKani API token" value="${esc(S.token)}" aria-label="API token" style="flex:1 1 300px">
       <button class="btn primary" data-act="connectLive">${has?'Save and update':'Connect and load my data'}</button>${has?'<button class="btn" data-act="forgetToken">Forget token</button>':''}</div>
     <p class="hint">The token is saved in this browser only and is sent only to wanikani.com${SYNC_URL?' and, while syncing is on, the sync server below':''}. Do not save it on a shared computer. Your mnemonics and extra-kanji progress are stored under your WaniKani username, so they survive a change of token.</p></section>
@@ -4999,7 +5038,7 @@ function renderQuiz(){
     Q.nextFn=nxt&&nxt.fn;
     root.innerHTML=`<div class="qwrap"><div class="qtop"><b style="flex:1">${esc(Q.cfg.title)} complete</b></div>
       <div class="qsum"><div class="facts"><div class="fact"><b>${Q.finished.length-slips.length} / ${Q.finished.length}</b><span>items with no slips</span></div><div class="fact"><b>${Q.wrong}</b><span>wrong answers along the way</span></div></div>
-      ${slips.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${slips.map(f=>`<div class="row" style="cursor:default">${tile(f.it)}<div class="rmain"><div class="rn">${esc(f.it.meanings.slice(0,4).join(', '))}</div><div class="rr">${esc(f.it.readings.slice(0,4).join('、'))}</div>${S.mnem[f.it.mk||f.it.key]?`<div class="why" style="white-space:pre-wrap">${esc(S.mnem[f.it.mk||f.it.key])}</div>`:''}</div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>'}
+      ${Q.cfg.endExtra?Q.cfg.endExtra(Q):''}${slips.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${slips.map(f=>`<div class="row" style="cursor:default">${tile(f.it)}<div class="rmain"><div class="rn">${esc(f.it.meanings.slice(0,4).join(', '))}</div><div class="rr">${esc(f.it.readings.slice(0,4).join('、'))}</div>${S.mnem[f.it.mk||f.it.key]?`<div class="why" style="white-space:pre-wrap">${esc(S.mnem[f.it.mk||f.it.key])}</div>`:''}</div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>'}
       ${gSumHtml()}<div class="tools">${nxt?`<button class="btn primary" data-act="qnext">${esc(nxt.label)}</button>`:''}<button class="btn${nxt?'':' primary'}" data-act="quitQuiz">Done</button></div></div></div>`;
     return;
   }
@@ -5032,9 +5071,10 @@ function qAskOf(it){
 function qInfoBody(Q,t){
   const it=Q.cur.it;
   if(t==='meaning'){
-    let h=`<div class="qans2"><b>Accepted meanings:</b> ${esc(it.meanings.slice(0,8).join(', '))}</div>`;
-    const sy=S.syn[it.mk||it.key]||[];
-    if(sy.length)h+=`<div class="faint" style="margin-top:4px">Also accepted, added by you: ${esc(sy.join(', '))}</div>`;
+    const wk=it.wk,shown=wk?wk.base.concat(wk.wl.filter(x=>!wk.base.includes(x))):it.meanings;
+    let h=`<div class="qans2"><b>Accepted meanings:</b> ${esc(shown.slice(0,8).join(', '))}</div>`;
+    const sy=wk?wk.syn:(S.syn[it.mk||it.key]||[]);
+    if(sy.length)h+=`<div class="faint" style="margin-top:4px">${wk?'Your synonyms on WaniKani':'Also accepted, added by you'}: ${esc(sy.join(', '))}</div>`;
     return h;
   }
   const any=it.extra&&it.on;
@@ -5066,7 +5106,7 @@ function qFbHtml(Q){
   const chip=(p,t,al)=>`<button type="button" class="qchip${open[p]?' on':''}" data-act="qpanel" data-p="${p}" aria-expanded="${open[p]?'true':'false'}"${al?` aria-label="${al}"`:''}>${t}</button>`;
   const chips=chip('ans','Answer','Show answer')+chip('hook','Memory hook')+(ex?chip('ex','Examples','Example sentences'):'');
   const bad=q.k==='meaning'&&!ok?(last.parts?last.parts.filter(x=>!x.r).map(x=>x.p):[last.shown.trim()]).filter(Boolean):[];
-  const syn=bad.length?`<div class="qsynrow"><button type="button" class="btn sm qsyn" data-act="addSyn">My answer was right: accept “${esc(bad.join(' / '))}”</button></div>`:'';
+  const syn=bad.length&&!Q.cfg.wk?`<div class="qsynrow"><button type="button" class="btn sm qsyn" data-act="addSyn">My answer was right: accept “${esc(bad.join(' / '))}”</button></div>`:'';
   const pan=p=>`<div class="qpanel" data-p="${p}"${open[p]?` data-f="1">${qPanelInner(Q,p)}`:' hidden>'}</div>`;
   return`<div class="qfb ${ok?'ok':'no'}" role="status">${head}${parts}<div class="qbtns">${chips}</div>${syn}${pan('ans')}${pan('hook')}${pan('ex')}${ok?'':'<div class="faint qagain">You will see this one again shortly.</div>'}</div>`;
 }
@@ -5085,17 +5125,23 @@ function qPatch(old,html,Q){
   for(const c of[...nw.children]){if(c.id==='qform'){after=true;continue}after?old.appendChild(c):old.insertBefore(c,of)}
   return oi;
 }
+/* the big character of a card; a radical that is only a picture shows the picture */
+function qCharHtml(it){
+  if(it.ch)return esc(it.ch);
+  return it.ref&&typeof hasSym==='function'&&hasSym(it.ref)?symHtml(it.ref):esc((it.meanings&&it.meanings[0])||'?');
+}
 function qRenderAsk(Q,root){
   if(!Q.id)Q.id=++QID;
+  const wk=!!Q.cfg.wk;if(wk)Q.wkBan=wkBanner();
   const q=Q.cur,it=q.it,res=Q.phase==='result',last=Q.last;
   const label=q.k==='meaning'?'Meaning':'Reading';
   const hint=q.k==='reading'&&it.on?` <span class="faint">on'yomi or kun'yomi</span>`:'';
   const val=res?last.shown:(Q.draft||'');
-  const html=`<div class="qwrap qask${res?' qres':''}"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="Stop here. Everything you answered is already saved.">Stop</button>${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
-    <div class="qmeta"><span class="muted">${esc(Q.cfg.label)}</span>${(it.sec||Q.cfg.badge)?`<span class="tag ${it.sec?(it.secCls||'name'):(Q.cfg.badgeClass||'name')}">${esc(it.sec||Q.cfg.badge||'')}</span>`:''}</div>
-    <div class="qcard t-${it.t}"><div class="qchar" style="--n:${Math.max(1,[...String(it.ch)].length)}">${esc(it.ch)}</div></div>
+  const html=`<div class="qwrap qask${res?' qres':''}"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="${esc(Q.cfg.stopTip||'Stop here. Everything you answered is already saved.')}">Stop</button>${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
+    <div class="qmeta"><span class="muted">${esc(Q.cfg.label)}</span>${(it.sec||Q.cfg.badge||Q.cfg.badgeFn)?`<span class="tag ${it.sec?(it.secCls||'name'):(Q.cfg.badgeClass||'name')}">${esc(it.sec||(Q.cfg.badgeFn?Q.cfg.badgeFn(Q):Q.cfg.badge)||'')}</span>`:''}</div>
+    <div class="qcard t-${it.t}"><div class="qchar" style="--n:${Math.max(1,[...String(it.ch||'')].length)}">${qCharHtml(it)}</div></div>
     <div class="qprompt">${TYN[it.t]} <b>${label}</b>${hint}</div>
-    <form class="qform" id="qform" autocomplete="off"><input id="qa" type="text" inputmode="text" enterkeyhint="${res?'next':'go'}" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.k==='reading'?'ここに答え':'Your response'}" aria-label="${label} answer" class="${res?(last.r?'ok':'no'):''}" value="${esc(val)}"><button type="submit" aria-label="${res?'Continue':'Submit'}" title="${res?'Continue (Enter)':'Submit (Enter)'}">→</button></form>${res?qFbHtml(Q):''}</div>`;
+    <form class="qform" id="qform" autocomplete="off"><input id="qa" type="text" inputmode="text" enterkeyhint="${res?'next':'go'}" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.k==='reading'?'ここに答え':'Your response'}" aria-label="${label} answer" class="${res?(last.r?'ok':'no'):''}" value="${esc(val)}"><button type="submit" aria-label="${res?'Continue':'Submit'}" title="${res?'Continue (Enter)':'Submit (Enter)'}">→</button></form>${res?qFbHtml(Q):(Q.note?`<div class="qnote" role="status">${esc(Q.note)}</div>`:'')}${Q.wkBan?`<div class="qwarn" role="alert">${esc(Q.wkBan)}</div>`:''}</div>`;
   const old=root.querySelector('.qwrap.qask'),has=old&&old.querySelector('#qform');
   let inp;
   if(has){inp=qPatch(old,html,Q);if(document.activeElement!==inp)inp.focus({preventScroll:true})}
@@ -5106,19 +5152,24 @@ function qRenderAsk(Q,root){
 function gotRight(Q,it,st){
   st.got++;Q.correct++;Q.done++;
   const k=Q.cur&&Q.cur.k;if(k)(st.ok||(st.ok=[])).includes(k)||st.ok.push(k);
-  if(st.got>=st.need){Q.cfg.onItem(it,st.slips>0);gQuizDone(it);Q.finished.push({it,mistake:st.slips>0})}
+  if(st.got>=st.need){Q.cfg.onItem(it,st.slips>0,st);gQuizDone(it);Q.finished.push({it,mistake:st.slips>0})}
 }
 function answerQ(){
   const Q=S.quiz,q=Q.cur,it=q.it,val=$('#qa').value;
   if(!val.trim())return;
-  const fn=q.k==='meaning'?(p=>checkMeaning(p,qMeanings(it))):(p=>checkReading(p,it.accept||it.readings));
+  const wk=!!Q.cfg.wk;
+  /* an answer WaniKani would only shake the box for (Japanese in a meaning, kana of the other kind) is not counted at all */
+  if(wk){const n=wkPre(q,it,val);if(n){Q.note=n;wkNote();return}}
+  Q.note=null;
+  const fn=q.k==='meaning'?(p=>wk?wkCheckMeaning(it,p):checkMeaning(p,qMeanings(it))):(p=>checkReading(p,it.accept||it.readings));
   const m=checkMulti(val,fn),r=m.r;
   const st=Q.stat.get(it.key);
   Q.last={r,shown:q.k==='reading'?toKana(val,true):val,parts:m.parts};Q.phase='result';Q.t0=Date.now();Q.draft='';
   Q.open={ans:false,hook:false,ex:false};Q.tab=q.k;
   if(r)gotRight(Q,it,st);
   else{
-    st.slips++;Q.wrong++;Q.queue.splice(Math.min(Q.queue.length,2+Math.floor(Math.random()*3)),0,q);
+    st.slips++;Q.wrong++;{const kk=q.k==='meaning'?'mw':'rw';st[kk]=(st[kk]|0)+1}
+    Q.queue.splice(Math.min(Q.queue.length,2+Math.floor(Math.random()*3)),0,q);
   }
   Q.ver=(Q.ver|0)+1;
   renderQuiz();
@@ -5127,7 +5178,7 @@ function answerQ(){
 function undoAnswer(){
   const Q=S.quiz;if(!Q||Q.phase!=='result'||Q.last.r)return false;
   const q=Q.cur,st=Q.stat.get(q.it.key);
-  st.slips--;Q.wrong--;
+  st.slips--;Q.wrong--;{const kk=q.k==='meaning'?'mw':'rw';st[kk]=Math.max(0,(st[kk]|0)-1)}
   const i=Q.queue.indexOf(q);if(i>=0)Q.queue.splice(i,1);
   Q.draft=Q.last.shown;Q.phase='ask';Q.last=null;Q.open=null;Q.tab=null;Q.ver=(Q.ver|0)+1;
   renderQuiz();
@@ -5136,7 +5187,7 @@ function undoAnswer(){
 /* "My answer was right": store what was typed (the parts that were not accepted) as accepted meanings and undo the miss */
 function overrideAsRight(){
   const Q=S.quiz;if(!Q||Q.phase!=='result'||Q.last.r)return;
-  const q=Q.cur,it=q.it;if(q.k!=='meaning')return;
+  const q=Q.cur,it=q.it;if(q.k!=='meaning'||Q.cfg.wk)return;
   const bad=(Q.last.parts?Q.last.parts.filter(x=>!x.r).map(x=>x.p):[Q.last.shown.trim()]).filter(Boolean);
   let added=false;for(const b of bad)if(addSynonym(it.mk||it.key,b))added=true;
   if(!added)return;
@@ -5147,7 +5198,7 @@ function overrideAsRight(){
 function nextQ(){
   const Q=S.quiz;
   if(!Q.queue.length){Q.ended=true;renderQuiz();syncSoon(true);return}
-  Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;Q.draft='';Q.open=null;Q.tab=null;Q.ver=(Q.ver|0)+1;renderQuiz();
+  Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;Q.draft='';Q.note=null;Q.open=null;Q.tab=null;Q.ver=(Q.ver|0)+1;renderQuiz();
 }
 /* the Answer, Memory hook and Examples buttons under the answer box: one panel is open at a time */
 function qPanel(p){
@@ -5182,6 +5233,7 @@ document.addEventListener('input',e=>{
   const t=e.target,Q=S.quiz;if(!Q||!t||t.id!=='qa')return;
   if(Q.phase==='result'){if(Q.last&&t.value!==Q.last.shown)t.value=Q.last.shown;return}
   if(Q.cur&&Q.cur.k==='reading'){const v=toKana(t.value,false);if(v!==t.value)t.value=v}
+  if(Q.note){Q.note=null;const n=document.querySelector('#quiz .qnote');if(n)n.remove()}
 });
 document.addEventListener('beforeinput',e=>{
   const t=e.target,Q=S.quiz;if(!Q||!t||t.id!=='qa'||Q.phase!=='result')return;
@@ -5202,6 +5254,391 @@ document.addEventListener('mousedown',e=>{
   if(S.quiz&&e.target&&e.target.closest&&e.target.closest('#quiz .qfb button,#quiz .qform button'))e.preventDefault();
 });
 /* ==/FEAT:p16== */
+/* ==FEAT:p18== */
+/* WK Reviews: do your WaniKani reviews on KanjiPlus and send every finished item to WaniKani.
+   - Before anything else the tab checks whether it can work for you: connected, the token belongs to your account, not on vacation mode,
+     the token is allowed to send reviews, and there is something to review. A problem is shown in words, with what to do about it.
+   - WaniKani only needs to know how many wrong answers each item had, so that is all that is sent, and only once both parts of an item are right.
+   - A finished item is written to a queue in this browser first, then sent. If the connection fails the queue is kept and sent later. */
+const WK_PROBE={review:{subject_id:-1,incorrect_meaning_answers:0,incorrect_reading_answers:0}};
+const WK_BATCHES=[10,25,50,0];
+const wkTok2=()=>((LS.get('wtoken')||{}).t||'').trim();
+const wkWriteTok=()=>wkTok2()||S.token.trim();
+const wkConnected=()=>!!(S.D&&S.source==='import'&&S.token.trim());
+S.wk={chk:null,chkP:null,starting:false,q:null,qUser:null,sending:false,okFor:'',fail:'',sess:null,timer:0,tries:0,err:'',rawIdx:null,rawFor:null,ct:0};
+const wkSig=()=>S.user+'|'+wkWriteTok();
+
+/* ---- the queue of finished items, kept in this browser per WaniKani account ---- */
+function wkQ(){const w=S.wk;if(!w.q||w.qUser!==S.user){w.q=LS.get(ukey('wkq'))||[];w.qUser=S.user}return w.q}
+function wkSaveQ(){const q=wkQ();if(q.length)LS.set(ukey('wkq'),q);else LS.del(ukey('wkq'))}
+
+/* ---- is it possible for this person? ---- */
+/* a request that can never create anything (a subject that does not exist): a token that may not send reviews is refused with 401 or 403,
+   one that may is answered with 400, 404 or 422 because the request itself is wrong */
+async function wkProbe(tok){
+  for(let i=0;i<2;i++){
+    let r;
+    try{r=await fetch(WK_BASE+'reviews',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify(WK_PROBE)})}
+    catch(e){if(i===0){await sleep(window.__wkRetryMs||1500);continue}return{ok:false,why:'blocked'}}
+    const c=r.status;
+    if(c===401||c===403)return{ok:false,why:'ro'};
+    if(c===429){if(i===0){await sleep(window.__wkRlMs||15000);continue}return{ok:null,why:'rate'}}
+    if(c>=500)return{ok:null,why:'server'};
+    return{ok:true,why:''};
+  }
+  return{ok:null,why:'rate'};
+}
+function wkCheck(){
+  const w=S.wk;if(w.chkP)return w.chkP;
+  w.err='';
+  w.chkP=wkCheckRun().catch(e=>{w.chk={at:Date.now(),conn:true,err:e.message||'Could not check.'}}).then(()=>{w.chkP=null;wkPaint();
+    const c=w.chk;if(c&&c.acct&&!c.vac&&c.write!==false&&wkQ().length)wkFlush()});
+  wkPaint();
+  return w.chkP;
+}
+async function wkCheckRun(){
+  const out={at:Date.now(),conn:wkConnected(),using:wkTok2()?'review':'main',due:null,missing:0,locked:0};
+  try{await wkCheckBody(out)}finally{S.wk.chk=out}
+}
+async function wkCheckBody(out){
+  const w=S.wk;
+  if(!out.conn)return;
+  const tok=wkWriteTok();
+  let u;
+  try{u=(await wkGet(WK_BASE+'user',tok)).data}
+  catch(e){if(e.code==='auth'){out.badToken=true;return}throw e}
+  out.name=u.username;out.level=u.level;
+  out.acct=u.username===S.D.user.name;
+  out.vac=u.current_vacation_started_at?tsOf(u.current_vacation_started_at):null;
+  out.maxLv=(u.subscription&&u.subscription.max_level_granted)||60;
+  out.free=!(u.subscription&&u.subscription.active);
+  if(!out.acct||out.vac)return;
+  const pr=await wkProbe(tok);
+  out.write=pr.ok;out.why=pr.why;
+  if(pr.ok===false)return;
+  w.okFor=wkSig();
+  const due=[];
+  for await(const a of wkPages('assignments?immediately_available_for_review=true',tok)){
+    const d=a.data;if(d.hidden||d.hidden_at)continue;
+    const it=S.D.by.get(d.subject_id);
+    if(!it){out.missing++;continue}
+    if(it.lv>out.maxLv){out.locked++;continue}
+    due.push({aid:a.id,sid:d.subject_id});
+  }
+  out.due=due;
+}
+function wkNextText(){
+  const t=nowS();let n=null;
+  for(const it of S.D.items)if(it.next&&it.next>t&&(n==null||it.next<n))n=it.next;
+  return n?'Next review in '+inText(n)+'.':'';
+}
+/* can a session start, and if not, why not (in words) */
+function wkState(){
+  const w=S.wk,c=w.chk;
+  if(!wkConnected())return{ok:false,text:'Connect WaniKani first'};
+  if(w.chkP||!c)return{ok:false,text:'Checking…'};
+  if(c.err)return{ok:false,text:'Could not check'};
+  if(c.badToken)return{ok:false,text:'The token was refused'};
+  if(!c.acct)return{ok:false,text:'The token is for another account'};
+  if(c.vac)return{ok:false,text:'Vacation mode is on'};
+  if(c.write===false)return{ok:false,text:'This token cannot send reviews'};
+  if(!c.due||!c.due.length)return{ok:false,text:'Nothing to review right now'};
+  return{ok:true,n:c.due.length};
+}
+
+/* ---- the tab ---- */
+function viewWkReviews(){
+  const w=S.wk;
+  if(wkConnected()&&!w.chkP&&(!w.chk||Date.now()-w.chk.at>120000))setTimeout(()=>{if(S.route==='wk-reviews'&&!S.quiz)wkCheck()},0);
+  return`<div class="sectionhead"><h2>WK Reviews</h2><span class="muted">Do your WaniKani reviews here</span></div><div id="wkpanel">${wkPanelHtml()}</div>`;
+}
+function wkConnectHtml(){
+  return`<section class="card"><header><h3>Connect WaniKani first</h3></header>
+    <p>Reviews here are your real WaniKani reviews: the items that are due on WaniKani, and every one you finish is sent back to WaniKani. For that KanjiPlus needs your token, which you add in <a href="#settings">Settings</a>${S.source==='sample'?' (you are looking at demo data now)':''}.</p>
+    <p class="hint">Your normal token only reads, which is the safe way to connect. Sending reviews needs a second token that is allowed to, and this page explains it once you are connected.</p></section>`;
+}
+function wkRow(k,t,d){
+  const ic=k==='ok'?'✓':k==='no'?'✗':k==='busy'?'…':'•',al=k==='ok'?'Passed':k==='no'?'Problem':k==='busy'?'Checking':'Note';
+  return`<li class="wkrow ${k}"><span class="wki" role="img" aria-label="${al}">${ic}</span><div><b class="wkrt">${t}</b>${d?`<span class="muted">${d}</span>`:''}</div></li>`;
+}
+function wkRows(){
+  const w=S.wk,c=w.chk,R=[];
+  R.push(wkRow('ok','Connected to WaniKani',`As <b>${esc(S.D.user.name)}</b>, level ${S.D.user.level}.`));
+  if(!c){R.push(wkRow('busy','Checking what your token can do',''));return R}
+  if(c.err)R.push(wkRow('no','Could not check',esc(c.err)+' Press Check again to retry.'));
+  else if(c.badToken)R.push(wkRow('no','Token accepted by WaniKani','WaniKani did not accept the token used for reviews. Check that it was copied completely, or remove it and try again.'));
+  else{
+    R.push(wkRow(c.acct?'ok':'no','Token belongs to your account',c.acct?(c.using==='review'?'The review token is yours.':''):`This token is for “${esc(c.name)}”, but KanjiPlus is showing “${esc(S.D.user.name)}”. Use a token from the same WaniKani account.`));
+    if(c.acct){
+      R.push(wkRow(c.vac?'no':'ok','Not on vacation mode',c.vac?`Vacation mode has been on since ${esc(new Date(c.vac*1000).toLocaleDateString())}. End it on WaniKani first. Reviews are paused while it is on, and KanjiPlus will not send any.`:''));
+      if(!c.vac){
+        const wr=c.write===true?['ok','Token can send reviews',c.using==='review'?'The review token you saved is allowed to.':'Your normal token is allowed to.']
+          :c.write===false?['no','Token cannot send reviews',c.why==='blocked'?'Your browser did not let this page send the request to WaniKani, so reviews cannot be sent from this browser.':'This token can only read, which is the safe default. To send reviews you need a token with reviews:create ticked. The steps are below.']
+          :['mid','Could not tell if the token can send reviews',(c.why==='rate'?'WaniKani asked us to slow down.':'WaniKani had a problem.')+' It will show with the first review that is sent.'];
+        R.push(wkRow(...wr));
+        if(c.write!==false){
+          const n=c.due?c.due.length:0;
+          R.push(n?wkRow('ok',`${n} review${n===1?'':'s'} waiting`,c.free?`Your WaniKani account is free, so only levels up to ${c.maxLv} are included.`:''):wkRow('mid','No reviews waiting',esc(wkNextText())));
+          if(c.missing)R.push(wkRow('mid',`${c.missing} new item${c.missing===1?' is':'s are'} not in KanjiPlus yet`,'Press Refresh at the top of the page to load them. They are left out for now.'));
+          if(c.locked)R.push(wkRow('mid',`${c.locked} item${c.locked===1?'':'s'} above your free-account limit`,'WaniKani only lets a free account use levels up to '+c.maxLv+', so they are left out.'));
+        }
+      }
+    }
+  }
+  const q=wkQ().length;
+  if(q)R.push(wkRow(w.fail==='denied'?'no':'mid',`${q} finished review${q===1?'':'s'} waiting to be sent`,w.fail==='denied'?'WaniKani refused them. They are kept here and sent once a token that is allowed to is saved.':'They are kept in this browser and sent as soon as WaniKani can be reached. <button type="button" class="linkbtn" data-act="wkSend">Send now</button>'));
+  return R;
+}
+function wkPanelHtml(){
+  if(!wkConnected())return wkConnectHtml();
+  const w=S.wk,c=w.chk,st=wkState(),batch=S.cfg.wkBatch===undefined?25:(+S.cfg.wkBatch||0);
+  const n=st.ok?st.n:0,take=batch?Math.min(batch,n):n;
+  const sub=w.starting?'Getting your reviews ready…':st.ok?(take<n?`${take} of ${n} now`:`${n} to do`):st.text;
+  const needTok=c&&(c.write===false||c.badToken);
+  const has2=!!wkTok2();
+  const tokCard=`<details class="card wktok"${needTok?' open':''}><summary><h3>${has2?'Review token (saved)':'A token that can send reviews'}</h3></summary>
+    <p>WaniKani lets you decide what each token may do. The token you connected with only reads, which is the safe choice, and it cannot send reviews. ${needTok?'To do reviews here, make a second token:':'If you want to do reviews here, make a second token:'}</p>
+    <ol class="steps"><li>Open <a href="https://www.wanikani.com/settings/personal_access_tokens" target="_blank" rel="noopener">WaniKani, Settings, API Tokens</a> and make a new token.</li>
+      <li>Tick <b>reviews:create</b>, and leave the other boxes as they are.</li>
+      <li>Copy it, paste it below and press Save and check.</li></ol>
+    <div class="tools"><input class="field" id="wtokIn" type="password" autocomplete="off" placeholder="Token that can send reviews" aria-label="Review token" style="flex:1 1 260px"><button class="btn primary" data-act="wkSaveTok">Save and check</button>${has2?'<button class="btn" data-act="wkForgetTok">Remove it</button>':''}</div>
+    <p class="hint">It stays in this browser, is used only to read your due reviews and to send the ones you finish, and goes only to wanikani.com. Your normal token stays as it is.</p></details>`;
+  return`<section class="card wkchk"><header><h3>Can I do my reviews here?</h3><span class="sub">${w.chkP?'Checking…':'Checks run on WaniKani, right now'}</span><button class="btn sm" data-act="wkCheck"${w.chkP?' disabled':''}>Check again</button></header>
+    <ul class="wkrows">${wkRows().join('')}</ul></section>
+  ${needTok?tokCard:''}
+  <div class="bigs"><button class="big blue" data-act="wkStart"${st.ok&&!w.starting?'':' disabled'}><span><span class="bl">WaniKani reviews</span><br><span class="bt">${esc(sub)}</span></span><span class="bn">${n}</span></button></div>
+  ${w.err?`<p class="hint bad" role="alert" style="margin:-4px 2px 0">${esc(w.err)}</p>`:''}
+  <section class="card"><header><h3>Items per session</h3><span class="sub">The rest stay due on WaniKani</span></header>
+    <div class="seg" role="group" aria-label="Items per session">${WK_BATCHES.map(b=>`<button data-act="wkBatch" data-n="${b}" aria-pressed="${b===batch}">${b?b+' items':'Everything'}</button>`).join('')}</div></section>
+  ${needTok?'':tokCard}
+  <section class="card"><header><h3>How this works</h3></header><ul class="wkhow">
+    <li><b>These count on WaniKani.</b> Each item you finish is sent to WaniKani straight away, so your levels, stages and next review times there move just as if you had answered on WaniKani.</li>
+    <li><b>What WaniKani is told.</b> Only how many wrong answers each item had, never what you typed. An item is sent once both its meaning and its reading are right.</li>
+    <li><b>Stopping halfway.</b> Finished items are already sent. An item you only half answered is not sent, and comes back next time.</li>
+    <li><b>Answers.</b> KanjiPlus marks your answers with WaniKani's accepted answers, your own WaniKani synonyms and the same kind of small-typo leniency. In rare cases it may judge differently from WaniKani.</li>
+    <li><b>Not here yet.</b> Lessons are still done on WaniKani. Reviews you do here do not touch your Extra Kanji, Vocab or Writing progress.</li></ul></section>`;
+}
+function wkPaint(){
+  const p=$('#wkpanel');
+  if(p&&S.route==='wk-reviews'&&!S.quiz&&!(document.activeElement&&document.activeElement.id==='wtokIn')){
+    const open=p.querySelector('.wktok')&&p.querySelector('.wktok').open;
+    p.innerHTML=wkPanelHtml();
+    const d=p.querySelector('.wktok');if(d&&open)d.open=true;
+  }
+  wkPaintStatus();
+}
+/* the small status inside the quiz (and its end screen) */
+function wkBadge(){const q=wkQ().length,w=S.wk;return w.fail==='denied'?'Not sent':q?q+' waiting':((w.sess&&w.sess.sent)|0)+' sent'}
+function wkBanner(){
+  const w=S.wk;
+  if(w.fail==='denied')return'WaniKani did not accept this token for reviews. What you finish is kept here and sent once a token that is allowed to is saved. You can stop now.';
+  if(w.fail==='acct')return'This token belongs to another WaniKani account, so nothing is sent. What you finish is kept here.';
+  if(w.fail==='net'&&wkQ().length)return'WaniKani cannot be reached right now. What you finish is kept and sent when it works.';
+  return'';
+}
+function wkPaintStatus(){
+  const Q=S.quiz;
+  if(!Q||!Q.cfg||!Q.cfg.wk)return;
+  const t=document.querySelector('#quiz .qmeta .tag');if(t)t.textContent=wkBadge();
+  const h=wkBanner();
+  if(Q.ended||Q.wkBan!==h){Q.wkBan=h;renderQuiz()}
+}
+
+/* ---- starting a session ---- */
+async function wkExtra(pick,tok){
+  const subj=new Map(),mats=new Map(),ids=pick.map(p=>p.sid);
+  for(let i=0;i<ids.length;i+=100){
+    const ch=ids.slice(i,i+100).join(',');
+    for await(const s of wkPages('subjects?ids='+ch,tok))subj.set(s.id,s.data);
+    for await(const m of wkPages('study_materials?subject_ids='+ch,tok))mats.set(m.data.subject_id,m.data);
+  }
+  return{subj,mats};
+}
+function wkItem(p,sd,mat){
+  const it=S.D.by.get(p.sid),aux=(sd&&sd.auxiliary_meanings)||[];
+  const wl=aux.filter(a=>a.type==='whitelist').map(a=>a.meaning),bl=aux.filter(a=>a.type==='blacklist').map(a=>a.meaning);
+  const syn=((mat&&mat.meaning_synonyms)||[]).filter(Boolean),base=it.nm.slice();
+  const meanings=[...new Set(base.concat(wl,syn))];
+  return{key:'w'+it.id,t:it.t,ch:it.ch,meanings,readings:it.t==='r'?[]:it.rd,ref:it,
+    wk:{aid:p.aid,sid:p.sid,bl,wl,syn,base,rdAll:(sd&&sd.readings)||[]}};
+}
+async function wkStart(){
+  const w=S.wk;if(w.starting||S.quiz)return;
+  w.starting=true;w.err='';
+  if(S.route!=='wk-reviews'){try{go('wk-reviews')}catch(e){}}
+  wkPaint();
+  try{
+    if(!w.chk||Date.now()-w.chk.at>90000||w.chk.err)await wkCheck();
+    const st=wkState();
+    if(!st.ok){w.err=st.text+'.';return}
+    const c=w.chk,tok=wkWriteTok();
+    const batch=S.cfg.wkBatch===undefined?25:(+S.cfg.wkBatch||0);
+    const pick=shuffle(c.due.filter(p=>S.D.by.get(p.sid))).slice(0,batch||c.due.length);
+    const{subj,mats}=await wkExtra(pick,tok);
+    const items=pick.map(p=>wkItem(p,subj.get(p.sid),mats.get(p.sid)));
+    w.sess={id:Date.now(),sent:0,up:0,down:0,same:0,guru:0,skip:0,total:items.length};
+    w.fail=w.fail==='denied'||w.fail==='acct'?w.fail:'';
+    startQuiz({items,wk:true,label:'WaniKani reviews',title:'WaniKani reviews',badgeFn:wkBadge,badgeClass:'name',
+      stopTip:'Stop here. Items you finished are already on their way to WaniKani.',
+      onItem:wkOnItem,endExtra:wkEndHtml,
+      next:()=>{const left=((w.chk&&w.chk.due)||[]).length;return left>0&&w.fail!=='denied'?{label:`More reviews (${left} left)`,fn:()=>wkStart()}:null}});
+  }catch(e){
+    w.err=e.code==='net'?'WaniKani could not be reached. Check your connection and try again.':(e.message||'Could not start.');
+  }finally{w.starting=false;if(!S.quiz)wkPaint()}
+}
+
+/* ---- marking, the WaniKani way ---- */
+/* answers that WaniKani shakes the box for instead of counting them wrong */
+function wkPre(q,it,val){
+  if(q.k==='meaning'){
+    if(/[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/.test(val))return'Type the meaning in English, not in Japanese.';
+    return null;
+  }
+  const kana=toKana(val,true);
+  if(/[A-Za-z]/.test(kana))return'Type the reading in kana. Letters turn into kana as you type.';
+  if(/[\u3400-\u9fff]/.test(kana))return'Type the reading in kana, not in kanji.';
+  const n=kata2hira(kana).replace(/[\s~〜～-]/g,'');
+  if(it.wk&&n&&!readingSet(it.readings).has(n)){
+    const all=it.wk.rdAll||[],other=all.find(x=>x.accepted_answer===false&&readingSet([x.reading]).has(n)),want=all.find(x=>x.accepted_answer);
+    if(other&&other.type){
+      const nm=t=>t==='onyomi'?"on'yomi":t==='kunyomi'?"kun'yomi":t==='nanori'?'nanori':'other';
+      return want&&want.type&&want.type!==other.type?`That is a ${nm(other.type)} reading. WaniKani is asking for the ${nm(want.type)} reading here.`:`That reading is not one WaniKani asks for here.`;
+    }
+  }
+  return null;
+}
+function wkCheckMeaning(it,p){
+  const n=normM(p);if(!n)return 0;
+  if(it.wk.bl.some(b=>normM(b)===n))return 0;
+  return checkMeaning(p,it.meanings);
+}
+function wkNote(){
+  renderQuiz();
+  const i=$('#qa');if(i){i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake')}
+}
+
+/* ---- sending ---- */
+function wkOnItem(it,slipped,st){
+  const q=wkQ();
+  q.push({aid:it.wk.aid,sid:it.wk.sid,m:st.mw|0,r:st.rw|0,at:Date.now(),ss:S.wk.sess&&S.wk.sess.id});
+  wkSaveQ();wkPaintStatus();
+  setTimeout(wkFlush,0);
+}
+async function wkVerify(){
+  const w=S.wk;
+  if(w.okFor===wkSig())return true;
+  try{
+    const u=(await wkGet(WK_BASE+'user',wkWriteTok())).data;
+    if(u.username!==S.user){w.fail='acct';return false}
+    w.okFor=wkSig();if(w.fail==='acct')w.fail='';return true;
+  }catch(e){
+    if(e.code==='auth'){w.fail='denied';return false}
+    w.fail='net';wkSchedule();return false;
+  }
+}
+function wkSchedule(){
+  const w=S.wk;clearTimeout(w.timer);
+  const n=Math.min(6,w.tries++);
+  w.timer=setTimeout(wkFlush,Math.min(120000,(window.__wkRetryMs||5000)*Math.pow(2,n)));
+}
+async function wkFlush(){
+  const w=S.wk,q=wkQ();
+  if(w.sending||!q.length||!wkConnected())return;
+  w.sending=true;
+  try{
+    if(!(await wkVerify()))return;
+    while(q.length){
+      const r=await wkSend(q[0]);
+      if(r==='ok'||r==='drop'){q.shift();wkSaveQ();w.tries=0;if(w.fail==='net'||w.fail==='denied')w.fail='';wkPaintStatus();continue}
+      if(r==='again')continue;
+      if(r==='denied'){w.fail='denied';if(w.chk)w.chk.write=false;break}
+      w.fail='net';wkSchedule();break;
+    }
+  }finally{
+    w.sending=false;wkPaintStatus();
+    if(!q.length)wkCommit();
+    if(S.route==='wk-reviews')wkPaint();
+  }
+}
+async function wkSend(e){
+  const w=S.wk,body={review:{assignment_id:e.aid,incorrect_meaning_answers:e.m|0,incorrect_reading_answers:e.r|0}};
+  if(Date.now()-e.at>300000)body.review.created_at=new Date(e.at).toISOString();
+  let r;
+  try{r=await fetch(WK_BASE+'reviews',{method:'POST',headers:{Authorization:'Bearer '+wkWriteTok(),'Content-Type':'application/json'},body:JSON.stringify(body)})}
+  catch(x){return'net'}
+  const c=r.status;
+  if(c>=200&&c<300){let j=null;try{j=await r.json()}catch(x){}wkOk(e,j);return'ok'}
+  if(c===401||c===403)return'denied';
+  if(c===429){e.tries=(e.tries|0)+1;if(e.tries>6)return'net';await sleep(window.__wkRlMs||15000);return'again'}
+  if(c===400||c===404||c===422){if(w.sess&&e.ss===w.sess.id)w.sess.skip++;w.lastSkip=c;wkGone(e);return'drop'}
+  return'net';
+}
+function wkGone(e){const w=S.wk;if(w.chk&&w.chk.due)w.chk.due=w.chk.due.filter(d=>d.sid!==e.sid)}
+function wkRawOf(id){
+  const w=S.wk;if(!S.raw||!S.raw.items)return null;
+  if(!w.rawIdx||w.rawFor!==S.raw){w.rawIdx=new Map(S.raw.items.map(a=>[a[0],a]));w.rawFor=S.raw}
+  return w.rawIdx.get(id)||null;
+}
+/* what WaniKani answered goes into the items on screen, so the Dashboard and the lists show it without a refresh */
+function wkOk(e,j){
+  const w=S.wk,s=w.sess;
+  wkGone(e);
+  const d=j&&j.data,ru=j&&j.resources_updated,a=ru&&ru.assignment&&ru.assignment.data,st=ru&&ru.review_statistic&&ru.review_statistic.data;
+  if(s&&e.ss===s.id){
+    s.sent++;
+    if(d&&typeof d.starting_srs_stage==='number'&&typeof d.ending_srs_stage==='number'){
+      const f=d.starting_srs_stage,t=d.ending_srs_stage;
+      t>f?s.up++:t<f?s.down++:s.same++;
+      if(t>=5&&f<5)s.guru++;
+    }
+  }
+  const it=S.D&&S.D.by.get(e.sid),raw=wkRawOf(e.sid);
+  if(it&&a){
+    it.srs=a.srs_stage;it.next=tsOf(a.available_at);it.passed=tsOf(a.passed_at);it.burned=tsOf(a.burned_at);if(a.started_at)it.start=tsOf(a.started_at);
+    if(raw){raw[6]=it.srs;raw[13]=it.next;raw[15]=it.passed;raw[16]=it.burned;if(a.started_at)raw[14]=it.start}
+  }
+  if(it&&st){
+    it.mc=st.meaning_correct;it.mi=st.meaning_incorrect;it.rc=st.reading_correct;it.ri=st.reading_incorrect;it.mcs=st.meaning_current_streak;it.rcs=st.reading_current_streak;
+    if(raw){raw[7]=it.mc;raw[8]=it.mi;raw[9]=it.rc;raw[10]=it.ri;raw[11]=it.mcs;raw[12]=it.rcs}
+  }
+}
+function wkCommit(){
+  const w=S.wk;clearTimeout(w.ct);
+  w.ct=setTimeout(()=>{
+    if(!S.D)return;
+    derive(S.D);
+    if(S.raw&&S.source==='import')LS.set(ukey('snap'),S.raw);
+    if(!S.quiz)softRender();
+  },1200);
+}
+function wkEndHtml(Q){
+  const w=S.wk,s=w.sess||{},q=wkQ().length;
+  const f=[`<div class="fact"><b>${s.sent|0}</b><span>sent to WaniKani</span></div>`];
+  if(s.up||s.down)f.push(`<div class="fact"><b>${s.up|0} up · ${s.down|0} down</b><span>SRS stages</span></div>`);
+  if(s.guru)f.push(`<div class="fact"><b>${s.guru}</b><span>reached Guru</span></div>`);
+  if(q)f.push(`<div class="fact"><b>${q}</b><span>waiting to be sent</span></div>`);
+  if(s.skip)f.push(`<div class="fact"><b>${s.skip}</b><span>already done on WaniKani</span></div>`);
+  const note=w.fail==='denied'?`<p class="hint bad">WaniKani did not accept this token for reviews, so nothing more was sent. What you finished is kept here and is sent once a token that is allowed to is saved on the WK Reviews page.</p>`
+    :w.fail==='acct'?`<p class="hint bad">The token belongs to another WaniKani account, so nothing was sent. What you finished is kept here.</p>`
+    :q?`<p class="hint">${q} finished review${q===1?' is':'s are'} kept in this browser and will be sent as soon as WaniKani can be reached. <button type="button" class="linkbtn" data-act="wkSend">Send now</button></p>`
+    :s.sent?`<p class="hint">Everything is on WaniKani.</p>`:'';
+  return`<section class="card"><header><h3>On WaniKani</h3></header><div class="facts">${f.join('')}</div>${note}</section>`;
+}
+addEventListener('online',()=>{if(wkQ().length)wkFlush()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wkQ().length)wkFlush()});
+setTimeout(()=>{if(wkConnected()&&wkQ().length)wkFlush()},window.__wkBootMs||3000);
+function wkRecheck(){
+  const w=S.wk,p=w.chkP;
+  (p?p.catch(()=>{}):Promise.resolve()).then(()=>{w.chk=null;w.okFor='';w.fail='';wkCheck()});
+}
+function wkSaveTok(){
+  const v=($('#wtokIn')&&$('#wtokIn').value||'').trim();
+  if(!v){toast('Paste the token first.');return}
+  if(v===S.token.trim()){toast('That is the token you connected with. Make a new one with reviews:create ticked.');return}
+  LS.set('wtoken',{t:v});wkRecheck();
+}
+function wkForgetTok(){LS.del('wtoken');wkRecheck()}
+/* ==/FEAT:p18== */
 function quitQuiz(){flushAll();S.quiz=null;renderQuiz();render();syncSoon(true)}
 
 /* ---------- accounts: all saved study data is keyed by WaniKani username ---------- */
@@ -7564,7 +8001,7 @@ function render(){
   if(S.loading){app.innerHTML='<section class="card"><p class="muted">Loading…</p></section>';return}
   let html;
   if(NEEDS_DATA.includes(S.route)&&!S.D)html=viewWelcome();
-  else html={dashboard:viewDashboard,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,reading:viewReading,writing:viewWriting,review:viewReview,goals:viewGoals,library:viewLibrary,stats:viewStats,settings:viewSettings,help:viewHelp}[S.route]();
+  else html={dashboard:viewDashboard,'wk-reviews':viewWkReviews,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,reading:viewReading,writing:viewWriting,review:viewReview,goals:viewGoals,library:viewLibrary,stats:viewStats,settings:viewSettings,help:viewHelp}[S.route]();
   app.innerHTML=html;
 }
 function setRoute(h){
@@ -7681,14 +8118,20 @@ document.addEventListener('click',e=>{
     case'qundo':undoAnswer();break;
     case'qpanel':qPanel(d.p);break;
     case'qtab':qTab(d.t);break;
+    case'wkCheck':wkCheck();break;
+    case'wkStart':wkStart();break;
+    case'wkBatch':setCfg('wkBatch',+d.n);break;
+    case'wkSaveTok':wkSaveTok();break;
+    case'wkForgetTok':wkForgetTok();break;
+    case'wkSend':S.wk.fail='';S.wk.tries=0;wkFlush();toast('Sending…');break;
     case'addSynModal':{const inp=$('#synIn');if(addSynonym(d.key,inp.value))refreshPers(d.key);break}
     case'delSyn':{const arr=S.syn[d.key]||[];arr.splice(+d.i,1);S.syn[d.key]=arr;S.synT[d.key]=nowS();persistLater('syn',()=>S.syn);persistLater('synT',()=>S.synT);refreshPers(d.key);break}
     case'quitQuiz':quitQuiz();break;
     case'qnext':{const f=S.quiz&&S.quiz.nextFn;flushAll();S.quiz=null;renderQuiz();syncSoon(true);if(f)f();else render();break}
-    case'connectLive':{const t=($('#tokIn').value||'').trim();if(!t){toast('Paste your token first.');break}S.token=t;LS.set('token',{t});refreshLive(true);break}
+    case'connectLive':{const t=($('#tokIn').value||'').trim();if(!t){toast('Paste your token first.');break}S.token=t;LS.set('token',{t});S.wk.chk=null;S.wk.okFor='';refreshLive(true);break}
     case'refresh':refreshLive(true);break;
     case'syncNow':flushAll();syncNow();break;
-    case'forgetToken':S.token='';LS.del('token');render();toast('Token forgotten. Your saved data is untouched.');break;
+    case'forgetToken':S.token='';LS.del('token');LS.del('wtoken');S.wk.chk=null;S.wk.okFor='';render();toast('Token forgotten. Your saved data is untouched.');break;
     case'useSample':S.D=parseSnapshot(makeSample());S.source='sample';S.importedAt=null;render();break;
     case'exportBackup':{
       flushAll();
