@@ -1331,7 +1331,7 @@ ruby.ljro>rt,.jp ruby.ljro>rt{font-family:var(--sans,system-ui,-apple-system,'Se
 .ljrvtop{margin-top:12px;display:grid;gap:12px}
 .ljrvtop h3{font-size:18px}
 .ljrvtop .facts,.ljrvfacts{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
-.ljrvfacts{margin:10px 0 0;text-align:left}
+.ljrvfacts{margin:10px 0 0;text-align:left;width:100%;max-width:460px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .ljrvsz{display:grid;gap:6px}
 .ljrvcard{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ljrvcard h3{font-size:17px}
@@ -1354,6 +1354,9 @@ summary.ljrvh::-webkit-details-marker{display:none}
 .ljrvs{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:3px;min-width:0}
 .ljrva{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px 10px;border-top:1px solid var(--line)}
 .ljrvr.flat .ljrva{border-top:0;padding-top:0}
+.ljrvr.flat .ljrvh{grid-template-columns:minmax(0,1fr)}
+.ljrvr.flat .ljrvs{align-items:flex-start;text-align:left}
+@media(min-width:700px){.ljrvr.flat .ljrvh{grid-template-columns:minmax(0,1fr) auto}.ljrvr.flat .ljrvs{align-items:flex-end;text-align:right}}
 .ljdeck .seg{display:flex;width:100%}
 .ljdeck .seg button{flex:1 1 auto;white-space:nowrap;padding:6px 5px;font-size:12.5px}
 .ljend .ljvoc{text-align:left}
