@@ -1046,6 +1046,8 @@ button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:
 .qbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .qchip{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;touch-action:manipulation}
 .qchip.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qchip kbd{display:none;font:inherit;font-size:11px;font-weight:700;line-height:1;margin-left:7px;padding:2px 5px;border:1px solid var(--line);border-radius:4px;color:var(--ink2);background:var(--card);vertical-align:1px}
+@media (hover:hover) and (pointer:fine){.qchip kbd{display:inline-block}}
 .qchip.on{border-color:var(--ink2);background:var(--card)}
 .qsynrow{margin-top:8px}
 .qsyn{min-height:40px;text-align:left;white-space:normal;line-height:1.3;touch-action:manipulation}
@@ -2416,7 +2418,9 @@ function viewHelp(){
       <li><b>How many reviews.</b> On the Extra Kanji, Extra Vocab and Reviews pages you choose how many reviews a session has (everything that is due, by default). When a session ends you can choose again how many the next one has, or any number you type.</li>
       <li><b>Wrap up now.</b> In every review the button next to Stop starts no new items. The ones you began are finished, then the session ends and everything else stays due. Lesson quizzes do not have it.</li>
       <li><b>How many next.</b> When a lesson or a WaniKani review session ends, the screen lets you pick how many the next one has (a quick choice or any number), so you are not stuck with the amount you began with. It is the same setting as on the page.</li>
-      <li><b>The answer.</b> Nothing is shown by itself, after a right answer or a wrong one. The Answer button shows the meaning and the reading on two tabs, and the tab of the question you were asked is open first, so you can look at one without the other. Memory hook and Examples open when you tap them too.</li></ul>`),
+      <li><b>The answer.</b> Nothing is shown by itself, after a right answer or a wrong one. The Answer button shows the meaning and the reading on two tabs, and the tab of the question you were asked is open first, so you can look at one without the other. Memory hook and Examples open when you tap them too.</li>
+      <li><b>Keys for the answer.</b> On a computer, press A (or 1) for the Answer, M (or 2) for the Memory hook and E (or 3) for the Examples, and press the same key again to close it. Opening one closes the others. The keys work only once you have answered, so they never get in the way of typing, and not while you are typing in the memory hook box.</li>
+      <li><b>Opening one by itself.</b> In Settings, under Reviews and lessons, you can choose Answer, Memory hook or Examples to open by itself after every answer, right or wrong. It is off by default, and it is kept in the browser you set it in.</li></ul>`),
     T('Saving, backup and syncing','',`<p>${SYNC_URL?'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser. Once you connect a WaniKani account they are also tied to your username, so connecting the same account on another device brings them along. Without an account they stay in this browser only.':'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser only.'}</p>
       <p>Settings has Download backup and Restore from backup, which are the way to move everything to another browser${SYNC_URL?' without syncing':''}. Delete my saved data needs two clicks and wipes everything saved in this browser.</p>`)
   ];
@@ -5526,8 +5530,8 @@ function qFbHtml(Q){
   const typo=!ok&&Q.typoNote?`<div class="qtypo" role="status"><span>Fix typo is switched off. You can turn it on in Settings, under “Reviews and lessons”.</span><button type="button" class="btn sm" data-act="typoOn">Turn on and fix this</button></div>`:'';
   const parts=!ok&&last.parts?`<div class="qparts">${last.parts.map(x=>`<span class="${x.r?'okt':'bad'}">${x.r?'✓':'✗'} ${esc(x.p)}</span>`).join('')}</div>`:'';
   const ex=qAskOf(it),open=Q.open||(Q.open={ans:false,hook:false,ex:false});
-  const chip=(p,t,al)=>`<button type="button" class="qchip${open[p]?' on':''}" data-act="qpanel" data-p="${p}" aria-expanded="${open[p]?'true':'false'}"${al?` aria-label="${al}"`:''}>${t}</button>`;
-  const chips=chip('ans','Answer','Show answer')+chip('hook','Memory hook')+(ex?chip('ex','Examples','Example sentences'):'');
+  const chip=(p,t,al)=>{const k=Q_KEYS[p];return`<button type="button" class="qchip${open[p]?' on':''}" data-act="qpanel" data-p="${p}" aria-expanded="${open[p]?'true':'false'}" aria-keyshortcuts="${k}" aria-label="${al}" title="Press ${k}">${t}<kbd aria-hidden="true">${k}</kbd></button>`};
+  const chips=chip('ans','Answer','Show answer')+chip('hook','Memory hook','Memory hook')+(ex?chip('ex','Examples','Example sentences'):'');
   const bad=q.k==='meaning'&&!ok?(last.parts?last.parts.filter(x=>!x.r).map(x=>x.p):[last.shown.trim()]).filter(Boolean):[];
   const syn=bad.length&&!Q.cfg.wk?`<div class="qsynrow"><button type="button" class="btn sm qsyn" data-act="addSyn">My answer was right: accept “${esc(bad.join(' / '))}”</button></div>`:'';
   const pan=p=>`<div class="qpanel" data-p="${p}"${open[p]?` data-f="1">${qPanelInner(Q,p)}`:' hidden>'}</div>`;
@@ -5698,7 +5702,7 @@ function answerQ(){
   const m=checkMulti(val,fn),r=m.r;
   const st=Q.stat.get(it.key);
   Q.last={r,shown:q.k==='reading'?toKana(val,true):val,parts:m.parts};Q.phase='result';Q.t0=Date.now();Q.draft='';
-  Q.open={ans:false,hook:false,ex:false};Q.tab=q.k;
+  Q.open=qAutoOpen(it);Q.tab=q.k;
   if(r)gotRight(Q,it,st);
   else{
     st.slips++;Q.wrong++;{const kk=q.k==='meaning'?'mw':'rw';st[kk]=(st[kk]|0)+1}
@@ -5707,6 +5711,8 @@ function answerQ(){
   }
   Q.ver=(Q.ver|0)+1;
   renderQuiz();
+  /* an opened panel on a phone: the keyboard closes so it does not cover it (like opening one by hand) */
+  if(Object.values(Q.open).some(Boolean)&&window.matchMedia&&matchMedia('(max-width:600px)').matches){const a=document.activeElement;if(a&&a.id==='qa')a.blur()}
 }
 /* Backspace or Fix typo after a wrong answer: the answer is taken back and the box is open again with what was typed */
 function undoAnswer(){
@@ -5770,7 +5776,30 @@ function nextQ(){
   if(!Q.queue.length){Q.ended=true;renderQuiz();syncSoon(true);return}
   Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;Q.draft='';Q.note=null;Q.typoNote=false;Q.stageNote=null;Q.open=null;Q.tab=null;Q.ver=(Q.ver|0)+1;renderQuiz();
 }
-/* the Answer, Memory hook and Examples buttons under the answer box: one panel is open at a time */
+/* the Answer, Memory hook and Examples buttons under the answer box: one panel is open at a time.
+   Keys: A or 1 (Answer), M or 2 (Memory hook), E or 3 (Examples); pressing the key again closes the panel.
+   Settings can open one of them by itself after every answer (S.cfg.qAuto: 'ans', 'hook' or 'ex'; off by default). */
+const Q_KEYS={ans:'A',hook:'M',ex:'E'};
+function qAutoOpen(it){
+  const o={ans:false,hook:false,ex:false},a=S.cfg.qAuto;
+  if(a&&a in o&&(a!=='ex'||qAskOf(it)))o[a]=true;
+  return o;
+}
+function qPanelKey(e){
+  const Q=S.quiz;if(!Q||Q.phase!=='result'||e.repeat||e.isComposing||e.metaKey||e.ctrlKey||e.altKey)return false;
+  const t=e.target,md=$('#modal');
+  if(md&&!md.hidden)return false;
+  if(t&&t.closest&&t.id!=='qa'&&t.closest('input,textarea,select,[contenteditable]'))return false;
+  let p=null;
+  const dg=/^(Digit|Numpad)([123])$/.exec(e.code||'');
+  if(dg&&!e.shiftKey)p=['ans','hook','ex'][+dg[2]-1];
+  else if(e.key&&e.key.length===1){const k=e.key.toLowerCase();p=k==='a'?'ans':k==='m'?'hook':k==='e'?'ex':null}
+  if(!p)return false;
+  e.preventDefault();
+  if(!$('#quiz .qfb [data-act="qpanel"][data-p="'+p+'"]')){if(p==='ex')toast('No example sentences for this one.');return true}
+  qPanel(p);
+  return true;
+}
 function qPanel(p){
   const Q=S.quiz;if(!Q||Q.phase!=='result')return;
   const fb=$('#quiz .qfb'),pn=fb&&fb.querySelector('.qpanel[data-p="'+p+'"]'),chip=fb&&fb.querySelector('[data-act="qpanel"][data-p="'+p+'"]');
@@ -5814,6 +5843,7 @@ document.addEventListener('beforeinput',e=>{
 document.addEventListener('keydown',e=>{
   const Q=S.quiz;if(!Q||Q.phase!=='result'||e.isComposing||e.metaKey||e.ctrlKey||e.altKey)return;
   const t=e.target;
+  if(qPanelKey(e))return;
   if(e.key==='Backspace'&&t&&t.id==='qa'&&!Q.last.r){if(typoTry()==='hint')e.preventDefault();return}
   if(e.key==='Enter'&&!(t&&t.closest&&t.closest('input,textarea,button,a,select,[contenteditable]'))){
     e.preventDefault();if(Date.now()-(Q.t0||0)>=200)nextQ();
@@ -6266,7 +6296,9 @@ function revSetHtml(){
   const on=!!S.cfg.typoFix;
   return`<section class="card" id="revset"><header><h3>Reviews and lessons</h3><span class="sub">For every quiz on KanjiPlus</span></header>
     <div class="optrow" style="margin-top:0"><span class="muted">Fix typos</span><div class="seg" role="group" aria-label="Fix typos">${[['0','Off'],['1','On']].map(x=>`<button type="button" data-act="typoSet" data-v="${x[0]}" aria-pressed="${(x[0]==='1')===on}">${x[1]}</button>`).join('')}</div></div>
-    <p class="hint" style="max-width:70ch">When it is on, Backspace (or the Fix typo button) after a wrong answer takes the answer back, so a typo does not count against you. It works in every review and lesson quiz, and in WK Reviews it also keeps the slip from being sent to WaniKani. It is off until you turn it on. While it is off, Backspace and the button only point you here.</p></section>`;
+    <p class="hint" style="max-width:70ch">When it is on, Backspace (or the Fix typo button) after a wrong answer takes the answer back, so a typo does not count against you. It works in every review and lesson quiz, and in WK Reviews it also keeps the slip from being sent to WaniKani. It is off until you turn it on. While it is off, Backspace and the button only point you here.</p>
+    <div class="optrow"><span class="muted">Open after each answer</span><div class="seg" role="group" aria-label="Open after each answer">${[['','Nothing'],['ans','Answer'],['hook','Memory hook'],['ex','Examples']].map(x=>`<button type="button" data-act="qAutoSet" data-v="${x[0]}" aria-pressed="${(S.cfg.qAuto||'')===x[0]}">${x[1]}</button>`).join('')}</div></div>
+    <p class="hint" style="max-width:70ch">After you answer, nothing opens by itself: the Answer, Memory hook and Examples buttons are yours to press, or use the keys A, M and E (or 1, 2 and 3), and press the key again to close it. Choose one here and it opens by itself after every answer, right or wrong (Examples only when the item has sentences). It is off until you choose one, and it is kept in this browser only.</p></section>`;
 }
 /* ==/FEAT:p19== */
 function quitQuiz(){flushAll();S.quiz=null;renderQuiz();render();syncSoon(true)}
@@ -9008,6 +9040,7 @@ document.addEventListener('click',e=>{
     case'qundo':typoTry();break;
     case'typoOn':typoTurnOn();break;
     case'typoSet':setCfg('typoFix',d.v==='1');break;
+    case'qAutoSet':setCfg('qAuto',d.v||'');break;
     case'wkToSettings':wkToSettings();break;
     case'qpanel':qPanel(d.p);break;
     case'qtab':qTab(d.t);break;
