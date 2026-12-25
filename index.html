@@ -153,6 +153,15 @@ main{display:flex;flex-direction:column;gap:16px;padding-top:16px}
 .field.wide{width:100%}
 .selbar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:var(--shadow);z-index:5}
 .selbar .btn{background:var(--kan);border-color:var(--kan);color:#fff}
+.selbar .selacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.selbar.zbar{flex-wrap:wrap}
+.zst{display:inline-flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap}
+.selbar .zst{color:var(--bg)}
+.zst select.field{padding:5px 8px;font-size:14px;width:auto}
+.zconf{font-size:14px}
+.zsheet{margin-top:14px}
+.zsheet .hint{margin:0}
+.zsheet .tools{margin-top:8px}
 
 /* facts */
 .facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
@@ -1510,7 +1519,8 @@ const CAT_DEFS=[
   {id:'stuck',label:'Stuck in Apprentice',desc:'Started over three weeks ago and still Apprentice.'},
   {id:'almost',label:'Close to burning',desc:'Enlightened items, soonest review first.'},
   {id:'flawless',label:'Flawless',desc:'Guru or higher with at least 8 correct answers and zero mistakes.'},
-  {id:'survivors',label:'Burned the hard way',desc:'Burned items that took 10 or more mistakes along the way.'}
+  {id:'survivors',label:'Burned the hard way',desc:'Burned items that took 10 or more mistakes along the way.'},
+  {id:'burned',label:'Burned',desc:'Everything you have burned, the oldest first.'}
 ];
 function buildCats(D){
   const t=nowS(),live=D.items.filter(i=>i.srs>=1),out={};
@@ -1522,7 +1532,8 @@ function buildCats(D){
     stuck:()=>live.filter(i=>i.srs<=4&&i.start&&t-i.start>21*DAY).sort((a,b)=>a.start-b.start),
     almost:()=>live.filter(i=>i.srs===8&&i.next).sort((a,b)=>a.next-b.next),
     flawless:()=>live.filter(i=>i.srs>=5&&i.inc===0&&(i.mc+i.rc)>=8).sort((a,b)=>(b.mc+b.rc)-(a.mc+a.rc)),
-    survivors:()=>live.filter(i=>i.srs===9&&i.inc>=10).sort((a,b)=>b.inc-a.inc)
+    survivors:()=>live.filter(i=>i.srs===9&&i.inc>=10).sort((a,b)=>b.inc-a.inc),
+    burned:()=>live.filter(i=>i.srs===9).sort((a,b)=>((a.burned||0)-(b.burned||0))||(a.lv-b.lv)||(a.id-b.id))
   };
   for(const c of CAT_DEFS)out[c.id]={...c,items:f[c.id]()};
   return out;
@@ -1538,6 +1549,7 @@ function whyText(cat,it){
     case'almost':return 'Next review '+when(it.next);
     case'flawless':return (it.mc+it.rc)+' correct answers, no mistakes';
     case'survivors':return 'Took '+plural(it.inc,'mistake','mistakes')+' to burn';
+    case'burned':return rzWhy(it);
   }
   return '';
 }
@@ -2394,7 +2406,7 @@ function watchListHtml(){
   if(!list.length)return`<p class="muted" style="padding:12px 4px">Nothing here${W.q?' for that search':''}.</p>`;
   return`<div class="rows">${shown.map(i=>itemRow(i,whyText(W.cat,i))).join('')}</div>${list.length>shown.length?`<div style="text-align:center;margin-top:10px"><button class="btn" data-act="wmore">Show ${Math.min(40,list.length-shown.length)} more of ${list.length-shown.length}</button></div>`:''}`;
 }
-function selBar(){return`<div class="selbar"><span><b>${S.sel.size}</b> selected</span><span style="display:flex;gap:8px"><button class="btn sm" style="background:transparent;border-color:currentColor;color:inherit" data-act="clearSel">Clear</button><button class="btn" data-act="practiceSel">Practice these</button></span></div>`}
+function selBar(){const z=S.route==='watchlist'&&S.watch.cat==='burned'?rzBarHtml():'';return`<div class="selbar${z?' zbar':''}"><span><b>${S.sel.size}</b> selected</span><span class="selacts" style="display:flex;gap:8px">${z}<button class="btn sm" style="background:transparent;border-color:currentColor;color:inherit" data-act="clearSel">Clear</button><button class="btn" data-act="practiceSel">Practice these</button></span></div>`}
 function viewWatch(){
   const W=S.watch,D=S.D;
   const cats=CAT_DEFS.map(d=>`<button class="cat" data-act="cat" data-cat="${d.id}" aria-pressed="${W.cat===d.id}"><b>${D.cats[d.id].items.length}</b><span>${esc(d.label)}</span></button>`).join('');
@@ -2402,6 +2414,7 @@ function viewWatch(){
   <div class="sectionhead"><h2>Watchlist</h2><span class="muted">Items worth noticing, and why.</span></div>
   <div class="catgrid">${cats}</div>
   <section class="card"><header><h3>${esc(D.cats[W.cat].label)}</h3><span class="sub">${esc(D.cats[W.cat].desc)}</span></header>
+    ${W.cat==='burned'?`<div id="znote">${rzWatchNote()}</div>`:''}
     <div class="tools" style="margin-bottom:10px">
       <div class="seg" role="group" aria-label="Type">${[['all','All'],['r','Radicals'],['k','Kanji'],['v','Vocab']].map(t=>`<button data-act="wtype" data-t="${t[0]}" aria-pressed="${W.type===t[0]}">${t[1]}</button>`).join('')}</div>
       <input type="search" id="wq" placeholder="Search meaning, reading or character" value="${esc(W.q)}" aria-label="Search" style="flex:1 1 200px">
@@ -2455,7 +2468,7 @@ function viewWelcome(){
     ['Dashboard',need,'An Available now card with the reviews and lessons waiting on WaniKani next to the ones waiting in KanjiPlus, each clearly labelled. Then your level at a glance: how many kanji are at Guru and how many you need for the next level, how your items spread over the SRS stages (tap a stage to list its items), your most-missed items, and the highlights of your history. The level-up planner and the kanji coverage chart sit here too.'],
     ['WK Reviews',need,'Do your WaniKani reviews on KanjiPlus. The page first checks that it can work for you (connected, the right account, no vacation mode, a token that is allowed to send reviews, reviews waiting). Every item you finish is sent to WaniKani. Needs your token to have reviews:create ticked. It is the same token as the one you read your data with, see Settings.'],
     ['Level-up planner',need,'Shows the earliest moment you could reach the next level, if you did every level-up-blocking item the second it opened and answered everything right. It also lists when each of those items opens, so you know when a review session actually speeds you up. You level up when 90% of the level\'s kanji are at Guru, and a kanji only unlocks once its radicals are at Guru, so the planner follows both. Press Refresh first, so it works from your latest reviews.'],
-    ['Watchlist',need,'Eight lists of items worth a second look: leeches, critical condition, reading trouble, meaning trouble, stuck in Apprentice, close to burning, flawless, and burned the hard way. Every item says why it is on the list. Tap an item for its details and your history with it, or tick several to practice them together.'],
+    ['Watchlist',need,'Eight lists of items worth a second look: leeches, critical condition, reading trouble, meaning trouble, stuck in Apprentice, close to burning, flawless, and burned the hard way. Every item says why it is on the list. Tap an item for its details and your history with it, or tick several to practice them together. A ninth list, Burned, holds everything you have burned: tick items there and resurrect them to review them again in KanjiPlus.'],
     ['Practice',need,'A WaniKani-style quiz on any watchlist, or on the items you ticked. Type meanings in English and readings in romaji, which turns into kana as you type. It never changes your WaniKani SRS, so it is a safe place to drill what keeps slipping.'],
     ['Extra Kanji',free,'WaniKani teaches about 2,000 kanji. This section teaches the common ones it leaves out, from the joyo, newspaper-frequency and JLPT lists, with lessons, reviews, built-in mnemonics and room for your own. Each kanji shows its parts under WaniKani\'s radical names, and every on\'yomi has one fixed sound-alike hint (こう is always Koichi), so the stories feel like WaniKani\'s. It has its own review schedule and never touches WaniKani.'],
     ['Extra vocabulary',free,'Under the Extra tab, next to Extra Kanji: JLPT words WaniKani does not teach, offered first from kanji you already know, each with a memory hook, with its own lessons and reviews.'],
@@ -2463,7 +2476,7 @@ function viewWelcome(){
     ['Your own texts',free,'Paste any Japanese text on the Reading page and KanjiPlus adds the readings above the kanji, the meaning of every word and notes on the particles and verb endings. The text opens like a story, with the same word cards, grammar panel and readings that fade as you learn the words. It is analysed on your device and saved there. Nothing is sent anywhere unless you press Translate on a sentence, which sends only that sentence to an online translation service.'],
     ['News',free,'Open Reading and choose News for full Japanese news articles from the Wikinews archive, or for daily news sentences loaded live from Japanese Wikipedia. Sort them by how many kanji you know, by date or by length, and open any of them in the reader with readings, word meanings and grammar notes.'],
     ['Writing',free,'Learn to write the kanji WaniKani teaches, level by level. You trace each stroke, then write it from numbered start points with less help each round, then from memory. Later it comes back as reviews with WaniKani-like timings. It is a separate system from WaniKani. The Library tab lists every kanji by level with its writing stage and next review, and forecasts when the next level can open.'],
-    ['Reviews',free,'One page for everything you review beyond WaniKani: Extra Kanji, Extra Vocab, Writing and the words you save while reading. Tick the sections you want and review them in one session. It also finds words that sit in two places so you can remove the extra copy, and it exports your saved words for Anki.'],
+    ['Reviews',free,'One page for everything you review beyond WaniKani: Extra Kanji, Extra Vocab, Writing, the words you save while reading and burned WaniKani items you resurrect. Tick the sections you want and review them in one session. It also finds words that sit in two places so you can remove the extra copy, and it exports your saved words for Anki.'],
     ['Goals and streaks',free,'Pick what you want to practise, such as Extra Kanji, Extra Vocab, Writing, saved words or stories, and how much per day. KanjiPlus counts it for you and keeps a streak for every goal and one for all of them together.'],
     ['Library',free,'Every WaniKani kanji and then every KanjiPlus kanji in one place, coloured by your SRS stage. Organise them by WaniKani level, JLPT level (N5 to N1), joyo grade or frequency to see which kanji you know where. Tap one for readings, meaning, stroke order, the mnemonic and when it is next due. With your WaniKani data connected you can also list radicals and vocabulary when organised by level. Works without connecting, but the colours need your data.'],
     ['Stats',need,'Item totals by type (radicals, kanji, vocabulary) for WaniKani and for KanjiPlus, then days per level, accuracy per level and per day, the hours you review at, a forecast of upcoming reviews, and a coverage chart: how much of the joyo grades, JLPT levels and frequency bands you already know, from WaniKani and from Extra Kanji together.']
@@ -2512,7 +2525,8 @@ function viewHelp(){
       <li><b>Stuck in Apprentice.</b> Started over three weeks ago and still Apprentice.</li>
       <li><b>Close to burning.</b> Enlightened items, soonest review first.</li>
       <li><b>Flawless.</b> Guru or higher with at least 8 right answers and no mistakes.</li>
-      <li><b>Burned the hard way.</b> Burned after 10 or more mistakes.</li></ul>
+      <li><b>Burned the hard way.</b> Burned after 10 or more mistakes.</li>
+      <li><b>Burned.</b> Everything you have burned, the oldest first. Tick items, choose the stage to start at (Apprentice 1 unless you pick another) and press Resurrect. They join your Reviews, with WaniKani's timings in a record of their own, so WaniKani is not touched. An item you resurrect on WaniKani itself is left to WaniKani. You can also resurrect one item from its sheet.</li></ul>
       <p>Filter by radicals, kanji or vocabulary. Tap an item for its details and your history with it. Tick several (or use Select top 15 or Select all) and practice them together.</p>`),
     T('Practice',need,`<p>A WaniKani-style quiz on any watchlist, or on the items you ticked in the Watchlist. Each item asks for its meaning and its reading. You choose the session length: 10, 15, 25 or everything on the list.</p>
       <p>It never changes your WaniKani SRS, so it is a safe place to drill what keeps slipping. Your practice record is saved in this browser.</p>`),
@@ -2532,6 +2546,7 @@ function viewHelp(){
     T('Reviews',free,`<p>One page for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress. Only the WaniKani section, if you tick it, does.</p><ul>
       <li><b>Pick your sections.</b> Tick the sections you want in this session. You can review only your Extra Kanji, or Extra Kanji and Writing without the saved words, or any mix. Kanji, vocabulary and saved words come mixed in one quiz, and Writing follows it.</li>
       <li><b>WaniKani reviews.</b> When your token is allowed to send reviews (see WK Reviews), a WaniKani section appears among the sections, unticked. Tick it and your due WaniKani reviews are mixed into the same session as the other sections, and every WaniKani item you finish is sent to WaniKani straight away (the others stay in KanjiPlus). The card above each item says WaniKani for those. The green My goals button builds a session from your goals instead (see Goals and streaks). Reviews per session counts them all together. Without a token that can send reviews the section is not shown. You can also do WaniKani reviews on their own on the WK Reviews page.</li>
+      <li><b>Resurrected items.</b> A burned WaniKani item can be resurrected here, from the Burned list on the Watchlist or from its own sheet. Choose the stage it starts at (Apprentice 1 unless you pick another) and it is due straight away. Radicals ask the name, kanji and words the meaning and the reading. It gets a section on this page, and a row on the Dashboard, once you have some. If you resurrect the item on WaniKani itself it is left to WaniKani. Send an item back from this page and it stays burned on WaniKani.</li>
       <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
       <li><b>Duplicates.</b> If the same word is in two places (a saved word that is also in Extra Vocab, or a word that WaniKani has taught you since), both copies would turn up in your reviews. Duplicates lists them and lets you remove the copy you do not want, or tidy them all up at once. A removed copy is only hidden, and you can bring it back.</li>
       <li><b>Export.</b> Your saved words can be downloaded as a CSV file for Anki or a spreadsheet.</li></ul>`),
@@ -3417,6 +3432,7 @@ function openItem(id){
     <div id="wkmn" data-id="${it.id}" style="margin-top:12px">${wkMnBox(it)}</div>
     ${it.t==='v'&&it.ch?exBox({w:it.ch,id:it.id}):''}
     <div style="margin-top:14px">${personalHtml('w'+it.id,false)}</div>
+    ${zSheetHtml(it)}
     <div class="tools" style="margin-top:16px;justify-content:space-between"><span>${link?`<a href="${link}" target="_blank" rel="noopener">View on WaniKani</a>`:''}</span><span style="display:flex;gap:8px">${it.ch&&it.srs>=1?`<button class="btn" data-act="practiceOne" data-id="${it.id}">Practice this</button>`:''}<button class="btn primary" data-act="closeModal">Close</button></span></div></div>`;
   m.hidden=false;
   ensureWkMn(it);
@@ -5024,6 +5040,7 @@ function availNowCard(D){
     {name:'Extra Kanji',sub:'Kanji WaniKani does not teach',due:xs.due,les:Math.min(lsz('batch'),xs.pool.length),rev:'startReviews',lsn:'startLessons',href:'extra-kanji'},
     {name:'Vocab',sub:'JLPT words',due:vs.due,les:Math.min(lsz('vbatch'),vPool().length),rev:'startVReviews',lsn:'startVLessons',href:'vocab'},
     {name:'Writing',sub:'Write kanji by hand',due:hs.due,les:Math.min(hwBatch(),hwPool().length),rev:'hwReviews',lsn:'hwLessons',href:'writing'}];
+  const zs=rzStats();if(zs.n)rows.push({name:'Resurrected',sub:'Burned WaniKani items',due:zs.due,les:0,rev:'zReviews',lsn:'',href:'review'});
   const kp=`<div class="avp kp">
     <div class="avh"><span class="avbadge kp">KanjiPlus</span><span class="muted">Done here, with its own schedule</span></div>
     <div class="avrow avhead"><span></span><span>Reviews</span><span>Lessons</span></div>
@@ -5146,6 +5163,7 @@ function openKanji(ch){
     ${wk?'':`<p class="why" style="margin-top:8px">${esc(whyHere(k))}</p>`}${wk?'':kxNote(k)}
     ${readBlockHtml(ch)}
     <dl class="kv">${rows.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
+    ${wk&&it?zSheetHtml(it):''}
     ${exBox({k:ch})}
     ${stroke}
     ${wk?wkRadHtml(ch):aidsHtml(ch)}
@@ -6835,7 +6853,7 @@ function stgSlotHtml(scope){
   const n=list.length;
   return`<div class="stgpanel s${g}" role="region" aria-label="${esc(GROUP_NAMES[g])}, ${n} ${n===1?nm[0]:nm[1]}" data-g="${g}">
     <div class="stghead"><span class="pill s${g}">${GROUP_NAMES[g]}</span><span class="sub">${fmtN(n)} ${n===1?nm[0]:nm[1]}</span><button type="button" class="btn sm" data-act="stgClose">Close</button></div>
-    <p class="hint stginfo">${STG_INFO[g]}</p>
+    <p class="hint stginfo">${STG_INFO[g]}${g===5&&scope==='dash'?rzStgNote():''}</p>
     ${n?`<div class="stgbar">${types}${view2}</div>`:''}
     ${body}${more}</div>`;
 }
@@ -8723,7 +8741,7 @@ function wcEntryOf(btn){
 
 /* ---- sections, and what is due in each ---- */
 const RV_SECS=['kanji','vocab','write','read'];
-const rvSel=()=>Object.assign({kanji:true,vocab:true,write:true,read:true,wk:false},S.cfg.rvSec||{});
+const rvSel=()=>Object.assign({kanji:true,vocab:true,write:true,read:true,rez:true,wk:false},S.cfg.rvSec||{});
 function rvInfo(){
   const xs=xStats(),vs=vStats(),hs=hwStats(),rs=rwStats();
   const list=[
@@ -8732,6 +8750,8 @@ function rvInfo(){
     {id:'write',name:'Writing',route:'writing',due:hs.due,started:hs.started,next:hs.nextAt,note:'Writing kanji by hand'},
     {id:'read',name:'Saved words',route:'',due:rs.due,started:rs.started,next:rs.nextAt,fresh:rs.fresh,note:'Words you saved while reading'}
   ];
+  const zs=rzStats();
+  if(zs.n)list.push({id:'rez',name:'Resurrected',route:'watchlist',act:'zPick',go:'Pick more',due:zs.due,started:zs.n,next:zs.nextAt,muted:zs.n+' resurrected'+(zs.burned?' · '+zs.burned+' burned again':''),note:'Burned WaniKani items you resurrected'});
   if(rvWkOk())list.unshift({id:'wk',name:'WaniKani',route:'wk-reviews',go:'Open WK Reviews',due:rvWkDue().length,started:1,next:wkNextTs(),muted:'Your real reviews',note:'Each one is sent to WaniKani as you finish it'});
   return list;
 }
@@ -8740,11 +8760,12 @@ function rvDueItems(sel){
   if(sel.kanji)for(const ch in S.srs){const r=S.srs[ch],k=NEW_BY.get(ch);if(k&&r&&!wkHas(ch)&&!r.x&&r.s<9&&r.n&&r.n<=t)items.push(Object.assign(newQItem(k),{sec:'Extra Kanji',secCls:'freq'}))}
   if(sel.vocab)for(const v of vDue())items.push(Object.assign(vQItem(v),{sec:'Extra Vocab',secCls:'jlpt'}));
   if(sel.read)for(const it of rwDue())items.push(rwQItem(it));
+  if(sel.rez)for(const x of rzDue())items.push(rzQItem(x));
   return items;
 }
 function rvOnItem(q,mistake){
   const key=q.sk||q.ch;
-  if(isRwKey(key))rwApply(key,mistake);
+  if(isRwKey(key)||isRzKey(key))rwApply(key,mistake);
   else{S.srs[key]=applySrs(S.srs[key],mistake);persistLater('srs',()=>S.srs)}
 }
 /* A session of typing reviews, then Writing. Normally: the due items of the ticked sections (and WaniKani when it is ticked), cut to Reviews per session.
@@ -8951,11 +8972,12 @@ function rvTilesBox(m){
   const tiles=m.info.map(x=>{
     const line=x.due?`<span class="rvd">${x.due}</span> due now`:x.next?`Next in ${esc(inText(x.next))}`:x.started?'Nothing due':'Nothing started';
     const mu=x.muted||`${x.started} started${x.id==='read'&&x.fresh?` · ${x.fresh} new`:''}`;
-    return`<label class="rvsec${m.sel[x.id]?'':' off'}"><input type="checkbox" data-rvsec="${x.id}"${m.sel[x.id]?' checked':''} aria-label="Include ${esc(x.name)}"><span class="rvt"><span class="rvn">${esc(x.name)}</span><span class="rvl">${line}</span><span class="muted">${esc(mu)}</span><span class="faint">${esc(x.note)}</span>${x.route?`<a class="rvgo" href="#${x.route}">${esc(x.go||'Open '+x.name)}</a>`:''}</span></label>`;
+    return`<label class="rvsec${m.sel[x.id]?'':' off'}"><input type="checkbox" data-rvsec="${x.id}"${m.sel[x.id]?' checked':''} aria-label="Include ${esc(x.name)}"><span class="rvt"><span class="rvn">${esc(x.name)}</span><span class="rvl">${line}</span><span class="muted">${esc(mu)}</span><span class="faint">${esc(x.note)}</span>${x.route?`<a class="rvgo" href="#${x.route}"${x.act?` data-act="${x.act}"`:''}>${esc(x.go||'Open '+x.name)}</a>`:''}</span></label>`;
   }).join('');
   return`<div class="rvsecs${m.info.length>4?' n5':''}" role="group" aria-label="Sections to include">${tiles}</div>`;
 }
-function rvNoteHtml(m){
+function rvNoteHtml(m){return rvNoteHtmlWk(m)+rzHintHtml(m)}
+function rvNoteHtmlWk(m){
   if(!m.info.some(x=>x.id==='wk'))return'';
   return`<p class="hint" style="margin:10px 2px 0">${m.sel.wk?'WaniKani reviews in this session are real: each item you finish is sent to WaniKani straight away. The other sections stay in KanjiPlus.':'Tick WaniKani to put your due WaniKani reviews in the same session. Each one you finish is then sent to WaniKani.'}</p>`;
 }
@@ -8997,7 +9019,7 @@ function viewReview(){
   const batch=Math.min(lsz('rwBatch'),rs.fresh);
   const dups=rvDups();
   const intro=S.cfg.rvHideIntro?'':`<section class="card intro"><header><h3>What is this page?</h3><button class="btn sm" data-act="rvHideIntro">Got it</button></header>
-    <p>One place for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing, and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p>
+    <p>One place for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing, the words you save while reading, and burned WaniKani items you resurrect. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p>
     <p>If your WaniKani token can send reviews (see Settings), a WaniKani section appears too, unticked. Tick it and your due WaniKani reviews join the session. Those are real: each one you finish is sent to WaniKani. The other sections never are.</p>
     <p>Tick the sections you want, then start one session. Typing reviews (kanji, vocabulary, saved words) come mixed together, and Writing follows. Lessons for Extra Kanji, Extra Vocab and Writing are on their own pages. Saved words have their lessons here.</p>
     <p>To save a word, point at it while you read (or tap it) and choose “Save word”.</p></section>`;
@@ -9025,6 +9047,7 @@ function viewReview(){
     <div id="rwlist">${rwListHtml()}</div>
     ${lsCtl('rwBatch')}
     <div class="tools" style="margin-top:12px"><button class="btn sm" data-act="rvExport"${rs.saved?'':' disabled'}>Export saved words (CSV)</button><span class="hint" style="margin:0">Word, reading, meaning and sentence, one per line. In Anki use File, Import.</span></div></section>
+  ${rzCardHtml()}
   ${rvRemovedHtml()}`;
 }
 
@@ -9476,6 +9499,173 @@ document.addEventListener('change',e=>{
   r.readAsText(e.target.files[0]);
 });
 
+/* ==FEAT:rz== */
+/* ===================== Resurrect: burned WaniKani items, reviewed again in KanjiPlus =====================
+   A burned WaniKani item can be resurrected here. It then has a record of its own in the progress store the other extra lists use (S.srs, which syncs),
+   under the key Z<WaniKani id>: {s,n,c,w,u} like every record, plus a (when it was resurrected) and x (1 once it is sent back: hidden, kept so that reaches
+   your other devices too). It starts at the stage you choose (Apprentice 1 unless you pick another) and is due straight away. The reviews use WaniKani's
+   timings and never touch WaniKani. When an item is resurrected on WaniKani itself (it is not burned there any more) it is left to WaniKani: it drops out
+   of the due count and of the session. Typing questions are the ones Practice uses (radicals ask the name, kanji and words the meaning and the reading). */
+const RZ_P='Z',RZ_BIG=150,RZ_STAGES=[1,2,3,4,5,6,7,8];
+const rzKey=id=>RZ_P+id;
+const isRzKey=k=>typeof k==='string'&&k.charCodeAt(0)===90&&/^Z\d+$/.test(k);
+const rzStart=()=>{const s=Math.round(+S.cfg.zStart);return s>=1&&s<=8?s:1};
+const rzLive=x=>x.it.srs>=9;
+function rzAll(){
+  const out=[];if(!(S.D&&S.D.by))return out;
+  for(const key in S.srs){
+    if(key.charCodeAt(0)!==90||!isRzKey(key))continue;
+    const r=S.srs[key];if(!r||r.x)continue;
+    const it=S.D.by.get(+key.slice(1));if(it)out.push({key,id:it.id,it,r});
+  }
+  return out;
+}
+function rzStats(){
+  const t=nowS();let n=0,due=0,burned=0,away=0,nextAt=null;const groups=[0,0,0,0,0,0];
+  for(const x of rzAll()){
+    if(!rzLive(x)){away++;continue}
+    const r=x.r;n++;groups[stageGroup(r.s)]++;
+    if(r.s>=9)burned++;else if(r.n){if(r.n<=t)due++;else if(nextAt==null||r.n<nextAt)nextAt=r.n}
+  }
+  return{n,due,burned,away,groups,nextAt};
+}
+const rzDue=()=>{const t=nowS();return rzAll().filter(x=>rzLive(x)&&x.r.s>=1&&x.r.s<9&&x.r.n&&x.r.n<=t)};
+function rzQItem(x){return Object.assign(wkQItem(x.it),{key:'z'+x.id,sk:x.key,mk:'w'+x.id,sec:'Resurrected',secCls:'name'})}
+/* put burned items into the list at a stage, due now. Items already here keep their progress. */
+function rzAdd(ids,stage){
+  stage=Math.max(1,Math.min(8,Math.round(+stage)||1));
+  const t=nowS();let added=0,kept=0,skipped=0;
+  for(const id of ids){
+    const it=S.D&&S.D.by.get(+id);
+    if(!it||!(it.srs>=9)){skipped++;continue}
+    const key=rzKey(it.id),old=S.srs[key];
+    if(old&&!old.x){kept++;continue}
+    S.srs[key]={s:stage,n:t,c:old?old.c||0:0,w:old?old.w||0:0,u:t,a:t};
+    added++;
+  }
+  if(added)persistLater('srs',()=>S.srs);
+  return{added,kept,skipped};
+}
+function rzWhy(it){
+  const d=it.burned?Math.max(0,Math.round((nowS()-it.burned)/DAY)):null;
+  const when=d==null?'Burned':d<1?'Burned today':d===1?'Burned yesterday':d<90?'Burned '+d+' days ago':'Burned '+Math.round(d/30.44)+' months ago';
+  const r=S.srs[rzKey(it.id)];
+  return when+(r&&!r.x?' · resurrected here, '+stageName(r.s):'');
+}
+function rzToast(r,st){
+  let m;
+  if(r.added){
+    m='Resurrected '+plural(r.added,'item','items')+' at '+stageName(st)+'. '+(r.added===1?'It is':'They are')+' due now, on the Reviews page.';
+    if(r.kept)m+=' '+plural(r.kept,'was','were')+' already here.';
+  }else m=r.kept?(r.kept===1?'That item is':'Those items are')+' already resurrected.':'Only burned items can be resurrected.';
+  toast(m);
+}
+const rzSelIds=()=>S.D?[...S.sel].filter(id=>{const i=S.D.by.get(id);return i&&i.srs>=9}):[];
+function rzBarPaint(){const b=$('.selbar');if(b)b.outerHTML=selBar()}
+function rzStageSelect(){
+  const cur=rzStart();
+  return`<label class="zst">Start at <select class="field" data-z="start" aria-label="Stage to start at">${RZ_STAGES.map(s=>`<option value="${s}"${s===cur?' selected':''}>${esc(stageName(s))}</option>`).join('')}</select></label>`;
+}
+/* the extra controls on the selection bar, while the Burned list is open */
+function rzBarHtml(){
+  const n=rzSelIds().length;
+  if(n<=RZ_BIG)S.zConfirm=false;
+  if(S.zConfirm)return`<span class="zconf">Resurrect ${fmtN(n)} at once? They all become due straight away.</span><button type="button" class="btn sm" data-act="zYes">Yes, resurrect</button><button type="button" class="btn sm" style="background:transparent;border-color:currentColor;color:inherit" data-act="zNo">Cancel</button>`;
+  return rzStageSelect()+`<button type="button" class="btn primary" data-act="zAdd"${n?'':' disabled'}>Resurrect${n?' '+fmtN(n):''}</button>`;
+}
+function rzWatchNote(){
+  const zs=rzStats();
+  return`<p class="hint" style="margin:0 0 10px">Resurrected items are reviewed in KanjiPlus, with WaniKani's timings and a record of their own, so WaniKani is not touched. Tick items, choose the stage to start at and press Resurrect.${zs.n?` You have ${fmtN(zs.n)} resurrected${zs.due?`, ${fmtN(zs.due)} due now`:''}. <a href="#review">Open Reviews</a>.`:''}</p>`;
+}
+const rzStgNote=()=>` <a href="#watchlist" data-act="zPick">Resurrect burned items</a> to review them again in KanjiPlus.`;
+/* the block at the bottom of an item's sheet, for an item that is burned on WaniKani */
+function zSheetHtml(it){
+  if(!it||!(it.srs>=9)||!S.D)return'';
+  const key=rzKey(it.id),r=S.srs[key],on=!!(r&&!r.x);
+  if(on){
+    const when=r.s>=9?'burned again, no more reviews':r.n?(r.n<=nowS()?'due now':'next review in '+inText(r.n)):'';
+    return`<div class="zsheet"><h4 class="subhead">Resurrected in KanjiPlus</h4>
+      <p class="hint">${esc(stageName(r.s))}${when?' · '+esc(when):''}. It is reviewed on the Reviews page. WaniKani is not touched.</p>
+      <div class="tools"><button type="button" class="btn sm" data-act="zBackOne" data-key="${key}" data-id="${it.id}">Send back to burned</button><a class="btn sm" href="#review" data-act="closeModal">Open Reviews</a></div></div>`;
+  }
+  return`<div class="zsheet"><h4 class="subhead">Review it again</h4>
+    <p class="hint">This item is burned on WaniKani. Resurrect it here and it joins your KanjiPlus reviews, starting at the stage you choose. WaniKani is not touched.</p>
+    <div class="tools">${rzStageSelect()}<button type="button" class="btn" data-act="zAddOne" data-id="${it.id}">Resurrect in KanjiPlus</button></div></div>`;
+}
+/* on the Reviews page: a hint until something is resurrected, then the section itself */
+function rzHintHtml(m){
+  if(!S.D||!S.D.cats||!S.D.cats.burned||!S.D.cats.burned.items.length||m.info.some(x=>x.id==='rez'))return'';
+  return`<p class="hint" style="margin:10px 2px 0">Want to review burned WaniKani items again? <a href="#watchlist" data-act="zPick">Pick them on the Watchlist</a> and resurrect them here. WaniKani is not touched.</p>`;
+}
+function rzRowHtml(x){
+  const it=x.it,r=x.r;
+  const when=r.s>=9?'Burned again':r.n?(r.n<=nowS()?'Due now':'Next review in '+inText(r.n)):'';
+  return`<div class="row" role="button" tabindex="0" data-act="open" data-id="${it.id}">${tile(it)}
+    <div class="rmain"><div class="rn">${esc(it.nm.join(', '))}</div>${it.t!=='r'?`<div class="rr">${esc((it.rd||[]).map(v=>String(v).replace(/^[!^-]/,'')).join('、'))}</div>`:''}<div class="why">${esc(when)}</div></div>
+    <div class="rside">${pillSrs(r.s)}<button type="button" class="btn sm" data-act="zBackOne" data-key="${x.key}" data-id="${it.id}" title="Stop reviewing it here. It stays burned on WaniKani.">Send back</button></div></div>`;
+}
+function rzCardHtml(){
+  const zs=rzStats();if(!zs.n&&!zs.away)return'';
+  const all=rzAll().filter(rzLive).sort((a,b)=>((a.r.s>=9)-(b.r.s>=9))||((a.r.n||0)-(b.r.n||0))||(a.id-b.id));
+  const lim=S.zlimit||30,shown=all.slice(0,lim),left=all.length-shown.length;
+  return`<section class="card" id="rzcard"><header><h3>Resurrected</h3><span class="sub">${fmtN(zs.n)} here${zs.burned?' · '+fmtN(zs.burned)+' burned again':''}</span></header>
+    <p class="hint" style="margin-top:0">Burned WaniKani items you resurrected. They use WaniKani's timings in a record of their own, so WaniKani is not touched. An item you send back stays burned on WaniKani.</p>
+    ${zs.away?`<p class="hint">${plural(zs.away,'item is','items are')} not burned on WaniKani any more (you resurrected ${zs.away===1?'it':'them'} there), so ${zs.away===1?'it is':'they are'} reviewed on WaniKani and left out here.</p>`:''}
+    <div class="rows">${shown.map(rzRowHtml).join('')}</div>
+    ${left>0?`<div style="text-align:center;margin-top:12px"><button type="button" class="btn" data-act="zMore">Show ${Math.min(30,left)} more of ${fmtN(left)}</button></div>`:''}
+    <div class="tools" style="margin-top:12px"><a class="btn sm" href="#watchlist" data-act="zPick">Pick more on the Watchlist</a></div></section>`;
+}
+/* reviews of the resurrected items alone (the Dashboard row); the Reviews page mixes them with the other sections */
+function zStartReviews(){
+  if(!rzDue().length){toast('Nothing resurrected is due right now.');return}
+  const run=()=>{
+    const left=rzDue();
+    if(!left.length){S.quiz=null;renderQuiz();render();return}
+    const batch=revCut(shuffle(left.slice()));
+    startQuiz({title:'Resurrected reviews',label:'Resurrected · Review',badge:'Burned on WaniKani',badgeClass:'name',items:batch.map(rzQItem),
+      stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},peekOf:q=>peekSrs(q.sk),
+      onItem:(q,mistake)=>rvOnItem(q,mistake),
+      next:()=>revNext(rzDue().length,run)});
+  };
+  run();
+}
+function rzDoSel(ids){
+  const st=rzStart(),r=rzAdd(ids,st);
+  S.zConfirm=false;S.sel.clear();render();rzToast(r,st);
+}
+/* an item's sheet is open: show it again with its new state, and bring the page behind it up to date */
+function rzReopen(it){
+  if(it.t==='k'&&it.ch)openKanji(it.ch);else openItem(it.id);
+  if(S.route==='watchlist'||S.route==='review'||S.route==='dashboard')render();
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;
+  const d=el.dataset;
+  switch(d.act){
+    case'zPick':e.preventDefault();S.watch.cat='burned';S.watch.type='all';S.watch.q='';S.watch.limit=40;go('watchlist');break;
+    case'zAdd':{const ids=rzSelIds();if(!ids.length)break;if(ids.length>RZ_BIG&&!S.zConfirm){S.zConfirm=true;rzBarPaint();break}rzDoSel(ids);break}
+    case'zYes':{const ids=rzSelIds();if(ids.length)rzDoSel(ids);else{S.zConfirm=false;rzBarPaint()}break}
+    case'zNo':S.zConfirm=false;rzBarPaint();break;
+    case'zAddOne':{
+      const it=S.D&&S.D.by.get(+d.id);if(!it)break;
+      const st=rzStart(),r=rzAdd([it.id],st);rzReopen(it);rzToast(r,st);break}
+    case'zBackOne':{
+      srsRemove(d.key);
+      const it=S.D&&S.D.by.get(+d.id),m=$('#modal');
+      if(m&&!m.hidden&&it)rzReopen(it);else render();
+      toast('Sent back. It stays burned on WaniKani.');break}
+    case'zMore':S.zlimit=(S.zlimit||30)+30;render();break;
+    case'zReviews':zStartReviews();break;
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t&&t.dataset&&t.dataset.z==='start'){
+    S.cfg.zStart=Math.round(+t.value)||1;persistLater('cfg',()=>S.cfg);
+    document.querySelectorAll('select[data-z="start"]').forEach(s=>{if(s!==t)s.value=t.value});
+  }
+});
+/* ==/FEAT:rz== */
 /* ==FEAT:learn== */
 /* ---------- Learn Japanese ----------
    A second part of the site, with its own tabs: chapters of words, grammar, dialogues, a story and exercises.
