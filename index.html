@@ -1291,6 +1291,13 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljtable th{background:var(--card2);font-weight:600;font-size:13.5px}
 .ljtable tr:last-child td{border-bottom:0}
 .ljtable .jp{font-size:17px}
+@media (max-width:560px){/*p52*/.ljtable th,.ljtable td{padding:6px 8px;white-space:normal}.ljtable .jp{white-space:nowrap;font-size:16px}}
+.ljstrip{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:100%}
+.ljstrip .it{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.ljstrip .h{background:var(--card2);font-size:13.5px;font-weight:600;padding:5px 11px}
+.ljstrip .v{background:var(--card);padding:7px 11px;white-space:nowrap}
+.ljstrip .v .jp{font-size:17px}
+.ljstrip .h .jp{font-size:15px}
 .ljspk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);padding:0;flex:0 0 auto}
 .ljspk:hover{background:var(--card2);color:var(--ink)}
 .ljvoc{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -9729,6 +9736,7 @@ function ljSave(c,p,pct,ok){
   S.srs[k]={s:0,u:nowS(),c:(o.c||0)+1,w:o.w||0,b:Math.max(o.b||0,pct),l:pct,d:(o.d||ok)?1:0};
   persistLater('srs',()=>S.srs);
 }
+const ljNextCh=id=>{const L=LJ.idx||[],i=L.findIndex(c=>c.id===id);return i>=0&&L[i+1]?L[i+1]:null};
 function ljProg(ch){
   let done=0,next=null;
   for(const p of ch.parts){const r=ljRec(ch.id,p.id);if(r&&r.d)done++;else if(!next)next=p}
@@ -9744,7 +9752,7 @@ function ljLoadIndex(){
   if(LJ.idx||LJ.pend.idx||LJ.err.idx)return;
   LJ.pend.idx=1;
   exGet('lib/learn/index.json?v='+LJ_V,d=>d&&Array.isArray(d.chapters)&&d.chapters.every(c=>c&&c.id&&c.file))
-    .then(d=>{LJ.idx=d.chapters},()=>{LJ.err.idx=1})
+    .then(d=>{LJ.idx=d.chapters;LJ.note=typeof d.note==='string'?d.note:null},()=>{LJ.err.idx=1})
     .then(()=>{LJ.pend.idx=0;ljLoaded()});
 }
 function ljLoadCh(id){
@@ -9822,10 +9830,10 @@ function ljOverview(){
     <div class="ljhow"><div><b>1. Learn the words</b><small>Small sets with notes and a quick quiz.</small></div><div><b>2. Study the grammar</b><small>One idea at a time, with examples and exercises.</small></div><div><b>3. Read and practise</b><small>Dialogues, then a long story built only from what you learned.</small></div></div></section>
   ${ljBar()}
   <div class="ljchs">${cards}</div>
-  <p class="hint" style="margin:10px 2px 0">More chapters will appear here as they are added.</p>`;
+  ${LJ.note===''?'':`<p class="hint" style="margin:10px 2px 0">${esc(LJ.note||'More chapters will appear here as they are added.')}</p>`}`;
 }
 function ljChapterPage(ch){
-  const P=ljProg(ch),pct=Math.round(100*P.done/P.total);
+  const P=ljProg(ch),pct=Math.round(100*P.done/P.total),nxc=ljNextCh(ch.id);
   const rows=ch.parts.map((p,i)=>{
     const r=ljRec(ch.id,p.id),done=!!(r&&r.d),isNext=P.next&&P.next.id===p.id;
     return`<li><a class="ljstep${done?' done':''}${isNext?' next':''}" href="#learn-${esc(ch.id)}-${esc(p.id)}"><span class="ljn" aria-hidden="true">${done?'✓':i+1}</span><span class="ljt"><b>${esc(p.title)}</b><small>${esc(p.sub||'')}</small></span><span class="ljmeta"><span class="ljtag t-${esc(p.type)}">${esc(LJ_TYPES[p.type]||p.type)}</span>${r&&r.c?`<span class="ljpct">${done?'':'best '}${+r.b||0}%</span>`:''}${p.min?`<small class="muted">${+p.min} min</small>`:''}</span></a></li>`;
@@ -9837,7 +9845,7 @@ function ljChapterPage(ch){
   <section class="card ljintro"><p>${esc(ch.blurb||'')}</p>
     ${(ch.can||[]).length?`<div><h4 style="margin-bottom:6px">In this chapter you will learn to</h4><ul class="ljcan">${ch.can.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
     <div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps${P.done===P.total?' · chapter complete':''}</small></div>
-    <div class="tools"><a class="btn primary" href="${ctaHref}">${cta}</a></div></section>
+    <div class="tools"><a class="btn${P.done===P.total&&nxc?'':' primary'}" href="${ctaHref}">${cta}</a>${P.done===P.total&&nxc?`<a class="btn primary" href="#learn-${esc(nxc.id)}">Next: Chapter ${esc(nxc.id)}, ${esc(nxc.title)} →</a>`:''}</div></section>
   ${ljBar()}
   <section class="card ljintro"><h3>Your path</h3><ol class="ljsteps">${rows}</ol></section>`;
 }
@@ -9850,6 +9858,7 @@ function ljCount(p){
 }
 function ljPartPage(ch,part){
   const i=ch.parts.indexOf(part),pv=ch.parts[i-1],nx=ch.parts[i+1];
+  const nxc=!nx&&ljProg(ch).done===ljProg(ch).total?ljNextCh(ch.id):null;
   const head=`<div class="ljcrumb"><a href="#learn">Learn Japanese</a> › <a href="#learn-${esc(ch.id)}">Chapter ${esc(ch.id)}</a> › Step ${i+1} of ${ch.parts.length}</div>
   <div class="sectionhead"><h2>${esc(part.title)}</h2><span class="ljtag t-${esc(part.type)}">${esc(LJ_TYPES[part.type]||part.type)}</span></div>`;
   if(LJ.run&&LJ.run.ch===ch.id&&LJ.run.part===part.id)return head+ljBar()+`<section class="card ljrun" id="ljrun">${ljRunInner()}</section>`;
@@ -9863,7 +9872,7 @@ function ljPartPage(ch,part){
   else if(part.type==='practice')body=`<p class="ljp">${n} questions that mix everything from this chapter. A wrong answer comes back later until you get it right.</p>`;
   const tried=!!(r&&r.c&&!r.d);
   const act=n?`<div class="card ljact">${r&&r.d?`<span class="ljdone">✓ Done <span class="muted">best ${r.b}%</span></span>`:tried?`<span class="muted">${n} questions · best so far ${r.b}%, pass mark ${part.pass||80}%</span>`:`<span class="muted">${n} questions</span>`}<span class="grow"></span><button type="button" class="btn primary" data-lj="start">${r&&r.d?'Practise again':part.type==='test'?(tried?'Try the test again':'Start the test'):'Practise'}</button></div>`:'';
-  const nav=`<div class="ljnav">${pv?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(pv.id)}">← ${esc(pv.title)}</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">← Chapter ${esc(ch.id)}</a>`}${nx?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(nx.id)}">${esc(nx.title)} →</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">Back to the chapter</a>`}</div>`;
+  const nav=`<div class="ljnav">${pv?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(pv.id)}">← ${esc(pv.title)}</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">← Chapter ${esc(ch.id)}</a>`}${nx?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(nx.id)}">${esc(nx.title)} →</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">Back to the chapter</a>${nxc?`<a class="btn" href="#learn-${esc(nxc.id)}">Chapter ${esc(nxc.id)} →</a>`:''}`}</div>`;
   return head+ljBar()+`<div class="ljbody">${body?`<section class="card ljtext">${body}</section>`:''}${act}</div>`+nav;
 }
 function ljVocab(part){
@@ -9884,7 +9893,8 @@ function ljBlock(b){
     case'h':return`<h4 class="ljgh">${ljInline(b.x)}</h4>`;
     case'list':return`<ul class="ljul">${(b.items||[]).map(x=>`<li>${ljInline(x)}</li>`).join('')}</ul>`;
     case'tip':case'warn':case'note':case'culture':return`<div class="ljcall lj-${b.k}"><b>${{tip:'Tip',warn:'Watch out',note:'Note',culture:'Culture'}[b.k]}</b><span>${ljInline(b.x)}</span></div>`;
-    case'table':return`<div class="ljtw"><table class="ljtable"><thead><tr>${(b.head||[]).map(x=>`<th scope="col">${ljAuto(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(x=>`<td>${ljAuto(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case'table':if((b.rows||[]).length===1&&(b.head||[]).length>=4){/*p53*/const hd=b.head,r0=b.rows[0];return`<div class="ljstrip" role="list">${hd.map((h,i)=>`<div class="it" role="listitem"><div class="h">${ljAuto(h)}</div><div class="v">${ljAuto(r0[i]==null?'':r0[i])}</div></div>`).join('')}</div>`}
+    return`<div class="ljtw"><table class="ljtable"><thead><tr>${(b.head||[]).map(x=>`<th scope="col">${ljAuto(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(x=>`<td>${ljAuto(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case'ex':return`<div class="ljex"><div class="ljexj"><span class="jp">${ljJp(b.jp)}</span>${ljSpk(b.jp)}</div>${b.gl?`<div class="ljgl">${b.gl.map(g=>`<span class="ljglc"><span class="jp">${ljJp(g[0])}</span><small>${ljInline(g[1])}</small></span>`).join('')}</div>`:''}<div class="ljexe">${ljInline(b.en)}</div>${b.note?`<div class="ljexn">${ljInline(b.note)}</div>`:''}</div>`;
   }
   return'';
@@ -10059,7 +10069,7 @@ function ljRunInner(){
   return h;
 }
 function ljEndHtml(){
-  const R=LJ.run,E=R.end,ch=LJ.ch[R.ch],i=ch.parts.findIndex(p=>p.id===R.part),nx=ch.parts[i+1],rec=ljRec(R.ch,R.part);
+  const R=LJ.run,E=R.end,ch=LJ.ch[R.ch],i=ch.parts.findIndex(p=>p.id===R.part),nx=ch.parts[i+1],rec=ljRec(R.ch,R.part),nxc=!nx&&E.ok?ljNextCh(R.ch):null;
   const test=!!R.pass;
   const title=test?(E.ok?'Test passed':'Test not passed'):'Finished';
   const msg=test
@@ -10068,7 +10078,7 @@ function ljEndHtml(){
   const kinds=Object.keys(LJ_KINDS).filter(k=>R.by&&R.by[k]);
   const by=test&&kinds.length>1?`<table class="ljby"><thead><tr><th scope="col">Part of the test</th><th scope="col">Right at the first try</th></tr></thead><tbody>${kinds.map(k=>`<tr><td>${esc(LJ_KINDS[k])}</td><td><b>${R.by[k][0]}</b> of ${R.by[k][1]}</td></tr>`).join('')}</tbody></table>`:'';
   return`<div class="ljend"><h3>${title}</h3><div class="ljscore" aria-label="Score">${E.pct}%</div><p>${msg}</p>${by}${rec?`<p class="muted">Best: ${rec.b}%</p>`:''}
-    <div class="tools"><button type="button" class="btn${E.ok&&nx?'':' primary'}" data-lj="again">Try again</button>${E.ok&&nx?`<a class="btn primary" href="#learn-${esc(R.ch)}-${esc(nx.id)}">Next: ${esc(nx.title)} →</a>`:''}<a class="btn" href="#learn-${esc(R.ch)}">Back to the chapter</a></div></div>`;
+    <div class="tools"><button type="button" class="btn${E.ok&&(nx||nxc)?'':' primary'}" data-lj="again">Try again</button>${E.ok&&nx?`<a class="btn primary" href="#learn-${esc(R.ch)}-${esc(nx.id)}">Next: ${esc(nx.title)} →</a>`:''}${nxc?`<a class="btn primary" href="#learn-${esc(nxc.id)}">Next: Chapter ${esc(nxc.id)}, ${esc(nxc.title)} →</a>`:''}<a class="btn" href="#learn-${esc(R.ch)}">Back to the chapter</a></div></div>`;
 }
 /* ---- events ---- */
 document.addEventListener('click',e=>{

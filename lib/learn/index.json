@@ -1,6 +1,7 @@
 {
   "v": 1,
   "chapters": [
-    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして" }
+    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして" },
+    { "id": "2", "file": "ch2.json", "title": "What is this?", "jp": "これは なんですか" }
   ]
 }
