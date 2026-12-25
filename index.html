@@ -1298,10 +1298,10 @@ ruby.ljro>rt,.jp ruby.ljro>rt{font-family:var(--sans,system-ui,-apple-system,'Se
 .ljkt.ljk2 .jp{font-size:28px}
 .ljkcover .ljkt{cursor:pointer}
 .ljkcover .ljkt small{visibility:hidden}.ljkcover .ljkt.on small{visibility:visible}
-.ljqjp.big{font-size:56px;line-height:1.3;justify-content:center;width:100%}
-.ljopts.big{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ljopts.big .ljopt .jp{font-size:32px;line-height:1.3}
-.ljmatch.big .ljm .jp{font-size:26px;line-height:1.3}
+.ljqjp.ljbig{font-size:56px;line-height:1.3;justify-content:center;width:100%}
+.ljopts.ljbig{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ljopts.ljbig .ljopt .jp{font-size:32px;line-height:1.3}
+.ljmatch.ljbig .ljm .jp{font-size:26px;line-height:1.3}
 .ljtw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-width:100%}
 .ljtable{border-collapse:collapse;width:100%;font-size:15px}
 .ljtable th,.ljtable td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -1328,6 +1328,35 @@ ruby.ljro>rt,.jp ruby.ljro>rt{font-family:var(--sans,system-ui,-apple-system,'Se
 .ljwords .ljwj{font-size:20px;overflow-wrap:anywhere}
 .ljwords .ljwm{font-size:14px;color:var(--ink2)}
 .ljwords .ljwide{grid-column:1/-1}
+.ljrvtop{margin-top:12px;display:grid;gap:12px}
+.ljrvtop h3{font-size:18px}
+.ljrvtop .facts,.ljrvfacts{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
+.ljrvfacts{margin:10px 0 0;text-align:left}
+.ljrvsz{display:grid;gap:6px}
+.ljrvcard{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ljrvcard h3{font-size:17px}
+.ljrvcard a.btn,.ljrvtop a.btn,.ljrvr a.btn{text-decoration:none;display:inline-block}
+.ljdeck{margin-top:12px;display:grid;gap:10px}
+.ljdeck .seg{flex-wrap:wrap}
+.ljdeck .seg small{opacity:.7;margin-left:3px}
+.ljrvl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ljrvr{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.ljrvr.due{border-color:var(--s1)}
+.ljrvh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:7px 12px}
+summary.ljrvh{cursor:pointer;list-style:none}
+summary.ljrvh::-webkit-details-marker{display:none}
+.ljrvr details[open]>summary.ljrvh{background:var(--card2)}
+.ljrvm{display:flex;flex-direction:column;min-width:0}
+.ljrvr .ljwj{font-size:21px;line-height:1.7;overflow-wrap:anywhere}
+.ljrvr.k .ljwj,.ljrvr.a .ljwj{font-size:30px;line-height:1.3}
+.ljrvr small{color:var(--ink2);font-size:13px}
+.ljrvr .ljwm{overflow-wrap:anywhere;font-size:14.5px;color:var(--ink2)}
+.ljrvs{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:3px;min-width:0}
+.ljrva{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px 10px;border-top:1px solid var(--line)}
+.ljrvr.flat .ljrva{border-top:0;padding-top:0}
+.ljdeck .seg{display:flex;width:100%}
+.ljdeck .seg button{flex:1 1 auto;white-space:nowrap;padding:6px 5px;font-size:12.5px}
+.ljend .ljvoc{text-align:left}
 @media(min-width:700px){.ljwords{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.ljwords .ljwide{grid-column:auto}}
 .ljset{margin:0;color:var(--ink2);line-height:1.55}
 .ljbub{max-width:min(100%,560px);padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:grid;gap:2px;cursor:pointer}
@@ -2591,10 +2620,11 @@ function viewHelp(){
       <li><b>Lesson size.</b> On the Extra Kanji, Extra Vocab, Writing and Reviews pages the lesson size has a “My goal” button. It makes every lesson as big as that goal, and follows the goal when you change it. You can also type any number you like.</li>
       <li><b>Changing amounts.</b> A new amount applies from today. Earlier days keep the amount they had, so raising a goal never breaks a streak you already built.</li>
       <li><b>Where it is saved.</b> With the rest of your progress: in this browser, and on your other devices if you are connected.</li></ul>`),
-    T('Learn Japanese',free,`<p>A second part of the site, for learning Japanese from the start. The two buttons at the top left (KanjiPlus and Learn Japanese) switch between them. In Learn Japanese the tabs at the top are chapters instead of the KanjiPlus pages, and each part remembers where you were.</p><ul>
+    T('Learn Japanese',free,`<p>A second part of the site, for learning Japanese from the start. The two buttons at the top left (KanjiPlus and Learn Japanese) switch between them. In Learn Japanese the tabs at the top are Start, Review and the chapters instead of the KanjiPlus pages, and each part remembers where you were.</p><ul>
       <li><b>Chapters.</b> Each chapter is a path of short steps: words, grammar, dialogues, a longer story to read, mixed practice and a test. Do them in order or jump around. The chapter page shows which steps you finished and your best score.</li>
       <li><b>Kana.</b> Chapter 1 teaches hiragana and chapter 2 teaches katakana, in short steps with charts, example words and exercises. In those two chapters the romaji above the kana helps you read at first (the exercises of the kana steps never show it), and you can switch it off at any time.</li>
       <li><b>Exercises.</b> Every step ends with exercises: multiple choice, typing (in romaji, which turns into kana as you type), building a sentence from word tiles, and matching. A wrong answer comes back later until you get it right. Your score is the share you got right at the first try. The chapter test needs 80% to pass, and it asks different questions every time.</li>
+      <li><b>Review.</b> The Review tab brings back the words, kanji and kana of every step you finished, on a schedule of their own (after 4 hours, 8 hours, a day, two days, a week and so on). You type the meaning and the reading, a wrong answer comes back in the same session, and kana are chosen from a few options. Each word and kanji has a Move to main site button: a word goes to Saved words under Reviews, and a kanji goes to Writing, where you practise writing it. It keeps its stage, and you can move it back from the Elsewhere list, which also holds the items you removed. The size of a session is the same setting as the other reviews.</li>
       <li><b>Reading help.</b> The bar at the top of each step has switches for furigana (on, kana only or off), spaces between words, and English (tap a line to see it, or always show it). In chapters 1 and 2 there is one more: romaji, the Latin letters above the kana. In dialogues and stories, tap a line to see what it means.</li>
       <li><b>Progress.</b> It is saved with the rest of your progress, so it follows you to your other devices when you are connected. You do not need a WaniKani account for this part.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
@@ -9339,7 +9369,7 @@ function setRoute(h){
   if(h==='new-kanji')h='extra-kanji';
   if(h==='connect')h='settings';
   S.route=ROUTES.includes(h)?h:ljParse(h)?h:'dashboard';
-  if(LJ.run&&S.route!=='learn-'+LJ.run.ch+'-'+LJ.run.part)LJ.run=null;
+  if(LJ.run&&S.route!==(LJ.run.rv?'learn-review':'learn-'+LJ.run.ch+'-'+LJ.run.part))LJ.run=null;
   ljSite();
   if(S.lesson&&S.lesson.route!==S.route)S.lesson=null;
   if(S.stg&&S.stg.route!==S.route)S.stg=null;
@@ -9902,7 +9932,7 @@ function ljSite(){
 }
 function ljTabs(){
   const n=$('#tabs-lj');if(!n)return;
-  const cur=tabOf(S.route),L=[['learn','Start','Start','Start']].concat((LJ.idx||[]).map(c=>['learn-'+c.id,'Chapter '+c.id,'Ch '+c.id,c.title]));
+  const cur=tabOf(S.route),L=[['learn','Start','Start','Start'],['learn-review','Review','Review','Review: words, kanji and kana from your lessons']].concat((LJ.idx||[]).map(c=>['learn-'+c.id,'Chapter '+c.id,'Ch '+c.id,c.title]));
   n.innerHTML=L.map(t=>`<a href="#${esc(t[0])}" data-r="${esc(t[0])}" title="${esc(t[3])}" aria-current="${t[0]===cur?'page':'false'}"><span class="lg">${esc(t[1])}</span><span class="sh">${esc(t[2])}</span></a>`).join('');
   LJ.tabsFor=LJ.idx;
   const a=n.querySelector('[aria-current=page]');
@@ -9931,6 +9961,7 @@ function viewLearnInner(){
   ljLoadIndex();
   if(LJ.err.idx)return`<div class="sectionhead"><h2>Learn Japanese</h2></div>`+ljLoadCard('The chapters could not be loaded. Check your connection.',true);
   if(!LJ.idx)return`<div class="sectionhead"><h2>Learn Japanese</h2></div>`+ljLoadCard('Loading…');
+  if(r.ch==='review')return ljReviewPage();
   if(!r.ch||!LJ.idx.some(c=>c.id===r.ch))return ljOverview();
   ljLoadCh(r.ch);
   const ch=LJ.ch[r.ch];
@@ -9951,6 +9982,7 @@ function ljOverview(){
   <section class="card ljhero"><div><h3>Learn Japanese from the start</h3><p class="muted" style="margin-top:4px;max-width:66ch">Short chapters with words, grammar, dialogues, a longer story and plenty of exercises. Everything is explained in English, and you can show or hide furigana whenever you like. It works without a WaniKani account. Chapter 1 starts with hiragana and chapter 2 teaches katakana, so you can begin with no Japanese at all.</p></div>
     <div class="ljhow"><div><b>1. Learn the words</b><small>Small sets with notes and a quick quiz.</small></div><div><b>2. Study the grammar</b><small>One idea at a time, with examples and exercises.</small></div><div><b>3. Read and practise</b><small>Dialogues, then a long story built only from what you learned.</small></div></div></section>
   ${ljBar()}
+  ${ljRvCard()}
   <div class="ljchs">${cards}</div>
   ${LJ.note===''?'':`<p class="hint" style="margin:10px 2px 0">${esc(LJ.note||'More chapters will appear here as they are added.')}</p>`}`;
 }
@@ -10134,7 +10166,7 @@ function ljNext(){
   const R=LJ.run;if(!R)return;
   R.fb=null;R.cur=R.q.shift()||null;
   if(R.cur)ljPrep(R.cur);
-  else{const pct=Math.round(100*R.first/R.total),ok=!R.pass||pct>=R.pass;R.end={pct,ok};ljSave(R.ch,R.part,pct,ok)}
+  else{const pct=Math.round(100*R.first/R.total),ok=!R.pass||pct>=R.pass;R.end={pct,ok};if(!R.rv)ljSave(R.ch,R.part,pct,ok)}
   ljPaintRun();ljScrollRun();
 }
 function ljScrollRun(){
@@ -10149,14 +10181,16 @@ function ljGrade(ok,extra){
   if(first&&it.e.k){const b=R.by[it.e.k]||(R.by[it.e.k]=[0,0]);b[1]++;if(ok)b[0]++}
   if(ok){R.ok++;if(first)R.first++}
   else if(it.e.t==='match')R.ok++;
+  else if(R.rv)R.q.splice(Math.min(R.q.length,2+Math.floor(Math.random()*3)),0,{e:it.e,i:it.i,n:it.n});
   else R.q.push({e:it.e,i:it.i,n:it.n});
+  if(R.rv)ljRvGraded(R,it,ok);
   ljPaintRun();
 }
 function ljPaintRun(){
   const el=$('#ljrun');
   if(!el){if(isLj(S.route))render();return}
   el.innerHTML=ljRunInner();
-  const R=LJ.run,f=R&&(R.fb?$('#ljnext'):(R.cur&&R.cur.e.t==='fill'?$('#ljin'):null));
+  const R=LJ.run,f=R&&(R.fb?$('#ljnext'):(R.cur&&/^(fill|en)$/.test(R.cur.e.t)?$('#ljin'):null));
   if(f)setTimeout(()=>{try{f.focus({preventScroll:true})}catch(_){}},0);
 }
 const ljSeq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
@@ -10168,14 +10202,16 @@ function ljRunInner(){
   let h=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button><div class="ljmeter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="num muted">${R.ok} / ${R.total}</span></div><div class="ljq">`;
   if(e.ctx)h+=ljCtxHtml(e.ctx);
   if(e.q)h+=`<p class="ljqi">${ljInline(e.q)}</p>`;
-  if(e.jp)h+=`<div class="ljqjp jp${e.big?' big':''}">${ljJp(e.plain?ljPlain(e.jp):e.jp)}</div>`;
+  if(e.jp)h+=`<div class="ljqjp jp${e.big?' ljbig':''}">${ljJp(e.plain?ljPlain(e.jp):e.jp)}</div>`;
   if(e.en)h+=`<div class="ljqen${e.t==='order'?' lj-lg':''}">${ljInline(e.en)}</div>`;
   if(e.t==='mc'){
-    h+='<div class="ljopts'+(e.big?' big':'')+'" role="group" aria-label="Answers">'+s.ord.map((o,i)=>{
+    h+='<div class="ljopts'+(e.big?' ljbig':'')+'" role="group" aria-label="Answers">'+s.ord.map((o,i)=>{
       let c='ljopt';if(fb){if(o===e.a)c+=' lj-good';else if(i===s.pick)c+=' lj-bad'}
       return`<button type="button" class="${c}" data-lj="opt" data-i="${i}"${fb?' disabled':''}><span class="ljk">${i+1}</span><span>${ljAuto(e.opts[o])}</span></button>`}).join('')+'</div>';
   }else if(e.t==='fill'){
     h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field jp" type="text" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">${e.hint?ljNoRo(()=>ljInline(e.hint)):'Type in romaji. It turns into kana as you type.'}</p>`;
+  }else if(e.t==='en'){
+    h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field" data-en="1" type="text" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer in English" placeholder="Type the meaning" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">${s.warn?esc(s.warn):'Type the meaning in English.'}</p>`;
   }else if(e.t==='order'){
     const chip=(c,w)=>`<button type="button" class="ljchip jp" data-lj="chip" data-id="${c.id}" data-w="${w}"${fb?' disabled':''}>${ljJp(c.t)}</button>`;
     const put=s.put.map(id=>s.chips.find(c=>c.id===id));
@@ -10184,26 +10220,31 @@ function ljRunInner(){
     h+=`<div class="tools"><button type="button" class="btn primary" data-lj="check"${s.put.length&&!fb?'':' disabled'}>Check</button></div>`;
   }else if(e.t==='match'){
     const btn=(i,side,t)=>`<button type="button" class="ljm${s.done.includes(i)?' done':''}${(side==='L'?s.a:s.b)===i?' sel':''}${s.flash&&s.flash[side==='L'?0:1]===i?' lj-bad':''}" data-lj="m${side}" data-i="${i}"${s.done.includes(i)||fb?' disabled':''}>${ljAuto(t)}</button>`;
-    h+=`<div class="ljmatch${e.big?' big':''}"><div class="ljmcol">${s.L.map(i=>btn(i,'L',e.pairs[i][0])).join('')}</div><div class="ljmcol">${s.R.map(i=>btn(i,'R',e.pairs[i][1])).join('')}</div></div>`;
+    h+=`<div class="ljmatch${e.big?' ljbig':''}"><div class="ljmcol">${s.L.map(i=>btn(i,'L',e.pairs[i][0])).join('')}</div><div class="ljmcol">${s.R.map(i=>btn(i,'R',e.pairs[i][1])).join('')}</div></div>`;
   }
   h+='</div>';
   if(fb){
     const last=!R.q.length;
     let ans='';
-    if(!fb.ok){
-      if(e.t==='fill'){
+    if(!fb.ok||fb.close){
+      if(e.t==='en'||(e.t==='fill'&&e.show)){
+        const jp=e.t==='fill'?' class="jp"':'';
+        ans=(!fb.ok&&s.val?`<p class="ljfa">You typed: <span${jp}>${esc(s.val)}</span></p>`:'')+`<p class="ljfa">Answer: <span${jp}>${esc(e.show||e.a[0])}</span></p>`;
+      }
+      else if(e.t==='fill'){
         const pick=e.a.find(x=>/\{[^{}|]+\|[^{}|]+\}/.test(x))||e.a.find(x=>!/[\u4e00-\u9fff]/.test(x))||e.a[0];
         ans=(s.val?`<p class="ljfa">You typed: <span class="jp">${esc(s.val)}</span></p>`:'')+`<p class="ljfa">Answer: <span class="jp">${ljJp(pick)}</span></p>`;
       }
       else if(e.t==='order')ans=`<p class="ljfa">Answer: <span class="jp">${ljJp(e.w.join(' '))}</span></p>`;
       else if(e.t==='mc')ans=`<p class="ljfa">Answer: ${ljAuto(e.opts[e.a])}</p>`;
     }
-    const msg=fb.ok?'Correct.':(e.t==='match'?'Done, with a few slips.':'Not correct.');
-    h+=`<div class="ljfb ${fb.ok?'lj-good':'lj-bad'}" role="status"><div><b>${msg}</b>${ans}${e.why?`<p class="ljfw">${ljInline(e.why)}</p>`:''}${e.t==='match'&&fb.miss?`<p class="ljfw">${fb.miss} wrong ${fb.miss===1?'match':'matches'}.</p>`:''}</div><button type="button" class="btn primary" id="ljnext" data-lj="next">${last?'Finish':'Continue'}</button></div>`;
+    const msg=fb.ok?(fb.close?'Close enough.':'Correct.'):(e.t==='match'?'Done, with a few slips.':'Not correct.');
+    h+=`<div class="ljfb ${fb.ok?'lj-good':'lj-bad'}" role="status"><div><b>${msg}</b>${ans}${e.why?`<p class="ljfw">${ljInline(e.why)}</p>`:''}${fb.stage?stageLineHtml(fb.stage,'qstage'):''}${e.t==='match'&&fb.miss?`<p class="ljfw">${fb.miss} wrong ${fb.miss===1?'match':'matches'}.</p>`:''}</div><button type="button" class="btn primary" id="ljnext" data-lj="next">${last?'Finish':'Continue'}</button></div>`;
   }
   return h;
 }
 function ljEndHtml(){
+  if(LJ.run&&LJ.run.rv)return ljRvEndHtml();
   const R=LJ.run,E=R.end,ch=LJ.ch[R.ch],i=ch.parts.findIndex(p=>p.id===R.part),nx=ch.parts[i+1],rec=ljRec(R.ch,R.part),nxc=!nx&&E.ok?ljNextCh(R.ch):null;
   const test=!!R.pass;
   const title=test?(E.ok?'Test passed':'Test not passed'):'Finished';
@@ -10229,6 +10270,12 @@ document.addEventListener('click',e=>{
     case'kcover':LJ.kcover=!LJ.kcover;render();break;
     case'kt':if(LJ.kcover)el.classList.toggle('on');break;
     case'retry':ljRetry();break;
+    case'rvdeck':LJ.rvDeck=d.d;render();break;
+    case'rvstart':ljRvStart(String(d.d||'w,k,a').split(','));break;
+    case'rvmove':ljRvMove(d.key);break;
+    case'rvback':ljRvBack(d.key);break;
+    case'rvrm':ljRvRemove(d.key,1);break;
+    case'rvput':ljRvRemove(d.key,0);break;
     case'start':case'again':ljStart();break;
     case'quit':LJ.run=null;render();break;
     case'next':ljNext();break;
@@ -10251,13 +10298,18 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
   if(!(e.target.dataset&&e.target.dataset.ljform))return;
   e.preventDefault();
-  const R=LJ.run,inp=$('#ljin');if(!R||R.fb||!R.cur||R.cur.e.t!=='fill'||!inp||!inp.value.trim())return;
+  const R=LJ.run,inp=$('#ljin');if(!R||R.fb||!R.cur||!/^(fill|en)$/.test(R.cur.e.t)||!inp||!inp.value.trim())return;
   const it=R.cur;it.st.val=inp.value;
+  if(it.e.t==='en'){
+    if(/[\u3040-\u30ff\u3400-\u9fff]/.test(inp.value)){it.st.warn='Type the meaning in English, not in Japanese.';ljPaintRun();return}
+    it.st.warn='';
+    const r=checkMeaning(inp.value,it.e.a);ljGrade(r>0,{close:r===1});return;
+  }
   const got=ljNorm(inp.value);
   ljGrade(ljAnsList(it.e).includes(got));
 });
 document.addEventListener('input',e=>{
-  if(e.target.id!=='ljin')return;
+  if(e.target.id!=='ljin'||e.target.dataset.en)return;
   const v=toKana(e.target.value,false);if(v!==e.target.value)e.target.value=v;
 });
 document.addEventListener('keydown',e=>{
@@ -10270,6 +10322,283 @@ document.addEventListener('keydown',e=>{
     const i=+e.key-1;if(i<R.cur.st.ord.length){e.preventDefault();R.cur.st.pick=i;ljGrade(R.cur.st.ord[i]===R.cur.e.a)}
   }
 });
+/* ---- Review: the words, kanji and kana of every step you finished, on a schedule of their own ----
+   Each item is one record in S.srs, {s,n,c,w,u} like all the others: 'Lw<word>|<reading>', 'Lk<kanji>' and 'La<kana>'.
+   m:1 means it was moved to the main site (a word to Saved words, a kanji to Writing) and x:1 that it was removed. */
+const LJ_RV={w:'Lw',k:'Lk',a:'La'},LJ_RVN={w:'Words',k:'Kanji',a:'Kana'};
+const ljTxt=s=>ljPlain(String(s==null?'':s)).replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+const ljScript=g=>/[\u30a1-\u30fa]/.test(String(g)[0])?'kata':'hira';
+/* "Mr, Ms (after a name)": every part is an answer, with and without what is in brackets */
+function ljRvSplit(en){
+  const t=ljTxt(en),parts=[];let depth=0,cur='';
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(c==='(')depth++;else if(c===')')depth=Math.max(0,depth-1);
+    if(!depth&&(c===';'||(c===','&&/\s/.test(t[i+1]||'')))){parts.push(cur);cur=''}else cur+=c;
+  }
+  parts.push(cur);
+  const out=new Set(),add=x=>{x=x.replace(/\s+/g,' ').trim();if(x)out.add(x)};
+  for(const p of parts){
+    const a=p.replace(/\s*\([^)]*\)/g,'').trim();
+    add(a);add(p.replace(/[()]/g,''));
+    if(/^to /i.test(a))add(a.slice(3));
+    if(/^(a|an|the) /i.test(a))add(a.replace(/^(a|an|the) /i,''));
+  }
+  return[...out];
+}
+/* every word, kanji and kana of the chapters, and whether the step it comes from is finished (open) */
+function ljRvData(){
+  const wm=new Map(),am=new Map(),cnt={hira:{},kata:{}};
+  for(const m of LJ.idx){
+    const ch=LJ.ch[m.id];if(!ch)continue;
+    for(const p of ch.parts){
+      const rec=ljRec(ch.id,p.id),open=!!(rec&&rec.d);
+      let words=[];
+      if(p.type==='vocab')words=p.items||[];
+      else if(p.type==='kana')for(const b of p.blocks||[]){
+        if(b.k==='words')words=words.concat(b.items||[]);
+        else if(b.k==='kana')for(const r of b.rows||[])for(const c of r.c||[]){
+          if(!c||!c[0]||!c[1])continue;
+          const g=String(c[0]);let a=am.get(g);
+          if(!a){a={key:LJ_RV.a+g,deck:'a',glyph:g,rom:String(c[1]),script:ljScript(g),open:false};am.set(g,a)}
+          if(open)a.open=true;
+        }
+      }
+      for(const w of words){
+        if(!w||!w.jp||!w.en||/^〜/.test(w.jp))continue;
+        const plain=ljPlain(w.jp),kana=ljKana(w.jp),key=LJ_RV.w+plain+(plain!==kana?'|'+kana:'');
+        let it=wm.get(key);
+        if(!it){it={key,deck:'w',jp:w.jp,plain,kana,en:ljTxt(w.en),ans:ljRvSplit(w.en),alt:w.alt||[],kj:plain!==kana,open:false};wm.set(key,it)}
+        if(open)it.open=true;
+      }
+    }
+  }
+  for(const a of am.values())cnt[a.script][a.rom]=(cnt[a.script][a.rom]||0)+1;
+  for(const a of am.values())a.dup=cnt[a.script][a.rom]>1;
+  const D={decks:{w:[],k:[],a:[]},locked:{w:0,k:0,a:0}},allK=new Set(),km=new Map();
+  for(const it of wm.values()){
+    for(const c of it.plain)if(isKanjiCh(c)&&KWd[c])allK.add(c);
+    if(!it.open){D.locked.w++;continue}
+    D.decks.w.push(it);
+    for(const c of it.plain)if(isKanjiCh(c)&&KWd[c]&&!km.has(c)){
+      const means=hwMean(c).split(/,\s*/).map(x=>x.trim()).filter(Boolean),kr=kanjiReadings(c);
+      const acc=[...readingSet(kr.on.concat(kr.kunAll))];
+      km.set(c,{key:LJ_RV.k+c,deck:'k',ch:c,from:it.plain,means,acc,show:(kr.on.slice(0,3).concat(kr.kun.slice(0,3))).join('、')});
+    }
+  }
+  D.decks.k=[...km.values()];D.locked.k=allK.size-km.size;
+  for(const a of am.values()){if(a.open)D.decks.a.push(a);else D.locked.a++}
+  return D;
+}
+function ljRvState(it){
+  const r=S.srs[it.key]||null,t=nowS();
+  let st='new';
+  if(r&&r.x)st='removed';else if(r&&r.m)st='moved';
+  else if(r&&r.s>=9)st='burned';
+  else if(r&&r.s>=1)st=r.n&&r.n<=t?'due':'later';
+  return{st,r};
+}
+function ljRvStats(D){
+  const t=nowS(),o={due:0,fresh:0,open:0,next:null,by:{}};
+  for(const d of['w','k','a']){
+    const b=o.by[d]={n:0,due:0,fresh:0,els:0};
+    for(const it of D.decks[d]){
+      const{st,r}=ljRvState(it);
+      if(st==='moved'||st==='removed'){b.els++;continue}
+      b.n++;o.open++;
+      if(st==='due')b.due++;else if(st==='new')b.fresh++;
+      if(r&&r.s>=1&&r.s<9&&r.n&&r.n>t&&(o.next==null||r.n<o.next))o.next=r.n;
+    }
+    o.due+=b.due;o.fresh+=b.fresh;
+  }
+  return o;
+}
+function ljRvFind(key){const D=ljRvData();for(const d of['w','k','a'])for(const it of D.decks[d])if(it.key===key)return it;return null}
+/* where an item lives on the main site: a word is a saved word, a kanji is practised in Writing */
+const ljRvMainKey=it=>it.deck==='w'?rwKey(it.plain,it.kana):it.deck==='k'?'h'+it.ch:null;
+const ljRvWhere=it=>it.deck==='w'?'Saved words':'Writing';
+
+/* ---- the questions of one item ---- */
+function ljRvWhy(it){
+  if(it.deck==='w')return it.jp+' · '+it.en;
+  if(it.deck==='k')return it.ch+' · '+it.means.join(', ')+(it.show?' · '+it.show:'');
+  return it.glyph+' is “'+it.rom+'”';
+}
+function ljRvExercises(it,D){
+  const key=it.key,why=ljRvWhy(it);
+  if(it.deck==='w'){
+    const out=[{t:'en',key,k:'rv',q:'What does this mean?',jp:it.plain,plain:1,a:it.ans,show:it.ans.slice(0,3).join(', '),why}];
+    if(it.kj)out.push({t:'fill',key,k:'rv',q:'Type the reading in kana.',jp:it.plain,plain:1,a:[it.kana,it.plain].concat(it.alt||[]),show:it.kana,why});
+    return out;
+  }
+  if(it.deck==='k'){
+    const out=[{t:'en',key,k:'rv',q:'What does this kanji mean?',jp:it.ch,plain:1,big:1,a:it.means,show:it.means.slice(0,3).join(', '),why}];
+    if(it.acc.length)out.push({t:'fill',key,k:'rv',q:'Type a reading of this kanji in kana.',hint:'Any on’yomi or kun’yomi counts. Type in romaji: it turns into kana as you type.',jp:it.ch,plain:1,big:1,a:it.acc,show:it.show,why});
+    return out;
+  }
+  /* kana: which sound, and which kana (not for a sound that two kana share) */
+  const same=D.decks.a.filter(x=>x.script===it.script&&x.key!==it.key),pool=same.length>=3?same:D.decks.a.filter(x=>x.key!==it.key);
+  const pick=f=>{const seen=new Set([f(it)]),o=[];for(const x of shuffle(pool.slice())){const v=f(x);if(seen.has(v))continue;seen.add(v);o.push(v);if(o.length===3)break}return o};
+  const out=[],so=pick(x=>x.rom);
+  if(so.length)out.push({t:'mc',key,k:'rv',q:'Which sound is this?',jp:it.glyph,big:1,opts:[it.rom].concat(so),a:0,why});
+  const go=it.dup?[]:pick(x=>x.glyph).filter((g,i,a)=>{const x=pool.find(y=>y.glyph===g);return x&&x.rom!==it.rom});
+  if(!it.dup&&go.length)out.push({t:'mc',key,k:'rv',q:'Which kana is “'+it.rom+'”?',big:1,opts:[it.glyph].concat(go),a:0,why});
+  if(!out.length)out.push({t:'mc',key,k:'rv',q:'Which sound is this?',jp:it.glyph,big:1,opts:[it.rom,'?'],a:0,why});
+  return out;
+}
+
+/* ---- a session ---- */
+function ljRvStart(decks){
+  const D=ljRvData();let due=[],fresh=[];
+  for(const d of decks)for(const it of D.decks[d]||[]){const st=ljRvState(it).st;if(st==='due')due.push(it);else if(st==='new')fresh.push(it)}
+  const list=revCut(shuffle(due).concat(fresh));
+  if(!list.length){toast('Nothing to review right now.');return}
+  const qs=[],items=new Map();
+  for(const it of list){const ex=ljRvExercises(it,D);items.set(it.key,{it,need:ex.length,got:0,slips:0});for(const e of ex)qs.push(e)}
+  shuffle(qs);
+  LJ.run={rv:1,ch:'review',part:'',pass:0,decks:decks.slice(),q:qs.map((e,i)=>({e,i,n:0})),total:qs.length,ok:0,first:0,by:{},cur:null,fb:null,end:null,items,done:[]};
+  ljNext();window.scrollTo(0,0);
+}
+/* an answer was graded: the item is finished when all its questions are right, and then its schedule moves on */
+function ljRvGraded(R,it,ok){
+  const st=R.items&&R.items.get(it.e.key);if(!st)return;
+  if(!ok){st.slips++;return}
+  st.got++;
+  if(st.got<st.need)return;
+  const key=st.it.key,old=S.srs[key]||null,t=nowS(),from=old&&old.s>=1?old.s:0;
+  const nw=from<1?{s:1,n:t+SRS_HOURS[1]*HOUR,c:st.slips?0:1,w:st.slips?1:0,u:t}:applySrs(old,st.slips>0);
+  S.srs[key]=Object.assign({},old||{},nw);
+  persistLater('srs',()=>S.srs);
+  R.fb.stage={from,to:nw.s,next:nw.n};
+  R.done.push({it:st.it,mistake:st.slips>0,from,to:nw.s});
+  qStagePop(from,nw.s,nw.n);
+}
+function ljRvLeft(decks){
+  let n=0;
+  const D=ljRvData();
+  for(const d of decks)for(const it of D.decks[d]||[]){const st=ljRvState(it).st;if(st==='due'||st==='new')n++}
+  return n;
+}
+function ljRvEndHtml(){
+  const R=LJ.run,E=R.end,up=R.done.filter(x=>x.to>x.from).length,down=R.done.filter(x=>x.to<x.from).length,slips=R.done.filter(x=>x.mistake),left=ljRvLeft(R.decks);
+  const nxt=R.done.reduce((m,x)=>{const r=S.srs[x.it.key];return r&&r.n&&r.s<9&&(m==null||r.n<m)?r.n:m},null);
+  const row=x=>{const it=x.it;return`<li class="ljw"><span class="jp ljwj">${it.deck==='w'?ljJp(it.jp):esc(it.ch||it.glyph)}</span><span class="ljwm">${it.deck==='w'?ljInline(it.en):it.deck==='k'?esc(it.means.slice(0,3).join(', ')):'“'+esc(it.rom)+'”'}</span></li>`};
+  return`<div class="ljend"><h3>Review finished</h3><div class="ljscore" aria-label="Score">${E.pct}%</div><p>${R.first} of ${R.total} answers right at the first try.</p>
+    <div class="facts ljrvfacts"><div class="fact"><b>${R.done.length}</b><span>items finished</span></div><div class="fact"><b>${up}</b><span>moved up a stage</span></div><div class="fact"><b>${down}</b><span>moved down</span></div>${nxt?`<div class="fact"><b>${esc(waitWords(Math.max(60,nxt-nowS())))}</b><span>until your next review</span></div>`:''}</div>
+    ${slips.length?`<h4 class="ljgh" style="margin-top:12px">Needs another look</h4><ul class="ljvoc">${slips.map(row).join('')}</ul>`:''}
+    <div class="tools">${left?`<button type="button" class="btn primary" data-lj="rvstart" data-d="${esc(R.decks.join(','))}">Review ${plural(left,'more item','more items')}</button>`:''}<button type="button" class="btn${left?'':' primary'}" data-lj="quit">Back to Review</button></div></div>`;
+}
+
+/* ---- moving to the main site and back ---- */
+function ljRvMove(key){
+  const it=ljRvFind(key);if(!it||it.deck==='a')return;
+  const rec=S.srs[key]||{s:0,c:0,w:0},t=nowS(),mk=ljRvMainKey(it),old=S.srs[mk],started=rec.s>=1;
+  const had=!!(old&&!old.x&&(it.deck==='w'||old.s>=1));
+  if(!had){
+    if(it.deck==='w'){
+      rwSave(it.plain,it.kana,rwGloss(it.en),'');
+      if(started)S.srs[mk]=Object.assign({},S.srs[mk],{s:rec.s,n:rec.n||t,c:rec.c||0,w:rec.w||0,u:t});
+    }else S.srs[mk]={s:started?rec.s:1,n:started?(rec.n||t):t,c:rec.c||0,w:rec.w||0,u:t};
+  }
+  S.srs[key]=Object.assign({},rec,{m:1,u:t});
+  persistLater('srs',()=>S.srs);
+  toast(had?'Already on the main site ('+ljRvWhere(it)+'), so it keeps the progress it has there.':'Moved to '+ljRvWhere(it)+' on the main site'+(started?'. It keeps its stage.':'.'));
+  render();
+}
+function ljRvBack(key){
+  const it=ljRvFind(key),rec=S.srs[key];if(!it||!rec||!rec.m)return;
+  const t=nowS(),mk=ljRvMainKey(it),main=mk?S.srs[mk]:null,nw=Object.assign({},rec);
+  delete nw.m;
+  if(main&&!main.x&&main.s>=1){nw.s=main.s;nw.n=main.n||t;nw.c=main.c||0;nw.w=main.w||0}
+  nw.u=t;S.srs[key]=nw;
+  if(mk&&main&&!main.x){
+    if(it.deck==='w')srsRemove(mk);
+    else S.srs[mk]={s:0,n:null,c:0,w:0,u:t};
+  }
+  persistLater('srs',()=>S.srs);
+  toast('Back in Review, with the progress it made on the main site.');
+  render();
+}
+function ljRvRemove(key,on){
+  const rec=Object.assign({s:0,c:0,w:0},S.srs[key]||{}),t=nowS();
+  rec.u=t;if(on)rec.x=1;else delete rec.x;
+  S.srs[key]=rec;persistLater('srs',()=>S.srs);
+  render();
+}
+
+/* ---- the page ---- */
+function ljRvMainText(it){
+  const mk=ljRvMainKey(it),m=mk&&S.srs[mk],where=ljRvWhere(it);
+  if(!m||m.x||(it.deck==='k'&&!(m.s>=1)))return'Not on the main site any more';
+  return where+' · '+(m.s>=1?stageName(m.s)+(m.s<9&&m.n?' · '+srsNextText(m.s,m.n):''):'saved, not started yet');
+}
+function ljRvRow(it,flat){
+  const{st,r}=ljRvState(it);
+  const big=it.deck==='w'?`<span class="jp ljwj">${ljJp(it.jp)}</span>`:`<span class="jp ljwj">${esc(it.ch||it.glyph)}</span>`;
+  const sub=it.deck==='w'?`<span class="ljwm">${ljInline(it.en)}</span>${it.kj?`<small class="jp">${esc(it.kana)}</small>`:''}`
+    :it.deck==='k'?`<span class="ljwm">${esc(it.means.slice(0,3).join(', '))}</span><small class="jp">${esc(it.show)}</small>`
+    :`<span class="ljwm">“${esc(it.rom)}”</span><small>${it.script==='kata'?'Katakana':'Hiragana'}</small>`;
+  const key=esc(it.key);
+  let mid,act;
+  if(st==='moved'){
+    mid=`<span class="ljtag" style="--tc:var(--s1)">On the main site</span><small>${esc(ljRvMainText(it))}</small>`;
+    act=`<button type="button" class="btn sm" data-lj="rvback" data-key="${key}">Move back here</button><a class="btn sm" href="${it.deck==='w'?'#review':'#writing'}">Open</a>`;
+  }else if(st==='removed'){
+    mid=`<span class="ljtag">Removed</span><small>It is not asked any more.</small>`;
+    act=`<button type="button" class="btn sm" data-lj="rvput" data-key="${key}">Put back</button>`;
+  }else{
+    const g=r&&r.s>=1?stageGroup(r.s):0,nm=r&&r.s>=1?stageName(r.s):'New';
+    mid=`<span class="ljtag" style="--tc:${g?'var(--'+['','app','guru','mas','enl','bur'][g]+')':'var(--ink3)'}">${esc(nm)}</span>${r&&r.s>=1?`<small>${esc(srsNextText(r.s,r.n))}</small>`:''}`;
+    act=(it.deck==='a'?'':`<button type="button" class="btn sm" data-lj="rvmove" data-key="${key}" title="Study it under ${esc(ljRvWhere(it))} on the main site instead">Move to main site</button>`)+`<button type="button" class="linkbtn" data-lj="rvrm" data-key="${key}">Remove</button>`;
+  }
+  const head=`<div class="ljrvm">${big}${sub}</div><div class="ljrvs">${mid}</div>`;
+  return flat?`<li class="ljrvr flat ${it.deck} ${st}"><div class="ljrvh">${head}</div><div class="ljrva">${act}</div></li>`
+    :`<li class="ljrvr ${it.deck} ${st}"><details><summary class="ljrvh">${head}</summary><div class="ljrva">${act}</div></details></li>`;
+}
+function ljRvCard(){
+  if(!LJ.idx||!LJ.idx.every(m=>LJ.ch[m.id]))return'';
+  const D=ljRvData(),o=ljRvStats(D);
+  if(!o.open)return'';
+  const bits=[o.due?plural(o.due,'item is','items are')+' due now':'Nothing is due right now',o.fresh?plural(o.fresh,'new item','new items')+' to start':''].filter(Boolean).join(' · ');
+  return`<section class="card ljrvcard"><div><h3>Review</h3><p class="muted">${esc(bits)}</p></div><a class="btn${o.due||o.fresh?' primary':''}" href="#learn-review">Open Review</a></section>`;
+}
+function ljReviewPage(){
+  for(const m of LJ.idx)ljLoadCh(m.id);
+  const head=`<div class="ljcrumb"><a href="#learn">Learn Japanese</a> › Review</div><div class="sectionhead"><h2>Review</h2><span class="muted">Words, kanji and kana from your lessons</span></div>`;
+  if(LJ.idx.some(m=>LJ.err[m.id]))return head+ljLoadCard('Some chapters could not be loaded. Check your connection.',true);
+  if(!LJ.idx.every(m=>LJ.ch[m.id]))return head+ljLoadCard('Loading…');
+  if(LJ.run&&LJ.run.rv)return head+ljBar()+`<section class="card ljrun" id="ljrun">${ljRunInner()}</section>`;
+  const D=ljRvData(),o=ljRvStats(D),tot=o.due+o.fresh,n=Math.min(tot,revSize()||tot);
+  const open=D.decks.w.length+D.decks.k.length+D.decks.a.length;
+  if(!open)return head+`<section class="card ljrvtop"><div><h3>Nothing to review yet</h3><p class="muted" style="margin-top:4px;max-width:66ch">When you finish a step, its words, kanji and kana come back here on a schedule, first after four hours, then after eight hours, a day, two days, a week and so on. You type the meaning and the reading, and a wrong answer comes back in the same session. Finish the first step of chapter 1 to start.</p></div><div class="tools"><a class="btn primary" href="#learn-1">Go to chapter 1</a></div></section>`;
+  const deck=['w','k','a','e'].includes(LJ.rvDeck)?LJ.rvDeck:'w';
+  const els=[];
+  for(const d of['w','k','a'])for(const it of D.decks[d]){const st=ljRvState(it).st;if(st==='moved'||st==='removed')els.push(it)}
+  const rank={due:0,new:1,later:2,burned:3};
+  const rows=d=>D.decks[d].map(it=>({it,s:ljRvState(it)})).filter(x=>x.s.st!=='moved'&&x.s.st!=='removed').sort((a,b)=>rank[a.s.st]-rank[b.s.st]||(a.s.r&&b.s.r?(a.s.r.n||0)-(b.s.r.n||0):0)).map(x=>x.it);
+  const seg=[['w','Words',o.by.w.n],['k','Kanji',o.by.k.n],['a','Kana',o.by.a.n],['e','Elsewhere',els.length]].map(x=>`<button type="button" data-lj="rvdeck" data-d="${x[0]}" aria-pressed="${deck===x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('');
+  const hints={
+    w:'Tap a word to move it to the main site, where it joins your Saved words under Reviews, or to remove it. It keeps its stage when you move it, and you can move it back.',
+    k:'Tap a kanji to move it to the main site, where you practise writing it under Writing, or to remove it. It keeps its stage when you move it, and you can move it back.',
+    a:'Kana stay here: you see a kana and choose its sound, and the other way round. Tap one to remove it.'
+  };
+  let body;
+  if(deck==='e'){
+    body=els.length?`<p class="hint">Words and kanji you moved to the main site, and items you removed. Move them back to ask them here again.</p><ul class="ljrvl">${els.map(it=>ljRvRow(it,1)).join('')}</ul>`:`<p class="muted">Nothing here. Words and kanji you move to the main site, and items you remove, are listed here.</p>`;
+  }else{
+    const b=o.by[deck],list=rows(deck),lk=D.locked[deck];
+    body=`<div class="tools"><button type="button" class="btn sm primary" data-lj="rvstart" data-d="${deck}"${b.due+b.fresh?'':' disabled'}>Review these (${b.due+b.fresh})</button><span class="muted">${b.due?plural(b.due,'item is','items are')+' due, ':''}${plural(b.fresh,'new item','new items')}</span></div>
+      <p class="hint">${hints[deck]}</p>
+      ${list.length?`<ul class="ljrvl">${list.map(it=>ljRvRow(it)).join('')}</ul>`:`<p class="muted">Nothing in this deck yet.</p>`}
+      ${lk?`<p class="hint">${plural(lk,'more item unlocks','more items unlock')} as you finish more steps.</p>`:''}`;
+  }
+  const facts=`<div class="facts"><div class="fact"><b>${o.due}</b><span>due now</span></div><div class="fact"><b>${o.fresh}</b><span>new, not started</span></div><div class="fact"><b>${o.due?'now':o.next?esc(waitWords(Math.max(60,o.next-nowS()))):'–'}</b><span>next review</span></div><div class="fact"><b>${open}</b><span>unlocked so far</span></div></div>`;
+  return head+`<section class="card ljrvtop"><div><h3>Review what you learned</h3><p class="muted" style="margin-top:4px;max-width:66ch">Everything from the steps you finished comes back here on a schedule. Type the meaning and the reading; a wrong answer comes back in the same session. Kana are chosen from a few options.</p></div>${facts}
+    <div class="tools"><button type="button" class="btn primary" data-lj="rvstart" data-d="w,k,a"${tot?'':' disabled'}>${tot?'Review '+plural(n,'item','items')+' now':'Nothing is due right now'}</button></div>
+    ${tot?`<div class="ljrvsz"><span class="muted">How many in one session</span>${revCtl(tot,'How many in one session')}</div>`:''}</section>
+  ${ljBar()}
+  <section class="card ljdeck"><div class="seg" role="group" aria-label="Deck">${seg}</div>${body}</section>`;
+}
 /* ==/FEAT:learn== */
 
 /* ---------- start ---------- */

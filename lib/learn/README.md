@@ -160,6 +160,16 @@ Other fields every exercise may have:
 
 A wrong answer comes back later in the same run. The score is the share answered right at the first try, shown as a percentage. The chapter page shows each step's best score; a step counts as done after its first finished run, and a test only when it reaches the pass mark. In practice, prefer typing and building sentences to multiple choice and matching: a learner can guess a multiple-choice question without knowing the answer.
 
+## What the Review tab takes from a chapter
+
+Nothing has to be added to a chapter for the Review tab. Once a step is finished, the page takes from it:
+
+- every word of a `vocab` step and of the `words` blocks in `kana` steps (not the ones that start with `〜`): the learner types the meaning in English, and the reading in kana when the word has kanji. The English of a word counts as several answers: it is split at commas and semicolons, and a bracket such as `(language)` is accepted with and without. Write the `en` of a word so that a learner who knows it would type one of those parts;
+- every kanji in those words: the learner types its meaning, and any on'yomi or kun'yomi;
+- every cell of the `kana` charts: the learner chooses the sound of a kana and the kana of a sound (not when two kana share the sound, like じ and ぢ).
+
+Two words with the same spelling and reading are one item, whichever chapter they are in.
+
 ## Checklist before adding a chapter
 
 - The file is valid JSON and its `id` matches the line in `index.json`.
