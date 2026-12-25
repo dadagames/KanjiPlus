@@ -376,7 +376,8 @@
             "です"
           ],
           "x": [
-            "の"
+            "の",
+            "も"
           ]
         },
         {
@@ -390,7 +391,8 @@
             "です"
           ],
           "x": [
-            "か"
+            "か",
+            "と"
           ]
         },
         {
@@ -426,30 +428,15 @@
           "why": "さん goes after other people’s names, never your own."
         },
         {
-          "t": "match",
-          "q": "Match the words with their meanings.",
-          "pairs": [
-            [
-              "{私|わたし}",
-              "I"
-            ],
-            [
-              "{先生|せんせい}",
-              "teacher"
-            ],
-            [
-              "{友達|ともだち}",
-              "friend"
-            ],
-            [
-              "{学生|がくせい}",
-              "student"
-            ],
-            [
-              "です",
-              "am, is, are"
-            ]
-          ]
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I am Japanese.",
+          "a": [
+            "{私|わたし}は {日本人|にほんじん}です。",
+            "{日本人|にほんじん}です。"
+          ],
+          "why": "Topic, noun, です: {私|わたし}は {日本人|にほんじん}です。",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         }
       ]
     },
@@ -590,16 +577,13 @@
       ],
       "exercises": [
         {
-          "t": "mc",
-          "q": "Turn the sentence into a question.",
+          "t": "fill",
+          "q": "Make it a question: type the missing word.",
           "jp": "{田中|たなか}さんは {先生|せんせい}です＿",
-          "opts": [
-            "か",
-            "は",
-            "です"
+          "a": [
+            "か"
           ],
-          "a": 0,
-          "why": "か at the end makes it a question."
+          "why": "か at the end makes a question."
         },
         {
           "t": "mc",
@@ -624,7 +608,8 @@
             "か"
           ],
           "x": [
-            "の"
+            "の",
+            "も"
           ]
         },
         {
@@ -639,7 +624,8 @@
             "か"
           ],
           "x": [
-            "だれ"
+            "だれ",
+            "の"
           ]
         },
         {
@@ -674,30 +660,15 @@
           "why": "No はい or いいえ for a question word, and no さん for your own name."
         },
         {
-          "t": "match",
-          "q": "Match each word with its meaning.",
-          "pairs": [
-            [
-              "{何|なん}",
-              "what"
-            ],
-            [
-              "だれ",
-              "who"
-            ],
-            [
-              "はい",
-              "yes"
-            ],
-            [
-              "いいえ",
-              "no"
-            ],
-            [
-              "か",
-              "question marker"
-            ]
-          ]
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Is Mei a doctor?",
+          "a": [
+            "メイさんは {医者|いしゃ}ですか。",
+            "メイは {医者|いしゃ}ですか。"
+          ],
+          "why": "Add か to the end.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         }
       ]
     },
@@ -799,15 +770,15 @@
       ],
       "exercises": [
         {
-          "t": "mc",
-          "q": "Say that Ken is not a teacher.",
-          "jp": "ケンさんは {先生|せんせい}＿＿＿＿。",
-          "opts": [
+          "t": "fill",
+          "q": "Say that Ken is not a teacher: type the missing word.",
+          "jp": "ケンさんは {先生|せんせい}＿＿＿＿＿＿＿。",
+          "a": [
             "じゃありません",
-            "です",
-            "ですか"
+            "じゃないです",
+            "ではありません"
           ],
-          "a": 0
+          "why": "Swap です for じゃありません."
         },
         {
           "t": "order",
@@ -820,7 +791,8 @@
             "じゃありません"
           ],
           "x": [
-            "です"
+            "です",
+            "か"
           ]
         },
         {
@@ -876,30 +848,19 @@
           ]
         },
         {
-          "t": "match",
-          "q": "Match each word with its meaning.",
-          "pairs": [
-            [
-              "です",
-              "am, is, are"
-            ],
-            [
-              "じゃありません",
-              "am not, is not"
-            ],
-            [
-              "はい",
-              "yes"
-            ],
-            [
-              "いいえ",
-              "no"
-            ],
-            [
-              "{違|ちが}います",
-              "that’s wrong"
-            ]
-          ]
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I am not a doctor.",
+          "a": [
+            "{私|わたし}は {医者|いしゃ}じゃありません。",
+            "{私|わたし}は {医者|いしゃ}じゃないです。",
+            "{私|わたし}は {医者|いしゃ}ではありません。",
+            "{医者|いしゃ}じゃありません。",
+            "{医者|いしゃ}じゃないです。",
+            "{医者|いしゃ}ではありません。"
+          ],
+          "why": "Swap です for じゃありません.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         }
       ]
     },
@@ -1141,7 +1102,8 @@
             "です"
           ],
           "x": [
-            "は"
+            "は",
+            "と"
           ]
         },
         {
@@ -1199,26 +1161,15 @@
           "a": 0
         },
         {
-          "t": "match",
-          "q": "Match each particle with its job.",
-          "pairs": [
-            [
-              "も",
-              "also"
-            ],
-            [
-              "と",
-              "and (between nouns)"
-            ],
-            [
-              "は",
-              "marks the topic"
-            ],
-            [
-              "か",
-              "makes a question"
-            ]
-          ]
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Lisa is American too.",
+          "a": [
+            "リサさんも アメリカ{人|じん}です。",
+            "リサも アメリカ{人|じん}です。"
+          ],
+          "why": "も takes the place of は.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         }
       ]
     },
@@ -1322,7 +1273,8 @@
             "{友達|ともだち}"
           ],
           "x": [
-            "は"
+            "は",
+            "と"
           ]
         },
         {
@@ -1338,7 +1290,8 @@
             "です"
           ],
           "x": [
-            "も"
+            "も",
+            "と"
           ]
         },
         {
@@ -1386,26 +1339,13 @@
           ]
         },
         {
-          "t": "match",
-          "q": "Match the phrases with their meanings.",
-          "pairs": [
-            [
-              "{私|わたし}の {友達|ともだち}",
-              "my friend"
-            ],
-            [
-              "{日本語|にほんご}の {先生|せんせい}",
-              "a Japanese teacher"
-            ],
-            [
-              "{大学|だいがく}の {学生|がくせい}",
-              "a university student"
-            ],
-            [
-              "{友達|ともだち}の {名前|なまえ}",
-              "a friend’s name"
-            ]
-          ]
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "my friend’s name",
+          "a": [
+            "{私|わたし}の {友達|ともだち}の {名前|なまえ}"
+          ],
+          "why": "Chains of の are read from the end: the name of my friend."
         }
       ]
     },
@@ -1852,30 +1792,12 @@
           "a": 0
         },
         {
-          "t": "match",
-          "q": "Match the times with the words.",
-          "pairs": [
-            [
-              "{二時|にじ}",
-              "2:00"
-            ],
-            [
-              "{四時|よじ}",
-              "4:00"
-            ],
-            [
-              "{九時|くじ}",
-              "9:00"
-            ],
-            [
-              "{十二時|じゅうにじ}",
-              "12:00"
-            ],
-            [
-              "{三時半|さんじはん}",
-              "3:30"
-            ]
-          ]
+          "t": "fill",
+          "q": "Type 6:30 in Japanese. (6時半)",
+          "a": [
+            "{六時半|ろくじはん}"
+          ],
+          "why": "6時 is ろくじ, and 半 is はん."
         }
       ]
     },
@@ -2471,26 +2393,23 @@
       "min": 8,
       "exercises": [
         {
-          "t": "mc",
-          "q": "Choose the right particle.",
+          "t": "fill",
+          "q": "Type the missing particle.",
           "jp": "ケンさん＿ アメリカ{人|じん}です。",
-          "opts": [
-            "は",
-            "の",
-            "か"
+          "a": [
+            "は"
           ],
-          "a": 0
+          "why": "は marks the topic.",
+          "hint": "Type it as it is written: は is “ha”."
         },
         {
-          "t": "mc",
-          "q": "Make it a question.",
+          "t": "fill",
+          "q": "Make it a question: type the missing word.",
           "jp": "メイさんは {学生|がくせい}です＿",
-          "opts": [
-            "か",
-            "は",
-            "も"
+          "a": [
+            "か"
           ],
-          "a": 0
+          "why": "か at the end makes a question."
         },
         {
           "t": "order",
@@ -2504,7 +2423,8 @@
             "か"
           ],
           "x": [
-            "の"
+            "の",
+            "も"
           ]
         },
         {
@@ -2578,45 +2498,22 @@
           "a": 0
         },
         {
-          "t": "match",
-          "q": "Match each number with its word.",
-          "pairs": [
-            [
-              "{十五|じゅうご}",
-              "15"
-            ],
-            [
-              "{三十|さんじゅう}",
-              "30"
-            ],
-            [
-              "{四十二|よんじゅうに}",
-              "42"
-            ],
-            [
-              "{九十九|きゅうじゅうきゅう}",
-              "99"
-            ],
-            [
-              "{百|ひゃく}",
-              "100"
-            ]
-          ]
+          "t": "fill",
+          "q": "Type 42 in Japanese.",
+          "a": [
+            "{四十二|よんじゅうに}"
+          ],
+          "why": "Four tens and two: よんじゅう + に."
         },
         {
-          "t": "order",
-          "q": "Put the words in order.",
+          "t": "fill",
+          "q": "Say it in Japanese.",
           "en": "What is your name?",
-          "w": [
-            "お{名前|なまえ}",
-            "は",
-            "{何|なん}",
-            "です",
-            "か"
+          "a": [
+            "お{名前|なまえ}は {何|なん}ですか。"
           ],
-          "x": [
-            "だれ"
-          ]
+          "why": "何 is read なん before です and か.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "mc",
@@ -2658,10 +2555,768 @@
       "id": "t1",
       "type": "test",
       "title": "Chapter test",
-      "sub": "20 questions from the whole chapter",
-      "min": 10,
-      "count": 20,
-      "pass": 80
+      "sub": "25 questions of its own, new every time",
+      "min": 12,
+      "count": 25,
+      "pass": 80,
+      "words": 8,
+      "mix": {
+        "ph": 2,
+        "gr": 5,
+        "tr": 4,
+        "nt": 3,
+        "rd": 3
+      },
+      "exercises": [
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "Someone says this to you. What is the polite reply?",
+          "jp": "ありがとうございます。",
+          "opts": [
+            "どういたしまして。",
+            "おやすみなさい。",
+            "そうですか。",
+            "はじめまして。"
+          ],
+          "a": 0,
+          "why": "どういたしまして means “you’re welcome”."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "It is late and you are going to bed. What do you say to your host family?",
+          "opts": [
+            "おやすみなさい。",
+            "おはようございます。",
+            "こんにちは。",
+            "さようなら。"
+          ],
+          "a": 0,
+          "why": "おやすみなさい is “good night”."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "A friend tells you something new, and you want to say “I see.”",
+          "opts": [
+            "そうですか。",
+            "そうです。",
+            "{違|ちが}います。",
+            "どういたしまして。"
+          ],
+          "a": 0,
+          "why": "そうですか is “I see” or “is that so?”. そうです is “that’s right”."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "Yuki is a doctor. Which answer agrees with that?",
+          "jp": "ユキさんは {医者|いしゃ}ですか。",
+          "opts": [
+            "はい、そうです。",
+            "はい、{違|ちが}います。",
+            "いいえ、そうです。",
+            "そうですか。"
+          ],
+          "a": 0,
+          "why": "はい goes with そうです, and いいえ goes with {違|ちが}います."
+        },
+        {
+          "t": "fill",
+          "k": "ph",
+          "q": "Type the polite way to say “Good morning”.",
+          "a": [
+            "おはようございます"
+          ],
+          "why": "With friends you can drop ございます: おはよう."
+        },
+        {
+          "t": "fill",
+          "k": "ph",
+          "q": "Type the phrase you say when you meet someone for the first time.",
+          "a": [
+            "はじめまして"
+          ],
+          "why": "You say it once, at a first meeting."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "You bump into someone in the street. What do you say?",
+          "opts": [
+            "すみません。",
+            "ありがとうございます。",
+            "おやすみなさい。",
+            "どういたしまして。"
+          ],
+          "a": 0,
+          "why": "すみません is “excuse me” or “I’m sorry”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "サラさん＿ イギリス{人|じん}です。",
+          "en": "Sarah is British.",
+          "a": [
+            "は"
+          ],
+          "why": "は marks the topic: “as for Sarah…”.",
+          "hint": "Type it as it is written: は is “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "ポールさんは {先生|せんせい}です。ハンさん＿ {先生|せんせい}です。",
+          "en": "Paul is a teacher. Han is a teacher too.",
+          "a": [
+            "も"
+          ],
+          "why": "も replaces は and adds “too”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "{私|わたし}＿ {友達|ともだち}は {医者|いしゃ}です。",
+          "en": "My friend is a doctor.",
+          "a": [
+            "の"
+          ],
+          "why": "の links two nouns: {私|わたし}の {友達|ともだち} is “my friend”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "ユキさんは {学生|がくせい}です＿",
+          "en": "Is Yuki a student?",
+          "a": [
+            "か"
+          ],
+          "why": "か at the end makes a question."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "サラさん＿ ポールさんは {友達|ともだち}です。",
+          "en": "Sarah and Paul are friends.",
+          "a": [
+            "と"
+          ],
+          "why": "と means “and” between two nouns."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{私|わたし}は {会社員|かいしゃいん}＿＿＿＿＿＿＿。",
+          "en": "I am not an office worker.",
+          "a": [
+            "じゃありません",
+            "じゃないです",
+            "ではありません"
+          ],
+          "why": "じゃありません is the standard polite “am not, is not”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "{日本語|にほんご}＿ {先生|せんせい}は {田中|たなか}さんです。",
+          "en": "The Japanese teacher is Ms Tanaka.",
+          "a": [
+            "の"
+          ],
+          "why": "A の B: the noun you are really talking about comes last. {日本語|にほんご}の {先生|せんせい} is “a Japanese teacher”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing question word.",
+          "jp": "{先生|せんせい}は ＿ですか。",
+          "en": "Who is the teacher?",
+          "a": [
+            "だれ"
+          ],
+          "why": "だれ means “who”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle. It is the same in both gaps.",
+          "jp": "ケンさん＿ メイさん＿ {大学生|だいがくせい}です。",
+          "en": "Both Ken and Mei are university students.",
+          "a": [
+            "も"
+          ],
+          "why": "AもBも means “both A and B”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "{私|わたし}の {友達|ともだち}＿ {日本人|にほんじん}じゃありません。",
+          "en": "My friend is not Japanese either.",
+          "a": [
+            "も"
+          ],
+          "why": "も replaces は, and with “is not” it means “not … either”."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which sentence is wrong?",
+          "opts": [
+            "{私|わたし}は {田中|たなか}さんです。",
+            "ケンさんは {学生|がくせい}です。",
+            "メイさんも {先生|せんせい}じゃありません。",
+            "{田中|たなか}さんは {先生|せんせい}ですか。"
+          ],
+          "a": 0,
+          "why": "Never put さん after your own name."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which sentence is wrong?",
+          "opts": [
+            "ケンさんはも {学生|がくせい}です。",
+            "ケンさんも {学生|がくせい}です。",
+            "ケンさんと メイさんは {学生|がくせい}です。",
+            "ケンさんは {学生|がくせい}です。"
+          ],
+          "a": 0,
+          "why": "も replaces は. It never joins it."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which sentence is wrong?",
+          "opts": [
+            "メイさんは {学生|がくせい}のです。",
+            "メイさんの {友達|ともだち}は {学生|がくせい}です。",
+            "メイさんは {学生|がくせい}ですか。",
+            "メイさんは {学生|がくせい}じゃありません。"
+          ],
+          "a": 0,
+          "why": "の only sits between two nouns, never before です or か."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which is the right answer to this question?",
+          "jp": "{先生|せんせい}は だれですか。",
+          "opts": [
+            "{田中|たなか}さんです。",
+            "はい、{田中|たなか}さんです。",
+            "いいえ、{田中|たなか}さんです。",
+            "{田中|たなか}さんですか。"
+          ],
+          "a": 0,
+          "why": "A question word asks for information. Answer with it directly, without はい or いいえ."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which sentence means “Ms Tanaka is not Ken’s teacher”?",
+          "opts": [
+            "{田中|たなか}さんは ケンさんの {先生|せんせい}じゃありません。",
+            "{田中|たなか}さんの ケンさんは {先生|せんせい}じゃありません。",
+            "ケンさんは {田中|たなか}さんの {先生|せんせい}です。",
+            "{田中|たなか}さんも ケンさんの {先生|せんせい}です。"
+          ],
+          "a": 0,
+          "why": "Read A の B from the end: ケンさんの {先生|せんせい} is “Ken’s teacher”."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "What does this sentence say?",
+          "jp": "メイさんの {友達|ともだち}の {名前|なまえ}は ユキです。",
+          "opts": [
+            "Mei’s friend’s name is Yuki.",
+            "Mei’s name is Yuki’s friend.",
+            "Yuki is Mei’s friend’s friend.",
+            "Mei is Yuki’s friend."
+          ],
+          "a": 0,
+          "why": "Chains of の are read from the end: the name, of the friend, of Mei."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I am a doctor.",
+          "a": [
+            "{私|わたし}は {医者|いしゃ}です。",
+            "{医者|いしゃ}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Is Paul an office worker?",
+          "a": [
+            "ポールさんは {会社員|かいしゃいん}ですか。",
+            "ポールは {会社員|かいしゃいん}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Sarah is not a student.",
+          "a": [
+            "サラさんは {学生|がくせい}じゃありません。",
+            "サラさんは {学生|がくせい}じゃないです。",
+            "サラさんは {学生|がくせい}ではありません。",
+            "サラは {学生|がくせい}じゃありません。",
+            "サラは {学生|がくせい}じゃないです。",
+            "サラは {学生|がくせい}ではありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Han is Korean too.",
+          "a": [
+            "ハンさんも {韓国人|かんこくじん}です。",
+            "ハンも {韓国人|かんこくじん}です。"
+          ],
+          "why": "も replaces は.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "My friend’s name is Yuki.",
+          "a": [
+            "{私|わたし}の {友達|ともだち}の {名前|なまえ}は ユキです。",
+            "{友達|ともだち}の {名前|なまえ}は ユキです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "It is 8:15 a.m.",
+          "a": [
+            "{午前|ごぜん} {八時|はちじ} {十五分|じゅうごふん}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "How old is Mr Yamada?",
+          "a": [
+            "{山田|やまだ}さんは {何歳|なんさい}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I am an American university student.",
+          "a": [
+            "{私|わたし}は アメリカ{人|じん}の {大学生|だいがくせい}です。",
+            "アメリカ{人|じん}の {大学生|だいがくせい}です。"
+          ],
+          "why": "の links the nationality and the noun.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Ken’s teacher is not Japanese.",
+          "a": [
+            "ケンさんの {先生|せんせい}は {日本人|にほんじん}じゃありません。",
+            "ケンさんの {先生|せんせい}は {日本人|にほんじん}じゃないです。",
+            "ケンさんの {先生|せんせい}は {日本人|にほんじん}ではありません。",
+            "ケンの {先生|せんせい}は {日本人|にほんじん}じゃありません。",
+            "ケンの {先生|せんせい}は {日本人|にほんじん}じゃないです。",
+            "ケンの {先生|せんせい}は {日本人|にほんじん}ではありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Min and Anna are university students.",
+          "a": [
+            "ミンさんと アンナさんは {大学生|だいがくせい}です。",
+            "ミンさんと アンナは {大学生|だいがくせい}です。",
+            "ミンと アンナさんは {大学生|だいがくせい}です。",
+            "ミンと アンナは {大学生|だいがくせい}です。",
+            "ミンさんも アンナさんも {大学生|だいがくせい}です。",
+            "ミンさんも アンナも {大学生|だいがくせい}です。",
+            "ミンも アンナさんも {大学生|だいがくせい}です。",
+            "ミンも アンナも {大学生|だいがくせい}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "No, I am not Chinese. I am Korean.",
+          "a": [
+            "いいえ、{私|わたし}は {中国人|ちゅうごくじん}じゃありません。{私|わたし}は {韓国人|かんこくじん}です。",
+            "いいえ、{私|わたし}は {中国人|ちゅうごくじん}じゃありません。{韓国人|かんこくじん}です。",
+            "いいえ、{私|わたし}は {中国人|ちゅうごくじん}じゃないです。{私|わたし}は {韓国人|かんこくじん}です。",
+            "いいえ、{私|わたし}は {中国人|ちゅうごくじん}じゃないです。{韓国人|かんこくじん}です。",
+            "いいえ、{私|わたし}は {中国人|ちゅうごくじん}ではありません。{私|わたし}は {韓国人|かんこくじん}です。",
+            "いいえ、{私|わたし}は {中国人|ちゅうごくじん}ではありません。{韓国人|かんこくじん}です。",
+            "いいえ、{中国人|ちゅうごくじん}じゃありません。{私|わたし}は {韓国人|かんこくじん}です。",
+            "いいえ、{中国人|ちゅうごくじん}じゃありません。{韓国人|かんこくじん}です。",
+            "いいえ、{中国人|ちゅうごくじん}じゃないです。{私|わたし}は {韓国人|かんこくじん}です。",
+            "いいえ、{中国人|ちゅうごくじん}じゃないです。{韓国人|かんこくじん}です。",
+            "いいえ、{中国人|ちゅうごくじん}ではありません。{私|わたし}は {韓国人|かんこくじん}です。",
+            "いいえ、{中国人|ちゅうごくじん}ではありません。{韓国人|かんこくじん}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "What is Ken’s major?",
+          "a": [
+            "ケンさんの {専攻|せんこう}は {何|なん}ですか。",
+            "ケンの {専攻|せんこう}は {何|なん}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Who is Ms Tanaka?",
+          "a": [
+            "{田中|たなか}さんは だれですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "It is 4:30 p.m.",
+          "a": [
+            "{午後|ごご} {四時半|よじはん}です。"
+          ],
+          "why": "4時 is よじ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 57 in Japanese.",
+          "a": [
+            "{五十七|ごじゅうなな}",
+            "{五十七|ごじゅうしち}"
+          ],
+          "why": "Fifty and seven: ごじゅう + なな (or しち)."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 84 in Japanese.",
+          "a": [
+            "{八十四|はちじゅうよん}",
+            "{八十四|はちじゅうし}"
+          ],
+          "why": "Eighty and four: はちじゅう + よん (or し)."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 26 in Japanese.",
+          "a": [
+            "{二十六|にじゅうろく}"
+          ],
+          "why": "Two tens and six: にじゅう + ろく."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 61 in Japanese.",
+          "a": [
+            "{六十一|ろくじゅういち}"
+          ],
+          "why": "Six tens and one: ろくじゅう + いち."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 12:00 in Japanese. (12時)",
+          "a": [
+            "{十二時|じゅうにじ}"
+          ],
+          "why": "じゅうに + じ."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 4:30 in Japanese. (4時半)",
+          "a": [
+            "{四時半|よじはん}"
+          ],
+          "why": "4時 is よじ, and 半 is はん."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type “15 minutes” in Japanese. (15分)",
+          "a": [
+            "{十五分|じゅうごふん}"
+          ],
+          "why": "After ten you say the tens and then the last digit: じゅうご + ふん."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type “8 minutes” in Japanese. (8分)",
+          "a": [
+            "{八分|はっぷん}"
+          ],
+          "why": "8分 is はっぷん."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type “19 years old” in Japanese. (19歳)",
+          "a": [
+            "{十九歳|じゅうきゅうさい}"
+          ],
+          "why": "十九 is じゅうきゅう, then さい."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type “what time” in Japanese. (何時)",
+          "a": [
+            "{何時|なんじ}"
+          ],
+          "why": "何 is read なん, and 時 is じ."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type “10 years old” in Japanese. (10歳)",
+          "a": [
+            "{十歳|じゅっさい}"
+          ],
+          "why": "10歳 is じゅっさい."
+        },
+        {
+          "t": "mc",
+          "k": "nt",
+          "q": "What number is this?",
+          "jp": "{七十三|ななじゅうさん}",
+          "opts": [
+            "73",
+            "37",
+            "83",
+            "72"
+          ],
+          "a": 0,
+          "why": "ななじゅう is 70, and さん is 3."
+        },
+        {
+          "t": "mc",
+          "k": "nt",
+          "q": "What time is this?",
+          "jp": "{午前|ごぜん} {十時|じゅうじ} {十五分|じゅうごふん}です。",
+          "opts": [
+            "10:15 a.m.",
+            "10:15 p.m.",
+            "10:50 a.m.",
+            "11:15 a.m."
+          ],
+          "a": 0,
+          "why": "{午前|ごぜん} is a.m. {十時|じゅうじ} is 10:00, and {十五分|じゅうごふん} is 15 minutes."
+        },
+        {
+          "t": "mc",
+          "k": "nt",
+          "q": "How old is Paul?",
+          "jp": "ポールさんは {十八歳|じゅうはっさい}です。",
+          "opts": [
+            "18",
+            "8",
+            "28",
+            "80"
+          ],
+          "a": 0,
+          "why": "じゅうはっさい is 18: じゅう (10) + はっさい (8 years old)."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What is the speaker’s major?",
+          "ctx": [
+            "{私|わたし}は サラです。イギリス{人|じん}です。{大学生|だいがくせい}です。{専攻|せんこう}は {歴史|れきし}です。"
+          ],
+          "opts": [
+            "History",
+            "Music",
+            "Economics",
+            "Japanese"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What is Paul’s job?",
+          "ctx": [
+            "ポールさんは カナダ{人|じん}です。{医者|いしゃ}じゃありません。{会社員|かいしゃいん}です。"
+          ],
+          "opts": [
+            "Office worker",
+            "Doctor",
+            "Teacher",
+            "University student"
+          ],
+          "a": 0,
+          "why": "{医者|いしゃ}じゃありません says that he is not a doctor."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What time is it?",
+          "ctx": [
+            "トム：すみません、{今|いま} {何時|なんじ}ですか。",
+            "ユキ：{午後|ごご} {五時|ごじ} {十分|じゅっぷん}です。",
+            "トム：ありがとうございます。",
+            "ユキ：どういたしまして。"
+          ],
+          "opts": [
+            "5:10 p.m.",
+            "5:10 a.m.",
+            "10:05 p.m.",
+            "5:50 p.m."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Who is not Korean?",
+          "ctx": [
+            "ユキさんは {韓国人|かんこくじん}じゃありません。",
+            "ハンさんは {韓国人|かんこくじん}です。",
+            "ジュンさんも {韓国人|かんこくじん}です。"
+          ],
+          "opts": [
+            "Yuki",
+            "Han",
+            "Jun",
+            "Nobody"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "How old is Jane?",
+          "ctx": [
+            "ジェーンさんは {私|わたし}の {友達|ともだち}です。{二十歳|はたち}です。ジェーンさんの {専攻|せんこう}は {経済|けいざい}です。"
+          ],
+          "opts": [
+            "20",
+            "10",
+            "19",
+            "21"
+          ],
+          "a": 0,
+          "why": "はたち is 20 years old."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Who is not a student?",
+          "ctx": [
+            "{私|わたし}は {学生|がくせい}です。",
+            "{友達|ともだち}も {学生|がくせい}です。",
+            "{先生|せんせい}は {学生|がくせい}じゃありません。"
+          ],
+          "opts": [
+            "The teacher",
+            "The speaker’s friend",
+            "The speaker",
+            "Everyone is a student"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What is the first thing A asks?",
+          "ctx": [
+            "A：お{名前|なまえ}は {何|なん}ですか。",
+            "B：ソラです。",
+            "A：ソラさんは {高校生|こうこうせい}ですか。",
+            "B：はい、そうです。"
+          ],
+          "opts": [
+            "What is your name?",
+            "What is your major?",
+            "How old are you?",
+            "Who is the teacher?"
+          ],
+          "a": 0,
+          "why": "お{名前|なまえ}は {何|なん}ですか is “What is your name?”."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "When is the English class?",
+          "ctx": [
+            "{日本語|にほんご}の クラスは {午前|ごぜん} {九時|くじ}です。",
+            "{英語|えいご}の クラスは {午後|ごご} {一時|いちじ}です。"
+          ],
+          "opts": [
+            "1:00 p.m.",
+            "9:00 a.m.",
+            "1:00 a.m.",
+            "9:00 p.m."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Who is Bob?",
+          "ctx": [
+            "ボブさんは {私|わたし}の {日本語|にほんご}の {先生|せんせい}です。"
+          ],
+          "opts": [
+            "The speaker’s Japanese teacher",
+            "The speaker’s friend",
+            "A student of Japanese",
+            "A teacher of English"
+          ],
+          "a": 0,
+          "why": "Read A の B の C from the end: 先生 (teacher), of Japanese, and mine."
+        }
+      ]
     }
   ]
 }

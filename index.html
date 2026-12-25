@@ -1261,8 +1261,7 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljt{display:flex;flex-direction:column;min-width:0}
 .ljt small{color:var(--ink2);font-size:13px}
 .ljmeta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:12px}
-.ljst{color:#e0a21a;letter-spacing:1px;font-size:14px;white-space:nowrap}
-.ljst .off{color:var(--lock)}
+.ljpct{font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
 .ljtag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);white-space:nowrap}
 .ljtag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc,var(--ink3))}
 .ljtag.t-vocab{--tc:var(--voc)}.ljtag.t-grammar{--tc:var(--s1)}.ljtag.t-dialogue{--tc:var(--s2)}
@@ -1367,8 +1366,13 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljfw{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:60ch}
 .ljend{text-align:center;display:grid;gap:10px;justify-items:center;padding:10px 0}
 .ljend h3{font-size:22px}
-.ljstars.lj-lg{font-size:40px;letter-spacing:6px;color:#e0a21a}
-.ljstars.lj-lg .off{color:var(--lock)}
+.ljscore{font-size:46px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.ljby{border-collapse:collapse;min-width:min(100%,340px);font-size:15px;text-align:left}
+.ljby th,.ljby td{padding:6px 14px;border-bottom:1px solid var(--line)}
+.ljby th{font-size:12.5px;color:var(--ink2);font-weight:600}
+.ljby th:last-child,.ljby td:last-child{text-align:right}
+.ljctx{width:100%;max-width:640px;display:grid;gap:0;padding:8px 14px;border:1px solid var(--line);border-left:4px solid var(--s2);border-radius:0 12px 12px 0;background:var(--card2)}
+.ljctx .jp{font-size:20px;line-height:2.05}
 .ljend .tools{justify-content:center}
 @media(max-width:560px){.ljqjp{font-size:24px}.ljmatch{gap:8px}}
 @media (prefers-reduced-motion:reduce){.ljmeter i{transition:none}}
@@ -9698,6 +9702,8 @@ const ljIsJp=s=>/[\u3040-\u30ff\u3400-\u9fff]/.test(s)&&!/[A-Za-z]/.test(ljPlain
 function ljJp(s,furi){const h=ljRuby(s,furi);return ljCfg().sp?h:h.replace(/ /g,'')}
 const ljInline=s=>ljRuby(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 const ljAuto=s=>ljIsJp(s)?'<span class="jp">'+ljJp(s)+'</span>':ljInline(s);
+const ljAnsList=e=>{const out=[];for(const a of e.a||[]){out.push(ljNorm(ljKana(a)));const p=ljPlain(a);if(p!==ljKana(a))out.push(ljNorm(p))}return out};
+const ljCtxHtml=c=>`<div class="ljctx" lang="ja">${[].concat(c).map(l=>`<div class="jp">${ljJp(l)}</div>`).join('')}</div>`;
 const ljNorm=s=>kata2hira(toKana(String(s==null?'':s),true)).replace(/[\s\u3000。、．，.,！!？?〜～]/g,'');
 
 /* ---- listening: only when this device has a Japanese voice ---- */
@@ -9715,17 +9721,18 @@ try{if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschang
 /* ---- progress ---- */
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
-const ljStarN=(pct,ok)=>!ok?0:pct>=90?3:pct>=70?2:1;
-const ljStarsHtml=n=>`<span class="ljst" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i=>i<=n?'★':'<span class="off">★</span>').join('')}</span>`;
+/* the parts of a test, for the score by part at the end */
+const LJ_V='2';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
   const k=ljKey(c,p),o=S.srs[k]||{};
   S.srs[k]={s:0,u:nowS(),c:(o.c||0)+1,w:o.w||0,b:Math.max(o.b||0,pct),l:pct,d:(o.d||ok)?1:0};
   persistLater('srs',()=>S.srs);
 }
 function ljProg(ch){
-  let done=0,next=null,stars=0;
-  for(const p of ch.parts){const r=ljRec(ch.id,p.id);if(r&&r.d){done++;stars+=ljStarN(r.b,1)}else if(!next)next=p}
-  return{done,total:ch.parts.length,next,stars};
+  let done=0,next=null;
+  for(const p of ch.parts){const r=ljRec(ch.id,p.id);if(r&&r.d)done++;else if(!next)next=p}
+  return{done,total:ch.parts.length,next};
 }
 
 /* ---- loading the chapter list and the chapters ---- */
@@ -9736,7 +9743,7 @@ function ljLoaded(){
 function ljLoadIndex(){
   if(LJ.idx||LJ.pend.idx||LJ.err.idx)return;
   LJ.pend.idx=1;
-  exGet('lib/learn/index.json',d=>d&&Array.isArray(d.chapters)&&d.chapters.every(c=>c&&c.id&&c.file))
+  exGet('lib/learn/index.json?v='+LJ_V,d=>d&&Array.isArray(d.chapters)&&d.chapters.every(c=>c&&c.id&&c.file))
     .then(d=>{LJ.idx=d.chapters},()=>{LJ.err.idx=1})
     .then(()=>{LJ.pend.idx=0;ljLoaded()});
 }
@@ -9744,7 +9751,7 @@ function ljLoadCh(id){
   if(!LJ.idx||LJ.ch[id]||LJ.pend[id]||LJ.err[id])return;
   const m=LJ.idx.find(c=>c.id===id);if(!m)return;
   LJ.pend[id]=1;
-  exGet('lib/learn/'+m.file,d=>d&&d.id===id&&Array.isArray(d.parts)&&d.parts.length)
+  exGet('lib/learn/'+m.file+'?v='+LJ_V,d=>d&&d.id===id&&Array.isArray(d.parts)&&d.parts.length)
     .then(d=>{LJ.ch[id]=d},()=>{LJ.err[id]=1})
     .then(()=>{LJ.pend[id]=0;ljLoaded()});
 }
@@ -9821,7 +9828,7 @@ function ljChapterPage(ch){
   const P=ljProg(ch),pct=Math.round(100*P.done/P.total);
   const rows=ch.parts.map((p,i)=>{
     const r=ljRec(ch.id,p.id),done=!!(r&&r.d),isNext=P.next&&P.next.id===p.id;
-    return`<li><a class="ljstep${done?' done':''}${isNext?' next':''}" href="#learn-${esc(ch.id)}-${esc(p.id)}"><span class="ljn" aria-hidden="true">${done?'✓':i+1}</span><span class="ljt"><b>${esc(p.title)}</b><small>${esc(p.sub||'')}</small></span><span class="ljmeta"><span class="ljtag t-${esc(p.type)}">${esc(LJ_TYPES[p.type]||p.type)}</span>${done?ljStarsHtml(ljStarN(r.b,1)):''}${p.min?`<small class="muted">${+p.min} min</small>`:''}</span></a></li>`;
+    return`<li><a class="ljstep${done?' done':''}${isNext?' next':''}" href="#learn-${esc(ch.id)}-${esc(p.id)}"><span class="ljn" aria-hidden="true">${done?'✓':i+1}</span><span class="ljt"><b>${esc(p.title)}</b><small>${esc(p.sub||'')}</small></span><span class="ljmeta"><span class="ljtag t-${esc(p.type)}">${esc(LJ_TYPES[p.type]||p.type)}</span>${r&&r.c?`<span class="ljpct">${done?'':'best '}${+r.b||0}%</span>`:''}${p.min?`<small class="muted">${+p.min} min</small>`:''}</span></a></li>`;
   }).join('');
   const cta=!P.done?'Start the first step':P.next?'Continue: '+esc(P.next.title):'Review the chapter';
   const ctaHref='#learn-'+ch.id+'-'+(P.next?P.next.id:ch.parts[0].id);
@@ -9852,9 +9859,10 @@ function ljPartPage(ch,part){
   else if(part.type==='grammar')body=(part.blocks||[]).map(ljBlock).join('');
   else if(part.type==='dialogue')body=ljDialogue(part);
   else if(part.type==='reading')body=ljReading(part);
-  else if(part.type==='test')body=`<p class="ljp">This test mixes ${n} questions from the whole chapter: words, grammar and the story. You need ${part.pass||80}% right at the first try to pass. You can take it as often as you like, and every run asks different questions.</p>`;
+  else if(part.type==='test')body=`<p class="ljp">This test has ${n} questions about the whole chapter: words you type, grammar, translating into Japanese, numbers and time, and short texts to read. They are not the questions from the steps, and every run draws different ones. You need ${part.pass||80}% right at the first try to pass. You can take it as often as you like.</p>`;
   else if(part.type==='practice')body=`<p class="ljp">${n} questions that mix everything from this chapter. A wrong answer comes back later until you get it right.</p>`;
-  const act=n?`<div class="card ljact">${r&&r.d?`<span class="ljdone">✓ Done ${ljStarsHtml(ljStarN(r.b,1))} <span class="muted">best ${r.b}%</span></span>`:`<span class="muted">${n} questions</span>`}<span class="grow"></span><button type="button" class="btn primary" data-lj="start">${r&&r.d?'Practise again':part.type==='test'?'Start the test':'Practise'}</button></div>`:'';
+  const tried=!!(r&&r.c&&!r.d);
+  const act=n?`<div class="card ljact">${r&&r.d?`<span class="ljdone">✓ Done <span class="muted">best ${r.b}%</span></span>`:tried?`<span class="muted">${n} questions · best so far ${r.b}%, pass mark ${part.pass||80}%</span>`:`<span class="muted">${n} questions</span>`}<span class="grow"></span><button type="button" class="btn primary" data-lj="start">${r&&r.d?'Practise again':part.type==='test'?(tried?'Try the test again':'Start the test'):'Practise'}</button></div>`:'';
   const nav=`<div class="ljnav">${pv?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(pv.id)}">← ${esc(pv.title)}</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">← Chapter ${esc(ch.id)}</a>`}${nx?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(nx.id)}">${esc(nx.title)} →</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">Back to the chapter</a>`}</div>`;
   return head+ljBar()+`<div class="ljbody">${body?`<section class="card ljtext">${body}</section>`:''}${act}</div>`+nav;
 }
@@ -9913,21 +9921,21 @@ function ljSentTap(el){
 
 /* ---- exercises: made from the step's own questions, and for words, from the word list ---- */
 const ljClone=x=>JSON.parse(JSON.stringify(x));
-function ljVocabEx(items,n,withMatch){
+function ljVocabEx(items,n,withMatch,typed){
   const L=(items||[]).filter(w=>w&&w.jp&&w.en);
   if(!L.length)return[];
   const others=(w,f)=>{const seen=new Set([f(w)]),out=[];for(const x of shuffle(L.slice())){const v=f(x);if(x===w||seen.has(v))continue;seen.add(v);out.push(v);if(out.length===3)break}return out};
-  const kinds=['jp2en','fill','en2jp','read'],out=[];let k=0;
-  for(const w of shuffle(L.slice()).slice(0,Math.min(n,L.length))){
+  const kinds=typed?['fill','read']:['jp2en','fill','read','fill'],out=[];let k=0;
+  const pool=shuffle(L.slice()).filter(w=>!typed||!/^〜/.test(w.jp));
+  for(const w of pool.slice(0,Math.min(n,pool.length))){
     const tilde=/^〜/.test(w.jp),kanji=/\{/.test(w.jp);
     let kind=kinds[k++%kinds.length];
-    if(kind==='read'&&(!kanji||tilde))kind='jp2en';
-    if(kind==='fill'&&tilde)kind='en2jp';
+    if(kind==='read'&&(!kanji||tilde))kind=typed?'fill':'jp2en';
+    if(kind==='fill'&&tilde)kind='jp2en';
     const kana=ljKana(w.jp).replace(/〜/g,''),acc=[kana,ljPlain(w.jp).replace(/〜/g,'')].concat(w.alt||[]);
-    if(kind==='jp2en')out.push({t:'mc',q:'What does this mean?',jp:w.jp,opts:[w.en].concat(others(w,x=>x.en)),a:0});
-    else if(kind==='en2jp')out.push({t:'mc',q:'Which one means “'+w.en+'”?',opts:[w.jp].concat(others(w,x=>x.jp)),a:0});
-    else if(kind==='fill')out.push({t:'fill',q:'Type “'+w.en+'” in Japanese.',a:acc});
-    else out.push({t:'fill',q:'Type the reading in kana.',jp:w.jp,plain:1,a:acc});
+    if(kind==='jp2en')out.push({t:'mc',k:'w',q:'What does this mean?',jp:w.jp,opts:[w.en].concat(others(w,x=>x.en)),a:0});
+    else if(kind==='fill')out.push({t:'fill',k:'w',q:'Type “'+w.en+'” in Japanese.',a:acc});
+    else out.push({t:'fill',k:'w',q:'Type the reading in kana.',jp:w.jp,plain:1,a:acc});
   }
   if(withMatch){
     const m=shuffle(L.filter(w=>!/^〜/.test(w.jp)).slice()).slice(0,5);
@@ -9939,19 +9947,29 @@ function ljMakeEx(ch,part){
   const own=(part.exercises||[]).map(ljClone);
   if(part.type==='vocab')return own.concat(ljVocabEx(part.items,14,true));
   if(part.type==='test'){
-    const auth=[],items=[];
-    for(const p of ch.parts){if(p.type==='vocab')items.push(...p.items);else if(p.exercises)auth.push(...p.exercises)}
-    const total=part.count||20,nv=Math.min(Math.round(total*.4),items.length);
-    const vocab=ljVocabEx(items,nv,false);
-    return shuffle(vocab.concat(shuffle(auth.map(ljClone)).slice(0,Math.max(0,total-vocab.length))));
+    /* a test has questions of its own (part.exercises, tagged k) and never reuses the exercises of the steps; the words are asked by typing */
+    const items=[];
+    for(const p of ch.parts)if(p.type==='vocab')items.push(...p.items);
+    const total=part.count||20,nw=Math.min(part.words!=null?+part.words:Math.round(total*.4),items.length);
+    const used=new Set();for(const p of ch.parts)if(p.type!=='test')for(const x of p.exercises||[])used.add(ljSig(x));
+    const words=ljVocabEx(items,nw+6,false,true).filter(e=>!used.has(ljSig(e))).slice(0,nw);
+    return shuffle(words.concat(ljPick(own,Math.max(0,total-words.length),part.mix)));
   }
   return own;
+}
+const ljSig=x=>[x.q||'',x.jp||'',x.en||''].join('|');
+/* n questions from a pool, in random order; mix says how many of each kind (k) to take first */
+function ljPick(pool,n,mix){
+  pool=shuffle(pool.slice());
+  const out=[];
+  if(mix)for(const k of Object.keys(mix)){let c=0;for(let i=0;i<pool.length&&c<mix[k];i++)if(pool[i]&&pool[i].k===k){out.push(pool[i]);pool[i]=null;c++}}
+  return out.concat(pool.filter(Boolean)).slice(0,n);
 }
 function ljStart(){
   const{ch,part}=ljCur();if(!ch||!part)return;
   const list=ljMakeEx(ch,part).filter(e=>e&&e.t);
   if(!list.length)return;
-  LJ.run={ch:ch.id,part:part.id,pass:part.type==='test'?(part.pass||80):0,q:list.map((e,i)=>({e,i,n:0})),total:list.length,ok:0,first:0,cur:null,fb:null,end:null};
+  LJ.run={ch:ch.id,part:part.id,pass:part.type==='test'?(part.pass||80):0,q:list.map((e,i)=>({e,i,n:0})),total:list.length,ok:0,first:0,by:{},cur:null,fb:null,end:null};
   ljNext();window.scrollTo(0,0);
 }
 function ljPrep(it){
@@ -9983,6 +10001,7 @@ function ljKeep(){const i=$('#ljin'),R=LJ.run;if(i&&R&&R.cur&&!R.fb)R.cur.st.val
 function ljGrade(ok,extra){
   const R=LJ.run,it=R.cur,first=it.n===0;it.n++;
   R.fb=Object.assign({ok},extra||{});
+  if(first&&it.e.k){const b=R.by[it.e.k]||(R.by[it.e.k]=[0,0]);b[1]++;if(ok)b[0]++}
   if(ok){R.ok++;if(first)R.first++}
   else if(it.e.t==='match')R.ok++;
   else R.q.push({e:it.e,i:it.i,n:it.n});
@@ -10002,6 +10021,7 @@ function ljRunInner(){
   if(R.end)return ljEndHtml();
   const it=R.cur,e=it.e,s=it.st,fb=R.fb,pct=Math.round(100*R.ok/R.total);
   let h=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button><div class="ljmeter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="num muted">${R.ok} / ${R.total}</span></div><div class="ljq">`;
+  if(e.ctx)h+=ljCtxHtml(e.ctx);
   if(e.q)h+=`<p class="ljqi">${ljInline(e.q)}</p>`;
   if(e.jp)h+=`<div class="ljqjp jp">${ljJp(e.plain?ljPlain(e.jp):e.jp)}${e.plain?'':ljSpk(e.jp)}</div>`;
   if(e.en)h+=`<div class="ljqen${e.t==='order'?' lj-lg':''}">${ljInline(e.en)}</div>`;
@@ -10010,7 +10030,7 @@ function ljRunInner(){
       let c='ljopt';if(fb){if(o===e.a)c+=' lj-good';else if(i===s.pick)c+=' lj-bad'}
       return`<button type="button" class="${c}" data-lj="opt" data-i="${i}"${fb?' disabled':''}><span class="ljk">${i+1}</span><span>${ljAuto(e.opts[o])}</span></button>`}).join('')+'</div>';
   }else if(e.t==='fill'){
-    h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field jp" type="text" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">Type in romaji. It turns into kana as you type.</p>`;
+    h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field jp" type="text" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">${e.hint?ljInline(e.hint):'Type in romaji. It turns into kana as you type.'}</p>`;
   }else if(e.t==='order'){
     const chip=(c,w)=>`<button type="button" class="ljchip jp" data-lj="chip" data-id="${c.id}" data-w="${w}"${fb?' disabled':''}>${ljJp(c.t)}</button>`;
     const put=s.put.map(id=>s.chips.find(c=>c.id===id));
@@ -10026,24 +10046,30 @@ function ljRunInner(){
     const last=!R.q.length;
     let ans='';
     if(!fb.ok){
-      if(e.t==='fill')ans=`<p class="ljfa">Answer: <span class="jp">${ljJp(e.a.find(x=>!/[\u4e00-\u9fff]/.test(x))||e.a[0])}</span></p>`;
+      if(e.t==='fill'){
+        const pick=e.a.find(x=>/\{[^{}|]+\|[^{}|]+\}/.test(x))||e.a.find(x=>!/[\u4e00-\u9fff]/.test(x))||e.a[0];
+        ans=(s.val?`<p class="ljfa">You typed: <span class="jp">${esc(s.val)}</span></p>`:'')+`<p class="ljfa">Answer: <span class="jp">${ljJp(pick)}</span></p>`;
+      }
       else if(e.t==='order')ans=`<p class="ljfa">Answer: <span class="jp">${ljJp(e.w.join(' '))}</span></p>`;
       else if(e.t==='mc')ans=`<p class="ljfa">Answer: ${ljAuto(e.opts[e.a])}</p>`;
     }
-    const msg=fb.ok?['Correct!','Nice!','Yes!','Right!'][R.ok%4]:(e.t==='match'?'Done, with a few slips.':'Not quite.');
+    const msg=fb.ok?'Correct.':(e.t==='match'?'Done, with a few slips.':'Not correct.');
     h+=`<div class="ljfb ${fb.ok?'lj-good':'lj-bad'}" role="status"><div><b>${msg}</b>${ans}${e.why?`<p class="ljfw">${ljInline(e.why)}</p>`:''}${e.t==='match'&&fb.miss?`<p class="ljfw">${fb.miss} wrong ${fb.miss===1?'match':'matches'}.</p>`:''}</div><button type="button" class="btn primary" id="ljnext" data-lj="next">${last?'Finish':'Continue'}</button></div>`;
   }
   return h;
 }
 function ljEndHtml(){
   const R=LJ.run,E=R.end,ch=LJ.ch[R.ch],i=ch.parts.findIndex(p=>p.id===R.part),nx=ch.parts[i+1],rec=ljRec(R.ch,R.part);
-  const stars=ljStarN(E.pct,E.ok);
-  const title=!E.ok?'Not quite there yet':E.pct===100?'Perfect!':E.pct>=90?'Excellent!':E.pct>=70?'Well done!':'Finished';
-  const msg=!E.ok?`You need ${R.pass}% right at the first try to pass. Look at the steps you found hard and try again.`:E.pct>=70?`${R.first} of ${R.total} right at the first try.`:`${R.first} of ${R.total} right at the first try. Read the step once more and see if you can beat that.`;
-  return`<div class="ljend"><h3>${title}</h3><div class="ljstars lj-lg" role="img" aria-label="${stars} of 3 stars">${[1,2,3].map(n=>n<=stars?'★':'<span class="off">★</span>').join('')}</div><p>${msg} <b>${E.pct}%</b></p>${rec?`<p class="muted">Best: ${rec.b}%</p>`:''}
+  const test=!!R.pass;
+  const title=test?(E.ok?'Test passed':'Test not passed'):'Finished';
+  const msg=test
+    ?(E.ok?`${R.first} of ${R.total} right at the first try. The pass mark is ${R.pass}%.`:`${R.first} of ${R.total} right at the first try, and the pass mark is ${R.pass}%. Go over what you missed and try again.`)
+    :`${R.first} of ${R.total} right at the first try.`;
+  const kinds=Object.keys(LJ_KINDS).filter(k=>R.by&&R.by[k]);
+  const by=test&&kinds.length>1?`<table class="ljby"><thead><tr><th scope="col">Part of the test</th><th scope="col">Right at the first try</th></tr></thead><tbody>${kinds.map(k=>`<tr><td>${esc(LJ_KINDS[k])}</td><td><b>${R.by[k][0]}</b> of ${R.by[k][1]}</td></tr>`).join('')}</tbody></table>`:'';
+  return`<div class="ljend"><h3>${title}</h3><div class="ljscore" aria-label="Score">${E.pct}%</div><p>${msg}</p>${by}${rec?`<p class="muted">Best: ${rec.b}%</p>`:''}
     <div class="tools"><button type="button" class="btn${E.ok&&nx?'':' primary'}" data-lj="again">Try again</button>${E.ok&&nx?`<a class="btn primary" href="#learn-${esc(R.ch)}-${esc(nx.id)}">Next: ${esc(nx.title)} →</a>`:''}<a class="btn" href="#learn-${esc(R.ch)}">Back to the chapter</a></div></div>`;
 }
-
 /* ---- events ---- */
 document.addEventListener('click',e=>{
   const el=e.target.closest&&e.target.closest('[data-lj]');if(!el||!isLj(S.route)||el.disabled)return;
@@ -10082,7 +10108,7 @@ document.addEventListener('submit',e=>{
   const R=LJ.run,inp=$('#ljin');if(!R||R.fb||!R.cur||R.cur.e.t!=='fill'||!inp||!inp.value.trim())return;
   const it=R.cur;it.st.val=inp.value;
   const got=ljNorm(inp.value);
-  ljGrade(it.e.a.some(a=>ljNorm(a)===got));
+  ljGrade(ljAnsList(it.e).includes(got));
 });
 document.addEventListener('input',e=>{
   if(e.target.id!=='ljin')return;

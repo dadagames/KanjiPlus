@@ -96,11 +96,23 @@ Speakers are shown on alternating sides in the order they first speak.
 
 ### `practice` and `test`
 
-`practice` has its own `exercises` (usually a mix of the chapter). `test` has no exercises of its own: it samples `count` questions (default 20) from every step in the chapter (about 40% made from the words, the rest from the written exercises) and needs `pass` percent (default 80) right at the first try.
+`practice` has its own `exercises` (usually a mix of the chapter).
+
+`test` is the end of the chapter. It has a pool of questions of its own in `exercises`, and it never uses the exercises of the other steps, so a learner does not meet the same questions twice. Each run draws `count` questions (default 20) from the pool, in random order:
+
+- `words` of them (default 40% of `count`) are made from the chapter's word lists and are always typed (never multiple choice).
+- The rest come from the pool. `mix` says how many to take of each kind first; the kind of a question is its `k` tag. Whatever is left over is filled from the pool at random.
+- The learner needs `pass` percent (default 80) right at the first try.
 
 ```json
-{ "id": "t1", "type": "test", "title": "Chapter test", "sub": "...", "min": 10, "count": 20, "pass": 80 }
+{ "id": "t1", "type": "test", "title": "Chapter test", "sub": "...", "min": 12, "count": 25, "pass": 80,
+  "words": 8, "mix": { "ph": 2, "gr": 5, "tr": 4, "nt": 3, "rd": 3 },
+  "exercises": [ ... ] }
 ```
+
+Write the pool with at least twice as many questions of each kind as `mix` asks for, so every run is different. Every question in a test has to make sense on its own: nothing that can only be answered by remembering a story or a dialogue ("What is Tanaka's job?"). A question about a text shows that text on screen with `ctx` (see below).
+
+The `k` tags the end screen groups its score by: `ph` Phrases, `gr` Grammar, `tr` Translation, `nt` Numbers and time, `rd` Reading. Word questions made by the page carry the tag `w` (Words).
 
 ## Exercises
 
@@ -109,16 +121,26 @@ Every `exercises` list holds objects with a type `t`. `q` is the instruction, `j
 | `t` | What it looks like | Fields |
 | --- | --- | --- |
 | `mc` | Multiple choice | `opts` (list, at least 2, no duplicates), `a` (index of the right one), `jp` / `en` optional. A blank in a sentence is written `＿` (repeat it for a longer blank) |
-| `fill` | Type the answer (romaji turns into kana) | `a` (list of accepted answers, kana or kanji), `plain: 1` to show kanji without furigana |
+| `fill` | Type the answer (romaji turns into kana) | `a` (list of accepted answers), `plain: 1` to show kanji without furigana. An answer can be plain kana, or written with `{漢字|かんじ}`: the learner may then type it in kana or in kanji, and a wrong answer is shown with furigana. List every other way of saying it that you accept (with or without 私は, `じゃありません` and `じゃないです`, and so on) |
 | `order` | Build a sentence from word tiles | `en` (the sentence in English), `w` (the right tiles, in order), `x` (optional extra tiles that do not belong), `alt` (optional other right orders, each a list) |
 | `match` | Match pairs | `pairs` (list of `[jp, en]`, at least 3) |
 
-A wrong answer comes back later in the same run. The score is the share answered right at the first try. 90% or more is three stars, 70% or more is two, anything else (when finished) is one.
+Other fields every exercise may have:
+
+| Field | What it does |
+| --- | --- |
+| `why` | An explanation shown after the answer. |
+| `hint` | The small line under a typed answer (instead of "Type in romaji. It turns into kana as you type."). Use it when the answer has a trap, for example that the particle は is typed "ha". |
+| `ctx` | A list of lines of Japanese (with `{漢字|かんじ}` as usual) shown in a box above the question, for questions about a short text. Use it for every reading question in a test. |
+| `k` | The part of the test the question belongs to (see `test`). |
+
+A wrong answer comes back later in the same run. The score is the share answered right at the first try, shown as a percentage. The chapter page shows each step's best score; a step counts as done after its first finished run, and a test only when it reaches the pass mark. In practice, prefer typing and building sentences to multiple choice and matching: a learner can guess a multiple-choice question without knowing the answer.
 
 ## Checklist before adding a chapter
 
 - The file is valid JSON and its `id` matches the line in `index.json`.
 - Every `mc` has `a` inside `opts`, and no two options are the same.
 - Every `{漢字|よみ}` has both parts, and `**` comes in pairs.
+- A test has its own questions: none is a copy of a question in a step, every reading question has its `ctx`, and the pool is at least twice as big as one run needs.
 - Words and grammar in a chapter only use what earlier steps or earlier chapters taught (and the story's `extra` list).
 - All text is your own writing.
