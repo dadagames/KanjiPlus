@@ -17,22 +17,22 @@
 :root{
   --font:'Ubuntu',system-ui,-apple-system,'Segoe UI',sans-serif;
   --jp:'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;
-  --bg:#eceef2;--card:#fff;--card2:#f6f7f9;--ink:#1d2129;--ink2:#555d6c;--ink3:#8790a0;--line:#dfe3ea;--head:#fff;
+  --bg:#eceef2;--card:#fff;--card2:#f6f7f9;--ink:#1d2129;--ink2:#555d6c;--ink3:#646c7c;--line:#dfe3ea;--head:#fff;
   --rad:#0aa6f5;--kan:#f0a;--voc:#a933f0;
-  --app:#dd0093;--guru:#882d9e;--mas:#294ddb;--enl:#0093dd;--bur:#4b4f58;--lock:#c9ced8;
-  --good:#13935f;--warn:#b87700;--bad:#d13b3a;
-  --s1:#2a78d6;--s2:#1baf7a;--s3:#eb6834;
+  --app:#dd0093;--guru:#882d9e;--mas:#294ddb;--enl:#007cbe;--bur:#4b4f58;--lock:#c9ced8;
+  --good:#0e8554;--warn:#9a6200;--bad:#d13b3a;--ongood:#fff;--onbad:#fff;
+  --s1:#2a78d6;--s2:#1baf7a;--s3:#eb6834;--link:#1f66bd;
   --shadow:0 1px 0 rgba(0,0,0,.04),0 2px 8px rgba(20,24,40,.06);--imgink:brightness(0);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#14151a;--card:#1e2027;--card2:#262932;--ink:#eceef3;--ink2:#a8aebb;--ink3:#7b8291;--line:#2e313b;--head:#1a1c22;
-  --rad:#2cb4ff;--kan:#ff35b9;--voc:#bb5cff;--bur:#9aa0ab;--lock:#3a3e4a;
-  --good:#2fc48a;--warn:#e0a21a;--bad:#ef6362;--s1:#3987e5;--s2:#199e70;--s3:#d95926;
+  --bg:#14151a;--card:#1e2027;--card2:#262932;--ink:#eceef3;--ink2:#a8aebb;--ink3:#8a91a0;--line:#2e313b;--head:#1a1c22;
+  --rad:#2cb4ff;--kan:#ff35b9;--voc:#bb5cff;--bur:#6c7384;--lock:#3a3e4a;
+  --good:#2fc48a;--warn:#e0a21a;--bad:#ef6362;--ongood:#04241a;--onbad:#2a0505;--s1:#3987e5;--s2:#199e70;--s3:#d95926;--link:#5a9df0;
   --shadow:0 1px 0 rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.25);--imgink:brightness(0) invert(1);color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#14151a;--card:#1e2027;--card2:#262932;--ink:#eceef3;--ink2:#a8aebb;--ink3:#7b8291;--line:#2e313b;--head:#1a1c22;
-  --rad:#2cb4ff;--kan:#ff35b9;--voc:#bb5cff;--bur:#9aa0ab;--lock:#3a3e4a;
-  --good:#2fc48a;--warn:#e0a21a;--bad:#ef6362;--s1:#3987e5;--s2:#199e70;--s3:#d95926;
+  --bg:#14151a;--card:#1e2027;--card2:#262932;--ink:#eceef3;--ink2:#a8aebb;--ink3:#8a91a0;--line:#2e313b;--head:#1a1c22;
+  --rad:#2cb4ff;--kan:#ff35b9;--voc:#bb5cff;--bur:#6c7384;--lock:#3a3e4a;
+  --good:#2fc48a;--warn:#e0a21a;--bad:#ef6362;--ongood:#04241a;--onbad:#2a0505;--s1:#3987e5;--s2:#199e70;--s3:#d95926;--link:#5a9df0;
   --shadow:0 1px 0 rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.25);--imgink:brightness(0) invert(1);color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;
@@ -1070,15 +1070,24 @@ button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:
 .qtypo{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.4;display:flex;flex-direction:column;align-items:flex-start;gap:8px;
   background:color-mix(in srgb,var(--warn) 14%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 50%,var(--card));color:var(--ink)}
 .qtypo .btn{min-height:40px;touch-action:manipulation}
-/* the popup when an item is finished: up or down, and the stage it is at now */
-.srspop{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;
-  border-radius:999px;font-weight:700;font-size:15px;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;animation:srspop 2.7s ease both}
-.srspop.up{background:color-mix(in srgb,var(--good) 80%,#000)}
+/* the popup when an item is finished: up or down, the stage it is at now, and when it comes back */
+.srspop{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:38px;padding:6px 18px 6px 14px;
+  border-radius:20px;font-weight:700;font-size:15px;line-height:1.25;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px);animation:srspop 3.6s ease both}
+.srspop.up{background:color-mix(in srgb,var(--good) 66%,#000)}
 .srspop.down{background:color-mix(in srgb,var(--bad) 82%,#000)}
 .srspop.same{background:#5b6270}
-.srspop .ar{font-size:19px;line-height:1}
-@keyframes srspop{0%{opacity:0;transform:translate(-50%,-10px) scale(.95)}8%{opacity:1;transform:translate(-50%,0) scale(1)}78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
-@media (prefers-reduced-motion:reduce){.srspop{animation:srspopr 2.7s linear both}@keyframes srspopr{0%{opacity:0}6%,82%{opacity:1}100%{opacity:0}}}
+.srspop .ar{font-size:20px;line-height:1}
+.srspop .spt{display:flex;flex-direction:column}
+.srspop .spt small{font-size:12.5px;font-weight:600;opacity:.92}
+@keyframes srspop{0%{opacity:0;transform:translate(-50%,-10px) scale(.95)}7%{opacity:1;transform:translate(-50%,0) scale(1)}86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+@media (prefers-reduced-motion:reduce){.srspop{animation:srspopr 3.6s linear both}@keyframes srspopr{0%{opacity:0}5%,88%{opacity:1}100%{opacity:0}}}
+/* the same thing as a line under the answer, where it stays */
+.qstage{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.qstage b{font-weight:700}
+.qstage .ar{font-weight:800}
+.qstage.up .ar,.qstage.up b{color:var(--good)}
+.qstage.down .ar,.qstage.down b{color:var(--bad)}
+.qstage.info{display:block}
 /* ==/FEAT:p16css== */
 /* ==FEAT:p18css== */
 /* WK Reviews */
@@ -1116,6 +1125,32 @@ button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:
 #wkset .steps{margin:10px 0 12px}
 #wkset .wkrows{margin-top:0}
 /* ==/FEAT:p19css== */
+/* ==FEAT:qa21css== */
+/* text that stays readable on coloured chips and answer boxes, in both themes */
+a,.linkbtn{color:var(--link)}
+.stlv{background:#2468bd}
+.stlv.l5{background:#0c8559}.stlv.l4{background:#2468bd}.stlv.l3{background:#c4501c}.stlv.lmy{background:#5b6373}
+.lvst.op{background:#0877b8}
+.avp.kp{--c:#0479c4}
+.lvst.ok,.wkdot,.wkrow.ok .wki,.qform input.ok{color:var(--ongood)}
+.qform input.no,.wkrow.no .wki,.btn.danger:hover{color:var(--onbad)}
+/* the Item totals table fits a phone screen */
+@media (max-width:520px){
+  .tot th,.tot td{padding-left:6px;padding-right:6px}
+  .tot th[scope="row"],.tot thead th:first-child{padding-left:2px}
+  .tot .dot{margin-right:6px}
+}
+@media (max-width:370px){
+  .tot table{font-size:12px}
+  .tot th,.tot td{padding-left:3px;padding-right:3px}
+  .tot .dot{margin-right:4px}
+}
+/* bigger tap areas on touch screens, without moving anything */
+@media (pointer:coarse),(max-width:560px){
+  details>summary{padding-block:10px}
+  .linkbtn{display:inline-block;padding:9px 6px;margin:-9px -6px}
+}
+/* ==/FEAT:qa21css== */
 </style>
 </head>
 <body>
@@ -1280,14 +1315,14 @@ function buildCats(D){
 function whyText(cat,it){
   const when=ts=>{const d=Math.round((ts-nowS())/DAY);return d<=0?'due now':d===1?'tomorrow':'in '+d+' days'};
   switch(cat){
-    case'leeches':return 'Missed '+it.inc+' times · streak '+(it.weak==='meaning'?it.mcs:it.rcs)+' · leech score '+it.leech.toFixed(1)+' · weakest on '+it.weak;
+    case'leeches':return 'Missed '+(it.inc===1?'once':it.inc+' times')+' · streak '+(it.weak==='meaning'?it.mcs:it.rcs)+' · leech score '+it.leech.toFixed(1)+' · weakest on '+it.weak;
     case'critical':return it.pct+'% correct over '+(it.mt+it.rt)+' answers';
     case'reading':return it.ri+' reading mistakes vs '+it.mi+' meaning';
     case'meaning':return it.mi+' meaning mistakes vs '+it.ri+' reading';
     case'stuck':return 'Apprentice for '+Math.round((nowS()-it.start)/DAY)+' days';
     case'almost':return 'Next review '+when(it.next);
     case'flawless':return (it.mc+it.rc)+' correct answers, no mistakes';
-    case'survivors':return 'Took '+it.inc+' mistakes to burn';
+    case'survivors':return 'Took '+plural(it.inc,'mistake','mistakes')+' to burn';
   }
   return '';
 }
@@ -1870,7 +1905,7 @@ function viewDashboard(){
     D.noHistory?(()=>{const a=D.items.reduce((s,i)=>s+i.mc+i.mi+i.rc+i.ri,0),o=D.items.reduce((s,i)=>s+i.mc+i.rc,0);return[fmtN(a),'answers given, '+(pctOf(o,a)??0)+'% correct']})():[fmtN(st.rev),'reviews logged, '+(pctOf(st.ok,st.rev)??0)+'% fully correct'],
     [st.avg?st.avg.toFixed(1)+' days':'–','average time per level'+(st.fastest?`, fastest ${st.fastest.d.toFixed(1)} (level ${st.fastest.lv})`:'')],
     [st.eta?new Date(st.eta*1000).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'–','level '+st.maxL+' at your recent pace'],
-    [st.most?symHtml(st.most,'ink'):'–',st.most?'most missed item, '+st.most.inc+' mistakes':'most missed item'],
+    [st.most?symHtml(st.most,'ink'):'–',st.most?'most missed item, '+plural(st.most.inc,'mistake','mistakes'):'most missed item'],
     [pctOf(st.freqKnown,st.freqTotal)+'%','of the 2,500 most used kanji at Guru or higher'],
     [String(st.burned),'items burned']
   ].map(f=>`<div class="fact"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
@@ -1882,10 +1917,10 @@ function viewDashboard(){
   </div>
   <div class="grid">
     <section class="card"><header><h3>Level ${D.user.level}</h3><span class="sub">${lp.k.total?`${lp.k.passed} of ${lp.k.total} kanji at Guru. Level ${D.user.level+1} unlocks at ${kNeed}.`:''}</span></header>${lvBars}</section>
-    <section class="card"><header><h3>SRS stages</h3><span class="sub">${fmtN(D.items.filter(i=>i.srs>=1).length)} items started</span></header>${srsBoxes}</section>
+    <section class="card"><header><h3>SRS stages</h3><span class="sub">${plural(D.items.filter(i=>i.srs>=1).length,'item','items')} started</span></header>${srsBoxes}</section>
   </div>
   ${levelUpCard(D)}
-  <section class="card"><header><h3>Worth a look</h3><span class="sub">${c.leeches.items.length} leeches right now</span><a class="btn sm" href="#watchlist" style="text-decoration:none">Open watchlist</a></header>
+  <section class="card"><header><h3>Worth a look</h3><span class="sub">${plural(c.leeches.items.length,'leech','leeches')} right now</span><a class="btn sm" href="#watchlist" style="text-decoration:none">Open watchlist</a></header>
     <div class="tiles" style="margin-bottom:12px">${top.map(i=>`<button class="tile ${'t-'+i.t}${hasSym(i)?'':' tn'}" style="border:0;cursor:pointer" data-act="open" data-id="${i.id}" title="${esc(i.nm.join(', '))}">${symHtml(i)}</button>`).join('')||'<span class="muted">No leeches. Nice work.</span>'}</div>
     <div class="chips">${chips}</div></section>
   <section class="card"><header><h3>Highlights</h3></header><div class="facts">${facts}</div></section>
@@ -2124,13 +2159,14 @@ function viewPractice(){
     ${modes.map(m=>{const n=practiceItems(D.cats[m[0]].items).length;return`<button class="cat" data-act="practiceCat" data-cat="${m[0]}"${n?'':' disabled'}><b>${n}</b><span>${m[1]}</span></button>`}).join('')}
   </div>
   <section class="card"><header><h3>Your practice record</h3><span class="sub">Saved in this browser.</span></header>
-    <div class="facts"><div class="fact"><b>${done}</b><span>items practiced</span></div><div class="fact"><b>${right+wrong?Math.round(100*right/(right+wrong)):0}%</b><span>of practiced items answered without a slip</span></div></div></section>`;
+    <div class="facts"><div class="fact"><b>${done}</b><span>items practised</span></div><div class="fact"><b>${right+wrong?Math.round(100*right/(right+wrong)):0}%</b><span>of practised items answered without a slip</span></div></div></section>`;
 }
 function startPractice(items,whole){   // whole: the items were picked by hand, so the session length setting does not cut them down
   const pool=practiceItems(items);
   if(!pool.length){toast('Nothing to practice in that group.');return}
   const picked=S.cfg.size&&!whole?pool.slice(0,S.cfg.size):pool;
   startQuiz({title:'Practice',label:'Practice',badge:'WaniKani is not affected',badgeClass:'name',items:picked.map(wkQItem),
+    infoOf:q=>wkInfoText(q.ref),
     onItem:(q,mistake)=>{const k=q.key,r=S.prac[k]||[0,0,0];mistake?r[1]++:r[0]++;r[2]=nowS();S.prac[k]=r;persistLater('prac',()=>S.prac)}});
 }
 
@@ -2287,7 +2323,8 @@ function viewHelp(){
       <li><b>Several answers.</b> Type more than one with a / or a comma between them, like relay / gradual. Every part has to be an accepted answer. A meaning you want to count can be added with My answer was right.</li>
       <li><b>Typos.</b> If you turn on Fix typos in Settings, pressing Backspace or Fix typo after a wrong answer takes the answer back, so you can change it and it does not count as a miss. It is off until you turn it on, and while it is off both only tell you where the option is.</li>
       <li><b>Other readings.</b> A reading that belongs to the kanji but is not the one asked for (the on'yomi when the kun'yomi is wanted, say) gets a short warning instead of a miss, and you can answer again. So do Japanese typed for a meaning, and letters or kanji typed for a reading.</li>
-      <li><b>The popup.</b> When both parts of an item are right, a small popup shows whether the item went up or down and which stage it is at now, for example Apprentice 3.</li>
+      <li><b>The popup.</b> When both parts of an item are right, a small popup shows whether the item went up or down, which stage it is at now and when it comes back, for example Apprentice 3 · next review in 23 hours. The same line stays under your answer.</li>
+      <li><b>Next review.</b> It is shown in every review. For WaniKani reviews it is an estimate until WaniKani answers, and then it is WaniKani's own time. Practice does not change anything, so it shows where the item stands on WaniKani instead.</li>
       <li><b>The answer.</b> Nothing is shown by itself, after a right answer or a wrong one. The Answer button shows the meaning and the reading on two tabs, and the tab of the question you were asked is open first, so you can look at one without the other. Memory hook and Examples open when you tap them too.</li></ul>`),
     T('Saving, backup and syncing','',`<p>${SYNC_URL?'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser. Once you connect a WaniKani account they are also tied to your username, so connecting the same account on another device brings them along. Without an account they stay in this browser only.':'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser only.'}</p>
       <p>Settings has Download backup and Restore from backup, which are the way to move everything to another browser${SYNC_URL?' without syncing':''}. Delete my saved data needs two clicks and wipes everything saved in this browser.</p>`)
@@ -2476,7 +2513,7 @@ function levelUpCard(D){
     <div class="lvp"><span class="lab">Kanji at Guru</span>${meterSeg([{v:p.passed,w:pct,c:'var(--kan)'}])}<span class="num muted">${p.passed}/${p.need}</span></div>
     <p class="hint" style="margin:6px 0 10px">${p.crit.length} kanji decide the level-up${p.radsPending?', along with '+p.radsPending+' radical'+(p.radsPending>1?'s':'')+' they depend on':''}. ${esc(fresh)}</p>
     <div class="tiles" style="margin-bottom:10px">${p.crit.map(r=>`<button class="tile t-k" style="border:0;cursor:pointer" data-act="open" data-id="${r.k.id}" title="${esc(r.k.nm.join(', '))}: ${esc(stageName(r.k.srs))}, Guru ${r.w.at<=now+60?'when you review it':esc(fmtWhen(r.w.at))}">${esc(r.k.ch||r.k.nm[0])}</button>`).join('')}</div>
-    <details class="sched" open><summary>When to do your reviews (${p.moments.length} moments until level ${L+1})</summary>
+    <details class="sched" open><summary>When to do your reviews (${plural(p.moments.length,'moment','moments')} until level ${L+1})</summary>
       <ol class="moments">${rows(p.moments.slice(0,10))}</ol>
       ${p.moments.length>10?`<details><summary class="muted">Show the other ${p.moments.length-10}</summary><ol class="moments">${rows(p.moments.slice(10))}</ol></details>`:''}
     </details>
@@ -2503,10 +2540,7 @@ function xStats(){
   }
   return{started,due,burned,groups,nextAt,pool:lessonPool(),total:visibleNew().length};
 }
-function inText(ts){
-  const m=Math.max(1,Math.round((ts-nowS())/60));
-  return m<60?m+' min':m<48*60?Math.round(m/60)+' h':Math.round(m/1440)+' days';
-}
+function inText(ts){return waitWords(Math.max(60,ts-nowS()))}
 function xFiltered(){
   const q=S.xq.trim().toLowerCase(),st=S.cfg.status;
   return shownList().filter(k=>{
@@ -2567,7 +2601,7 @@ function viewExtra(){
       ${lsCtl('batch')}
       <p class="hint">Reviews run as one session with everything that is due. Press Stop whenever you like, every answer you gave is already saved.</p></section>
   </div>
-  <section class="card"><header><h3>Every kanji in your selection</h3><span class="sub">Tap one for details, your mnemonic and its source lists. Colors follow Apprentice to Burned.</span></header>
+  <section class="card"><header><h3>Every kanji in your selection</h3><span class="sub">Tap one for details, your mnemonic and its source lists. Colours follow Apprentice to Burned.</span></header>
     <div class="tools" style="margin-bottom:12px">
       <div class="seg" role="group" aria-label="Show">${[['all','All'],['new','Not started'],['learning','Learning'],['known','Guru and up']].map(s=>`<button data-act="xstatus" data-v="${s[0]}" aria-pressed="${S.cfg.status===s[0]}">${s[1]}</button>`).join('')}</div>
       <div class="seg" role="group" aria-label="Layout">${[['grid','Grid'],['list','List with sources']].map(s=>`<button data-act="xview" data-v="${s[0]}" aria-pressed="${S.cfg.view===s[0]}">${s[1]}</button>`).join('')}</div>
@@ -3056,7 +3090,7 @@ function startNewReviews(){
     if(!left.length){S.quiz=null;renderQuiz();render();return}
     const batch=shuffle(left);
     startQuiz({title:'Extra Kanji reviews',label:'Extra Kanji · Review',badge:'Not on WaniKani',badgeClass:'freq',items:batch.map(newQItem),
-      stageOf:q=>{const r=S.srs[q.ch];return r&&r.s>=1?r.s:null},
+      stageOf:q=>{const r=S.srs[q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.ch];return r&&r.n||null},
       onItem:(q,mistake)=>{S.srs[q.ch]=applySrs(S.srs[q.ch],mistake);persistLater('srs',()=>S.srs)},
       next:()=>{const n=Object.keys(S.srs).filter(ch=>{const r=S.srs[ch];return NEW_BY.get(ch)&&!wkHas(ch)&&r.s<9&&r.n&&r.n<=nowS()}).length;return n?{label:'Review '+n+' more that came due',fn:run}:null}});
   };
@@ -3065,6 +3099,7 @@ function startNewReviews(){
 function startLessonQuiz(){
   const items=S.lesson.items;S.lesson=null;
   startQuiz({title:'Lesson quiz',label:'Extra Kanji · Lesson quiz',badge:'Not on WaniKani',badgeClass:'freq',items:items.map(newQItem),
+    stageOf:q=>{const r=S.srs[q.ch];return r&&r.s>=1?r.s:0},nextOf:q=>{const r=S.srs[q.ch];return r&&r.n||null},
     onItem:(q)=>{S.srs[q.ch]={s:1,n:nowS()+SRS_HOURS[1]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs)},
     next:()=>{const p=lessonPool();return p.length?{label:lsNext(Math.min(lsz('batch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startLessons()}}:null}});
 }
@@ -3079,7 +3114,7 @@ function openItem(id){
     ['Next review',it.next?(it.next<=nowS()?'Due now':new Date(it.next*1000).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'–'],
     ['Meaning',it.mt?`${it.mc} right, ${it.mi} wrong (streak ${it.mcs})`:'–'],
     ['Reading',it.t==='r'?'–':it.rt?`${it.rc} right, ${it.ri} wrong (streak ${it.rcs})`:'–'],
-    ['Leech score',it.inc?it.leech.toFixed(2):'–'],['Practiced here',p?`${p[0]} clean, ${p[1]} with slips`:'Not yet']];
+    ['Leech score',it.inc?it.leech.toFixed(2):'–'],['Practised here',p?`${p[0]} clean, ${p[1]} with slips`:'Not yet']];
   const m=$('#modal');
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Item details"><div style="display:flex;gap:14px;align-items:center">${tile(it,'lg')}<div style="min-width:0"><h3>${esc(it.nm.join(', '))}</h3><div class="rr">${esc(it.rd.join('、'))}</div></div></div>
     ${it.ch?'':`<p class="hint" style="margin:10px 0 0">${symDrawn(it)?'WaniKani draws this radical as a picture, because it has no character of its own. KanjiPlus redraws it here from the kanji it appears in.':it.img?'This radical has no text symbol, so WaniKani gives it a picture, but its picture server did not let this page show it.':''}</p>`}
@@ -3226,7 +3261,7 @@ function viewVocab(){
     <section class="card"><header><h3>Your progress</h3><span class="sub">${xs.started} started · ${xs.burned} burned</span></header>
       ${boxes}
       ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>${lsMoreNote(batch)}`:''}</section>
-    <section class="card"><header><h3>What to study</h3><span class="sub">${fmtN(all.length)} words in your selection</span></header>
+    <section class="card"><header><h3>What to study</h3><span class="sub">${plural(all.length,'word','words')} in your selection</span></header>
       <div class="catgrid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${[5,4,3,2,1].map(lvBtn).join('')}</div>
       <div class="optrow"><span class="muted">Order</span><div class="seg" role="group" aria-label="Order">${[['ready','Kanji I know first'],['jlpt','JLPT level only']].map(s=>`<button data-act="vorder" data-v="${s[0]}" aria-pressed="${S.cfg.vorder===s[0]}">${s[1]}</button>`).join('')}</div></div>
       <div class="optrow"><span class="muted">Only words I can already read</span><div class="seg" role="group" aria-label="Only words made of known kanji">${[[true,'Yes'],[false,'No']].map(s=>`<button data-act="vready" data-v="${s[0]}" aria-pressed="${S.cfg.vready===s[0]}">${s[1]}</button>`).join('')}</div></div>
@@ -3266,6 +3301,7 @@ function startVLessons(list){
 function startVLessonQuiz(){
   const items=S.lesson.items;S.lesson=null;
   startQuiz({title:'Lesson quiz',label:'Vocab · Lesson quiz',badge:'JLPT vocab',badgeClass:'jlpt',items:items.map(vQItem),
+    stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1&&!r.x?r.s:0},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},
     onItem:q=>{S.srs[q.sk]={s:1,n:nowS()+SRS_HOURS[1]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs)},
     next:()=>{const p=vPool();return p.length?{label:lsNext(Math.min(lsz('vbatch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startVLessons()}}:null}});
 }
@@ -3276,7 +3312,7 @@ function startVReviews(){
     if(!left.length){S.quiz=null;renderQuiz();render();return}
     const batch=shuffle(left);
     startQuiz({title:'Vocab reviews',label:'Vocab · Review',badge:'JLPT vocab',badgeClass:'jlpt',items:batch.map(vQItem),
-      stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1?r.s:null},
+      stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},
       onItem:(q,mistake)=>{S.srs[q.sk]=applySrs(S.srs[q.sk],mistake);persistLater('srs',()=>S.srs)},
       next:()=>{const n=vDue().length;return n?{label:'Review '+n+' more that came due',fn:run}:null}});
   };
@@ -3284,7 +3320,7 @@ function startVReviews(){
 }
 function openVocab(key){
   const v=VW_BY.get(key);if(!v)return;const r=S.srs[key],m=$('#modal');
-  const rec=r?((r.c+r.w?`${r.c} right, ${r.w} slips`:'')+(r.n&&r.s<9?((r.c+r.w?', n':'N')+'ext review '+(r.n<=nowS()?'now':'in '+inText(r.n))):'')):'';
+  const rec=r?((r.c+r.w?`${r.c} right, ${plural(r.w,'slip','slips')}`:'')+(r.n&&r.s<9?((r.c+r.w?', n':'N')+'ext review '+(r.n<=nowS()?'now':'in '+inText(r.n))):'')):'';
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Word details">
     <div style="display:flex;gap:14px;align-items:center"><span class="tile t-v tw lg">${esc(v.w)}</span><div style="min-width:0"><h3>${esc(v.m)}</h3><div class="muted" style="margin-top:2px">${esc(v.rd)} · ${r?(r.x?'Removed':esc(stageName(r.s))):'Not started'}</div></div></div>
     <div class="tags" style="margin-top:12px">${vTags(v)}</div>
@@ -4206,7 +4242,7 @@ function hwStatsHtml(){
   if(!keys.length)return'<p class="muted">Nothing yet. Kanji you keep slipping on show up here after your first lessons.</p>';
   const ok=keys.filter(k=>S.prac[k][0]>0).length;
   const weak=keys.map(k=>[k.slice(1),S.prac[k]]).filter(x=>x[1][1]>=2&&x[1][1]>x[1][0]).sort((a,b)=>b[1][1]-a[1][1]).slice(0,14);
-  return`<p>${keys.length} kanji written so far, ${ok} of them cleanly at least once.</p>${weak.length?`<div class="tiles" style="margin-top:8px">${weak.map(x=>`<span class="tile t-k" title="${esc(hwMean(x[0]))}: ${x[1][1]} slips, ${x[1][0]} clean">${esc(x[0])}</span>`).join('')}</div>`:'<p class="muted">No trouble spots. Nice.</p>'}`;
+  return`<p>${keys.length} kanji written so far, ${ok} of them cleanly at least once.</p>${weak.length?`<div class="tiles" style="margin-top:8px">${weak.map(x=>`<span class="tile t-k" title="${esc(hwMean(x[0]))}: ${plural(x[1][1],'slip','slips')}, ${x[1][0]} clean">${esc(x[0])}</span>`).join('')}</div>`:'<p class="muted">No trouble spots. Nice.</p>'}`;
 }
 
 /* ---------- sessions ---------- */
@@ -4259,7 +4295,7 @@ function hwLessonResolve(it,clean,c){
       it.done=true;it.step=it.steps.length;
       const t=nowS();S.srs['h'+it.ch]={s:1,n:t+SRS_HOURS[1]*HOUR,c:0,w:0,u:t};hwSave();gCount('wr');
       H.results.push({ch:it.ch,slips:it.slips});
-      c.after='Written with no help at all. It joins your reviews.';
+      c.after='Written with no help at all. It joins your reviews: '+stageName(1)+' · '+srsNextText(1,S.srs['h'+it.ch].n)+'.';qStagePop(0,1,S.srs['h'+it.ch].n);
     }else{it.step=idx+1;c.after='Clean. The next round has less help.'}
   }else{
     it.slips++;it.step=Math.max(0,idx-1);
@@ -4273,8 +4309,10 @@ function hwReviewResolve(it,clean,c){
   const before=S.srs[key]?S.srs[key].s:1;
   S.srs[key]=applySrs(S.srs[key],!clean);hwSave();gCount('wr');
   H.doneN++;H.results.push({ch:it.ch,clean,from:before,to:S.srs[key].s,misses:c.misses,hints:c.hints});
-  if(clean)c.after='Correct. Now '+stageName(S.srs[key].s)+'.';
-  else{H.q.push({ch:it.ch,retry:true});c.after='That counts as wrong, so it drops to '+stageName(S.srs[key].s)+'. You will write it once more at the end.'}
+  const rec=S.srs[key],tail=stageName(rec.s)+' · '+srsNextText(rec.s,rec.n);
+  if(clean)c.after='Correct. Now '+tail+'.';
+  else{H.q.push({ch:it.ch,retry:true});c.after='That counts as wrong, so it drops to '+tail+'. You will write it once more at the end.'}
+  qStagePop(before,rec.s,rec.n);
 }
 
 /* ---------- the session screens ---------- */
@@ -4285,7 +4323,7 @@ function hwRender(){
   if(H.phase==='intro'){
     root.innerHTML=`<div class="qwrap"><div class="qtop"><button class="btn sm" data-act="hwQuit">Back</button><b style="flex:1">Writing lesson</b></div>
       <p style="margin-top:14px">You will learn these ${H.items.length} kanji by writing them. You copy every stroke first, then write from start points, with less help each round, until you can do each one alone.</p>
-      <section class="card"><div class="rows">${H.items.map(it=>{const d=KWd[it.ch];return`<div class="row" style="cursor:default"><span class="tile t-k">${esc(it.ch)}</span><div class="rmain"><div class="rn">${esc(hwMean(it.ch))}</div>${readCompactHtml(it.ch,3)}<div class="why">${hwN(it.ch)} strokes${d[3]?' · radicals: '+esc(d[3].split(',').join(' + ')):''} · level ${hwLv(it.ch)}</div></div><div class="rside"><button class="btn sm" data-act="hwKnow" data-ch="${esc(it.ch)}">Too easy, skip</button></div></div>`}).join('')}</div>
+      <section class="card"><div class="rows">${H.items.map(it=>{const d=KWd[it.ch];return`<div class="row" style="cursor:default"><span class="tile t-k">${esc(it.ch)}</span><div class="rmain"><div class="rn">${esc(hwMean(it.ch))}</div>${readCompactHtml(it.ch,3)}<div class="why">${plural(hwN(it.ch),'stroke','strokes')}${d[3]?' · radicals: '+esc(d[3].split(',').join(' + ')):''} · level ${hwLv(it.ch)}</div></div><div class="rside"><button class="btn sm" data-act="hwKnow" data-ch="${esc(it.ch)}">Too easy, skip</button></div></div>`}).join('')}</div>
       <p class="hint">A skipped kanji starts at Guru 1. Its first review comes in about a week, so you are tested on it later, and it counts toward opening the next level.</p></section>
       <div class="tools"><button class="btn primary" data-act="hwGo"${H.items.length?'':' disabled'}>Start writing</button></div></div>`;
     return;
@@ -4328,7 +4366,7 @@ function hwSummaryHtml(root,H){
   }else{
     const clean=R.filter(r=>r.clean).length,rough=R.filter(r=>!r.clean);
     facts=`<div class="fact"><b>${clean} / ${R.length}</b><span>written without help or mistakes</span></div><div class="fact"><b>${R.reduce((a,r)=>a+r.misses,0)}</b><span>wrong strokes along the way</span></div>`;
-    body=rough.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${rough.map(r=>`<div class="row" style="cursor:default"><span class="tile t-k">${esc(r.ch)}</span><div class="rmain"><div class="rn">${esc(hwMean(r.ch))}</div>${readCompactHtml(r.ch,3)}<div class="why">${r.skipped?'You asked to see it':r.misses+' wrong strokes'+(r.hints?', '+r.hints+' hints':'')}</div></div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>';
+    body=rough.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${rough.map(r=>`<div class="row" style="cursor:default"><span class="tile t-k">${esc(r.ch)}</span><div class="rmain"><div class="rn">${esc(hwMean(r.ch))}</div>${readCompactHtml(r.ch,3)}<div class="why">${r.skipped?'You asked to see it':plural(r.misses,'wrong stroke','wrong strokes')+(r.hints?', '+plural(r.hints,'hint','hints'):'')}</div></div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>';
     next=rough.length?`<button class="btn primary" data-act="hwAgain">Practise those ${rough.length} again</button>`:'';
   }
   const title={lesson:'Lesson complete',review:'Reviews complete',free:'Practice complete'}[H.mode];
@@ -4619,7 +4657,7 @@ function openKanji(ch){
     rows.push(['Strokes',d&&d[4]?String(parseStrokes(d[4]).length):'–']);
   }else{
     rows.push(['KanjiPlus stage',r?stageName(r.s):'Not started'],['Next review',r&&r.s<9&&r.n?nextText(r.n):r?'Burned, no more reviews':'–']);
-    if(r&&(r.c||r.w))rows.push(['Your record',`${r.c} right, ${r.w} slips`]);
+    if(r&&(r.c||r.w))rows.push(['Your record',`${r.c} right, ${plural(r.w,'slip','slips')}`]);
     rows.push(['Strokes',k.st||'–']);
   }
   const tags=wk?`<span class="tag wk">WaniKani level ${it?it.lv:d[0]}</span>${listTags(AKM.get(ch))}`:tagsHtml(k);
@@ -5063,7 +5101,7 @@ function renderQuiz(){
     const slips=Q.finished.filter(f=>f.mistake),nxt=Q.cfg.next?Q.cfg.next():null;
     Q.nextFn=nxt&&nxt.fn;
     root.innerHTML=`<div class="qwrap"><div class="qtop"><b style="flex:1">${esc(Q.cfg.title)} complete</b></div>
-      <div class="qsum"><div class="facts"><div class="fact"><b>${Q.finished.length-slips.length} / ${Q.finished.length}</b><span>items with no slips</span></div><div class="fact"><b>${Q.wrong}</b><span>wrong answers along the way</span></div></div>
+      <div class="qsum"><div class="facts"><div class="fact"><b>${Q.finished.length-slips.length} / ${Q.finished.length}</b><span>items with no slips</span></div><div class="fact"><b>${Q.wrong}</b><span>wrong answer${Q.wrong===1?'':'s'} along the way</span></div>${qEndFact(Q)}</div>
       ${Q.cfg.endExtra?Q.cfg.endExtra(Q):''}${slips.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${slips.map(f=>`<div class="row" style="cursor:default">${tile(f.it)}<div class="rmain"><div class="rn">${esc(f.it.meanings.slice(0,4).join(', '))}</div><div class="rr">${esc(f.it.readings.slice(0,4).join('、'))}</div>${S.mnem[f.it.mk||f.it.key]?`<div class="why" style="white-space:pre-wrap">${esc(S.mnem[f.it.mk||f.it.key])}</div>`:''}</div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>'}
       ${gSumHtml()}<div class="tools">${nxt?`<button class="btn primary" data-act="qnext">${esc(nxt.label)}</button>`:''}<button class="btn${nxt?'':' primary'}" data-act="quitQuiz">Done</button></div></div></div>`;
     return;
@@ -5079,7 +5117,8 @@ function renderQuiz(){
    - Backspace (or Fix typo) after a wrong answer takes it back, so a typo does not count. It is an option in Settings, off until it is turned on, and
      pressing either while it is off says where the option is.
    - A reading that belongs to the kanji but is not the one asked for (the on'yomi when the kun'yomi is wanted) gets a warning, not a miss.
-   - The counter and the bar count items: an item is done when its meaning and its reading are both right. */
+   - The counter and the bar count items: an item is done when its meaning and its reading are both right.
+   - When an item is done, a popup and a line under the answer say which stage it is at now and when its next review comes (Apprentice 4 · next review in 2 days). */
 var QID=0;
 const Q_SEP=/\s*[\/,;，；、・|]\s*/;
 function checkMulti(val,fn){
@@ -5089,6 +5128,60 @@ function checkMulti(val,fn){
   if(parts.length<2)return{r:0,parts:null};
   const rs=parts.map(p=>({p,r:fn(p)}));
   return{r:rs.every(x=>x.r)?Math.min(...rs.map(x=>x.r)):0,parts:rs};
+}
+/* ---- when the next review comes ----
+   After an item is finished the page says which stage it is at and when it is due again, in words: "Apprentice 4 · next review in 2 days".
+   The waits are WaniKani's: 4, 8, 23 and 47 hours in Apprentice (a bit faster in levels 1 and 2), then 7 days, 14 days, 30 days and 120 days. Burned has no more reviews. */
+const SRS_LONG=[604800,1209600,2592000,10368000];     /* Guru 1, Guru 2, Master, Enlightened */
+function waitWords(secs){
+  const m=Math.round(secs/60),pl=(n,u)=>n+' '+u+(n===1?'':'s');
+  if(m<1)return'a moment';
+  if(m<60)return pl(m,'minute');
+  const h=Math.round(m/60);
+  if(h<24)return pl(h,'hour');
+  const d=Math.round(h/24);
+  if(d<60)return pl(d,'day');
+  return pl(Math.round(d/30.44),'month');
+}
+/* seconds a WaniKani item waits after it reaches a stage: Apprentice by the item's own timing when it is known */
+function srsWait(stage,ref){
+  if(!(stage>=1&&stage<=8))return null;
+  if(stage>=5)return SRS_LONG[stage-5];
+  const P=S.D&&S.D.plan,sys=P&&P.sys&&P.sysOf&&ref?P.sys[P.sysOf[ref.id]]:null;
+  if(sys&&sys.length===4)return sys[stage-1];
+  return(ref&&ref.lv<=2?SRS_ACC:SRS_STD)[stage-1];
+}
+/* the time WaniKani will open the next review: the wait, rounded down to the start of the hour */
+function wkNextAt(stage,ref){const w=srsWait(stage,ref);return w==null?null:floorHour(nowS()+w)}
+/* "next review in 2 days", "next review now", "no more reviews" */
+function srsNextText(stage,ts){
+  if(stage>=9)return'no more reviews';
+  if(!ts)return'';
+  const s=ts-nowS();
+  return s<=60?'next review now':'next review in '+waitWords(s);
+}
+const upFirst=t=>t.charAt(0).toUpperCase()+t.slice(1);
+/* the line itself: an arrow for up or down, the stage, and when it is next due */
+function stageLineHtml(n,cls){
+  const dir=n.to>n.from?'up':n.to<n.from?'down':'same',ar=dir==='up'?'↑':dir==='down'?'↓':'=',nt=srsNextText(n.to,n.next);
+  return`<div class="${cls} ${dir}" role="status"><span class="ar" aria-hidden="true">${ar}</span><b>${esc(stageName(n.to))}</b>${nt?`<span class="nx"> · ${esc(nt)}</span>`:''}</div>`;
+}
+/* Practice never changes anything, so its line says where the item stands on WaniKani */
+function wkInfoText(r){
+  if(!r)return'';
+  const s=r.srs|0;
+  if(s<0)return'Locked on WaniKani';
+  if(s<1)return'Not started on WaniKani yet';
+  if(s>=9)return'On WaniKani: Burned · no more reviews';
+  const nt=r.next?(r.next<=nowS()+60?'due for review now':'next review in '+waitWords(r.next-nowS())):'';
+  return'On WaniKani: '+stageName(s)+(nt?' · '+nt:'');
+}
+/* the end screen: how long until the first review that came out of this session */
+function qEndFact(Q){
+  if(!Q.cfg.nextOf)return'';
+  let m=null;
+  for(const f of Q.finished){const n=Q.cfg.nextOf(f.it);if(n&&(m==null||n<m))m=n}
+  return m==null?'':`<div class="fact"><b>${esc(waitWords(Math.max(60,m-nowS())))}</b><span>until your next review</span></div>`;
 }
 /* what the example sentences box needs for a quiz item (radicals have none) */
 function qAskOf(it){
@@ -5130,6 +5223,7 @@ function qFbHtml(Q){
   const q=Q.cur,it=q.it,last=Q.last,ok=!!last.r;
   const verdict=last.r===2?'Correct':last.r===1?'Close enough':'Not quite';
   const head=`<div class="qv${ok?'':' fix'}"><b class="${ok?'okt':'bad'}">${verdict}</b>${ok?'':`<button type="button" class="qchip pri" data-act="qundo" title="Or press Backspace">Fix typo</button>`}</div>`;
+  const stg=ok?qStageHtml(Q):'';
   const typo=!ok&&Q.typoNote?`<div class="qtypo" role="status"><span>Fix typo is switched off. You can turn it on in Settings, under “Reviews and lessons”.</span><button type="button" class="btn sm" data-act="typoOn">Turn on and fix this</button></div>`:'';
   const parts=!ok&&last.parts?`<div class="qparts">${last.parts.map(x=>`<span class="${x.r?'okt':'bad'}">${x.r?'✓':'✗'} ${esc(x.p)}</span>`).join('')}</div>`:'';
   const ex=qAskOf(it),open=Q.open||(Q.open={ans:false,hook:false,ex:false});
@@ -5138,7 +5232,7 @@ function qFbHtml(Q){
   const bad=q.k==='meaning'&&!ok?(last.parts?last.parts.filter(x=>!x.r).map(x=>x.p):[last.shown.trim()]).filter(Boolean):[];
   const syn=bad.length&&!Q.cfg.wk?`<div class="qsynrow"><button type="button" class="btn sm qsyn" data-act="addSyn">My answer was right: accept “${esc(bad.join(' / '))}”</button></div>`:'';
   const pan=p=>`<div class="qpanel" data-p="${p}"${open[p]?` data-f="1">${qPanelInner(Q,p)}`:' hidden>'}</div>`;
-  return`<div class="qfb ${ok?'ok':'no'}" role="status">${head}${typo}${parts}<div class="qbtns">${chips}</div>${syn}${pan('ans')}${pan('hook')}${pan('ex')}${ok?'':'<div class="faint qagain">You will see this one again shortly.</div>'}</div>`;
+  return`<div class="qfb ${ok?'ok':'no'}" role="status">${head}${stg}${typo}${parts}<div class="qbtns">${chips}</div>${syn}${pan('ans')}${pan('hook')}${pan('ex')}${ok?'':'<div class="faint qagain">You will see this one again shortly.</div>'}</div>`;
 }
 /* the card, the label and the feedback are swapped around the form, and the form (with the focused answer box in it) stays where it is */
 function qPatch(old,html,Q){
@@ -5186,7 +5280,8 @@ function gotRight(Q,it,st){
     Q.done++;
     const from=Q.cfg.stageOf?Q.cfg.stageOf(it):null;
     Q.cfg.onItem(it,st.slips>0,st);
-    if(Q.cfg.stageOf){const to=Q.cfg.stageOf(it);if(from!=null&&to!=null)qStagePop(from,to)}
+    if(Q.cfg.stageOf){const to=Q.cfg.stageOf(it);if(from!=null&&to!=null)qStageDone(Q,it,from,to,Q.cfg.nextOf?Q.cfg.nextOf(it):null)}
+    else if(Q.cfg.infoOf){const tx=Q.cfg.infoOf(it);if(tx)Q.stageNote={key:it.key,info:tx}}
     gQuizDone(it);Q.finished.push({it,mistake:st.slips>0})
   }
 }
@@ -5242,18 +5337,41 @@ function qNote(){
     i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');
   }
 }
-/* ---- the popup when an item is finished: did it go up or down, and where is it now ---- */
-function qStagePop(from,to){
+/* ---- the popup when an item is finished: did it go up or down, where is it now, and when does it come back ---- */
+function qStagePop(from,to,nx){
   if(!(typeof from==='number'&&typeof to==='number'&&to>=1))return null;
   document.querySelectorAll('.srspop').forEach(x=>x.remove());
-  const dir=to>from?'up':to<from?'down':'same',nm=stageName(to);
+  const n={from,to,next:nx||null},dir=to>from?'up':to<from?'down':'same',nm=stageName(to),nt=srsNextText(to,nx);
   const el=document.createElement('div');
   el.className='srspop '+dir;el.setAttribute('role','status');
-  el.setAttribute('aria-label',(dir==='up'?'Up to ':dir==='down'?'Down to ':'Stays at ')+nm);
-  el.innerHTML=`<span class="ar" aria-hidden="true">${dir==='up'?'↑':dir==='down'?'↓':'='}</span><span>${esc(nm)}</span>`;
+  el.setAttribute('aria-label',(dir==='up'?'Up to ':dir==='down'?'Down to ':'Stays at ')+nm+(nt?'. '+upFirst(nt):''));
+  el.innerHTML=`<span class="ar" aria-hidden="true">${dir==='up'?'↑':dir==='down'?'↓':'='}</span><span class="spt"><b>${esc(nm)}</b>${nt?`<small>${esc(upFirst(nt))}</small>`:''}</span>`;
+  el.dataset.sig=from+'>'+to+'|'+nt;
   document.body.appendChild(el);
-  setTimeout(()=>el.remove(),2700);
+  setTimeout(()=>el.remove(),3600);
   return el;
+}
+/* an item is finished: the popup, and a line under the answer that stays */
+function qStageDone(Q,it,from,to,nx){
+  if(!(typeof from==='number'&&typeof to==='number'&&to>=1))return null;
+  Q.stageNote={key:it.key,from,to,next:nx||null};
+  return qStagePop(from,to,nx);
+}
+function qStageHtml(Q){
+  const n=Q.stageNote;
+  if(!n||!Q.cur||n.key!==Q.cur.it.key)return'';
+  if(n.info)return`<div class="qstage info" role="status">${esc(n.info)}</div>`;
+  return stageLineHtml(n,'qstage');
+}
+/* WaniKani has answered: what it says (the stage and the exact time) replaces what was worked out here, if that item is still on screen */
+function qStageFix(key,from,to,nx){
+  const Q=S.quiz,n=Q&&Q.stageNote;
+  if(!n||n.key!==key||!(to>=1))return;
+  n.from=from;n.to=to;n.next=nx||null;
+  const l=document.querySelector('#quiz .qstage');
+  if(l)l.outerHTML=stageLineHtml(n,'qstage');
+  const p=document.querySelector('.srspop');
+  if(p&&p.dataset.sig!==from+'>'+to+'|'+srsNextText(to,nx))qStagePop(from,to,nx);
 }
 function answerQ(){
   const Q=S.quiz,q=Q.cur,it=q.it,val=$('#qa').value;
@@ -5261,7 +5379,7 @@ function answerQ(){
   const wk=!!Q.cfg.wk;
   /* an answer that is only a slip of the keyboard or a reading that belongs to the kanji but is not the one asked for is warned about, and not counted at all */
   {const n=qPre(q,it,val);if(n){Q.note=n;qNote();return}}
-  Q.note=null;Q.typoNote=false;
+  Q.note=null;Q.typoNote=false;Q.stageNote=null;
   const fn=q.k==='meaning'?(p=>wk?wkCheckMeaning(it,p):checkMeaning(p,qMeanings(it))):(p=>checkReading(p,it.accept||it.readings));
   const m=checkMulti(val,fn),r=m.r;
   const st=Q.stat.get(it.key);
@@ -5312,7 +5430,7 @@ function overrideAsRight(){
 function nextQ(){
   const Q=S.quiz;
   if(!Q.queue.length){Q.ended=true;renderQuiz();syncSoon(true);return}
-  Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;Q.draft='';Q.note=null;Q.typoNote=false;Q.open=null;Q.tab=null;Q.ver=(Q.ver|0)+1;renderQuiz();
+  Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;Q.draft='';Q.note=null;Q.typoNote=false;Q.stageNote=null;Q.open=null;Q.tab=null;Q.ver=(Q.ver|0)+1;renderQuiz();
 }
 /* the Answer, Memory hook and Examples buttons under the answer box: one panel is open at a time */
 function qPanel(p){
@@ -5649,7 +5767,7 @@ function wkOnItem(it,slipped,st){
   const q=wkQ(),m=st.mw|0,r=st.rw|0,from=it.wk.stg,to=typeof from==='number'&&from>=1?wkNewStage(from,m,r):null;
   q.push({aid:it.wk.aid,sid:it.wk.sid,m,r,at:Date.now(),ss:S.wk.sess&&S.wk.sess.id,t:to});
   wkSaveQ();wkPaintStatus();
-  if(to!=null)S.wk.pop={aid:it.wk.aid,el:qStagePop(from,to)};
+  if(to!=null)S.wk.pop={aid:it.wk.aid,el:qStageDone(S.quiz,it,from,to,wkNextAt(to,it.ref))};
   setTimeout(wkFlush,0);
 }
 async function wkVerify(){
@@ -5716,8 +5834,8 @@ function wkOk(e,j){
     s.sent++;
     if(d&&typeof d.starting_srs_stage==='number'&&typeof d.ending_srs_stage==='number'){
       const f=d.starting_srs_stage,t=d.ending_srs_stage;
-      /* the popup was shown from the rules; if WaniKani says something else and the popup is still there, it shows what WaniKani says */
-      if(typeof e.t==='number'&&e.t!==t&&w.pop&&w.pop.aid===e.aid&&w.pop.el&&document.body.contains(w.pop.el))qStagePop(f,t);
+      /* the popup and the line under the answer were worked out from the rules; what WaniKani says (the stage and the exact time) replaces them if that item is still on screen */
+      qStageFix('w'+e.sid,f,t,a&&a.available_at?tsOf(a.available_at):null);
       t>f?s.up++:t<f?s.down++:s.same++;
       if(t>=5&&f<5)s.guru++;
     }
@@ -6795,7 +6913,7 @@ function viewNews(){
   const lc={short:0,medium:0,long:0};if(A)for(const it of N.items)lc[nwLenOf(it)]++;
   const LENS=[['all','Any length'],['short','Short'],['medium','Medium'],['long','Long']];
   const sorts=nwSortList(hide),sortTxt=(NW_SORTS.find(s=>s[0]===sort)||NW_SORTS[3])[2];
-  const sub=A?(N.items.length?N.items.length+' of '+p4Num(N.total)+' archive articles loaded':'full articles from the Wikinews archive'):(N.items.length?N.items.length+' sentences from the last '+N.back+' months':'live from Japanese Wikipedia');
+  const sub=A?(N.items.length?N.items.length+' of '+p4Num(N.total)+' archive articles loaded':'full articles from the Wikinews archive'):(N.items.length?plural(N.items.length,'sentence','sentences')+' from the last '+(N.back===1?'month':N.back+' months'):'live from Japanese Wikipedia');
   const intro=A?'Full news articles from Japan, so you read each one with its context. They come from the Japanese Wikinews archive. That site closed in May 2026, so no new articles are added, but about 4,000 stay available. The list starts with the articles you can read best, based on the kanji you have started. Press Read with grammar to open one in the reader, with readings, word meanings and notes on the grammar.'
     :'One sentence per news event, taken live from the “Recent events” page of Japanese Wikipedia, which its editors update every day. The list starts with the sentences you can read best, based on the kanji you have started. Press Read with grammar to open one in the reader, with readings, word meanings and notes on the grammar.';
   const ctl=`<section class="card"><header><h3>News</h3><span class="sub">${esc(sub)}</span></header>
@@ -7929,7 +8047,7 @@ function rvStart(){
       if(writeLeft()){hwStartReviews();return}
       render();return;
     }
-    startQuiz({title:'Reviews',label:'Reviews',badge:'',items:shuffle(items),stageOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.s>=1?r.s:null},onItem:rvOnItem,
+    startQuiz({title:'Reviews',label:'Reviews',badge:'',items:shuffle(items),stageOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.n||null},onItem:rvOnItem,
       next:()=>{
         const n=rvDueItems(sel).length;
         if(n)return{label:'Review '+n+' more that came due',fn:run};
@@ -8014,7 +8132,7 @@ function rwListHtml(){
 function rwOpen(key){
   const r=S.srs[key];if(!r)return;
   const it=rwItem(key,r),m=$('#modal');
-  const rec=r.s>=1?((r.c+r.w?`${r.c} right, ${r.w} slips`:'')+(r.n&&r.s<9?((r.c+r.w?', n':'N')+'ext review '+(r.n<=nowS()?'now':'in '+inText(r.n))):'')):'';
+  const rec=r.s>=1?((r.c+r.w?`${r.c} right, ${plural(r.w,'slip','slips')}`:'')+(r.n&&r.s<9?((r.c+r.w?', n':'N')+'ext review '+(r.n<=nowS()?'now':'in '+inText(r.n))):'')):'';
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Saved word">
     <div style="display:flex;gap:14px;align-items:center"><span class="tile t-v tw lg">${esc(it.w)}</span><div style="min-width:0"><h3>${esc(it.m)}</h3><div class="muted" style="margin-top:2px">${it.rd&&it.rd!==it.w?esc(it.rd)+' · ':''}${r.s>=1?esc(stageName(r.s)):'Not started'}</div></div></div>
     ${it.q?`<p class="why jp" style="margin-top:12px">${esc(it.q)}</p>`:''}
@@ -8108,6 +8226,7 @@ function startRLessons(list){
 function startRLessonQuiz(){
   const items=S.lesson.items;S.lesson=null;
   startQuiz({title:'Lesson quiz',label:'Saved words · Lesson quiz',badge:'Saved word',badgeClass:'name',items:items.map(rwQItem),
+    stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1&&!r.x?r.s:0},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},
     onItem:q=>rwStart(q.sk),
     next:()=>{const p=rwPool();return p.length?{label:lsNext(Math.min(lsz('rwBatch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startRLessons()}}:null}});
 }
@@ -8262,7 +8381,7 @@ document.addEventListener('click',e=>{
       try{
         const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(words)],{type:'application/json'}));
         a.download='wanikani-vocab-words.json';document.body.appendChild(a);a.click();a.remove();
-        toast('Saved '+words.length+' words.');
+        toast('Saved '+plural(words.length,'word','words')+'.');
       }catch(e){toast('Could not save the file here.')}
       break}
     case'xsrc':{const s=S.cfg.src,on=Object.values(s).filter(Boolean).length;if(s[d.k]&&on===1){toast('Keep at least one list selected.');break}s[d.k]=!s[d.k];setCfg('src',s);break}
