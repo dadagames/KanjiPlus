@@ -9937,7 +9937,13 @@ function ljVocabEx(items,n,withMatch,typed){
   const others=(w,f)=>{const seen=new Set([f(w)]),out=[];for(const x of shuffle(L.slice())){const v=f(x);if(x===w||seen.has(v))continue;seen.add(v);out.push(v);if(out.length===3)break}return out};
   const kinds=typed?['fill','read']:['jp2en','fill','read','fill'],out=[];let k=0;
   const pool=shuffle(L.slice()).filter(w=>!typed||!/^〜/.test(w.jp));
-  for(const w of pool.slice(0,Math.min(n,pool.length))){
+  /*p55*/const take=pool.slice(0,Math.min(n,pool.length)),kd=take.map((_,i)=>kinds[i%kinds.length]),got=[],left=take.slice();
+  const tl=w=>/^〜/.test(w.jp),kj=w=>/\{/.test(w.jp),grab=f=>{const i=left.findIndex(f);return i<0?null:left.splice(i,1)[0]};
+  // a word with 〜 cannot be typed and a word without kanji has no reading to type: those go to the multiple-choice slots first
+  kd.forEach((x,i)=>{if(x==='read')got[i]=grab(w=>kj(w)&&!tl(w))});
+  kd.forEach((x,i)=>{if(x==='jp2en'&&!got[i])got[i]=grab(tl)});
+  kd.forEach((x,i)=>{if(!got[i])got[i]=grab(w=>x==='fill'?!tl(w):true)||left.shift()});
+  for(const w of got){
     const tilde=/^〜/.test(w.jp),kanji=/\{/.test(w.jp);
     let kind=kinds[k++%kinds.length];
     if(kind==='read'&&(!kanji||tilde))kind=typed?'fill':'jp2en';
