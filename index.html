@@ -246,6 +246,10 @@ small.faint{display:block;font-size:12px;line-height:1.2;margin-top:1px}
 .tag{--c:var(--ink3);font-size:12px;line-height:1.5;padding:1px 8px;border-radius:99px;white-space:nowrap;color:var(--ink);
   background:color-mix(in srgb,var(--c) 16%,var(--card));border:1px solid color-mix(in srgb,var(--c) 50%,var(--card))}
 .tag.joyo{--c:var(--s2)}.tag.freq{--c:var(--s3)}.tag.jlpt{--c:var(--s1)}.tag.name{--c:var(--ink3)}
+.tag.rare{--c:#a933f0}.tag.arch{--c:var(--ink3)}.tag.mine{--c:var(--s1)}
+.bigtabs.t3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.bigtabs.t3{gap:8px}.bigtabs.t3 .bigtab{padding:12px 8px;align-items:center;text-align:center;justify-content:center}.bigtabs.t3 .bigtab span{display:none}.bigtabs.t3 .bigtab b{font-size:15px;line-height:1.25}}
+#aq{min-height:44px}
 
 /* extra kanji */
 .intro p{max-width:70ch;color:var(--ink2);margin-top:8px}
@@ -1427,6 +1431,51 @@ const JOYOSET=new Set(ALLK.filter(k=>[1,2,3,4,5,6,8].includes(k.gr)).map(k=>k.ch
 const NEWK=(window.KNEW||[]).map(a=>({ch:a[0],st:a[1],gr:a[2]||0,fq:a[3]||0,jl:a[4]||0,m:a[5],on:a[6],kun:a[7],
   joyo:[1,2,3,4,5,6,8].includes(a[2]),freq:!!(a[3]&&a[3]<=2500),name:a[2]===9||a[2]===10}));
 const NEW_BY=new Map(NEWK.map(k=>[k.ch,k]));
+/* ---------- Rare kanji and the Kanji archive: the rest of KANJIDIC2, fetched only when someone asks for it ----------
+   KANJIDIC2 lists about 13,100 kanji. WaniKani and Extra Kanji teach about 3,000 of them. The others come in two files:
+   lib/kxr.json  Rare: the rest of the 6,355 kanji of the JIS X 0208 computer standard. An option (Settings, and the Extra Kanji page) adds them to Extra Kanji.
+   lib/kxa.json  Archive: everything else. Lookup only, any kanji can be added to your own Extra Kanji list (S.cfg.myK).
+   An entry is [kanji, strokes, grade, JIS level, meanings, on, kun, nanori], most useful first (by how many common words use it). */
+const NEWX=[],KX={r:false,a:false,fail:{r:false,a:false},busy:{r:null,a:null}},KX_N={r:3329,a:6703};
+const kxHan=c=>{const n=c.codePointAt(0);return(n>=0x3400&&n<=0x4dbf)||(n>=0x4e00&&n<=0x9fff)||(n>=0xf900&&n<=0xfaff)||(n>=0x20000&&n<=0x2fa1f)};
+/* a kanji can be quizzed when it has an English meaning and an on or kun reading */
+const kxStudy=k=>!!(k&&k.m&&k.m.length&&((k.on&&k.on.length)||(k.kun&&k.kun.length)));
+let _kxMine={a:null,s:new Set()};
+const kxMine=()=>{const a=S.cfg&&S.cfg.myK;if(a!==_kxMine.a)_kxMine={a,s:new Set(Array.isArray(a)?a:[])};return _kxMine.s};
+function kxLoad(t){
+  if(KX[t])return Promise.resolve(true);
+  if(!KX.busy[t]){
+    KX.fail[t]=false;
+    KX.busy[t]=fetch('lib/kx'+t+'.json').then(r=>{if(!r.ok)throw new Error('kx '+r.status);return r.json()})
+      .then(d=>{
+        if(!d||d.v!==1||d.t!==t||!Array.isArray(d.k))throw new Error('shape');
+        const items=d.k.filter(a=>Array.isArray(a)&&typeof a[0]==='string').map((a,i)=>({ch:a[0],st:a[1]||0,gr:a[2]||0,fq:0,jl:0,m:a[4]||[],on:a[5]||[],kun:a[6]||[],nan:a[7]||[],joyo:false,freq:false,name:a[2]===9||a[2]===10,tier:t,lv:a[3]||0,o:i+1,x:true}));
+        /* in the archive the kanji that can be studied come first */
+        if(t==='a'){items.sort((x,y)=>(kxStudy(y)?1:0)-(kxStudy(x)?1:0)||x.o-y.o);items.forEach((k,i)=>{k.o=i+1})}
+        for(const k of items){if(NEW_BY.has(k.ch))continue;NEW_BY.set(k.ch,k);NEWX.push(k)}
+        _krc.clear();KX[t]=true;return true})
+      .catch(()=>{KX.fail[t]=true;return false})
+      .then(ok=>{KX.busy[t]=null;return ok});
+  }
+  return KX.busy[t];
+}
+/* kanji with saved progress or on your own list that are not in the 3,000 built in: they live in the rare or archive file */
+const kxMissing=()=>{
+  const mine=S.cfg&&Array.isArray(S.cfg.myK)?S.cfg.myK:[];
+  const prog=Object.keys(S.srs||{}).filter(k=>k&&[...k].length===1&&kxHan(k)&&!KWd[k]);
+  return[...new Set([...mine,...prog])].filter(c=>!NEW_BY.has(c));
+};
+function kxNeed(){
+  const want=!!(S.cfg&&S.cfg.src&&S.cfg.src.rare)||kxMissing().length>0;
+  if(!want)return Promise.resolve(false);
+  return kxLoad('r').then(()=>kxMissing().length?kxLoad('a'):true).then(()=>{kxRefresh();return true});
+}
+/* the page was drawn before the file arrived: draw it again, unless someone is typing or in a quiz */
+function kxRefresh(){
+  if(!['extra-kanji','archive','dashboard','review','goals','watchlist','practice','stats','settings','library'].includes(S.route)||S.quiz||S.hw)return;
+  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+  softRender();
+}
 const cleanReading=r=>r.replace(/^[-!]/,'').replace(/-$/,'');
 
 /* ---------- readings of every kanji: on'yomi, kun'yomi and nanori (KANJIDIC2) ---------- */
@@ -1455,7 +1504,7 @@ function kanjiReadings(ch){
   const k=NEW_BY.get(ch),p=(KRN[ch]||'').split('|'),sp=x=>x?x.split(','):[];
   const rawKun=k?k.kun:sp(p[1]);
   /* kun = what is shown; kunAll = every form with its okurigana, kept so that searching for the full word still finds the kanji */
-  r={on:k?k.on.slice():sp(p[0]),kun:baseKun(rawKun),kunAll:rawKun.map(cleanReading),nan:sp(p[2])};
+  r={on:k?k.on.slice():sp(p[0]),kun:baseKun(rawKun),kunAll:rawKun.map(cleanReading),nan:k&&k.nan?k.nan.slice():sp(p[2])};
   _krc.set(ch,r);return r;
 }
 const rdNorm=x=>String(x).replace(/[.\-!]/g,'');
@@ -1499,6 +1548,10 @@ function srcTags(k){
   if(k.freq)t.push({c:'freq',t:'Frequency #'+fmtN(k.fq)});
   if(k.jl)t.push({c:'jlpt',t:'JLPT N'+k.jl});
   if(k.gr===9||k.gr===10)t.push({c:'name',t:'Name kanji'});
+  if(k.x){
+    t.push(k.tier==='r'?{c:'rare',t:'Rare · JIS level '+(k.lv||2)}:{c:'arch',t:'Archive'});
+    if(kxMine().has(k.ch))t.push({c:'mine',t:'On my list'});
+  }
   return t;
 }
 const tagsHtml=k=>srcTags(k).map(x=>`<span class="tag ${x.c}">${esc(x.t)}</span>`).join('');
@@ -1508,6 +1561,8 @@ function whyHere(k){
   if(k.freq)p.push('It ranks #'+fmtN(k.fq)+' of the 2,500 kanji most used in newspapers.');
   if(k.jl)p.push('It appears in the old JLPT N'+k.jl+' kanji list.');
   if(k.gr===9||k.gr===10)p.push(p.length?'It is also an approved name kanji.':'It is an approved name kanji.');
+  if(k.x&&k.tier==='r')p.push('It is on no school list, but it is one of the 6,355 kanji of the Japanese computer standard (JIS X 0208, level '+(k.lv||2)+'), so it does turn up in print.');
+  if(k.x&&k.tier==='a')p.push('It is in the KANJIDIC2 dictionary of about 13,000 kanji but on none of the lists KanjiPlus teaches. Kanji like this are mostly found in old texts, names and places, or are an older or variant form of another kanji.');
   return p.join(' ');
 }
 function kanjiFacts(k){
@@ -1841,7 +1896,7 @@ async function refreshLive(manual,keep){
 const defaultCfg=()=>({range:90,fc:'days',src:{joyo:true,freq:true,jlpt:true},order:'freq',batch:5,size:15,rsize:20,view:'grid',status:'all',hideIntro:false,hideVIntro:false,vlv:{5:true,4:true,3:true,2:true,1:true},vorder:'ready',vready:false,vbatch:5,vrsize:20,vstatus:'all',rdMode:'me',rdNew:-1,rdLen:5,rdLevel:5,rdFg:'hover',rdKind:'stories',rdSNew:99,rdSLen:'all',rdStoryRead:[],rdHideRead:false,hwFrom:1,hwTo:0,hwSize:20,hwBatch:5,hwRsize:10,hwThr:80,hwHideIntro:false,rdDone:[],cov:5,lsort:'level',lsrc:'all',lstat:'all',lvr:false,wlLv:'open',wlSort:'order',wlStat:'all'});
 const S={route:'dashboard',D:null,raw:null,source:'none',importedAt:null,user:'_guest',srs:{},prac:{},mnem:{},mnemT:{},mnemS:{},mnemH:{},syn:{},synT:{},cfg:defaultCfg(),
   sel:new Set(),token:'',storeNote:'',watch:{cat:'leeches',type:'all',q:'',limit:40},lesson:null,quiz:null,loading:true,xq:'',xlimit:90,armed:false,vtab:'words',vq:'',vlimit:60,rd:null,hw:null};
-const ROUTES=['dashboard','wk-reviews','watchlist','practice','extra-kanji','vocab','reading','writing','review','goals','library','stats','settings','help'];
+const ROUTES=['dashboard','wk-reviews','watchlist','practice','extra-kanji','vocab','archive','reading','writing','review','goals','library','stats','settings','help'];
 const NEEDS_DATA=['dashboard','watchlist','practice','stats'];
 
 /* ---------- derived numbers ---------- */
@@ -2271,11 +2326,13 @@ function viewHelp(){
       <p>Filter by radicals, kanji or vocabulary. Tap an item for its details and your history with it. Tick several (or use Select top 15 or Select all) and practice them together.</p>`),
     T('Practice',need,`<p>A WaniKani-style quiz on any watchlist, or on the items you ticked in the Watchlist. Each item asks for its meaning and its reading. You choose the session length: 10, 15, 25 or everything on the list.</p>
       <p>It never changes your WaniKani SRS, so it is a safe place to drill what keeps slipping. Your practice record is saved in this browser.</p>`),
-    T('Extra: kanji and vocabulary',free,`<p><b>Extra Kanji.</b> WaniKani teaches about 2,000 kanji. This teaches the common ones it leaves out, taken from four lists: the joyo kanji (the 2,136 everyday kanji), the 2,500 kanji used most in newspapers, the JLPT lists, and name kanji (switched off until you turn them on). Every kanji shows which lists it is on.</p>
+    T('Extra: kanji and vocabulary',free,`<p><b>Extra Kanji.</b> WaniKani teaches about 2,000 kanji. This teaches the common ones it leaves out, taken from four lists: the joyo kanji (the 2,136 everyday kanji), the 2,500 kanji used most in newspapers, the JLPT lists, and name kanji (switched off until you turn them on). A fifth list, Rare kanji, is also off until you turn it on. Every kanji shows which lists it is on.</p>
       <ul><li>A lesson gives you the kanji a few at a time, most common first or by school grade, as you choose. Pick 3, 5 or 10, or type any number from 1 up. With a daily goal set, “My goal” makes every lesson as big as the goal, so a goal of 1 gives lessons of 1.</li>
       <li>Each kanji shows its meanings, its readings, its parts under WaniKani's radical names, its stroke order and a built-in mnemonic. You can write your own too.</li>
       <li>Reviews use the same timings as WaniKani and run as one session with everything that is due. Press Stop whenever you like: every answer is already saved.</li>
-      <li>It is a separate system, so nothing here changes your WaniKani progress.</li></ul>
+      <li>It is a separate system, so nothing here changes your WaniKani progress.</li>
+      <li><b>Rare kanji.</b> About 3329 more kanji from the Japanese computer standard (JIS X 0208) that are on none of the lists above. Turn them on in Settings, or with the Rare kanji button on the Extra Kanji page. They come most useful first (by how many common words use them), and they have no example sentences.</li>
+      <li><b>Kanji archive.</b> The Extra tab has a third page, Kanji archive, with the other 6703 kanji of KANJIDIC2. Paste a kanji, a word, a sentence or a Jisho link (such as jisho.org/search/讐) and it shows each kanji in it, or type a meaning or a reading to search. Open a kanji and press Add to my list to study it with Extra Kanji. Kanji without an English meaning or a reading in KANJIDIC2 can be looked up but not studied. Everything is looked up in your browser, and every kanji links to Jisho for example sentences.</li></ul>
       <p><b>Extra Vocabulary</b> sits under the same tab. It teaches JLPT N5 to N1 words that WaniKani does not. You can have the words made only of kanji you already know offered first, show only those, or go by JLPT level alone. Words with a kanji WaniKani never teaches are marked Uses extra kanji. Each word shows how it is built and has a memory hook, and you can write your own. Lessons are 3, 5 or 10 words, and reviews use the same timings.</p>`),
     T('Example sentences',free,`<p>Every kanji card and every word card has an Example sentences box, and so do the lessons for Extra Kanji, Extra Vocab and saved words.</p><ul>
       <li><b>What you see.</b> Short sentences with the kanji or word marked and the English underneath: up to five for a kanji, up to three for a word. They run from very easy to a bit harder. The first one is always a very easy one, and where it fits it is a sentence you meet on other cards too, such as the mountain is big for both 山 and 大. The last one or two are a little harder, and a small tag marks them. The word is a word of its own in the sentence, not hidden inside a longer one. Most sentences come from the Tanaka Corpus, the sentence collection of Tatoeba; the others were written for KanjiPlus.</li>
@@ -2380,6 +2437,7 @@ function viewSettings(){
     <p class="hint">The token is saved in this browser only and is sent only to wanikani.com${SYNC_URL?' and, while syncing is on, the sync server below':''}. Do not save it on a shared computer. KanjiPlus only writes to WaniKani when you finish a review on the WK Reviews page. Your mnemonics and extra-kanji progress are stored under your WaniKani username, so they survive a change of token.</p></section>
   ${wkSetHtml()}
   ${revSetHtml()}
+  ${kxSetHtml()}
   ${syncCardHtml()}
   <section class="card"><header><h3>Updating</h3><span class="sub">${S.importedAt&&real?'Last updated '+esc(agoText(S.importedAt))+'.':'Not loaded yet.'}</span></header>
     <div class="tools"><button class="btn" data-act="refresh"${has?'':' disabled'}>Refresh now</button><span class="muted" id="connMsg">${esc(live.busy?live.msg:'')}</span></div>
@@ -2396,7 +2454,7 @@ function viewSettings(){
     <div class="tools" style="margin-top:10px"><button class="btn" data-act="exportWkWords">Save word list</button></div></section>`:''}
   <section class="card"><header><h3>About</h3></header>
     <p class="muted" style="max-width:70ch">KanjiPlus is an unofficial, free companion for WaniKani and is not affiliated with WaniKani or Tofugu. It reads your data with the token you give it, and sends the reviews you finish on the WK Reviews page if the token is allowed to.${SYNC_URL||SHARE_URL?(SYNC_URL?' The optional sync store run by this page\'s author keeps your mnemonics and extra-kanji progress under your WaniKani username and does not keep your token.':'')+(SHARE_URL?' Short codes for shared mnemonic decks are kept on a small store run by the author, which holds only the deck you shared.':''):' It has no server of its own.'}</p>
-    <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). The texts you add yourself are split into words in your browser with <a href="https://github.com/takuyaa/kuromoji.js" target="_blank" rel="noopener">kuromoji.js</a> (Apache 2.0) and its IPADIC dictionary (NAIST), and their meanings come from a compact copy of JMdict. The news sentences are from the Recent events page of Japanese Wikipedia (CC BY-SA 4.0), and the news articles are from the archive of Japanese Wikinews (CC BY). Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
+    <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too, and so is every kanji in the Rare list and the Kanji archive (meanings, readings, nanori and stroke counts), ordered by how many common JMdict words use it. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). The texts you add yourself are split into words in your browser with <a href="https://github.com/takuyaa/kuromoji.js" target="_blank" rel="noopener">kuromoji.js</a> (Apache 2.0) and its IPADIC dictionary (NAIST), and their meanings come from a compact copy of JMdict. The news sentences are from the Recent events page of Japanese Wikipedia (CC BY-SA 4.0), and the news articles are from the archive of Japanese Wikinews (CC BY). Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
     <p class="muted" style="max-width:70ch;margin-top:8px">Vocabulary lists are the JLPT lists compiled by Jonathan Waller (<a href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">tanos.co.uk</a>, CC BY), as packaged in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>. Stroke data is from <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), simplified for this page. The mnemonics, memory hooks and reading texts were written for KanjiPlus. Most example sentences are from the <a href="https://www.edrdg.org/wiki/index.php/Tanaka_Corpus" target="_blank" rel="noopener">Tanaka Corpus</a> (Tatoeba contributors, CC BY 2.0 FR) as cleaned up in <a href="https://github.com/marmooo/tanaka-corpus-plus" target="_blank" rel="noopener">tanaka-corpus-plus</a> (CC BY 4.0); the others were written for KanjiPlus. The sentences marked From WaniKani on vocabulary cards are WaniKani's own, fetched with your token.</p>${window.KANJI_ANALYTICS?'<p class="muted" style="max-width:70ch;margin-top:8px">Visits to this page are counted with Cloudflare Web Analytics, which uses no cookies and does not see your token or your study data.</p>':''}</section>`;
 }
 
@@ -2549,12 +2607,14 @@ function levelUpCard(D){
 
 /* ---------- Extra Kanji: kanji WaniKani does not teach ---------- */
 const wkHas=ch=>!!(S.D&&S.D.kanjiSet&&S.D.kanjiSet.has(ch));
-const visibleNew=()=>NEWK.filter(k=>!wkHas(k.ch));
-const inSet=k=>{const s=S.cfg.src;return(s.joyo&&k.joyo)||(s.freq&&k.freq)||(s.jlpt&&k.jl>0)||(s.name&&k.name)};
+/* the 975 built in, plus the rare kanji while that option is on, the ones you added and the ones you have started */
+const kxActive=k=>!wkHas(k.ch)&&((k.tier==='r'&&!!S.cfg.src.rare)||kxMine().has(k.ch)||!!S.srs[k.ch]);
+const visibleNew=()=>NEWK.filter(k=>!wkHas(k.ch)).concat(NEWX.filter(kxActive));
+const inSet=k=>{const s=S.cfg.src;return(s.joyo&&k.joyo)||(s.freq&&k.freq)||(s.jlpt&&k.jl>0)||(s.name&&k.name)||(s.rare&&k.tier==='r')||(!!k.x&&kxMine().has(k.ch))};
 function sortNew(a){
   const g=k=>k.joyo?k.gr:99;
-  if(S.cfg.order==='grade')return a.sort((x,y)=>(g(x)-g(y))||((x.fq||9999)-(y.fq||9999)));
-  return a.sort((x,y)=>((x.fq||9999)-(y.fq||9999))||(g(x)-g(y)));
+  if(S.cfg.order==='grade')return a.sort((x,y)=>(g(x)-g(y))||((x.fq||9999)-(y.fq||9999))||((x.o||0)-(y.o||0)));
+  return a.sort((x,y)=>((x.fq||9999)-(y.fq||9999))||(g(x)-g(y))||((x.o||0)-(y.o||0)));
 }
 const lessonPool=()=>sortNew(visibleNew().filter(k=>inSet(k)&&!S.srs[k.ch]));
 const shownList=()=>sortNew(visibleNew().filter(k=>inSet(k)||S.srs[k.ch]));
@@ -2597,7 +2657,7 @@ function viewExtra(){
   if(S.lesson&&S.lesson.kind!=='v')return viewLesson();
   const xs=xStats(),pool=xs.pool,batch=Math.min(lsz('batch'),pool.length);
   const src=S.cfg.src,vis=visibleNew();
-  const cnt={joyo:vis.filter(k=>k.joyo).length,freq:vis.filter(k=>k.freq).length,jlpt:vis.filter(k=>k.jl>0).length,name:vis.filter(k=>k.name).length};
+  const cnt={joyo:vis.filter(k=>k.joyo).length,freq:vis.filter(k=>k.freq).length,jlpt:vis.filter(k=>k.jl>0).length,name:vis.filter(k=>k.name).length,rare:KX.r?NEWX.filter(k=>k.tier==='r'&&!wkHas(k.ch)).length:KX_N.r};
   const jl=[...new Set(vis.filter(k=>k.jl>0).map(k=>'N'+k.jl))].sort().join(', ');
   const inTotal=vis.filter(inSet).length;
   const srcBtn=(id,name,desc)=>`<button class="cat" data-act="xsrc" data-k="${id}" aria-pressed="${!!src[id]}"><b>${fmtN(cnt[id])}</b><span><strong>${name}</strong><br>${desc}</span></button>`;
@@ -2605,11 +2665,13 @@ function viewExtra(){
   const nextUp=pool.slice(0,Math.min(batch,LS_SHOW)).map(k=>`<button class="tile t-k" style="border:0;cursor:pointer" data-act="nopen" data-ch="${esc(k.ch)}" title="${esc(k.m[0]||'')}">${esc(k.ch)}</button>`).join('');
   const reviewSub=xs.due?`${xs.due} due now`:xs.nextAt?'Next review in '+inText(xs.nextAt):'Nothing to review yet';
   const intro=S.cfg.hideIntro?'':`<section class="card intro"><header><h3>What is Extra Kanji?</h3><button class="btn sm" data-act="hideIntro">Got it</button></header>
-    <p>WaniKani teaches about 2,000 kanji, but not every kanji you will meet. This section teaches the common ones it leaves out. They come from four lists, and every kanji shows which lists it is on:</p>
+    <p>WaniKani teaches about 2,000 kanji, but not every kanji you will meet. This section teaches the common ones it leaves out. They come from these lists, and every kanji shows which lists it is on:</p>
     <ul class="srclist"><li><span class="tag joyo">Joyo</span> the 2,136 everyday kanji set by the Japanese government, taught through school grades 1 to 6 and secondary school.</li>
     <li><span class="tag freq">Frequency</span> the 2,500 kanji used most in newspapers, ranked from #1.</li>
     <li><span class="tag jlpt">JLPT</span> kanji from the widely used JLPT level lists.</li>
-    <li><span class="tag name">Name kanji</span> kanji the government approves for people's names. Rarer in everyday text, so this list is switched off until you turn it on.</li></ul>
+    <li><span class="tag name">Name kanji</span> kanji the government approves for people's names. Rarer in everyday text, so this list is switched off until you turn it on.</li>
+    <li><span class="tag rare">Rare</span> about ${fmtN(KX_N.r)} more kanji from the Japanese computer standard that are on none of these lists: ones from names, places, plants, animals and older texts. Also switched off until you turn it on, here or in Settings. They have no example sentences.</li></ul>
+    <p>Missing a kanji? The <a href="#archive">Kanji archive</a> has about ${fmtN(KX_N.a)} more. You can look any kanji up there and add it to this list.</p>
     <p>Lessons and reviews work like WaniKani's, with the same review timings. This is a separate system, so nothing here changes your WaniKani progress.</p></section>`;
   return`<div class="sectionhead"><h2>Extra</h2><span class="muted">${S.cfg.hideIntro?'<button class="linkbtn" data-act="showIntro">What is this?</button> · ':''}Kanji that WaniKani does not teach</span></div>${guestNote()}${extraTabs('kanji')}
   ${intro}
@@ -2623,7 +2685,8 @@ function viewExtra(){
       ${nextUp?`<h4 class="subhead">Next lessons</h4><div class="tiles">${nextUp}</div>${lsMoreNote(batch)}`:''}</section>
     <section class="card"><header><h3>What to study</h3><span class="sub">${fmtN(inTotal)} kanji in your selection</span></header>
       <div class="catgrid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
-        ${srcBtn('joyo','Joyo','not on WaniKani')}${srcBtn('freq','Frequency','top 2,500, not on WaniKani')}${srcBtn('jlpt','JLPT',jl?jl+' only (WaniKani has the rest)':'not on WaniKani')}${srcBtn('name','Name kanji','used in names, rarer. Off by default')}</div>
+        ${srcBtn('joyo','Joyo','not on WaniKani')}${srcBtn('freq','Frequency','top 2,500, not on WaniKani')}${srcBtn('jlpt','JLPT',jl?jl+' only (WaniKani has the rest)':'not on WaniKani')}${srcBtn('name','Name kanji','used in names, rarer. Off by default')}${srcBtn('rare','Rare kanji','on no list, JIS level 1 and 2. Off by default')}</div>
+      ${kxStatusLine()}
       <div class="optrow"><span class="muted">Order</span><div class="seg" role="group" aria-label="Order">${[['freq','Most common first'],['grade','School grade first']].map(s=>`<button data-act="xorder" data-v="${s[0]}" aria-pressed="${S.cfg.order===s[0]}">${s[1]}</button>`).join('')}</div></div>
       ${lsCtl('batch')}
       <h4 class="subhead">Reviews per session</h4>${revCtl(xs.due,'Reviews per session')}
@@ -3081,7 +3144,7 @@ document.addEventListener('input',e=>{
 });
 
 /* ---------- lessons ---------- */
-const jishoLinks=ch=>`<a href="https://jisho.org/search/${encodeURIComponent(ch)}%20%23kanji" target="_blank" rel="noopener">Stroke order on Jisho</a> · <a href="https://jisho.org/search/*${encodeURIComponent(ch)}*" target="_blank" rel="noopener">Example words on Jisho</a>`;
+const jishoLinks=ch=>`<a href="https://jisho.org/search/${encodeURIComponent(ch)}%20%23kanji" target="_blank" rel="noopener">Stroke order on Jisho</a> · <a href="https://jisho.org/search/*${encodeURIComponent(ch)}*" target="_blank" rel="noopener">Example words on Jisho</a> · <a href="https://jisho.org/search/${encodeURIComponent(ch)}%20%23sentences" target="_blank" rel="noopener">Example sentences on Jisho</a>`;
 function viewLesson(){
   const L=S.lesson,k=L.items[L.i],last=L.i===L.items.length-1;
   return`<div class="sectionhead"><h2>Lesson ${L.i+1} of ${L.items.length}</h2><button class="btn sm" data-act="endLesson">Back</button></div>
@@ -3154,7 +3217,7 @@ function openItem(id){
   m.hidden=false;
   ensureWkMn(it);
 }
-function closeModal(){const m=$('#modal');m.hidden=true;m.innerHTML='';if(S.route==='extra-kanji'||S.route==='watchlist')softRefreshList();else if(S.route==='library')libRefreshIfChanged()}
+function closeModal(){const m=$('#modal');m.hidden=true;m.innerHTML='';if(S.route==='extra-kanji'||S.route==='watchlist')softRefreshList();else if(S.route==='library')libRefreshIfChanged();else if(S.route==='archive')kxListRefresh()}
 function softRefreshList(){const l=$('#xlist');if(l&&!S.lesson)l.innerHTML=xListHtml()}
 
 /* ---------- Vocab: JLPT words (mostly) not taught by WaniKani ---------- */
@@ -3260,8 +3323,8 @@ function vSubTabs(){
   return`<div class="bigtabs" role="group" aria-label="Vocab section">${t.map(s=>`<button class="bigtab" data-act="vsub" data-v="${s[0]}" aria-pressed="${S.vtab===s[0]}"><b>${s[1]}</b><span>${s[2]}</span></button>`).join('')}</div>`;
 }
 function extraTabs(cur){
-  const t=[['kanji','extra-kanji','Extra kanji','Kanji WaniKani does not teach, with lessons and reviews'],['vocab','vocab','Extra vocabulary','JLPT words WaniKani does not teach, with lessons and reviews']];
-  return`<div class="bigtabs" role="group" aria-label="Extra section">${t.map(s=>`<a class="bigtab" href="#${s[1]}" aria-pressed="${cur===s[0]}"><b>${s[2]}</b><span>${s[3]}</span></a>`).join('')}</div>`;
+  const t=[['kanji','extra-kanji','Extra kanji','Kanji WaniKani does not teach, with lessons and reviews'],['vocab','vocab','Extra vocabulary','JLPT words WaniKani does not teach, with lessons and reviews'],['archive','archive','Kanji archive','Look up any kanji, and add it to your list']];
+  return`<div class="bigtabs t3" role="group" aria-label="Extra section">${t.map(s=>`<a class="bigtab" href="#${s[1]}" aria-pressed="${cur===s[0]}"><b>${s[2]}</b><span>${s[3]}</span></a>`).join('')}</div>`;
 }
 function viewReading(){
   return`<div class="sectionhead"><h2>Reading</h2><span class="muted">Stories and sentences in Japanese</span></div>${guestNote()}${viewReader()}`;
@@ -4876,7 +4939,7 @@ function openKanji(ch){
     <div style="display:flex;gap:14px;align-items:center"><span class="tile lg ${wk?'t-k':'t-k'} ksrs k${g}">${esc(ch)}</span><div style="min-width:0"><h3>${esc(meanings.slice(0,4).join(', '))}</h3><div class="muted" style="margin-top:2px">${esc(readings.slice(0,6).join('、'))}</div>
       <div style="margin-top:6px"><span class="pill s${g}">${esc(st.s!=null&&st.s>=0?(st.s===0?'Lesson':stageName(st.s)):st.s===-1?'Locked':'Not started')}</span> <span class="tag ${wk?'wk':'freq'}">${wk?'On WaniKani':'KanjiPlus'}</span></div></div></div>
     <div class="tags" style="margin-top:12px">${tags}</div>
-    ${wk?'':`<p class="why" style="margin-top:8px">${esc(whyHere(k))}</p>`}
+    ${wk?'':`<p class="why" style="margin-top:8px">${esc(whyHere(k))}</p>`}${wk?'':kxNote(k)}
     ${readBlockHtml(ch)}
     <dl class="kv">${rows.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
     ${exBox({k:ch})}
@@ -4884,7 +4947,7 @@ function openKanji(ch){
     ${wk?wkRadHtml(ch):aidsHtml(ch)}
     <h4 class="subhead">Mnemonic</h4>${mn}
     <p class="hint" style="margin-top:12px">${links}</p>
-    <div class="tools" style="margin-top:16px;justify-content:flex-end">${acts}<button class="btn primary" data-act="closeModal">Close</button></div></div>`;
+    <div class="tools" style="margin-top:16px;justify-content:flex-end">${kxActs(k,wk,acts)}<button class="btn primary" data-act="closeModal">Close</button></div></div>`;
   m.hidden=false;
   const sh=m.firstElementChild;if(sh)sh.scrollTop=0;
   if(it)ensureWkMn(it);
@@ -6187,6 +6250,7 @@ function switchUser(name){
   const c=LS.get(ukey('cfg'))||{};
   S.cfg=Object.assign(defaultCfg(),c);S.cfg.src=Object.assign({joyo:true,freq:true,jlpt:true},c.src||{});S.cfg.vlv=Object.assign(defaultCfg().vlv,c.vlv||{});
   S.sel.clear();S.lesson=null;p4Reload();
+  kxNeed();
 }
 function migrateLegacy(){
   for(const n of ['srs','prac','mnem','cfg']){
@@ -6703,6 +6767,7 @@ function exLi(x){
 function exNone(o){
   const jl=w=>`<a href="https://jisho.org/search/${encodeURIComponent(w)}%20%23sentences" target="_blank" rel="noopener">Jisho</a>`;
   if(o.id?EXWFAIL:EXFAIL)return`<p class="hint">The example sentences could not be loaded. Check your connection and open this card again.</p>`;
+  if(o.k&&NEW_BY.get(o.k)&&NEW_BY.get(o.k).x)return`<p class="hint">Rare and archive kanji have no example sentences in KanjiPlus. ${jl(o.k)} has some.</p>`;
   if(o.k)return`<p class="hint">KanjiPlus has no example sentence for this kanji yet. You can look for one on ${jl(o.k)}.</p>`;
   if(o.id)return`<p class="hint">WaniKani shows its own example sentences for this word on <a href="${WK_SITE}vocabulary/${encodeURIComponent(o.w)}" target="_blank" rel="noopener">its page on WaniKani</a>. ${jl(o.w)} has more.</p>`;
   return`<p class="hint">KanjiPlus has no example sentence for this word yet. You can look for one on ${jl(o.w)}.</p>`;
@@ -8574,9 +8639,159 @@ document.addEventListener('input',e=>{
   if(e.target.id==='rvq'){S.rvq=e.target.value;S.rvlimit=60;clearTimeout(S._rvq);S._rvq=setTimeout(()=>{const l=$('#rwlist');if(l)l.innerHTML=rwListHtml()},120)}
 });
 /* ==/FEAT:p1== */
+/* ==FEAT:p27== */
+/* ---------- Kanji archive: look up any kanji of KANJIDIC2, add it to your own Extra Kanji list ---------- */
+const toHira=t=>String(t).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+/* every kanji in what was pasted: a kanji, a word, a sentence or a Jisho link (https://jisho.org/search/%E8%AE%90). Nothing is fetched, the text is only read. */
+function kxChars(q){
+  let t=String(q||'');
+  if(/%[0-9a-f]{2}/i.test(t)){
+    try{t=decodeURIComponent(t)}catch(e){t=t.replace(/(?:%[0-9a-f]{2})+/gi,m=>{try{return decodeURIComponent(m)}catch(e2){return''}})}
+  }
+  const out=[],seen=new Set();
+  for(const c of t){if(kxHan(c)&&!seen.has(c)){seen.add(c);out.push(c)}}
+  return out;
+}
+/* a pasted Jisho address means what is inside it: https://jisho.org/search/love%20%23kanji is the word love */
+function kxClean(q){
+  let t=String(q||'').trim();
+  const m=t.match(/^https?:\/\/(?:www\.)?jisho\.org\/(?:search|word)\/([^?\s]*)/i);
+  if(m){let seg=m[1];try{seg=decodeURIComponent(seg)}catch(e){}t=seg.replace(/\s*#\w+/g,'').replace(/\*/g,'').trim()}
+  return t;
+}
+/* a search by meaning (English) or reading (kana), over every kanji the site knows */
+function kxSearch(q){
+  const raw=q.trim(),latin=/^[\x20-\x7e]+$/.test(raw),t=raw.toLowerCase();
+  if(latin&&t.length<2)return null;
+  const rd=rdNorm(toHira(raw)).replace(/\s+/g,'');
+  const out=[];
+  const add=(ch,sc,ord)=>out.push({ch,sc,ord});
+  for(const k of NEW_BY.values()){
+    if(latin){
+      let sc=9;for(const m of k.m){const l=m.toLowerCase();if(l===t)sc=Math.min(sc,0);else if(l.startsWith(t)||l.split(/[\s,;]+/).includes(t))sc=Math.min(sc,1);else if(l.includes(t))sc=Math.min(sc,2)}
+      if(sc<9)add(k.ch,sc,k.x?(k.tier==='r'?2:3):1);
+    }else if(rd&&readSearch(k.ch).replace(/\s+/g,'').includes(rd))add(k.ch,k.on.concat(k.kun).some(x=>rdNorm(x)===rd)?0:1,k.x?(k.tier==='r'?2:3):1);
+  }
+  for(const ch in KWd){
+    if(NEW_BY.has(ch))continue;const d=KWd[ch];
+    if(latin){const l=String(d[1]).toLowerCase();if(l===t)add(ch,0,0);else if(l.startsWith(t))add(ch,1,0);else if(l.includes(t))add(ch,2,0)}
+    else if(rd&&rdNorm(toHira(String(d[2]))).includes(rd))add(ch,rdNorm(toHira(String(d[2])))===rd?0:1,0);
+  }
+  out.sort((a,b)=>a.sc-b.sc||a.ord-b.ord);
+  return out.map(x=>x.ch);
+}
+const jishoKanjiUrl=ch=>'https://jisho.org/search/'+encodeURIComponent(ch)+'%20%23kanji';
+function kxRow(ch){
+  const st=kanjiState(ch);
+  if(st.kind==='wk'){
+    const d=KWd[ch],it=st.it;
+    const mean=it?it.nm.slice(0,3).join(', '):d?String(d[1]):'',rd=it&&it.rd.length?it.rd.slice(0,3).join('、'):d?String(d[2]):'',lv=it?it.lv:d?d[0]:'';
+    return`<div class="row" data-act="nopen" data-ch="${esc(ch)}"><span class="tile t-k">${esc(ch)}</span>
+      <div class="rmain"><div class="rn">${esc(mean)}</div><div class="faint">${esc(rd)}</div><div class="tags"><span class="tag wk">WaniKani${lv?' level '+esc(lv):''}</span></div></div>
+      <div class="rside"><span class="pill s0">Taught by WaniKani</span></div></div>`;
+  }
+  if(st.kind==='kp'){
+    const k=st.k,r=S.srs[ch];
+    return`<div class="row" data-act="nopen" data-ch="${esc(ch)}"><span class="tile t-k">${esc(ch)}</span>
+      <div class="rmain"><div class="rn">${esc(k.m.slice(0,3).join(', ')||'No English meaning listed')}</div>${readCompactHtml(ch,3)}<div class="tags">${tagsHtml(k)}</div></div>
+      <div class="rside">${r?pillSrs(r.s):kxStudy(k)?'<span class="pill s0">Not started</span>':'<span class="pill s0">Lookup only</span>'}</div></div>`;
+  }
+  return`<div class="row" style="cursor:default"><span class="tile t-k">${esc(ch)}</span>
+    <div class="rmain"><div class="rn">Not in the KanjiPlus dictionary</div><div class="faint">It is outside the 13,100 kanji of KANJIDIC2. <a href="${jishoKanjiUrl(ch)}" target="_blank" rel="noopener">Look it up on Jisho</a>.</div></div></div>`;
+}
+function archiveListHtml(){
+  const q=kxClean(S.aq),lim=S.alimit||60;
+  let list,head='';
+  if(!q){
+    list=NEWX.filter(k=>k.tier==='a'&&!wkHas(k.ch)).map(k=>k.ch);
+    head=`<p class="muted" style="margin:10px 2px">${fmtN(list.length)} archive kanji, the ones that can be studied first. Type above to look one up.</p>`;
+  }else{
+    const han=kxChars(q);
+    if(han.length){
+      list=han.slice(0,200);
+      head=`<p class="muted" style="margin:10px 2px">${plural(han.length,'kanji','kanji')} found${han.length>200?', the first 200 are shown':''}.</p>`;
+    }else{
+      list=kxSearch(q);
+      if(list===null)return`<p class="muted" style="margin:10px 2px">Type at least two letters to search by meaning.</p>`;
+      head=list.length?`<p class="muted" style="margin:10px 2px">${plural(list.length,'kanji','kanji')} match${list.length===1?'es':''} “${esc(q)}”.</p>`:'';
+      if(!list.length)return`<p class="muted" style="margin:10px 2px">No kanji match “${esc(q)}”. Try a kanji, a Jisho link, a meaning in English, or a reading in kana.</p>`;
+    }
+  }
+  const shown=list.slice(0,lim);
+  return head+`<div class="rows">${shown.map(kxRow).join('')}</div>`+(list.length>shown.length?`<div style="text-align:center;margin-top:12px"><button class="btn" data-act="amore">Show ${Math.min(60,list.length-shown.length)} more of ${list.length-shown.length}</button></div>`:'');
+}
+function kxListRefresh(){const l=$('#alist');if(l&&S.route==='archive')l.innerHTML=archiveListHtml()}
+function viewArchive(){
+  const head=`<div class="sectionhead"><h2>Kanji archive</h2><span class="muted">${S.cfg.hideArch?'<button class="linkbtn" data-act="showArch">What is this?</button> · ':''}Look up any kanji</span></div>${guestNote()}${extraTabs('archive')}`;
+  if(!(KX.r&&KX.a)){
+    const failed=KX.fail.r||KX.fail.a;
+    if(!failed&&!KX.busy.r&&!KX.busy.a)kxLoad('r').then(()=>kxLoad('a')).then(()=>{if(S.route==='archive')render()});
+    return head+(failed
+      ?`<section class="card"><p>The archive could not be loaded. Check your connection and try again.</p><div class="tools"><button class="btn primary" data-act="kxretry">Try again</button></div></section>`
+      :`<section class="card"><p class="muted">Loading the archive…</p></section>`);
+  }
+  const intro=S.cfg.hideArch?'':`<section class="card intro"><header><h3>What is the Kanji archive?</h3><button class="btn sm" data-act="hideArch">Got it</button></header>
+    <p>Extra Kanji teaches about 3,000 kanji that WaniKani leaves out, and the Rare option adds about ${fmtN(KX_N.r)} more. The archive holds the other ${fmtN(KX_N.a)} kanji of the KANJIDIC2 dictionary: old and variant forms, kanji from names and places, and kanji that hardly anyone meets.</p>
+    <p>Paste a kanji, a word, a sentence or a Jisho link below, and KanjiPlus shows each kanji in it with its meanings and readings. Press <b>Add to my list</b> on one to study it with your Extra Kanji. The archive keeps no example sentences, but every kanji links to Jisho, which has them.</p></section>`;
+  const mine=[...kxMine()].map(ch=>NEW_BY.get(ch)).filter(Boolean);
+  return head+`${intro}
+  <section class="card"><header><h3>Look up a kanji</h3><span class="sub">Everything is looked up in your browser</span></header>
+    <div class="tools"><input class="field" id="aq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="A kanji, a word, a Jisho link, a meaning or a reading" value="${esc(S.aq||'')}" aria-label="Look up a kanji" style="flex:1 1 260px"></div>
+    <p class="hint">Paste a link such as https://jisho.org/search/讐 and it finds the kanji inside it. A meaning like “revenge” or a reading like しゅう searches all ${fmtN(NEW_BY.size+Object.keys(KWd).filter(c=>!NEW_BY.has(c)).length)} kanji.</p>
+    <div id="alist">${archiveListHtml()}</div></section>
+  <section class="card" id="amine"><header><h3>Kanji I added</h3><span class="sub">${mine.length?plural(mine.length,'kanji','kanji')+' in your Extra Kanji list':'Nothing added yet'}</span></header>
+    ${mine.length?`<div class="tiles">${mine.map(k=>`<button class="tile t-k" style="border:0;cursor:pointer" data-act="nopen" data-ch="${esc(k.ch)}" title="${esc(k.m[0]||'')}">${esc(k.ch)}</button>`).join('')}</div>`
+      :`<p class="hint">Open a kanji and press Add to my list. It then joins your Extra Kanji lessons and reviews, whichever lists you have switched on there.</p>`}</section>`;
+}
+/* the popup of an archive or rare kanji: why it cannot be studied, and the add and remove buttons */
+function kxNote(k){
+  if(!k||!k.x)return'';
+  const bits=[];
+  if(!k.m.length)bits.push('KANJIDIC2 has no English meaning for this kanji');
+  else if(!k.on.length&&!k.kun.length)bits.push('KANJIDIC2 lists no on or kun reading for this kanji');
+  if(bits.length)bits[0]+=', so it cannot be quizzed here. Jisho may know more.';
+  return bits.length?`<p class="hint" style="margin-top:6px">${esc(bits[0])}</p>`:'';
+}
+function kxActs(k,wk,acts){
+  if(wk||!k||!k.x)return acts;
+  if(!kxStudy(k))return'';
+  const r=S.srs[k.ch],mine=kxMine().has(k.ch),auto=k.tier==='r'&&!!S.cfg.src.rare;
+  const add=r||(auto&&!mine)?'':mine?`<button class="btn" data-act="kxdel" data-ch="${esc(k.ch)}">Remove from my list</button>`:`<button class="btn" data-act="kxadd" data-ch="${esc(k.ch)}">Add to my list</button>`;
+  return add+acts;
+}
+function kxAdd(ch){
+  const k=NEW_BY.get(ch);if(!k||!k.x||!kxStudy(k))return;
+  const a=(S.cfg.myK||[]).filter(x=>x!==ch);a.push(ch);
+  setCfg('myK',a);toast(ch+' is on your Extra Kanji list now.');
+  openKanji(ch);
+}
+function kxDel(ch){
+  setCfg('myK',(S.cfg.myK||[]).filter(x=>x!==ch));toast(ch+' is off your Extra Kanji list.');
+  openKanji(ch);
+}
+/* the Rare kanji switch, in Settings (it is the same setting as the Rare button on the Extra Kanji page) */
+function kxRareSet(on){
+  const s=Object.assign({},S.cfg.src);
+  if(!on&&!Object.keys(s).some(x=>x!=='rare'&&s[x])){toast('Keep at least one list selected on the Extra Kanji page first.');return}
+  s.rare=!!on;setCfg('src',s);if(on)kxNeed();
+}
+function kxStatusLine(){
+  if(!S.cfg.src.rare)return'';
+  if(KX.fail.r)return`<p class="hint">The rare kanji could not be loaded. Check your connection, then press the Rare kanji button off and on again.</p>`;
+  if(!KX.r)return`<p class="hint">Loading the rare kanji…</p>`;
+  return'';
+}
+function kxSetHtml(){
+  const on=!!S.cfg.src.rare;
+  return`<section class="card" id="kxset"><header><h3>Rare kanji</h3><span class="sub">Extra Kanji</span></header>
+    <div class="optrow" style="margin-top:0"><span class="muted">Rare kanji in Extra Kanji</span><div class="seg" role="group" aria-label="Rare kanji">${[['0','Off'],['1','On']].map(x=>`<button type="button" data-act="kxrare" data-v="${x[0]}" aria-pressed="${(x[0]==='1')===on}">${x[1]}</button>`).join('')}</div></div>
+    ${kxStatusLine()}
+    <p class="hint" style="max-width:70ch">Adds about ${fmtN(KX_N.r)} more kanji to Extra Kanji: the rest of the Japanese computer standard (JIS X 0208), on no school list. Most come from names, places, plants, animals and older texts, and they have no example sentences. Lessons and reviews work like the rest of Extra Kanji, most useful first. It is off by default. The other ${fmtN(KX_N.a)} kanji of KANJIDIC2 are in the <a href="#archive">Kanji archive</a>, where you can look one up and add it to your list.</p></section>`;
+}
+/* ==/FEAT:p27== */
 /* ---------- shell and routing ---------- */
 /* the Vocab page lives under the Extra tab */
-const tabOf=r=>r==='vocab'?'extra-kanji':r;
+const tabOf=r=>r==='vocab'||r==='archive'?'extra-kanji':r;
 function render(){
   _wmap=null;wcHide();if(typeof rdApplyScale==='function')rdApplyScale();
   const app=$('#app');
@@ -8585,7 +8800,7 @@ function render(){
   if(S.loading){app.innerHTML='<section class="card"><p class="muted">Loading…</p></section>';return}
   let html;
   if(NEEDS_DATA.includes(S.route)&&!S.D)html=viewWelcome();
-  else html={dashboard:viewDashboard,'wk-reviews':viewWkReviews,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,reading:viewReading,writing:viewWriting,review:viewReview,goals:viewGoals,library:viewLibrary,stats:viewStats,settings:viewSettings,help:viewHelp}[S.route]();
+  else html={dashboard:viewDashboard,'wk-reviews':viewWkReviews,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,archive:viewArchive,reading:viewReading,writing:viewWriting,review:viewReview,goals:viewGoals,library:viewLibrary,stats:viewStats,settings:viewSettings,help:viewHelp}[S.route]();
   app.innerHTML=html;
 }
 function setRoute(h){
@@ -8676,12 +8891,19 @@ document.addEventListener('click',e=>{
         toast('Saved '+plural(words.length,'word','words')+'.');
       }catch(e){toast('Could not save the file here.')}
       break}
-    case'xsrc':{const s=S.cfg.src,on=Object.values(s).filter(Boolean).length;if(s[d.k]&&on===1){toast('Keep at least one list selected.');break}s[d.k]=!s[d.k];setCfg('src',s);break}
+    case'xsrc':{const s=S.cfg.src,on=Object.values(s).filter(Boolean).length;if(s[d.k]&&on===1){toast('Keep at least one list selected.');break}s[d.k]=!s[d.k];setCfg('src',s);if(s.rare)kxNeed();break}
     case'xorder':S.xlimit=90;setCfg('order',d.v);break;
     case'xview':setCfg('view',d.v);break;
     case'xstatus':S.xlimit=90;setCfg('status',d.v);break;
     case'xmore':S.xlimit+=90;softRefreshList();break;
     case'hideIntro':setCfg('hideIntro',true);break;
+    case'hideArch':setCfg('hideArch',true);break;
+    case'showArch':setCfg('hideArch',false);break;
+    case'kxretry':KX.fail.r=false;KX.fail.a=false;render();break;
+    case'amore':S.alimit=(S.alimit||60)+60;kxListRefresh();break;
+    case'kxadd':kxAdd(d.ch);break;
+    case'kxdel':kxDel(d.ch);break;
+    case'kxrare':kxRareSet(d.v==='1');break;
     case'showIntro':setCfg('hideIntro',false);break;
     case'startLessons':startLessons();break;
     case'startReviews':startNewReviews();break;
@@ -8739,6 +8961,7 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='wq'){S.watch.q=t.value;S.watch.limit=40;clearTimeout(S._wq);S._wq=setTimeout(()=>{const l=$('#wlist');if(l)l.innerHTML=watchListHtml()},120)}
   else if(t.id==='xq'){S.xq=t.value;S.xlimit=90;clearTimeout(S._xq);S._xq=setTimeout(softRefreshList,120)}
+  else if(t.id==='aq'){S.aq=t.value;S.alimit=60;clearTimeout(S._aq);S._aq=setTimeout(kxListRefresh,150)}
   else if(t.dataset&&t.dataset.mn!==undefined){
     /* an emptied note is kept as an empty string with a timestamp, so the deletion also reaches other devices */
     const k=canonKey(t.dataset.mn);S.mnem[k]=t.value.trim()?t.value:'';S.mnemT[k]=nowS();
