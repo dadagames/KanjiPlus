@@ -724,6 +724,7 @@ button.chip.kchip{font-family:inherit;cursor:pointer;color:var(--ink)}
 /* ==FEAT:p1css== */
 .rvsecs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .rvsec{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer}
+.rvsecs.n5{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .rvsec:hover{background:var(--card2)}
 .rvsec input{width:18px;height:18px;accent-color:var(--kan);flex:none;margin-top:3px}
 .rvsec.off{opacity:.6}
@@ -2258,7 +2259,7 @@ function startPractice(items,whole){   // whole: the items were picked by hand, 
 /* the questions and answers shared by the start page and the Help page */
 function helpFaq(){return [
     ['What does the token do, and is it safe?','A token is a password that lets KanjiPlus use your WaniKani account. With every permission box unticked it can only read your data. To do your reviews on the WK Reviews page it also needs reviews:create ticked, which you only add if you want that. It is one token for both, so there is only one box to fill in. KanjiPlus never starts lessons or changes anything else. The token stays in this browser and is sent only to wanikani.com'+(SYNC_URL?', plus the sync server if you leave syncing on':'')+'. Do not save it on a shared computer.'],
-    ['Will this change my WaniKani progress?','Not unless you choose to. KanjiPlus only reads, except on the WK Reviews page: if you save a token there that is allowed to send reviews, each review you finish on that page is sent to WaniKani, like answering it on WaniKani. Practice, Extra Kanji, Vocab and Writing keep their own progress in this browser, completely apart from your WaniKani SRS.'],
+    ['Will this change my WaniKani progress?','Not unless you choose to. KanjiPlus only reads, except for WaniKani reviews: if your token is allowed to send reviews, each WaniKani review you finish, on the WK Reviews page, or on the Reviews page with WaniKani ticked, is sent to WaniKani, like answering it on WaniKani. Practice, Extra Kanji, Vocab and Writing keep their own progress in this browser, completely apart from your WaniKani SRS.'],
     ['What is a leech?','An item you keep getting wrong, even though you have seen it many times. KanjiPlus scores each item as its mistakes divided by its current streak to the power 1.5, so a high score means you miss it a lot and cannot keep a streak going. The Watchlist explains each list in the same way.'],
     ['What are Apprentice, Guru, Master, Enlightened and Burned?','WaniKani\'s SRS stages. Apprentice has four steps and is where new items start. Guru has two steps and counts as learned for leveling up. Master and Enlightened are longer gaps, and Burned means you are done with it. Tap a stage tile on the Dashboard, Extra Kanji, Extra Vocab or Writing page to see which items are in it.'],
     ['Why is the first load slow?','WaniKani limits how fast data can be read, so an account with a long history can take a few minutes the first time. After that only new reviews are fetched.'],
@@ -2345,9 +2346,9 @@ function viewHelp(){
       <li><b>Rare kanji.</b> Name kanji and old forms hardly ever turn up in everyday sentences, so for some of them the box shows fewer sentences, or a short note written for KanjiPlus, for example which modern kanji an old form stands for.</li>
       <li><b>WaniKani vocabulary.</b> A WaniKani vocabulary card shows easy examples from KanjiPlus first and, below them, the sentences WaniKani itself gives for the word. Those are fetched with your own token when you open the card.</li>
       <li><b>Loading.</b> The sentences are in two files that your browser downloads the first time a card needs them (less than a megabyte each) and then usually keeps: one for kanji and Extra Vocab, one for WaniKani vocabulary.</li></ul>`),
-    T('Reviews',free,`<p>One page for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p><ul>
+    T('Reviews',free,`<p>One page for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress. Only the WaniKani section, if you tick it, does.</p><ul>
       <li><b>Pick your sections.</b> Tick the sections you want in this session. You can review only your Extra Kanji, or Extra Kanji and Writing without the saved words, or any mix. Kanji, vocabulary and saved words come mixed in one quiz, and Writing follows it.</li>
-      <li><b>WaniKani reviews.</b> When your token is allowed to send reviews (see WK Reviews), a WaniKani reviews button sits at the top of this page. It starts the same session as the WK Reviews page, without leaving this one, and every item you finish is sent to WaniKani. Without such a token the button is not shown. It is a session of its own: the sections you tick do not include it.</li>
+      <li><b>WaniKani reviews.</b> When your token is allowed to send reviews (see WK Reviews), a WaniKani section appears among the sections, unticked. Tick it and your due WaniKani reviews are mixed into the same session as the other sections, and every WaniKani item you finish is sent to WaniKani straight away (the others stay in KanjiPlus). The card above each item says WaniKani for those. Reviews per session counts them all together. Without a token that can send reviews the section is not shown. You can also do WaniKani reviews on their own on the WK Reviews page.</li>
       <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
       <li><b>Duplicates.</b> If the same word is in two places (a saved word that is also in Extra Vocab, or a word that WaniKani has taught you since), both copies would turn up in your reviews. Duplicates lists them and lets you remove the copy you do not want, or tidy them all up at once. A removed copy is only hidden, and you can bring it back.</li>
       <li><b>Export.</b> Your saved words can be downloaded as a CSV file for Anki or a spreadsheet.</li></ul>`),
@@ -2419,8 +2420,8 @@ function viewHelp(){
       <li><b>Wrap up now.</b> In every review the button next to Stop starts no new items. The ones you began are finished, then the session ends and everything else stays due. Lesson quizzes do not have it.</li>
       <li><b>How many next.</b> When a lesson or a WaniKani review session ends, the screen lets you pick how many the next one has (a quick choice or any number), so you are not stuck with the amount you began with. It is the same setting as on the page.</li>
       <li><b>The answer.</b> Nothing is shown by itself, after a right answer or a wrong one. The Answer button shows the meaning and the reading on two tabs, and the tab of the question you were asked is open first, so you can look at one without the other. Memory hook and Examples open when you tap them too.</li>
-      <li><b>Keys for the answer.</b> On a computer, press A (or 1) for the Answer, M (or 2) for the Memory hook and E (or 3) for the Examples, and press the same key again to close it. Opening one closes the others. The keys work only once you have answered, so they never get in the way of typing, and not while you are typing in the memory hook box.</li>
-      <li><b>Opening one by itself.</b> In Settings, under Reviews and lessons, you can choose Answer, Memory hook or Examples to open by itself after every answer, right or wrong. It is off by default, and it is kept in the browser you set it in.</li></ul>`),
+      <li><b>Keys for the answer.</b> On a computer, press A (or 1) for the Answer, M (or 2) for the Memory hook and E (or 3) for the Examples, and press the same key again to close it. Each key opens and closes its own panel, so any mix can be open at once, one under the other. The keys work only once you have answered, so they never get in the way of typing, and not while you are typing in the memory hook box.</li>
+      <li><b>Opening one by itself.</b> In Settings, under Reviews and lessons, you can switch on any of Answer, Memory hook and Examples to open by themselves after every answer, right or wrong. It is off by default, and it is kept in the browser you set it in.</li></ul>`),
     T('Saving, backup and syncing','',`<p>${SYNC_URL?'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser. Once you connect a WaniKani account they are also tied to your username, so connecting the same account on another device brings them along. Without an account they stay in this browser only.':'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser only.'}</p>
       <p>Settings has Download backup and Restore from backup, which are the way to move everything to another browser${SYNC_URL?' without syncing':''}. Delete my saved data needs two clicks and wipes everything saved in this browser.</p>`)
   ];
@@ -2445,7 +2446,7 @@ function viewSettings(){
   <section class="card"><header><h3>WaniKani token</h3><span class="sub">Make one at wanikani.com under Settings, API Tokens. With every permission unticked it can only read your data. To do your reviews on KanjiPlus as well, tick reviews:create: the same token then does both.</span></header>
     <div class="tools"><input class="field" id="tokIn" type="password" autocomplete="off" placeholder="WaniKani API token" value="${esc(S.token)}" aria-label="API token" style="flex:1 1 300px">
       <button class="btn primary" data-act="connectLive">${has?'Save and update':'Connect and load my data'}</button>${has?'<button class="btn" data-act="forgetToken">Forget token</button>':''}</div>
-    <p class="hint">The token is saved in this browser only and is sent only to wanikani.com${SYNC_URL?' and, while syncing is on, the sync server below':''}. Do not save it on a shared computer. KanjiPlus only writes to WaniKani when you finish a review on the WK Reviews page. Your mnemonics and extra-kanji progress are stored under your WaniKani username, so they survive a change of token.</p></section>
+    <p class="hint">The token is saved in this browser only and is sent only to wanikani.com${SYNC_URL?' and, while syncing is on, the sync server below':''}. Do not save it on a shared computer. KanjiPlus only writes to WaniKani when you finish a WaniKani review, on the WK Reviews page, or on the Reviews page with WaniKani ticked. Your mnemonics and extra-kanji progress are stored under your WaniKani username, so they survive a change of token.</p></section>
   ${wkSetHtml()}
   ${revSetHtml()}
   ${kxSetHtml()}
@@ -2464,7 +2465,7 @@ function viewSettings(){
     <p class="muted" style="max-width:70ch">Saves the list of every vocabulary word your WaniKani account contains, with no progress data. The author can use it to keep the Vocab section free of words WaniKani teaches.</p>
     <div class="tools" style="margin-top:10px"><button class="btn" data-act="exportWkWords">Save word list</button></div></section>`:''}
   <section class="card"><header><h3>About</h3></header>
-    <p class="muted" style="max-width:70ch">KanjiPlus is an unofficial, free companion for WaniKani and is not affiliated with WaniKani or Tofugu. It reads your data with the token you give it, and sends the reviews you finish on the WK Reviews page if the token is allowed to.${SYNC_URL||SHARE_URL?(SYNC_URL?' The optional sync store run by this page\'s author keeps your mnemonics and extra-kanji progress under your WaniKani username and does not keep your token.':'')+(SHARE_URL?' Short codes for shared mnemonic decks are kept on a small store run by the author, which holds only the deck you shared.':''):' It has no server of its own.'}</p>
+    <p class="muted" style="max-width:70ch">KanjiPlus is an unofficial, free companion for WaniKani and is not affiliated with WaniKani or Tofugu. It reads your data with the token you give it, and sends the WaniKani reviews you finish (on the WK Reviews page, or on the Reviews page with WaniKani ticked) if the token is allowed to.${SYNC_URL||SHARE_URL?(SYNC_URL?' The optional sync store run by this page\'s author keeps your mnemonics and extra-kanji progress under your WaniKani username and does not keep your token.':'')+(SHARE_URL?' Short codes for shared mnemonic decks are kept on a small store run by the author, which holds only the deck you shared.':''):' It has no server of its own.'}</p>
     <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too, and so is every kanji in the Rare list and the Kanji archive (meanings, readings, nanori and stroke counts), ordered by how many common JMdict words use it. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). The texts you add yourself are split into words in your browser with <a href="https://github.com/takuyaa/kuromoji.js" target="_blank" rel="noopener">kuromoji.js</a> (Apache 2.0) and its IPADIC dictionary (NAIST), and their meanings come from a compact copy of JMdict. The news sentences are from the Recent events page of Japanese Wikipedia (CC BY-SA 4.0), and the news articles are from the archive of Japanese Wikinews (CC BY). Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
     <p class="muted" style="max-width:70ch;margin-top:8px">Vocabulary lists are the JLPT lists compiled by Jonathan Waller (<a href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">tanos.co.uk</a>, CC BY), as packaged in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>. Stroke data is from <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), simplified for this page. The mnemonics, memory hooks and reading texts were written for KanjiPlus. Most example sentences are from the <a href="https://www.edrdg.org/wiki/index.php/Tanaka_Corpus" target="_blank" rel="noopener">Tanaka Corpus</a> (Tatoeba contributors, CC BY 2.0 FR) as cleaned up in <a href="https://github.com/marmooo/tanaka-corpus-plus" target="_blank" rel="noopener">tanaka-corpus-plus</a> (CC BY 4.0); the others were written for KanjiPlus. The sentences marked From WaniKani on vocabulary cards are WaniKani's own, fetched with your token.</p>${window.KANJI_ANALYTICS?'<p class="muted" style="max-width:70ch;margin-top:8px">Visits to this page are counted with Cloudflare Web Analytics, which uses no cookies and does not see your token or your study data.</p>':''}</section>`;
 }
@@ -5533,7 +5534,7 @@ function qFbHtml(Q){
   const chip=(p,t,al)=>{const k=Q_KEYS[p];return`<button type="button" class="qchip${open[p]?' on':''}" data-act="qpanel" data-p="${p}" aria-expanded="${open[p]?'true':'false'}" aria-keyshortcuts="${k}" aria-label="${al}" title="Press ${k}">${t}<kbd aria-hidden="true">${k}</kbd></button>`};
   const chips=chip('ans','Answer','Show answer')+chip('hook','Memory hook','Memory hook')+(ex?chip('ex','Examples','Example sentences'):'');
   const bad=q.k==='meaning'&&!ok?(last.parts?last.parts.filter(x=>!x.r).map(x=>x.p):[last.shown.trim()]).filter(Boolean):[];
-  const syn=bad.length&&!Q.cfg.wk?`<div class="qsynrow"><button type="button" class="btn sm qsyn" data-act="addSyn">My answer was right: accept “${esc(bad.join(' / '))}”</button></div>`:'';
+  const syn=bad.length&&!it.wk?`<div class="qsynrow"><button type="button" class="btn sm qsyn" data-act="addSyn">My answer was right: accept “${esc(bad.join(' / '))}”</button></div>`:'';
   const pan=p=>`<div class="qpanel" data-p="${p}"${open[p]?` data-f="1">${qPanelInner(Q,p)}`:' hidden>'}</div>`;
   return`<div class="qfb ${ok?'ok':'no'}" role="status">${head}${stg}${typo}${parts}<div class="qbtns">${chips}</div>${syn}${pan('ans')}${pan('hook')}${pan('ex')}${ok?'':'<div class="faint qagain">You will see this one again shortly.</div>'}</div>`;
 }
@@ -5559,13 +5560,13 @@ function qCharHtml(it){
 }
 function qRenderAsk(Q,root){
   if(!Q.id)Q.id=++QID;
-  const wk=!!Q.cfg.wk;if(wk)Q.wkBan=wkBanner();
+  if(Q.cfg.wk||Q.cfg.wkMix)Q.wkBan=wkBanner();
   const q=Q.cur,it=q.it,res=Q.phase==='result',last=Q.last;
   const label=q.k==='meaning'?'Meaning':'Reading';
   const hint=q.k==='reading'&&it.on?` <span class="faint">on'yomi or kun'yomi</span>`:'';
   const val=res?last.shown:(Q.draft||'');
   const html=`<div class="qwrap qask${res?' qres':''}"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="${esc(Q.cfg.stopTip||'Stop here. Everything you answered is already saved.')}">Stop</button>${qWrapBtn(Q)}${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
-    <div class="qmeta"><span class="muted">${esc(Q.cfg.label)}</span>${(it.sec||Q.cfg.badge||Q.cfg.badgeFn)?`<span class="tag ${it.sec?(it.secCls||'name'):(Q.cfg.badgeClass||'name')}">${esc(it.sec||(Q.cfg.badgeFn?Q.cfg.badgeFn(Q):Q.cfg.badge)||'')}</span>`:''}</div>
+    <div class="qmeta"><span class="muted">${esc(Q.cfg.label)}</span>${(it.sec||Q.cfg.badge||Q.cfg.badgeFn)?`<span class="tag ${it.sec?(it.secCls||'name'):(Q.cfg.badgeClass||'name')}">${esc(qTagText(Q,it))}</span>`:''}</div>
     <div class="qcard t-${it.t}"><div class="qchar" style="--n:${Math.max(1,[...String(it.ch||'')].length)}">${qCharHtml(it)}</div></div>
     <div class="qprompt">${TYN[it.t]} <b>${label}</b>${hint}</div>
     <form class="qform" id="qform" autocomplete="off"><input id="qa" type="text" inputmode="text" enterkeyhint="${res?'next':'go'}" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.k==='reading'?'ここに答え':'Your response'}" aria-label="${label} answer" class="${res?(last.r?'ok':'no'):''}" value="${esc(val)}"><button type="submit" aria-label="${res?'Continue':'Submit'}" title="${res?'Continue (Enter)':'Submit (Enter)'}">→</button></form>${res?qFbHtml(Q):(Q.note?`<div class="qnote" role="status">${esc(Q.note)}</div>`:'')}${Q.wkBan?`<div class="qwarn" role="alert">${esc(Q.wkBan)}</div>`:''}</div>`;
@@ -5694,7 +5695,7 @@ function qStageFix(key,from,to,nx){
 function answerQ(){
   const Q=S.quiz,q=Q.cur,it=q.it,val=$('#qa').value;
   if(!val.trim())return;
-  const wk=!!Q.cfg.wk;
+  const wk=!!it.wk;
   /* an answer that is only a slip of the keyboard or a reading that belongs to the kanji but is not the one asked for is warned about, and not counted at all */
   {const n=qPre(q,it,val);if(n){Q.note=n;qNote();return}}
   Q.note=null;Q.typoNote=false;Q.stageNote=null;
@@ -5741,7 +5742,7 @@ function typoTurnOn(){
 /* "My answer was right": store what was typed (the parts that were not accepted) as accepted meanings and undo the miss */
 function overrideAsRight(){
   const Q=S.quiz;if(!Q||Q.phase!=='result'||Q.last.r)return;
-  const q=Q.cur,it=q.it;if(q.k!=='meaning'||Q.cfg.wk)return;
+  const q=Q.cur,it=q.it;if(q.k!=='meaning'||it.wk)return;
   const bad=(Q.last.parts?Q.last.parts.filter(x=>!x.r).map(x=>x.p):[Q.last.shown.trim()]).filter(Boolean);
   let added=false;for(const b of bad)if(addSynonym(it.mk||it.key,b))added=true;
   if(!added)return;
@@ -5776,13 +5777,17 @@ function nextQ(){
   if(!Q.queue.length){Q.ended=true;renderQuiz();syncSoon(true);return}
   Q.cur=Q.queue.shift();Q.phase='ask';Q.last=null;Q.draft='';Q.note=null;Q.typoNote=false;Q.stageNote=null;Q.open=null;Q.tab=null;Q.ver=(Q.ver|0)+1;renderQuiz();
 }
-/* the Answer, Memory hook and Examples buttons under the answer box: one panel is open at a time.
+/* the Answer, Memory hook and Examples buttons under the answer box: each one opens and closes its own panel, so any combination can be open (they stack in that order).
    Keys: A or 1 (Answer), M or 2 (Memory hook), E or 3 (Examples); pressing the key again closes the panel.
-   Settings can open one of them by itself after every answer (S.cfg.qAuto: 'ans', 'hook' or 'ex'; off by default). */
+   Settings can open any of them by itself after every answer (S.cfg.qAuto: a list of 'ans', 'hook', 'ex'; an older single value still works; off by default). */
 const Q_KEYS={ans:'A',hook:'M',ex:'E'};
+function qAutoList(){
+  const a=S.cfg.qAuto,l=Array.isArray(a)?a:(a?[a]:[]);
+  return['ans','hook','ex'].filter(x=>l.includes(x));
+}
 function qAutoOpen(it){
-  const o={ans:false,hook:false,ex:false},a=S.cfg.qAuto;
-  if(a&&a in o&&(a!=='ex'||qAskOf(it)))o[a]=true;
+  const o={ans:false,hook:false,ex:false};
+  for(const a of qAutoList())if(a!=='ex'||qAskOf(it))o[a]=true;
   return o;
 }
 function qPanelKey(e){
@@ -5806,9 +5811,6 @@ function qPanel(p){
   if(!pn||!chip)return;
   const open=pn.hidden;
   Q.open=Q.open||{ans:false,hook:false,ex:false};
-  if(open)for(const o of['ans','hook','ex']){if(o===p)continue;
-    const op=fb.querySelector('.qpanel[data-p="'+o+'"]'),oc=fb.querySelector('[data-act="qpanel"][data-p="'+o+'"]');
-    Q.open[o]=false;if(op)op.hidden=true;if(oc){oc.setAttribute('aria-expanded','false');oc.classList.remove('on')}}
   Q.open[p]=open;
   if(open&&!pn.dataset.f){pn.innerHTML=qPanelInner(Q,p);pn.dataset.f='1'}
   pn.hidden=!open;chip.setAttribute('aria-expanded',open?'true':'false');chip.classList.toggle('on',open);
@@ -6064,10 +6066,15 @@ function wkBanner(){
   if(w.fail==='net'&&wkQ().length)return'WaniKani cannot be reached right now. What you finish is kept and sent when it works.';
   return'';
 }
+/* the label above the card: the section of the item, or in a session made only of WaniKani reviews the sent / waiting count; in a mixed session a WaniKani item says so, with the count */
+function qTagText(Q,it){
+  if(it.wk&&Q.cfg.wkMix)return'WaniKani · '+wkBadge();
+  return it.sec||(Q.cfg.badgeFn?Q.cfg.badgeFn(Q):Q.cfg.badge)||'';
+}
 function wkPaintStatus(){
   const Q=S.quiz;
-  if(!Q||!Q.cfg||!Q.cfg.wk)return;
-  const t=document.querySelector('#quiz .qmeta .tag');if(t)t.textContent=wkBadge();
+  if(!Q||!Q.cfg||!(Q.cfg.wk||Q.cfg.wkMix))return;
+  const t=document.querySelector('#quiz .qmeta .tag');if(t){if(Q.cfg.wk)t.textContent=wkBadge();else if(Q.cur&&Q.cur.it.wk)t.textContent=qTagText(Q,Q.cur.it)}
   const h=wkBanner();
   if(Q.ended||Q.wkBan!==h){Q.wkBan=h;renderQuiz()}
 }
@@ -6090,6 +6097,12 @@ function wkItem(p,sd,mat){
   return{key:'w'+it.id,t:it.t,ch:it.ch,meanings,readings:it.t==='r'?[]:it.rd,ref:it,
     wk:{aid:p.aid,sid:p.sid,stg:typeof p.stg==='number'?p.stg:it.srs,bl,wl,syn,base,rdAll:(sd&&sd.readings)||[]}};
 }
+/* where a WaniKani item would land if it were finished now, and when it comes back */
+function wkPeek(it,st){
+  const from=it.wk.stg;if(!(typeof from==='number'&&from>=1))return null;
+  const to=wkNewStage(from,st.mw|0,st.rw|0);
+  return{from,to,next:wkNextAt(to,it.ref)};
+}
 async function wkStart(stay){
   const w=S.wk;if(w.starting||S.quiz)return;
   w.starting=true;w.err='';
@@ -6109,7 +6122,7 @@ async function wkStart(stay){
     startQuiz({items,wk:true,label:'WaniKani reviews',title:'WaniKani reviews',badgeFn:wkBadge,badgeClass:'name',
       stopTip:'Stop here. Items you finished are already on their way to WaniKani.',
       onItem:wkOnItem,endExtra:wkEndHtml,
-      peekOf:(it,st)=>{const from=it.wk.stg;if(!(typeof from==='number'&&from>=1))return null;const to=wkNewStage(from,st.mw|0,st.rw|0);return{from,to,next:wkNextAt(to,it.ref)}},
+      peekOf:wkPeek,
       next:()=>{
         const left=((w.chk&&w.chk.due)||[]).length;if(!(left>0&&w.fail!=='denied'))return null;
         const b=wkBatchN(),n=b>0?Math.min(b,left):left;
@@ -6297,8 +6310,8 @@ function revSetHtml(){
   return`<section class="card" id="revset"><header><h3>Reviews and lessons</h3><span class="sub">For every quiz on KanjiPlus</span></header>
     <div class="optrow" style="margin-top:0"><span class="muted">Fix typos</span><div class="seg" role="group" aria-label="Fix typos">${[['0','Off'],['1','On']].map(x=>`<button type="button" data-act="typoSet" data-v="${x[0]}" aria-pressed="${(x[0]==='1')===on}">${x[1]}</button>`).join('')}</div></div>
     <p class="hint" style="max-width:70ch">When it is on, Backspace (or the Fix typo button) after a wrong answer takes the answer back, so a typo does not count against you. It works in every review and lesson quiz, and in WK Reviews it also keeps the slip from being sent to WaniKani. It is off until you turn it on. While it is off, Backspace and the button only point you here.</p>
-    <div class="optrow"><span class="muted">Open after each answer</span><div class="seg" role="group" aria-label="Open after each answer">${[['','Nothing'],['ans','Answer'],['hook','Memory hook'],['ex','Examples']].map(x=>`<button type="button" data-act="qAutoSet" data-v="${x[0]}" aria-pressed="${(S.cfg.qAuto||'')===x[0]}">${x[1]}</button>`).join('')}</div></div>
-    <p class="hint" style="max-width:70ch">After you answer, nothing opens by itself: the Answer, Memory hook and Examples buttons are yours to press, or use the keys A, M and E (or 1, 2 and 3), and press the key again to close it. Choose one here and it opens by itself after every answer, right or wrong (Examples only when the item has sentences). It is off until you choose one, and it is kept in this browser only.</p></section>`;
+    <div class="optrow"><span class="muted">Open after each answer</span><div class="seg" role="group" aria-label="Open after each answer">${[['ans','Answer'],['hook','Memory hook'],['ex','Examples']].map(x=>`<button type="button" data-act="qAutoSet" data-v="${x[0]}" aria-pressed="${qAutoList().includes(x[0])}">${x[1]}</button>`).join('')}</div></div>
+    <p class="hint" style="max-width:70ch">After you answer, nothing opens by itself: the Answer, Memory hook and Examples buttons are yours to press, or use the keys A, M and E (or 1, 2 and 3), and press the key again to close it. Any mix can be open at once, one under the other. Switch on any of them here and they open by themselves after every answer, right or wrong (Examples only when the item has sentences). All three off is the default, and the choice is kept in this browser only.</p></section>`;
 }
 /* ==/FEAT:p19== */
 function quitQuiz(){flushAll();S.quiz=null;renderQuiz();render();syncSoon(true)}
@@ -8440,15 +8453,17 @@ function wcEntryOf(btn){
 
 /* ---- sections, and what is due in each ---- */
 const RV_SECS=['kanji','vocab','write','read'];
-const rvSel=()=>Object.assign({kanji:true,vocab:true,write:true,read:true},S.cfg.rvSec||{});
+const rvSel=()=>Object.assign({kanji:true,vocab:true,write:true,read:true,wk:false},S.cfg.rvSec||{});
 function rvInfo(){
   const xs=xStats(),vs=vStats(),hs=hwStats(),rs=rwStats();
-  return[
+  const list=[
     {id:'kanji',name:'Extra Kanji',route:'extra-kanji',due:xs.due,started:xs.started,next:xs.nextAt,note:'Kanji WaniKani does not teach'},
     {id:'vocab',name:'Extra Vocab',route:'vocab',due:vs.due,started:vs.started,next:vs.nextAt,note:'JLPT words WaniKani does not teach'},
     {id:'write',name:'Writing',route:'writing',due:hs.due,started:hs.started,next:hs.nextAt,note:'Writing kanji by hand'},
     {id:'read',name:'Saved words',route:'',due:rs.due,started:rs.started,next:rs.nextAt,fresh:rs.fresh,note:'Words you saved while reading'}
   ];
+  if(rvWkOk())list.unshift({id:'wk',name:'WaniKani',route:'wk-reviews',go:'Open WK Reviews',due:rvWkDue().length,started:1,next:wkNextTs(),muted:'Your real reviews',note:'Each one is sent to WaniKani as you finish it'});
+  return list;
 }
 function rvDueItems(sel){
   const items=[],t=nowS();
@@ -8465,20 +8480,56 @@ function rvOnItem(q,mistake){
 function rvStart(){
   const sel=rvSel();
   const writeLeft=()=>sel.write?hwDueList().length:0;
-  const run=()=>{
-    const items=rvDueItems(sel);
+  const wkOn=()=>!!(sel.wk&&rvWkOk());
+  const left=()=>rvDueItems(sel).length+(wkOn()?rvWkDue().length:0);
+  const busy=on=>{S.wk.starting=on;rvWkPaint()};
+  /* a session: the due items of the ticked sections, and when WaniKani is ticked its due reviews too, mixed. Reviews per session counts them all together. */
+  const run=async()=>{
+    let pool=rvDueItems(sel).map(it=>({it})),note='';
+    if(wkOn()){
+      const w=S.wk;
+      if(!w.chk||Date.now()-w.chk.at>90000||w.chk.err){busy(true);try{await wkCheck()}catch(e){}finally{busy(false)}}
+      if(S.quiz)return;
+      if(rvWkOk()&&wkOn())pool=pool.concat(rvWkDue().map(p=>({p})));
+      else note='WaniKani is not ready ('+(wkState().text||'the check failed').replace(/\.$/,'')+'), so this session has no WaniKani reviews.';
+    }
+    const cut=revCut(shuffle(pool));
+    const locals=cut.filter(x=>x.it).map(x=>x.it),picks=cut.filter(x=>x.p).map(x=>x.p);
+    let wkIts=[];
+    if(picks.length){
+      busy(true);
+      try{
+        const{subj,mats}=await wkExtra(picks,wkWriteTok());
+        wkIts=picks.map(p=>Object.assign(wkItem(p,subj.get(p.sid),mats.get(p.sid)),{sec:'WaniKani',secCls:'name'}));
+      }catch(e){note=e.code==='net'?'WaniKani could not be reached, so this session has no WaniKani reviews.':'The WaniKani reviews could not be loaded ('+(e.message||'error')+'), so this session has none.'}
+      finally{busy(false)}
+    }
+    if(S.quiz)return;
+    if(note)toast(note);
+    const items=shuffle(locals.concat(wkIts));
     if(!items.length){
       S.quiz=null;renderQuiz();
       if(writeLeft()){hwStartReviews();return}
       render();return;
     }
-    startQuiz({title:'Reviews',label:'Reviews',badge:'',items:revCut(shuffle(items)),stageOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.n||null},peekOf:q=>peekSrs(q.sk||q.ch),onItem:rvOnItem,
+    const w=S.wk;
+    if(wkIts.length){
+      w.sess={id:Date.now(),sent:0,up:0,down:0,same:0,guru:0,skip:0,total:wkIts.length};
+      w.fail=w.fail==='denied'||w.fail==='acct'?w.fail:'';
+    }
+    startQuiz({title:'Reviews',label:'Reviews',badge:'',items,wkMix:!!wkIts.length,
+      stopTip:wkIts.length?'Stop here. Everything you finished is already saved, and the WaniKani items are on their way to WaniKani.':undefined,
+      stageOf:q=>{if(q.wk)return null;const r=S.srs[q.sk||q.ch];return r&&r.s>=1?r.s:null},
+      nextOf:q=>{if(q.wk)return null;const r=S.srs[q.sk||q.ch];return r&&r.n||null},
+      peekOf:(q,st)=>q.wk?wkPeek(q,st):peekSrs(q.sk||q.ch),
+      onItem:(q,slip,st)=>q.wk?wkOnItem(q,slip,st):rvOnItem(q,slip),
+      endExtra:wkIts.length?wkEndHtml:null,
       next:()=>{
-        const w=writeLeft();
-        return revNext(rvDueItems(sel).length,run,w?{label:'Continue with Writing reviews ('+w+')',fn:()=>{S.quiz=null;renderQuiz();hwStartReviews()}}:null);
+        const wl=writeLeft();
+        return revNext(left(),run,wl?{label:'Continue with Writing reviews ('+wl+')',fn:()=>{S.quiz=null;renderQuiz();hwStartReviews()}}:null);
       }});
   };
-  if(!rvDueItems(sel).length&&!writeLeft()){toast('Nothing is due in the sections you ticked.');return}
+  if(!left()&&!writeLeft()){toast('Nothing is due in the sections you ticked.');return}
   run();
 }
 
@@ -8596,61 +8647,75 @@ function rvWkState(){
   const n=c.due?c.due.length:0;
   return{pending:false,st:n?{ok:true,n}:{ok:false,text:'Nothing to review right now'}};
 }
-function rvWkBigHtml(){
-  const x=rvWkState();if(!x||x.pending)return'';
-  const w=S.wk,st=x.st,batch=wkBatchN(),n=st.ok?st.n:0,take=batch?Math.min(batch,n):n;
-  const sub=w.starting?'Getting your reviews ready…':st.ok?(take<n?`${take} of ${n} now`:`${n} to do`):(wkNextText()||st.text);
-  return`<button class="big blue" data-act="wkStartHere"${st.ok&&!w.starting&&!S.quiz?'':' disabled'}><span><span class="bl">WaniKani reviews</span><br><span class="bt">${esc(sub)}</span></span><span class="bn">${n}</span></button>`;
+const rvWkOk=()=>{const x=rvWkState();return!!(x&&!x.pending)};
+/* the due WaniKani reviews, without the ones that are finished and only waiting to be sent */
+function rvWkDue(){
+  const c=S.wk.chk;if(!c||!c.due||!S.D)return[];
+  const q=wkQ();
+  return c.due.filter(d=>S.D.by.get(d.sid)&&!q.some(e=>e.sid===d.sid));
 }
-function rvWkNoteHtml(){
-  const w=S.wk;
-  return(w.err?`<p class="hint bad" role="alert" style="margin:4px 2px 0">${esc(w.err)}</p>`:'')
-    +`<p class="hint" style="margin:4px 2px 0">These are your real WaniKani reviews: each item you finish is sent to WaniKani. How many go in a session is set on the <a href="#wk-reviews">WK Reviews</a> page.</p>`;
+function wkNextTs(){const t=nowS();let n=null;if(S.D)for(const it of S.D.items)if(it.next&&it.next>t&&(n==null||it.next<n))n=it.next;return n}
+const rvSubText=()=>rvWkOk()?'WaniKani and everything beyond it, in one place':'Everything beyond WaniKani, in one place';
+/* the numbers behind the sections, the Start button and the subtitle */
+function rvSum(){
+  const info=rvInfo(),sel=rvSel();
+  const on=info.filter(x=>sel[x.id]),dueSel=on.reduce((a,x)=>a+x.due,0);
+  const nexts=on.map(x=>x.next).filter(Boolean),nextAt=nexts.length?Math.min(...nexts):null;
+  const sub=S.wk.starting&&rvWkOk()&&sel.wk?'Getting your reviews ready…':!on.length?'Tick at least one section':dueSel?dueSel+' due now':nextAt?'Next review in '+inText(nextAt):'Nothing to review yet';
+  return{info,sel,on,dueSel,sub};
 }
-function rvWkTopHtml(){
-  const b=rvWkBigHtml();if(!b)return'';
-  return`<div class="bigs">${b}</div>${rvWkNoteHtml()}`;
+function rvTilesBox(m){
+  const tiles=m.info.map(x=>{
+    const line=x.due?`<span class="rvd">${x.due}</span> due now`:x.next?`Next in ${esc(inText(x.next))}`:x.started?'Nothing due':'Nothing started';
+    const mu=x.muted||`${x.started} started${x.id==='read'&&x.fresh?` · ${x.fresh} new`:''}`;
+    return`<label class="rvsec${m.sel[x.id]?'':' off'}"><input type="checkbox" data-rvsec="${x.id}"${m.sel[x.id]?' checked':''} aria-label="Include ${esc(x.name)}"><span class="rvt"><span class="rvn">${esc(x.name)}</span><span class="rvl">${line}</span><span class="muted">${esc(mu)}</span><span class="faint">${esc(x.note)}</span>${x.route?`<a class="rvgo" href="#${x.route}">${esc(x.go||'Open '+x.name)}</a>`:''}</span></label>`;
+  }).join('');
+  return`<div class="rvsecs${m.info.length>4?' n5':''}" role="group" aria-label="Sections to include">${tiles}</div>`;
 }
-const rvSubText=()=>rvWkBigHtml()?'WaniKani and everything beyond it, in one place':'Everything beyond WaniKani, in one place';
+function rvNoteHtml(m){
+  if(!m.info.some(x=>x.id==='wk'))return'';
+  return`<p class="hint" style="margin:10px 2px 0">${m.sel.wk?'WaniKani reviews in this session are real: each item you finish is sent to WaniKani straight away. The other sections stay in KanjiPlus.':'Tick WaniKani to put your due WaniKani reviews in the same session. Each one you finish is then sent to WaniKani.'}</p>`;
+}
+function rvBigHtml(m){
+  const off=!m.dueSel||(S.wk.starting&&m.sel.wk);
+  return`<button class="big blue" data-act="rvStart"${off?' disabled':''}><span><span class="bl">Reviews</span><br><span class="bt">${esc(m.sub)}</span></span><span class="bn">${m.dueSel}</span></button>`;
+}
 /* asks WaniKani what the token can do when the page opens, at most every two minutes (every ten when it cannot send reviews) */
 function rvWkKick(){
   const w=S.wk;if(!wkConnected()||w.chkP)return;
   const c=w.chk,ok=!!(c&&c.acct&&!c.vac&&c.write!==false&&!c.err&&!c.badToken);
   if(!c||Date.now()-c.at>(ok?120000:600000))setTimeout(()=>{if(S.route==='review'&&!S.quiz&&!S.wk.chkP)wkCheck()},0);
 }
+/* the WaniKani check has finished (or a review was sent): the sections, the note, the Start button and the subtitle follow, without touching the rest of the page */
 function rvWkPaint(){
-  if(S.route!=='review'||S.quiz)return;
-  const a=$('#rvwk');if(a)a.innerHTML=rvWkTopHtml();
+  if(S.route!=='review'||S.quiz||!$('#rvtiles'))return;
+  const m=rvSum(),a=document.activeElement;
+  $('#rvtiles').innerHTML=rvTilesBox(m);
+  const n=$('#rvwknote');if(n)n.innerHTML=rvNoteHtml(m);
+  const b=$('#rvbig');if(b)b.innerHTML=rvBigHtml(m);
   const h=$('#rvsub');if(h)h.textContent=rvSubText();
+  const c=$('#rvctl');if(c&&!(a&&c.contains(a)))c.innerHTML=revCtl(m.dueSel,'Reviews per session');
 }
 function viewReview(){
   if(S.lesson&&S.lesson.kind==='r')return viewRLesson();
   rvWkKick();
-  const info=rvInfo(),sel=rvSel(),rs=rwStats();
-  const on=info.filter(x=>sel[x.id]),dueSel=on.reduce((a,x)=>a+x.due,0);
-  const nexts=on.map(x=>x.next).filter(Boolean),nextAt=nexts.length?Math.min(...nexts):null;
-  const sub=!on.length?'Tick at least one section':dueSel?dueSel+' due now':nextAt?'Next review in '+inText(nextAt):'Nothing to review yet';
+  const m=rvSum(),dueSel=m.dueSel,rs=rwStats();
   const batch=Math.min(lsz('rwBatch'),rs.fresh);
-  const tiles=info.map(x=>{
-    const line=x.due?`<span class="rvd">${x.due}</span> due now`:x.next?`Next in ${esc(inText(x.next))}`:x.started?'Nothing due':'Nothing started';
-    return`<label class="rvsec${sel[x.id]?'':' off'}"><input type="checkbox" data-rvsec="${x.id}"${sel[x.id]?' checked':''} aria-label="Include ${esc(x.name)}"><span class="rvt"><span class="rvn">${esc(x.name)}</span><span class="rvl">${line}</span><span class="muted">${x.started} started${x.id==='read'&&x.fresh?` · ${x.fresh} new`:''}</span><span class="faint">${esc(x.note)}</span>${x.route?`<a class="rvgo" href="#${x.route}">Open ${esc(x.name)}</a>`:''}</span></label>`;
-  }).join('');
   const dups=rvDups();
   const intro=S.cfg.rvHideIntro?'':`<section class="card intro"><header><h3>What is this page?</h3><button class="btn sm" data-act="rvHideIntro">Got it</button></header>
     <p>One place for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing, and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p>
-    <p>If your WaniKani token can send reviews (see Settings), your real WaniKani reviews get a button of their own at the top. Those do count on WaniKani, and the sections below do not.</p>
+    <p>If your WaniKani token can send reviews (see Settings), a WaniKani section appears too, unticked. Tick it and your due WaniKani reviews join the session. Those are real: each one you finish is sent to WaniKani. The other sections never are.</p>
     <p>Tick the sections you want, then start one session. Typing reviews (kanji, vocabulary, saved words) come mixed together, and Writing follows. Lessons for Extra Kanji, Extra Vocab and Writing are on their own pages. Saved words have their lessons here.</p>
     <p>To save a word, point at it while you read (or tap it) and choose “Save word”.</p></section>`;
   return`<div class="sectionhead"><h2>Reviews</h2><span class="muted">${S.cfg.rvHideIntro?'<button class="linkbtn" data-act="rvShowIntro">What is this?</button> · ':''}<span id="rvsub">${rvSubText()}</span></span></div>${guestNote()}
-  <div id="rvwk" style="display:contents">${rvWkTopHtml()}</div>
   ${intro}
   ${gTopHtml()}
   <section class="card"><header><h3>What to review</h3><span class="sub">Tick the sections to include</span></header>
-    <div class="rvsecs" role="group" aria-label="Sections to include">${tiles}</div>
-    <h4 class="subhead">Reviews per session</h4>${revCtl(dueSel,'Reviews per session')}
+    <div id="rvtiles">${rvTilesBox(m)}</div><div id="rvwknote">${rvNoteHtml(m)}</div>
+    <h4 class="subhead">Reviews per session</h4><div id="rvctl">${revCtl(dueSel,'Reviews per session')}</div>
     <p class="hint">At the end of a session you can choose again how many the next one has.</p></section>
   <div class="bigs">
-    <button class="big blue" data-act="rvStart"${dueSel?'':' disabled'}><span><span class="bl">Reviews</span><br><span class="bt">${esc(sub)}</span></span><span class="bn">${dueSel}</span></button>
+    <span id="rvbig" style="display:contents">${rvBigHtml(m)}</span>
     <button class="big pink" data-act="rwLessons"${batch?'':' disabled'}><span><span class="bl">Saved words</span><br><span class="bt">${batch?'Learn '+batch+' new word'+(batch===1?'':'s'):'No new saved words'}</span></span><span class="bn">${rs.fresh}</span></button>
   </div>
   <p class="hint" style="margin:-4px 2px 0">Press Stop whenever you like, every answer you gave is already saved.</p>
@@ -9040,13 +9105,12 @@ document.addEventListener('click',e=>{
     case'qundo':typoTry();break;
     case'typoOn':typoTurnOn();break;
     case'typoSet':setCfg('typoFix',d.v==='1');break;
-    case'qAutoSet':setCfg('qAuto',d.v||'');break;
+    case'qAutoSet':{const l=qAutoList(),i=l.indexOf(d.v);if(i>=0)l.splice(i,1);else if(['ans','hook','ex'].includes(d.v))l.push(d.v);setCfg('qAuto',['ans','hook','ex'].filter(x=>l.includes(x)));break}
     case'wkToSettings':wkToSettings();break;
     case'qpanel':qPanel(d.p);break;
     case'qtab':qTab(d.t);break;
     case'wkCheck':wkCheck();break;
     case'wkStart':wkStart();break;
-    case'wkStartHere':wkStart(true);break;
     case'wkBatch':setCfg('wkBatch',+d.n);break;
     case'wkSend':S.wk.fail='';S.wk.tries=0;wkFlush();toast('Sending…');break;
     case'addSynModal':{const inp=$('#synIn');if(addSynonym(d.key,inp.value))refreshPers(d.key);break}
