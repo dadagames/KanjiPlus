@@ -1298,8 +1298,6 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljstrip .v{background:var(--card);padding:7px 11px;white-space:nowrap}
 .ljstrip .v .jp{font-size:17px}
 .ljstrip .h .jp{font-size:15px}
-.ljspk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);padding:0;flex:0 0 auto}
-.ljspk:hover{background:var(--card2);color:var(--ink)}
 .ljvoc{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .ljw{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:2px 12px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .ljwj{font-size:22px;line-height:1.9}
@@ -2574,7 +2572,6 @@ function viewHelp(){
       <li><b>Chapters.</b> Each chapter is a path of short steps: words, grammar, dialogues, a longer story to read, mixed practice and a test. Do them in order or jump around. The chapter page shows which steps you finished and how well (one to three stars).</li>
       <li><b>Exercises.</b> Every step ends with exercises: multiple choice, typing (in romaji, which turns into kana as you type), building a sentence from word tiles, and matching. A wrong answer comes back later until you get it right. Your score is the share you got right at the first try. The chapter test needs 80% to pass, and it asks different questions every time.</li>
       <li><b>Reading help.</b> The bar at the top of each step has three switches: furigana (on, kana only or off), spaces between words, and English (tap a line to see it, or always show it). In dialogues and stories, tap a line to see what it means.</li>
-      <li><b>Listening.</b> If your device has a Japanese voice, a speaker button appears next to words and sentences.</li>
       <li><b>Progress.</b> It is saved with the rest of your progress, so it follows you to your other devices when you are connected. You do not need a WaniKani account for this part.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
       <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read. Once you have finished some, set Finished stories to Hide and they leave the list, so you do not have to scroll past them. Show brings them back with a ✓.</li>
@@ -9686,7 +9683,6 @@ const LJ={idx:null,ch:{},err:{},pend:{},run:null,cover:false,bar:false,lastKp:'d
 const isLj=r=>r==='learn'||/^learn-/.test(r||'');
 function ljParse(r){const m=/^learn(?:-([a-z0-9]+)(?:-([a-z0-9]+))?)?$/.exec(r||'');return m?{ch:m[1]||'',part:m[2]||''}:null}
 const LJ_TYPES={vocab:'Words',grammar:'Grammar',dialogue:'Dialogue',reading:'Story',practice:'Practice',test:'Test'};
-const LJ_SPK='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
 /* ---- what the reader chose: furigana, spaces between words, English ---- */
 function ljCfg(){const c=S.cfg||{};return{furi:c.ljFuri==='kana'||c.ljFuri==='kanji'?c.ljFuri:'ruby',sp:c.ljSp!==0,en:c.ljEn==='all'?'all':'tap'}}
@@ -9712,18 +9708,6 @@ const ljAuto=s=>ljIsJp(s)?'<span class="jp">'+ljJp(s)+'</span>':ljInline(s);
 const ljAnsList=e=>{const out=[];for(const a of e.a||[]){out.push(ljNorm(ljKana(a)));const p=ljPlain(a);if(p!==ljKana(a))out.push(ljNorm(p))}return out};
 const ljCtxHtml=c=>`<div class="ljctx" lang="ja">${[].concat(c).map(l=>`<div class="jp">${ljJp(l)}</div>`).join('')}</div>`;
 const ljNorm=s=>kata2hira(toKana(String(s==null?'':s),true)).replace(/[\s\u3000。、．，.,！!？?〜～]/g,'');
-
-/* ---- listening: only when this device has a Japanese voice ---- */
-function ljHasVoice(){try{return 'speechSynthesis' in window&&speechSynthesis.getVoices().some(v=>/^ja/i.test(v.lang))}catch(e){return false}}
-function ljSay(t){
-  try{
-    const u=new SpeechSynthesisUtterance(ljKana(t).replace(/[ \u3000「」]/g,''));u.lang='ja-JP';u.rate=.85;
-    const v=speechSynthesis.getVoices().find(x=>/^ja/i.test(x.lang));if(v)u.voice=v;
-    speechSynthesis.cancel();speechSynthesis.speak(u);
-  }catch(e){}
-}
-const ljSpk=t=>ljHasVoice()?`<button type="button" class="ljspk" data-lj="say" data-t="${esc(t)}" aria-label="Listen">${LJ_SPK}</button>`:'';
-try{if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',()=>{if(isLj(S.route)&&!LJ.run&&!LJ.vc){LJ.vc=1;render()}})}catch(e){}
 
 /* ---- progress ---- */
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
@@ -9883,7 +9867,7 @@ function ljVocab(part){
   for(const w of part.items||[]){
     if(w.g){if(open)h+='</ul>';h+=`<h4 class="ljgh" style="margin:10px 0 6px">${ljInline(w.g)}</h4><ul class="ljvoc">`;open=true}
     else if(!open){h+='<ul class="ljvoc">';open=true}
-    h+=`<li class="ljw" data-lj="wrd"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span>${ljSpk(w.jp)}${w.note?`<span class="ljwn">${ljInline(w.note)}</span>`:''}</li>`;
+    h+=`<li class="ljw" data-lj="wrd"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span>${w.note?`<span class="ljwn">${ljInline(w.note)}</span>`:''}</li>`;
   }
   return h+(open?'</ul>':'')+'</div>';
 }
@@ -9895,7 +9879,7 @@ function ljBlock(b){
     case'tip':case'warn':case'note':case'culture':return`<div class="ljcall lj-${b.k}"><b>${{tip:'Tip',warn:'Watch out',note:'Note',culture:'Culture'}[b.k]}</b><span>${ljInline(b.x)}</span></div>`;
     case'table':if((b.rows||[]).length===1&&(b.head||[]).length>=4){/*p53*/const hd=b.head,r0=b.rows[0];return`<div class="ljstrip" role="list">${hd.map((h,i)=>`<div class="it" role="listitem"><div class="h">${ljAuto(h)}</div><div class="v">${ljAuto(r0[i]==null?'':r0[i])}</div></div>`).join('')}</div>`}
     return`<div class="ljtw"><table class="ljtable"><thead><tr>${(b.head||[]).map(x=>`<th scope="col">${ljAuto(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(x=>`<td>${ljAuto(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-    case'ex':return`<div class="ljex"><div class="ljexj"><span class="jp">${ljJp(b.jp)}</span>${ljSpk(b.jp)}</div>${b.gl?`<div class="ljgl">${b.gl.map(g=>`<span class="ljglc"><span class="jp">${ljJp(g[0])}</span><small>${ljInline(g[1])}</small></span>`).join('')}</div>`:''}<div class="ljexe">${ljInline(b.en)}</div>${b.note?`<div class="ljexn">${ljInline(b.note)}</div>`:''}</div>`;
+    case'ex':return`<div class="ljex"><div class="ljexj"><span class="jp">${ljJp(b.jp)}</span></div>${b.gl?`<div class="ljgl">${b.gl.map(g=>`<span class="ljglc"><span class="jp">${ljJp(g[0])}</span><small>${ljInline(g[1])}</small></span>`).join('')}</div>`:''}<div class="ljexe">${ljInline(b.en)}</div>${b.note?`<div class="ljexn">${ljInline(b.note)}</div>`:''}</div>`;
   }
   return'';
 }
@@ -9903,7 +9887,7 @@ function ljDialogue(part){
   const who=[],c=ljCfg();for(const l of part.lines||[])if(!who.includes(l.who))who.push(l.who);
   let h=part.setting?`<p class="ljset">${ljInline(part.setting)}</p>`:'';
   h+=`${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}<div class="ljtalk">`;
-  h+=(part.lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp">${ljJp(l.jp)}</span>${ljSpk(l.jp)}</div><div class="ljben">${ljInline(l.en)}</div></div>`}).join('');
+  h+=(part.lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp">${ljJp(l.jp)}</span></div><div class="ljben">${ljInline(l.en)}</div></div>`}).join('');
   h+='</div>';
   if((part.notes||[]).length)h+=`<h4 class="ljgh" style="margin-top:12px">Useful to know</h4><ul class="ljvoc">${part.notes.map(n=>`<li class="ljw"><span class="jp ljwj">${ljJp(n.jp)}</span><span class="ljwm">${ljInline(n.en)}</span></li>`).join('')}</ul>`;
   return h;
@@ -9915,7 +9899,7 @@ function ljReading(part){
   if(c.en!=='all')h+='<p class="hint">Tap a sentence to see the English. Tap it again to hide it.</p>';
   (part.paras||[]).forEach((p,pi)=>{
     h+=p.h?`<h4>${esc(p.h)}</h4>`:'';
-    if(c.en==='all')h+=p.s.map(s=>`<div class="ljsl"><div class="jp">${ljJp(s.jp)} ${ljSpk(s.jp)}</div><div class="ljsen">${ljInline(s.en)}</div></div>`).join('');
+    if(c.en==='all')h+=p.s.map(s=>`<div class="ljsl"><div class="jp">${ljJp(s.jp)}</div><div class="ljsen">${ljInline(s.en)}</div></div>`).join('');
     else h+=`<p class="ljpara jp">${p.s.map((s,si)=>`<span class="ljs" role="button" tabindex="0" data-lj="sent" data-p="${pi}" data-i="${si}">${ljJp(s.jp)}</span>`).join('')}</p><div class="ljtr" id="ljtr-${pi}" hidden></div>`;
   });
   return h;
@@ -9926,7 +9910,7 @@ function ljSentTap(el){
   $$('.ljs.on',el.parentElement).forEach(x=>x.classList.remove('on'));
   if(was){box.hidden=true;box.innerHTML='';return}
   el.classList.add('on');
-  box.innerHTML=`<span>${ljInline(s.en)}</span>${ljSpk(s.jp)}`;box.hidden=false;
+  box.innerHTML=`<span>${ljInline(s.en)}</span>`;box.hidden=false;
 }
 
 /* ---- exercises: made from the step's own questions, and for words, from the word list ---- */
@@ -10039,7 +10023,7 @@ function ljRunInner(){
   let h=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button><div class="ljmeter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="num muted">${R.ok} / ${R.total}</span></div><div class="ljq">`;
   if(e.ctx)h+=ljCtxHtml(e.ctx);
   if(e.q)h+=`<p class="ljqi">${ljInline(e.q)}</p>`;
-  if(e.jp)h+=`<div class="ljqjp jp">${ljJp(e.plain?ljPlain(e.jp):e.jp)}${e.plain?'':ljSpk(e.jp)}</div>`;
+  if(e.jp)h+=`<div class="ljqjp jp">${ljJp(e.plain?ljPlain(e.jp):e.jp)}</div>`;
   if(e.en)h+=`<div class="ljqen${e.t==='order'?' lj-lg':''}">${ljInline(e.en)}</div>`;
   if(e.t==='mc'){
     h+='<div class="ljopts" role="group" aria-label="Answers">'+s.ord.map((o,i)=>{
@@ -10093,7 +10077,6 @@ document.addEventListener('click',e=>{
   switch(d.lj){
     case'cfg':ljKeep();ljSetCfg(d.k,d.v);break;
     case'bar':LJ.bar=!LJ.bar;ljKeep();render();break;
-    case'say':ljSay(d.t);break;
     case'sent':ljSentTap(el);break;
     case'bub':el.classList.toggle('on');break;
     case'wrd':if(LJ.cover)el.classList.toggle('ljrev');break;
