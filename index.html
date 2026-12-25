@@ -247,6 +247,8 @@ small.faint{display:block;font-size:12px;line-height:1.2;margin-top:1px}
   background:color-mix(in srgb,var(--c) 16%,var(--card));border:1px solid color-mix(in srgb,var(--c) 50%,var(--card))}
 .tag.joyo{--c:var(--s2)}.tag.freq{--c:var(--s3)}.tag.jlpt{--c:var(--s1)}.tag.name{--c:var(--ink3)}
 .tag.rare{--c:#a933f0}.tag.arch{--c:var(--ink3)}.tag.mine{--c:var(--s1)}
+.bigtabs.t3{grid-template-columns:repeat(3,1fr)}@media(max-width:820px){.bigtabs.t3{grid-template-columns:1fr}}
+.tag.rare{--c:#a933f0}.tag.arch{--c:var(--ink3)}.tag.mine{--c:var(--s1)}
 .bigtabs.t3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:820px){.bigtabs.t3{gap:8px}.bigtabs.t3 .bigtab{padding:12px 8px;align-items:center;text-align:center;justify-content:center}.bigtabs.t3 .bigtab span{display:none}.bigtabs.t3 .bigtab b{font-size:15px;line-height:1.25}}
 #aq{min-height:44px}
@@ -8680,6 +8682,7 @@ function kxSearch(q){
   out.sort((a,b)=>a.sc-b.sc||a.ord-b.ord);
   return out.map(x=>x.ch);
 }
+const kxAllN=()=>NEW_BY.size+Object.keys(KWd).filter(c=>!NEW_BY.has(c)).length;
 const jishoKanjiUrl=ch=>'https://jisho.org/search/'+encodeURIComponent(ch)+'%20%23kanji';
 function kxRow(ch){
   const st=kanjiState(ch);
@@ -8704,7 +8707,7 @@ function archiveListHtml(){
   let list,head='';
   if(!q){
     list=NEWX.filter(k=>k.tier==='a'&&!wkHas(k.ch)).map(k=>k.ch);
-    head=`<p class="muted" style="margin:10px 2px">${fmtN(list.length)} archive kanji, the ones that can be studied first. Type above to look one up.</p>`;
+    head=`<p class="muted" style="margin:10px 2px">Showing the ${fmtN(list.length)} archive-only kanji, the ones that can be studied first. Search covers all ${fmtN(kxAllN())}.</p>`;
   }else{
     const han=kxChars(q);
     if(han.length){
@@ -8737,7 +8740,7 @@ function viewArchive(){
   return head+`${intro}
   <section class="card"><header><h3>Look up a kanji</h3><span class="sub">Everything is looked up in your browser</span></header>
     <div class="tools"><input class="field" id="aq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="A kanji, a word, a Jisho link, a meaning or a reading" value="${esc(S.aq||'')}" aria-label="Look up a kanji" style="flex:1 1 260px"></div>
-    <p class="hint">Paste a link such as https://jisho.org/search/讐 and it finds the kanji inside it. A meaning like “revenge” or a reading like しゅう searches all ${fmtN(NEW_BY.size+Object.keys(KWd).filter(c=>!NEW_BY.has(c)).length)} kanji.</p>
+    <p class="hint">Paste a link such as https://jisho.org/search/讐 and it finds the kanji inside it. A meaning like “revenge” or a reading like しゅう searches all ${fmtN(kxAllN())} kanji.</p>
     <div id="alist">${archiveListHtml()}</div></section>
   <section class="card" id="amine"><header><h3>Kanji I added</h3><span class="sub">${mine.length?plural(mine.length,'kanji','kanji')+' in your Extra Kanji list':'Nothing added yet'}</span></header>
     ${mine.length?`<div class="tiles">${mine.map(k=>`<button class="tile t-k" style="border:0;cursor:pointer" data-act="nopen" data-ch="${esc(k.ch)}" title="${esc(k.m[0]||'')}">${esc(k.ch)}</button>`).join('')}</div>`
