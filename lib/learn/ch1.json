@@ -1,0 +1,2667 @@
+{
+  "id": "1",
+  "title": "Meeting people",
+  "jp": "はじめまして",
+  "blurb": "Say hello, tell people who you are, ask questions, count to 100 and tell the time. At the end you read your first long story.",
+  "can": [
+    "Greet people and say goodbye",
+    "Say who you are and what you study",
+    "Ask and answer yes and no questions",
+    "Say that something is not so",
+    "Count to 100, give your age and tell the time",
+    "Read a long story in Japanese"
+  ],
+  "parts": [
+    {
+      "id": "v1",
+      "type": "vocab",
+      "title": "Greetings and answers",
+      "sub": "Say hello, thank people and answer yes or no",
+      "min": 6,
+      "intro": "Start with the words you will use every day. Say each one out loud if you can.",
+      "items": [
+        {
+          "g": "Greetings",
+          "jp": "おはようございます",
+          "en": "Good morning",
+          "note": "With friends, drop ございます: おはよう."
+        },
+        {
+          "jp": "こんにちは",
+          "en": "Hello, good afternoon",
+          "note": "Written with は, but said “konnichiwa”."
+        },
+        {
+          "jp": "こんばんは",
+          "en": "Good evening",
+          "note": "The は is said “wa” here too."
+        },
+        {
+          "jp": "おやすみなさい",
+          "en": "Good night",
+          "note": "Said when you or someone else is going to bed."
+        },
+        {
+          "jp": "さようなら",
+          "en": "Goodbye",
+          "note": "It sounds quite final. Friends often say じゃあね or またね (see you)."
+        },
+        {
+          "jp": "はじめまして",
+          "en": "How do you do? (first meeting)",
+          "note": "Said once, when you meet someone for the first time."
+        },
+        {
+          "jp": "どうぞよろしく",
+          "en": "Pleased to meet you",
+          "note": "The longer, more polite form is どうぞよろしくおねがいします."
+        },
+        {
+          "jp": "こちらこそ",
+          "en": "Likewise, the pleasure is mine"
+        },
+        {
+          "jp": "ありがとうございます",
+          "en": "Thank you"
+        },
+        {
+          "jp": "どういたしまして",
+          "en": "You’re welcome"
+        },
+        {
+          "jp": "すみません",
+          "en": "Excuse me, I’m sorry",
+          "note": "Also used to say “thank you for the trouble”."
+        },
+        {
+          "g": "Yes, no and “I see”",
+          "jp": "はい",
+          "en": "Yes"
+        },
+        {
+          "jp": "いいえ",
+          "en": "No"
+        },
+        {
+          "jp": "そうです",
+          "en": "That’s right"
+        },
+        {
+          "jp": "{違|ちが}います",
+          "en": "That’s wrong, no it isn’t"
+        },
+        {
+          "jp": "そうですか",
+          "en": "Is that so? I see"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "type": "vocab",
+      "title": "People and school",
+      "sub": "Who you are and what you study",
+      "min": 7,
+      "intro": "These words let you talk about yourself and the people around you. Kanji come with furigana, and you can switch them off at the top of the page when you are ready.",
+      "items": [
+        {
+          "g": "People",
+          "jp": "{私|わたし}",
+          "en": "I, me"
+        },
+        {
+          "jp": "{友達|ともだち}",
+          "en": "friend"
+        },
+        {
+          "jp": "{先生|せんせい}",
+          "en": "teacher",
+          "note": "You also call a teacher by it: {田中|たなか}先生. Never use it about yourself."
+        },
+        {
+          "jp": "{学生|がくせい}",
+          "en": "student"
+        },
+        {
+          "jp": "{大学生|だいがくせい}",
+          "en": "university student"
+        },
+        {
+          "jp": "{高校生|こうこうせい}",
+          "en": "high-school student"
+        },
+        {
+          "jp": "{留学生|りゅうがくせい}",
+          "en": "international student"
+        },
+        {
+          "jp": "{会社員|かいしゃいん}",
+          "en": "office worker"
+        },
+        {
+          "jp": "{医者|いしゃ}",
+          "en": "doctor"
+        },
+        {
+          "jp": "さん",
+          "en": "Mr, Ms (after a name)",
+          "note": "Add it to other people’s names, never to your own."
+        },
+        {
+          "g": "School",
+          "jp": "{大学|だいがく}",
+          "en": "university"
+        },
+        {
+          "jp": "{専攻|せんこう}",
+          "en": "major, field of study"
+        },
+        {
+          "jp": "{音楽|おんがく}",
+          "en": "music"
+        },
+        {
+          "jp": "{歴史|れきし}",
+          "en": "history"
+        },
+        {
+          "jp": "{経済|けいざい}",
+          "en": "economics"
+        },
+        {
+          "jp": "{名前|なまえ}",
+          "en": "name",
+          "note": "Said politely about someone else’s name: お{名前|なまえ}."
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "type": "vocab",
+      "title": "Countries and languages",
+      "sub": "Where people are from and what they speak",
+      "min": 6,
+      "intro": "Add {人|じん} to a country to say where someone is from, and {語|ご} to say which language it is. アメリカ is America, so アメリカ{人|じん} is an American. {日本|にほん} is Japan, so {日本語|にほんご} is Japanese.",
+      "items": [
+        {
+          "g": "Countries",
+          "jp": "{日本|にほん}",
+          "en": "Japan"
+        },
+        {
+          "jp": "アメリカ",
+          "en": "the USA, America"
+        },
+        {
+          "jp": "イギリス",
+          "en": "Britain, the UK"
+        },
+        {
+          "jp": "カナダ",
+          "en": "Canada"
+        },
+        {
+          "jp": "オーストラリア",
+          "en": "Australia"
+        },
+        {
+          "jp": "ドイツ",
+          "en": "Germany"
+        },
+        {
+          "jp": "{中国|ちゅうごく}",
+          "en": "China"
+        },
+        {
+          "jp": "{韓国|かんこく}",
+          "en": "South Korea"
+        },
+        {
+          "g": "People and languages",
+          "jp": "〜{人|じん}",
+          "en": "person from …",
+          "note": "アメリカ{人|じん} is an American, {日本人|にほんじん} a Japanese person."
+        },
+        {
+          "jp": "〜{語|ご}",
+          "en": "language",
+          "note": "Add it to a country name: {日本|にほん} → {日本語|にほんご}."
+        },
+        {
+          "jp": "{日本語|にほんご}",
+          "en": "Japanese (language)"
+        },
+        {
+          "jp": "{英語|えいご}",
+          "en": "English (language)"
+        },
+        {
+          "jp": "{中国語|ちゅうごくご}",
+          "en": "Chinese (language)"
+        },
+        {
+          "jp": "{韓国語|かんこくご}",
+          "en": "Korean (language)"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "grammar",
+      "title": "A は B です",
+      "sub": "Say who or what something is",
+      "min": 8,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "This is the most useful sentence in Japanese. Put two nouns on either side of **は** and end with **です**, and you can say who or what something is."
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}は {学生|がくせい}です。",
+          "en": "I am a student.",
+          "gl": [
+            [
+              "{私|わたし}",
+              "I"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "{学生|がくせい}",
+              "student"
+            ],
+            [
+              "です",
+              "am"
+            ]
+          ]
+        },
+        {
+          "k": "p",
+          "x": "**は** marks the **topic**: what the sentence is about. Read it as “as for A…”. **です** is the polite “am, is, are”, and it closes the sentence."
+        },
+        {
+          "k": "warn",
+          "x": "The hiragana は is “ha”, but as a particle it is said **wa**. That is why こんにちは is “konnichiwa”."
+        },
+        {
+          "k": "h",
+          "x": "More examples"
+        },
+        {
+          "k": "ex",
+          "jp": "{田中|たなか}さんは {先生|せんせい}です。",
+          "en": "Ms Tanaka is a teacher.",
+          "gl": [
+            [
+              "{田中|たなか}さん",
+              "Ms Tanaka"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "{先生|せんせい}",
+              "teacher"
+            ],
+            [
+              "です",
+              "is"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんは アメリカ{人|じん}です。",
+          "en": "Ken is American."
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}は {日本人|にほんじん}です。",
+          "en": "I am Japanese."
+        },
+        {
+          "k": "h",
+          "x": "Three things to notice"
+        },
+        {
+          "k": "list",
+          "items": [
+            "です comes last. A Japanese sentence ends with its verb, or with です.",
+            "There is no “a”, “an” or “the”, and no plural: {学生|がくせい} means “a student” or “students”.",
+            "When it is clear who you are talking about, you can drop the topic. {学生|がくせい}です。 on its own can mean “I am a student.”"
+          ]
+        },
+        {
+          "k": "tip",
+          "x": "Put **さん** after other people’s names ({田中|たなか}さん), but never after your own. Introduce yourself with わたしは メイです。"
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Which particle marks the topic?",
+          "jp": "{私|わたし}＿ {学生|がくせい}です。",
+          "opts": [
+            "は",
+            "の",
+            "か"
+          ],
+          "a": 0,
+          "why": "は marks the topic: “as for me, (I am) a student”."
+        },
+        {
+          "t": "mc",
+          "q": "How is the particle は said in this sentence?",
+          "jp": "{私|わたし}は {学生|がくせい}です。",
+          "opts": [
+            "ha",
+            "wa"
+          ],
+          "a": 1,
+          "why": "As a particle, は is said “wa”."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I am a student.",
+          "w": [
+            "{私|わたし}",
+            "は",
+            "{学生|がくせい}",
+            "です"
+          ],
+          "x": [
+            "の"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Ms Tanaka is a teacher.",
+          "w": [
+            "{田中|たなか}さん",
+            "は",
+            "{先生|せんせい}",
+            "です"
+          ],
+          "x": [
+            "か"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "ケンさんは アメリカ{人|じん}です。",
+          "opts": [
+            "Ken is American.",
+            "Ken is a teacher.",
+            "I am American.",
+            "Is Ken American?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type “student” in Japanese.",
+          "a": [
+            "がくせい",
+            "学生"
+          ],
+          "why": "{学生|がくせい} is read がくせい."
+        },
+        {
+          "t": "mc",
+          "q": "Which is the best way to say who you are?",
+          "opts": [
+            "わたしは メイです。",
+            "わたしは メイさんです。",
+            "わたしの メイです。"
+          ],
+          "a": 0,
+          "why": "さん goes after other people’s names, never your own."
+        },
+        {
+          "t": "match",
+          "q": "Match the words with their meanings.",
+          "pairs": [
+            [
+              "{私|わたし}",
+              "I"
+            ],
+            [
+              "{先生|せんせい}",
+              "teacher"
+            ],
+            [
+              "{友達|ともだち}",
+              "friend"
+            ],
+            [
+              "{学生|がくせい}",
+              "student"
+            ],
+            [
+              "です",
+              "am, is, are"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "grammar",
+      "title": "Questions with か",
+      "sub": "Ask yes or no questions, and use 何",
+      "min": 8,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To ask a yes or no question, put **か** at the end of the sentence. The word order does not change, and your voice goes up on か."
+        },
+        {
+          "k": "ex",
+          "jp": "{田中|たなか}さんは {先生|せんせい}です。",
+          "en": "Ms Tanaka is a teacher."
+        },
+        {
+          "k": "ex",
+          "jp": "{田中|たなか}さんは {先生|せんせい}ですか。",
+          "en": "Is Ms Tanaka a teacher?",
+          "gl": [
+            [
+              "{田中|たなか}さん",
+              "Ms Tanaka"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "{先生|せんせい}",
+              "teacher"
+            ],
+            [
+              "ですか",
+              "is it?"
+            ]
+          ]
+        },
+        {
+          "k": "p",
+          "x": "You can answer with **はい** (yes) or **いいえ** (no), and then say the part that matters."
+        },
+        {
+          "k": "ex",
+          "jp": "はい、{先生|せんせい}です。",
+          "en": "Yes, she is a teacher."
+        },
+        {
+          "k": "ex",
+          "jp": "いいえ、{学生|がくせい}です。",
+          "en": "No, she is a student."
+        },
+        {
+          "k": "tip",
+          "x": "You do not need a question mark, because か already says “this is a question”. In informal writing you will still often see ？."
+        },
+        {
+          "k": "h",
+          "x": "Question words"
+        },
+        {
+          "k": "p",
+          "x": "A question word takes the place of the thing you want to know, and the answer goes in exactly the same spot."
+        },
+        {
+          "k": "table",
+          "head": [
+            "Word",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "{何|なん}",
+              "what"
+            ],
+            [
+              "だれ",
+              "who"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "お{名前|なまえ}は {何|なん}ですか。",
+          "en": "What is your name?",
+          "gl": [
+            [
+              "お{名前|なまえ}",
+              "name"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "{何|なん}",
+              "what"
+            ],
+            [
+              "ですか",
+              "is it?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "メイです。",
+          "en": "Mei. (It is Mei.)"
+        },
+        {
+          "k": "ex",
+          "jp": "{専攻|せんこう}は {何|なん}ですか。",
+          "en": "What is your major?"
+        },
+        {
+          "k": "ex",
+          "jp": "{音楽|おんがく}です。",
+          "en": "Music."
+        },
+        {
+          "k": "ex",
+          "jp": "あの{人|ひと}は だれですか。",
+          "en": "Who is that person?",
+          "note": "あの{人|ひと} means “that person over there”. You will meet あの properly in the next chapter."
+        },
+        {
+          "k": "warn",
+          "x": "Do not answer a question word question with はい or いいえ. They are only for yes or no questions. Also, {何|なん} is read **なん** before です and か."
+        },
+        {
+          "k": "tip",
+          "x": "To ask someone directly, use their name and **さん** instead of あなた (“you”), which can sound blunt. Ask メイさんは {学生|がくせい}ですか。 instead of あなたは…"
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Turn the sentence into a question.",
+          "jp": "{田中|たなか}さんは {先生|せんせい}です＿",
+          "opts": [
+            "か",
+            "は",
+            "です"
+          ],
+          "a": 0,
+          "why": "か at the end makes it a question."
+        },
+        {
+          "t": "mc",
+          "q": "Choose the right answer. Mei is a student.",
+          "jp": "メイさんは {学生|がくせい}ですか。",
+          "opts": [
+            "はい、{学生|がくせい}です。",
+            "はい、{学生|がくせい}ですか。",
+            "{学生|がくせい}は はいです。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Is Ken a university student?",
+          "w": [
+            "ケンさん",
+            "は",
+            "{大学生|だいがくせい}",
+            "です",
+            "か"
+          ],
+          "x": [
+            "の"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "What is your major?",
+          "w": [
+            "{専攻|せんこう}",
+            "は",
+            "{何|なん}",
+            "です",
+            "か"
+          ],
+          "x": [
+            "だれ"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type “what” in Japanese. It is read なん.",
+          "a": [
+            "なん",
+            "何"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this question ask?",
+          "jp": "お{名前|なまえ}は {何|なん}ですか。",
+          "opts": [
+            "What is your name?",
+            "Who is your teacher?",
+            "Are you a student?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "How do you answer this question?",
+          "jp": "お{名前|なまえ}は {何|なん}ですか。",
+          "opts": [
+            "メイです。",
+            "メイさんです。",
+            "はい、メイです。"
+          ],
+          "a": 0,
+          "why": "No はい or いいえ for a question word, and no さん for your own name."
+        },
+        {
+          "t": "match",
+          "q": "Match each word with its meaning.",
+          "pairs": [
+            [
+              "{何|なん}",
+              "what"
+            ],
+            [
+              "だれ",
+              "who"
+            ],
+            [
+              "はい",
+              "yes"
+            ],
+            [
+              "いいえ",
+              "no"
+            ],
+            [
+              "か",
+              "question marker"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "type": "grammar",
+      "title": "Saying “is not”",
+      "sub": "じゃありません, and answering はい or いいえ",
+      "min": 8,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To say that something is **not** so, swap です for **じゃありません**."
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}は {先生|せんせい}じゃありません。",
+          "en": "I am not a teacher.",
+          "gl": [
+            [
+              "{私|わたし}",
+              "I"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "{先生|せんせい}",
+              "teacher"
+            ],
+            [
+              "じゃありません",
+              "am not"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんは {日本人|にほんじん}じゃありません。",
+          "en": "Ken is not Japanese."
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんは アメリカ{人|じん}です。",
+          "en": "He is American."
+        },
+        {
+          "k": "h",
+          "x": "Four ways to say it"
+        },
+        {
+          "k": "table",
+          "head": [
+            "Say",
+            "Feels like"
+          ],
+          "rows": [
+            [
+              "です",
+              "polite, “is”"
+            ],
+            [
+              "じゃありません",
+              "polite, “is not”: the standard one"
+            ],
+            [
+              "じゃないです",
+              "polite, a little more relaxed"
+            ],
+            [
+              "ではありません",
+              "formal: speeches and writing"
+            ]
+          ]
+        },
+        {
+          "k": "p",
+          "x": "All of them are polite. Learn じゃありません first. You will hear じゃないです a lot in daily life, and they mean the same thing."
+        },
+        {
+          "k": "h",
+          "x": "Putting it together"
+        },
+        {
+          "k": "ex",
+          "jp": "メイさんは {日本人|にほんじん}ですか。",
+          "en": "Is Mei Japanese?"
+        },
+        {
+          "k": "ex",
+          "jp": "いいえ、{日本人|にほんじん}じゃありません。{中国人|ちゅうごくじん}です。",
+          "en": "No, she is not Japanese. She is Chinese."
+        },
+        {
+          "k": "tip",
+          "x": "**そうです** means “that’s right” and **{違|ちが}います** means “that’s wrong”. **そうですか** is “I see” or “oh, really?”, what you say when you take in something new."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Say that Ken is not a teacher.",
+          "jp": "ケンさんは {先生|せんせい}＿＿＿＿。",
+          "opts": [
+            "じゃありません",
+            "です",
+            "ですか"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I am not a student.",
+          "w": [
+            "{私|わたし}",
+            "は",
+            "{学生|がくせい}",
+            "じゃありません"
+          ],
+          "x": [
+            "です"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which one means “Mei is not a doctor.”?",
+          "opts": [
+            "メイさんは {医者|いしゃ}じゃありません。",
+            "メイさんは {医者|いしゃ}です。",
+            "メイさんは {医者|いしゃ}ですか。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Choose the right answer. Ken is American.",
+          "jp": "ケンさんは {日本人|にほんじん}ですか。",
+          "opts": [
+            "いいえ、{日本人|にほんじん}じゃありません。",
+            "はい、{日本人|にほんじん}です。",
+            "はい、{日本人|にほんじん}じゃありません。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type “no” in Japanese.",
+          "a": [
+            "いいえ"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which one means “That’s wrong”?",
+          "opts": [
+            "{違|ちが}います",
+            "そうです",
+            "そうですか"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "No, I am not an international student.",
+          "w": [
+            "いいえ",
+            "{留学生|りゅうがくせい}",
+            "じゃありません"
+          ],
+          "x": [
+            "です",
+            "は"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each word with its meaning.",
+          "pairs": [
+            [
+              "です",
+              "am, is, are"
+            ],
+            [
+              "じゃありません",
+              "am not, is not"
+            ],
+            [
+              "はい",
+              "yes"
+            ],
+            [
+              "いいえ",
+              "no"
+            ],
+            [
+              "{違|ちが}います",
+              "that’s wrong"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "dialogue",
+      "title": "First day of class",
+      "sub": "Mei meets Ken",
+      "min": 6,
+      "setting": "It is the first morning of the Japanese class. Mei and Ken have just sat down next to each other.",
+      "lines": [
+        {
+          "who": "メイ",
+          "jp": "はじめまして。メイです。",
+          "en": "How do you do? I am Mei."
+        },
+        {
+          "who": "ケン",
+          "jp": "はじめまして。ケンです。どうぞよろしく。",
+          "en": "How do you do? I am Ken. Pleased to meet you."
+        },
+        {
+          "who": "メイ",
+          "jp": "こちらこそ。ケンさんは {留学生|りゅうがくせい}ですか。",
+          "en": "Likewise. Are you an international student, Ken?"
+        },
+        {
+          "who": "ケン",
+          "jp": "はい、そうです。アメリカ{人|じん}です。メイさんは {留学生|りゅうがくせい}ですか。",
+          "en": "Yes, I am. I am American. Are you an international student, Mei?"
+        },
+        {
+          "who": "メイ",
+          "jp": "いいえ、{留学生|りゅうがくせい}じゃありません。{中国人|ちゅうごくじん}です。{大学生|だいがくせい}です。",
+          "en": "No, I am not an international student. I am Chinese. I am a university student."
+        },
+        {
+          "who": "ケン",
+          "jp": "そうですか。{専攻|せんこう}は {何|なん}ですか。",
+          "en": "I see. What is your major?"
+        },
+        {
+          "who": "メイ",
+          "jp": "{日本語|にほんご}です。ケンさんは？",
+          "en": "Japanese. And you, Ken?"
+        },
+        {
+          "who": "ケン",
+          "jp": "{音楽|おんがく}です。",
+          "en": "Music."
+        },
+        {
+          "who": "先生",
+          "jp": "みなさん、おはようございます。",
+          "en": "Good morning, everyone."
+        },
+        {
+          "who": "メイ",
+          "jp": "おはようございます。",
+          "en": "Good morning."
+        }
+      ],
+      "notes": [
+        {
+          "jp": "みなさん",
+          "en": "everyone (polite)"
+        },
+        {
+          "jp": "ケンさんは？",
+          "en": "“And you, Ken?” You can ask back with just the name, は and a rising voice."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Is Ken an international student?",
+          "opts": [
+            "Yes, he is.",
+            "No, he is not."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Is Mei an international student?",
+          "opts": [
+            "Yes, she is.",
+            "No, she is not."
+          ],
+          "a": 1
+        },
+        {
+          "t": "mc",
+          "q": "What is Mei’s major?",
+          "opts": [
+            "Japanese",
+            "Music",
+            "History",
+            "Economics"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type Ken’s major in Japanese.",
+          "a": [
+            "おんがく",
+            "音楽"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does Mei say after Ken says どうぞよろしく?",
+          "jp": "こちらこそ。",
+          "opts": [
+            "Likewise.",
+            "Goodbye.",
+            "Thank you."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Who says good morning to the class?",
+          "opts": [
+            "The teacher",
+            "Ken",
+            "Mei"
+          ],
+          "a": 0,
+          "why": "先生 (the teacher) greets everyone with みなさん、おはようございます。"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "type": "grammar",
+      "title": "も and と",
+      "sub": "Say “also”, “and” and “both”",
+      "min": 8,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "**も** means “also” or “too”. It takes the place of **は**: say what is true of the first person, then repeat the pattern with も for the next one."
+        },
+        {
+          "k": "ex",
+          "jp": "{田中|たなか}さんは {先生|せんせい}です。{山田|やまだ}さんも {先生|せんせい}です。",
+          "en": "Ms Tanaka is a teacher. Mr Yamada is a teacher too.",
+          "gl": [
+            [
+              "{山田|やまだ}さん",
+              "Mr Yamada"
+            ],
+            [
+              "も",
+              "also"
+            ],
+            [
+              "{先生|せんせい}",
+              "teacher"
+            ],
+            [
+              "です",
+              "is"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}は {学生|がくせい}です。ケンさんも {学生|がくせい}です。",
+          "en": "I am a student. Ken is a student too."
+        },
+        {
+          "k": "warn",
+          "x": "も replaces は, it does not join it. Say ケンさんも, never ケンさんはも."
+        },
+        {
+          "k": "p",
+          "x": "も also works with “is not”, and then it means “not … either”."
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんも {日本人|にほんじん}じゃありません。",
+          "en": "Ken is not Japanese either."
+        },
+        {
+          "k": "h",
+          "x": "と: and"
+        },
+        {
+          "k": "p",
+          "x": "**と** joins two nouns: A と B is “A and B”. It only works between nouns."
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんと メイさんは {大学生|だいがくせい}です。",
+          "en": "Ken and Mei are university students."
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}と {友達|ともだち}は {学生|がくせい}です。",
+          "en": "My friend and I are students."
+        },
+        {
+          "k": "h",
+          "x": "Both: AもBも"
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんも メイさんも {大学生|だいがくせい}です。",
+          "en": "Both Ken and Mei are university students."
+        },
+        {
+          "k": "tip",
+          "x": "In と lists the English order is often the other way round: {私|わたし}と{友達|ともだち} puts yourself first, and that is perfectly polite in Japanese."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Ken is a student. Mei is a student too.",
+          "jp": "メイさん＿ {学生|がくせい}です。",
+          "opts": [
+            "も",
+            "は",
+            "と"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Ken is a student too.",
+          "w": [
+            "ケンさん",
+            "も",
+            "{学生|がくせい}",
+            "です"
+          ],
+          "x": [
+            "は"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which one means “Ken and Mei are students”?",
+          "opts": [
+            "ケンさんと メイさんは {学生|がくせい}です。",
+            "ケンさんは メイさんも {学生|がくせい}です。",
+            "ケンさんも メイさんは {学生|がくせい}です。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "ケンさんも {日本人|にほんじん}じゃありません。",
+          "opts": [
+            "Ken is not Japanese either.",
+            "Ken is Japanese too.",
+            "Ken is not Japanese."
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Both Ken and Mei are university students.",
+          "w": [
+            "ケンさん",
+            "も",
+            "メイさん",
+            "も",
+            "{大学生|だいがくせい}",
+            "です"
+          ],
+          "x": [
+            "と"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the particle that means “also”.",
+          "a": [
+            "も"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which particle means “and” between two nouns?",
+          "opts": [
+            "と",
+            "も",
+            "か"
+          ],
+          "a": 0
+        },
+        {
+          "t": "match",
+          "q": "Match each particle with its job.",
+          "pairs": [
+            [
+              "も",
+              "also"
+            ],
+            [
+              "と",
+              "and (between nouns)"
+            ],
+            [
+              "は",
+              "marks the topic"
+            ],
+            [
+              "か",
+              "makes a question"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "type": "grammar",
+      "title": "A の B",
+      "sub": "Link two nouns: my friend, a Japanese teacher",
+      "min": 8,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "**の** links two nouns. A の B means “B of A” or “A’s B”. The noun you are really talking about comes **last**."
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}の {友達|ともだち}",
+          "en": "my friend",
+          "gl": [
+            [
+              "{私|わたし}",
+              "I"
+            ],
+            [
+              "の",
+              "’s"
+            ],
+            [
+              "{友達|ともだち}",
+              "friend"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{日本語|にほんご}の {先生|せんせい}",
+          "en": "a Japanese teacher (a teacher of Japanese)"
+        },
+        {
+          "k": "ex",
+          "jp": "{大学|だいがく}の {学生|がくせい}",
+          "en": "a university student (a student of the university)"
+        },
+        {
+          "k": "ex",
+          "jp": "{田中|たなか}さんの {専攻|せんこう}は {音楽|おんがく}です。",
+          "en": "Ms Tanaka’s major is music."
+        },
+        {
+          "k": "ex",
+          "jp": "メイさんは {私|わたし}の {友達|ともだち}です。",
+          "en": "Mei is my friend."
+        },
+        {
+          "k": "tip",
+          "x": "A の B reads backwards compared with English. Start at the end: 友達 (friend), whose? 私の (mine). The last noun is always the main one."
+        },
+        {
+          "k": "h",
+          "x": "Chains"
+        },
+        {
+          "k": "p",
+          "x": "You can chain them, and you keep reading from the end."
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}の {友達|ともだち}の {名前|なまえ}",
+          "en": "my friend’s name"
+        },
+        {
+          "k": "ex",
+          "jp": "{今日|きょう}は {日本語|にほんご}の クラスの パーティーです。",
+          "en": "Today is the party for the Japanese class.",
+          "note": "クラス is “class”, and {今日|きょう} is “today”. You will see both in the story."
+        },
+        {
+          "k": "warn",
+          "x": "の only sits between two nouns. Do not put it before です or か."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Which particle completes “my friend”?",
+          "jp": "{私|わたし}＿ {友達|ともだち}",
+          "opts": [
+            "の",
+            "は",
+            "と"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "my friend",
+          "w": [
+            "{私|わたし}",
+            "の",
+            "{友達|ともだち}"
+          ],
+          "x": [
+            "は"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Mei is my friend.",
+          "w": [
+            "メイさん",
+            "は",
+            "{私|わたし}",
+            "の",
+            "{友達|ともだち}",
+            "です"
+          ],
+          "x": [
+            "も"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this mean?",
+          "jp": "{日本語|にほんご}の {先生|せんせい}",
+          "opts": [
+            "a Japanese teacher",
+            "a teacher’s Japanese",
+            "Japanese and a teacher"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which one means “Ken’s major”?",
+          "opts": [
+            "ケンさんの {専攻|せんこう}",
+            "{専攻|せんこう}の ケンさん",
+            "ケンさんは {専攻|せんこう}"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Ms Tanaka’s major is music.",
+          "w": [
+            "{田中|たなか}さん",
+            "の",
+            "{専攻|せんこう}",
+            "は",
+            "{音楽|おんがく}",
+            "です"
+          ],
+          "x": [
+            "と"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the particle that links two nouns (“’s”).",
+          "a": [
+            "の"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match the phrases with their meanings.",
+          "pairs": [
+            [
+              "{私|わたし}の {友達|ともだち}",
+              "my friend"
+            ],
+            [
+              "{日本語|にほんご}の {先生|せんせい}",
+              "a Japanese teacher"
+            ],
+            [
+              "{大学|だいがく}の {学生|がくせい}",
+              "a university student"
+            ],
+            [
+              "{友達|ともだち}の {名前|なまえ}",
+              "a friend’s name"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "type": "vocab",
+      "title": "Numbers",
+      "sub": "Count from 0 to 100",
+      "min": 8,
+      "intro": "Japanese numbers are easy to build. After ten you just say the pieces in order: 15 is ten and five, {十五|じゅうご}. 42 is four tens and two, {四十二|よんじゅうに}. 99 is nine tens and nine, {九十九|きゅうじゅうきゅう}.",
+      "items": [
+        {
+          "g": "0 to 10",
+          "jp": "ゼロ",
+          "en": "0",
+          "alt": [
+            "れい"
+          ],
+          "note": "Also れい."
+        },
+        {
+          "jp": "{一|いち}",
+          "en": "1"
+        },
+        {
+          "jp": "{二|に}",
+          "en": "2"
+        },
+        {
+          "jp": "{三|さん}",
+          "en": "3"
+        },
+        {
+          "jp": "{四|よん}",
+          "en": "4",
+          "alt": [
+            "し"
+          ],
+          "note": "Also し. Use よん unless a word needs し."
+        },
+        {
+          "jp": "{五|ご}",
+          "en": "5"
+        },
+        {
+          "jp": "{六|ろく}",
+          "en": "6"
+        },
+        {
+          "jp": "{七|なな}",
+          "en": "7",
+          "alt": [
+            "しち"
+          ],
+          "note": "Also しち."
+        },
+        {
+          "jp": "{八|はち}",
+          "en": "8"
+        },
+        {
+          "jp": "{九|きゅう}",
+          "en": "9",
+          "alt": [
+            "く"
+          ],
+          "note": "Also く."
+        },
+        {
+          "jp": "{十|じゅう}",
+          "en": "10"
+        },
+        {
+          "g": "Tens and a hundred",
+          "jp": "{二十|にじゅう}",
+          "en": "20"
+        },
+        {
+          "jp": "{三十|さんじゅう}",
+          "en": "30"
+        },
+        {
+          "jp": "{四十|よんじゅう}",
+          "en": "40"
+        },
+        {
+          "jp": "{五十|ごじゅう}",
+          "en": "50"
+        },
+        {
+          "jp": "{六十|ろくじゅう}",
+          "en": "60"
+        },
+        {
+          "jp": "{七十|ななじゅう}",
+          "en": "70"
+        },
+        {
+          "jp": "{八十|はちじゅう}",
+          "en": "80"
+        },
+        {
+          "jp": "{九十|きゅうじゅう}",
+          "en": "90"
+        },
+        {
+          "jp": "{百|ひゃく}",
+          "en": "100"
+        },
+        {
+          "g": "Put them together",
+          "jp": "{十五|じゅうご}",
+          "en": "15"
+        },
+        {
+          "jp": "{四十二|よんじゅうに}",
+          "en": "42"
+        },
+        {
+          "jp": "{九十九|きゅうじゅうきゅう}",
+          "en": "99"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "type": "grammar",
+      "title": "Time and age",
+      "sub": "Say what time it is and how old someone is",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "Add a counting word to a number and you can say the time and an age. The first one is **{時|じ}**, “o’clock”."
+        },
+        {
+          "k": "table",
+          "head": [
+            "1時",
+            "2時",
+            "3時",
+            "4時",
+            "5時",
+            "6時"
+          ],
+          "rows": [
+            [
+              "いちじ",
+              "にじ",
+              "さんじ",
+              "よじ",
+              "ごじ",
+              "ろくじ"
+            ]
+          ]
+        },
+        {
+          "k": "table",
+          "head": [
+            "7時",
+            "8時",
+            "9時",
+            "10時",
+            "11時",
+            "12時"
+          ],
+          "rows": [
+            [
+              "しちじ",
+              "はちじ",
+              "くじ",
+              "じゅうじ",
+              "じゅういちじ",
+              "じゅうにじ"
+            ]
+          ]
+        },
+        {
+          "k": "warn",
+          "x": "Three are special: 4時 is **よじ** (not よんじ), 7時 is **しちじ** and 9時 is **くじ**."
+        },
+        {
+          "k": "h",
+          "x": "Minutes and half past"
+        },
+        {
+          "k": "p",
+          "x": "Minutes are **{分|ふん}**, which turns into **ぷん** after some numbers. 1 to 10 minutes:"
+        },
+        {
+          "k": "table",
+          "head": [
+            "1分",
+            "2分",
+            "3分",
+            "4分",
+            "5分"
+          ],
+          "rows": [
+            [
+              "いっぷん",
+              "にふん",
+              "さんぷん",
+              "よんぷん",
+              "ごふん"
+            ]
+          ]
+        },
+        {
+          "k": "table",
+          "head": [
+            "6分",
+            "7分",
+            "8分",
+            "9分",
+            "10分"
+          ],
+          "rows": [
+            [
+              "ろっぷん",
+              "ななふん",
+              "はっぷん",
+              "きゅうふん",
+              "じゅっぷん"
+            ]
+          ]
+        },
+        {
+          "k": "p",
+          "x": "Above ten, say the tens and then the last digit with its own ending: {十五分|じゅうごふん} (15), {二十五分|にじゅうごふん} (25). For half past, just say **{半|はん}**: {三時半|さんじはん} is 3:30."
+        },
+        {
+          "k": "h",
+          "x": "What time is it?"
+        },
+        {
+          "k": "ex",
+          "jp": "{今|いま} {何時|なんじ}ですか。",
+          "en": "What time is it now?",
+          "gl": [
+            [
+              "{今|いま}",
+              "now"
+            ],
+            [
+              "{何時|なんじ}",
+              "what time"
+            ],
+            [
+              "ですか",
+              "is it?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{三時|さんじ}です。",
+          "en": "It is three o’clock."
+        },
+        {
+          "k": "ex",
+          "jp": "{二時|にじ} {十分|じゅっぷん}です。",
+          "en": "It is ten past two."
+        },
+        {
+          "k": "p",
+          "x": "For a.m. and p.m., put **{午前|ごぜん}** (a.m.) or **{午後|ごご}** (p.m.) in front of the time."
+        },
+        {
+          "k": "ex",
+          "jp": "{午後|ごご} {七時|しちじ}{半|はん}です。",
+          "en": "It is 7:30 p.m."
+        },
+        {
+          "k": "ex",
+          "jp": "{午前|ごぜん} {九時|くじ} {十五分|じゅうごふん}です。",
+          "en": "It is 9:15 a.m."
+        },
+        {
+          "k": "h",
+          "x": "Age"
+        },
+        {
+          "k": "p",
+          "x": "Ages use **{歳|さい}**. Ask with **{何歳|なんさい}ですか**. A few are irregular, and 20 has a word of its own: **はたち**."
+        },
+        {
+          "k": "table",
+          "head": [
+            "1歳",
+            "2歳",
+            "3歳",
+            "4歳",
+            "5歳"
+          ],
+          "rows": [
+            [
+              "いっさい",
+              "にさい",
+              "さんさい",
+              "よんさい",
+              "ごさい"
+            ]
+          ]
+        },
+        {
+          "k": "table",
+          "head": [
+            "6歳",
+            "7歳",
+            "8歳",
+            "9歳",
+            "10歳",
+            "20歳"
+          ],
+          "rows": [
+            [
+              "ろくさい",
+              "ななさい",
+              "はっさい",
+              "きゅうさい",
+              "じゅっさい",
+              "はたち"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "メイさんは {何歳|なんさい}ですか。",
+          "en": "How old is Mei?"
+        },
+        {
+          "k": "ex",
+          "jp": "{二十歳|はたち}です。",
+          "en": "She is twenty."
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんは {十九歳|じゅうきゅうさい}です。",
+          "en": "Ken is nineteen.",
+          "note": "19 is just ten and nine: じゅう + きゅうさい."
+        },
+        {
+          "k": "tip",
+          "x": "Asking someone’s age is normal between students. With older people, be careful: it can feel direct."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type 4:00 in Japanese. (4時)",
+          "a": [
+            "よじ"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type 9:00 in Japanese. (9時)",
+          "a": [
+            "くじ"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type 7:00 in Japanese. (7時)",
+          "a": [
+            "しちじ",
+            "ななじ"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type “6 minutes” in Japanese. (6分)",
+          "a": [
+            "ろっぷん"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What time is this?",
+          "jp": "{午後|ごご} {三時|さんじ}{半|はん}です。",
+          "opts": [
+            "3:30 p.m.",
+            "3:30 a.m.",
+            "5:30 p.m.",
+            "3:00 p.m."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which word is the special one for “20 years old”?",
+          "opts": [
+            "はたち",
+            "にじゅっさい",
+            "にじゅうさい"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "What time is it now?",
+          "w": [
+            "{今|いま}",
+            "{何時|なんじ}",
+            "です",
+            "か"
+          ],
+          "x": [
+            "は"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "It is 3:30.",
+          "w": [
+            "{三時|さんじ}",
+            "{半|はん}",
+            "です"
+          ],
+          "x": [
+            "か"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type “how old?” in Japanese. (何歳)",
+          "a": [
+            "なんさい",
+            "何歳"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Choose the right answer.",
+          "jp": "{今|いま} {何時|なんじ}ですか。(It is 5:30.)",
+          "opts": [
+            "{五時半|ごじはん}です。",
+            "{五分|ごふん}です。",
+            "{五歳|ごさい}です。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "match",
+          "q": "Match the times with the words.",
+          "pairs": [
+            [
+              "{二時|にじ}",
+              "2:00"
+            ],
+            [
+              "{四時|よじ}",
+              "4:00"
+            ],
+            [
+              "{九時|くじ}",
+              "9:00"
+            ],
+            [
+              "{十二時|じゅうにじ}",
+              "12:00"
+            ],
+            [
+              "{三時半|さんじはん}",
+              "3:30"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "type": "dialogue",
+      "title": "What time is the class?",
+      "sub": "Ken asks the time, and an age",
+      "min": 6,
+      "setting": "Ken and Mei are waiting outside the classroom. Ken does not have his phone.",
+      "lines": [
+        {
+          "who": "ケン",
+          "jp": "すみません、{今|いま} {何時|なんじ}ですか。",
+          "en": "Excuse me, what time is it now?"
+        },
+        {
+          "who": "メイ",
+          "jp": "{二時|にじ} {十分|じゅっぷん}です。",
+          "en": "It is ten past two."
+        },
+        {
+          "who": "ケン",
+          "jp": "ありがとうございます。{日本語|にほんご}の クラスは {何時|なんじ}ですか。",
+          "en": "Thank you. What time is the Japanese class?"
+        },
+        {
+          "who": "メイ",
+          "jp": "{三時|さんじ}です。{私|わたし}も {三時|さんじ}の クラスです。",
+          "en": "It is three o’clock. I am in the three o’clock class too."
+        },
+        {
+          "who": "ケン",
+          "jp": "そうですか。メイさんは {何歳|なんさい}ですか。",
+          "en": "I see. How old are you, Mei?"
+        },
+        {
+          "who": "メイ",
+          "jp": "{二十歳|はたち}です。ケンさんは？",
+          "en": "I am twenty. And you, Ken?"
+        },
+        {
+          "who": "ケン",
+          "jp": "{十九歳|じゅうきゅうさい}です。",
+          "en": "I am nineteen."
+        },
+        {
+          "who": "メイ",
+          "jp": "そうですか。{私|わたし}の {友達|ともだち}も {十九歳|じゅうきゅうさい}です。",
+          "en": "I see. My friend is nineteen too."
+        },
+        {
+          "who": "ケン",
+          "jp": "{先生|せんせい}は {田中|たなか}さんですか。",
+          "en": "Is the teacher Ms Tanaka?"
+        },
+        {
+          "who": "メイ",
+          "jp": "はい、そうです。",
+          "en": "Yes, that’s right."
+        },
+        {
+          "who": "ケン",
+          "jp": "ありがとうございます。",
+          "en": "Thank you."
+        },
+        {
+          "who": "メイ",
+          "jp": "どういたしまして。",
+          "en": "You’re welcome."
+        }
+      ],
+      "notes": [
+        {
+          "jp": "クラス",
+          "en": "class"
+        },
+        {
+          "jp": "{私|わたし}の {友達|ともだち}も",
+          "en": "“my friend too”. も goes after the whole noun phrase."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "What time is it when Ken asks?",
+          "opts": [
+            "2:10",
+            "3:00",
+            "2:30",
+            "10:02"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What time is the Japanese class?",
+          "opts": [
+            "3:00",
+            "2:10",
+            "3:10",
+            "9:00"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type Mei’s age in Japanese.",
+          "a": [
+            "はたち",
+            "二十歳"
+          ],
+          "why": "20 years old is はたち."
+        },
+        {
+          "t": "mc",
+          "q": "How old is Ken?",
+          "opts": [
+            "19",
+            "20",
+            "9",
+            "29"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Who is the teacher?",
+          "opts": [
+            "Ms Tanaka",
+            "Mei",
+            "Ken",
+            "Mr Yamada"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "How old is Mei?",
+          "w": [
+            "メイさん",
+            "は",
+            "{何歳|なんさい}",
+            "です",
+            "か"
+          ],
+          "x": [
+            "の"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "reading",
+      "title": "The class party",
+      "sub": "Your first long story, with a guessing game",
+      "min": 10,
+      "setting": "Mei tells us about everyone in her Japanese class on the day of the class party. Tap a sentence to see what it means. Try to solve the cards before you read the answers!",
+      "extra": [
+        {
+          "jp": "{今日|きょう}",
+          "en": "today"
+        },
+        {
+          "jp": "パーティー",
+          "en": "party"
+        },
+        {
+          "jp": "クラス",
+          "en": "class"
+        },
+        {
+          "jp": "みんな",
+          "en": "everyone, all"
+        },
+        {
+          "jp": "ゲーム",
+          "en": "game"
+        },
+        {
+          "jp": "カード",
+          "en": "card"
+        },
+        {
+          "jp": "{答|こた}え",
+          "en": "answer"
+        },
+        {
+          "jp": "だれでしょう",
+          "en": "I wonder who it is?"
+        },
+        {
+          "jp": "いい",
+          "en": "good, nice (before a noun)"
+        },
+        {
+          "jp": "{人|ひと}",
+          "en": "person"
+        },
+        {
+          "jp": "「 」",
+          "en": "quotation marks around what someone says"
+        }
+      ],
+      "paras": [
+        {
+          "h": "Today",
+          "s": [
+            {
+              "jp": "わたしは メイです。",
+              "en": "I am Mei."
+            },
+            {
+              "jp": "{中国人|ちゅうごくじん}です。",
+              "en": "I am Chinese."
+            },
+            {
+              "jp": "{大学生|だいがくせい}です。",
+              "en": "I am a university student."
+            },
+            {
+              "jp": "{専攻|せんこう}は {日本語|にほんご}です。",
+              "en": "My major is Japanese."
+            },
+            {
+              "jp": "{今日|きょう}は {日本語|にほんご}の クラスの パーティーです。",
+              "en": "Today is the party for the Japanese class."
+            },
+            {
+              "jp": "パーティーは {午後|ごご} {六時|ろくじ}{半|はん}です。",
+              "en": "The party is at 6:30 p.m."
+            },
+            {
+              "jp": "{今|いま}は {午後|ごご} {六時|ろくじ}です。",
+              "en": "It is 6:00 p.m. now."
+            },
+            {
+              "jp": "みんなは {友達|ともだち}です。",
+              "en": "Everyone is a friend."
+            }
+          ]
+        },
+        {
+          "h": "The teachers",
+          "s": [
+            {
+              "jp": "{先生|せんせい}は {田中|たなか}{先生|せんせい}です。",
+              "en": "The teacher is Tanaka-sensei."
+            },
+            {
+              "jp": "{田中|たなか}{先生|せんせい}は {日本人|にほんじん}です。",
+              "en": "Tanaka-sensei is Japanese."
+            },
+            {
+              "jp": "{四十五歳|よんじゅうごさい}です。",
+              "en": "She is 45."
+            },
+            {
+              "jp": "{山田|やまだ}{先生|せんせい}も {日本人|にほんじん}です。",
+              "en": "Yamada-sensei is Japanese too."
+            },
+            {
+              "jp": "{山田|やまだ}{先生|せんせい}は {田中|たなか}{先生|せんせい}の {友達|ともだち}です。",
+              "en": "Yamada-sensei is Tanaka-sensei’s friend."
+            },
+            {
+              "jp": "{山田|やまだ}{先生|せんせい}は {四十五歳|よんじゅうごさい}じゃありません。",
+              "en": "Yamada-sensei is not 45."
+            },
+            {
+              "jp": "{四十六歳|よんじゅうろくさい}です。",
+              "en": "He is 46."
+            }
+          ]
+        },
+        {
+          "h": "The students",
+          "s": [
+            {
+              "jp": "ケンさんは アメリカ{人|じん}です。",
+              "en": "Ken is American."
+            },
+            {
+              "jp": "{十九歳|じゅうきゅうさい}です。",
+              "en": "He is 19."
+            },
+            {
+              "jp": "{専攻|せんこう}は {音楽|おんがく}です。",
+              "en": "His major is music."
+            },
+            {
+              "jp": "ジョンさんも アメリカ{人|じん}です。",
+              "en": "John is American too."
+            },
+            {
+              "jp": "ジョンさんは {二十歳|はたち}です。",
+              "en": "John is 20."
+            },
+            {
+              "jp": "ジョンさんの {専攻|せんこう}は {経済|けいざい}です。",
+              "en": "John’s major is economics."
+            },
+            {
+              "jp": "ケンさんと ジョンさんは {友達|ともだち}です。",
+              "en": "Ken and John are friends."
+            },
+            {
+              "jp": "リサさんは イギリス{人|じん}です。",
+              "en": "Lisa is British."
+            },
+            {
+              "jp": "{留学生|りゅうがくせい}です。",
+              "en": "She is an international student."
+            },
+            {
+              "jp": "{二十一歳|にじゅういっさい}です。",
+              "en": "She is 21."
+            },
+            {
+              "jp": "リサさんの {専攻|せんこう}は {歴史|れきし}です。",
+              "en": "Lisa’s major is history."
+            },
+            {
+              "jp": "ミンさんは {韓国人|かんこくじん}です。",
+              "en": "Min is Korean."
+            },
+            {
+              "jp": "ミンさんは {大学生|だいがくせい}じゃありません。",
+              "en": "Min is not a university student."
+            },
+            {
+              "jp": "{高校生|こうこうせい}です。",
+              "en": "Min is a high-school student."
+            },
+            {
+              "jp": "{十七歳|じゅうななさい}です。",
+              "en": "Min is 17."
+            },
+            {
+              "jp": "アンナさんは ドイツ{人|じん}です。",
+              "en": "Anna is German."
+            },
+            {
+              "jp": "アンナさんは {学生|がくせい}じゃありません。",
+              "en": "Anna is not a student."
+            },
+            {
+              "jp": "{会社員|かいしゃいん}です。",
+              "en": "She is an office worker."
+            },
+            {
+              "jp": "{三十歳|さんじゅっさい}です。",
+              "en": "She is 30."
+            }
+          ]
+        },
+        {
+          "h": "The game",
+          "s": [
+            {
+              "jp": "パーティーの ゲームは 「わたしは だれでしょう」です。",
+              "en": "The party game is “Who am I?”"
+            }
+          ]
+        },
+        {
+          "h": "Card 1",
+          "s": [
+            {
+              "jp": "カード1。",
+              "en": "Card 1."
+            },
+            {
+              "jp": "「わたしは {日本人|にほんじん}じゃありません。アメリカ{人|じん}です。{十九歳|じゅうきゅうさい}です。{専攻|せんこう}は {音楽|おんがく}です。わたしは だれでしょう。」",
+              "en": "“I am not Japanese. I am American. I am 19. My major is music. Who am I?”"
+            }
+          ]
+        },
+        {
+          "h": "Card 2",
+          "s": [
+            {
+              "jp": "カード2。",
+              "en": "Card 2."
+            },
+            {
+              "jp": "「わたしは アメリカ{人|じん}じゃありません。イギリス{人|じん}です。{留学生|りゅうがくせい}です。わたしは だれでしょう。」",
+              "en": "“I am not American. I am British. I am an international student. Who am I?”"
+            }
+          ]
+        },
+        {
+          "h": "Card 3",
+          "s": [
+            {
+              "jp": "カード3。",
+              "en": "Card 3."
+            },
+            {
+              "jp": "「わたしは {大学生|だいがくせい}じゃありません。{高校生|こうこうせい}です。{韓国人|かんこくじん}です。わたしは だれでしょう。」",
+              "en": "“I am not a university student. I am a high-school student. I am Korean. Who am I?”"
+            }
+          ]
+        },
+        {
+          "h": "Card 4",
+          "s": [
+            {
+              "jp": "カード4。",
+              "en": "Card 4."
+            },
+            {
+              "jp": "「わたしは {学生|がくせい}じゃありません。{先生|せんせい}です。{四十五歳|よんじゅうごさい}じゃありません。{四十六歳|よんじゅうろくさい}です。わたしは だれでしょう。」",
+              "en": "“I am not a student. I am a teacher. I am not 45. I am 46. Who am I?”"
+            }
+          ]
+        },
+        {
+          "h": "Card 5",
+          "s": [
+            {
+              "jp": "カード5。",
+              "en": "Card 5."
+            },
+            {
+              "jp": "「わたしは {学生|がくせい}じゃありません。{会社員|かいしゃいん}です。ドイツ{人|じん}です。わたしは だれでしょう。」",
+              "en": "“I am not a student. I am an office worker. I am German. Who am I?”"
+            }
+          ]
+        },
+        {
+          "h": "The answers",
+          "s": [
+            {
+              "jp": "{答|こた}えは…",
+              "en": "The answers are…"
+            },
+            {
+              "jp": "カード1は ケンさんです。",
+              "en": "Card 1 is Ken."
+            },
+            {
+              "jp": "カード2は リサさんです。",
+              "en": "Card 2 is Lisa."
+            },
+            {
+              "jp": "カード3は ミンさんです。",
+              "en": "Card 3 is Min."
+            },
+            {
+              "jp": "カード4は {山田|やまだ}{先生|せんせい}です。",
+              "en": "Card 4 is Yamada-sensei."
+            },
+            {
+              "jp": "カード5は アンナさんです。",
+              "en": "Card 5 is Anna."
+            },
+            {
+              "jp": "みんな わたしの {友達|ともだち}です。",
+              "en": "They are all my friends."
+            },
+            {
+              "jp": "いい クラスです。",
+              "en": "It is a good class."
+            },
+            {
+              "jp": "ありがとうございます、みなさん。",
+              "en": "Thank you, everyone."
+            },
+            {
+              "jp": "{先生|せんせい}、さようなら。みんな、さようなら。",
+              "en": "Goodbye, teacher. Goodbye, everyone."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "What time is the party?",
+          "opts": [
+            "6:30 p.m.",
+            "6:00 p.m.",
+            "9:00 p.m.",
+            "6:30 a.m."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Who is Tanaka-sensei’s friend?",
+          "opts": [
+            "Yamada-sensei",
+            "Min",
+            "Anna",
+            "John"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "How old is Yamada-sensei?",
+          "opts": [
+            "46",
+            "45",
+            "19",
+            "30"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Who is a high-school student?",
+          "opts": [
+            "Min",
+            "Lisa",
+            "Ken",
+            "Anna"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What is John’s major?",
+          "opts": [
+            "Economics",
+            "Music",
+            "History",
+            "Japanese"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Ken’s major is music. Type it in Japanese.",
+          "a": [
+            "おんがく",
+            "音楽"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Who is on card 2?",
+          "opts": [
+            "Lisa",
+            "Ken",
+            "Min",
+            "Anna"
+          ],
+          "a": 0,
+          "why": "British, an international student: that is Lisa."
+        },
+        {
+          "t": "mc",
+          "q": "Who is the office worker?",
+          "opts": [
+            "Anna",
+            "Lisa",
+            "Mei",
+            "Min"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which two people are friends?",
+          "opts": [
+            "Ken and John",
+            "Ken and Min",
+            "Lisa and Anna",
+            "Mei and Yamada-sensei"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Is Anna a student?",
+          "opts": [
+            "No, she is not.",
+            "Yes, she is."
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "type": "practice",
+      "title": "Mixed practice",
+      "sub": "Everything from this chapter, mixed up",
+      "min": 8,
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Choose the right particle.",
+          "jp": "ケンさん＿ アメリカ{人|じん}です。",
+          "opts": [
+            "は",
+            "の",
+            "か"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Make it a question.",
+          "jp": "メイさんは {学生|がくせい}です＿",
+          "opts": [
+            "か",
+            "は",
+            "も"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Is Ken a student?",
+          "w": [
+            "ケンさん",
+            "は",
+            "{学生|がくせい}",
+            "です",
+            "か"
+          ],
+          "x": [
+            "の"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which one means “Ms Tanaka is not a student”?",
+          "opts": [
+            "{田中|たなか}さんは {学生|がくせい}じゃありません。",
+            "{田中|たなか}さんは {学生|がくせい}です。",
+            "{田中|たなか}さんも {学生|がくせい}です。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the particle that means “also”.",
+          "a": [
+            "も"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Mei is Ken’s friend.",
+          "w": [
+            "メイさん",
+            "は",
+            "ケンさん",
+            "の",
+            "{友達|ともだち}",
+            "です"
+          ],
+          "x": [
+            "も"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this mean?",
+          "jp": "{山田|やまだ}さんも {先生|せんせい}です。",
+          "opts": [
+            "Mr Yamada is a teacher too.",
+            "Mr Yamada is not a teacher.",
+            "Is Mr Yamada a teacher?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type 3:00 in Japanese. (3時)",
+          "a": [
+            "さんじ"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type “how old?” in Japanese. (何歳)",
+          "a": [
+            "なんさい",
+            "何歳"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Choose the right answer.",
+          "jp": "{今|いま} {何時|なんじ}ですか。(It is 5:30.)",
+          "opts": [
+            "{五時半|ごじはん}です。",
+            "{五分|ごふん}です。",
+            "{五歳|ごさい}です。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "match",
+          "q": "Match each number with its word.",
+          "pairs": [
+            [
+              "{十五|じゅうご}",
+              "15"
+            ],
+            [
+              "{三十|さんじゅう}",
+              "30"
+            ],
+            [
+              "{四十二|よんじゅうに}",
+              "42"
+            ],
+            [
+              "{九十九|きゅうじゅうきゅう}",
+              "99"
+            ],
+            [
+              "{百|ひゃく}",
+              "100"
+            ]
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "What is your name?",
+          "w": [
+            "お{名前|なまえ}",
+            "は",
+            "{何|なん}",
+            "です",
+            "か"
+          ],
+          "x": [
+            "だれ"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "How do you reply to this?",
+          "jp": "はじめまして。",
+          "opts": [
+            "はじめまして。どうぞよろしく。",
+            "さようなら。",
+            "どういたしまして。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which greeting do you use in the evening?",
+          "opts": [
+            "こんばんは",
+            "おはようございます",
+            "こんにちは"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "It is 2:10.",
+          "w": [
+            "{二時|にじ}",
+            "{十分|じゅっぷん}",
+            "です"
+          ],
+          "x": [
+            "か"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "type": "test",
+      "title": "Chapter test",
+      "sub": "20 questions from the whole chapter",
+      "min": 10,
+      "count": 20,
+      "pass": 80
+    }
+  ]
+}

@@ -1184,13 +1184,192 @@ a,.linkbtn{color:var(--link)}
   .linkbtn{display:inline-block;padding:9px 6px;margin:-9px -6px}
 }
 /* ==/FEAT:qa21css== */
+/* ==FEAT:learn== the Learn Japanese part of the site */
+.sites{order:1;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+.sites a{padding:4px 12px;border-radius:7px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13px;line-height:1.25;white-space:nowrap;touch-action:manipulation}
+.sites a:hover{background:var(--card)}
+.sites a[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.sites .sh{display:none}
+body.lj .tabs.kp,body.lj .chips{display:none}
+body:not(.lj) .tabs.lj{display:none}
+.tabs.lj{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs.lj::-webkit-scrollbar{display:none}
+.tabs.lj a{flex:0 0 auto}
+@media(max-width:720px){
+  .top{gap:4px 10px}
+  .sites{margin-left:auto}
+  .sites .lg{display:none}.sites .sh{display:inline}
+  .tabs.lj a{padding:7px 12px;font-size:13px;overflow:visible}
+}
+body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
+.ljcrumb{font-size:13px;color:var(--ink2);margin:16px 2px 0}
+.ljcrumb a{color:var(--ink2)}
+.ljbar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:12px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ljbgs{display:contents}
+.ljbtog{display:none;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:2px 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:30px}
+.ljbtog small{color:var(--ink2);font-size:12px;display:block;margin-top:1px}
+.ljbtog::after{content:'▾';color:var(--ink2);flex:0 0 auto}
+.ljbar.open .ljbtog::after{content:'▴'}
+@media(max-width:720px){
+  .ljbtog{display:flex}
+  .ljbar:not(.open) .ljbgs{display:none}
+  .ljbar.open .ljbgs{display:flex;flex-wrap:wrap;gap:8px 20px;width:100%}
+}
+.ljbg{display:flex;align-items:center;gap:8px}
+.ljbl{font-size:12.5px;color:var(--ink2);font-weight:500}
+.ljbar .seg button{padding:5px 10px;font-size:13px}
+.ljload{margin-top:14px}
+.ljhero{margin-top:14px;display:grid;gap:14px}
+.ljhero h3{font-size:19px}
+.ljhow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ljhow>div{background:var(--card2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ljhow b{font-size:14px}
+.ljhow small{color:var(--ink2);font-size:13px;line-height:1.4}
+.ljchs{display:grid;gap:12px;margin-top:12px}
+.ljch{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:16px}
+.ljch .ljchgo{align-self:center}
+.ljchn{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;font-weight:700;color:#fff;background:linear-gradient(135deg,#27b3ff,#7a4bf0);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.ljchb{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ljchb h3{font-size:18px}
+.ljchjp{font-size:15px;color:var(--ink2)}
+.ljprg{display:flex;align-items:center;gap:10px;margin-top:2px}
+.ljprg small{white-space:nowrap;color:var(--ink2)}
+.ljmeter{flex:1;min-width:60px;height:8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.ljmeter i{display:block;height:100%;background:var(--s2);border-radius:99px;transition:width .25s}
+@media(max-width:560px){.ljch{grid-template-columns:auto 1fr}.ljch .ljchgo{grid-column:1/-1}.ljch .ljchgo .btn{width:100%;text-align:center}}
+.ljintro{margin-top:12px;display:grid;gap:10px}
+.ljcan{margin:0;padding-left:20px;display:grid;gap:3px}
+.ljsteps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.ljstep{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.ljstep:hover{background:var(--card2)}
+.ljstep.next{border-color:var(--s1);box-shadow:0 0 0 1px var(--s1) inset}
+.ljn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--card2);color:var(--ink2);border:1px solid var(--line)}
+.ljstep.done .ljn{background:var(--good);color:var(--ongood);border-color:var(--good)}
+.ljstep.next .ljn{background:var(--s1);color:#fff;border-color:var(--s1)}
+.ljt{display:flex;flex-direction:column;min-width:0}
+.ljt small{color:var(--ink2);font-size:13px}
+.ljmeta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:12px}
+.ljst{color:#e0a21a;letter-spacing:1px;font-size:14px;white-space:nowrap}
+.ljst .off{color:var(--lock)}
+.ljtag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);white-space:nowrap}
+.ljtag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc,var(--ink3))}
+.ljtag.t-vocab{--tc:var(--voc)}.ljtag.t-grammar{--tc:var(--s1)}.ljtag.t-dialogue{--tc:var(--s2)}
+.ljtag.t-reading{--tc:var(--s3)}.ljtag.t-practice{--tc:var(--kan)}.ljtag.t-test{--tc:var(--ink)}
+@media(max-width:560px){.ljstep{grid-template-columns:auto 1fr}.ljmeta{grid-column:2;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}}
+.ljbody{margin-top:12px;display:grid;gap:12px}
+.ljbody .card{padding:16px}
+.ljp{margin:0;line-height:1.6}
+.ljch a.btn,.ljintro a.btn,.ljnav a.btn,.ljend a.btn,.ljact a.btn{text-decoration:none;display:inline-block}
+.ljgh{margin:6px 0 0;font-size:15px;color:var(--ink2);text-transform:none}
+.ljul{margin:0;padding-left:20px;display:grid;gap:5px;line-height:1.55}
+.ljcall{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);line-height:1.5}
+.ljcall>b{flex:0 0 auto;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--bg);margin-top:2px}
+.ljcall.lj-tip{border-color:var(--good)}.ljcall.lj-tip>b{background:var(--good);color:var(--ongood)}
+.ljcall.lj-warn{border-color:var(--warn)}.ljcall.lj-warn>b{background:var(--warn);color:var(--bg)}
+.ljex{padding:10px 12px;border-left:4px solid var(--s1);background:var(--card2);border-radius:0 12px 12px 0;display:grid;gap:4px}
+.ljexj{font-size:20px;line-height:1.9;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ljexe{color:var(--ink2)}
+.ljexn{font-size:13px;color:var(--ink3)}
+.ljgl{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 4px}
+.ljglc{display:flex;flex-direction:column;align-items:flex-start;border-bottom:2px solid var(--line);padding-bottom:3px}
+.ljglc .jp{font-size:17px;line-height:1.9}
+.ljglc small{font-size:12px;color:var(--ink2)}
+.ljtw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-width:100%}
+.ljtable{border-collapse:collapse;width:100%;font-size:15px}
+.ljtable th,.ljtable td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.ljtable th{background:var(--card2);font-weight:600;font-size:13.5px}
+.ljtable tr:last-child td{border-bottom:0}
+.ljtable .jp{font-size:17px}
+.ljspk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);padding:0;flex:0 0 auto}
+.ljspk:hover{background:var(--card2);color:var(--ink)}
+.ljvoc{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ljw{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:2px 12px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ljwj{font-size:22px;line-height:1.9}
+.ljwm{color:var(--ink)}
+.ljwn{grid-column:1/-1;font-size:13px;color:var(--ink2)}
+.ljcover .ljw:not(.ljrev) .ljwm,.ljcover .ljw:not(.ljrev) .ljwn{visibility:hidden}
+.ljcover .ljw{cursor:pointer}
+@media(max-width:560px){.ljw{grid-template-columns:1fr auto}.ljwm{grid-column:1}}
+.ljset{margin:0;color:var(--ink2);line-height:1.55}
+.ljbub{max-width:min(100%,560px);padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:grid;gap:2px;cursor:pointer}
+.ljbub.l{justify-self:start;border-bottom-left-radius:4px}
+.ljbub.r{justify-self:end;border-bottom-right-radius:4px;background:var(--card2)}
+.ljbub .ljwho{font-size:12px;color:var(--ink2)}
+.ljbub.c0 .ljwho{color:var(--s1)}.ljbub.c1 .ljwho{color:var(--s2)}.ljbub.c2 .ljwho{color:var(--s3)}
+.ljbt{font-size:19px;line-height:1.9;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ljben{display:none;color:var(--ink2);font-size:14px;border-top:1px dashed var(--line);padding-top:4px;margin-top:2px}
+.ljbub.on .ljben{display:block}
+.ljtalk{display:grid;gap:10px}
+.ljtext{display:grid;gap:10px}
+.ljtext h4{margin:8px 0 0;font-size:14px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+.ljpara{margin:0;font-size:19px;line-height:2.1}
+.ljs{cursor:pointer;border-radius:6px;padding:2px 2px;margin-right:.55em;text-decoration:underline dotted transparent;text-underline-offset:6px}
+.ljs:hover{background:var(--card2)}
+.ljs.on{background:color-mix(in srgb,var(--s1) 18%,transparent);text-decoration-color:var(--s1)}
+.ljtr{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--card2);border-left:4px solid var(--s1);color:var(--ink);font-size:15px;line-height:1.5}
+.ljtr[hidden]{display:none}
+.ljsl{padding:4px 0;border-bottom:1px solid var(--line);display:grid;gap:0}
+.ljsl .jp{font-size:19px;line-height:2}
+.ljsl .ljsen{color:var(--ink2);font-size:14px;padding-bottom:4px}
+.ljextra{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px}
+.ljextra summary{cursor:pointer;font-weight:600}
+.ljextra .ljvoc{margin-top:10px}
+.ljact{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ljact .grow{flex:1}
+.ljdone{display:flex;align-items:center;gap:8px;color:var(--good);font-weight:600}
+.ljnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
+.ljrun{margin-top:12px;padding:16px;display:grid;gap:14px}
+.ljrtop{display:flex;align-items:center;gap:12px}
+.ljq{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}
+.ljqi{margin:0;font-size:16px;font-weight:600;line-height:1.45}
+.ljqjp{font-size:28px;line-height:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ljqen{font-size:15px;color:var(--ink2)}
+.ljqen.lj-lg{font-size:19px;color:var(--ink);font-weight:600}
+.ljopts{display:grid;gap:8px;width:100%;max-width:640px}
+.ljopt{display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:17px;line-height:1.7;touch-action:manipulation}
+.ljopt:hover:not([disabled]){border-color:var(--s1);background:var(--card2)}
+.ljopt .ljk{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--card2);color:var(--ink2);border:1px solid var(--line);flex:0 0 auto}
+.ljopt.lj-good{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.ljopt.lj-bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.ljform{display:flex;gap:8px;width:100%;max-width:520px}
+.ljform .field{flex:1;font-size:22px;min-width:0}
+.ljans{min-height:58px;width:100%;max-width:640px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border-bottom:3px solid var(--line);border-top:3px solid var(--line)}
+.ljans.lj-good{border-color:var(--good)}.ljans.lj-bad{border-color:var(--bad)}
+.ljbank{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:640px;min-height:50px}
+.ljchip{padding:7px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-size:20px;line-height:1.8;box-shadow:0 2px 0 var(--line);touch-action:manipulation}
+.ljchip:hover:not([disabled]){border-color:var(--s1)}
+.ljmatch{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:640px}
+.ljmcol{display:grid;gap:8px;align-content:start}
+.ljm{padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;line-height:1.6;text-align:left;touch-action:manipulation}
+.ljm .jp{font-size:19px}
+.ljm.sel{border-color:var(--s1);background:color-mix(in srgb,var(--s1) 14%,var(--card))}
+.ljm.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card));opacity:.75}
+.ljm.lj-bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.ljfb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:12px;border:2px solid var(--line)}
+.ljfb.lj-good{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card))}
+.ljfb.lj-bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.ljfb{position:sticky;bottom:12px;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.ljfb b{font-size:16px}
+.ljfb.lj-good>div>b{color:var(--good)}.ljfb.lj-bad>div>b{color:var(--bad)}
+.ljfa{margin:4px 0 0}
+.ljfw{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:60ch}
+.ljend{text-align:center;display:grid;gap:10px;justify-items:center;padding:10px 0}
+.ljend h3{font-size:22px}
+.ljstars.lj-lg{font-size:40px;letter-spacing:6px;color:#e0a21a}
+.ljstars.lj-lg .off{color:var(--lock)}
+.ljend .tools{justify-content:center}
+@media(max-width:560px){.ljqjp{font-size:24px}.ljmatch{gap:8px}}
+@media (prefers-reduced-motion:reduce){.ljmeter i{transition:none}}
+/* ==/FEAT:learn== */
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <a class="brand" href="#dashboard"><i>漢</i>KanjiPlus</a>
-  <nav class="tabs" aria-label="Sections"><a href="#dashboard" data-r="dashboard"><span class="lg">Dashboard</span><span class="sh">Home</span></a><a href="#wk-reviews" data-r="wk-reviews"><span class="lg">WK Reviews</span><span class="sh">WK</span></a><a href="#watchlist" data-r="watchlist"><span class="lg">Watchlist</span><span class="sh">Watch</span></a><a href="#practice" data-r="practice">Practice</a><a href="#extra-kanji" data-r="extra-kanji">Extra</a><a href="#reading" data-r="reading">Reading</a><a href="#writing" data-r="writing">Writing</a><a href="#review" data-r="review">Reviews</a><a href="#library" data-r="library">Library</a><a href="#stats" data-r="stats">Stats</a><a href="#settings" data-r="settings">Settings</a><a href="#help" data-r="help">Help</a></nav>
+  <div class="sites" role="group" aria-label="Parts of the site"><a href="#dashboard" data-site="kp" aria-current="true"><span class="lg">KanjiPlus</span><span class="sh">Kanji</span></a><a href="#learn" data-site="lj" aria-current="false"><span class="lg">Learn Japanese</span><span class="sh">Learn</span></a></div>
+  <nav class="tabs kp" aria-label="Sections"><a href="#dashboard" data-r="dashboard"><span class="lg">Dashboard</span><span class="sh">Home</span></a><a href="#wk-reviews" data-r="wk-reviews"><span class="lg">WK Reviews</span><span class="sh">WK</span></a><a href="#watchlist" data-r="watchlist"><span class="lg">Watchlist</span><span class="sh">Watch</span></a><a href="#practice" data-r="practice">Practice</a><a href="#extra-kanji" data-r="extra-kanji">Extra</a><a href="#reading" data-r="reading">Reading</a><a href="#writing" data-r="writing">Writing</a><a href="#review" data-r="review">Reviews</a><a href="#library" data-r="library">Library</a><a href="#stats" data-r="stats">Stats</a><a href="#settings" data-r="settings">Settings</a><a href="#help" data-r="help">Help</a></nav>
+  <nav class="tabs lj" id="tabs-lj" aria-label="Chapters"><a href="#learn" data-r="learn"><span class="lg">Start</span><span class="sh">Start</span></a></nav>
   <div class="chips"><button class="btn sm" id="refbtn" data-act="refresh" hidden>Refresh</button><a id="goalchip" class="chip gchip" href="#goals">Goals</a><span id="srcchip" class="chip">Not connected</span></div>
 </header>
 <main id="app"></main>
@@ -2362,6 +2541,12 @@ function viewHelp(){
       <li><b>Lesson size.</b> On the Extra Kanji, Extra Vocab, Writing and Reviews pages the lesson size has a “My goal” button. It makes every lesson as big as that goal, and follows the goal when you change it. You can also type any number you like.</li>
       <li><b>Changing amounts.</b> A new amount applies from today. Earlier days keep the amount they had, so raising a goal never breaks a streak you already built.</li>
       <li><b>Where it is saved.</b> With the rest of your progress: in this browser, and on your other devices if you are connected.</li></ul>`),
+    T('Learn Japanese',free,`<p>A second part of the site, for learning Japanese from the start. The two buttons at the top left (KanjiPlus and Learn Japanese) switch between them. In Learn Japanese the tabs at the top are chapters instead of the KanjiPlus pages, and each part remembers where you were.</p><ul>
+      <li><b>Chapters.</b> Each chapter is a path of short steps: words, grammar, dialogues, a longer story to read, mixed practice and a test. Do them in order or jump around. The chapter page shows which steps you finished and how well (one to three stars).</li>
+      <li><b>Exercises.</b> Every step ends with exercises: multiple choice, typing (in romaji, which turns into kana as you type), building a sentence from word tiles, and matching. A wrong answer comes back later until you get it right. Your score is the share you got right at the first try. The chapter test needs 80% to pass, and it asks different questions every time.</li>
+      <li><b>Reading help.</b> The bar at the top of each step has three switches: furigana (on, kana only or off), spaces between words, and English (tap a line to see it, or always show it). In dialogues and stories, tap a line to see what it means.</li>
+      <li><b>Listening.</b> If your device has a Japanese voice, a speaker button appears next to words and sentences.</li>
+      <li><b>Progress.</b> It is saved with the rest of your progress, so it follows you to your other devices when you are connected. You do not need a WaniKani account for this part.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
       <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read. Once you have finished some, set Finished stories to Hide and they leave the list, so you do not have to scroll past them. Show brings them back with a ✓.</li>
       <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first. Under the style you can pick the text size, from extra small to extra extra large.</li>
@@ -9077,7 +9262,7 @@ function kxSetHtml(){
 /* ==/FEAT:p27== */
 /* ---------- shell and routing ---------- */
 /* the Vocab page lives under the Extra tab */
-const tabOf=r=>r==='vocab'||r==='archive'?'extra-kanji':r;
+const tabOf=r=>/^learn/.test(r)?r.split('-').slice(0,2).join('-'):r==='vocab'||r==='archive'?'extra-kanji':r;
 function render(){
   _wmap=null;wcHide();if(typeof rdApplyScale==='function')rdApplyScale();
   const app=$('#app');
@@ -9085,14 +9270,18 @@ function render(){
   renderChip();
   if(S.loading){app.innerHTML='<section class="card"><p class="muted">Loading…</p></section>';return}
   let html;
-  if(NEEDS_DATA.includes(S.route)&&!S.D)html=viewWelcome();
+  if(isLj(S.route))html=viewLearn();
+  else if(NEEDS_DATA.includes(S.route)&&!S.D)html=viewWelcome();
   else html={dashboard:viewDashboard,'wk-reviews':viewWkReviews,watchlist:viewWatch,practice:viewPractice,'extra-kanji':viewExtra,vocab:viewVocab,archive:viewArchive,reading:viewReading,writing:viewWriting,review:viewReview,goals:viewGoals,library:viewLibrary,stats:viewStats,settings:viewSettings,help:viewHelp}[S.route]();
   app.innerHTML=html;
+  if(isLj(S.route))ljPost();
 }
 function setRoute(h){
   if(h==='new-kanji')h='extra-kanji';
   if(h==='connect')h='settings';
-  S.route=ROUTES.includes(h)?h:'dashboard';
+  S.route=ROUTES.includes(h)?h:ljParse(h)?h:'dashboard';
+  if(LJ.run&&S.route!=='learn-'+LJ.run.ch+'-'+LJ.run.part)LJ.run=null;
+  ljSite();
   if(S.lesson&&S.lesson.route!==S.route)S.lesson=null;
   if(S.stg&&S.stg.route!==S.route)S.stg=null;
   if(S.rdFin&&S.route!=='reading')S.rdFin.open=false;
@@ -9282,6 +9471,439 @@ document.addEventListener('change',e=>{
   };
   r.readAsText(e.target.files[0]);
 });
+
+/* ==FEAT:learn== */
+/* ---------- Learn Japanese ----------
+   A second part of the site, with its own tabs: chapters of words, grammar, dialogues, a story and exercises.
+   Each chapter is one file in lib/learn/ (listed in lib/learn/index.json, format in lib/learn/README.md), fetched when it is opened.
+   Japanese text in the files uses {kanji|reading} for furigana. Progress is kept in S.srs under 'Lj<chapter>.<step>', so it syncs like the rest. */
+const LJ={idx:null,ch:{},err:{},pend:{},run:null,cover:false,bar:false,lastKp:'dashboard',lastLj:'learn',lastRoute:''};
+const isLj=r=>r==='learn'||/^learn-/.test(r||'');
+function ljParse(r){const m=/^learn(?:-([a-z0-9]+)(?:-([a-z0-9]+))?)?$/.exec(r||'');return m?{ch:m[1]||'',part:m[2]||''}:null}
+const LJ_TYPES={vocab:'Words',grammar:'Grammar',dialogue:'Dialogue',reading:'Story',practice:'Practice',test:'Test'};
+const LJ_SPK='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+/* ---- what the reader chose: furigana, spaces between words, English ---- */
+function ljCfg(){const c=S.cfg||{};return{furi:c.ljFuri==='kana'||c.ljFuri==='kanji'?c.ljFuri:'ruby',sp:c.ljSp!==0,en:c.ljEn==='all'?'all':'tap'}}
+function ljSetCfg(k,v){S.cfg[k]=k==='ljSp'?(+v?1:0):v;persistLater('cfg',()=>S.cfg);render()}
+
+/* ---- text: {kanji|reading} markup ---- */
+function ljRuby(s,furi){
+  s=String(s==null?'':s);furi=furi||ljCfg().furi;
+  const re=/\{([^{}|]+)\|([^{}|]+)\}/g;let out='',last=0,m;
+  while((m=re.exec(s))){
+    out+=esc(s.slice(last,m.index));
+    out+=furi==='ruby'?'<ruby>'+esc(m[1])+'<rt>'+esc(m[2])+'</rt></ruby>':furi==='kana'?esc(m[2]):esc(m[1]);
+    last=m.index+m[0].length;
+  }
+  return out+esc(s.slice(last));
+}
+const ljPlain=s=>String(s==null?'':s).replace(/\{([^{}|]+)\|[^{}|]+\}/g,'$1');
+const ljKana=s=>String(s==null?'':s).replace(/\{[^{}|]+\|([^{}|]+)\}/g,'$1');
+const ljIsJp=s=>/[\u3040-\u30ff\u3400-\u9fff]/.test(s)&&!/[A-Za-z]/.test(ljPlain(s));
+function ljJp(s,furi){const h=ljRuby(s,furi);return ljCfg().sp?h:h.replace(/ /g,'')}
+const ljInline=s=>ljRuby(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const ljAuto=s=>ljIsJp(s)?'<span class="jp">'+ljJp(s)+'</span>':ljInline(s);
+const ljNorm=s=>kata2hira(toKana(String(s==null?'':s),true)).replace(/[\s\u3000。、．，.,！!？?〜～]/g,'');
+
+/* ---- listening: only when this device has a Japanese voice ---- */
+function ljHasVoice(){try{return 'speechSynthesis' in window&&speechSynthesis.getVoices().some(v=>/^ja/i.test(v.lang))}catch(e){return false}}
+function ljSay(t){
+  try{
+    const u=new SpeechSynthesisUtterance(ljKana(t).replace(/[ \u3000「」]/g,''));u.lang='ja-JP';u.rate=.85;
+    const v=speechSynthesis.getVoices().find(x=>/^ja/i.test(x.lang));if(v)u.voice=v;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){}
+}
+const ljSpk=t=>ljHasVoice()?`<button type="button" class="ljspk" data-lj="say" data-t="${esc(t)}" aria-label="Listen">${LJ_SPK}</button>`:'';
+try{if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',()=>{if(isLj(S.route)&&!LJ.run&&!LJ.vc){LJ.vc=1;render()}})}catch(e){}
+
+/* ---- progress ---- */
+const ljKey=(c,p)=>'Lj'+c+'.'+p;
+const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
+const ljStarN=(pct,ok)=>!ok?0:pct>=90?3:pct>=70?2:1;
+const ljStarsHtml=n=>`<span class="ljst" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i=>i<=n?'★':'<span class="off">★</span>').join('')}</span>`;
+function ljSave(c,p,pct,ok){
+  const k=ljKey(c,p),o=S.srs[k]||{};
+  S.srs[k]={s:0,u:nowS(),c:(o.c||0)+1,w:o.w||0,b:Math.max(o.b||0,pct),l:pct,d:(o.d||ok)?1:0};
+  persistLater('srs',()=>S.srs);
+}
+function ljProg(ch){
+  let done=0,next=null,stars=0;
+  for(const p of ch.parts){const r=ljRec(ch.id,p.id);if(r&&r.d){done++;stars+=ljStarN(r.b,1)}else if(!next)next=p}
+  return{done,total:ch.parts.length,next,stars};
+}
+
+/* ---- loading the chapter list and the chapters ---- */
+function ljLoaded(){
+  ljTabs();clearTimeout(LJ.rt);
+  LJ.rt=setTimeout(()=>{if(isLj(S.route)&&!LJ.run)render()},0);
+}
+function ljLoadIndex(){
+  if(LJ.idx||LJ.pend.idx||LJ.err.idx)return;
+  LJ.pend.idx=1;
+  exGet('lib/learn/index.json',d=>d&&Array.isArray(d.chapters)&&d.chapters.every(c=>c&&c.id&&c.file))
+    .then(d=>{LJ.idx=d.chapters},()=>{LJ.err.idx=1})
+    .then(()=>{LJ.pend.idx=0;ljLoaded()});
+}
+function ljLoadCh(id){
+  if(!LJ.idx||LJ.ch[id]||LJ.pend[id]||LJ.err[id])return;
+  const m=LJ.idx.find(c=>c.id===id);if(!m)return;
+  LJ.pend[id]=1;
+  exGet('lib/learn/'+m.file,d=>d&&d.id===id&&Array.isArray(d.parts)&&d.parts.length)
+    .then(d=>{LJ.ch[id]=d},()=>{LJ.err[id]=1})
+    .then(()=>{LJ.pend[id]=0;ljLoaded()});
+}
+function ljRetry(){LJ.err={};LJ.pend={};render()}
+
+/* ---- the header: which part of the site, and the chapter tabs ---- */
+function ljSite(){
+  const on=isLj(S.route);
+  if(LJ.lastRoute!==S.route){LJ.cover=false;LJ.lastRoute=S.route}
+  document.body.classList.toggle('lj',on);
+  if(on)LJ.lastLj=S.route;else LJ.lastKp=S.route;
+  $$('.sites a').forEach(a=>{
+    const lj=a.dataset.site==='lj';
+    a.setAttribute('aria-current',String(lj===on));
+    a.setAttribute('href','#'+(lj?LJ.lastLj:LJ.lastKp));
+  });
+  const br=$('.brand');if(br)br.setAttribute('href',on?'#learn':'#dashboard');
+  if(on){ljLoadIndex();ljTabs()}
+}
+function ljTabs(){
+  const n=$('#tabs-lj');if(!n)return;
+  const cur=tabOf(S.route),L=[['learn','Start','Start','Start']].concat((LJ.idx||[]).map(c=>['learn-'+c.id,'Chapter '+c.id,'Ch '+c.id,c.title]));
+  n.innerHTML=L.map(t=>`<a href="#${esc(t[0])}" data-r="${esc(t[0])}" title="${esc(t[3])}" aria-current="${t[0]===cur?'page':'false'}"><span class="lg">${esc(t[1])}</span><span class="sh">${esc(t[2])}</span></a>`).join('');
+  LJ.tabsFor=LJ.idx;
+  const a=n.querySelector('[aria-current=page]');
+  if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.offsetWidth)/2);
+}
+function ljPost(){if(LJ.tabsFor!==LJ.idx)ljTabs()}
+
+/* ---- pages ---- */
+function ljBar(){
+  const c=ljCfg();
+  const b=(k,v,t,on)=>`<button type="button" data-lj="cfg" data-k="${k}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
+  const sum='Furigana '+(c.furi==='ruby'?'on':c.furi==='kana'?'kana only':'off')+' · spaces '+(c.sp?'on':'off')+' · English '+(c.en==='all'?'always':'on tap');
+  return`<div class="ljbar${LJ.bar?' open':''}" role="group" aria-label="Reading options">
+    <button type="button" class="ljbtog" data-lj="bar" aria-expanded="${!!LJ.bar}"><span><b>Reading options</b> <small>${sum}</small></span></button>
+    <div class="ljbgs">
+    <div class="ljbg"><span class="ljbl">Furigana</span><div class="seg">${b('ljFuri','ruby','On',c.furi==='ruby')}${b('ljFuri','kana','Kana only',c.furi==='kana')}${b('ljFuri','kanji','Off',c.furi==='kanji')}</div></div>
+    <div class="ljbg"><span class="ljbl">Spaces</span><div class="seg">${b('ljSp',1,'On',c.sp)}${b('ljSp',0,'Off',!c.sp)}</div></div>
+    <div class="ljbg"><span class="ljbl">English</span><div class="seg">${b('ljEn','tap','Tap to show',c.en==='tap')}${b('ljEn','all','Always',c.en==='all')}</div></div></div></div>`;
+}
+const ljLoadCard=(msg,retry)=>`<div class="ljload"><section class="card"><p class="muted">${msg}${retry?' <button type="button" class="linkbtn" data-lj="retry">Try again</button>':''}</p></section></div>`;
+function ljCur(){const r=ljParse(S.route)||{};const ch=LJ.ch[r.ch];return{ch,part:ch&&ch.parts.find(p=>p.id===r.part)||null}}
+function viewLearn(){
+  const r=ljParse(S.route)||{ch:'',part:''};
+  ljLoadIndex();
+  if(LJ.err.idx)return`<div class="sectionhead"><h2>Learn Japanese</h2></div>`+ljLoadCard('The chapters could not be loaded. Check your connection.',true);
+  if(!LJ.idx)return`<div class="sectionhead"><h2>Learn Japanese</h2></div>`+ljLoadCard('Loading…');
+  if(!r.ch||!LJ.idx.some(c=>c.id===r.ch))return ljOverview();
+  ljLoadCh(r.ch);
+  const ch=LJ.ch[r.ch];
+  if(!ch)return`<div class="sectionhead"><h2>Chapter ${esc(r.ch)}</h2></div>`+(LJ.err[r.ch]?ljLoadCard('This chapter could not be loaded. Check your connection.',true):ljLoadCard('Loading…'));
+  const part=r.part&&ch.parts.find(p=>p.id===r.part);
+  return part?ljPartPage(ch,part):ljChapterPage(ch);
+}
+function ljOverview(){
+  for(const m of LJ.idx)ljLoadCh(m.id);
+  const cards=LJ.idx.map(m=>{
+    const ch=LJ.ch[m.id];
+    if(!ch)return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(m.id)}</div><div class="ljchb"><h3>Chapter ${esc(m.id)}: ${esc(m.title)}</h3><div class="jp ljchjp">${esc(m.jp||'')}</div><p class="muted">${LJ.err[m.id]?'This chapter could not be loaded. <button type="button" class="linkbtn" data-lj="retry">Try again</button>':'Loading…'}</p></div></section>`;
+    const P=ljProg(ch),pct=Math.round(100*P.done/P.total);
+    const go=P.done&&P.next?'#learn-'+ch.id+'-'+P.next.id:'#learn-'+ch.id;
+    return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(ch.id)}</div><div class="ljchb"><h3>Chapter ${esc(ch.id)}: ${esc(ch.title)}</h3><div class="jp ljchjp">${esc(ch.jp||'')}</div><p class="muted">${esc(ch.blurb||'')}</p><div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter ${esc(ch.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps</small></div></div><div class="ljchgo"><a class="btn primary" href="${go}">${!P.done?'Start chapter':P.next?'Continue':'Review chapter'}</a></div></section>`;
+  }).join('');
+  return`<div class="sectionhead"><h2>Learn Japanese</h2><span class="muted">Words, grammar and stories, chapter by chapter</span></div>
+  <section class="card ljhero"><div><h3>Learn Japanese from the start</h3><p class="muted" style="margin-top:4px;max-width:66ch">Short chapters with words, grammar, dialogues, a longer story and plenty of exercises. Everything is explained in English, and you can show or hide furigana whenever you like. It works without a WaniKani account, and it assumes you can already read hiragana and katakana.</p></div>
+    <div class="ljhow"><div><b>1. Learn the words</b><small>Small sets with notes and a quick quiz.</small></div><div><b>2. Study the grammar</b><small>One idea at a time, with examples and exercises.</small></div><div><b>3. Read and practise</b><small>Dialogues, then a long story built only from what you learned.</small></div></div></section>
+  ${ljBar()}
+  <div class="ljchs">${cards}</div>
+  <p class="hint" style="margin:10px 2px 0">More chapters will appear here as they are added.</p>`;
+}
+function ljChapterPage(ch){
+  const P=ljProg(ch),pct=Math.round(100*P.done/P.total);
+  const rows=ch.parts.map((p,i)=>{
+    const r=ljRec(ch.id,p.id),done=!!(r&&r.d),isNext=P.next&&P.next.id===p.id;
+    return`<li><a class="ljstep${done?' done':''}${isNext?' next':''}" href="#learn-${esc(ch.id)}-${esc(p.id)}"><span class="ljn" aria-hidden="true">${done?'✓':i+1}</span><span class="ljt"><b>${esc(p.title)}</b><small>${esc(p.sub||'')}</small></span><span class="ljmeta"><span class="ljtag t-${esc(p.type)}">${esc(LJ_TYPES[p.type]||p.type)}</span>${done?ljStarsHtml(ljStarN(r.b,1)):''}${p.min?`<small class="muted">${+p.min} min</small>`:''}</span></a></li>`;
+  }).join('');
+  const cta=!P.done?'Start the first step':P.next?'Continue: '+esc(P.next.title):'Review the chapter';
+  const ctaHref='#learn-'+ch.id+'-'+(P.next?P.next.id:ch.parts[0].id);
+  return`<div class="ljcrumb"><a href="#learn">Learn Japanese</a> › Chapter ${esc(ch.id)}</div>
+  <div class="sectionhead"><h2>${esc(ch.title)}</h2><span class="muted jp">${esc(ch.jp||'')}</span></div>
+  <section class="card ljintro"><p>${esc(ch.blurb||'')}</p>
+    ${(ch.can||[]).length?`<div><h4 style="margin-bottom:6px">In this chapter you will learn to</h4><ul class="ljcan">${ch.can.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+    <div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps${P.done===P.total?' · chapter complete':''}</small></div>
+    <div class="tools"><a class="btn primary" href="${ctaHref}">${cta}</a></div></section>
+  ${ljBar()}
+  <section class="card ljintro"><h3>Your path</h3><ol class="ljsteps">${rows}</ol></section>`;
+}
+
+/* ---- a step: words, grammar, dialogue, story, practice or test ---- */
+function ljCount(p){
+  const n=(p.items||[]).length;
+  if(p.type==='test')return p.count||20;
+  return(p.exercises||[]).length+(p.type==='vocab'?Math.min(14,n)+(n>=4?1:0):0);
+}
+function ljPartPage(ch,part){
+  const i=ch.parts.indexOf(part),pv=ch.parts[i-1],nx=ch.parts[i+1];
+  const head=`<div class="ljcrumb"><a href="#learn">Learn Japanese</a> › <a href="#learn-${esc(ch.id)}">Chapter ${esc(ch.id)}</a> › Step ${i+1} of ${ch.parts.length}</div>
+  <div class="sectionhead"><h2>${esc(part.title)}</h2><span class="ljtag t-${esc(part.type)}">${esc(LJ_TYPES[part.type]||part.type)}</span></div>`;
+  if(LJ.run&&LJ.run.ch===ch.id&&LJ.run.part===part.id)return head+ljBar()+`<section class="card ljrun" id="ljrun">${ljRunInner()}</section>`;
+  const r=ljRec(ch.id,part.id),n=ljCount(part);
+  let body='';
+  if(part.type==='vocab')body=ljVocab(part);
+  else if(part.type==='grammar')body=(part.blocks||[]).map(ljBlock).join('');
+  else if(part.type==='dialogue')body=ljDialogue(part);
+  else if(part.type==='reading')body=ljReading(part);
+  else if(part.type==='test')body=`<p class="ljp">This test mixes ${n} questions from the whole chapter: words, grammar and the story. You need ${part.pass||80}% right at the first try to pass. You can take it as often as you like, and every run asks different questions.</p>`;
+  else if(part.type==='practice')body=`<p class="ljp">${n} questions that mix everything from this chapter. A wrong answer comes back later until you get it right.</p>`;
+  const act=n?`<div class="card ljact">${r&&r.d?`<span class="ljdone">✓ Done ${ljStarsHtml(ljStarN(r.b,1))} <span class="muted">best ${r.b}%</span></span>`:`<span class="muted">${n} questions</span>`}<span class="grow"></span><button type="button" class="btn primary" data-lj="start">${r&&r.d?'Practise again':part.type==='test'?'Start the test':'Practise'}</button></div>`:'';
+  const nav=`<div class="ljnav">${pv?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(pv.id)}">← ${esc(pv.title)}</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">← Chapter ${esc(ch.id)}</a>`}${nx?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(nx.id)}">${esc(nx.title)} →</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">Back to the chapter</a>`}</div>`;
+  return head+ljBar()+`<div class="ljbody">${body?`<section class="card ljtext">${body}</section>`:''}${act}</div>`+nav;
+}
+function ljVocab(part){
+  let h=part.intro?`<p class="ljp">${ljInline(part.intro)}</p>`:'';
+  h+=`<div class="tools"><button type="button" class="btn sm" data-lj="cover" aria-pressed="${LJ.cover}">${LJ.cover?'Show the English':'Cover the English'}</button><span class="hint">${LJ.cover?'Tap a word to peek at its meaning.':'Cover the meanings to test yourself.'}</span></div>`;
+  let open=false;
+  h+=`<div class="${LJ.cover?'ljcover':''}">`;
+  for(const w of part.items||[]){
+    if(w.g){if(open)h+='</ul>';h+=`<h4 class="ljgh" style="margin:10px 0 6px">${ljInline(w.g)}</h4><ul class="ljvoc">`;open=true}
+    else if(!open){h+='<ul class="ljvoc">';open=true}
+    h+=`<li class="ljw" data-lj="wrd"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span>${ljSpk(w.jp)}${w.note?`<span class="ljwn">${ljInline(w.note)}</span>`:''}</li>`;
+  }
+  return h+(open?'</ul>':'')+'</div>';
+}
+function ljBlock(b){
+  switch(b.k){
+    case'p':return`<p class="ljp">${ljInline(b.x)}</p>`;
+    case'h':return`<h4 class="ljgh">${ljInline(b.x)}</h4>`;
+    case'list':return`<ul class="ljul">${(b.items||[]).map(x=>`<li>${ljInline(x)}</li>`).join('')}</ul>`;
+    case'tip':case'warn':case'note':case'culture':return`<div class="ljcall lj-${b.k}"><b>${{tip:'Tip',warn:'Watch out',note:'Note',culture:'Culture'}[b.k]}</b><span>${ljInline(b.x)}</span></div>`;
+    case'table':return`<div class="ljtw"><table class="ljtable"><thead><tr>${(b.head||[]).map(x=>`<th scope="col">${ljAuto(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(x=>`<td>${ljAuto(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case'ex':return`<div class="ljex"><div class="ljexj"><span class="jp">${ljJp(b.jp)}</span>${ljSpk(b.jp)}</div>${b.gl?`<div class="ljgl">${b.gl.map(g=>`<span class="ljglc"><span class="jp">${ljJp(g[0])}</span><small>${ljInline(g[1])}</small></span>`).join('')}</div>`:''}<div class="ljexe">${ljInline(b.en)}</div>${b.note?`<div class="ljexn">${ljInline(b.note)}</div>`:''}</div>`;
+  }
+  return'';
+}
+function ljDialogue(part){
+  const who=[],c=ljCfg();for(const l of part.lines||[])if(!who.includes(l.who))who.push(l.who);
+  let h=part.setting?`<p class="ljset">${ljInline(part.setting)}</p>`:'';
+  h+=`${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}<div class="ljtalk">`;
+  h+=(part.lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp">${ljJp(l.jp)}</span>${ljSpk(l.jp)}</div><div class="ljben">${ljInline(l.en)}</div></div>`}).join('');
+  h+='</div>';
+  if((part.notes||[]).length)h+=`<h4 class="ljgh" style="margin-top:12px">Useful to know</h4><ul class="ljvoc">${part.notes.map(n=>`<li class="ljw"><span class="jp ljwj">${ljJp(n.jp)}</span><span class="ljwm">${ljInline(n.en)}</span></li>`).join('')}</ul>`;
+  return h;
+}
+function ljReading(part){
+  const c=ljCfg();
+  let h=part.setting?`<p class="ljset">${ljInline(part.setting)}</p>`:'';
+  if((part.extra||[]).length)h+=`<details class="ljextra"><summary>New words in this story (${part.extra.length})</summary><ul class="ljvoc">${part.extra.map(w=>`<li class="ljw"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul></details>`;
+  if(c.en!=='all')h+='<p class="hint">Tap a sentence to see the English. Tap it again to hide it.</p>';
+  (part.paras||[]).forEach((p,pi)=>{
+    h+=p.h?`<h4>${esc(p.h)}</h4>`:'';
+    if(c.en==='all')h+=p.s.map(s=>`<div class="ljsl"><div class="jp">${ljJp(s.jp)} ${ljSpk(s.jp)}</div><div class="ljsen">${ljInline(s.en)}</div></div>`).join('');
+    else h+=`<p class="ljpara jp">${p.s.map((s,si)=>`<span class="ljs" role="button" tabindex="0" data-lj="sent" data-p="${pi}" data-i="${si}">${ljJp(s.jp)}</span>`).join('')}</p><div class="ljtr" id="ljtr-${pi}" hidden></div>`;
+  });
+  return h;
+}
+function ljSentTap(el){
+  const {part}=ljCur();if(!part)return;
+  const p=+el.dataset.p,i=+el.dataset.i,box=$('#ljtr-'+p),s=part.paras[p].s[i],was=el.classList.contains('on');
+  $$('.ljs.on',el.parentElement).forEach(x=>x.classList.remove('on'));
+  if(was){box.hidden=true;box.innerHTML='';return}
+  el.classList.add('on');
+  box.innerHTML=`<span>${ljInline(s.en)}</span>${ljSpk(s.jp)}`;box.hidden=false;
+}
+
+/* ---- exercises: made from the step's own questions, and for words, from the word list ---- */
+const ljClone=x=>JSON.parse(JSON.stringify(x));
+function ljVocabEx(items,n,withMatch){
+  const L=(items||[]).filter(w=>w&&w.jp&&w.en);
+  if(!L.length)return[];
+  const others=(w,f)=>{const seen=new Set([f(w)]),out=[];for(const x of shuffle(L.slice())){const v=f(x);if(x===w||seen.has(v))continue;seen.add(v);out.push(v);if(out.length===3)break}return out};
+  const kinds=['jp2en','fill','en2jp','read'],out=[];let k=0;
+  for(const w of shuffle(L.slice()).slice(0,Math.min(n,L.length))){
+    const tilde=/^〜/.test(w.jp),kanji=/\{/.test(w.jp);
+    let kind=kinds[k++%kinds.length];
+    if(kind==='read'&&(!kanji||tilde))kind='jp2en';
+    if(kind==='fill'&&tilde)kind='en2jp';
+    const kana=ljKana(w.jp).replace(/〜/g,''),acc=[kana,ljPlain(w.jp).replace(/〜/g,'')].concat(w.alt||[]);
+    if(kind==='jp2en')out.push({t:'mc',q:'What does this mean?',jp:w.jp,opts:[w.en].concat(others(w,x=>x.en)),a:0});
+    else if(kind==='en2jp')out.push({t:'mc',q:'Which one means “'+w.en+'”?',opts:[w.jp].concat(others(w,x=>x.jp)),a:0});
+    else if(kind==='fill')out.push({t:'fill',q:'Type “'+w.en+'” in Japanese.',a:acc});
+    else out.push({t:'fill',q:'Type the reading in kana.',jp:w.jp,plain:1,a:acc});
+  }
+  if(withMatch){
+    const m=shuffle(L.filter(w=>!/^〜/.test(w.jp)).slice()).slice(0,5);
+    if(m.length>=4)out.push({t:'match',q:'Match the words with their meanings.',pairs:m.map(w=>[w.jp,w.en])});
+  }
+  return out;
+}
+function ljMakeEx(ch,part){
+  const own=(part.exercises||[]).map(ljClone);
+  if(part.type==='vocab')return own.concat(ljVocabEx(part.items,14,true));
+  if(part.type==='test'){
+    const auth=[],items=[];
+    for(const p of ch.parts){if(p.type==='vocab')items.push(...p.items);else if(p.exercises)auth.push(...p.exercises)}
+    const total=part.count||20,nv=Math.min(Math.round(total*.4),items.length);
+    const vocab=ljVocabEx(items,nv,false);
+    return shuffle(vocab.concat(shuffle(auth.map(ljClone)).slice(0,Math.max(0,total-vocab.length))));
+  }
+  return own;
+}
+function ljStart(){
+  const{ch,part}=ljCur();if(!ch||!part)return;
+  const list=ljMakeEx(ch,part).filter(e=>e&&e.t);
+  if(!list.length)return;
+  LJ.run={ch:ch.id,part:part.id,pass:part.type==='test'?(part.pass||80):0,q:list.map((e,i)=>({e,i,n:0})),total:list.length,ok:0,first:0,cur:null,fb:null,end:null};
+  ljNext();window.scrollTo(0,0);
+}
+function ljPrep(it){
+  const e=it.e;it.st={};
+  if(e.t==='mc')it.st.ord=shuffle(e.opts.map((_,i)=>i));
+  else if(e.t==='order'){
+    const chips=e.w.concat(e.x||[]).map((t,id)=>({id,t}));
+    let bank=shuffle(chips.slice()),n=0;
+    while(n++<8&&e.w.length>1&&bank.filter(c=>c.id<e.w.length).every((c,k)=>c.id===k))bank=shuffle(chips.slice());
+    it.st.chips=bank;it.st.put=[];
+  }else if(e.t==='match'){
+    const idx=e.pairs.map((_,i)=>i);
+    Object.assign(it.st,{L:shuffle(idx.slice()),R:shuffle(idx.slice()),done:[],a:null,b:null,miss:0,flash:null});
+  }
+}
+function ljNext(){
+  const R=LJ.run;if(!R)return;
+  R.fb=null;R.cur=R.q.shift()||null;
+  if(R.cur)ljPrep(R.cur);
+  else{const pct=Math.round(100*R.first/R.total),ok=!R.pass||pct>=R.pass;R.end={pct,ok};ljSave(R.ch,R.part,pct,ok)}
+  ljPaintRun();ljScrollRun();
+}
+function ljScrollRun(){
+  const el=$('#ljrun'),h=$('header.top');if(!el)return;
+  const top=el.getBoundingClientRect().top-((h?h.offsetHeight:0)+8);
+  if(top<0)window.scrollTo(0,Math.max(0,window.scrollY+top));
+}
+function ljKeep(){const i=$('#ljin'),R=LJ.run;if(i&&R&&R.cur&&!R.fb)R.cur.st.val=i.value}
+function ljGrade(ok,extra){
+  const R=LJ.run,it=R.cur,first=it.n===0;it.n++;
+  R.fb=Object.assign({ok},extra||{});
+  if(ok){R.ok++;if(first)R.first++}
+  else if(it.e.t==='match')R.ok++;
+  else R.q.push({e:it.e,i:it.i,n:it.n});
+  ljPaintRun();
+}
+function ljPaintRun(){
+  const el=$('#ljrun');
+  if(!el){if(isLj(S.route))render();return}
+  el.innerHTML=ljRunInner();
+  const R=LJ.run,f=R&&(R.fb?$('#ljnext'):(R.cur&&R.cur.e.t==='fill'?$('#ljin'):null));
+  if(f)setTimeout(()=>{try{f.focus({preventScroll:true})}catch(_){}},0);
+}
+const ljSeq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+function ljRunInner(){
+  const R=LJ.run;
+  if(!R)return'';
+  if(R.end)return ljEndHtml();
+  const it=R.cur,e=it.e,s=it.st,fb=R.fb,pct=Math.round(100*R.ok/R.total);
+  let h=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button><div class="ljmeter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="num muted">${R.ok} / ${R.total}</span></div><div class="ljq">`;
+  if(e.q)h+=`<p class="ljqi">${ljInline(e.q)}</p>`;
+  if(e.jp)h+=`<div class="ljqjp jp">${ljJp(e.plain?ljPlain(e.jp):e.jp)}${e.plain?'':ljSpk(e.jp)}</div>`;
+  if(e.en)h+=`<div class="ljqen${e.t==='order'?' lj-lg':''}">${ljInline(e.en)}</div>`;
+  if(e.t==='mc'){
+    h+='<div class="ljopts" role="group" aria-label="Answers">'+s.ord.map((o,i)=>{
+      let c='ljopt';if(fb){if(o===e.a)c+=' lj-good';else if(i===s.pick)c+=' lj-bad'}
+      return`<button type="button" class="${c}" data-lj="opt" data-i="${i}"${fb?' disabled':''}><span class="ljk">${i+1}</span><span>${ljAuto(e.opts[o])}</span></button>`}).join('')+'</div>';
+  }else if(e.t==='fill'){
+    h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field jp" type="text" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">Type in romaji. It turns into kana as you type.</p>`;
+  }else if(e.t==='order'){
+    const chip=(c,w)=>`<button type="button" class="ljchip jp" data-lj="chip" data-id="${c.id}" data-w="${w}"${fb?' disabled':''}>${ljJp(c.t)}</button>`;
+    const put=s.put.map(id=>s.chips.find(c=>c.id===id));
+    h+=`<div class="ljans${fb?(fb.ok?' lj-good':' lj-bad'):''}" aria-label="Your sentence">${put.length?put.map(c=>chip(c,'a')).join(''):'<span class="muted">Tap the words below, in order</span>'}</div>`;
+    h+=`<div class="ljbank" aria-label="Words">${s.chips.filter(c=>!s.put.includes(c.id)).map(c=>chip(c,'b')).join('')}</div>`;
+    h+=`<div class="tools"><button type="button" class="btn primary" data-lj="check"${s.put.length&&!fb?'':' disabled'}>Check</button></div>`;
+  }else if(e.t==='match'){
+    const btn=(i,side,t)=>`<button type="button" class="ljm${s.done.includes(i)?' done':''}${(side==='L'?s.a:s.b)===i?' sel':''}${s.flash&&s.flash[side==='L'?0:1]===i?' lj-bad':''}" data-lj="m${side}" data-i="${i}"${s.done.includes(i)||fb?' disabled':''}>${ljAuto(t)}</button>`;
+    h+=`<div class="ljmatch"><div class="ljmcol">${s.L.map(i=>btn(i,'L',e.pairs[i][0])).join('')}</div><div class="ljmcol">${s.R.map(i=>btn(i,'R',e.pairs[i][1])).join('')}</div></div>`;
+  }
+  h+='</div>';
+  if(fb){
+    const last=!R.q.length;
+    let ans='';
+    if(!fb.ok){
+      if(e.t==='fill')ans=`<p class="ljfa">Answer: <span class="jp">${ljJp(e.a.find(x=>!/[\u4e00-\u9fff]/.test(x))||e.a[0])}</span></p>`;
+      else if(e.t==='order')ans=`<p class="ljfa">Answer: <span class="jp">${ljJp(e.w.join(' '))}</span></p>`;
+      else if(e.t==='mc')ans=`<p class="ljfa">Answer: ${ljAuto(e.opts[e.a])}</p>`;
+    }
+    const msg=fb.ok?['Correct!','Nice!','Yes!','Right!'][R.ok%4]:(e.t==='match'?'Done, with a few slips.':'Not quite.');
+    h+=`<div class="ljfb ${fb.ok?'lj-good':'lj-bad'}" role="status"><div><b>${msg}</b>${ans}${e.why?`<p class="ljfw">${ljInline(e.why)}</p>`:''}${e.t==='match'&&fb.miss?`<p class="ljfw">${fb.miss} wrong ${fb.miss===1?'match':'matches'}.</p>`:''}</div><button type="button" class="btn primary" id="ljnext" data-lj="next">${last?'Finish':'Continue'}</button></div>`;
+  }
+  return h;
+}
+function ljEndHtml(){
+  const R=LJ.run,E=R.end,ch=LJ.ch[R.ch],i=ch.parts.findIndex(p=>p.id===R.part),nx=ch.parts[i+1],rec=ljRec(R.ch,R.part);
+  const stars=ljStarN(E.pct,E.ok);
+  const title=!E.ok?'Not quite there yet':E.pct===100?'Perfect!':E.pct>=90?'Excellent!':E.pct>=70?'Well done!':'Finished';
+  const msg=!E.ok?`You need ${R.pass}% right at the first try to pass. Look at the steps you found hard and try again.`:E.pct>=70?`${R.first} of ${R.total} right at the first try.`:`${R.first} of ${R.total} right at the first try. Read the step once more and see if you can beat that.`;
+  return`<div class="ljend"><h3>${title}</h3><div class="ljstars lj-lg" role="img" aria-label="${stars} of 3 stars">${[1,2,3].map(n=>n<=stars?'★':'<span class="off">★</span>').join('')}</div><p>${msg} <b>${E.pct}%</b></p>${rec?`<p class="muted">Best: ${rec.b}%</p>`:''}
+    <div class="tools"><button type="button" class="btn${E.ok&&nx?'':' primary'}" data-lj="again">Try again</button>${E.ok&&nx?`<a class="btn primary" href="#learn-${esc(R.ch)}-${esc(nx.id)}">Next: ${esc(nx.title)} →</a>`:''}<a class="btn" href="#learn-${esc(R.ch)}">Back to the chapter</a></div></div>`;
+}
+
+/* ---- events ---- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-lj]');if(!el||!isLj(S.route)||el.disabled)return;
+  const R=LJ.run,d=el.dataset;
+  switch(d.lj){
+    case'cfg':ljKeep();ljSetCfg(d.k,d.v);break;
+    case'bar':LJ.bar=!LJ.bar;ljKeep();render();break;
+    case'say':ljSay(d.t);break;
+    case'sent':ljSentTap(el);break;
+    case'bub':el.classList.toggle('on');break;
+    case'wrd':if(LJ.cover)el.classList.toggle('ljrev');break;
+    case'cover':LJ.cover=!LJ.cover;render();break;
+    case'retry':ljRetry();break;
+    case'start':case'again':ljStart();break;
+    case'quit':LJ.run=null;render();break;
+    case'next':ljNext();break;
+    case'opt':{if(!R||R.fb||!R.cur||R.cur.e.t!=='mc')break;const it=R.cur;it.st.pick=+d.i;ljGrade(it.st.ord[+d.i]===it.e.a);break}
+    case'chip':{if(!R||R.fb||!R.cur)break;const s=R.cur.st,id=+d.id;if(d.w==='b'){if(!s.put.includes(id))s.put.push(id)}else s.put=s.put.filter(x=>x!==id);ljPaintRun();break}
+    case'check':{if(!R||R.fb||!R.cur||R.cur.e.t!=='order')break;const it=R.cur,got=it.st.put.map(id=>it.st.chips.find(c=>c.id===id).t);ljGrade(ljSeq(got,it.e.w)||(it.e.alt||[]).some(a=>ljSeq(got,a)));break}
+    case'mL':case'mR':{
+      if(!R||R.fb||!R.cur||R.cur.e.t!=='match')break;
+      const it=R.cur,s=it.st,i=+d.i,L=d.lj==='mL';
+      if(L)s.a=s.a===i?null:i;else s.b=s.b===i?null:i;
+      if(s.a!==null&&s.b!==null){
+        if(s.a===s.b){s.done.push(s.a);s.a=s.b=null}
+        else{s.miss++;s.flash=[s.a,s.b];s.a=s.b=null;setTimeout(()=>{if(LJ.run&&LJ.run.cur===it&&!LJ.run.fb){it.st.flash=null;ljPaintRun()}},450)}
+      }
+      if(s.done.length===it.e.pairs.length)ljGrade(s.miss===0,{miss:s.miss});else ljPaintRun();
+      break;
+    }
+  }
+});
+document.addEventListener('submit',e=>{
+  if(!(e.target.dataset&&e.target.dataset.ljform))return;
+  e.preventDefault();
+  const R=LJ.run,inp=$('#ljin');if(!R||R.fb||!R.cur||R.cur.e.t!=='fill'||!inp||!inp.value.trim())return;
+  const it=R.cur;it.st.val=inp.value;
+  const got=ljNorm(inp.value);
+  ljGrade(it.e.a.some(a=>ljNorm(a)===got));
+});
+document.addEventListener('input',e=>{
+  if(e.target.id!=='ljin')return;
+  const v=toKana(e.target.value,false);if(v!==e.target.value)e.target.value=v;
+});
+document.addEventListener('keydown',e=>{
+  if(!isLj(S.route)||e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target,tag=t&&t.tagName,R=LJ.run;
+  if((e.key==='Enter'||e.key===' ')&&t&&t.dataset&&/^(sent|bub|wrd)$/.test(t.dataset.lj||'')){e.preventDefault();t.click();return}
+  if(!R)return;
+  if(R.fb&&e.key==='Enter'&&tag!=='BUTTON'&&tag!=='A'){e.preventDefault();ljNext();return}
+  if(!R.fb&&R.cur&&R.cur.e.t==='mc'&&/^[1-9]$/.test(e.key)&&tag!=='INPUT'&&tag!=='TEXTAREA'){
+    const i=+e.key-1;if(i<R.cur.st.ord.length){e.preventDefault();R.cur.st.pick=i;ljGrade(R.cur.st.ord[i]===R.cur.e.a)}
+  }
+});
+/* ==/FEAT:learn== */
 
 /* ---------- start ---------- */
 const _imgBlobs=new Map();
