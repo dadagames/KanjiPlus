@@ -2345,6 +2345,7 @@ function viewHelp(){
       <li><b>Loading.</b> The sentences are in two files that your browser downloads the first time a card needs them (less than a megabyte each) and then usually keeps: one for kanji and Extra Vocab, one for WaniKani vocabulary.</li></ul>`),
     T('Reviews',free,`<p>One page for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p><ul>
       <li><b>Pick your sections.</b> Tick the sections you want in this session. You can review only your Extra Kanji, or Extra Kanji and Writing without the saved words, or any mix. Kanji, vocabulary and saved words come mixed in one quiz, and Writing follows it.</li>
+      <li><b>WaniKani reviews.</b> When your token is allowed to send reviews (see WK Reviews), a WaniKani reviews button sits at the top of this page. It starts the same session as the WK Reviews page, without leaving this one, and every item you finish is sent to WaniKani. Without such a token the button is not shown. It is a session of its own: the sections you tick do not include it.</li>
       <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
       <li><b>Duplicates.</b> If the same word is in two places (a saved word that is also in Extra Vocab, or a word that WaniKani has taught you since), both copies would turn up in your reviews. Duplicates lists them and lets you remove the copy you do not want, or tidy them all up at once. A removed copy is only hidden, and you can bring it back.</li>
       <li><b>Export.</b> Your saved words can be downloaded as a CSV file for Anki or a spreadsheet.</li></ul>`),
@@ -6014,6 +6015,7 @@ function wkPaint(){
   const set=$('#wkset');
   if(set&&S.route==='settings'){const r=$('#wkres');if(r)r.innerHTML=wkResHtml()}
   wkPaintStatus();
+  if(typeof rvWkPaint==='function')rvWkPaint();
 }
 /* to the review-token card in Settings, with its top below the sticky header */
 function wkToSettings(){
@@ -6058,10 +6060,10 @@ function wkItem(p,sd,mat){
   return{key:'w'+it.id,t:it.t,ch:it.ch,meanings,readings:it.t==='r'?[]:it.rd,ref:it,
     wk:{aid:p.aid,sid:p.sid,stg:typeof p.stg==='number'?p.stg:it.srs,bl,wl,syn,base,rdAll:(sd&&sd.readings)||[]}};
 }
-async function wkStart(){
+async function wkStart(stay){
   const w=S.wk;if(w.starting||S.quiz)return;
   w.starting=true;w.err='';
-  if(S.route!=='wk-reviews'){try{go('wk-reviews')}catch(e){}}
+  if(!stay&&S.route!=='wk-reviews'){try{go('wk-reviews')}catch(e){}}
   wkPaint();
   try{
     if(!w.chk||Date.now()-w.chk.at>90000||w.chk.err)await wkCheck();
@@ -6081,7 +6083,7 @@ async function wkStart(){
       next:()=>{
         const left=((w.chk&&w.chk.due)||[]).length;if(!(left>0&&w.fail!=='denied'))return null;
         const b=wkBatchN(),n=b>0?Math.min(b,left):left;
-        return{label:n<left?`Next ${plural(n,'review','reviews')} (${left} left)`:`More reviews (${left} left)`,fn:()=>wkStart(),
+        return{label:n<left?`Next ${plural(n,'review','reviews')} (${left} left)`:`More reviews (${left} left)`,fn:()=>wkStart(S.route!=='wk-reviews'),
           amount:cntCtl({key:'wkBatch',cur:b,presets:[10,25,50],all:'Everything',fmt:x=>x+' items',max:2000,total:left,label:'How many next'})};
       }});
   }catch(e){
@@ -8550,8 +8552,48 @@ function rvDownload(name,text,mime){
 }
 
 /* ---- the page ---- */
+/* ---- WaniKani reviews on this page: only when your token can send reviews ----
+   The same session as the WK Reviews page. The button shows once the checks say the token works for this account, is allowed to send reviews
+   and the account is not on vacation. While the checks have not finished, and for a token that can only read, nothing is shown. */
+function rvWkState(){
+  if(!wkConnected())return null;
+  const c=S.wk.chk;
+  if(!c)return{pending:true};
+  if(c.err||c.badToken||!c.acct||c.vac||c.write===false)return null;
+  /* the last known state is kept while a re-check runs, so a second visit does not flicker through "Checking" */
+  const n=c.due?c.due.length:0;
+  return{pending:false,st:n?{ok:true,n}:{ok:false,text:'Nothing to review right now'}};
+}
+function rvWkBigHtml(){
+  const x=rvWkState();if(!x||x.pending)return'';
+  const w=S.wk,st=x.st,batch=wkBatchN(),n=st.ok?st.n:0,take=batch?Math.min(batch,n):n;
+  const sub=w.starting?'Getting your reviews ready…':st.ok?(take<n?`${take} of ${n} now`:`${n} to do`):(wkNextText()||st.text);
+  return`<button class="big blue" data-act="wkStartHere"${st.ok&&!w.starting&&!S.quiz?'':' disabled'}><span><span class="bl">WaniKani reviews</span><br><span class="bt">${esc(sub)}</span></span><span class="bn">${n}</span></button>`;
+}
+function rvWkNoteHtml(){
+  const w=S.wk;
+  return(w.err?`<p class="hint bad" role="alert" style="margin:4px 2px 0">${esc(w.err)}</p>`:'')
+    +`<p class="hint" style="margin:4px 2px 0">These are your real WaniKani reviews: each item you finish is sent to WaniKani. How many go in a session is set on the <a href="#wk-reviews">WK Reviews</a> page.</p>`;
+}
+function rvWkTopHtml(){
+  const b=rvWkBigHtml();if(!b)return'';
+  return`<div class="bigs">${b}</div>${rvWkNoteHtml()}`;
+}
+const rvSubText=()=>rvWkBigHtml()?'WaniKani and everything beyond it, in one place':'Everything beyond WaniKani, in one place';
+/* asks WaniKani what the token can do when the page opens, at most every two minutes (every ten when it cannot send reviews) */
+function rvWkKick(){
+  const w=S.wk;if(!wkConnected()||w.chkP)return;
+  const c=w.chk,ok=!!(c&&c.acct&&!c.vac&&c.write!==false&&!c.err&&!c.badToken);
+  if(!c||Date.now()-c.at>(ok?120000:600000))setTimeout(()=>{if(S.route==='review'&&!S.quiz&&!S.wk.chkP)wkCheck()},0);
+}
+function rvWkPaint(){
+  if(S.route!=='review'||S.quiz)return;
+  const a=$('#rvwk');if(a)a.innerHTML=rvWkTopHtml();
+  const h=$('#rvsub');if(h)h.textContent=rvSubText();
+}
 function viewReview(){
   if(S.lesson&&S.lesson.kind==='r')return viewRLesson();
+  rvWkKick();
   const info=rvInfo(),sel=rvSel(),rs=rwStats();
   const on=info.filter(x=>sel[x.id]),dueSel=on.reduce((a,x)=>a+x.due,0);
   const nexts=on.map(x=>x.next).filter(Boolean),nextAt=nexts.length?Math.min(...nexts):null;
@@ -8564,9 +8606,11 @@ function viewReview(){
   const dups=rvDups();
   const intro=S.cfg.rvHideIntro?'':`<section class="card intro"><header><h3>What is this page?</h3><button class="btn sm" data-act="rvHideIntro">Got it</button></header>
     <p>One place for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing, and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress.</p>
+    <p>If your WaniKani token can send reviews (see Settings), your real WaniKani reviews get a button of their own at the top. Those do count on WaniKani, and the sections below do not.</p>
     <p>Tick the sections you want, then start one session. Typing reviews (kanji, vocabulary, saved words) come mixed together, and Writing follows. Lessons for Extra Kanji, Extra Vocab and Writing are on their own pages. Saved words have their lessons here.</p>
     <p>To save a word, point at it while you read (or tap it) and choose “Save word”.</p></section>`;
-  return`<div class="sectionhead"><h2>Reviews</h2><span class="muted">${S.cfg.rvHideIntro?'<button class="linkbtn" data-act="rvShowIntro">What is this?</button> · ':''}Everything beyond WaniKani, in one place</span></div>${guestNote()}
+  return`<div class="sectionhead"><h2>Reviews</h2><span class="muted">${S.cfg.rvHideIntro?'<button class="linkbtn" data-act="rvShowIntro">What is this?</button> · ':''}<span id="rvsub">${rvSubText()}</span></span></div>${guestNote()}
+  <div id="rvwk" style="display:contents">${rvWkTopHtml()}</div>
   ${intro}
   ${gTopHtml()}
   <section class="card"><header><h3>What to review</h3><span class="sub">Tick the sections to include</span></header>
@@ -8969,6 +9013,7 @@ document.addEventListener('click',e=>{
     case'qtab':qTab(d.t);break;
     case'wkCheck':wkCheck();break;
     case'wkStart':wkStart();break;
+    case'wkStartHere':wkStart(true);break;
     case'wkBatch':setCfg('wkBatch',+d.n);break;
     case'wkSend':S.wk.fail='';S.wk.tries=0;wkFlush();toast('Sending…');break;
     case'addSynModal':{const inp=$('#synIn');if(addSynonym(d.key,inp.value))refreshPers(d.key);break}
