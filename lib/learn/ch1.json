@@ -2,8 +2,10 @@
   "id": "1",
   "title": "Meeting people",
   "jp": "はじめまして",
-  "blurb": "Say hello, tell people who you are, ask questions, count to 100 and tell the time. At the end you read your first long story.",
+  "romaji": "all",
+  "blurb": "Start from nothing: learn to read the hiragana, then say hello, tell people who you are, ask questions, count to 100 and tell the time. At the end you read your first long story.",
   "can": [
+    "Read the hiragana, with romaji to help you",
     "Greet people and say goodbye",
     "Say who you are and what you study",
     "Ask and answer yes and no questions",
@@ -12,6 +14,4818 @@
     "Read a long story in Japanese"
   ],
   "parts": [
+    {
+      "id": "h1",
+      "type": "kana",
+      "title": "Welcome to hiragana",
+      "sub": "The five vowels and the K row",
+      "min": 10,
+      "ro": "lesson",
+      "blocks": [
+        {
+          "k": "p",
+          "x": "Japanese is written with three scripts that are used together. **Hiragana** and **katakana** are the two kana: every character stands for one sound, so once you know them you can read any Japanese word out loud. The third script is **kanji**, the characters that came from China, which you will meet with small readings (furigana) above them."
+        },
+        {
+          "k": "p",
+          "x": "This chapter starts with hiragana. It is used for the small grammar words and for many everyday words. Katakana comes in chapter 2. There are 46 basic hiragana, and a few marks and small characters that give you about sixty more. You learn them in seven short steps, each with exercises, and a reading step at the end."
+        },
+        {
+          "k": "tip",
+          "x": "The Latin letters above the kana are **romaji**. They help you at the start, in this chapter and the next, and you can switch them off in Reading options whenever you like. The exercises of the kana steps do not put romaji above the kana, so you cannot lean on it."
+        },
+        {
+          "k": "h",
+          "x": "The five vowels"
+        },
+        {
+          "k": "kana",
+          "rows": [
+            {
+              "l": "Vowels",
+              "n": 5,
+              "c": [
+                [
+                  "あ",
+                  "a"
+                ],
+                [
+                  "い",
+                  "i"
+                ],
+                [
+                  "う",
+                  "u"
+                ],
+                [
+                  "え",
+                  "e"
+                ],
+                [
+                  "お",
+                  "o"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "k": "p",
+          "x": "Japanese has five vowels and they never change. Say {あ|~a} as in “father”, {い|~i} as in “see”, {う|~u} as in “moon” (with relaxed lips), {え|~e} as in “bed” and {お|~o} as in “more”, but short. Every kana is one short beat."
+        },
+        {
+          "k": "h",
+          "x": "The K row"
+        },
+        {
+          "k": "kana",
+          "rows": [
+            {
+              "l": "K",
+              "n": 5,
+              "c": [
+                [
+                  "か",
+                  "ka"
+                ],
+                [
+                  "き",
+                  "ki"
+                ],
+                [
+                  "く",
+                  "ku"
+                ],
+                [
+                  "け",
+                  "ke"
+                ],
+                [
+                  "こ",
+                  "ko"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "k": "p",
+          "x": "Every other row is a consonant followed by the five vowels, always in the order a, i, u, e, o. So k + a is {か|~ka}, k + i is {き|~ki}, and so on. The Japanese k is a little softer than the English one, with no puff of air after it."
+        },
+        {
+          "k": "h",
+          "x": "Words you can read already"
+        },
+        {
+          "k": "words",
+          "items": [
+            {
+              "jp": "あい",
+              "en": "love"
+            },
+            {
+              "jp": "あお",
+              "en": "blue"
+            },
+            {
+              "jp": "あか",
+              "en": "red"
+            },
+            {
+              "jp": "いえ",
+              "en": "house"
+            },
+            {
+              "jp": "うえ",
+              "en": "above"
+            },
+            {
+              "jp": "え",
+              "en": "picture"
+            },
+            {
+              "jp": "かお",
+              "en": "face"
+            },
+            {
+              "jp": "えき",
+              "en": "station"
+            },
+            {
+              "jp": "ここ",
+              "en": "here"
+            },
+            {
+              "jp": "いく",
+              "en": "to go"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Look-alikes"
+        },
+        {
+          "k": "list",
+          "items": [
+            "{あ|~a} and {お|~o} both have a loop, but {お|~o} has a small stroke at the top right and {あ|~a} does not.",
+            "You will meet {さ|~sa} soon, in the next step. {き|~ki} has two bars across, {さ|~sa} has only one."
+          ]
+        },
+        {
+          "k": "tip",
+          "x": "Say each character out loud when you look at it, and write it on paper a few times, one stroke at a time, from top to bottom and from left to right. Writing is the best way to remember the shapes. Use “Cover the romaji” above the charts to test yourself."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "け",
+          "opts": [
+            "ke",
+            "ku",
+            "ki",
+            "u"
+          ],
+          "a": 0,
+          "why": "け is “ke”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "え",
+          "opts": [
+            "e",
+            "ke",
+            "i",
+            "ki"
+          ],
+          "a": 0,
+          "why": "え is “e”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "い",
+          "opts": [
+            "i",
+            "ki",
+            "ko",
+            "u"
+          ],
+          "a": 0,
+          "why": "い is “i”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "お",
+          "opts": [
+            "o",
+            "ko",
+            "ki",
+            "u"
+          ],
+          "a": 0,
+          "why": "お is “o”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "く",
+          "opts": [
+            "ku",
+            "ke",
+            "ko",
+            "o"
+          ],
+          "a": 0,
+          "why": "く is “ku”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "あ",
+          "opts": [
+            "a",
+            "ka",
+            "u",
+            "o"
+          ],
+          "a": 0,
+          "why": "あ is “a”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "こ",
+          "opts": [
+            "ko",
+            "o",
+            "ki",
+            "a"
+          ],
+          "a": 0,
+          "why": "こ is “ko”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "き",
+          "opts": [
+            "ki",
+            "ke",
+            "i",
+            "o"
+          ],
+          "a": 0,
+          "why": "き is “ki”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "う",
+          "opts": [
+            "u",
+            "ku",
+            "i",
+            "a"
+          ],
+          "a": 0,
+          "why": "う is “u”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "か",
+          "opts": [
+            "ka",
+            "ku",
+            "ki",
+            "i"
+          ],
+          "a": 0,
+          "why": "か is “ka”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "か",
+              "ka"
+            ],
+            [
+              "う",
+              "u"
+            ],
+            [
+              "く",
+              "ku"
+            ],
+            [
+              "お",
+              "o"
+            ],
+            [
+              "こ",
+              "ko"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "き",
+              "ki"
+            ],
+            [
+              "い",
+              "i"
+            ],
+            [
+              "あ",
+              "a"
+            ],
+            [
+              "え",
+              "e"
+            ],
+            [
+              "け",
+              "ke"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “ke”?",
+          "opts": [
+            "け",
+            "か",
+            "く",
+            "き"
+          ],
+          "a": 0,
+          "why": "け is “ke”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “e”?",
+          "opts": [
+            "え",
+            "く",
+            "こ",
+            "い"
+          ],
+          "a": 0,
+          "why": "え is “e”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “i”?",
+          "opts": [
+            "い",
+            "か",
+            "く",
+            "き"
+          ],
+          "a": 0,
+          "why": "い is “i”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “o”?",
+          "opts": [
+            "お",
+            "あ",
+            "き",
+            "え"
+          ],
+          "a": 0,
+          "why": "お is “o”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "あい",
+          "opts": [
+            "love",
+            "above",
+            "house",
+            "picture"
+          ],
+          "a": 0,
+          "why": "あい is “love”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "あお",
+          "opts": [
+            "blue",
+            "station",
+            "here",
+            "face"
+          ],
+          "a": 0,
+          "why": "あお is “blue”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "え",
+          "opts": [
+            "picture",
+            "blue",
+            "house",
+            "love"
+          ],
+          "a": 0,
+          "why": "え is “picture”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "えき",
+          "opts": [
+            "eki",
+            "kaki",
+            "uki",
+            "iki"
+          ],
+          "a": 0,
+          "why": "えき is read “eki”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "いく",
+          "opts": [
+            "iku",
+            "iu",
+            "ika",
+            "io"
+          ],
+          "a": 0,
+          "why": "いく is read “iku”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “house” in hiragana.",
+          "a": [
+            "いえ"
+          ],
+          "why": "house is written いえ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “face” in hiragana.",
+          "a": [
+            "かお"
+          ],
+          "why": "face is written かお.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “station” in hiragana.",
+          "a": [
+            "えき"
+          ],
+          "why": "station is written えき.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "station",
+          "w": [
+            "え",
+            "き"
+          ],
+          "x": [
+            "あ",
+            "い"
+          ],
+          "why": "station is えき."
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "type": "kana",
+      "title": "S, T and N",
+      "sub": "Fifteen more characters",
+      "min": 10,
+      "ro": "lesson",
+      "blocks": [
+        {
+          "k": "p",
+          "x": "Fifteen more characters: the S row, the T row and the N row. Three of them are not spelled the way you would guess from English letters, so read the notes under the chart."
+        },
+        {
+          "k": "kana",
+          "rows": [
+            {
+              "l": "S",
+              "n": 5,
+              "c": [
+                [
+                  "さ",
+                  "sa"
+                ],
+                [
+                  "し",
+                  "shi"
+                ],
+                [
+                  "す",
+                  "su"
+                ],
+                [
+                  "せ",
+                  "se"
+                ],
+                [
+                  "そ",
+                  "so"
+                ]
+              ]
+            },
+            {
+              "l": "T",
+              "n": 5,
+              "c": [
+                [
+                  "た",
+                  "ta"
+                ],
+                [
+                  "ち",
+                  "chi"
+                ],
+                [
+                  "つ",
+                  "tsu"
+                ],
+                [
+                  "て",
+                  "te"
+                ],
+                [
+                  "と",
+                  "to"
+                ]
+              ]
+            },
+            {
+              "l": "N",
+              "n": 5,
+              "c": [
+                [
+                  "な",
+                  "na"
+                ],
+                [
+                  "に",
+                  "ni"
+                ],
+                [
+                  "ぬ",
+                  "nu"
+                ],
+                [
+                  "ね",
+                  "ne"
+                ],
+                [
+                  "の",
+                  "no"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "items": [
+            "{し|~shi} is not “si”. It sounds like “she” without the e: shi.",
+            "{ち|~chi} is not “ti”. It sounds like the “chee” of “cheese”: chi.",
+            "{つ|~tsu} is not “tu”. It is the “ts” of “cats” followed by u: tsu.",
+            "The u of {す|~su} and {つ|~tsu} is often so short that you hardly hear it at the end of a word. {です|~desu} is closer to “dess” than to “de-su”."
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Words you can read now"
+        },
+        {
+          "k": "words",
+          "items": [
+            {
+              "jp": "さかな",
+              "en": "fish"
+            },
+            {
+              "jp": "すし",
+              "en": "sushi"
+            },
+            {
+              "jp": "ねこ",
+              "en": "cat"
+            },
+            {
+              "jp": "いす",
+              "en": "chair"
+            },
+            {
+              "jp": "かさ",
+              "en": "umbrella"
+            },
+            {
+              "jp": "くつ",
+              "en": "shoes"
+            },
+            {
+              "jp": "つくえ",
+              "en": "desk"
+            },
+            {
+              "jp": "おいしい",
+              "en": "delicious"
+            },
+            {
+              "jp": "あした",
+              "en": "tomorrow"
+            },
+            {
+              "jp": "なつ",
+              "en": "summer"
+            },
+            {
+              "jp": "にく",
+              "en": "meat"
+            },
+            {
+              "jp": "せかい",
+              "en": "world"
+            },
+            {
+              "jp": "とけい",
+              "en": "clock, watch"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Look-alikes"
+        },
+        {
+          "k": "list",
+          "items": [
+            "{き|~ki} and {さ|~sa}: {き|~ki} has two bars, {さ|~sa} has one.",
+            "{し|~shi} and {つ|~tsu}: {し|~shi} is a tall hook like the letter J, {つ|~tsu} is a wide, flat curve.",
+            "{な|~na} and {た|~ta}: both start with a cross on the left. {な|~na} ends in a loop at the bottom right, and {た|~ta} ends in two short bars, like {こ|~ko}."
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ね",
+          "opts": [
+            "ne",
+            "ni",
+            "se",
+            "so"
+          ],
+          "a": 0,
+          "why": "ね is “ne”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "そ",
+          "opts": [
+            "so",
+            "se",
+            "shi",
+            "na"
+          ],
+          "a": 0,
+          "why": "そ is “so”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぬ",
+          "opts": [
+            "nu",
+            "na",
+            "su",
+            "te"
+          ],
+          "a": 0,
+          "why": "ぬ is “nu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "さ",
+          "opts": [
+            "sa",
+            "shi",
+            "na",
+            "tsu"
+          ],
+          "a": 0,
+          "why": "さ is “sa”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "す",
+          "opts": [
+            "su",
+            "se",
+            "tsu",
+            "ne"
+          ],
+          "a": 0,
+          "why": "す is “su”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ち",
+          "opts": [
+            "chi",
+            "ni",
+            "shi",
+            "tsu"
+          ],
+          "a": 0,
+          "why": "ち is “chi”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "せ",
+          "opts": [
+            "se",
+            "shi",
+            "te",
+            "na"
+          ],
+          "a": 0,
+          "why": "せ is “se”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "て",
+          "opts": [
+            "te",
+            "se",
+            "ta",
+            "nu"
+          ],
+          "a": 0,
+          "why": "て is “te”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "に",
+          "opts": [
+            "ni",
+            "nu",
+            "no",
+            "sa"
+          ],
+          "a": 0,
+          "why": "に is “ni”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "な",
+          "opts": [
+            "na",
+            "ne",
+            "nu",
+            "to"
+          ],
+          "a": 0,
+          "why": "な is “na”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "に",
+              "ni"
+            ],
+            [
+              "せ",
+              "se"
+            ],
+            [
+              "ち",
+              "chi"
+            ],
+            [
+              "さ",
+              "sa"
+            ],
+            [
+              "た",
+              "ta"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "と",
+              "to"
+            ],
+            [
+              "す",
+              "su"
+            ],
+            [
+              "そ",
+              "so"
+            ],
+            [
+              "て",
+              "te"
+            ],
+            [
+              "し",
+              "shi"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “chi”?",
+          "opts": [
+            "ち",
+            "さ",
+            "き",
+            "せ"
+          ],
+          "a": 0,
+          "why": "ち is “chi”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “se”?",
+          "opts": [
+            "せ",
+            "ち",
+            "た",
+            "ぬ"
+          ],
+          "a": 0,
+          "why": "せ is “se”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “te”?",
+          "opts": [
+            "て",
+            "さ",
+            "そ",
+            "と"
+          ],
+          "a": 0,
+          "why": "て is “te”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “ni”?",
+          "opts": [
+            "に",
+            "こ",
+            "せ",
+            "す"
+          ],
+          "a": 0,
+          "why": "に is “ni”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "なつ",
+          "opts": [
+            "summer",
+            "to go",
+            "house",
+            "sushi"
+          ],
+          "a": 0,
+          "why": "なつ is “summer”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "かさ",
+          "opts": [
+            "umbrella",
+            "summer",
+            "sushi",
+            "shoes"
+          ],
+          "a": 0,
+          "why": "かさ is “umbrella”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "いす",
+          "opts": [
+            "chair",
+            "picture",
+            "clock, watch",
+            "house"
+          ],
+          "a": 0,
+          "why": "いす is “chair”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "すし",
+          "opts": [
+            "sushi",
+            "sutsu",
+            "suto",
+            "suta"
+          ],
+          "a": 0,
+          "why": "すし is read “sushi”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "とけい",
+          "opts": [
+            "tokei",
+            "tokenu",
+            "tokeno",
+            "tokechi"
+          ],
+          "a": 0,
+          "why": "とけい is read “tokei”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “tomorrow” in hiragana.",
+          "a": [
+            "あした"
+          ],
+          "why": "tomorrow is written あした.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “world” in hiragana.",
+          "a": [
+            "せかい"
+          ],
+          "why": "world is written せかい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “delicious” in hiragana.",
+          "a": [
+            "おいしい"
+          ],
+          "why": "delicious is written おいしい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "delicious",
+          "w": [
+            "お",
+            "い",
+            "し",
+            "い"
+          ],
+          "x": [
+            "さ",
+            "す"
+          ],
+          "why": "delicious is おいしい."
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "type": "kana",
+      "title": "H, M and Y",
+      "sub": "Thirteen more characters",
+      "min": 10,
+      "ro": "lesson",
+      "blocks": [
+        {
+          "k": "p",
+          "x": "Thirteen more characters, the H row, the M row and the Y row. The Y row has only three, because “yi” and “ye” do not exist in Japanese."
+        },
+        {
+          "k": "kana",
+          "rows": [
+            {
+              "l": "H",
+              "n": 5,
+              "c": [
+                [
+                  "は",
+                  "ha"
+                ],
+                [
+                  "ひ",
+                  "hi"
+                ],
+                [
+                  "ふ",
+                  "fu"
+                ],
+                [
+                  "へ",
+                  "he"
+                ],
+                [
+                  "ほ",
+                  "ho"
+                ]
+              ]
+            },
+            {
+              "l": "M",
+              "n": 5,
+              "c": [
+                [
+                  "ま",
+                  "ma"
+                ],
+                [
+                  "み",
+                  "mi"
+                ],
+                [
+                  "む",
+                  "mu"
+                ],
+                [
+                  "め",
+                  "me"
+                ],
+                [
+                  "も",
+                  "mo"
+                ]
+              ]
+            },
+            {
+              "l": "Y",
+              "n": 5,
+              "c": [
+                [
+                  "や",
+                  "ya"
+                ],
+                null,
+                [
+                  "ゆ",
+                  "yu"
+                ],
+                null,
+                [
+                  "よ",
+                  "yo"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "items": [
+            "{ふ|~fu} is neither a clear “f” nor a clear “h”. Blow gently between your lips, as if you were cooling soup, and say u.",
+            "{は|~ha} and {へ|~he} have a second job. When they are particles (small words that show the job of a word in a sentence) they are read “wa” and “e”. The step about small っ, long vowels and particles explains it. For now they are “ha” and “he”.",
+            "{や|~ya}, {ゆ|~yu} and {よ|~yo} start with a quick “y” as in “yes”."
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Words you can read now"
+        },
+        {
+          "k": "words",
+          "items": [
+            {
+              "jp": "はな",
+              "en": "flower"
+            },
+            {
+              "jp": "ひと",
+              "en": "person"
+            },
+            {
+              "jp": "ふね",
+              "en": "ship"
+            },
+            {
+              "jp": "へや",
+              "en": "room"
+            },
+            {
+              "jp": "ほし",
+              "en": "star"
+            },
+            {
+              "jp": "みみ",
+              "en": "ear"
+            },
+            {
+              "jp": "もの",
+              "en": "thing"
+            },
+            {
+              "jp": "やま",
+              "en": "mountain"
+            },
+            {
+              "jp": "ゆき",
+              "en": "snow"
+            },
+            {
+              "jp": "あめ",
+              "en": "rain"
+            },
+            {
+              "jp": "みせ",
+              "en": "shop"
+            },
+            {
+              "jp": "おはよう",
+              "en": "good morning"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Look-alikes"
+        },
+        {
+          "k": "list",
+          "items": [
+            "{は|~ha} and {ほ|~ho}: {ほ|~ho} has one more bar than {は|~ha}.",
+            "{ま|~ma} and {も|~mo}: {ま|~ma} has a loop at the bottom, {も|~mo} has two bars and no loop.",
+            "{ぬ|~nu} and {め|~me}: {ぬ|~nu} ends in a small loop, {め|~me} does not. You know {の|~no} too."
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ひ",
+          "opts": [
+            "hi",
+            "he",
+            "ho",
+            "yu"
+          ],
+          "a": 0,
+          "why": "ひ is “hi”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "へ",
+          "opts": [
+            "he",
+            "hi",
+            "me",
+            "ma"
+          ],
+          "a": 0,
+          "why": "へ is “he”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "む",
+          "opts": [
+            "mu",
+            "me",
+            "ma",
+            "hi"
+          ],
+          "a": 0,
+          "why": "む is “mu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "よ",
+          "opts": [
+            "yo",
+            "ho",
+            "yu",
+            "ma"
+          ],
+          "a": 0,
+          "why": "よ is “yo”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ま",
+          "opts": [
+            "ma",
+            "me",
+            "mu",
+            "fu"
+          ],
+          "a": 0,
+          "why": "ま is “ma”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "も",
+          "opts": [
+            "mo",
+            "me",
+            "mi",
+            "ya"
+          ],
+          "a": 0,
+          "why": "も is “mo”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ほ",
+          "opts": [
+            "ho",
+            "ha",
+            "mo",
+            "mi"
+          ],
+          "a": 0,
+          "why": "ほ is “ho”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ふ",
+          "opts": [
+            "fu",
+            "mu",
+            "yu",
+            "mi"
+          ],
+          "a": 0,
+          "why": "ふ is “fu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "や",
+          "opts": [
+            "ya",
+            "yo",
+            "yu",
+            "ho"
+          ],
+          "a": 0,
+          "why": "や is “ya”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "み",
+          "opts": [
+            "mi",
+            "me",
+            "ma",
+            "he"
+          ],
+          "a": 0,
+          "why": "み is “mi”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "み",
+              "mi"
+            ],
+            [
+              "も",
+              "mo"
+            ],
+            [
+              "へ",
+              "he"
+            ],
+            [
+              "ひ",
+              "hi"
+            ],
+            [
+              "ゆ",
+              "yu"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "よ",
+              "yo"
+            ],
+            [
+              "や",
+              "ya"
+            ],
+            [
+              "は",
+              "ha"
+            ],
+            [
+              "む",
+              "mu"
+            ],
+            [
+              "ま",
+              "ma"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “fu”?",
+          "opts": [
+            "ふ",
+            "め",
+            "や",
+            "も"
+          ],
+          "a": 0,
+          "why": "ふ is “fu”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “ya”?",
+          "opts": [
+            "や",
+            "ふ",
+            "ほ",
+            "ひ"
+          ],
+          "a": 0,
+          "why": "や is “ya”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “mi”?",
+          "opts": [
+            "み",
+            "は",
+            "む",
+            "ま"
+          ],
+          "a": 0,
+          "why": "み is “mi”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “me”?",
+          "opts": [
+            "め",
+            "ぬ",
+            "の",
+            "ふ"
+          ],
+          "a": 0,
+          "why": "め is “me”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "やま",
+          "opts": [
+            "mountain",
+            "sushi",
+            "station",
+            "ear"
+          ],
+          "a": 0,
+          "why": "やま is “mountain”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "ほし",
+          "opts": [
+            "star",
+            "tomorrow",
+            "delicious",
+            "above"
+          ],
+          "a": 0,
+          "why": "ほし is “star”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "あめ",
+          "opts": [
+            "rain",
+            "tomorrow",
+            "desk",
+            "sushi"
+          ],
+          "a": 0,
+          "why": "あめ is “rain”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "はな",
+          "opts": [
+            "hana",
+            "hata",
+            "hayo",
+            "haho"
+          ],
+          "a": 0,
+          "why": "はな is read “hana”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "おはよう",
+          "opts": [
+            "ohayou",
+            "ohafuu",
+            "ohahiu",
+            "ohahou"
+          ],
+          "a": 0,
+          "why": "おはよう is read “ohayou”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “ear” in hiragana.",
+          "a": [
+            "みみ"
+          ],
+          "why": "ear is written みみ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “mountain” in hiragana.",
+          "a": [
+            "やま"
+          ],
+          "why": "mountain is written やま.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “room” in hiragana.",
+          "a": [
+            "へや"
+          ],
+          "why": "room is written へや.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "good morning",
+          "w": [
+            "お",
+            "は",
+            "よ",
+            "う"
+          ],
+          "x": [
+            "ひ",
+            "ふ"
+          ],
+          "why": "good morning is おはよう."
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "type": "kana",
+      "title": "R, W and ん",
+      "sub": "The last eight of the basic set",
+      "min": 12,
+      "ro": "lesson",
+      "blocks": [
+        {
+          "k": "p",
+          "x": "The last eight of the basic set: the R row, {わ|~wa}, {を|~o} and {ん|~n}. After this step you know every basic hiragana."
+        },
+        {
+          "k": "kana",
+          "rows": [
+            {
+              "l": "R",
+              "n": 5,
+              "c": [
+                [
+                  "ら",
+                  "ra"
+                ],
+                [
+                  "り",
+                  "ri"
+                ],
+                [
+                  "る",
+                  "ru"
+                ],
+                [
+                  "れ",
+                  "re"
+                ],
+                [
+                  "ろ",
+                  "ro"
+                ]
+              ]
+            },
+            {
+              "l": "W",
+              "n": 5,
+              "c": [
+                [
+                  "わ",
+                  "wa"
+                ],
+                null,
+                null,
+                null,
+                [
+                  "を",
+                  "o"
+                ]
+              ]
+            },
+            {
+              "l": "N",
+              "n": 5,
+              "c": [
+                [
+                  "ん",
+                  "n"
+                ],
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "items": [
+            "The Japanese r is a quick tap of the tongue just behind your upper teeth, a bit like the “tt” of the American “butter”. To an English ear it can sound like r, l or d.",
+            "{を|~o} sounds exactly like {お|~o}. It is used only as a particle, to mark the object of a verb. On a keyboard you type it with “wo”.",
+            "{ん|~n} is a beat of its own: a nasal “n” with no vowel after it. It is held for a whole beat, as in {ほん|~hon} (ho-n, a book). Before a vowel or y, romaji puts an apostrophe after it: {ほんや|~hon’ya} is hon’ya, so that it is not read ho-nya."
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Words you can read now"
+        },
+        {
+          "k": "words",
+          "items": [
+            {
+              "jp": "さくら",
+              "en": "cherry blossom"
+            },
+            {
+              "jp": "くるま",
+              "en": "car"
+            },
+            {
+              "jp": "ほん",
+              "en": "book"
+            },
+            {
+              "jp": "みかん",
+              "en": "mandarin orange"
+            },
+            {
+              "jp": "せんせい",
+              "en": "teacher"
+            },
+            {
+              "jp": "わたし",
+              "en": "I, me"
+            },
+            {
+              "jp": "これ",
+              "en": "this"
+            },
+            {
+              "jp": "いろ",
+              "en": "colour"
+            },
+            {
+              "jp": "にほん",
+              "en": "Japan"
+            },
+            {
+              "jp": "みなさん",
+              "en": "everyone"
+            },
+            {
+              "jp": "こんにちは",
+              "en": "hello"
+            },
+            {
+              "jp": "さようなら",
+              "en": "goodbye"
+            },
+            {
+              "jp": "すみません",
+              "en": "excuse me"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Look-alikes"
+        },
+        {
+          "k": "list",
+          "items": [
+            "{ね|~ne}, {れ|~re} and {わ|~wa} share the same left stroke. {ね|~ne} ends in a small loop, {れ|~re} kicks out to the right, {わ|~wa} curls back.",
+            "{る|~ru} and {ろ|~ro}: {る|~ru} ends in a small loop, {ろ|~ro} does not."
+          ]
+        },
+        {
+          "k": "h",
+          "x": "The whole chart"
+        },
+        {
+          "k": "p",
+          "x": "All the basic hiragana in one chart. This is the one to keep coming back to."
+        },
+        {
+          "k": "kana",
+          "rows": [
+            {
+              "l": "Vowels",
+              "n": 5,
+              "c": [
+                [
+                  "あ",
+                  "a"
+                ],
+                [
+                  "い",
+                  "i"
+                ],
+                [
+                  "う",
+                  "u"
+                ],
+                [
+                  "え",
+                  "e"
+                ],
+                [
+                  "お",
+                  "o"
+                ]
+              ]
+            },
+            {
+              "l": "K",
+              "n": 5,
+              "c": [
+                [
+                  "か",
+                  "ka"
+                ],
+                [
+                  "き",
+                  "ki"
+                ],
+                [
+                  "く",
+                  "ku"
+                ],
+                [
+                  "け",
+                  "ke"
+                ],
+                [
+                  "こ",
+                  "ko"
+                ]
+              ]
+            },
+            {
+              "l": "S",
+              "n": 5,
+              "c": [
+                [
+                  "さ",
+                  "sa"
+                ],
+                [
+                  "し",
+                  "shi"
+                ],
+                [
+                  "す",
+                  "su"
+                ],
+                [
+                  "せ",
+                  "se"
+                ],
+                [
+                  "そ",
+                  "so"
+                ]
+              ]
+            },
+            {
+              "l": "T",
+              "n": 5,
+              "c": [
+                [
+                  "た",
+                  "ta"
+                ],
+                [
+                  "ち",
+                  "chi"
+                ],
+                [
+                  "つ",
+                  "tsu"
+                ],
+                [
+                  "て",
+                  "te"
+                ],
+                [
+                  "と",
+                  "to"
+                ]
+              ]
+            },
+            {
+              "l": "N",
+              "n": 5,
+              "c": [
+                [
+                  "な",
+                  "na"
+                ],
+                [
+                  "に",
+                  "ni"
+                ],
+                [
+                  "ぬ",
+                  "nu"
+                ],
+                [
+                  "ね",
+                  "ne"
+                ],
+                [
+                  "の",
+                  "no"
+                ]
+              ]
+            },
+            {
+              "l": "H",
+              "n": 5,
+              "c": [
+                [
+                  "は",
+                  "ha"
+                ],
+                [
+                  "ひ",
+                  "hi"
+                ],
+                [
+                  "ふ",
+                  "fu"
+                ],
+                [
+                  "へ",
+                  "he"
+                ],
+                [
+                  "ほ",
+                  "ho"
+                ]
+              ]
+            },
+            {
+              "l": "M",
+              "n": 5,
+              "c": [
+                [
+                  "ま",
+                  "ma"
+                ],
+                [
+                  "み",
+                  "mi"
+                ],
+                [
+                  "む",
+                  "mu"
+                ],
+                [
+                  "め",
+                  "me"
+                ],
+                [
+                  "も",
+                  "mo"
+                ]
+              ]
+            },
+            {
+              "l": "Y",
+              "n": 5,
+              "c": [
+                [
+                  "や",
+                  "ya"
+                ],
+                null,
+                [
+                  "ゆ",
+                  "yu"
+                ],
+                null,
+                [
+                  "よ",
+                  "yo"
+                ]
+              ]
+            },
+            {
+              "l": "R",
+              "n": 5,
+              "c": [
+                [
+                  "ら",
+                  "ra"
+                ],
+                [
+                  "り",
+                  "ri"
+                ],
+                [
+                  "る",
+                  "ru"
+                ],
+                [
+                  "れ",
+                  "re"
+                ],
+                [
+                  "ろ",
+                  "ro"
+                ]
+              ]
+            },
+            {
+              "l": "W",
+              "n": 5,
+              "c": [
+                [
+                  "わ",
+                  "wa"
+                ],
+                null,
+                null,
+                null,
+                [
+                  "を",
+                  "o"
+                ]
+              ]
+            },
+            {
+              "l": "n",
+              "n": 5,
+              "c": [
+                [
+                  "ん",
+                  "n"
+                ],
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "る",
+          "opts": [
+            "ru",
+            "ri",
+            "ro",
+            "wa"
+          ],
+          "a": 0,
+          "why": "る is “ru”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "を",
+          "opts": [
+            "o",
+            "ro",
+            "ru",
+            "n"
+          ],
+          "a": 0,
+          "why": "を is “o”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ら",
+          "opts": [
+            "ra",
+            "ru",
+            "re",
+            "o"
+          ],
+          "a": 0,
+          "why": "ら is “ra”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "わ",
+          "opts": [
+            "wa",
+            "ra",
+            "o",
+            "re"
+          ],
+          "a": 0,
+          "why": "わ is “wa”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "れ",
+          "opts": [
+            "re",
+            "ru",
+            "ra",
+            "o"
+          ],
+          "a": 0,
+          "why": "れ is “re”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ん",
+          "opts": [
+            "n",
+            "ra",
+            "ri",
+            "re"
+          ],
+          "a": 0,
+          "why": "ん is “n”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ろ",
+          "opts": [
+            "ro",
+            "ra",
+            "ri",
+            "n"
+          ],
+          "a": 0,
+          "why": "ろ is “ro”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "り",
+          "opts": [
+            "ri",
+            "ru",
+            "re",
+            "o"
+          ],
+          "a": 0,
+          "why": "り is “ri”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "ろ",
+              "ro"
+            ],
+            [
+              "る",
+              "ru"
+            ],
+            [
+              "れ",
+              "re"
+            ],
+            [
+              "り",
+              "ri"
+            ],
+            [
+              "ん",
+              "n"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "わ",
+              "wa"
+            ],
+            [
+              "ら",
+              "ra"
+            ],
+            [
+              "る",
+              "ru"
+            ],
+            [
+              "ん",
+              "n"
+            ],
+            [
+              "ろ",
+              "ro"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “ru”?",
+          "opts": [
+            "る",
+            "ろ",
+            "り",
+            "れ"
+          ],
+          "a": 0,
+          "why": "る is “ru”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “ra”?",
+          "opts": [
+            "ら",
+            "う",
+            "わ",
+            "ろ"
+          ],
+          "a": 0,
+          "why": "ら is “ra”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “wa”?",
+          "opts": [
+            "わ",
+            "ね",
+            "れ",
+            "る"
+          ],
+          "a": 0,
+          "why": "わ is “wa”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “re”?",
+          "opts": [
+            "れ",
+            "ね",
+            "わ",
+            "り"
+          ],
+          "a": 0,
+          "why": "れ is “re”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "すみません",
+          "opts": [
+            "excuse me",
+            "colour",
+            "delicious",
+            "to go"
+          ],
+          "a": 0,
+          "why": "すみません is “excuse me”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "これ",
+          "opts": [
+            "this",
+            "I, me",
+            "station",
+            "love"
+          ],
+          "a": 0,
+          "why": "これ is “this”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "こんにちは",
+          "opts": [
+            "hello",
+            "fish",
+            "mountain",
+            "rain"
+          ],
+          "a": 0,
+          "why": "こんにちは is “hello”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "わたし",
+          "opts": [
+            "watashi",
+            "wanashi",
+            "waroshi",
+            "waoshi"
+          ],
+          "a": 0,
+          "why": "わたし is read “watashi”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "せんせい",
+          "opts": [
+            "sensei",
+            "nnsei",
+            "ronsei",
+            "onsei"
+          ],
+          "a": 0,
+          "why": "せんせい is read “sensei”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “I, me” in hiragana.",
+          "a": [
+            "わたし"
+          ],
+          "why": "I, me is written わたし.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “colour” in hiragana.",
+          "a": [
+            "いろ"
+          ],
+          "why": "colour is written いろ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “cherry blossom” in hiragana.",
+          "a": [
+            "さくら"
+          ],
+          "why": "cherry blossom is written さくら.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "teacher",
+          "w": [
+            "せ",
+            "ん",
+            "せ",
+            "い"
+          ],
+          "x": [
+            "ら",
+            "り"
+          ],
+          "why": "teacher is せんせい."
+        }
+      ]
+    },
+    {
+      "id": "h5",
+      "type": "kana",
+      "title": "Voiced sounds",
+      "sub": "Two small marks change the sound",
+      "min": 12,
+      "ro": "lesson",
+      "blocks": [
+        {
+          "k": "p",
+          "x": "You do not need new shapes for the next 25 sounds. Two small dashes (called dakuten, ゛) on a kana make its consonant voiced: k becomes g, s becomes z, t becomes d and h becomes b. A small circle (handakuten, ゜) on a kana of the H row makes it p."
+        },
+        {
+          "k": "table",
+          "head": [
+            "Plain",
+            "With ゛",
+            "With ゜"
+          ],
+          "rows": [
+            [
+              "か",
+              "が",
+              ""
+            ],
+            [
+              "さ",
+              "ざ",
+              ""
+            ],
+            [
+              "た",
+              "だ",
+              ""
+            ],
+            [
+              "は",
+              "ば",
+              "ぱ"
+            ]
+          ]
+        },
+        {
+          "k": "kana",
+          "rows": [
+            {
+              "l": "G",
+              "n": 5,
+              "c": [
+                [
+                  "が",
+                  "ga"
+                ],
+                [
+                  "ぎ",
+                  "gi"
+                ],
+                [
+                  "ぐ",
+                  "gu"
+                ],
+                [
+                  "げ",
+                  "ge"
+                ],
+                [
+                  "ご",
+                  "go"
+                ]
+              ]
+            },
+            {
+              "l": "Z",
+              "n": 5,
+              "c": [
+                [
+                  "ざ",
+                  "za"
+                ],
+                [
+                  "じ",
+                  "ji"
+                ],
+                [
+                  "ず",
+                  "zu"
+                ],
+                [
+                  "ぜ",
+                  "ze"
+                ],
+                [
+                  "ぞ",
+                  "zo"
+                ]
+              ]
+            },
+            {
+              "l": "D",
+              "n": 5,
+              "c": [
+                [
+                  "だ",
+                  "da"
+                ],
+                [
+                  "ぢ",
+                  "ji"
+                ],
+                [
+                  "づ",
+                  "zu"
+                ],
+                [
+                  "で",
+                  "de"
+                ],
+                [
+                  "ど",
+                  "do"
+                ]
+              ]
+            },
+            {
+              "l": "B",
+              "n": 5,
+              "c": [
+                [
+                  "ば",
+                  "ba"
+                ],
+                [
+                  "び",
+                  "bi"
+                ],
+                [
+                  "ぶ",
+                  "bu"
+                ],
+                [
+                  "べ",
+                  "be"
+                ],
+                [
+                  "ぼ",
+                  "bo"
+                ]
+              ]
+            },
+            {
+              "l": "P",
+              "n": 5,
+              "c": [
+                [
+                  "ぱ",
+                  "pa"
+                ],
+                [
+                  "ぴ",
+                  "pi"
+                ],
+                [
+                  "ぷ",
+                  "pu"
+                ],
+                [
+                  "ぺ",
+                  "pe"
+                ],
+                [
+                  "ぽ",
+                  "po"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "items": [
+            "{じ|~ji} is “ji” as in “jeep”, and {ぢ|~ji} sounds the same. {ず|~zu} and {づ|~zu} sound the same too. ぢ and づ are rare: you will mostly meet じ and ず. On a keyboard, type “di” for ぢ and “du” for づ.",
+            "Only the K, S, T and H rows take the marks. Kana such as {な|~na} or {ま|~ma} never do."
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Words you can read now"
+        },
+        {
+          "k": "words",
+          "items": [
+            {
+              "jp": "がくせい",
+              "en": "student"
+            },
+            {
+              "jp": "ごはん",
+              "en": "rice, a meal"
+            },
+            {
+              "jp": "かばん",
+              "en": "bag"
+            },
+            {
+              "jp": "えんぴつ",
+              "en": "pencil"
+            },
+            {
+              "jp": "だいがく",
+              "en": "university"
+            },
+            {
+              "jp": "ともだち",
+              "en": "friend"
+            },
+            {
+              "jp": "ありがとう",
+              "en": "thank you"
+            },
+            {
+              "jp": "でんわ",
+              "en": "telephone"
+            },
+            {
+              "jp": "りんご",
+              "en": "apple"
+            },
+            {
+              "jp": "おんがく",
+              "en": "music"
+            },
+            {
+              "jp": "どうぞ",
+              "en": "please"
+            },
+            {
+              "jp": "だれ",
+              "en": "who"
+            },
+            {
+              "jp": "ごめんなさい",
+              "en": "I'm sorry"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Look-alikes"
+        },
+        {
+          "k": "list",
+          "items": [
+            "{は|~ha}, {ば|~ba} and {ぱ|~pa}: two dashes mean b, a circle means p.",
+            "{た|~ta} and {だ|~da}, {て|~te} and {で|~de}: the marks change the sound, not the shape."
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "だ",
+          "opts": [
+            "da",
+            "za",
+            "do",
+            "zo"
+          ],
+          "a": 0,
+          "why": "だ is “da”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "げ",
+          "opts": [
+            "ge",
+            "ga",
+            "go",
+            "bu"
+          ],
+          "a": 0,
+          "why": "げ is “ge”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぺ",
+          "opts": [
+            "pe",
+            "pi",
+            "de",
+            "gu"
+          ],
+          "a": 0,
+          "why": "ぺ is “pe”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぶ",
+          "opts": [
+            "bu",
+            "bo",
+            "be",
+            "po"
+          ],
+          "a": 0,
+          "why": "ぶ is “bu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぽ",
+          "opts": [
+            "po",
+            "pu",
+            "pe",
+            "ge"
+          ],
+          "a": 0,
+          "why": "ぽ is “po”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "で",
+          "opts": [
+            "de",
+            "be",
+            "da",
+            "za"
+          ],
+          "a": 0,
+          "why": "で is “de”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ず",
+          "opts": [
+            "zu",
+            "gu",
+            "ze",
+            "po"
+          ],
+          "a": 0,
+          "why": "ず is “zu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぜ",
+          "opts": [
+            "ze",
+            "zu",
+            "de",
+            "ba"
+          ],
+          "a": 0,
+          "why": "ぜ is “ze”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ば",
+          "opts": [
+            "ba",
+            "za",
+            "be",
+            "gu"
+          ],
+          "a": 0,
+          "why": "ば is “ba”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぢ",
+          "opts": [
+            "ji",
+            "gi",
+            "pi",
+            "ga"
+          ],
+          "a": 0,
+          "why": "ぢ is “ji”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぷ",
+          "opts": [
+            "pu",
+            "zu",
+            "pe",
+            "go"
+          ],
+          "a": 0,
+          "why": "ぷ is “pu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぱ",
+          "opts": [
+            "pa",
+            "pe",
+            "po",
+            "ge"
+          ],
+          "a": 0,
+          "why": "ぱ is “pa”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "び",
+              "bi"
+            ],
+            [
+              "ぷ",
+              "pu"
+            ],
+            [
+              "ざ",
+              "za"
+            ],
+            [
+              "ぱ",
+              "pa"
+            ],
+            [
+              "ぶ",
+              "bu"
+            ],
+            [
+              "ぺ",
+              "pe"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "ぜ",
+              "ze"
+            ],
+            [
+              "ぎ",
+              "gi"
+            ],
+            [
+              "ぽ",
+              "po"
+            ],
+            [
+              "で",
+              "de"
+            ],
+            [
+              "ぼ",
+              "bo"
+            ],
+            [
+              "ず",
+              "zu"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "じ",
+              "ji"
+            ],
+            [
+              "が",
+              "ga"
+            ],
+            [
+              "だ",
+              "da"
+            ],
+            [
+              "ご",
+              "go"
+            ],
+            [
+              "ど",
+              "do"
+            ],
+            [
+              "ぴ",
+              "pi"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “de”?",
+          "opts": [
+            "で",
+            "て",
+            "が",
+            "ぞ"
+          ],
+          "a": 0,
+          "why": "で is “de”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “zu”?",
+          "opts": [
+            "ず",
+            "が",
+            "ぶ",
+            "ぱ"
+          ],
+          "a": 0,
+          "why": "ず is “zu”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “ze”?",
+          "opts": [
+            "ぜ",
+            "げ",
+            "ぎ",
+            "で"
+          ],
+          "a": 0,
+          "why": "ぜ is “ze”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “ba”?",
+          "opts": [
+            "ば",
+            "げ",
+            "ぐ",
+            "び"
+          ],
+          "a": 0,
+          "why": "ば is “ba”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "えんぴつ",
+          "opts": [
+            "pencil",
+            "book",
+            "here",
+            "sushi"
+          ],
+          "a": 0,
+          "why": "えんぴつ is “pencil”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "かばん",
+          "opts": [
+            "bag",
+            "rain",
+            "mountain",
+            "everyone"
+          ],
+          "a": 0,
+          "why": "かばん is “bag”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "ごはん",
+          "opts": [
+            "rice, a meal",
+            "I'm sorry",
+            "cherry blossom",
+            "hello"
+          ],
+          "a": 0,
+          "why": "ごはん is “rice, a meal”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "でんわ",
+          "opts": [
+            "denwa",
+            "tenwa",
+            "jinwa",
+            "ginwa"
+          ],
+          "a": 0,
+          "why": "でんわ is read “denwa”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "だいがく",
+          "opts": [
+            "daigaku",
+            "daigahe",
+            "daigaze",
+            "daigazo"
+          ],
+          "a": 0,
+          "why": "だいがく is read “daigaku”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “student” in hiragana.",
+          "a": [
+            "がくせい"
+          ],
+          "why": "student is written がくせい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “university” in hiragana.",
+          "a": [
+            "だいがく"
+          ],
+          "why": "university is written だいがく.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “music” in hiragana.",
+          "a": [
+            "おんがく"
+          ],
+          "why": "music is written おんがく.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "student",
+          "w": [
+            "が",
+            "く",
+            "せ",
+            "い"
+          ],
+          "x": [
+            "ぎ",
+            "ぐ"
+          ],
+          "why": "student is がくせい."
+        }
+      ]
+    },
+    {
+      "id": "h6",
+      "type": "kana",
+      "title": "Combined sounds",
+      "sub": "A small ゃ, ゅ or ょ joins two kana into one sound",
+      "min": 12,
+      "ro": "lesson",
+      "blocks": [
+        {
+          "k": "p",
+          "x": "A small ゃ, ゅ or ょ after a kana of the i column (き, し, ち, に, ひ, み, り, ぎ, じ, び, ぴ) joins the two into one sound: {き|~ki} + ゃ = {きゃ|~kya}. The small kana is written lower and smaller, and the pair is a single beat."
+        },
+        {
+          "k": "note",
+          "x": "Compare {きや|~kiya} (ki-ya, two beats) with {きゃ|~kya} (kya, one beat). Only the size of the second kana is different, so look for it."
+        },
+        {
+          "k": "kana",
+          "rows": [
+            {
+              "l": "K",
+              "n": 3,
+              "c": [
+                [
+                  "きゃ",
+                  "kya"
+                ],
+                [
+                  "きゅ",
+                  "kyu"
+                ],
+                [
+                  "きょ",
+                  "kyo"
+                ]
+              ]
+            },
+            {
+              "l": "SH",
+              "n": 3,
+              "c": [
+                [
+                  "しゃ",
+                  "sha"
+                ],
+                [
+                  "しゅ",
+                  "shu"
+                ],
+                [
+                  "しょ",
+                  "sho"
+                ]
+              ]
+            },
+            {
+              "l": "CH",
+              "n": 3,
+              "c": [
+                [
+                  "ちゃ",
+                  "cha"
+                ],
+                [
+                  "ちゅ",
+                  "chu"
+                ],
+                [
+                  "ちょ",
+                  "cho"
+                ]
+              ]
+            },
+            {
+              "l": "N",
+              "n": 3,
+              "c": [
+                [
+                  "にゃ",
+                  "nya"
+                ],
+                [
+                  "にゅ",
+                  "nyu"
+                ],
+                [
+                  "にょ",
+                  "nyo"
+                ]
+              ]
+            },
+            {
+              "l": "H",
+              "n": 3,
+              "c": [
+                [
+                  "ひゃ",
+                  "hya"
+                ],
+                [
+                  "ひゅ",
+                  "hyu"
+                ],
+                [
+                  "ひょ",
+                  "hyo"
+                ]
+              ]
+            },
+            {
+              "l": "M",
+              "n": 3,
+              "c": [
+                [
+                  "みゃ",
+                  "mya"
+                ],
+                [
+                  "みゅ",
+                  "myu"
+                ],
+                [
+                  "みょ",
+                  "myo"
+                ]
+              ]
+            },
+            {
+              "l": "R",
+              "n": 3,
+              "c": [
+                [
+                  "りゃ",
+                  "rya"
+                ],
+                [
+                  "りゅ",
+                  "ryu"
+                ],
+                [
+                  "りょ",
+                  "ryo"
+                ]
+              ]
+            },
+            {
+              "l": "G",
+              "n": 3,
+              "c": [
+                [
+                  "ぎゃ",
+                  "gya"
+                ],
+                [
+                  "ぎゅ",
+                  "gyu"
+                ],
+                [
+                  "ぎょ",
+                  "gyo"
+                ]
+              ]
+            },
+            {
+              "l": "J",
+              "n": 3,
+              "c": [
+                [
+                  "じゃ",
+                  "ja"
+                ],
+                [
+                  "じゅ",
+                  "ju"
+                ],
+                [
+                  "じょ",
+                  "jo"
+                ]
+              ]
+            },
+            {
+              "l": "B",
+              "n": 3,
+              "c": [
+                [
+                  "びゃ",
+                  "bya"
+                ],
+                [
+                  "びゅ",
+                  "byu"
+                ],
+                [
+                  "びょ",
+                  "byo"
+                ]
+              ]
+            },
+            {
+              "l": "P",
+              "n": 3,
+              "c": [
+                [
+                  "ぴゃ",
+                  "pya"
+                ],
+                [
+                  "ぴゅ",
+                  "pyu"
+                ],
+                [
+                  "ぴょ",
+                  "pyo"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "k": "list",
+          "items": [
+            "Three rows are spelled without a y: {しゃ|~sha} {しゅ|~shu} {しょ|~sho} is sha, shu, sho, {ちゃ|~cha} {ちゅ|~chu} {ちょ|~cho} is cha, chu, cho and {じゃ|~ja} {じゅ|~ju} {じょ|~jo} is ja, ju, jo. Not “shya”, “chya” or “jya”.",
+            "The other rows follow the pattern: {りゃ|~rya} {りゅ|~ryu} {りょ|~ryo} is r + ya, r + yu and r + yo, so there is nothing new to learn."
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Words you can read now"
+        },
+        {
+          "k": "words",
+          "items": [
+            {
+              "jp": "きょう",
+              "en": "today"
+            },
+            {
+              "jp": "おちゃ",
+              "en": "tea"
+            },
+            {
+              "jp": "しゃしん",
+              "en": "photo"
+            },
+            {
+              "jp": "じてんしゃ",
+              "en": "bicycle"
+            },
+            {
+              "jp": "ちゅうごく",
+              "en": "China"
+            },
+            {
+              "jp": "ぎゅうにゅう",
+              "en": "milk"
+            },
+            {
+              "jp": "りょこう",
+              "en": "trip"
+            },
+            {
+              "jp": "びょういん",
+              "en": "hospital"
+            },
+            {
+              "jp": "りょうり",
+              "en": "cooking"
+            },
+            {
+              "jp": "しゅくだい",
+              "en": "homework"
+            },
+            {
+              "jp": "じゅう",
+              "en": "ten"
+            },
+            {
+              "jp": "ひゃく",
+              "en": "hundred"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "じゃ",
+          "opts": [
+            "ja",
+            "bya",
+            "sha",
+            "sho"
+          ],
+          "a": 0,
+          "why": "じゃ is “ja”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "しゃ",
+          "opts": [
+            "sha",
+            "cha",
+            "gya",
+            "myu"
+          ],
+          "a": 0,
+          "why": "しゃ is “sha”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぎょ",
+          "opts": [
+            "gyo",
+            "kyo",
+            "hyo",
+            "hyu"
+          ],
+          "a": 0,
+          "why": "ぎょ is “gyo”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ぴゅ",
+          "opts": [
+            "pyu",
+            "shu",
+            "pya",
+            "bya"
+          ],
+          "a": 0,
+          "why": "ぴゅ is “pyu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "びゃ",
+          "opts": [
+            "bya",
+            "pya",
+            "cha",
+            "gyo"
+          ],
+          "a": 0,
+          "why": "びゃ is “bya”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ひょ",
+          "opts": [
+            "hyo",
+            "ryo",
+            "kyo",
+            "bya"
+          ],
+          "a": 0,
+          "why": "ひょ is “hyo”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ひゃ",
+          "opts": [
+            "hya",
+            "pya",
+            "nya",
+            "gyu"
+          ],
+          "a": 0,
+          "why": "ひゃ is “hya”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "みゃ",
+          "opts": [
+            "mya",
+            "hya",
+            "kya",
+            "cho"
+          ],
+          "a": 0,
+          "why": "みゃ is “mya”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "びゅ",
+          "opts": [
+            "byu",
+            "kyu",
+            "shu",
+            "jo"
+          ],
+          "a": 0,
+          "why": "びゅ is “byu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "びょ",
+          "opts": [
+            "byo",
+            "jo",
+            "sho",
+            "nya"
+          ],
+          "a": 0,
+          "why": "びょ is “byo”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "みょ",
+          "opts": [
+            "myo",
+            "kyo",
+            "sho",
+            "kya"
+          ],
+          "a": 0,
+          "why": "みょ is “myo”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sound is this?",
+          "jp": "ちゅ",
+          "opts": [
+            "chu",
+            "cha",
+            "ju",
+            "gya"
+          ],
+          "a": 0,
+          "why": "ちゅ is “chu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "ひゃ",
+              "hya"
+            ],
+            [
+              "きゃ",
+              "kya"
+            ],
+            [
+              "ちゅ",
+              "chu"
+            ],
+            [
+              "ぎゅ",
+              "gyu"
+            ],
+            [
+              "みゃ",
+              "mya"
+            ],
+            [
+              "しゃ",
+              "sha"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "びゅ",
+              "byu"
+            ],
+            [
+              "きょ",
+              "kyo"
+            ],
+            [
+              "りゅ",
+              "ryu"
+            ],
+            [
+              "びょ",
+              "byo"
+            ],
+            [
+              "きゅ",
+              "kyu"
+            ],
+            [
+              "みょ",
+              "myo"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kana with their sounds.",
+          "pairs": [
+            [
+              "じょ",
+              "jo"
+            ],
+            [
+              "ぴょ",
+              "pyo"
+            ],
+            [
+              "ひゅ",
+              "hyu"
+            ],
+            [
+              "しゅ",
+              "shu"
+            ],
+            [
+              "しょ",
+              "sho"
+            ],
+            [
+              "にょ",
+              "nyo"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “ryu”?",
+          "opts": [
+            "りゅ",
+            "しょ",
+            "しゅ",
+            "みゅ"
+          ],
+          "a": 0,
+          "why": "りゅ is “ryu”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “cho”?",
+          "opts": [
+            "ちょ",
+            "じょ",
+            "ぴゃ",
+            "みゅ"
+          ],
+          "a": 0,
+          "why": "ちょ is “cho”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “hyu”?",
+          "opts": [
+            "ひゅ",
+            "じょ",
+            "りゃ",
+            "にゅ"
+          ],
+          "a": 0,
+          "why": "ひゅ is “hyu”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kana is “ja”?",
+          "opts": [
+            "じゃ",
+            "りょ",
+            "みゃ",
+            "じょ"
+          ],
+          "a": 0,
+          "why": "じゃ is “ja”.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "ちゅうごく",
+          "opts": [
+            "China",
+            "blue",
+            "delicious",
+            "teacher"
+          ],
+          "a": 0,
+          "why": "ちゅうごく is “China”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "りょこう",
+          "opts": [
+            "trip",
+            "teacher",
+            "student",
+            "pencil"
+          ],
+          "a": 0,
+          "why": "りょこう is “trip”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "りょうり",
+          "opts": [
+            "cooking",
+            "teacher",
+            "rain",
+            "colour"
+          ],
+          "a": 0,
+          "why": "りょうり is “cooking”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "じゅう",
+          "opts": [
+            "juu",
+            "gyau",
+            "chou",
+            "shau"
+          ],
+          "a": 0,
+          "why": "じゅう is read “juu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "しゃしん",
+          "opts": [
+            "shashin",
+            "hyashin",
+            "kyoshin",
+            "myashin"
+          ],
+          "a": 0,
+          "why": "しゃしん is read “shashin”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “ten” in hiragana.",
+          "a": [
+            "じゅう"
+          ],
+          "why": "ten is written じゅう.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “trip” in hiragana.",
+          "a": [
+            "りょこう"
+          ],
+          "why": "trip is written りょこう.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “China” in hiragana.",
+          "a": [
+            "ちゅうごく"
+          ],
+          "why": "China is written ちゅうごく.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "hospital",
+          "w": [
+            "びょ",
+            "う",
+            "い",
+            "ん"
+          ],
+          "x": [
+            "きゃ",
+            "きゅ"
+          ],
+          "why": "hospital is びょういん."
+        }
+      ]
+    },
+    {
+      "id": "h7",
+      "type": "kana",
+      "title": "Small っ, long vowels and the particles",
+      "sub": "Three things that change how a word is written",
+      "min": 12,
+      "ro": "lesson",
+      "blocks": [
+        {
+          "k": "h",
+          "x": "Small っ: a short stop"
+        },
+        {
+          "k": "p",
+          "x": "A small っ has no sound of its own. It makes you stop for one beat before the next consonant, so the consonant sounds doubled: {きて|~kite} (kite, come) and {きって|~kitte} (kitte, a stamp) differ only by that stop. In romaji the consonant is doubled: kitte, gakkou, zasshi."
+        },
+        {
+          "k": "h",
+          "x": "Words with a small っ"
+        },
+        {
+          "k": "words",
+          "items": [
+            {
+              "jp": "がっこう",
+              "en": "school"
+            },
+            {
+              "jp": "きって",
+              "en": "stamp"
+            },
+            {
+              "jp": "ざっし",
+              "en": "magazine"
+            },
+            {
+              "jp": "ちょっと",
+              "en": "a little"
+            },
+            {
+              "jp": "いっしょ",
+              "en": "together"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Long vowels: hold the vowel for two beats"
+        },
+        {
+          "k": "p",
+          "x": "A long vowel is held for two beats, and it can change the meaning. It is written by adding another kana after the vowel: あ after a, い after i, う after u, お after o, and usually い after e and う after o. The romaji above the kana shows it as it is written."
+        },
+        {
+          "k": "table",
+          "head": [
+            "Sound",
+            "Add",
+            "Example",
+            "Means"
+          ],
+          "rows": [
+            [
+              "aa",
+              "あ",
+              "おかあさん",
+              "mother"
+            ],
+            [
+              "ii",
+              "い",
+              "おにいさん",
+              "older brother"
+            ],
+            [
+              "uu",
+              "う",
+              "ゆうめい",
+              "famous"
+            ],
+            [
+              "ei",
+              "い",
+              "せんせい",
+              "teacher"
+            ],
+            [
+              "ou",
+              "う",
+              "とうきょう",
+              "Tokyo"
+            ],
+            [
+              "oo",
+              "お",
+              "おおきい",
+              "big"
+            ]
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Short or long?"
+        },
+        {
+          "k": "table",
+          "head": [
+            "Short",
+            "Long"
+          ],
+          "rows": [
+            [
+              "おばさん aunt",
+              "おばあさん grandmother"
+            ],
+            [
+              "おじさん uncle",
+              "おじいさん grandfather"
+            ],
+            [
+              "ゆき snow",
+              "ゆうき courage"
+            ]
+          ]
+        },
+        {
+          "k": "note",
+          "x": "The long “o” is usually written with う (とうきょう, ありがとう, おはよう). A few words use お instead (おおきい, とおい), and you simply learn them as they come."
+        },
+        {
+          "k": "h",
+          "x": "Words with long vowels"
+        },
+        {
+          "k": "words",
+          "items": [
+            {
+              "jp": "おかあさん",
+              "en": "mother"
+            },
+            {
+              "jp": "おとうさん",
+              "en": "father"
+            },
+            {
+              "jp": "おにいさん",
+              "en": "older brother"
+            },
+            {
+              "jp": "ゆうめい",
+              "en": "famous"
+            },
+            {
+              "jp": "とうきょう",
+              "en": "Tokyo"
+            },
+            {
+              "jp": "おおきい",
+              "en": "big"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "The particles は, へ and を"
+        },
+        {
+          "k": "p",
+          "x": "Three kana change their sound when they are used as particles, the small words that show what job a word has in a sentence. {は|~ha} is read “wa”, {へ|~he} is read “e”, and {を|~o} is always “o”. Everywhere else は is “ha” and へ is “he”. The romaji above the kana always shows how it is said."
+        },
+        {
+          "k": "ex",
+          "jp": "わたし は がくせい です。",
+          "en": "I am a student. (は is “wa”)"
+        },
+        {
+          "k": "ex",
+          "jp": "がっこう へ いきます。",
+          "en": "I go to school. (へ is “e”)"
+        },
+        {
+          "k": "ex",
+          "jp": "ほん を よみます。",
+          "en": "I read a book. (を is “o”)"
+        },
+        {
+          "k": "note",
+          "x": "In running text the words are written with a space after each group (わたし は がくせい です). Real Japanese has no spaces. In Reading options you can switch the spaces off to see how it looks."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "おかあさん",
+          "opts": [
+            "mother",
+            "homework",
+            "rain",
+            "I'm sorry"
+          ],
+          "a": 0,
+          "why": "おかあさん is “mother”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "ほんや",
+          "opts": [
+            "bookshop",
+            "older brother",
+            "famous",
+            "apple"
+          ],
+          "a": 0,
+          "why": "ほんや is “bookshop”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "おにいさん",
+          "opts": [
+            "older brother",
+            "goodbye",
+            "blue",
+            "today"
+          ],
+          "a": 0,
+          "why": "おにいさん is “older brother”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "おとうさん",
+          "opts": [
+            "father",
+            "telephone",
+            "everyone",
+            "bookshop"
+          ],
+          "a": 0,
+          "why": "おとうさん is “father”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "えいが",
+          "opts": [
+            "film, movie",
+            "mountain",
+            "big",
+            "ten"
+          ],
+          "a": 0,
+          "why": "えいが is “film, movie”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "おばさん",
+          "opts": [
+            "aunt",
+            "grandmother",
+            "teacher",
+            "mandarin orange"
+          ],
+          "a": 0,
+          "why": "おばさん means “aunt”, and おばあさん means “grandmother”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "おじさん",
+          "opts": [
+            "uncle",
+            "grandfather",
+            "student",
+            "telephone"
+          ],
+          "a": 0,
+          "why": "おじさん means “uncle”, and おじいさん means “grandfather”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "ゆうき",
+          "opts": [
+            "courage",
+            "snow",
+            "teacher",
+            "ship"
+          ],
+          "a": 0,
+          "why": "ゆき means “snow”, and ゆうき means “courage”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "きて",
+          "opts": [
+            "come",
+            "a stamp",
+            "face",
+            "room"
+          ],
+          "a": 0,
+          "why": "きて means “come”, and きって means “a stamp”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this sentence read?",
+          "jp": "わたし は がくせい です。",
+          "opts": [
+            "watashi wa gakusei desu",
+            "watashi ha gakusei desu",
+            "watashi o gakusei desu"
+          ],
+          "a": 0,
+          "why": "Here は is a particle, so it is read “wa”.",
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this sentence read?",
+          "jp": "がっこう へ いきます。",
+          "opts": [
+            "gakkou e ikimasu",
+            "gakkou he ikimasu",
+            "gakkou o ikimasu"
+          ],
+          "a": 0,
+          "why": "Here へ is a particle, so it is read “e”.",
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this sentence read?",
+          "jp": "ほん を よみます。",
+          "opts": [
+            "hon o yomimasu",
+            "hon wo yomimasu",
+            "hon wa yomimasu"
+          ],
+          "a": 0,
+          "why": "を is always read “o”.",
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this sentence read?",
+          "jp": "ともだち は せんせい です。",
+          "opts": [
+            "tomodachi wa sensei desu",
+            "tomodachi ha sensei desu",
+            "tomodachi o sensei desu"
+          ],
+          "a": 0,
+          "why": "Here は is a particle, so it is read “wa”.",
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "おかあさん",
+          "opts": [
+            "okaasan",
+            "okasan",
+            "okaasaan"
+          ],
+          "a": 0,
+          "why": "おかあさん is read “okaasan”: hold the long vowel for two beats.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ゆうめい",
+          "opts": [
+            "yuumei",
+            "yume",
+            "yumei",
+            "yuume"
+          ],
+          "a": 0,
+          "why": "ゆうめい is read “yuumei”: hold the long vowel for two beats.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "とうきょう",
+          "opts": [
+            "toukyou",
+            "tokyo",
+            "tokyou",
+            "toukyo"
+          ],
+          "a": 0,
+          "why": "とうきょう is read “toukyou”: hold the long vowel for two beats.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "がっこう",
+          "opts": [
+            "gakkou",
+            "gakou",
+            "gaakou",
+            "gakkouu"
+          ],
+          "a": 0,
+          "why": "がっこう is read “gakkou”: the small っ doubles the next consonant.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ざっし",
+          "opts": [
+            "zasshi",
+            "zashi",
+            "zaashi",
+            "zasshii"
+          ],
+          "a": 0,
+          "why": "ざっし is read “zasshi”: the small っ doubles the next consonant.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “film, movie” in hiragana.",
+          "a": [
+            "えいが"
+          ],
+          "why": "film, movie is written えいが.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “mother” in hiragana.",
+          "a": [
+            "おかあさん"
+          ],
+          "why": "mother is written おかあさん.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “magazine” in hiragana.",
+          "a": [
+            "ざっし"
+          ],
+          "why": "magazine is written ざっし.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "mother",
+          "w": [
+            "お",
+            "か",
+            "あ",
+            "さ",
+            "ん"
+          ],
+          "x": [
+            "い",
+            "う"
+          ],
+          "why": "mother is おかあさん."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "bookshop",
+          "w": [
+            "ほ",
+            "ん",
+            "や"
+          ],
+          "x": [
+            "あ",
+            "い"
+          ],
+          "why": "bookshop is ほんや."
+        }
+      ]
+    },
+    {
+      "id": "h8",
+      "type": "kana",
+      "title": "Hiragana: reading practice",
+      "sub": "Words and sentences, without romaji",
+      "min": 10,
+      "ro": 0,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "Time to read. Every question in this step uses only hiragana, and the romaji is off, so you are on your own. Words come first, then whole sentences. A wrong answer comes back later until you get it right."
+        },
+        {
+          "k": "tip",
+          "x": "If a character will not come back to you, go back to the whole chart in “R, W and ん” and use “Cover the romaji” until it does. After this step you use hiragana in every lesson."
+        },
+        {
+          "k": "h",
+          "x": "New words for the sentences"
+        },
+        {
+          "k": "words",
+          "items": [
+            {
+              "jp": "いきます",
+              "en": "to go"
+            },
+            {
+              "jp": "たべます",
+              "en": "to eat"
+            },
+            {
+              "jp": "のみます",
+              "en": "to drink"
+            },
+            {
+              "jp": "みます",
+              "en": "to see, to watch"
+            },
+            {
+              "jp": "よみます",
+              "en": "to read"
+            },
+            {
+              "jp": "なん",
+              "en": "what"
+            },
+            {
+              "jp": "どこ",
+              "en": "where"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "みなさん",
+          "opts": [
+            "minasan",
+            "mitasan",
+            "mijisan",
+            "miusan"
+          ],
+          "a": 0,
+          "why": "みなさん is read “minasan”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "あか",
+          "opts": [
+            "aka",
+            "anu",
+            "aji",
+            "aku"
+          ],
+          "a": 0,
+          "why": "あか is read “aka”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ほし",
+          "opts": [
+            "hoshi",
+            "hotsu",
+            "hoo",
+            "hofu"
+          ],
+          "a": 0,
+          "why": "ほし is read “hoshi”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "ともだち",
+          "opts": [
+            "friend",
+            "I, me",
+            "I'm sorry",
+            "ten"
+          ],
+          "a": 0,
+          "why": "ともだち is “friend”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type this in hiragana: “I eat a meal”",
+          "a": [
+            "ごはん を たべます"
+          ],
+          "why": "I eat a meal is written ごはん を たべます。",
+          "hint": "Type in romaji. It turns into kana as you type. Type it as it is written: は is “ha”, へ is “he” and を is “wo”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “summer” in hiragana.",
+          "a": [
+            "なつ"
+          ],
+          "why": "summer is written なつ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence say?",
+          "jp": "これ は ほん です。",
+          "opts": [
+            "This is a book.",
+            "I am a student.",
+            "What is this?",
+            "Tomorrow I go to school."
+          ],
+          "a": 0,
+          "plain": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type this in hiragana: “I eat fish”",
+          "a": [
+            "さかな を たべます"
+          ],
+          "why": "I eat fish is written さかな を たべます。",
+          "hint": "Type in romaji. It turns into kana as you type. Type it as it is written: は is “ha”, へ is “he” and を is “wo”."
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence say?",
+          "jp": "えいが を みます。",
+          "opts": [
+            "I watch a film.",
+            "My friend is a teacher.",
+            "Where is the telephone?",
+            "It is rainy today."
+          ],
+          "a": 0,
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "いろ",
+          "opts": [
+            "iro",
+            "iru",
+            "ido",
+            "ihe"
+          ],
+          "a": 0,
+          "why": "いろ is read “iro”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "なつ",
+          "opts": [
+            "summer",
+            "apple",
+            "umbrella",
+            "tea"
+          ],
+          "a": 0,
+          "why": "なつ is “summer”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I go to school",
+          "w": [
+            "がっこう",
+            "へ",
+            "いきます"
+          ],
+          "x": [
+            "です",
+            "か"
+          ],
+          "why": "がっこう へ いきます。"
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "ありがとう",
+          "opts": [
+            "thank you",
+            "this",
+            "ten",
+            "goodbye"
+          ],
+          "a": 0,
+          "why": "ありがとう is “thank you”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence say?",
+          "jp": "おちゃ を のみます。",
+          "opts": [
+            "I drink tea.",
+            "I eat a meal.",
+            "Tea, please.",
+            "What is this?"
+          ],
+          "a": 0,
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence say?",
+          "jp": "わたし は がくせい です。",
+          "opts": [
+            "I am a student.",
+            "It is rainy today.",
+            "I watch a film.",
+            "I eat fish."
+          ],
+          "a": 0,
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "おとうさん",
+          "opts": [
+            "father",
+            "person",
+            "book",
+            "thank you"
+          ],
+          "a": 0,
+          "why": "おとうさん is “father”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “rain” in hiragana.",
+          "a": [
+            "あめ"
+          ],
+          "why": "rain is written あめ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "しゃしん",
+          "opts": [
+            "photo",
+            "to go",
+            "friend",
+            "hundred"
+          ],
+          "a": 0,
+          "why": "しゃしん is “photo”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type this in hiragana: “What is this?”",
+          "a": [
+            "これ は なん です か"
+          ],
+          "why": "What is this? is written これ は なん です か。",
+          "hint": "Type in romaji. It turns into kana as you type. Type it as it is written: は is “ha”, へ is “he” and を is “wo”."
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "しゅくだい",
+          "opts": [
+            "homework",
+            "telephone",
+            "big",
+            "famous"
+          ],
+          "a": 0,
+          "why": "しゅくだい is “homework”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “friend” in hiragana.",
+          "a": [
+            "ともだち"
+          ],
+          "why": "friend is written ともだち.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "にく",
+          "opts": [
+            "meat",
+            "today",
+            "tomorrow",
+            "teacher"
+          ],
+          "a": 0,
+          "why": "にく is “meat”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "It is rainy today",
+          "w": [
+            "きょう",
+            "は",
+            "あめ",
+            "です"
+          ],
+          "x": [
+            "か",
+            "を"
+          ],
+          "why": "きょう は あめ です。"
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "My mother is a teacher",
+          "w": [
+            "おかあさん",
+            "は",
+            "せんせい",
+            "です"
+          ],
+          "x": [
+            "か",
+            "を"
+          ],
+          "why": "おかあさん は せんせい です。"
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "つくえ",
+          "opts": [
+            "tsukue",
+            "tsuhee",
+            "tsugie",
+            "tsuzue"
+          ],
+          "a": 0,
+          "why": "つくえ is read “tsukue”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence say?",
+          "jp": "ほん を よみます。",
+          "opts": [
+            "I read a book.",
+            "It is rainy today.",
+            "Where is the telephone?",
+            "I am a student."
+          ],
+          "a": 0,
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence say?",
+          "jp": "おちゃ を どうぞ。",
+          "opts": [
+            "Tea, please.",
+            "This is a book.",
+            "I go to school.",
+            "I drink tea."
+          ],
+          "a": 0,
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "あめ",
+          "opts": [
+            "rain",
+            "desk",
+            "China",
+            "who"
+          ],
+          "a": 0,
+          "why": "あめ is “rain”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “homework” in hiragana.",
+          "a": [
+            "しゅくだい"
+          ],
+          "why": "homework is written しゅくだい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "What does this word mean?",
+          "jp": "おいしい",
+          "opts": [
+            "delicious",
+            "cooking",
+            "room",
+            "father"
+          ],
+          "a": 0,
+          "why": "おいしい is “delicious”.",
+          "plain": 1,
+          "big": 1
+        }
+      ]
+    },
     {
       "id": "v1",
       "type": "vocab",

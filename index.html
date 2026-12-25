@@ -1265,7 +1265,7 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljtag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);white-space:nowrap}
 .ljtag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc,var(--ink3))}
 .ljtag.t-vocab{--tc:var(--voc)}.ljtag.t-grammar{--tc:var(--s1)}.ljtag.t-dialogue{--tc:var(--s2)}
-.ljtag.t-reading{--tc:var(--s3)}.ljtag.t-practice{--tc:var(--kan)}.ljtag.t-test{--tc:var(--ink)}
+.ljtag.t-kana{--tc:var(--app)}.ljtag.t-reading{--tc:var(--s3)}.ljtag.t-practice{--tc:var(--kan)}.ljtag.t-test{--tc:var(--ink)}
 @media(max-width:560px){.ljstep{grid-template-columns:auto 1fr}.ljmeta{grid-column:2;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}}
 .ljbody{margin-top:12px;display:grid;gap:12px}
 .ljbody .card{padding:16px}
@@ -1285,6 +1285,23 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljglc{display:flex;flex-direction:column;align-items:flex-start;border-bottom:2px solid var(--line);padding-bottom:3px}
 .ljglc .jp{font-size:17px;line-height:1.9}
 .ljglc small{font-size:12px;color:var(--ink2)}
+.jp ruby.ljro,ruby.ljro{cursor:default}
+ruby.ljro{white-space:nowrap}
+ruby.ljro>rt,.jp ruby.ljro>rt{font-family:var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);font-size:max(.5em,9.5px);line-height:1.15;letter-spacing:.02em;font-weight:500;color:var(--ink2);user-select:none}
+.ljkcw{display:grid;gap:2px;margin:4px 0 8px}
+.ljkl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:10px 0 4px}
+.ljkc{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px}
+.ljkt{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 2px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:68px;font:inherit;touch-action:manipulation}
+.ljkt.e{border:0;background:none;min-height:0}
+.ljkt small{font-size:12.5px;line-height:1.3;color:var(--ink2);font-weight:600}
+.ljkt .jp{font-size:32px;line-height:1.2;white-space:nowrap}
+.ljkt.ljk2 .jp{font-size:28px}
+.ljkcover .ljkt{cursor:pointer}
+.ljkcover .ljkt small{visibility:hidden}.ljkcover .ljkt.on small{visibility:visible}
+.ljqjp.big{font-size:56px;line-height:1.3;justify-content:center;width:100%}
+.ljopts.big{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ljopts.big .ljopt .jp{font-size:32px;line-height:1.3}
+.ljmatch.big .ljm .jp{font-size:26px;line-height:1.3}
 .ljtw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-width:100%}
 .ljtable{border-collapse:collapse;width:100%;font-size:15px}
 .ljtable th,.ljtable td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -1306,6 +1323,12 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljcover .ljw:not(.ljrev) .ljwm,.ljcover .ljw:not(.ljrev) .ljwn{visibility:hidden}
 .ljcover .ljw{cursor:pointer}
 @media(max-width:560px){.ljw{grid-template-columns:1fr auto}.ljwm{grid-column:1}}
+.ljwords{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ljwords .ljw{grid-template-columns:minmax(0,1fr);gap:0;padding:6px 10px;align-content:start}
+.ljwords .ljwj{font-size:20px;overflow-wrap:anywhere}
+.ljwords .ljwm{font-size:14px;color:var(--ink2)}
+.ljwords .ljwide{grid-column:1/-1}
+@media(min-width:700px){.ljwords{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.ljwords .ljwide{grid-column:auto}}
 .ljset{margin:0;color:var(--ink2);line-height:1.55}
 .ljbub{max-width:min(100%,560px);padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:grid;gap:2px;cursor:pointer}
 .ljbub.l{justify-self:start;border-bottom-left-radius:4px}
@@ -2569,9 +2592,10 @@ function viewHelp(){
       <li><b>Changing amounts.</b> A new amount applies from today. Earlier days keep the amount they had, so raising a goal never breaks a streak you already built.</li>
       <li><b>Where it is saved.</b> With the rest of your progress: in this browser, and on your other devices if you are connected.</li></ul>`),
     T('Learn Japanese',free,`<p>A second part of the site, for learning Japanese from the start. The two buttons at the top left (KanjiPlus and Learn Japanese) switch between them. In Learn Japanese the tabs at the top are chapters instead of the KanjiPlus pages, and each part remembers where you were.</p><ul>
-      <li><b>Chapters.</b> Each chapter is a path of short steps: words, grammar, dialogues, a longer story to read, mixed practice and a test. Do them in order or jump around. The chapter page shows which steps you finished and how well (one to three stars).</li>
+      <li><b>Chapters.</b> Each chapter is a path of short steps: words, grammar, dialogues, a longer story to read, mixed practice and a test. Do them in order or jump around. The chapter page shows which steps you finished and your best score.</li>
+      <li><b>Kana.</b> Chapter 1 teaches hiragana and chapter 2 teaches katakana, in short steps with charts, example words and exercises. In those two chapters the romaji above the kana helps you read at first (the exercises of the kana steps never show it), and you can switch it off at any time.</li>
       <li><b>Exercises.</b> Every step ends with exercises: multiple choice, typing (in romaji, which turns into kana as you type), building a sentence from word tiles, and matching. A wrong answer comes back later until you get it right. Your score is the share you got right at the first try. The chapter test needs 80% to pass, and it asks different questions every time.</li>
-      <li><b>Reading help.</b> The bar at the top of each step has three switches: furigana (on, kana only or off), spaces between words, and English (tap a line to see it, or always show it). In dialogues and stories, tap a line to see what it means.</li>
+      <li><b>Reading help.</b> The bar at the top of each step has switches for furigana (on, kana only or off), spaces between words, and English (tap a line to see it, or always show it). In chapters 1 and 2 there is one more: romaji, the Latin letters above the kana. In dialogues and stories, tap a line to see what it means.</li>
       <li><b>Progress.</b> It is saved with the rest of your progress, so it follows you to your other devices when you are connected. You do not need a WaniKani account for this part.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
       <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read. Once you have finished some, set Finished stories to Hide and they leave the list, so you do not have to scroll past them. Show brings them back with a ✓.</li>
@@ -9682,38 +9706,151 @@ document.addEventListener('change',e=>{
 const LJ={idx:null,ch:{},err:{},pend:{},run:null,cover:false,bar:false,lastKp:'dashboard',lastLj:'learn',lastRoute:''};
 const isLj=r=>r==='learn'||/^learn-/.test(r||'');
 function ljParse(r){const m=/^learn(?:-([a-z0-9]+)(?:-([a-z0-9]+))?)?$/.exec(r||'');return m?{ch:m[1]||'',part:m[2]||''}:null}
-const LJ_TYPES={vocab:'Words',grammar:'Grammar',dialogue:'Dialogue',reading:'Story',practice:'Practice',test:'Test'};
+const LJ_TYPES={vocab:'Words',grammar:'Grammar',dialogue:'Dialogue',reading:'Story',practice:'Practice',test:'Test',kana:'Kana'};
 
 /* ---- what the reader chose: furigana, spaces between words, English ---- */
-function ljCfg(){const c=S.cfg||{};return{furi:c.ljFuri==='kana'||c.ljFuri==='kanji'?c.ljFuri:'ruby',sp:c.ljSp!==0,en:c.ljEn==='all'?'all':'tap'}}
-function ljSetCfg(k,v){S.cfg[k]=k==='ljSp'?(+v?1:0):v;persistLater('cfg',()=>S.cfg);render()}
+function ljCfg(){const c=S.cfg||{};return{furi:c.ljFuri==='kana'||c.ljFuri==='kanji'?c.ljFuri:'ruby',sp:c.ljSp!==0,en:c.ljEn==='all'?'all':'tap',ro:c.ljRo!==0}}
+function ljSetCfg(k,v){S.cfg[k]=k==='ljSp'||k==='ljRo'?(+v?1:0):v;persistLater('cfg',()=>S.cfg);render()}
 
 /* ---- text: {kanji|reading} markup ---- */
-function ljRuby(s,furi){
+function ljRuby(s,furi,pk){
   s=String(s==null?'':s);furi=furi||ljCfg().furi;
+  const ro=ljRomMode(),peel=pk===undefined?/[ \u3000。！？!?]/.test(s):!!pk;
+  const T=x=>ro?ljRomHtml(x,ro,peel):esc(x);
   const re=/\{([^{}|]+)\|([^{}|]+)\}/g;let out='',last=0,m;
   while((m=re.exec(s))){
-    out+=esc(s.slice(last,m.index));
-    out+=furi==='ruby'?'<ruby>'+esc(m[1])+'<rt>'+esc(m[2])+'</rt></ruby>':furi==='kana'?esc(m[2]):esc(m[1]);
+    out+=T(s.slice(last,m.index));
+    const b=m[1],r=m[2];
+    if(r[0]==='~')out+=ro&&r.length>1?'<ruby class="ljro">'+esc(b)+'<rt>'+esc(r.slice(1))+'</rt></ruby>':esc(b);
+    else if(ro&&(ro==='all'||/[\u30a1-\u30f6]/.test(r[0]))){
+      const rr=ljRomaji(r);
+      out+=furi==='ruby'?'<ruby class="ljro"><ruby>'+esc(b)+'<rt>'+esc(r)+'</rt></ruby><rt>'+rr+'</rt></ruby>':furi==='kana'?ljRomHtml(r,ro,false):'<ruby class="ljro">'+esc(b)+'<rt>'+rr+'</rt></ruby>';
+    }
+    else out+=furi==='ruby'?'<ruby>'+esc(b)+'<rt>'+esc(r)+'</rt></ruby>':furi==='kana'?esc(r):esc(b);
     last=m.index+m[0].length;
   }
-  return out+esc(s.slice(last));
+  return out+T(s.slice(last));
 }
-const ljPlain=s=>String(s==null?'':s).replace(/\{([^{}|]+)\|[^{}|]+\}/g,'$1');
-const ljKana=s=>String(s==null?'':s).replace(/\{[^{}|]+\|([^{}|]+)\}/g,'$1');
+const ljPlain=s=>String(s==null?'':s).replace(/\{([^{}|]+)\|[^{}|]+\}/g,'$1');/*~ readings are romaji notes: the kana is the base*/
+const ljKana=s=>String(s==null?'':s).replace(/\{([^{}|]+)\|([^{}|]+)\}/g,(m,b,r)=>r[0]==='~'?b:r);
 const ljIsJp=s=>/[\u3040-\u30ff\u3400-\u9fff]/.test(s)&&!/[A-Za-z]/.test(ljPlain(s));
-function ljJp(s,furi){const h=ljRuby(s,furi);return ljCfg().sp?h:h.replace(/ /g,'')}
-const ljInline=s=>ljRuby(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+function ljJp(s,furi,pk){const h=ljRuby(s,furi,pk);return ljCfg().sp?h:h.replace(/ (?![^<]*>)/g,'')}
+const ljInline=s=>ljRuby(s,undefined,0).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 const ljAuto=s=>ljIsJp(s)?'<span class="jp">'+ljJp(s)+'</span>':ljInline(s);
 const ljAnsList=e=>{const out=[];for(const a of e.a||[]){out.push(ljNorm(ljKana(a)));const p=ljPlain(a);if(p!==ljKana(a))out.push(ljNorm(p))}return out};
 const ljCtxHtml=c=>`<div class="ljctx" lang="ja">${[].concat(c).map(l=>`<div class="jp">${ljJp(l)}</div>`).join('')}</div>`;
 const ljNorm=s=>kata2hira(toKana(String(s==null?'':s),true)).replace(/[\s\u3000。、．，.,！!？?〜～]/g,'');
 
+/* ---- romaji over kana: kana by kana (Hepburn spelling), for the lessons that teach the kana ---- */
+const LJ_RO_BASE={あ:'a',い:'i',う:'u',え:'e',お:'o',か:'ka',き:'ki',く:'ku',け:'ke',こ:'ko',さ:'sa',し:'shi',す:'su',せ:'se',そ:'so',た:'ta',ち:'chi',つ:'tsu',て:'te',と:'to',な:'na',に:'ni',ぬ:'nu',ね:'ne',の:'no',は:'ha',ひ:'hi',ふ:'fu',へ:'he',ほ:'ho',ま:'ma',み:'mi',む:'mu',め:'me',も:'mo',や:'ya',ゆ:'yu',よ:'yo',ら:'ra',り:'ri',る:'ru',れ:'re',ろ:'ro',わ:'wa',ゐ:'i',ゑ:'e',を:'o',が:'ga',ぎ:'gi',ぐ:'gu',げ:'ge',ご:'go',ざ:'za',じ:'ji',ず:'zu',ぜ:'ze',ぞ:'zo',だ:'da',ぢ:'ji',づ:'zu',で:'de',ど:'do',ば:'ba',び:'bi',ぶ:'bu',べ:'be',ぼ:'bo',ぱ:'pa',ぴ:'pi',ぷ:'pu',ぺ:'pe',ぽ:'po',ゔ:'vu',ぁ:'a',ぃ:'i',ぅ:'u',ぇ:'e',ぉ:'o',ゎ:'wa'};
+const LJ_RO_Y={ゃ:'a',ゅ:'u',ょ:'o'},LJ_RO_V={ぁ:'a',ぃ:'i',ぅ:'u',ぇ:'e',ぉ:'o'};
+/* katakana to hiragana (the long-vowel mark stays as it is) */
+const ljToHira=s=>String(s).replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/\u30f4/g,'ゔ');
+/* one run of kana (hiragana and katakana together) to romaji */
+function ljRomaji(run){
+  const src=[...String(run)],h=[...ljToHira(run)],isK=c=>/[\u30a1-\u30fa]/.test(c||''),whole=h.join('');
+  /* は and へ read wa and e when they stand alone, touch a katakana word, or end a longer word (こんにちは, では, ここへ) */
+  const part=i=>{
+    if(h.length===1)return true;
+    if(i>0&&isK(src[i-1])||isK(src[i+1]))return true;
+    return i===h.length-1&&!/^(はは+|おはは)$/.test(whole);
+  };
+  let out='',gem=false;
+  const put=r=>{
+    if(gem){
+      if(/^ch/.test(r))r='t'+r;else if(/^[b-df-hj-np-tv-z]/.test(r))r=r[0]+r;
+      gem=false;
+    }
+    out+=r;
+  };
+  for(let i=0;i<h.length;i++){
+    const c=h[i],nx=h[i+1];
+    if(c==='っ'){if(gem)out+="'";gem=true;continue}
+    if(c==='ー'){const m=/[aeiou]$/.exec(out);if(m&&!gem)out+=m[0];continue}
+    if(c==='ん'){put(nx&&/[あいうえおやゆよ]/.test(nx)?"n'":'n');continue}
+    let r=LJ_RO_BASE[c];
+    if(r===undefined){put(c);continue}
+    if(c==='は'&&!isK(src[i])&&part(i))r='wa';
+    else if(c==='へ'&&!isK(src[i])&&part(i))r='e';
+    const con=r.replace(/[aeiou]$/,'');
+    if(nx&&LJ_RO_Y[nx]&&r.length>1){
+      /* きゃ しゃ ちゃ じゃ てゅ ふゅ: sha, cha and ja have no y; the others do (kya, nya, tyu, fyu) */
+      put(/^(shi|chi|ji)$/.test(r)?con+LJ_RO_Y[nx]:con+'y'+LJ_RO_Y[nx]);i++;continue;
+    }
+    if(nx&&LJ_RO_V[nx]){
+      /* ふぁ うぃ てぃ しぇ ちぇ じぇ つぁ ゔぁ いぇ: the consonant of the first kana and the small vowel */
+      let k=con;
+      if(c==='う')k='w';else if(c==='い')k='y';else if(/^[くぐ]$/.test(c))k=con+'w';
+      else if(/^[あえお]$/.test(c))k=r;
+      put(k+LJ_RO_V[nx]);i++;continue;
+    }
+    put(r);
+  }
+  if(gem)out+="'";
+  return out;
+}
+
+/* a run of kana to the words it is made of: a katakana word, a hiragana word, and the particles and endings after it */
+const LJ_RO_KEEP=new Set(['いつも','ちょっと','どうも','とても','おなか','こんにちは','こんばんは','ただいま','いただきます','いってきます','ありがとう','ございます','ありがとうございます','ありがとうございました','おはようございます','おやすみなさい','じゃあね','またね','えーと','ええと']);
+const LJ_RO_HEAD=new Set(['まで','から','より','だけ','なに','あの','この','その','どの','ここ','そこ','どこ']);
+const LJ_RO_TAIL=['ではありません','じゃありません','ではない','じゃない','でしょう','でした','から','まで','より','だけ','です','は','が','を','に','で','と','の','も','へ','か','ね','よ','や'];
+const LJ_RO_FIX={'ではありません':['では','ありません'],'じゃありません':['じゃ','ありません'],'ではない':['では','ない'],'じゃない':['じゃ','ない']};
+const ljRomNum=r=>/(じゅう|ひゃく|びゃく|ぴゃく|まん|ぜん)$/.test(r)||(/せん$/.test(r)&&!/ません$/.test(r));
+const LJ_RO_PH={'どうぞよろしくおねがいします':['どうぞ','よろしく','おねがいします'],'どうぞよろしく':['どうぞ','よろしく'],'おはようございます':['おはよう','ございます'],'ありがとうございます':['ありがとう','ございます'],'ありがとうございました':['ありがとう','ございました'],'ごちそうさまでした':['ごちそうさま','でした'],'おやすみなさい':['おやすみ','なさい'],'いらっしゃいませ':['いらっしゃい','ませ']};
+function ljRomPeel(w){
+  if(LJ_RO_PH[w])return LJ_RO_PH[w];
+  if(LJ_RO_FIX[w])return LJ_RO_FIX[w];
+  if(w.length<2||LJ_RO_KEEP.has(w))return[w];
+  let head=w;const tail=[];
+  for(;;){
+    if(LJ_RO_HEAD.has(head)||LJ_RO_KEEP.has(head))break;
+    const t=LJ_RO_TAIL.find(x=>head.length>x.length&&head.endsWith(x)&&!ljRomNum(head.slice(0,head.length-x.length)));
+    if(!t)break;
+    head=head.slice(0,head.length-t.length);
+    tail.unshift(...(LJ_RO_FIX[t]||[t]));
+  }
+  return[head,...tail];
+}
+function ljRomTokens(run,peel){
+  const out=[];
+  for(const p of run.match(/[\u30a1-\u30fa][\u30a1-\u30fa\u30fc]*|[^\u30a1-\u30fa]+/g)||[])
+    if(/^[\u30a1-\u30fa]/.test(p))out.push(p);else if(!peel)out.push(...(LJ_RO_PH[p]||[p]));else out.push(...ljRomPeel(p));
+  return out;
+}
+/* the kana of one text, with its romaji above it: mode all = every kana, kata = katakana only; peel = a sentence, so particles get their own romaji */
+function ljRomHtml(t,mode,peel){
+  const re=mode==='kata'?/[\u30a1-\u30fa][\u30a1-\u30fa\u30fc]*/g:/[\u3041-\u3096\u30a1-\u30fa][\u3041-\u3096\u30a1-\u30fa\u30fc]*/g;
+  let out='',last=0,m;
+  while((m=re.exec(t))){
+    out+=esc(t.slice(last,m.index));
+    for(const k of ljRomTokens(m[0],peel&&mode!=='kata')){
+      const r=/^[ぁぃぅぇぉゃゅょゎっァィゥェォャュョヮッー]+$/.test(k)?'':ljRomaji(k);/* a small kana on its own has no sound to show */
+      out+=r?'<ruby class="ljro">'+esc(k)+'<rt>'+r+'</rt></ruby>':esc(k);
+    }
+    last=m.index+m[0].length;
+  }
+  return out+esc(t.slice(last));
+}
+/* render something without romaji (the hint of a typed question talks about は as “ha”, so a “wa” above it would only confuse) */
+function ljNoRo(f){const o=LJ.noro;LJ.noro=1;try{return f()}finally{LJ.noro=o}}
+/* which chapter and step we are in decides whether romaji shows: the chapter says all or kata, a step can say 0 (never) or lesson (not in the questions) */
+function ljRomAvail(){
+  const p=ljParse(S.route);if(!p||!p.ch)return'';
+  const ch=LJ.ch[p.ch];return ch&&(ch.romaji==='all'||ch.romaji==='kata')?ch.romaji:'';
+}
+function ljRomMode(){
+  if(LJ.noro)return'';
+  const m=ljRomAvail();if(!m||!ljCfg().ro)return'';
+  const p=ljParse(S.route),part=p.part&&LJ.ch[p.ch].parts.find(x=>x.id===p.part);
+  if(part&&(part.ro===0||(part.ro==='lesson'&&LJ.run)))return'';
+  return m;
+}
+
 /* ---- progress ---- */
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
 /* the parts of a test, for the score by part at the end */
-const LJ_V='2';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_V='3';/* raise it when the lesson files change in a way an older page cannot read */
 const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
   const k=ljKey(c,p),o=S.srs[k]||{};
@@ -9775,14 +9912,15 @@ function ljPost(){if(LJ.tabsFor!==LJ.idx)ljTabs()}
 
 /* ---- pages ---- */
 function ljBar(){
-  const c=ljCfg();
+  const c=ljCfg(),rm=ljRomAvail();
   const b=(k,v,t,on)=>`<button type="button" data-lj="cfg" data-k="${k}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
-  const sum='Furigana '+(c.furi==='ruby'?'on':c.furi==='kana'?'kana only':'off')+' · spaces '+(c.sp?'on':'off')+' · English '+(c.en==='all'?'always':'on tap');
+  const sum='Furigana '+(c.furi==='ruby'?'on':c.furi==='kana'?'kana only':'off')+' · spaces '+(c.sp?'on':'off')+' · English '+(c.en==='all'?'always':'on tap')+(rm?' · romaji '+(c.ro?'on':'off'):'');
   return`<div class="ljbar${LJ.bar?' open':''}" role="group" aria-label="Reading options">
     <button type="button" class="ljbtog" data-lj="bar" aria-expanded="${!!LJ.bar}"><span><b>Reading options</b> <small>${sum}</small></span></button>
     <div class="ljbgs">
     <div class="ljbg"><span class="ljbl">Furigana</span><div class="seg">${b('ljFuri','ruby','On',c.furi==='ruby')}${b('ljFuri','kana','Kana only',c.furi==='kana')}${b('ljFuri','kanji','Off',c.furi==='kanji')}</div></div>
     <div class="ljbg"><span class="ljbl">Spaces</span><div class="seg">${b('ljSp',1,'On',c.sp)}${b('ljSp',0,'Off',!c.sp)}</div></div>
+    ${rm?`<div class="ljbg"><span class="ljbl">Romaji <small>${rm==='kata'?'over katakana':'over all kana'}</small></span><div class="seg">${b('ljRo',1,'On',c.ro)}${b('ljRo',0,'Off',!c.ro)}</div></div>`:''}
     <div class="ljbg"><span class="ljbl">English</span><div class="seg">${b('ljEn','tap','Tap to show',c.en==='tap')}${b('ljEn','all','Always',c.en==='all')}</div></div></div></div>`;
 }
 const ljLoadCard=(msg,retry)=>`<div class="ljload"><section class="card"><p class="muted">${msg}${retry?' <button type="button" class="linkbtn" data-lj="retry">Try again</button>':''}</p></section></div>`;
@@ -9810,7 +9948,7 @@ function ljOverview(){
     return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(ch.id)}</div><div class="ljchb"><h3>Chapter ${esc(ch.id)}: ${esc(ch.title)}</h3><div class="jp ljchjp">${esc(ch.jp||'')}</div><p class="muted">${esc(ch.blurb||'')}</p><div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter ${esc(ch.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps</small></div></div><div class="ljchgo"><a class="btn primary" href="${go}">${!P.done?'Start chapter':P.next?'Continue':'Review chapter'}</a></div></section>`;
   }).join('');
   return`<div class="sectionhead"><h2>Learn Japanese</h2><span class="muted">Words, grammar and stories, chapter by chapter</span></div>
-  <section class="card ljhero"><div><h3>Learn Japanese from the start</h3><p class="muted" style="margin-top:4px;max-width:66ch">Short chapters with words, grammar, dialogues, a longer story and plenty of exercises. Everything is explained in English, and you can show or hide furigana whenever you like. It works without a WaniKani account, and it assumes you can already read hiragana and katakana.</p></div>
+  <section class="card ljhero"><div><h3>Learn Japanese from the start</h3><p class="muted" style="margin-top:4px;max-width:66ch">Short chapters with words, grammar, dialogues, a longer story and plenty of exercises. Everything is explained in English, and you can show or hide furigana whenever you like. It works without a WaniKani account. Chapter 1 starts with hiragana and chapter 2 teaches katakana, so you can begin with no Japanese at all.</p></div>
     <div class="ljhow"><div><b>1. Learn the words</b><small>Small sets with notes and a quick quiz.</small></div><div><b>2. Study the grammar</b><small>One idea at a time, with examples and exercises.</small></div><div><b>3. Read and practise</b><small>Dialogues, then a long story built only from what you learned.</small></div></div></section>
   ${ljBar()}
   <div class="ljchs">${cards}</div>
@@ -9850,6 +9988,7 @@ function ljPartPage(ch,part){
   let body='';
   if(part.type==='vocab')body=ljVocab(part);
   else if(part.type==='grammar')body=(part.blocks||[]).map(ljBlock).join('');
+  else if(part.type==='kana')body=((part.blocks||[]).some(b=>b.k==='kana')?`<div class="tools"><button type="button" class="btn sm" data-lj="kcover" aria-pressed="${!!LJ.kcover}">${LJ.kcover?'Show the romaji':'Cover the romaji'}</button><span class="hint">${LJ.kcover?'Tap a character to see its romaji.':'Cover the romaji in the charts to test yourself.'}</span></div>`:'')+(part.blocks||[]).map(ljBlock).join('');
   else if(part.type==='dialogue')body=ljDialogue(part);
   else if(part.type==='reading')body=ljReading(part);
   else if(part.type==='test')body=`<p class="ljp">This test has ${n} questions about the whole chapter: words you type, grammar, translating into Japanese, numbers and time, and short texts to read. They are not the questions from the steps, and every run draws different ones. You need ${part.pass||80}% right at the first try to pass. You can take it as often as you like.</p>`;
@@ -9879,9 +10018,15 @@ function ljBlock(b){
     case'tip':case'warn':case'note':case'culture':return`<div class="ljcall lj-${b.k}"><b>${{tip:'Tip',warn:'Watch out',note:'Note',culture:'Culture'}[b.k]}</b><span>${ljInline(b.x)}</span></div>`;
     case'table':if((b.rows||[]).length===1&&(b.head||[]).length>=4){/*p53*/const hd=b.head,r0=b.rows[0];return`<div class="ljstrip" role="list">${hd.map((h,i)=>`<div class="it" role="listitem"><div class="h">${ljAuto(h)}</div><div class="v">${ljAuto(r0[i]==null?'':r0[i])}</div></div>`).join('')}</div>`}
     return`<div class="ljtw"><table class="ljtable"><thead><tr>${(b.head||[]).map(x=>`<th scope="col">${ljAuto(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(x=>`<td>${ljAuto(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case'kana':return ljKanaChart(b);
+    case'words':return`<ul class="ljvoc ljwords">${(b.items||[]).map(w=>`<li class="ljw${[...String(w.jp)].length>6?' ljwide':''}"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul>`;
     case'ex':return`<div class="ljex"><div class="ljexj"><span class="jp">${ljJp(b.jp)}</span></div>${b.gl?`<div class="ljgl">${b.gl.map(g=>`<span class="ljglc"><span class="jp">${ljJp(g[0])}</span><small>${ljInline(g[1])}</small></span>`).join('')}</div>`:''}<div class="ljexe">${ljInline(b.en)}</div>${b.note?`<div class="ljexn">${ljInline(b.note)}</div>`:''}</div>`;
   }
   return'';
+}
+/* a chart of kana: the romaji above each character, which can be covered to test yourself */
+function ljKanaChart(b){
+  return`<div class="ljkcw${LJ.kcover?' ljkcover':''}">${(b.rows||[]).map(r=>`${r.l?`<div class="ljkl">${esc(r.l)}</div>`:''}<div class="ljkc" style="--n:${+r.n||5}">${(r.c||[]).map(t=>t?`<button type="button" class="ljkt${[...String(t[0])].length>1?' ljk2':''}" data-lj="kt" aria-label="${esc(t[0])}, ${esc(t[1])}"><small>${esc(t[1])}</small><span class="jp">${esc(t[0])}</span></button>`:'<span class="ljkt e" aria-hidden="true"></span>').join('')}</div>`).join('')}</div>`;
 }
 function ljDialogue(part){
   const who=[],c=ljCfg();for(const l of part.lines||[])if(!who.includes(l.who))who.push(l.who);
@@ -10023,14 +10168,14 @@ function ljRunInner(){
   let h=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button><div class="ljmeter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="num muted">${R.ok} / ${R.total}</span></div><div class="ljq">`;
   if(e.ctx)h+=ljCtxHtml(e.ctx);
   if(e.q)h+=`<p class="ljqi">${ljInline(e.q)}</p>`;
-  if(e.jp)h+=`<div class="ljqjp jp">${ljJp(e.plain?ljPlain(e.jp):e.jp)}</div>`;
+  if(e.jp)h+=`<div class="ljqjp jp${e.big?' big':''}">${ljJp(e.plain?ljPlain(e.jp):e.jp)}</div>`;
   if(e.en)h+=`<div class="ljqen${e.t==='order'?' lj-lg':''}">${ljInline(e.en)}</div>`;
   if(e.t==='mc'){
-    h+='<div class="ljopts" role="group" aria-label="Answers">'+s.ord.map((o,i)=>{
+    h+='<div class="ljopts'+(e.big?' big':'')+'" role="group" aria-label="Answers">'+s.ord.map((o,i)=>{
       let c='ljopt';if(fb){if(o===e.a)c+=' lj-good';else if(i===s.pick)c+=' lj-bad'}
       return`<button type="button" class="${c}" data-lj="opt" data-i="${i}"${fb?' disabled':''}><span class="ljk">${i+1}</span><span>${ljAuto(e.opts[o])}</span></button>`}).join('')+'</div>';
   }else if(e.t==='fill'){
-    h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field jp" type="text" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">${e.hint?ljInline(e.hint):'Type in romaji. It turns into kana as you type.'}</p>`;
+    h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field jp" type="text" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">${e.hint?ljNoRo(()=>ljInline(e.hint)):'Type in romaji. It turns into kana as you type.'}</p>`;
   }else if(e.t==='order'){
     const chip=(c,w)=>`<button type="button" class="ljchip jp" data-lj="chip" data-id="${c.id}" data-w="${w}"${fb?' disabled':''}>${ljJp(c.t)}</button>`;
     const put=s.put.map(id=>s.chips.find(c=>c.id===id));
@@ -10039,7 +10184,7 @@ function ljRunInner(){
     h+=`<div class="tools"><button type="button" class="btn primary" data-lj="check"${s.put.length&&!fb?'':' disabled'}>Check</button></div>`;
   }else if(e.t==='match'){
     const btn=(i,side,t)=>`<button type="button" class="ljm${s.done.includes(i)?' done':''}${(side==='L'?s.a:s.b)===i?' sel':''}${s.flash&&s.flash[side==='L'?0:1]===i?' lj-bad':''}" data-lj="m${side}" data-i="${i}"${s.done.includes(i)||fb?' disabled':''}>${ljAuto(t)}</button>`;
-    h+=`<div class="ljmatch"><div class="ljmcol">${s.L.map(i=>btn(i,'L',e.pairs[i][0])).join('')}</div><div class="ljmcol">${s.R.map(i=>btn(i,'R',e.pairs[i][1])).join('')}</div></div>`;
+    h+=`<div class="ljmatch${e.big?' big':''}"><div class="ljmcol">${s.L.map(i=>btn(i,'L',e.pairs[i][0])).join('')}</div><div class="ljmcol">${s.R.map(i=>btn(i,'R',e.pairs[i][1])).join('')}</div></div>`;
   }
   h+='</div>';
   if(fb){
@@ -10081,6 +10226,8 @@ document.addEventListener('click',e=>{
     case'bub':el.classList.toggle('on');break;
     case'wrd':if(LJ.cover)el.classList.toggle('ljrev');break;
     case'cover':LJ.cover=!LJ.cover;render();break;
+    case'kcover':LJ.kcover=!LJ.kcover;render();break;
+    case'kt':if(LJ.kcover)el.classList.toggle('on');break;
     case'retry':ljRetry();break;
     case'start':case'again':ljStart();break;
     case'quit':LJ.run=null;render();break;

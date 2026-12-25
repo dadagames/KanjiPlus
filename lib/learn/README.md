@@ -20,11 +20,14 @@ The new chapter gets its own tab, a card on the start page and its own progress,
   "id": "1",
   "title": "Meeting people",
   "jp": "はじめまして",
+  "romaji": "all",
   "blurb": "One or two sentences shown on the chapter page and the start page.",
   "can": ["Greet people", "Say who you are"],
   "parts": [ ... ]
 }
 ```
+
+`romaji` is optional. `"all"` puts romaji above every kana of the chapter, `"kata"` above the katakana only (a reader can switch it off in Reading options). Leave it out for a chapter without romaji. The page works the romaji out itself (particles は, へ, を read "wa", "e", "o"; long vowels and small っ as written), so lesson text needs no romaji of its own.
 
 `parts` is the path of steps, in the order they are shown. Every part has `id` (letters and digits only, unique in the chapter), `type`, `title`, `sub` (one line under the title) and `min` (minutes, shown on the path).
 
@@ -34,6 +37,8 @@ The new chapter gets its own tab, a card on the start page and its own progress,
 - `**bold**` is bold.
 - Japanese text may contain ordinary spaces between words. The reader can switch the spaces off, and they are removed when a sentence is read aloud.
 - English text can use `**bold**` and `{漢字|かんじ}` too.
+- `{あ|~a}` forces a romaji note on kana, which is useful for one character on its own ("{し|~shi} is not “si”"). `{は|~}` (nothing after the `~`) means no romaji over it.
+- A step can set `"ro": 0` (never show romaji in this step) or `"ro": "lesson"` (show it in the lesson text but not in the questions). Use `"lesson"` for the kana steps, so that the drills cannot be answered by reading the romaji.
 
 ## Step types
 
@@ -93,6 +98,25 @@ Speakers are shown on alternating sides in the order they first speak.
 ```
 
 `extra` lists words the story uses that were not taught yet. Each paragraph (`paras`) can have a heading `h`; its sentences `s` are shown run together, and tapping one shows the English. Long stories are welcome: simple sentences are fine, as long as the reader has to read a lot of Japanese.
+
+### `kana`: a step that teaches hiragana or katakana
+
+A `kana` step has `blocks` like a grammar step, with two more block kinds, and `exercises`.
+
+```json
+{ "id": "h1", "type": "kana", "title": "Welcome to hiragana", "sub": "The five vowels and the K row", "min": 10, "ro": "lesson",
+  "blocks": [
+    { "k": "p", "x": "Some text." },
+    { "k": "kana", "rows": [ { "l": "K", "n": 5, "c": [["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"]] } ] },
+    { "k": "words", "items": [ { "jp": "あい", "en": "love" } ] }
+  ],
+  "exercises": [ ... ] }
+```
+
+- `kana` is a chart. Every row has a label `l`, a number of columns `n` and its cells `c` (`[glyph, romaji]`, or `null` for an empty place). A button above the chart covers the romaji so the reader can test themselves.
+- `words` is a short list of words the reader can read with the kana they know so far (`jp`, `en`).
+- Add `"big": 1` to an exercise to show its kana in a large size (kana drills use it for `mc` and `match`).
+- Only use kana that earlier steps taught in the words and the questions of a step.
 
 ### `practice` and `test`
 
