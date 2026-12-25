@@ -1468,12 +1468,14 @@ const kxMissing=()=>{
   return[...new Set([...mine,...prog])].filter(c=>!NEW_BY.has(c));
 };
 function kxNeed(){
-  const want=!!(S.cfg&&S.cfg.src&&S.cfg.src.rare)||kxMissing().length>0;
+  const lib=!!(S.cfg&&S.cfg.libArch);
+  const want=lib||!!(S.cfg&&S.cfg.src&&S.cfg.src.rare)||kxMissing().length>0;
   if(!want)return Promise.resolve(false);
-  return kxLoad('r').then(()=>kxMissing().length?kxLoad('a'):true).then(()=>{kxRefresh();return true});
+  return kxLoad('r').then(()=>(lib||kxMissing().length)?kxLoad('a'):true).then(()=>{kxRefresh();return true});
 }
 /* the page was drawn before the file arrived: draw it again, unless someone is typing or in a quiz */
 function kxRefresh(){
+  if(S.route==='library'&&$('#liblist')){libRefresh();return}
   if(!['extra-kanji','archive','dashboard','review','goals','watchlist','practice','stats','settings','library'].includes(S.route)||S.quiz||S.hw)return;
   const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
   softRender();
@@ -2381,12 +2383,14 @@ function viewHelp(){
     T('Library',free,`<p>Every WaniKani kanji and every KanjiPlus kanji in one place, coloured by your stage from Apprentice to Burned. The colours need your WaniKani data, but the list works without it.</p><ul>
       <li>Organise by WaniKani level, JLPT level, joyo grade or frequency to see which kanji you know where.</li>
       <li>Show everything, only WaniKani kanji or only KanjiPlus kanji, and narrow it down by stage. Search by kanji, meaning or reading.</li>
+      <li><b>Rare and archive kanji.</b> In Settings you can switch on Library search for the rare and archive kanji. While you search, the ones that match appear in a section of their own at the bottom. It is off by default, and they are never listed without a search.</li>
       <li>Tap a kanji for its readings, meaning, stroke order, mnemonic and when it is next due. Dimmed tiles are still locked on WaniKani.</li>
       <li>When you are connected and organising by WaniKani level, you can also list radicals and vocabulary.</li></ul>`),
     T('Stats',need,`<p>Item totals by type (radicals, kanji and vocabulary) for WaniKani and for KanjiPlus. Then days per level, accuracy per level and per day, the hours you review at, a forecast of your upcoming reviews, and a coverage chart of how much of the joyo grades, JLPT levels and frequency bands you know.</p>`),
     T('Settings','',`<ul>
       <li><b>WaniKani token and updating.</b> Paste or change your token. Refresh now updates your data. The page also refreshes itself when you open it and the data is more than 30 minutes old.</li>
       <li><b>Mnemonic decks.</b> Share your own mnemonics or load someone else's (see Sharing mnemonics below).</li>
+      <li><b>Rare and archive kanji.</b> Adds the rare kanji to Extra Kanji, and lets the Library search reach the rare and archive kanji. Both are off by default.</li>
       <li><b>Your data.</b> Download a backup, restore one, or delete everything saved in this browser.</li>
       <li><b>WaniKani word list.</b> Optional. Saves the list of vocabulary words your account contains, with no progress data, so the author can keep Vocab free of words WaniKani teaches.</li>
       <li><b>About.</b> Where the data comes from, and credits.</li></ul>`)
@@ -5013,7 +5017,8 @@ function libMatch(e){
   if(st==='new'&&e.g!==0)return false;
   if(st==='learning'&&!(e.g===1))return false;
   if(st==='known'&&!(e.g>=2))return false;
-  return !q||(e.ch||'').includes(q)||e.m.toLowerCase().includes(q)||e.rd.includes(q)||(e.ra||'').includes(q);
+  const q2=q&&toHira(q)!==q?rdNorm(toHira(q)):'';          /* a reading typed in katakana */
+  return !q||(e.ch||'').includes(q)||e.m.toLowerCase().includes(q)||e.rd.includes(q)||(e.ra||'').includes(q)||(!!q2&&(e.ra||'').includes(q2));
 }
 function libTile(e){
   const label=e.ch?esc(e.ch):(e.it&&symOnly(e.it))||esc(e.m.split(',')[0]||'?'),title=[e.m,(e.ty==='k'&&e.ch&&readText(e.ch))||e.rd,e.g?stageName(e.s):e.locked?'Locked':e.s===0?'Lesson available':'Not started'].filter(Boolean).join(' · ');
@@ -5033,10 +5038,37 @@ function libListHtml(){
     const meter=tot?meterSeg([1,2,3,4,5].map(i=>({v:c[i],w:100*c[i]/tot,c:STAGE_COL[i]}))):'';
     sections.push(`<details class="lgroup" open><summary><span class="lgt"><b>${esc(g.title)}</b>${g.sub?`<span class="muted"> · ${esc(g.sub)}</span>`:''}</span><span class="lgm">${meter}<span class="num muted">${tot?`${fmtN(known)} / ${fmtN(tot)} at Guru+`:''}</span></span></summary>${body}</details>`);
   }
-  return sections.join('')||'<p class="muted" style="padding:10px 2px">Nothing matches.</p>';
+  return (sections.join('')+libArchHtml())||'<p class="muted" style="padding:10px 2px">Nothing matches.</p>';
+}
+/* The rare and archive kanji, in a section of their own while you search. Only when the option in Settings is on, and never listed without a search
+   (there are about 10,000 of them). Kanji that are already in the lists above, because Rare is on or you added or started them, are not repeated. */
+function libArchHtml(){
+  const raw=(S.lq||'').trim(),q=raw.toLowerCase();
+  if(!S.cfg.libArch||!q||S.cfg.lsrc==='wk'||!['all','new'].includes(S.cfg.lstat||'all'))return'';
+  if(!(KX.r&&KX.a)){
+    return KX.fail.r||KX.fail.a
+      ?`<p class="hint" style="padding:10px 2px">The rare and archive kanji could not be loaded, so they are not in this search. Check your connection and reload the page.</p>`
+      :`<p class="hint" style="padding:10px 2px">Loading the rare and archive kanji…</p>`;
+  }
+  const han=kxChars(kxClean(raw)),q2=rdNorm(toHira(kxClean(raw)).toLowerCase()).replace(/\s+/g,'');
+  const ok=k=>!kxActive(k)&&!wkHas(k.ch);
+  let hits;
+  if(han.length)hits=han.map(c=>NEW_BY.get(c)).filter(k=>k&&k.x&&ok(k));
+  else{
+    const latin=/^[\x20-\x7e]+$/.test(raw);
+    hits=NEWX.filter(k=>ok(k)&&(latin?q.length>=2&&k.m.join(', ').toLowerCase().includes(q):!!q2&&readSearch(k.ch).replace(/\s+/g,'').includes(q2)));
+  }
+  if(!hits.length)return'';
+  hits.sort((a,b)=>(a.tier===b.tier?0:a.tier==='r'?-1:1)||a.o-b.o);
+  const lim=S.llimit||150,shown=hits.slice(0,lim);
+  const tile=k=>`<button class="tile k0" data-act="kanji" data-ch="${esc(k.ch)}" title="${esc([k.m.join(', '),rankedReadings(k).join('、'),k.tier==='r'?'Rare kanji':'Archive kanji'].filter(Boolean).join(' · '))}">${esc(k.ch)}</button>`;
+  return`<details class="lgroup" id="libarch" open><summary><span class="lgt"><b>Rare and archive kanji</b><span class="muted"> · found by your search, not on any list above</span></span><span class="lgm"><span class="num muted">${fmtN(hits.length)} found</span></span></summary>
+    <div class="kgrid">${shown.map(tile).join('')}</div>
+    ${hits.length>shown.length?`<div style="text-align:center;margin-top:12px"><button class="btn" data-act="lmore">Show ${Math.min(150,hits.length-shown.length)} more of ${hits.length-shown.length}</button></div>`:''}
+    <p class="hint" style="margin-top:8px">Tap one to see it and add it to your Extra Kanji list. Most are rare, and they have no example sentences.</p></details>`;
 }
 /* a cheap fingerprint of every kanji's stage and due time, so the list is rebuilt only when something really changed */
-function libStamp(){let h=0;for(const k in S.srs){const r=S.srs[k];h=(h*31+r.s+((r.n||0)%9973))|0}return h+':'+Object.keys(S.srs).length}
+function libStamp(){let h=0;for(const k in S.srs){const r=S.srs[k];h=(h*31+r.s+((r.n||0)%9973))|0}return h+':'+Object.keys(S.srs).length+':'+(S.cfg.myK||[]).length+(S.cfg.src.rare?'r':'')}
 function libRefresh(){const l=$('#liblist');if(l){l.innerHTML=libListHtml();S._libStamp=libStamp()}}
 function libRefreshIfChanged(){if(S._libStamp!==libStamp())softRender()}
 function viewLibrary(){
@@ -5052,7 +5084,7 @@ function viewLibrary(){
     <div class="optrow"><span class="muted">Also list</span><div class="seg" role="group" aria-label="Also list radicals and vocabulary">${[[false,'Kanji only'],[true,'Radicals and vocabulary']].map(o=>`<button data-act="lvr" data-v="${o[0]}" aria-pressed="${!!S.cfg.lvr===o[0]}"${vrDis?' disabled':''}>${o[1]}</button>`).join('')}</div>
       ${vrDis?`<span class="faint">${!conn?'Connect WaniKani to list radicals and vocabulary.':'Only when organised by WaniKani level, because radicals and vocabulary are not in the JLPT, Joyo or frequency lists.'}</span>`:''}</div>
     <div class="optrow"><span class="muted">Mnemonics</span><button class="btn sm" data-act="mnShare">Share my mnemonics</button><button class="btn sm" data-act="mnImport">Import a deck</button></div>
-    <div class="optrow"><input type="search" class="field" id="lq" placeholder="Search kanji, meaning or reading" value="${esc(S.lq||'')}" aria-label="Search the library" style="flex:1 1 220px"></div>
+    <div class="optrow"><input type="search" class="field" id="lq" placeholder="Search kanji, meaning or reading" value="${esc(S.lq||'')}" aria-label="Search the library" style="flex:1 1 220px"></div>${S.cfg.libArch?`<p class="hint" id="libarchnote">The search also looks through the rare and archive kanji.</p>`:''}
   </section>
   <div id="liblist">${(S._libStamp=libStamp(),libListHtml())}</div>`;
 }
@@ -5071,7 +5103,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('input',e=>{
-  if(e.target.id==='lq'){S.lq=e.target.value;clearTimeout(S._lq);S._lq=setTimeout(libRefresh,150)}
+  if(e.target.id==='lq'){S.lq=e.target.value;S.llimit=150;clearTimeout(S._lq);S._lq=setTimeout(libRefresh,150)}
 });
 
 /* ---------- Writing library: every kanji by level, with its stage, next review and a level-up forecast ---------- */
@@ -8786,10 +8818,13 @@ function kxStatusLine(){
 }
 function kxSetHtml(){
   const on=!!S.cfg.src.rare;
-  return`<section class="card" id="kxset"><header><h3>Rare kanji</h3><span class="sub">Extra Kanji</span></header>
+  return`<section class="card" id="kxset"><header><h3>Rare and archive kanji</h3><span class="sub">Extra Kanji and Library</span></header>
     <div class="optrow" style="margin-top:0"><span class="muted">Rare kanji in Extra Kanji</span><div class="seg" role="group" aria-label="Rare kanji">${[['0','Off'],['1','On']].map(x=>`<button type="button" data-act="kxrare" data-v="${x[0]}" aria-pressed="${(x[0]==='1')===on}">${x[1]}</button>`).join('')}</div></div>
     ${kxStatusLine()}
-    <p class="hint" style="max-width:70ch">Adds about ${fmtN(KX_N.r)} more kanji to Extra Kanji: the rest of the Japanese computer standard (JIS X 0208), on no school list. Most come from names, places, plants, animals and older texts, and they have no example sentences. Lessons and reviews work like the rest of Extra Kanji, most useful first. It is off by default. The other ${fmtN(KX_N.a)} kanji of KANJIDIC2 are in the <a href="#archive">Kanji archive</a>, where you can look one up and add it to your list.</p></section>`;
+    <p class="hint" style="max-width:70ch">Adds about ${fmtN(KX_N.r)} more kanji to Extra Kanji: the rest of the Japanese computer standard (JIS X 0208), on no school list. Most come from names, places, plants, animals and older texts, and they have no example sentences. Lessons and reviews work like the rest of Extra Kanji, most useful first. It is off by default. The other ${fmtN(KX_N.a)} kanji of KANJIDIC2 are in the <a href="#archive">Kanji archive</a>, where you can look one up and add it to your list.</p>
+    <div class="optrow"><span class="muted">Library search</span><div class="seg" role="group" aria-label="Rare and archive kanji in the Library search">${[['0','Off'],['1','On']].map(x=>`<button type="button" data-act="kxlib" data-v="${x[0]}" aria-pressed="${(x[0]==='1')===!!S.cfg.libArch}">${x[1]}</button>`).join('')}</div></div>
+    ${S.cfg.libArch&&(KX.fail.r||KX.fail.a)?`<p class="hint">The rare and archive kanji could not be loaded. Check your connection and reload the page.</p>`:''}
+    <p class="hint" style="max-width:70ch">When it is on, searching the Library also looks through the ${fmtN(KX_N.r+KX_N.a)} rare and archive kanji. They show up in a section of their own while you search, and are never listed without a search. The extra data (about 0.2 MB) is fetched once the option is on. It is off by default.</p></section>`;
 }
 /* ==/FEAT:p27== */
 /* ---------- shell and routing ---------- */
@@ -8907,6 +8942,8 @@ document.addEventListener('click',e=>{
     case'kxadd':kxAdd(d.ch);break;
     case'kxdel':kxDel(d.ch);break;
     case'kxrare':kxRareSet(d.v==='1');break;
+    case'kxlib':setCfg('libArch',d.v==='1');if(d.v==='1')kxNeed();break;
+    case'lmore':S.llimit=(S.llimit||150)+150;libRefresh();break;
     case'showIntro':setCfg('hideIntro',false);break;
     case'startLessons':startLessons();break;
     case'startReviews':startNewReviews();break;
