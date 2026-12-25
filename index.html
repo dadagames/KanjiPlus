@@ -1090,6 +1090,28 @@ button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:
 .qstage.info{display:block}
 .qstage .pend{flex-basis:100%;font-size:13px;color:var(--ink3)}
 /* ==/FEAT:p16css== */
+
+/* Wrap up now */
+.qwrapon{white-space:nowrap}
+@media (max-width:340px){.qwrapbtn .wn{display:none}}
+/* Reading: the Grammar and Translate buttons say what they are */
+.grbtn,.trbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;vertical-align:middle;width:auto;min-width:0;height:26px;margin:-2px 6px 0 0;padding:0 10px 0 8px;border:1px solid var(--ink3);border-radius:13px;background:var(--card);color:var(--ink2);font:600 12.5px/1 var(--font);letter-spacing:0;opacity:1;white-space:nowrap}
+.grbtn .gj{font:700 12px/1 var(--jp)}
+.grbtn span.gl,.trbtn span.gl{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.grbtn{color:var(--link);border-color:var(--link)}
+.trbtn svg{width:15px;height:15px}
+.grbtn:hover,.grbtn:focus-visible,.trbtn:hover,.trbtn:focus-visible{background:var(--card2);color:var(--ink);border-color:var(--ink);outline:none}
+.grbtn:focus-visible,.trbtn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.sw.gopen .grbtn{background:var(--link);color:var(--card);border-color:var(--link)}
+.trbtn.busy{opacity:.6;cursor:progress}
+@media (pointer:coarse),(max-width:560px){.grbtn,.trbtn{height:32px;padding:0 12px 0 10px;font-size:13.5px;margin:-4px 6px 0 0}.trbtn svg{width:16px;height:16px}}
+.gp-tr{display:block}
+.gp-tr:empty{display:none}
+.gp-tr .gp-s{margin-top:10px}
+.gp-en{display:block;font-size:16px;line-height:1.5;color:var(--ink)}
+.gp-bad{color:var(--bad,#b3261e)}
+@media (max-width:600px) and (min-height:561px){#quiz .qask .qwrapon{height:30px;line-height:30px}}
+.qdrop{margin:8px 0 0}
 /* ==FEAT:p18css== */
 /* WK Reviews */
 .wkrows{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -1781,7 +1803,7 @@ async function ensureRadicalImages(){
   }catch(e){}
   finally{_imgBusy=false}
 }
-async function refreshLive(manual){
+async function refreshLive(manual,keep){
   if(live.busy)return;
   const token=S.token.trim();
   if(!token){if(manual)toast('Add your WaniKani token in Settings first.');return}
@@ -1791,7 +1813,7 @@ async function refreshLive(manual){
   try{
     const core=await fetchCore(token,say);
     const name=core.user.name;
-    if(S.user!==name)switchUser(name);
+    if(S.user!==name){switchUser(name);S.wk.chk=null;S.wk.okFor=''}
     LS.set('last',name);
     if(typeof syncNow==='function')syncNow();
     const stored=LS.get(ukey('snap'));
@@ -1799,7 +1821,7 @@ async function refreshLive(manual){
       daily:(stored&&stored.daily)||{},hours:(stored&&stored.hours)||Array.from({length:7},()=>Array(24).fill(0))};
     S.D=parseSnapshot(raw);S.raw=raw;S.source='import';S.importedAt=raw.generated;S.sel.clear();
     if(!LS.set(ukey('snap'),raw))S.storeNote='Your browser refused to store your WaniKani data, so it will be fetched again next time.';
-    if(manual&&S.route==='settings')go('dashboard');
+    if(manual&&!keep&&S.route==='settings')go('dashboard');
     softRender();
     stage='reviews';
     await fetchReviews(token,raw,say,()=>LS.set(ukey('snap'),raw));
@@ -2174,7 +2196,7 @@ function startPractice(items,whole){   // whole: the items were picked by hand, 
 /* ---------- Welcome, settings ---------- */
 /* the questions and answers shared by the start page and the Help page */
 function helpFaq(){return [
-    ['What does the token do, and is it safe?','A token is a password that lets KanjiPlus read your WaniKani data. Make it with every permission box unticked and it can only read: it cannot do reviews, start lessons or change anything. Sending reviews from the WK Reviews page needs a second token with reviews:create ticked, which you only make if you want that. Tokens stay in this browser and is sent only to wanikani.com'+(SYNC_URL?', plus the sync server if you leave syncing on':'')+'. Do not save it on a shared computer.'],
+    ['What does the token do, and is it safe?','A token is a password that lets KanjiPlus use your WaniKani account. With every permission box unticked it can only read your data. To do your reviews on the WK Reviews page it also needs reviews:create ticked, which you only add if you want that. It is one token for both, so there is only one box to fill in. KanjiPlus never starts lessons or changes anything else. The token stays in this browser and is sent only to wanikani.com'+(SYNC_URL?', plus the sync server if you leave syncing on':'')+'. Do not save it on a shared computer.'],
     ['Will this change my WaniKani progress?','Not unless you choose to. KanjiPlus only reads, except on the WK Reviews page: if you save a token there that is allowed to send reviews, each review you finish on that page is sent to WaniKani, like answering it on WaniKani. Practice, Extra Kanji, Vocab and Writing keep their own progress in this browser, completely apart from your WaniKani SRS.'],
     ['What is a leech?','An item you keep getting wrong, even though you have seen it many times. KanjiPlus scores each item as its mistakes divided by its current streak to the power 1.5, so a high score means you miss it a lot and cannot keep a streak going. The Watchlist explains each list in the same way.'],
     ['What are Apprentice, Guru, Master, Enlightened and Burned?','WaniKani\'s SRS stages. Apprentice has four steps and is where new items start. Guru has two steps and counts as learned for leveling up. Master and Enlightened are longer gaps, and Burned means you are done with it. Tap a stage tile on the Dashboard, Extra Kanji, Extra Vocab or Writing page to see which items are in it.'],
@@ -2186,14 +2208,14 @@ function viewWelcome(){
   const need='<span class="chip">Needs your WaniKani data</span>',free='<span class="chip ok">Works without connecting</span>';
   const feats=[
     ['Dashboard',need,'An Available now card with the reviews and lessons waiting on WaniKani next to the ones waiting in KanjiPlus, each clearly labelled. Then your level at a glance: how many kanji are at Guru and how many you need for the next level, how your items spread over the SRS stages (tap a stage to list its items), your most-missed items, and the highlights of your history. The level-up planner and the kanji coverage chart sit here too.'],
-    ['WK Reviews',need,'Do your WaniKani reviews on KanjiPlus. The page first checks that it can work for you (connected, the right account, no vacation mode, a token that is allowed to send reviews, reviews waiting). Every item you finish is sent to WaniKani. Needs a second token with reviews:create ticked, which you add in Settings.'],
+    ['WK Reviews',need,'Do your WaniKani reviews on KanjiPlus. The page first checks that it can work for you (connected, the right account, no vacation mode, a token that is allowed to send reviews, reviews waiting). Every item you finish is sent to WaniKani. Needs your token to have reviews:create ticked. It is the same token as the one you read your data with, see Settings.'],
     ['Level-up planner',need,'Shows the earliest moment you could reach the next level, if you did every level-up-blocking item the second it opened and answered everything right. It also lists when each of those items opens, so you know when a review session actually speeds you up. You level up when 90% of the level\'s kanji are at Guru, and a kanji only unlocks once its radicals are at Guru, so the planner follows both. Press Refresh first, so it works from your latest reviews.'],
     ['Watchlist',need,'Eight lists of items worth a second look: leeches, critical condition, reading trouble, meaning trouble, stuck in Apprentice, close to burning, flawless, and burned the hard way. Every item says why it is on the list. Tap an item for its details and your history with it, or tick several to practice them together.'],
     ['Practice',need,'A WaniKani-style quiz on any watchlist, or on the items you ticked. Type meanings in English and readings in romaji, which turns into kana as you type. It never changes your WaniKani SRS, so it is a safe place to drill what keeps slipping.'],
     ['Extra Kanji',free,'WaniKani teaches about 2,000 kanji. This section teaches the common ones it leaves out, from the joyo, newspaper-frequency and JLPT lists, with lessons, reviews, built-in mnemonics and room for your own. Each kanji shows its parts under WaniKani\'s radical names, and every on\'yomi has one fixed sound-alike hint (こう is always Koichi), so the stories feel like WaniKani\'s. It has its own review schedule and never touches WaniKani.'],
     ['Extra vocabulary',free,'Under the Extra tab, next to Extra Kanji: JLPT words WaniKani does not teach, offered first from kanji you already know, each with a memory hook, with its own lessons and reviews.'],
-    ['Reading',free,'Long stories at every JLPT level, or short sentences chosen to fit the kanji you know. Hover a word (or tap it) to see how it is read, and use the small 文A translate button after a sentence for the English. Kanji you have not learned yet always show their reading; known kanji show it blurred until you hover. It gets sharper once you connect, because it can then see which kanji you know.'],
-    ['Your own texts',free,'Paste any Japanese text on the Reading page and KanjiPlus adds the readings above the kanji, the meaning of every word and notes on the particles and verb endings. The text opens like a story, with the same word cards, grammar panel and readings that fade as you learn the words. It is analysed on your device and saved there; nothing is sent anywhere.'],
+    ['Reading',free,'Long stories at every JLPT level, or short sentences chosen to fit the kanji you know. Hover a word (or tap it) to see how it is read, and use the Translate button after a sentence for the English, and the Grammar button to see how the sentence is built (the English is in that card too). Kanji you have not learned yet always show their reading; known kanji show it blurred until you hover. It gets sharper once you connect, because it can then see which kanji you know.'],
+    ['Your own texts',free,'Paste any Japanese text on the Reading page and KanjiPlus adds the readings above the kanji, the meaning of every word and notes on the particles and verb endings. The text opens like a story, with the same word cards, grammar panel and readings that fade as you learn the words. It is analysed on your device and saved there. Nothing is sent anywhere unless you press Translate on a sentence, which sends only that sentence to an online translation service.'],
     ['News',free,'Open Reading and choose News for full Japanese news articles from the Wikinews archive, or for daily news sentences loaded live from Japanese Wikipedia. Sort them by how many kanji you know, by date or by length, and open any of them in the reader with readings, word meanings and grammar notes.'],
     ['Writing',free,'Learn to write the kanji WaniKani teaches, level by level. You trace each stroke, then write it from numbered start points with less help each round, then from memory. Later it comes back as reviews with WaniKani-like timings. It is a separate system from WaniKani. The Library tab lists every kanji by level with its writing stage and next review, and forecasts when the next level can open.'],
     ['Reviews',free,'One page for everything you review beyond WaniKani: Extra Kanji, Extra Vocab, Writing and the words you save while reading. Tick the sections you want and review them in one session. It also finds words that sit in two places so you can remove the extra copy, and it exports your saved words for Anki.'],
@@ -2232,10 +2254,11 @@ function viewHelp(){
       <li><b>Kanji coverage.</b> How much of the joyo grades, JLPT levels and newspaper-frequency bands you already know.</li></ul>`),
     T('WK Reviews',need,`<p>Do your WaniKani reviews on KanjiPlus. Every item you finish is sent to WaniKani, so your levels, stages and review times there move as if you had answered on WaniKani.</p><ul>
       <li><b>It checks first.</b> Behind the scenes the page makes sure it can work for you: that you are connected, that the token belongs to your account, that vacation mode is off, that your token is allowed to send reviews, and how many reviews are waiting. If anything is wrong it says what in plain words.</li>
-      <li><b>A second token.</b> The token you connect with only reads, which is the safe way. To send reviews you make a second token on WaniKani with reviews:create ticked and paste it in Settings, in the Do reviews on KanjiPlus card. It stays in this browser and you can remove it any time. The WK Reviews page itself stays clean: when every check passes it is only the start button, and when one does not it tells you what and points to Settings.</li>
+      <li><b>One token.</b> A token with every permission unticked only reads, which is the safe way. To send reviews, make the token on WaniKani with reviews:create ticked and paste it in Settings, in the WaniKani token box: it reads your data too, so you never need two. The Do reviews on KanjiPlus card in Settings checks that your token is allowed to. The WK Reviews page itself stays clean: when every check passes it is only the start button, and when one does not it tells you what and points to Settings.</li>
       <li><b>The questions.</b> The meaning and the reading of each item, in random order, like on WaniKani. A wrong answer comes back a little later. Typing Japanese for a meaning, or a reading of the wrong kind, only nudges you and is not counted against you, as on WaniKani. Your own WaniKani synonyms count as right. Fix typos (Settings) lets you take back a wrong answer with Backspace or Fix typo.</li>
       <li><b>What is sent.</b> Only how many wrong answers each item had, once its meaning and its reading are both right. If the connection drops, finished items wait in this browser and are sent when it is back.</li>
       <li><b>Stopping.</b> Press Stop whenever you like. Items you finished are already sent, and an item you only half answered is not.</li>
+      <li><b>Wrap up now.</b> It starts no new items. You still finish the ones you already began (a meaning or a reading answered), they are sent as usual, and then the session ends. The items you had not started stay due. When it is over you can choose how many reviews the next session has.</li>
       <li><b>Not included.</b> Lessons are still done on WaniKani. Reviews here do not touch your Extra Kanji, Vocab or Writing progress.</li></ul>`),
     T('Watchlist',need,`<p>Eight lists of items worth a second look. Every item says why it is on its list.</p><ul>
       <li><b>Leeches.</b> Missed often compared with how long you keep them right.</li>
@@ -2275,15 +2298,15 @@ function viewHelp(){
       <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read. Once you have finished some, set Finished stories to Hide and they leave the list, so you do not have to scroll past them. Show brings them back with a ✓.</li>
       <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first. Under the style you can pick the text size, from extra small to extra extra large.</li>
       <li><b>Reading settings.</b> The same settings are on the Stories, Short sentences and News pages and before every text, so you can set them wherever you are. Open a group to change the details: readings, word help, grammar, English, colours and spacing, one sentence at a time, and the challenge. Each group says what is chosen right now, a sentence above the groups shows the effect, and your choices apply to everything you read. While you read, A− and A+ change the text size and Reading options brings the full screen back. In sentence-by-sentence view the arrow keys move on.</li>
-      <li><b>Readings and translation.</b> Words you have not learned yet always show their reading (dotted line). A word counts as learned once it reaches Guru on WaniKani, in Extra Vocab or in your saved words, and then its reading fades the way your Readings setting says. Words in none of those lists go by their kanji instead, except readings that cannot be worked out from the kanji (今日 is きょう), which stay until you know the word. In the Readings group of the reading settings you can change the stage, or fade by kanji as before. The small translate button after a sentence shows its English.</li>
+      <li><b>Readings and translation.</b> Words you have not learned yet always show their reading (dotted line). A word counts as learned once it reaches Guru on WaniKani, in Extra Vocab or in your saved words, and then its reading fades the way your Readings setting says. Words in none of those lists go by their kanji instead, except readings that cannot be worked out from the kanji (今日 is きょう), which stay until you know the word. In the Readings group of the reading settings you can change the stage, or fade by kanji as before. The Translate button after a sentence shows its English. Your own texts and the news have no English of their own: their Translate button fetches a machine translation from an online service (MyMemory) when you press it, only for that sentence, and keeps it in this browser.</li>
       <li><b>Short sentences.</b> Switch Read from Stories to Short sentences to make a text from example sentences that fit your kanji, or a JLPT level. Under My progress, New kanji set to Fewest always gives you the sentences with the fewest kanji you have not started, so you never run out; or cap the new kanji per text at 0 to 3. Pick Short, Medium or Long and press Make a new text. Tap the circle next to a sentence to mark it as done, or press Done · next text under a text to mark all of it. Done sentences are not shown again. When every sentence is done it says Everything finished, and the Finished button lists them so you can undo any of them. Your marks are saved in this browser, like the stories you have finished.</li>
       <li><b>Saving words.</b> Point at a word (or tap it) and choose Save word to learn it later under Reviews.</li>
       <li>Tap a kanji below a story for its stroke order, readings and mnemonic.</li></ul>`),
     T('Your own texts',free,`<p>Read anything in Japanese with help, not only the built-in stories.</p><ul>
       <li><b>Adding a text.</b> On the Reading page, open Your own texts, paste the text and press Add readings and grammar. The first time, your browser downloads the Japanese analyser (about 20 MB) and keeps it, so later texts start at once. A text can have up to 20,000 characters, and you can keep up to 12.</li>
-      <li><b>What you get.</b> Readings above the kanji, the meaning of each word when you point at it or tap it, notes on particles and on verb and adjective endings, and the sentence structure under the 文法 button. Your reading style, fading readings and saved words work exactly as in the stories. Marking a text as read counts toward your Reading goal.</li>
-      <li><b>How accurate is it?</b> It is automatic, so some readings, meanings and word breaks will be wrong, especially in text written only in hiragana, in names and in unusual words. There is no English translation, and the bigger sentence patterns (like ～なければならない) are not explained.</li>
-      <li><b>Privacy.</b> Everything is worked out on your device. Your texts are saved in this browser only and are not synced to other devices. Delete a text any time from the list.</li></ul>`),
+      <li><b>What you get.</b> Readings above the kanji, the meaning of each word when you point at it or tap it, notes on particles and on verb and adjective endings, and the sentence structure and the English under the Grammar button. Your reading style, fading readings and saved words work exactly as in the stories. Marking a text as read counts toward your Reading goal.</li>
+      <li><b>How accurate is it?</b> It is automatic, so some readings, meanings and word breaks will be wrong, especially in text written only in hiragana, in names and in unusual words. The bigger sentence patterns (like ～なければならない) are not all explained. The English comes from an online translation service when you press Translate (see Privacy), and it is machine translation, so it can be wrong.</li>
+      <li><b>Privacy.</b> Everything is worked out on your device. Your texts are saved in this browser only and are not synced to other devices. The one exception is Translate: when you press it, that one sentence is sent to the MyMemory translation service, and the answer is kept in this browser. Delete a text any time from the list.</li></ul>`),
     T('News',free,`<p>Real news from Japan, to read with the same help as the stories.</p><ul>
       <li><b>Articles.</b> On the Reading page, choose News. Articles shows full news articles, so you read each one with its context. They come from the archive of Japanese Wikinews, which was written by volunteers. That site closed in May 2026, so the archive no longer grows, but its roughly 4,000 articles stay available, newest first. Your browser loads them straight from Wikinews, 100 at first and 50 more each time you ask. The text is available under a Creative Commons Attribution licence (CC BY), and every article links to its page on Wikinews.</li>
       <li><b>Daily sentences.</b> Switch Show to Daily sentences for one sentence per event from the Recent events page of Japanese Wikipedia, which its editors update every day, so this part is always current. The text is available under CC BY-SA 4.0, and every sentence links to its page.</li>
@@ -2303,7 +2326,7 @@ function viewHelp(){
       <li>When you are connected and organising by WaniKani level, you can also list radicals and vocabulary.</li></ul>`),
     T('Stats',need,`<p>Item totals by type (radicals, kanji and vocabulary) for WaniKani and for KanjiPlus. Then days per level, accuracy per level and per day, the hours you review at, a forecast of your upcoming reviews, and a coverage chart of how much of the joyo grades, JLPT levels and frequency bands you know.</p>`),
     T('Settings','',`<ul>
-      <li><b>WaniKani token and updating.</b> Paste or change your read-only token. Refresh now updates your data. The page also refreshes itself when you open it and the data is more than 30 minutes old.</li>
+      <li><b>WaniKani token and updating.</b> Paste or change your token. Refresh now updates your data. The page also refreshes itself when you open it and the data is more than 30 minutes old.</li>
       <li><b>Mnemonic decks.</b> Share your own mnemonics or load someone else's (see Sharing mnemonics below).</li>
       <li><b>Your data.</b> Download a backup, restore one, or delete everything saved in this browser.</li>
       <li><b>WaniKani word list.</b> Optional. Saves the list of vocabulary words your account contains, with no progress data, so the author can keep Vocab free of words WaniKani teaches.</li>
@@ -2326,6 +2349,9 @@ function viewHelp(){
       <li><b>Other readings.</b> A reading that belongs to the kanji but is not the one asked for (the on'yomi when the kun'yomi is wanted, say) gets a short warning instead of a miss, and you can answer again. So do Japanese typed for a meaning, and letters or kanji typed for a reading.</li>
       <li><b>The popup.</b> When both parts of an item are right, a small popup shows whether the item went up or down, which stage it is at now and when it comes back, for example Apprentice 3 · next review in 23 hours. The same line stays under your answer.</li>
       <li><b>Next review.</b> It is shown in every review. After a wrong answer on the last part an item still needs, the same line already says where the item will drop to, and the popup follows once you get it right. For WaniKani reviews it is an estimate until WaniKani answers, and then it is WaniKani's own time. Practice does not change anything, so it shows where the item stands on WaniKani instead.</li>
+      <li><b>How many reviews.</b> On the Extra Kanji, Extra Vocab and Reviews pages you choose how many reviews a session has (everything that is due, by default). When a session ends you can choose again how many the next one has, or any number you type.</li>
+      <li><b>Wrap up now.</b> In every review the button next to Stop starts no new items. The ones you began are finished, then the session ends and everything else stays due. Lesson quizzes do not have it.</li>
+      <li><b>How many next.</b> When a lesson or a WaniKani review session ends, the screen lets you pick how many the next one has (a quick choice or any number), so you are not stuck with the amount you began with. It is the same setting as on the page.</li>
       <li><b>The answer.</b> Nothing is shown by itself, after a right answer or a wrong one. The Answer button shows the meaning and the reading on two tabs, and the tab of the question you were asked is open first, so you can look at one without the other. Memory hook and Examples open when you tap them too.</li></ul>`),
     T('Saving, backup and syncing','',`<p>${SYNC_URL?'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser. Once you connect a WaniKani account they are also tied to your username, so connecting the same account on another device brings them along. Without an account they stay in this browser only.':'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser only.'}</p>
       <p>Settings has Download backup and Restore from backup, which are the way to move everything to another browser${SYNC_URL?' without syncing':''}. Delete my saved data needs two clicks and wipes everything saved in this browser.</p>`)
@@ -2334,7 +2360,7 @@ function viewHelp(){
   <div class="helpwrap">
   <section class="card"><p class="lead" style="max-width:68ch">KanjiPlus is a free, unofficial companion for WaniKani. One half reads your WaniKani account to show your stats, your trouble spots and when you can level up. The other half teaches what WaniKani does not: more kanji, more vocabulary, stories to read and kanji to write.</p>
     <ul class="helplist">
-      <li><b>Want your WaniKani stats and level-up timing?</b> Connect a read-only token in <a href="#settings">Settings</a>.</li>
+      <li><b>Want your WaniKani stats and level-up timing?</b> Connect your token in <a href="#settings">Settings</a>.</li>
       <li><b>Want to learn more kanji or vocabulary?</b> Open <a href="#extra-kanji">Extra</a>. No account needed.</li>
       <li><b>Want to read or write Japanese?</b> Open <a href="#reading">Reading</a> or <a href="#writing">Writing</a>. No account needed either.</li>
       <li><b>Just looking around?</b> Before you connect, the Dashboard has a Look around with demo data button.</li></ul>
@@ -2348,10 +2374,10 @@ function viewSettings(){
   const has=S.token.trim().length>0,real=S.D&&S.source==='import';
   const who=real?`Connected as <b>${esc(S.D.user.name)}</b>, level ${S.D.user.level}.`:'Not connected.';
   return`<div class="sectionhead"><h2>Settings</h2><span class="muted">${who}</span></div>
-  <section class="card"><header><h3>WaniKani token</h3><span class="sub">Read-only. Make one at wanikani.com under Settings, API Tokens, with every permission unticked. To do your reviews on KanjiPlus you add a second token in the card below.</span></header>
+  <section class="card"><header><h3>WaniKani token</h3><span class="sub">Make one at wanikani.com under Settings, API Tokens. With every permission unticked it can only read your data. To do your reviews on KanjiPlus as well, tick reviews:create: the same token then does both.</span></header>
     <div class="tools"><input class="field" id="tokIn" type="password" autocomplete="off" placeholder="WaniKani API token" value="${esc(S.token)}" aria-label="API token" style="flex:1 1 300px">
       <button class="btn primary" data-act="connectLive">${has?'Save and update':'Connect and load my data'}</button>${has?'<button class="btn" data-act="forgetToken">Forget token</button>':''}</div>
-    <p class="hint">The token is saved in this browser only and is sent only to wanikani.com${SYNC_URL?' and, while syncing is on, the sync server below':''}. Do not save it on a shared computer. Your mnemonics and extra-kanji progress are stored under your WaniKani username, so they survive a change of token.</p></section>
+    <p class="hint">The token is saved in this browser only and is sent only to wanikani.com${SYNC_URL?' and, while syncing is on, the sync server below':''}. Do not save it on a shared computer. KanjiPlus only writes to WaniKani when you finish a review on the WK Reviews page. Your mnemonics and extra-kanji progress are stored under your WaniKani username, so they survive a change of token.</p></section>
   ${wkSetHtml()}
   ${revSetHtml()}
   ${syncCardHtml()}
@@ -2369,7 +2395,7 @@ function viewSettings(){
     <p class="muted" style="max-width:70ch">Saves the list of every vocabulary word your WaniKani account contains, with no progress data. The author can use it to keep the Vocab section free of words WaniKani teaches.</p>
     <div class="tools" style="margin-top:10px"><button class="btn" data-act="exportWkWords">Save word list</button></div></section>`:''}
   <section class="card"><header><h3>About</h3></header>
-    <p class="muted" style="max-width:70ch">KanjiPlus is an unofficial, free companion for WaniKani and is not affiliated with WaniKani or Tofugu. It reads your data with the token you give it.${SYNC_URL||SHARE_URL?(SYNC_URL?' The optional sync store run by this page\'s author keeps your mnemonics and extra-kanji progress under your WaniKani username and does not keep your token.':'')+(SHARE_URL?' Short codes for shared mnemonic decks are kept on a small store run by the author, which holds only the deck you shared.':''):' It has no server of its own.'}</p>
+    <p class="muted" style="max-width:70ch">KanjiPlus is an unofficial, free companion for WaniKani and is not affiliated with WaniKani or Tofugu. It reads your data with the token you give it, and sends the reviews you finish on the WK Reviews page if the token is allowed to.${SYNC_URL||SHARE_URL?(SYNC_URL?' The optional sync store run by this page\'s author keeps your mnemonics and extra-kanji progress under your WaniKani username and does not keep your token.':'')+(SHARE_URL?' Short codes for shared mnemonic decks are kept on a small store run by the author, which holds only the deck you shared.':''):' It has no server of its own.'}</p>
     <p class="muted" style="max-width:70ch;margin-top:8px">Joyo grades, newspaper frequency ranks and JLPT levels come from <a href="https://github.com/davidluzgouveia/kanji-data" target="_blank" rel="noopener">kanji-data</a>, which is built on <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0). The JLPT has no official kanji lists, so these are the widely used pre-2010 lists. On'yomi, kun'yomi and nanori readings are from KANJIDIC2 too. Word meanings and names in the reader are from <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict and JMnedict</a> (EDRDG, CC BY-SA 4.0), and sentences were split into words with UniDic (NINJAL). The texts you add yourself are split into words in your browser with <a href="https://github.com/takuyaa/kuromoji.js" target="_blank" rel="noopener">kuromoji.js</a> (Apache 2.0) and its IPADIC dictionary (NAIST), and their meanings come from a compact copy of JMdict. The news sentences are from the Recent events page of Japanese Wikipedia (CC BY-SA 4.0), and the news articles are from the archive of Japanese Wikinews (CC BY). Which readings of a kanji are used most is counted from the common words in JMdict and the names in JMnedict, with each word's reading split per kanji by <a href="https://github.com/Doublevil/JmdictFurigana" target="_blank" rel="noopener">JmdictFurigana</a> (Doublevil, CC BY-SA). That is automatic, so a few rare kanji may be off. The grammar explanations were written for KanjiPlus and are worked out by rules, so a few may be off: treat them as a guide. Meanings are KANJIDIC glosses, so add your own accepted answers when a gloss is not how you think of a kanji.</p>
     <p class="muted" style="max-width:70ch;margin-top:8px">Vocabulary lists are the JLPT lists compiled by Jonathan Waller (<a href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noopener">tanos.co.uk</a>, CC BY), as packaged in <a href="https://github.com/jamsinclair/open-anki-jlpt-decks" target="_blank" rel="noopener">open-anki-jlpt-decks</a>. Stroke data is from <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), simplified for this page. The mnemonics, memory hooks and reading texts were written for KanjiPlus. Most example sentences are from the <a href="https://www.edrdg.org/wiki/index.php/Tanaka_Corpus" target="_blank" rel="noopener">Tanaka Corpus</a> (Tatoeba contributors, CC BY 2.0 FR) as cleaned up in <a href="https://github.com/marmooo/tanaka-corpus-plus" target="_blank" rel="noopener">tanaka-corpus-plus</a> (CC BY 4.0); the others were written for KanjiPlus. The sentences marked From WaniKani on vocabulary cards are WaniKani's own, fetched with your token.</p>${window.KANJI_ANALYTICS?'<p class="muted" style="max-width:70ch;margin-top:8px">Visits to this page are counted with Cloudflare Web Analytics, which uses no cookies and does not see your token or your study data.</p>':''}</section>`;
 }
@@ -2600,7 +2626,8 @@ function viewExtra(){
         ${srcBtn('joyo','Joyo','not on WaniKani')}${srcBtn('freq','Frequency','top 2,500, not on WaniKani')}${srcBtn('jlpt','JLPT',jl?jl+' only (WaniKani has the rest)':'not on WaniKani')}${srcBtn('name','Name kanji','used in names, rarer. Off by default')}</div>
       <div class="optrow"><span class="muted">Order</span><div class="seg" role="group" aria-label="Order">${[['freq','Most common first'],['grade','School grade first']].map(s=>`<button data-act="xorder" data-v="${s[0]}" aria-pressed="${S.cfg.order===s[0]}">${s[1]}</button>`).join('')}</div></div>
       ${lsCtl('batch')}
-      <p class="hint">Reviews run as one session with everything that is due. Press Stop whenever you like, every answer you gave is already saved.</p></section>
+      <h4 class="subhead">Reviews per session</h4>${revCtl(xs.due,'Reviews per session')}
+      <p class="hint">Reviews run in sessions of the size you choose above, and at the end you can choose again. Press Stop whenever you like, every answer you gave is already saved.</p></section>
   </div>
   <section class="card"><header><h3>Every kanji in your selection</h3><span class="sub">Tap one for details, your mnemonic and its source lists. Colours follow Apprentice to Burned.</span></header>
     <div class="tools" style="margin-bottom:12px">
@@ -3089,11 +3116,11 @@ function startNewReviews(){
     const left=[];const tt=nowS();
     for(const ch in S.srs){const r=S.srs[ch],k=NEW_BY.get(ch);if(k&&!wkHas(ch)&&r.s<9&&r.n&&r.n<=tt)left.push(k)}
     if(!left.length){S.quiz=null;renderQuiz();render();return}
-    const batch=shuffle(left);
+    const batch=revCut(shuffle(left));
     startQuiz({title:'Extra Kanji reviews',label:'Extra Kanji · Review',badge:'Not on WaniKani',badgeClass:'freq',items:batch.map(newQItem),
       stageOf:q=>{const r=S.srs[q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.ch];return r&&r.n||null},peekOf:q=>peekSrs(q.ch),
       onItem:(q,mistake)=>{S.srs[q.ch]=applySrs(S.srs[q.ch],mistake);persistLater('srs',()=>S.srs)},
-      next:()=>{const n=Object.keys(S.srs).filter(ch=>{const r=S.srs[ch];return NEW_BY.get(ch)&&!wkHas(ch)&&r.s<9&&r.n&&r.n<=nowS()}).length;return n?{label:'Review '+n+' more that came due',fn:run}:null}});
+      next:()=>revNext(Object.keys(S.srs).filter(ch=>{const r=S.srs[ch];return NEW_BY.get(ch)&&!wkHas(ch)&&r.s<9&&r.n&&r.n<=nowS()}).length,run)});
   };
   run();
 }
@@ -3102,7 +3129,7 @@ function startLessonQuiz(){
   startQuiz({title:'Lesson quiz',label:'Extra Kanji · Lesson quiz',badge:'Not on WaniKani',badgeClass:'freq',items:items.map(newQItem),
     stageOf:q=>{const r=S.srs[q.ch];return r&&r.s>=1?r.s:0},nextOf:q=>{const r=S.srs[q.ch];return r&&r.n||null},peekOf:peekLesson,
     onItem:(q)=>{S.srs[q.ch]={s:1,n:nowS()+SRS_HOURS[1]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs)},
-    next:()=>{const p=lessonPool();return p.length?{label:lsNext(Math.min(lsz('batch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startLessons()}}:null}});
+    next:()=>{const p=lessonPool();return p.length?{label:lsNext(Math.min(lsz('batch'),p.length)),amount:lsCtl('batch'),fn:()=>{S.quiz=null;renderQuiz();startLessons()}}:null}});
 }
 
 /* ---------- detail sheets ---------- */
@@ -3267,7 +3294,8 @@ function viewVocab(){
       <div class="optrow"><span class="muted">Order</span><div class="seg" role="group" aria-label="Order">${[['ready','Kanji I know first'],['jlpt','JLPT level only']].map(s=>`<button data-act="vorder" data-v="${s[0]}" aria-pressed="${S.cfg.vorder===s[0]}">${s[1]}</button>`).join('')}</div></div>
       <div class="optrow"><span class="muted">Only words I can already read</span><div class="seg" role="group" aria-label="Only words made of known kanji">${[[true,'Yes'],[false,'No']].map(s=>`<button data-act="vready" data-v="${s[0]}" aria-pressed="${S.cfg.vready===s[0]}">${s[1]}</button>`).join('')}</div></div>
       ${lsCtl('vbatch')}
-      <p class="hint">Reviews run as one session with every word that is due. Press Stop whenever you like, every answer you gave is already saved.</p></section>
+      <h4 class="subhead">Reviews per session</h4>${revCtl(xs.due,'Reviews per session')}
+      <p class="hint">Reviews run in sessions of the size you choose above, and at the end you can choose again. Press Stop whenever you like, every answer you gave is already saved.</p></section>
   </div>
   <section class="card"><header><h3>Every word in your selection</h3><span class="sub">Tap a word for how it is built, its memory hook and your own notes.</span></header>
     <div class="tools" style="margin-bottom:12px">
@@ -3304,18 +3332,18 @@ function startVLessonQuiz(){
   startQuiz({title:'Lesson quiz',label:'Vocab · Lesson quiz',badge:'JLPT vocab',badgeClass:'jlpt',items:items.map(vQItem),
     stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1&&!r.x?r.s:0},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},peekOf:peekLesson,
     onItem:q=>{S.srs[q.sk]={s:1,n:nowS()+SRS_HOURS[1]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs)},
-    next:()=>{const p=vPool();return p.length?{label:lsNext(Math.min(lsz('vbatch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startVLessons()}}:null}});
+    next:()=>{const p=vPool();return p.length?{label:lsNext(Math.min(lsz('vbatch'),p.length)),amount:lsCtl('vbatch'),fn:()=>{S.quiz=null;renderQuiz();startVLessons()}}:null}});
 }
 function startVReviews(){
   if(!vDue().length){toast('Nothing is due right now.');return}
   const run=()=>{
     const left=vDue();
     if(!left.length){S.quiz=null;renderQuiz();render();return}
-    const batch=shuffle(left);
+    const batch=revCut(shuffle(left));
     startQuiz({title:'Vocab reviews',label:'Vocab · Review',badge:'JLPT vocab',badgeClass:'jlpt',items:batch.map(vQItem),
       stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},peekOf:q=>peekSrs(q.sk),
       onItem:(q,mistake)=>{S.srs[q.sk]=applySrs(S.srs[q.sk],mistake);persistLater('srs',()=>S.srs)},
-      next:()=>{const n=vDue().length;return n?{label:'Review '+n+' more that came due',fn:run}:null}});
+      next:()=>revNext(vDue().length,run)});
   };
   run();
 }
@@ -3599,8 +3627,8 @@ function rdShortGloss(u,full){
   if(!full&&g.length>20)g=g.slice(0,19)+'…';
   return g;
 }
-const RD_TRBTN=i=>`<button type="button" class="trbtn" data-i="${i}" aria-label="Show the English translation" title="Show the English translation"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg><span>Translate</span></button>`;
-const RD_GRBTN=i=>`<button type="button" class="grbtn" data-i="${i}" aria-label="Explain the grammar of this sentence" title="Explain the grammar of this sentence"><span aria-hidden="true">文法</span><span class="sr">Grammar</span></button>`;
+const RD_TRBTN=(i,mt)=>`<button type="button" class="trbtn" data-i="${i}"${mt?' data-mt="1"':''} aria-label="${mt?'Translate this sentence to English (online)':'Show the English translation'}" title="${mt?'Translate this sentence to English. It is sent to an online translation service.':'Show the English translation'}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg><span class="gl">Translate</span></button>`;
+const RD_GRBTN=(i,open)=>`<button type="button" class="grbtn" data-i="${i}" aria-expanded="${open?'true':'false'}" aria-label="Grammar: show how this sentence is built" title="Show how this sentence is built, word by word"><span class="gj" aria-hidden="true">文法</span><span class="gl">Grammar</span></button>`;
 
 /* ---- one sentence: words wrapped so they can be pointed at, plus the little buttons ---- */
 function rdUnitsHtml(s,an,c,hideUnk,o){
@@ -3618,13 +3646,13 @@ function rdUnitsHtml(s,an,c,hideUnk,o){
 function rdSentHtml(s,i,c,hideUnk,o){
   const an=rdAn(s);
   const body=an?rdUnitsHtml(s,an,c,hideUnk,o):s.t.map(t=>rdTok(t,c,hideUnk)).join('');
-  const covered=o.cover&&!s._rev&&!!s.tr,trm=s.tr?o.trm:'never';
+  const mt=mtWants(s),en=rdEn(s),covered=o.cover&&!s._rev&&!!s.tr,trm=(s.tr||mt)?o.trm:'never';
   const grOK=!!an&&o.gram!=='off';
-  const btns=covered?'':(trm==='button'?RD_TRBTN(i):'')+(grOK?RD_GRBTN(i):'');
-  const eng=trm==='always'?`<span class="trline">${esc(s.tr)}</span>`:'';
+  const btns=covered?'':((trm==='button'||(trm==='always'&&!en))?RD_TRBTN(i,mt&&!s.tr):'')+(grOK?RD_GRBTN(i,o.gram==='always'):'');
+  const eng=trm==='always'&&en?`<span class="trline">${esc(en)}</span>`:'';
   const rom=o.rom&&!covered?`<span class="romline">${esc(rdRomaji(s))}</span>`:'';
   const open=grOK&&o.gram==='always'&&!covered?rdGramHtml(s,an,i):'';
-  return`<span class="sw${covered?' cov':''}${open?' gopen':''}${trm==='always'?' tra':''}" data-i="${i}"><span class="sent" data-i="${i}">${body}</span>${btns}${rom}${eng}${open}</span>`;
+  return`<span class="sw${covered?' cov':''}${open?' gopen':''}${eng?' tra':''}" data-i="${i}"><span class="sent" data-i="${i}">${body}</span>${btns}${rom}${eng}${open}</span>`;
 }
 function rdJpClass(o,extra){
   return'jp rdtx '+(extra||'')+' fg-'+S.cfg.rdFg+(o.hl?' hl':'')+(o.sp?' sp':'')+(o.gloss?' ig':'')+(o.help!=='off'?' help':'')+(o.trm==='always'?' tra':'')+(o.cover?' cvr':'');
@@ -3669,9 +3697,10 @@ function rdRomaji(s){
 /* ---- grammar explanation under a sentence ---- */
 function rdGramHtml(s,an,i){
   const D=rdD(),n=an.u.length;
-  let strip='';
+  let strip='',stripEnd=-1;
   for(let q=0;q<an.ch.length;q+=3){
     const a=an.ch[q],b=an.ch[q+1],l=D.C[an.ch[q+2]];if(!l)continue;
+    if(a<stripEnd)continue;stripEnd=b;      /* the same words labelled twice (なんとなく: adverb and adjective): the first label is the one shown */
     const t=rdTrimP(rdUText(an,a,b));if(!t)continue;
     strip+=`<span class="gch gc-${D.T[l[1]]}" data-s="${a}" data-e="${b}"><span class="jp">${esc(t)}</span><small>${esc(l[0])}</small></span>`;
   }
@@ -3690,7 +3719,8 @@ function rdGramHtml(s,an,i){
       let brk='';
       if(u[5]){
         const nums=String(u[5]).split(',').map(Number);let p0=0;const segs=[];
-        nums.forEach((len,j)=>{const t=surf.slice(p0,p0+len);p0+=len;if(t)segs.push([t,j===0&&nums[0]>0&&note[3].length+1===nums.length?'stem':(note[3][j-(nums[0]>0&&note[3].length+1===nums.length?1:0)]||[''])[0]])});
+        const slot=note[3].length+1===nums.length;   /* the first number is the stem; the labels follow it, also when the stem is empty (深く: 0,2) */
+        nums.forEach((len,j)=>{const t=surf.slice(p0,p0+len);p0+=len;if(t)segs.push([t,j===0&&slot?'stem':(note[3][j-(slot?1:0)]||[''])[0]])});
         brk=segs.map(x=>`<span class="gm"><span class="jp">${esc(x[0])}</span><small>${esc(x[1])}</small></span>`).join('<span class="gplus">+</span>');
       }
       const dict=e&&e[0]&&e[0]!==surf?`<span class="gdict">dictionary form <b class="jp">${esc(e[0])}</b>${e[2]?' · '+esc(e[2].split(';')[0]):''}</span>`:'';
@@ -3704,6 +3734,7 @@ function rdGramHtml(s,an,i){
   }
   const none=!part&&!verbs&&!pats;
   return`<span class="gpanel" role="region" aria-label="Grammar of this sentence"><span class="gp-h"><b>Grammar</b><button type="button" class="gp-x" data-act="gclose" data-i="${i}" aria-label="Close the grammar">×</button></span>`+
+    `<span class="gp-tr" data-i="${i}">${mtTrInner(s,i)}</span>`+
     (strip?`<span class="gp-s">Sentence structure</span><span class="gstrip">${strip}</span><span class="gp-c">Japanese puts the verb last. Each coloured block is one phrase, and the small word at its end (a particle) shows what job the phrase has.</span>`:'')+
     (part?`<span class="gp-s">Particles and little words</span>${part}`:'')+
     (verbs?`<span class="gp-s">Verbs and adjectives</span>${verbs}`:'')+
@@ -3714,10 +3745,11 @@ function rdGramHtml(s,an,i){
 function rdGramToggle(i,force){
   const sw=document.querySelector(`.jp .sw[data-i="${i}"]`);if(!sw)return;
   const ex=sw.querySelector(':scope > .gpanel');
-  if(ex){if(force!==true){ex.remove();sw.classList.remove('gopen')}return}
+  const gb=sw.querySelector(':scope > .grbtn');
+  if(ex){if(force!==true){ex.remove();sw.classList.remove('gopen');if(gb)gb.setAttribute('aria-expanded','false')}return}
   if(force===false)return;
   const s=rdSentAt(i),an=s&&rdAn(s);if(!an)return;
-  sw.insertAdjacentHTML('beforeend',rdGramHtml(s,an,i));sw.classList.add('gopen');
+  sw.insertAdjacentHTML('beforeend',rdGramHtml(s,an,i));sw.classList.add('gopen');if(gb)gb.setAttribute('aria-expanded','true');
 }
 function rdLit(row,on){
   const sw=row.closest('.sw');if(!sw)return;
@@ -3899,6 +3931,8 @@ document.addEventListener('click',e=>{
       case'rdskip':{S.cfg.rd2=Object.assign({},rdo(),{skip:!rdo().skip});persistLater('cfg',()=>S.cfg);rdRefresh();return}
       case'rdnav':rdGo(+d.p);return;
       case'gclose':rdGramToggle(+d.i,false);{const sw=document.querySelector(`.jp .sw[data-i="${d.i}"]`);if(sw){const p=sw.querySelector(':scope > .gpanel');if(p){p.remove();sw.classList.remove('gopen')}}}return;
+      case'mtask':mtAsk(+d.i);return;
+      case'mtall':mtAll();return;
       case'wcclose':wcHide();return;
       case'wcgram':{const i=_wc?+_wc.dataset.i:-1;wcHide();if(i>=0){rdGramToggle(i,true);const gp=document.querySelector(`.jp .sw[data-i="${i}"] > .gpanel`);if(gp)gp.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
       case'kanji':wcHide();break;
@@ -3979,8 +4013,9 @@ function rdHintText(o,hideUnk){
   const a=[hideUnk?'Hover over a blurred word, or tap it, to see how it is read.':(o.fw!==false?'Words you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.':'Words with a kanji you have not learned yet always show their reading (dotted line). Hover over a blurred reading, or tap it, to see the others.')];
   if(o.help==='hover')a.push('Point at a word to see what it means and the kanji in it.');
   else if(o.help==='click')a.push('Click a word to see what it means and the kanji in it.');
-  if(o.gram==='click')a.push('Click a sentence, or its small 文法 button, for the grammar.');
-  if(o.trm==='button')a.push('Hover over (or tap) the small 文A translate button after a sentence to see its English.');
+  if(o.gram==='click')a.push('Press the Grammar button under a sentence (or click the sentence) to see how it is built: the phrases, the particles and the verb endings.');
+  else if(o.gram==='always')a.push('The grammar of every sentence is open below it. Press its Grammar button to close one.');
+  if(o.trm==='button')a.push('Hover over (or tap) the Translate button after a sentence to see its English. In your own texts it is a machine translation that is fetched when you press it.');
   if(o.cover)a.push('Sentences are blurred: click one to reveal it.');
   return a.join(' ');
 }
@@ -4003,17 +4038,153 @@ function viewStory(){
     <div id="rdStage">${rdStageInner()}</div>
     <div class="stend"><button class="btn${isRead?'':' primary'}" data-act="stdone">${isRead?'✓ Read · mark as unread':'I finished it · mark as read'}</button>${nxt!=null?`<button class="btn${isRead?' primary':''}" data-act="stnext">Next story →</button>`:''}<button class="btn" data-act="stback">Back to the list</button></div>
     <p class="hint rthint">${esc(rdHintText(o,hideUnk))}</p>
-    ${e.my?'':`<details style="margin-top:10px"><summary>Show the full translation</summary><div class="fulltr">${e.paras.map(p=>`<p>${esc(p.map(s=>s.tr).join(' '))}</p>`).join('')}</div></details>`}
+    ${e.my?(e.paras.some(p=>p.some(mtWants))?`<details style="margin-top:10px"${MT.all||e.paras.some(p=>p.some(s=>rdEn(s)))?' open':''}><summary>Show the full translation</summary><div id="mtAllBox">${mtAllHtml(e)}</div></details>`:''):`<details style="margin-top:10px"><summary>Show the full translation</summary><div class="fulltr">${e.paras.map(p=>`<p>${esc(p.map(s=>s.tr).join(' '))}</p>`).join('')}</div></details>`}
     <h4 class="subhead">Kanji in this ${e.my?'text':'story'}</h4><div class="tiles">${rdChipsHtml(kan,c,hideUnk)}</div>
     <div class="legend" style="margin:10px 0 0">${[0,1,2,3,4,5].map(i=>legendBox(STAGE_COL[i],GROUP_NAMES[i])).join('')}</div>
     <p class="hint" style="margin-top:4px">Colours show your stage for each kanji. Tap one for its stroke order, readings, mnemonic and when it is next due.</p></section>`;
 }
 
 /* ==== reader2 js end ==== */
-/* the English shows only for the EN button after a sentence, never when you hover a word to see its reading */
-let _tip=null;
+/* ==== English for sentences that have none (your own texts, news): machine translation, only when you ask for it ====
+   The sentence is sent to MyMemory (api.mymemory.translated.net) when you press Translate, and the answer is kept in this browser so that
+   the same sentence is never sent twice. Nothing is sent otherwise. The free service allows about 5,000 characters a day and 500 bytes a request. */
+const MT_URL='https://api.mymemory.translated.net/get';
+const MT={st:new Map(),busy:new Map(),all:null,c:null,seen:null};
+const mtPlain=s=>s.t.map(tokBase).join('').replace(/\s+/g,' ').trim();
+const mtWants=s=>!!s&&!s.tr&&P4_JP.test(mtPlain(s));
+function mtCache(){if(!MT.c){const d=LS.get('mtcache');MT.c=d&&d.m&&typeof d.m==='object'&&Array.isArray(d.o)?d:{m:{},o:[]}}return MT.c}
+const mtGet=t=>{const c=mtCache();return Object.prototype.hasOwnProperty.call(c.m,t)?String(c.m[t]):''};
+function mtPut(t,en){
+  const c=mtCache();
+  if(!Object.prototype.hasOwnProperty.call(c.m,t))c.o.push(t);
+  c.m[t]=en;
+  while(c.o.length>400){const k=c.o.shift();delete c.m[k]}
+  LS.set('mtcache',c);
+}
+/* the English of a sentence: its own, or the machine translation if one was asked for */
+const rdEn=s=>s?(s.tr||(mtWants(s)?mtGet(mtPlain(s)):'')):'';
+const mtDecode=x=>{const e=document.createElement('textarea');e.innerHTML=String(x);return e.value};
+/* the service takes 500 bytes a request: at most 150 characters (3 bytes each), cut after a full stop where it can, then at a comma */
+function mtChunks(t){
+  const lim=150,out=[];let cur='';
+  const len=x=>[...x].length;
+  const push=p=>{if(!p)return;if(cur&&len(cur)+len(p)>lim){out.push(cur);cur=''}cur+=p};
+  for(const p of t.match(/[^。！？!?]+[。！？!?]*|[。！？!?]+/g)||[t]){
+    if(len(p)<=lim){push(p);continue}
+    for(const q of p.match(/[^、，,]+[、，,]*|[、，,]+/g)||[p]){
+      if(len(q)<=lim){push(q);continue}
+      const a=[...q];for(let i=0;i<a.length;i+=lim)push(a.slice(i,i+lim).join(''));
+    }
+  }
+  if(cur)out.push(cur);
+  return out;
+}
+const mtErr=code=>{const e=new Error(code);e.code=code;return e};
+async function mtOne(q){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+  let r;
+  try{r=await fetch(MT_URL+'?langpair=ja%7Cen&q='+encodeURIComponent(q),{signal:ctl.signal})}
+  catch(_){throw mtErr('net')}
+  finally{clearTimeout(to)}
+  let j=null;try{j=await r.json()}catch(_){}
+  const st=j&&j.responseStatus!==undefined?+j.responseStatus:r.status;
+  const txt=j&&j.responseData&&typeof j.responseData.translatedText==='string'?j.responseData.translatedText:'';
+  if(st===429||/MYMEMORY WARNING|USED ALL AVAILABLE FREE/i.test(txt))throw mtErr('quota');
+  if(st!==200||!txt.trim())throw mtErr('bad');
+  const out=mtDecode(txt).replace(/\s+/g,' ').trim();
+  const jp=[...out].filter(c=>P4_JP.test(c)).length;
+  if(!out||out===q.trim()||jp>out.replace(/\s/g,'').length/2)throw mtErr('bad');
+  return out;
+}
+function mtRun(text){
+  const have=mtGet(text);if(have)return Promise.resolve(have);
+  if(MT.busy.has(text))return MT.busy.get(text);
+  const p=(async()=>{
+    const parts=[];for(const q of mtChunks(text))parts.push(await mtOne(q));
+    const en=parts.join(' ').replace(/\s+/g,' ').trim();
+    if(!en)throw mtErr('bad');
+    mtPut(text,en);return en;
+  })();
+  MT.busy.set(text,p);
+  const done=()=>MT.busy.delete(text);p.then(done,done);
+  return p;
+}
+const mtMsg=e=>e&&e.code==='net'?'The translation service could not be reached. Check your connection and try again.'
+  :e&&e.code==='quota'?'The free translation service has no translations left for today. It works again tomorrow.'
+  :'The translation service had no translation for this sentence.';
+/* what the translation bar and the grammar card show for a sentence that has no English of its own */
+function mtState(s){
+  const t=mtPlain(s),en=mtGet(t),st=MT.st.get(t);
+  return{t,en,loading:st==='loading',err:st&&st.err||''};
+}
+function mtTrInner(s,i){
+  if(!s)return'';
+  if(s.tr)return`<span class="gp-s">Translation</span><span class="gp-en">${esc(s.tr)}</span>`;
+  if(!mtWants(s))return'';
+  const m=mtState(s);
+  if(m.en)return`<span class="gp-s">Translation</span><span class="gp-en">${esc(m.en)}</span><span class="gp-c">Machine translation from MyMemory, so it can be wrong.</span>`;
+  if(m.loading)return`<span class="gp-s">Translation</span><span class="gp-en muted" role="status">Translating…</span>`;
+  return`<span class="gp-s">Translation</span>${m.err?`<span class="gp-c gp-bad" role="status">${esc(m.err)}</span>`:''}<button type="button" class="btn sm" data-act="mtask" data-i="${i}">Translate this sentence</button><span class="gp-c">This sends the sentence to an online translation service (MyMemory). Nothing else is sent.</span>`;
+}
+function mtAsk(i){
+  const s=rdSentAt(i);if(!mtWants(s))return;
+  const t=mtPlain(s);
+  if(mtGet(t)){mtPaint(t);return}
+  if(MT.st.get(t)==='loading')return;
+  MT.st.set(t,'loading');mtPaint(t);
+  mtRun(t).then(()=>{MT.st.delete(t);mtPaint(t)},e=>{MT.st.set(t,{err:mtMsg(e)});mtPaint(t)});
+}
+/* show a new state wherever the sentence is on the page: the card under it, the line under it (always shown), the bar at the screen edge */
+function mtPaint(text){
+  const o=rdoEff();
+  $$('.jp .sw').forEach(sw=>{
+    const i=+sw.dataset.i,s=rdSentAt(i);
+    if(!s||s.tr||mtPlain(s)!==text)return;
+    const g=sw.querySelector(':scope > .gpanel .gp-tr');if(g)g.innerHTML=mtTrInner(s,i);
+    const b=sw.querySelector(':scope > .trbtn');
+    if(b){const m=mtState(s);b.classList.toggle('busy',m.loading);if(o.trm==='always'&&m.en)b.remove()}
+    if(o.trm==='always'){
+      const en=mtGet(text);let l=sw.querySelector(':scope > .trline');
+      if(en&&!l){l=document.createElement('span');l.className='trline';const ref=sw.querySelector(':scope > .romline, :scope > .gpanel');sw.insertBefore(l,ref);sw.classList.add('tra')}
+      if(l)l.textContent=en;
+    }
+  });
+  if(_tip&&!_tip.hidden&&_trI!=null){const s=rdSentAt(_trI);if(s&&mtPlain(s)===text)rdShowTr(_trI)}
+  mtAllPaint();
+}
+/* the whole text at once, from the box under it */
+function mtAllHtml(e){
+  const ss=e.paras.flat().filter(mtWants);
+  const todo=[...new Set(ss.map(mtPlain))].filter(t=>!mtGet(t));
+  const A=MT.all,paras=e.paras.map(p=>p.map(s=>rdEn(s)).filter(Boolean).join(' ')).filter(Boolean);
+  let h=paras.length?`<div class="fulltr">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:'';
+  if(A)return h+`<p class="hint" role="status">Translating… ${A.n} of ${A.total}</p>`;
+  if(todo.length)h+=`<p class="hint">${paras.length?'Some sentences are still untranslated. ':''}This sends ${todo.length===1?'the sentence':'each sentence'}, one by one, to an online translation service (MyMemory). It is machine translation, so it can be wrong. The free service allows about 5,000 characters a day.</p>${MT.allErr?`<p class="hint gp-bad" role="status">${esc(MT.allErr)}</p>`:''}<div class="tools"><button type="button" class="btn sm" data-act="mtall">${paras.length?'Translate the rest':'Translate the whole text'} (${todo.length} sentence${todo.length===1?'':'s'})</button></div>`;
+  else if(paras.length)h+=`<p class="hint">Machine translation from MyMemory, so it can be wrong.</p>`;
+  return h;
+}
+function mtAllPaint(){
+  const R=S.rs,box=document.getElementById('mtAllBox');if(!R||!box)return;
+  const e=STORIES[R.i];if(e)box.innerHTML=mtAllHtml(e);
+}
+async function mtAll(){
+  const R=S.rs;if(!R||MT.all)return;
+  const e=STORIES[R.i];if(!e)return;
+  const list=[...new Set(e.paras.flat().filter(mtWants).map(mtPlain))].filter(t=>!mtGet(t));
+  if(!list.length)return;
+  MT.allErr='';MT.all={n:0,total:list.length};mtAllPaint();
+  for(const t of list){
+    if(S.rs!==R)break;
+    try{await mtRun(t)}catch(err){MT.allErr=mtMsg(err);break}
+    MT.all.n++;mtPaint(t);
+  }
+  MT.all=null;
+  if(S.rs===R)mtAllPaint();
+}
+/* the English shows only for the Translate button after a sentence, never when you hover a word to see its reading */
+let _tip=null,_trI=null;
 function rdTip(){if(!_tip){_tip=document.createElement('div');_tip.className='rtip';_tip.setAttribute('role','tooltip');_tip.hidden=true;document.body.appendChild(_tip)}return _tip}
-function rdHideTr(){$$('.sent.hot').forEach(x=>x.classList.remove('hot'));if(_tip)_tip.hidden=true}
+function rdHideTr(){$$('.sent.hot').forEach(x=>x.classList.remove('hot'));if(_tip)_tip.hidden=true;_trI=null}
 /* The translation sits in a still bar docked to the bottom edge of the screen (or the top edge when the sentence itself is down there),
    so it never covers the sentence you are reading and never chases the pointer. */
 function rdPlace(el){
@@ -4027,7 +4198,16 @@ function rdShowTr(i){
   const s=rdSentAt(i);if(!s)return;
   $$('.sent.hot').forEach(z=>z.classList.remove('hot'));
   const el=$(`.sent[data-i="${i}"]`);if(el)el.classList.add('hot');
-  const t=rdTip();t.innerHTML='<span class="rtl">English</span>'+esc(s.tr);t.hidden=false;
+  const t=rdTip();_trI=i;
+  if(s.tr)t.innerHTML='<span class="rtl">English</span>'+esc(s.tr);
+  else{
+    const m=mtState(s);
+    t.innerHTML=m.en?'<span class="rtl">English · machine translation, can be wrong</span>'+esc(m.en)
+      :m.loading?'<span class="rtl">English</span>Translating…'
+      :m.err?'<span class="rtl">English</span>'+esc(m.err)
+      :'<span class="rtl">English</span>Press the button to translate this sentence. It is sent to an online translation service (MyMemory).';
+  }
+  t.hidden=false;
   rdPlace(el);
 }
 document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.trbtn');if(b)rdShowTr(+b.dataset.i)});
@@ -4044,7 +4224,7 @@ addEventListener('scroll',rdHideTr,{passive:true});
 document.addEventListener('click',e=>{
   const r=e.target.closest('.jp ruby');if(r)r.classList.toggle('show');
   const tb=e.target.closest('.trbtn');
-  if(tb)rdShowTr(+tb.dataset.i);else rdHideTr();
+  if(tb){rdShowTr(+tb.dataset.i);if(tb.dataset.mt)mtAsk(+tb.dataset.i)}else rdHideTr();
   const el=e.target.closest('[data-act]');if(!el)return;
   const d=el.dataset;
   switch(d.act){
@@ -4317,6 +4497,23 @@ function hwReviewResolve(it,clean,c){
 }
 
 /* ---------- the session screens ---------- */
+/* Wrap up now, for a Writing review: no new kanji, the one you are on and the extra practice you owe are still finished */
+function hwWrapBtn(H){
+  if(H.mode!=='review')return'';
+  if(H.wrap)return'<span class="num muted qwrapon" role="status" title="No new kanji. The one you are on is finished first.">Wrapping up</span>';
+  return H.q.some(x=>!x.retry)?'<button type="button" class="btn sm qwrapbtn" data-act="hwWrap" title="No new kanji. Finish the one you are on, then stop.">Wrap up<span class="wn"> now</span></button>':'';
+}
+function hwWrap(){
+  const H=S.hw;if(!H||H.mode!=='review'||H.wrap||H.phase!=='draw')return;
+  const fresh=H.q.filter(x=>!x.retry).length;if(!fresh)return;
+  H.wrap=true;H.dropped=fresh;H.q=H.q.filter(x=>x.retry);
+  const c=H.cur;
+  /* the kanji on screen is kept once you have started on it (or when it is already answered), and dropped when you have not */
+  const touched=!c||c.done||c.it.retry||c.si>0||c.misses>0||c.hints>0||c.rad;
+  H.total=H.doneN+(c&&!c.done&&!c.it.retry&&touched?1:0);
+  if(!touched){H.dropped++;H.cur=null;hwNext();return}
+  hwRender();
+}
 function hwRender(){
   const root=$('#hw'),H=S.hw;
   if(!H){root.hidden=true;root.innerHTML='';return}
@@ -4341,7 +4538,7 @@ function hwRender(){
   const tools=c.done?`<button class="btn primary" data-act="hwNext" id="hwnext">${!H.q.length?'Finish':'Next'}</button>`
     :trace?`<button class="btn" data-act="hwDemo">Watch it</button><button class="btn" data-act="hwGiveUp">Show me</button>`
     :`<button class="btn" data-act="hwHint">Show next stroke</button>${rads&&!c.rad?'<button class="btn" data-act="hwRadShow">Show radicals</button>':''}<button class="btn" data-act="hwGiveUp">I don't know</button>`;
-  root.innerHTML=`<div class="qwrap"><div class="qtop"><button class="btn sm" data-act="hwQuit" title="Stop here. Everything you wrote is already saved.">Stop</button>${meterSeg([{v:pct,w:pct,c:'var(--good)'}])}<span class="num muted">${counter}</span></div>
+  root.innerHTML=`<div class="qwrap"><div class="qtop"><button class="btn sm" data-act="hwQuit" title="Stop here. Everything you wrote is already saved.">Stop</button>${hwWrapBtn(H)}${meterSeg([{v:pct,w:pct,c:'var(--good)'}])}<span class="num muted">${counter}</span></div>
     <div class="qmeta"><span class="muted">${title} · WaniKani level ${hwLv(c.ch)}${c.it.retry?' · extra practice':''}</span><span class="tag name">Stroke ${Math.min(c.si+1,c.strokes.length)} of ${c.strokes.length}</span></div>
     ${chips}${banner}
     <div class="hwprompt"><div class="hwm">${esc(hwMean(c.ch)||'?')}</div><div class="hwr">${esc(hwRead(c.ch))}</div>${c.rad&&rads?`<div class="hwrad">Radicals: ${esc(rads)}</div>`:''}</div>
@@ -4359,11 +4556,13 @@ function hwSummaryHtml(root,H){
     facts=`<div class="fact"><b>${R.length}</b><span>kanji learned</span></div><div class="fact"><b>${slips}</b><span>slips on the way</span></div>`;
     body=`<section class="card"><header><h3>Now in your reviews</h3><span class="sub">First review in about ${when}</span></header><div class="rows">${R.map(r=>`<div class="row" style="cursor:default"><span class="tile t-k">${esc(r.ch)}</span><div class="rmain"><div class="rn">${esc(hwMean(r.ch))}</div>${readCompactHtml(r.ch,3)}</div><div class="rside"><span class="muted">${r.slips?r.slips+' slip'+(r.slips>1?'s':''):'No slips'}</span></div></div>`).join('')}</div></section>`;
     const p=hwPool();next=p.length?`<button class="btn primary" data-act="hwMoreLessons">${lsNext(Math.min(hwBatch(),p.length))}</button>`:'';
+    if(p.length)body+=`<section class="card qamt"><header><h3>How many next?</h3></header>${lsCtl('hwBatch')}</section>`;
   }else if(H.mode==='review'){
     const right=R.filter(r=>r.clean).length,wrong=R.filter(r=>!r.clean);
     facts=`<div class="fact"><b>${right} / ${R.length}</b><span>written correctly</span></div><div class="fact"><b>${R.length?Math.round(100*right/R.length):0}%</b><span>accuracy</span></div>`;
     body=wrong.length?`<section class="card"><header><h3>Went back a stage</h3></header><div class="rows">${wrong.map(r=>`<div class="row" style="cursor:default"><span class="tile t-k">${esc(r.ch)}</span><div class="rmain"><div class="rn">${esc(hwMean(r.ch))}</div>${readCompactHtml(r.ch,3)}<div class="why">${r.misses} wrong stroke${r.misses===1?'':'s'}${r.hints?', '+r.hints+' hint'+(r.hints===1?'':'s'):''}</div></div><div class="rside">${pillSrs(r.to)}</div></div>`).join('')}</div></section>`:'<section class="card"><p>Every kanji written correctly. Nothing went back.</p></section>';
     const n=hwDueList().length;next=n?`<button class="btn primary" data-act="hwMoreReviews">Review ${n} more that came due</button>`:'';
+    if(H.dropped)facts+=`<div class="fact"><b>${H.dropped}</b><span>left for later, not started</span></div>`;
   }else{
     const clean=R.filter(r=>r.clean).length,rough=R.filter(r=>!r.clean);
     facts=`<div class="fact"><b>${clean} / ${R.length}</b><span>written without help or mistakes</span></div><div class="fact"><b>${R.reduce((a,r)=>a+r.misses,0)}</b><span>wrong strokes along the way</span></div>`;
@@ -4499,6 +4698,7 @@ document.addEventListener('click',e=>{
     case'hwNext':if(H)hwNext();break;
     case'hwAgain':if(H){const again=H.results.filter(r=>!r.clean).map(r=>r.ch);S.hw=null;hwStartFree(shuffle(again))}break;
     case'hwQuit':hwQuit();break;
+    case'hwWrap':hwWrap();break;
   }
 });
 document.addEventListener('change',e=>{
@@ -5103,8 +5303,8 @@ function renderQuiz(){
     Q.nextFn=nxt&&nxt.fn;
     root.innerHTML=`<div class="qwrap"><div class="qtop"><b style="flex:1">${esc(Q.cfg.title)} complete</b></div>
       <div class="qsum"><div class="facts"><div class="fact"><b>${Q.finished.length-slips.length} / ${Q.finished.length}</b><span>items with no slips</span></div><div class="fact"><b>${Q.wrong}</b><span>wrong answer${Q.wrong===1?'':'s'} along the way</span></div>${qEndFact(Q)}</div>
-      ${Q.cfg.endExtra?Q.cfg.endExtra(Q):''}${slips.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${slips.map(f=>`<div class="row" style="cursor:default">${tile(f.it)}<div class="rmain"><div class="rn">${esc(f.it.meanings.slice(0,4).join(', '))}</div><div class="rr">${esc(f.it.readings.slice(0,4).join('、'))}</div>${S.mnem[f.it.mk||f.it.key]?`<div class="why" style="white-space:pre-wrap">${esc(S.mnem[f.it.mk||f.it.key])}</div>`:''}</div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>'}
-      ${gSumHtml()}<div class="tools">${nxt?`<button class="btn primary" data-act="qnext">${esc(nxt.label)}</button>`:''}<button class="btn${nxt?'':' primary'}" data-act="quitQuiz">Done</button></div></div></div>`;
+      ${Q.dropped?`<p class="hint qdrop">Wrapped up early: ${plural(Q.dropped,'item was','items were')} not started and still wait${Q.dropped===1?'s':''} for you.</p>`:''}${Q.cfg.endExtra?Q.cfg.endExtra(Q):''}${slips.length?`<section class="card"><header><h3>Needs another look</h3></header><div class="rows">${slips.map(f=>`<div class="row" style="cursor:default">${tile(f.it)}<div class="rmain"><div class="rn">${esc(f.it.meanings.slice(0,4).join(', '))}</div><div class="rr">${esc(f.it.readings.slice(0,4).join('、'))}</div>${S.mnem[f.it.mk||f.it.key]?`<div class="why" style="white-space:pre-wrap">${esc(S.mnem[f.it.mk||f.it.key])}</div>`:''}</div></div>`).join('')}</div></section>`:'<section class="card"><p>Clean run. Nothing to revisit.</p></section>'}
+      ${gSumHtml()}${nxt&&nxt.amount?`<section class="card qamt"><header><h3>How many next?</h3></header>${nxt.amount}</section>`:''}<div class="tools">${nxt?`<button class="btn primary" data-act="qnext">${esc(nxt.label)}</button>`:''}<button class="btn${nxt?'':' primary'}" data-act="quitQuiz">Done</button></div></div></div>`;
     return;
   }
   qRenderAsk(Q,root);
@@ -5262,7 +5462,7 @@ function qRenderAsk(Q,root){
   const label=q.k==='meaning'?'Meaning':'Reading';
   const hint=q.k==='reading'&&it.on?` <span class="faint">on'yomi or kun'yomi</span>`:'';
   const val=res?last.shown:(Q.draft||'');
-  const html=`<div class="qwrap qask${res?' qres':''}"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="${esc(Q.cfg.stopTip||'Stop here. Everything you answered is already saved.')}">Stop</button>${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
+  const html=`<div class="qwrap qask${res?' qres':''}"><div class="qtop"><button class="btn sm" data-act="quitQuiz" title="${esc(Q.cfg.stopTip||'Stop here. Everything you answered is already saved.')}">Stop</button>${qWrapBtn(Q)}${meterSeg([{v:Q.done,w:100*Q.done/Q.total,c:'var(--good)'}])}<span class="num muted">${Q.done}/${Q.total}</span></div>
     <div class="qmeta"><span class="muted">${esc(Q.cfg.label)}</span>${(it.sec||Q.cfg.badge||Q.cfg.badgeFn)?`<span class="tag ${it.sec?(it.secCls||'name'):(Q.cfg.badgeClass||'name')}">${esc(it.sec||(Q.cfg.badgeFn?Q.cfg.badgeFn(Q):Q.cfg.badge)||'')}</span>`:''}</div>
     <div class="qcard t-${it.t}"><div class="qchar" style="--n:${Math.max(1,[...String(it.ch||'')].length)}">${qCharHtml(it)}</div></div>
     <div class="qprompt">${TYN[it.t]} <b>${label}</b>${hint}</div>
@@ -5445,6 +5645,28 @@ function overrideAsRight(){
   const idx=Q.queue.indexOf(q);if(idx>=0)Q.queue.splice(idx,1);
   Q.last.r=2;Q.last.parts=null;gotRight(Q,it,st);Q.ver=(Q.ver|0)+1;renderQuiz();
 }
+/* ---- Wrap up now ----
+   In a review session this stops new items from being started. Items that already have a part answered (or a slip) are still finished, then the session ends.
+   Items that were not started are left alone, so they are still due and nothing about them changes. Lesson quizzes do not have it. */
+const qIsLesson=Q=>/lesson/i.test((Q.cfg&&Q.cfg.title)||'');
+const qStarted=(Q,it)=>{const s=Q.stat.get(it.key);return !!s&&(s.got>0||s.slips>0)};
+function qFresh(Q){let n=0;for(const it of Q.cfg.items){const s=Q.stat.get(it.key);if(s&&s.got===0&&s.slips===0)n++}return n}
+function qWrapBtn(Q){
+  if(Q.wrap)return`<span class="num muted qwrapon" role="status" title="No new items. The ones you started are finished first.">Wrapping up</span>`;
+  if(qIsLesson(Q)||!qFresh(Q))return'';
+  return`<button type="button" class="btn sm qwrapbtn" data-act="qwrap" title="No new items. Finish the ones you started, then stop.">Wrap up<span class="wn"> now</span></button>`;
+}
+function qWrapUp(){
+  const Q=S.quiz;if(!Q||Q.ended||Q.wrap||qIsLesson(Q))return;
+  const fresh=qFresh(Q);if(!fresh)return;
+  Q.wrap=true;Q.dropped=fresh;
+  Q.queue=Q.queue.filter(c=>qStarted(Q,c.it));
+  let open=0;for(const it of Q.cfg.items){const s=Q.stat.get(it.key);if(s&&s.got<s.need&&(s.got>0||s.slips>0))open++}
+  Q.total=Q.done+open;
+  /* the card on screen belongs to an item that was not started: it goes too (a card whose answer is already showing stays, it was answered) */
+  if(Q.phase==='ask'&&!qStarted(Q,Q.cur.it)){nextQ();return}
+  Q.ver=(Q.ver|0)+1;renderQuiz();
+}
 function nextQ(){
   const Q=S.quiz;
   if(!Q.queue.length){Q.ended=true;renderQuiz();syncSoon(true);return}
@@ -5508,13 +5730,14 @@ document.addEventListener('mousedown',e=>{
 /* WK Reviews: do your WaniKani reviews on KanjiPlus and send every finished item to WaniKani.
    - Before anything else the tab checks whether it can work for you: connected, the token belongs to your account, not on vacation mode,
      the token is allowed to send reviews, and there is something to review. When everything is fine the tab is just the start button; a problem is
-     shown in words, with a button to Settings, where the second token (the one that may send reviews) is kept.
+     shown in words, with a button to Settings, where the one token is kept (it needs reviews:create ticked to send reviews).
    - WaniKani only needs to know how many wrong answers each item had, so that is all that is sent, and only once both parts of an item are right.
    - A finished item is written to a queue in this browser first, then sent. If the connection fails the queue is kept and sent later. */
 const WK_PROBE={review:{subject_id:-1,incorrect_meaning_answers:0,incorrect_reading_answers:0}};
 const WK_BATCHES=[10,25,50,0];
-const wkTok2=()=>((LS.get('wtoken')||{}).t||'').trim();
-const wkWriteTok=()=>wkTok2()||S.token.trim();
+/* One token does everything: it reads your data and, when WaniKani allows it (reviews:create ticked), sends your reviews. A separate review token that an earlier
+   version saved is moved into the one token when the page starts. */
+const wkWriteTok=()=>S.token.trim();
 const wkConnected=()=>!!(S.D&&S.source==='import'&&S.token.trim());
 S.wk={chk:null,chkP:null,starting:false,q:null,qUser:null,sending:false,okFor:'',fail:'',sess:null,timer:0,tries:0,err:'',rawIdx:null,rawFor:null,ct:0};
 const wkSig=()=>S.user+'|'+wkWriteTok();
@@ -5548,7 +5771,7 @@ function wkCheck(){
   return w.chkP;
 }
 async function wkCheckRun(){
-  const out={at:Date.now(),conn:wkConnected(),using:wkTok2()?'review':'main',due:null,missing:0,locked:0};
+  const out={at:Date.now(),conn:wkConnected(),due:null,missing:0,locked:0};
   try{await wkCheckBody(out)}finally{S.wk.chk=out}
 }
 async function wkCheckBody(out){
@@ -5615,14 +5838,14 @@ function wkChecks(){
   add('conn','ok','Connected to WaniKani',`As <b>${esc(S.D.user.name)}</b>, level ${S.D.user.level}.`);
   if(!c){add('busy','busy','Checking what your token can do','');return R}
   if(c.err)add('err','no','Could not check',esc(c.err)+' Press Check again to retry.');
-  else if(c.badToken)add('bad','no','WaniKani did not accept the token','The token used for reviews was refused. Check that it was copied completely, or remove it and try again.','settings');
+  else if(c.badToken)add('bad','no','WaniKani did not accept the token','The token was refused. Check that it was copied completely, or paste it again in the token box in Settings.','settings');
   else{
-    add('acct',c.acct?'ok':'no','Token belongs to your account',c.acct?(c.using==='review'?'The review token is yours.':''):`This token is for “${esc(c.name)}”, but KanjiPlus is showing “${esc(S.D.user.name)}”. Use a token from the same WaniKani account.`,c.acct?'':'settings');
+    add('acct',c.acct?'ok':'no','Token belongs to your account',c.acct?'':`This token is for “${esc(c.name)}”, but KanjiPlus is showing “${esc(S.D.user.name)}”. Use a token from the same WaniKani account.`,c.acct?'':'settings');
     if(c.acct){
       add('vac',c.vac?'no':'ok','Not on vacation mode',c.vac?`Vacation mode has been on since ${esc(new Date(c.vac*1000).toLocaleDateString())}. End it on WaniKani first. Reviews are paused while it is on, and KanjiPlus will not send any.`:'');
       if(!c.vac){
-        if(c.write===true)add('write','ok','Token can send reviews',c.using==='review'?'The review token you saved is allowed to.':'Your normal token is allowed to.');
-        else if(c.write===false)add('write','no','Token cannot send reviews',c.why==='blocked'?'Your browser did not let this page send the request to WaniKani, so reviews cannot be sent from this browser.':'This token can only read, which is the safe default. To send reviews you need a second token with reviews:create ticked.',c.why==='blocked'?'':'settings');
+        if(c.write===true)add('write','ok','Token can send reviews','Your token has reviews:create ticked.');
+        else if(c.write===false)add('write','no','Token cannot send reviews',c.why==='blocked'?'Your browser did not let this page send the request to WaniKani, so reviews cannot be sent from this browser.':'This token can only read. To send reviews, make a new token on WaniKani with reviews:create ticked and paste it in the token box in Settings. It reads your data too, so it simply replaces this one.',c.why==='blocked'?'':'settings');
         else add('write','mid','Could not tell if the token can send reviews',(c.why==='rate'?'WaniKani asked us to slow down.':'WaniKani had a problem.')+' It will show with the first review that is sent.');
         if(c.write!==false){
           const n=c.due?c.due.length:0;
@@ -5667,12 +5890,12 @@ function wkPanelHtml(){
     <li><b>What WaniKani is told.</b> Only how many wrong answers each item had, never what you typed. An item is sent once both its meaning and its reading are right.</li>
     <li><b>Stopping halfway.</b> Finished items are already sent. An item you only half answered is not sent, and comes back next time.</li>
     <li><b>Answers.</b> KanjiPlus marks your answers with WaniKani's accepted answers, your own WaniKani synonyms and the same kind of small-typo leniency. In rare cases it may judge differently from WaniKani.</li>
-    <li><b>The token.</b> Sending reviews needs a second token that may do that. You keep it in <a href="#settings">Settings</a>.</li>
+    <li><b>The token.</b> Sending reviews needs your token to have reviews:create ticked. It is the same token you read your data with, kept in <a href="#settings">Settings</a>.</li>
     <li><b>Not here yet.</b> Lessons are still done on WaniKani. Reviews you do here do not touch your Extra Kanji, Vocab or Writing progress.</li></ul></details>`;
 }
-/* the card in Settings: the second token, and what the checks say about it */
+/* the card in Settings: what the checks say about the token above, and how to get one that can send reviews */
 function wkResHtml(){
-  if(!wkConnected())return`<p class="muted">Connect WaniKani with your normal token above first.</p>`;
+  if(!wkConnected())return`<p class="muted">Connect WaniKani with your token above first.</p>`;
   const w=S.wk,c=w.chk;
   if(!c)return w.chkP?`<ul class="wkrows">${wkRow({k:'busy',t:'Checking what your token can do',d:''})}</ul>`
     :`<p class="muted">Not checked yet.</p><div class="tools"><button class="btn" data-act="wkCheck">Check now</button></div>`;
@@ -5680,24 +5903,19 @@ function wkResHtml(){
   return`<ul class="wkrows">${rows.map(wkRow).join('')}</ul><div class="tools" style="margin-top:12px"><button class="btn sm" data-act="wkCheck"${w.chkP?' disabled':''}>Check again</button></div>`;
 }
 function wkSetHtml(){
-  const has2=!!wkTok2();
-  return`<section class="card" id="wkset"><header><h3>Do reviews on KanjiPlus</h3><span class="sub">Optional. Needs a second token</span></header>
-    <p class="muted" style="max-width:70ch">The <a href="#wk-reviews">WK Reviews</a> page lets you do your WaniKani reviews here and sends every finished item to WaniKani. WaniKani only allows that with a token that has the <b>reviews:create</b> permission, so you make a second token. The token above stays read-only.</p>
+  return`<section class="card" id="wkset"><header><h3>Do reviews on KanjiPlus</h3><span class="sub">Optional. Uses the token above</span></header>
+    <p class="muted" style="max-width:70ch">The <a href="#wk-reviews">WK Reviews</a> page lets you do your WaniKani reviews here and sends every finished item to WaniKani. WaniKani only allows that with a token that has the <b>reviews:create</b> permission. One token is enough: a token with that permission reads your data too, so you paste it once, in the box above.</p>
     <ol class="steps"><li>Open <a href="https://www.wanikani.com/settings/personal_access_tokens" target="_blank" rel="noopener">WaniKani, Settings, API Tokens</a> and make a new token.</li>
       <li>Tick <b>reviews:create</b>, and leave the other boxes as they are.</li>
-      <li>Copy it, paste it below and press Save and check.</li></ol>
-    <div class="tools"><input class="field" id="wtokIn" type="password" autocomplete="off" placeholder="${has2?'A review token is saved. Paste a new one to replace it':'Token that can send reviews'}" aria-label="Review token" style="flex:1 1 260px"><button class="btn primary" data-act="wkSaveTok">Save and check</button>${has2?'<button class="btn" data-act="wkForgetTok">Remove it</button>':''}</div>
+      <li>Copy it, paste it in the token box above and press Save and update.</li></ol>
     <div id="wkres" style="margin-top:14px">${wkResHtml()}</div>
-    <p class="hint">It stays in this browser, is used only to read your due reviews and to send the ones you finish, and goes only to wanikani.com. Your normal token stays as it is.</p></section>`;
+    <p class="hint">The token stays in this browser, is used to read your data and your due reviews and to send the ones you finish, and goes only to wanikani.com.</p></section>`;
 }
 function wkPaint(){
   const p=$('#wkpanel'),a=document.activeElement;
   if(p&&S.route==='wk-reviews'&&!S.quiz&&!(a&&a.matches&&a.matches('input')&&p.contains(a)))p.innerHTML=wkPanelHtml();
   const set=$('#wkset');
-  if(set&&S.route==='settings'){
-    if(a&&a.id==='wtokIn'){const r=$('#wkres');if(r)r.innerHTML=wkResHtml()}
-    else{const old=$('#wtokIn'),v=old?old.value:'',t=document.createElement('div');t.innerHTML=wkSetHtml();set.replaceWith(t.firstElementChild);const n=$('#wtokIn');if(n&&v)n.value=v}
-  }
+  if(set&&S.route==='settings'){const r=$('#wkres');if(r)r.innerHTML=wkResHtml()}
   wkPaintStatus();
 }
 /* to the review-token card in Settings, with its top below the sticky header */
@@ -5712,7 +5930,7 @@ function wkToSettings(){
 function wkBadge(){const q=wkQ().length,w=S.wk;return w.fail==='denied'?'Not sent':q?q+' waiting':((w.sess&&w.sess.sent)|0)+' sent'}
 function wkBanner(){
   const w=S.wk;
-  if(w.fail==='denied')return'WaniKani did not accept this token for reviews. What you finish is kept here and sent once a token that is allowed to is saved. You can stop now.';
+  if(w.fail==='denied')return'WaniKani did not accept this token for reviews. What you finish is kept here and sent once your token is allowed to send reviews. You can stop now.';
   if(w.fail==='acct')return'This token belongs to another WaniKani account, so nothing is sent. What you finish is kept here.';
   if(w.fail==='net'&&wkQ().length)return'WaniKani cannot be reached right now. What you finish is kept and sent when it works.';
   return'';
@@ -5763,7 +5981,12 @@ async function wkStart(){
       stopTip:'Stop here. Items you finished are already on their way to WaniKani.',
       onItem:wkOnItem,endExtra:wkEndHtml,
       peekOf:(it,st)=>{const from=it.wk.stg;if(!(typeof from==='number'&&from>=1))return null;const to=wkNewStage(from,st.mw|0,st.rw|0);return{from,to,next:wkNextAt(to,it.ref)}},
-      next:()=>{const left=((w.chk&&w.chk.due)||[]).length;return left>0&&w.fail!=='denied'?{label:`More reviews (${left} left)`,fn:()=>wkStart()}:null}});
+      next:()=>{
+        const left=((w.chk&&w.chk.due)||[]).length;if(!(left>0&&w.fail!=='denied'))return null;
+        const b=wkBatchN(),n=b>0?Math.min(b,left):left;
+        return{label:n<left?`Next ${plural(n,'review','reviews')} (${left} left)`:`More reviews (${left} left)`,fn:()=>wkStart(),
+          amount:cntCtl({key:'wkBatch',cur:b,presets:[10,25,50],all:'Everything',fmt:x=>x+' items',max:2000,total:left,label:'How many next'})};
+      }});
   }catch(e){
     w.err=e.code==='net'?'WaniKani could not be reached. Check your connection and try again.':(e.message||'Could not start.');
   }finally{w.starting=false;if(!S.quiz)wkPaint()}
@@ -5885,7 +6108,7 @@ function wkEndHtml(Q){
   if(s.guru)f.push(`<div class="fact"><b>${s.guru}</b><span>reached Guru</span></div>`);
   if(q)f.push(`<div class="fact"><b>${q}</b><span>waiting to be sent</span></div>`);
   if(s.skip)f.push(`<div class="fact"><b>${s.skip}</b><span>already done on WaniKani</span></div>`);
-  const note=w.fail==='denied'?`<p class="hint bad">WaniKani did not accept this token for reviews, so nothing more was sent. What you finished is kept here and is sent once a token that is allowed to is saved on the WK Reviews page.</p>`
+  const note=w.fail==='denied'?`<p class="hint bad">WaniKani did not accept this token for reviews, so nothing more was sent. What you finished is kept here and is sent once your token is allowed to send reviews (see Settings).</p>`
     :w.fail==='acct'?`<p class="hint bad">The token belongs to another WaniKani account, so nothing was sent. What you finished is kept here.</p>`
     :q?`<p class="hint">${q} finished review${q===1?' is':'s are'} kept in this browser and will be sent as soon as WaniKani can be reached. <button type="button" class="linkbtn" data-act="wkSend">Send now</button></p>`
     :s.sent?`<p class="hint">Everything is on WaniKani.</p>`:'';
@@ -5898,15 +6121,6 @@ function wkRecheck(){
   const w=S.wk,p=w.chkP;
   (p?p.catch(()=>{}):Promise.resolve()).then(()=>{w.chk=null;w.okFor='';w.fail='';wkCheck()});
 }
-function wkSaveTok(){
-  const v=($('#wtokIn')&&$('#wtokIn').value||'').trim();
-  if(!v){toast('Paste the token first.');return}
-  if(v===S.token.trim()){toast('That is the token you connected with. Make a new one with reviews:create ticked.');return}
-  LS.set('wtoken',{t:v});
-  const i=$('#wtokIn');if(i)i.value='';
-  wkRecheck();
-}
-function wkForgetTok(){LS.del('wtoken');wkRecheck()}
 /* ==/FEAT:p18== */
 /* ==FEAT:p19== */
 /* "How many": a few quick choices (and Everything where that makes sense) and any number, for the length of a review session.
@@ -5924,7 +6138,7 @@ function cntNum(o){
 const cntCtl=o=>cntSeg(o)+cntNum(o);
 function cntSet(k,v,max){
   let n=Math.round(+v);
-  if(!(n>=1||n===0)||v==='')return render();          /* an empty or silly entry: show the real number again */
+  if(!(n>=1||n===0)||v==='')return(render(),qEndRefresh());          /* an empty or silly entry: show the real number again */
   if(n>0)n=Math.min(max||1000,n);
   setCfg(k,n);
 }
@@ -5938,6 +6152,16 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t&&t.classList&&t.classList.contains('cntnum'))cntSet(t.dataset.ck,t.value,+t.dataset.max||1000);
 });
+/* How many reviews a session has, for Extra Kanji, Extra Vocab and the Reviews page (0 = everything that is due, as before).
+   The end screen asks again, so the next session can be a different size. */
+const revSize=()=>Math.max(0,Math.round(+S.cfg.revBatch)||0);
+const revCut=list=>{const b=revSize();return b>0?list.slice(0,b):list};
+function revCtl(total,label){return cntCtl({key:'revBatch',cur:revSize(),presets:[10,25,50],all:'Everything',fmt:x=>x+' items',max:2000,total,label})}
+function revNext(left,run,extra){
+  if(!(left>0))return extra||null;
+  const b=revSize(),n=b>0?Math.min(b,left):left;
+  return{label:n<left?`Next ${plural(n,'review','reviews')} (${left} left)`:`Review ${left} more that came due`,fn:run,amount:revCtl(left,'How many next')};
+}
 /* Settings: what quizzes do */
 function revSetHtml(){
   const on=!!S.cfg.typoFix;
@@ -5974,7 +6198,9 @@ function migrateLegacy(){
 /* Changing a setting: let the browser paint the press first, then rebuild the page. */
 let _rTok=0;
 function softRender(){const tok=++_rTok;requestAnimationFrame(()=>setTimeout(()=>{if(tok===_rTok)render()},0))}
-function setCfg(k,v){S.cfg[k]=v;persistLater('cfg',()=>S.cfg);softRender()}
+/* an amount picked on an end screen shows in that screen at once (the Extra Kanji, Vocab, WK and Writing ones) */
+function qEndRefresh(){if(S.quiz&&S.quiz.ended)renderQuiz();else if(S.hw&&S.hw.phase==='sum')hwRender()}
+function setCfg(k,v){S.cfg[k]=v;persistLater('cfg',()=>S.cfg);softRender();qEndRefresh()}
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('.seg button[aria-pressed]');
   if(b&&!b.disabled)b.parentElement.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
@@ -6365,17 +6591,17 @@ function lsCtl(k){
 function lsSet(k,v){
   const d=LS_KINDS[k];if(!d)return;
   let n=Math.round(+v);
-  if(!(n>=1)){render();return}            /* an empty or silly entry: show the real number again */
+  if(!(n>=1)){render();qEndRefresh();return}            /* an empty or silly entry: show the real number again */
   n=Math.min(d.max,n);
   S.cfg[k]=n;
   if(S.cfg.lsGoal&&S.cfg.lsGoal[k])S.cfg.lsGoal=Object.assign({},S.cfg.lsGoal,{[k]:false});
-  persistLater('cfg',()=>S.cfg);render();
+  persistLater('cfg',()=>S.cfg);render();qEndRefresh();
 }
 function lsFollowGoal(k){
   const g=lsGoalN(k);if(!g)return;
   S.cfg.lsGoal=Object.assign({},S.cfg.lsGoal,{[k]:true});
   S.cfg[k]=g;
-  persistLater('cfg',()=>S.cfg);render();
+  persistLater('cfg',()=>S.cfg);render();qEndRefresh();
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest&&e.target.closest('[data-act^="ls"]');if(!el)return;
@@ -6578,7 +6804,7 @@ function rdSumLine(){
 const rdGroupHtml=(id,title,sum,body)=>`<details class="rsg" data-g="${id}"${S.rdOpen&&S.rdOpen[id]?' open':''}><summary><b>${title}</b><span class="rdsum">${esc(sum)}</span></summary><div class="rsgb">${body}</div></details>`;
 function rdSetGroups(x){
   const r=rdo(),has=!!rdD(),fg=S.cfg.rdFg,w=r.fw!==false,off=r.help==='off';
-  const noEn=x.where==='news'||!!x.my;
+  const noChal=x.where==='news'||!!x.my;
   const G=[];
   G.push(['fg','Readings',rdSumFg(),
     rdoSeg('Show','fg',[['all','Always'],['hover','Hover to reveal'],['none',rdNoneLabel()],['off','Hide all']],fg,fg==='none'?(w?'words you have not learned still show theirs':'kanji you have not learned still show theirs'):fg==='off'?'click a word to see it':'')+rdFadeRows()]);
@@ -6590,14 +6816,14 @@ function rdSetGroups(x){
       <div class="optrow"><span class="muted">The card shows</span>${rdoTg('What the word means','hw',r.hw,!has||off)}${rdoTg('Cards for its kanji','hk',r.hk,!has||off)}</div>`]);
   G.push(['gram','Grammar',{off:'Off',click:'Click a sentence',always:'Always open'}[r.gram]||'',
     rdoSeg('Notes','gram',[['off','Off'],['click','Click a sentence'],['always','Always open']],r.gram,r.gram==='off'?'':'explains the particles, verb forms and patterns',!has)]);
-  if(!noEn)G.push(['tr','English',r.cover?'Shown first (challenge)':{button:'Translate button',always:'Always shown',never:'Never'}[r.tr]||'',
+  G.push(['tr','English',r.cover?'Shown first (challenge)':{button:'Translate button',always:'Always shown',never:'Never'}[r.tr]||'',
     rdoSeg('Show','tr',[['button','Translate button'],['always','Always shown'],['never','Never']],r.cover?'always':r.tr,r.cover?'shown first while sentences are hidden':'')
-    +(x.where==='stories'?'<p class="hint" style="margin:4px 0 0">Texts you add yourself, and the news, have no English.</p>':'')]);
+    +(x.where==='stories'?'<p class="hint" style="margin:4px 0 0">Texts you add yourself, and the news, have no English of their own. Their Translate button fetches a machine translation when you press it.</p>':'')]);
   G.push(['look','Look',rdSumLook(),
     `<div class="optrow"><span class="muted">Aids</span>${rdoTg('Colour the particles','hl',r.hl,!has)}${rdoTg('Meaning under every word','gloss',r.gloss,!has)}${rdoTg('Space between words','sp',r.sp,!has)}${rdoTg('Romaji line','rom',r.rom)}</div>`]);
   if(x.where!=='sentences')G.push(['view','Layout',r.view==='sentence'?'One sentence at a time':'Whole text',
     rdoSeg('Show','view',[['story','The whole text'],['sentence','One sentence at a time']],r.view,r.view==='sentence'?'use the arrow keys to move on':'')]);
-  if(!noEn)G.push(['chal','Challenge',r.cover?'On':'Off',
+  if(!noChal)G.push(['chal','Challenge',r.cover?'On':'Off',
     `<div class="optrow">${rdoTg('Hide each sentence until I click it','cover',r.cover,!has)}<span class="hint" style="margin:0">the English comes first; try to read it before you reveal it</span></div>`]);
   return G;
 }
@@ -7105,6 +7331,13 @@ function p4Maps(){
 }
 /* a few small words the stories' notes do not cover */
 const P4_X={
+  'is not (じゃない / ではない)':['cop','じゃない / ではない = “is not …”, the negative of だ. じゃ is the casual way to say では. 静かではない = “it is not quiet”, 学生じゃない = “is not a student”.'],
+  'was not (じゃなかった / ではなかった)':['cop','じゃなかった / ではなかった = “was not …”: the past of じゃない / ではない.'],
+  'is not, and … (ではなくて)':['cop','ではなくて / じゃなくて = “is not …, and …” or “not … but …”: it links to what comes next.'],
+  'not … but … (ではなく)':['cop','ではなく / じゃなく = “not …, but …”: A ではなく B = “not A but B”.'],
+  'if it is not (でなければ)':['cop','ではなければ / じゃなければ = “if it is not …”.'],
+  'is not, polite (ではありません)':['cop','ではありません / じゃありません = the polite “is not …”. The past is ではありませんでした.'],
+  'was not, polite (ではありませんでした)':['cop','ではありませんでした / じゃありませんでした = the polite “was not …”.'],
   'because (ので)':['cnj','ので = “because / so”: it gives a reason, a little softer than から. Before ので, a noun or a な-adjective takes な (雨なので = because it is raining).'],
   'although (のに)':['cnj','のに = “although / even though …” (often with surprise or regret), or “in order to …” after a verb (行くのに = in order to go).'],
   'even / or something (でも)':['adv','でも after a noun = “even …” or “… or something”: お茶でも = tea or something. At the start of a sentence it means “but”.'],
@@ -7237,7 +7470,7 @@ function p4Adj(T,i){
   const h=T[i];let j=i+1;const forms=[],segs=[h.s.length],x=T[j],y=T[j+1];
   const ax=(t,b)=>!!t&&t.p==='助動詞'&&t.b===b;
   const add=(l,n)=>{forms.push(l);segs.push(p4Len(T,j,j+n));j+=n};
-  if(x&&x.p==='形容詞'&&x.d==='非自立'&&x.b==='ない'){
+  if(x&&x.b==='ない'&&((x.p==='形容詞'&&x.d==='非自立')||x.p==='助動詞')){      /* the dictionary calls this ない a helper word in 高くない, and an adjective elsewhere */
     if(x.s==='なかっ')add('past negative (くなかった)',ax(y,'た')?2:1);
     else if(x.s==='なく'&&y&&y.p==='助詞'&&y.s==='て')add('negative te-form (なくて)',2);
     else if(x.s==='なけれ'&&y&&y.p==='助詞'&&y.s==='ば')add('if not (なければ)',2);
@@ -7287,12 +7520,36 @@ function p4Noun(T,i,JM){
   }
   return{a:i,b:i+1,kind:1};
 }
+/* the negative of だ: では / じゃ + ない, なかった, なく(て), なければ, ありません, ありませんでした. Without this, で and は were explained one by one
+   (で as “at / in / by / with”) and the negative itself was not explained at all. Returns a copula unit, or null when this is something else. */
+function p4CopNeg(T,i){
+  const x=T[i],ax=(t,b)=>!!t&&t.p==='助動詞'&&t.b===b,pt=(t,s)=>!!t&&t.p==='助詞'&&t.s===s;
+  const neg=t=>!!t&&t.b==='ない'&&(t.p==='助動詞'||t.p==='形容詞'),ari=t=>!!t&&t.s==='あり'&&t.b==='ある'&&(t.p==='動詞'||t.p==='助動詞');   /* the dictionary files these words in different classes after で は and after じゃ */
+  let j;
+  if(x.p==='助詞'&&x.s==='じゃ')j=i+1;
+  else if(((x.p==='助詞'&&x.s==='で'&&x.d==='格助詞')||(ax(x,'だ')&&x.s==='で'))&&pt(T[i+1],'は'))j=i+2;
+  else return null;
+  const y=T[j],z=T[j+1],w=T[j+2],v=T[j+3];
+  const out=(e,title)=>({a:i,b:e,kind:5,head:x,lem:'だ',cop:title});
+  if(neg(y)){
+    if(y.s==='なかっ')return out(ax(z,'た')?j+2:j+1,'was not (じゃなかった / ではなかった)');
+    if(y.s==='なく')return pt(z,'て')?out(j+2,'is not, and … (ではなくて)'):out(j+1,'not … but … (ではなく)');
+    if(y.s==='なけれ')return pt(z,'ば')?out(j+2,'if it is not (でなければ)'):null;
+    return out(j+1,'is not (じゃない / ではない)');
+  }
+  if(ari(y)&&ax(z,'ます')&&z.s==='ませ'&&w&&w.p==='助動詞'&&w.s==='ん'){
+    if(ax(v,'です')&&v.s==='でし'&&ax(T[j+4],'た'))return out(j+5,'was not, polite (ではありませんでした)');
+    return out(j+3,'is not, polite (ではありません)');
+  }
+  return null;
+}
 function p4Group(T,JM){
   const U=[],n=T.length,punct=t=>t.p==='記号'||/^[\s\u3000]+$/.test(t.s);
   let i=0;
   while(i<n){
-    const t=T[i];let u;
-    if(punct(t)){let j=i+1;while(j<n&&punct(T[j]))j++;u={a:i,b:j,kind:0}}
+    const t=T[i];let u=(t.p==='助詞'||t.p==='助動詞')&&!punct(t)?p4CopNeg(T,i):null;
+    if(u){}
+    else if(punct(t)){let j=i+1;while(j<n&&punct(T[j]))j++;u={a:i,b:j,kind:0}}
     else if(t.p==='動詞')u=p4Verb(T,i);
     else if(t.p==='形容詞')u=p4Adj(T,i);
     else if(t.p==='助動詞')u=p4Cop(T,i);
@@ -7438,8 +7695,23 @@ function p4Norm(k){
   const star=x=>x&&x!=='*'?x:'';
   return{s:k.surface_form,p:k.pos,d:star(k.pos_detail_1),d2:star(k.pos_detail_2),ct:star(k.conjugated_type),cf:star(k.conjugated_form),b:star(k.basic_form)||k.surface_form,r:star(k.reading)};
 }
+/* The analyser loses track of runs of emoji (two in a row make it return pieces that no longer add up to the sentence, so the whole sentence got no
+   grammar). They are cut out, the rest is analysed, and they go back in as plain symbols. Ideographs of the later planes (𠮷) stay with the analyser. */
+function p4Tok(tok,str){
+  const re=/[\u{10000}-\u{1FFFF}\u{E0000}-\u{10FFFF}]+/gu;
+  if(!re.test(str))return tok.tokenize(str);
+  re.lastIndex=0;
+  const out=[];let i=0,m;
+  while((m=re.exec(str))){
+    if(m.index>i)out.push(...tok.tokenize(str.slice(i,m.index)));
+    out.push({surface_form:m[0],pos:'記号',pos_detail_1:'一般',pos_detail_2:'*',pos_detail_3:'*',conjugated_type:'*',conjugated_form:'*',basic_form:m[0],reading:'*',pronunciation:'*'});
+    i=m.index+m[0].length;
+  }
+  if(i<str.length)out.push(...tok.tokenize(str.slice(i)));
+  return out;
+}
 function p4Sentence(tok,JM,str,T){
-  let raw;try{raw=tok.tokenize(str)}catch(e){return{t:[str]}}
+  let raw;try{raw=p4Tok(tok,str)}catch(e){return{t:[str]}}
   const K=raw.map(p4Norm);
   if(K.map(x=>x.s).join('')!==str)return{t:[str]};
   _p4TK=K;
@@ -7484,13 +7756,14 @@ function p4Sentence(tok,JM,str,T){
 
 /* the title: readings only */
 function p4Title(tok,str){
-  try{const out=[];for(const k of tok.tokenize(str)){const x=p4Norm(k);for(const t of p4Ruby(x.s,x.r))out.push(t)}return p4Join(out)}catch(e){return[str]}
+  try{const out=[];for(const k of p4Tok(tok,str)){const x=p4Norm(k);for(const t of p4Ruby(x.s,x.r))out.push(t)}return p4Join(out)}catch(e){return[str]}
 }
 
 /* ---- the whole text ---- */
 /* readings copied along with a text, as in 政府(せいふ), are dropped: the analyser makes its own */
 function p4Clean(t){
-  return String(t).replace(/([\u4e00-\u9fff\u3005]+)[（(]([\u3041-\u3096\u30fc]{1,12})[）)]/g,(m,k,r)=>r.length<=k.length*4+1?k:m);
+  t=String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u00ad\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\ufff9-\ufffb]/g,'').replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g,'');
+  return t.replace(/([\u4e00-\u9fff\u3005]+)[（(]([\u3041-\u3096\u30fc]{1,12})[）)]/g,(m,k,r)=>r.length<=k.length*4+1?k:m);
 }
 async function p4Analyse(title,text,onProgress){
   const tok=P4.tok,JM=P4.jm,paras=p4Split(p4Clean(text)),T=p4Tab(),S=[],P=[];
@@ -7616,7 +7889,7 @@ function p4CardHtml(){
         <textarea class="field wide jp" id="myTxtIn" rows="7" lang="ja" spellcheck="false" placeholder="Paste Japanese text here…">${esc(M.text)}</textarea>
         <div id="myTxtCov" aria-live="polite">${p4CovHtml(M.text)}</div>
         <div class="tools" style="margin-top:10px"><button type="button" class="btn primary" data-act="mtgo"${M.busy?' disabled':''}>Add readings and grammar</button><span class="muted" id="myTxtMsg" role="status" aria-live="polite">${esc(M.msg)}</span><span class="hint" style="margin:0 0 0 auto" id="myTxtCount">${len?p4Num(len)+' of '+p4Num(P4_LIM.chars)+' characters':''}</span></div>
-        <p class="hint">The first time, your browser downloads the Japanese analyser (about 20 MB, kept for next time). Everything is worked out on your device, and the text never leaves it. Your texts are saved here only and are not synced. The automatic analysis can contain mistakes, especially for text written only in hiragana, and there is no English translation. If the page you copy from shows furigana, switch it off first, or the readings are copied into the text.</p>
+        <p class="hint">The first time, your browser downloads the Japanese analyser (about 20 MB, kept for next time). Everything is worked out on your device, and the text stays there unless you press Translate on a sentence: then only that sentence is sent to an online translation service (MyMemory), and the machine translation can be wrong. Your texts are saved here only and are not synced. The automatic analysis can contain mistakes, especially for text written only in hiragana. If the page you copy from shows furigana, switch it off first, or the readings are copied into the text.</p>
       </div>
     </details></section>`;
 }
@@ -8066,12 +8339,10 @@ function rvStart(){
       if(writeLeft()){hwStartReviews();return}
       render();return;
     }
-    startQuiz({title:'Reviews',label:'Reviews',badge:'',items:shuffle(items),stageOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.n||null},peekOf:q=>peekSrs(q.sk||q.ch),onItem:rvOnItem,
+    startQuiz({title:'Reviews',label:'Reviews',badge:'',items:revCut(shuffle(items)),stageOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.n||null},peekOf:q=>peekSrs(q.sk||q.ch),onItem:rvOnItem,
       next:()=>{
-        const n=rvDueItems(sel).length;
-        if(n)return{label:'Review '+n+' more that came due',fn:run};
         const w=writeLeft();
-        return w?{label:'Continue with Writing reviews ('+w+')',fn:()=>{S.quiz=null;renderQuiz();hwStartReviews()}}:null;
+        return revNext(rvDueItems(sel).length,run,w?{label:'Continue with Writing reviews ('+w+')',fn:()=>{S.quiz=null;renderQuiz();hwStartReviews()}}:null);
       }});
   };
   if(!rvDueItems(sel).length&&!writeLeft()){toast('Nothing is due in the sections you ticked.');return}
@@ -8200,7 +8471,9 @@ function viewReview(){
   ${intro}
   ${gTopHtml()}
   <section class="card"><header><h3>What to review</h3><span class="sub">Tick the sections to include</span></header>
-    <div class="rvsecs" role="group" aria-label="Sections to include">${tiles}</div></section>
+    <div class="rvsecs" role="group" aria-label="Sections to include">${tiles}</div>
+    <h4 class="subhead">Reviews per session</h4>${revCtl(dueSel,'Reviews per session')}
+    <p class="hint">At the end of a session you can choose again how many the next one has.</p></section>
   <div class="bigs">
     <button class="big blue" data-act="rvStart"${dueSel?'':' disabled'}><span><span class="bl">Reviews</span><br><span class="bt">${esc(sub)}</span></span><span class="bn">${dueSel}</span></button>
     <button class="big pink" data-act="rwLessons"${batch?'':' disabled'}><span><span class="bl">Saved words</span><br><span class="bt">${batch?'Learn '+batch+' new word'+(batch===1?'':'s'):'No new saved words'}</span></span><span class="bn">${rs.fresh}</span></button>
@@ -8247,7 +8520,7 @@ function startRLessonQuiz(){
   startQuiz({title:'Lesson quiz',label:'Saved words · Lesson quiz',badge:'Saved word',badgeClass:'name',items:items.map(rwQItem),
     stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1&&!r.x?r.s:0},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},peekOf:peekLesson,
     onItem:q=>rwStart(q.sk),
-    next:()=>{const p=rwPool();return p.length?{label:lsNext(Math.min(lsz('rwBatch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startRLessons()}}:null}});
+    next:()=>{const p=rwPool();return p.length?{label:lsNext(Math.min(lsz('rwBatch'),p.length)),amount:lsCtl('rwBatch'),fn:()=>{S.quiz=null;renderQuiz();startRLessons()}}:null}});
 }
 
 /* ---- events ---- */
@@ -8435,14 +8708,13 @@ document.addEventListener('click',e=>{
     case'wkCheck':wkCheck();break;
     case'wkStart':wkStart();break;
     case'wkBatch':setCfg('wkBatch',+d.n);break;
-    case'wkSaveTok':wkSaveTok();break;
-    case'wkForgetTok':wkForgetTok();break;
     case'wkSend':S.wk.fail='';S.wk.tries=0;wkFlush();toast('Sending…');break;
     case'addSynModal':{const inp=$('#synIn');if(addSynonym(d.key,inp.value))refreshPers(d.key);break}
     case'delSyn':{const arr=S.syn[d.key]||[];arr.splice(+d.i,1);S.syn[d.key]=arr;S.synT[d.key]=nowS();persistLater('syn',()=>S.syn);persistLater('synT',()=>S.synT);refreshPers(d.key);break}
     case'quitQuiz':quitQuiz();break;
+    case'qwrap':qWrapUp();break;
     case'qnext':{const f=S.quiz&&S.quiz.nextFn;flushAll();S.quiz=null;renderQuiz();syncSoon(true);if(f)f();else render();break}
-    case'connectLive':{const t=($('#tokIn').value||'').trim();if(!t){toast('Paste your token first.');break}S.token=t;LS.set('token',{t});S.wk.chk=null;S.wk.okFor='';refreshLive(true);break}
+    case'connectLive':{const t=($('#tokIn').value||'').trim();if(!t){toast('Paste your token first.');break}const had=!!S.wk.chk,keep=!!(S.D&&S.source==='import');S.token=t;LS.set('token',{t});S.wk.chk=null;S.wk.okFor='';S.wk.fail='';refreshLive(true,keep);if(had&&keep)wkRecheck();break}
     case'refresh':refreshLive(true);break;
     case'syncNow':flushAll();syncNow();break;
     case'forgetToken':S.token='';LS.del('token');LS.del('wtoken');S.wk.chk=null;S.wk.okFor='';render();toast('Token forgotten. Your saved data is untouched.');break;
@@ -8519,6 +8791,8 @@ document.addEventListener('error',e=>{
 },true);
 function boot(){
   S.token=(LS.get('token')||{}).t||'';
+  /* an earlier version kept a second token for sending reviews: it can read too, so it becomes the one token */
+  {const wt=((LS.get('wtoken')||{}).t||'').trim();if(wt){S.token=wt;LS.set('token',{t:wt});LS.del('wtoken')}}
   migrateLegacy();
   switchUser(LS.get('last')||'_guest');
   const snap=LS.get(ukey('snap'));
