@@ -101,6 +101,7 @@ main{display:flex;flex-direction:column;gap:16px;padding-top:16px}
 .big .bt{font-size:22px;font-weight:700;line-height:1.15}
 .big .bn{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .big.pink{background:linear-gradient(180deg,#ff3dbd,#e0008f)}
+.big.green{background:linear-gradient(180deg,#34c98a,#12905f)}
 .big.blue{background:linear-gradient(180deg,#27b3ff,#0486d6)}
 .big[disabled]{filter:grayscale(.7) brightness(.9);cursor:not-allowed}
 
@@ -2348,13 +2349,15 @@ function viewHelp(){
       <li><b>Loading.</b> The sentences are in two files that your browser downloads the first time a card needs them (less than a megabyte each) and then usually keeps: one for kanji and Extra Vocab, one for WaniKani vocabulary.</li></ul>`),
     T('Reviews',free,`<p>One page for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress. Only the WaniKani section, if you tick it, does.</p><ul>
       <li><b>Pick your sections.</b> Tick the sections you want in this session. You can review only your Extra Kanji, or Extra Kanji and Writing without the saved words, or any mix. Kanji, vocabulary and saved words come mixed in one quiz, and Writing follows it.</li>
-      <li><b>WaniKani reviews.</b> When your token is allowed to send reviews (see WK Reviews), a WaniKani section appears among the sections, unticked. Tick it and your due WaniKani reviews are mixed into the same session as the other sections, and every WaniKani item you finish is sent to WaniKani straight away (the others stay in KanjiPlus). The card above each item says WaniKani for those. Reviews per session counts them all together. Without a token that can send reviews the section is not shown. You can also do WaniKani reviews on their own on the WK Reviews page.</li>
+      <li><b>WaniKani reviews.</b> When your token is allowed to send reviews (see WK Reviews), a WaniKani section appears among the sections, unticked. Tick it and your due WaniKani reviews are mixed into the same session as the other sections, and every WaniKani item you finish is sent to WaniKani straight away (the others stay in KanjiPlus). The card above each item says WaniKani for those. The green My goals button builds a session from your goals instead (see Goals and streaks). Reviews per session counts them all together. Without a token that can send reviews the section is not shown. You can also do WaniKani reviews on their own on the WK Reviews page.</li>
       <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
       <li><b>Duplicates.</b> If the same word is in two places (a saved word that is also in Extra Vocab, or a word that WaniKani has taught you since), both copies would turn up in your reviews. Duplicates lists them and lets you remove the copy you do not want, or tidy them all up at once. A removed copy is only hidden, and you can bring it back.</li>
       <li><b>Export.</b> Your saved words can be downloaded as a CSV file for Anki or a spreadsheet.</li></ul>`),
     T('Goals and streaks',free,`<p>Pick what you want to do each day and KanjiPlus keeps score.</p><ul>
-      <li><b>Choosing goals.</b> On the welcome page, on the Goals page or with the small Goals button at the top right, tick what you want to practise (Extra Kanji, Extra Vocab, Writing, the words you saved, stories) and set an amount per day. You can pick several, change the amounts whenever you like, or turn it all off.</li>
+      <li><b>Choosing goals.</b> On the welcome page, on the Goals page or with the small Goals button at the top right, tick what you want to practise (WaniKani reviews, Extra Kanji, Extra Vocab, Writing, the words you saved, stories) and set an amount per day. You can pick several, change the amounts whenever you like, or turn it all off.</li>
       <li><b>What counts.</b> Lessons and reviews both count toward Extra Kanji, Extra Vocab, Writing and Saved words, from the moment you set the goal. A story counts when you mark it as finished.</li>
+      <li><b>WaniKani reviews as a goal.</b> The goal is offered when you are connected. Choose an amount, or All, which means every WaniKani review that is due: the goal is reached when nothing is left, and if more come due later in the day it asks for those too. Each WaniKani review you finish in KanjiPlus counts, from WK Reviews or from the Reviews page. Reviews you do on WaniKani itself are not seen. The goal needs a token that can send reviews (see Settings), and it says so when yours cannot.</li>
+      <li><b>My goals.</b> The My goals button (on the Reviews page, the Goals page and the goals card) turns what is left of each goal into reviews: one session with all of them in random order, for example every WaniKani review, 10 Extra Kanji and 5 Extra Vocab. Each goal gives as many as it still needs today, or fewer when fewer are due. Writing is drawn by hand, so it follows at the end.</li>
       <li><b>Streaks.</b> Every goal has its own streak, the number of days in a row you reached it, and there is one big streak for days when you reached every goal. A day runs from midnight to midnight on your device's clock. While today is still open, yesterday's streak stays alive.</li>
       <li><b>Lesson size.</b> On the Extra Kanji, Extra Vocab, Writing and Reviews pages the lesson size has a “My goal” button. It makes every lesson as big as that goal, and follows the goal when you change it. You can also type any number you like.</li>
       <li><b>Changing amounts.</b> A new amount applies from today. Earlier days keep the amount they had, so raising a goal never breaks a streak you already built.</li>
@@ -4513,9 +4516,9 @@ function hwGoLesson(){
   H.q=shuffle(H.items.slice());H.phase='draw';H.total=H.items.reduce((a,it)=>a+it.steps.length,0);
   hwNext();
 }
-function hwStartReviews(){
+function hwStartReviews(limit){
   const due=hwDueList();if(!due.length){toast('Nothing is due right now.');return}
-  const batch=shuffle(due);
+  const batch=shuffle(due).slice(0,limit>0?limit:due.length);
   S.hw={mode:'review',phase:'draw',items:[],q:batch.map(ch=>({ch})),cur:null,results:[],total:batch.length,doneN:0};
   hwNext();
 }
@@ -8135,6 +8138,7 @@ function p4SrcHtml(e){
      'Gcfg'         the goals you picked:  {s:0,u,v:1,g:{ek:{n:10},…}}
      'G2026-12-19'  one record per day:    {s:0,u,c:{ek:3,…},t:{ek:10,…}}   what you did, and the amounts that were set at the time */
 const G_DEFS=[
+  {id:'wk',name:'WaniKani reviews',ask:'Do my WaniKani reviews',sub:'Reviews you finish here, which are sent to WaniKani. Choose an amount, or all of them.',unit:'reviews',def:20,max:1000,href:'wk-reviews',all:true},
   {id:'ek',name:'Extra Kanji',ask:'Learn Extra Kanji',sub:'Kanji that WaniKani does not teach. Lessons and reviews both count.',unit:'kanji',def:10,max:200,href:'extra-kanji'},
   {id:'ev',name:'Extra Vocab',ask:'Learn Extra Vocab',sub:'JLPT words that WaniKani does not teach. Lessons and reviews both count.',unit:'words',def:10,max:200,href:'vocab'},
   {id:'wr',name:'Writing',ask:'Practise writing kanji',sub:'Write kanji stroke by stroke, then from memory. Lessons and reviews both count.',unit:'kanji',def:5,max:100,href:'writing'},
@@ -8150,14 +8154,31 @@ const gBack=(k,n)=>gKey(new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)-(n
 const gIsDay=k=>k.length===11&&k.charCodeAt(0)===71&&k.charCodeAt(5)===45;
 const gDayLabel=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10),12).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const gCfg=()=>{const r=S.srs&&S.srs.Gcfg;return r&&r.g?r:null};
+/* "All WaniKani reviews" has no fixed number: today's target is what was done today plus what is due right now, so it is met when nothing is left */
+const gAllMode=id=>{const r=gCfg(),x=r&&r.g[id],d=G_BY.get(id);return!!(x&&d&&d.all&&x.n==='all')};
+const gTodayCount=id=>{const r=S.srs&&S.srs['G'+gToday()];return r&&r.c?+r.c[id]||0:0};
+/* an "All" goal can only be worked out when WaniKani has been checked and can be used; until then it says so, instead of "nothing due" */
+const gAllWait=id=>{if(!gAllMode(id)||rvWkOk())return'';return!wkConnected()?'Connect WaniKani to count this':!S.wk.chk?'Checking WaniKani…':'WaniKani is not available right now'};
+const gAllDue=id=>id==='wk'&&rvWkOk()?rvWkDue().length:0;
 function gTargets(){
   const r=gCfg(),o={};
-  if(r)for(const d of G_DEFS){const x=r.g[d.id];if(x)o[d.id]=Math.max(1,Math.min(d.max,Math.round(+x.n)||d.def))}
+  if(r)for(const d of G_DEFS){
+    const x=r.g[d.id];if(!x)continue;
+    if(gAllMode(d.id))o[d.id]=gTodayCount(d.id)+gAllDue(d.id);
+    else o[d.id]=Math.max(1,Math.min(d.max,Math.round(+x.n)||d.def));
+  }
   return o;
 }
+/* what was chosen, as set: a number, or 'all' */
+function gCfgN(){
+  const r=gCfg(),o={};
+  if(r)for(const d of G_DEFS){const x=r.g[d.id];if(!x)continue;o[d.id]=gAllMode(d.id)?'all':Math.max(1,Math.min(d.max,Math.round(+x.n)||d.def))}
+  return o;
+}
+const gLabel=id=>(gAllMode(id)?'All ':'')+G_BY.get(id).name;
 /* today's numbers, every goal's streak, and the streak for "every goal on the same day" */
 function gData(){
-  const tg=gTargets(),ids=G_DEFS.map(d=>d.id).filter(id=>tg[id]);
+  const tg=gTargets(),ids=G_DEFS.map(d=>d.id).filter(id=>tg[id]!==undefined);
   const out={n:ids.length,goals:[],done:0,allDone:false,streak:0,best:0,week:[]};
   if(!ids.length||!S.srs)return out;
   const days=new Map();
@@ -8183,7 +8204,8 @@ function gData(){
   const wk=[];for(let i=6;i>=0;i--)wk.push(gBack(today,i));
   for(const id of ids){
     const def=G_BY.get(id),count=cnt(today,id),target=tg[id];
-    out.goals.push({id,name:def.name,unit:def.unit,href:def.href,target,count,done:count>=target,
+    const wait=gAllWait(id);
+    out.goals.push({id,name:gLabel(id),all:gAllMode(id),wait,unit:def.unit,href:def.href,target,count,done:count>=target&&!wait,
       streak:streak(k=>metG(k,id)),best:best(k=>metG(k,id)),week:wk.map(k=>({k,met:metG(k,id),n:cnt(k,id)}))});
   }
   out.done=out.goals.filter(g=>g.done).length;out.allDone=out.done===out.n;
@@ -8193,10 +8215,14 @@ function gData(){
 }
 /* one more done (a lesson, a review, a finished story). Only goals that are switched on are counted. */
 function gCount(id,n){
-  const tg=gTargets();if(!tg[id]||!S.srs)return;
+  if(!S.srs||gTargets()[id]===undefined)return;
   const t=nowS(),dk=gToday(),key='G'+dk,old=S.srs[key],c=Object.assign({},old&&old.c),before=c[id]||0;
   c[id]=before+(n||1);
-  S.srs[key]={s:0,u:t,c,t:tg};
+  S.srs[key]={s:0,u:t,c,t:(old&&old.t)||{}};
+  const tg=gTargets();                      /* with today's new count in, so an "all" goal is worked out from it */
+  const st=Object.assign({},tg);            /* an "all" goal that cannot be worked out right now keeps the target it had */
+  for(const i in st)if(gAllWait(i)){const o=old&&old.t&&old.t[i];if(o)st[i]=o;else delete st[i]}
+  S.srs[key]={s:0,u:t,c,t:st};
   if(!old){const lim=gIdx(dk)-400;for(const k in S.srs)if(gIsDay(k)&&gIdx(k.slice(1))<lim)delete S.srs[k]}
   persistLater('srs',()=>S.srs);
   gChipUpdate();
@@ -8208,19 +8234,20 @@ function gCount(id,n){
 /* the quiz engine tells us when an item is finished; work out which goal it belongs to */
 function gQuizDone(it){
   let id=null;
-  if(it.sk&&isRwKey(it.sk))id='sw';
+  if(it.wk)id='wk';
+  else if(it.sk&&isRwKey(it.sk))id='sw';
   else if(it.extra&&it.t==='k')id='ek';
   else if(it.extra&&it.t==='v')id='ev';
   if(id)gCount(id);
 }
 function gSave(){
   const dr=S.gdraft||{},g={};
-  for(const id of Object.keys(dr)){const d=G_BY.get(id);if(d)g[id]={n:Math.max(1,Math.min(d.max,Math.round(+dr[id])||d.def))}}
+  for(const id of Object.keys(dr)){const d=G_BY.get(id);if(d)g[id]={n:dr[id]==='all'&&d.all?'all':Math.max(1,Math.min(d.max,Math.round(+dr[id])||d.def))}}
   S.srs.Gcfg={s:0,u:nowS(),v:1,g};
   persistLater('srs',()=>S.srs);
   S.gdraft=null;S.gedit=false;
 }
-const gDraft=()=>S.gdraft||(S.gdraft=Object.assign({},gTargets()));
+const gDraft=()=>S.gdraft||(S.gdraft=gCfgN());
 const gStepOf=v=>v>=50?10:v>=20?5:1;
 
 /* ---- the header chip ---- */
@@ -8239,11 +8266,11 @@ function gChipUpdate(){
 /* ---- pieces of the page ---- */
 function gPickerHtml(){
   const dr=gDraft(),cur=Object.keys(gTargets()).length>0,n=Object.keys(dr).length;
-  const tiles=G_DEFS.map(d=>{
+  const tiles=G_DEFS.filter(d=>d.id!=='wk'||wkConnected()||dr.wk!==undefined).map(d=>{
     const on=dr[d.id]!==undefined;
     return`<div class="gtile${on?' on':''}">
-      <button type="button" class="gsel" data-act="gtog" data-id="${d.id}" aria-pressed="${on}"><i aria-hidden="true"></i><span><b>${esc(d.ask)}</b><small>${esc(d.sub)}</small></span></button>
-      ${on?`<div class="gamt"><button type="button" class="btn sm" data-act="gstep" data-id="${d.id}" data-d="-1" aria-label="Less ${esc(d.name)}">−</button><input type="number" class="field" min="1" max="${d.max}" step="1" value="${dr[d.id]}" data-gid="${d.id}" aria-label="${esc(d.name)} per day"><button type="button" class="btn sm" data-act="gstep" data-id="${d.id}" data-d="1" aria-label="More ${esc(d.name)}">+</button><span class="muted">${d.unit} a day</span></div>`:''}
+      <button type="button" class="gsel" data-act="gtog" data-id="${d.id}" aria-pressed="${on}"><i aria-hidden="true"></i><span><b>${esc(d.ask)}</b><small>${esc(d.sub)}${d.id==='wk'&&gWkWarn()?' <b>'+esc(gWkWarn())+'</b>':''}</small></span></button>
+      ${on?(dr[d.id]==='all'?`<div class="gamt"><span><b>All of them</b> <span class="muted">· every ${esc(d.unit.replace(/s$/,''))} that comes due</span></span><button type="button" class="btn sm" data-act="gall" data-id="${d.id}">Set an amount</button></div>`:`<div class="gamt"><button type="button" class="btn sm" data-act="gstep" data-id="${d.id}" data-d="-1" aria-label="Less ${esc(d.name)}">−</button><input type="number" class="field" min="1" max="${d.max}" step="1" value="${dr[d.id]}" data-gid="${d.id}" aria-label="${esc(d.name)} per day"><button type="button" class="btn sm" data-act="gstep" data-id="${d.id}" data-d="1" aria-label="More ${esc(d.name)}">+</button>${d.all?`<button type="button" class="btn sm" data-act="gall" data-id="${d.id}" aria-label="All ${esc(d.name)}">All</button>`:''}<span class="muted">${d.unit} a day</span></div>`):''}
     </div>`}).join('');
   const label=n?(cur?'Save goals':'Start with these goals'):'Turn goals off';
   return`<div class="gtiles">${tiles}</div>
@@ -8251,13 +8278,13 @@ function gPickerHtml(){
 }
 function gRowsHtml(D,full){
   return`<div class="grows">${D.goals.map(g=>{
-    const pct=Math.min(100,100*g.count/g.target);
-    return`<div class="grow${g.done?' ok':''}" data-g="${g.id}"><div class="ghead"><b>${esc(g.name)}</b><span class="num muted">${g.count} / ${g.target} ${esc(g.unit)}</span>${g.done?'<span class="gok" aria-label="Done">✓</span>':''}${full?`<span class="gst">${g.streak?g.streak+'-day streak':'No streak yet'}${g.best>g.streak?' · best '+g.best:''}</span>`:''}</div>
+    const pct=g.target?Math.min(100,100*g.count/g.target):100;
+    return`<div class="grow${g.done?' ok':''}" data-g="${g.id}"><div class="ghead"><b>${esc(g.name)}</b><span class="num muted">${g.wait?(g.count?g.count+' '+esc(g.unit)+' done · ':'')+esc(g.wait):g.target?`${g.count} / ${g.target} ${esc(g.unit)}`:(g.count?`${g.count} ${esc(g.unit)} done`:'Nothing due right now')}</span>${g.done?'<span class="gok" aria-label="Done">✓</span>':''}${full?`<span class="gst">${g.streak?g.streak+'-day streak':'No streak yet'}${g.best>g.streak?' · best '+g.best:''}</span>`:''}</div>
       ${meterSeg([{v:g.count,w:pct,c:g.done?'var(--good)':'var(--s1)'}])}
       ${full?`<div class="gfoot"><span class="gdots" role="img" aria-label="The last 7 days, oldest first">${g.week.map(w=>`<i class="gd${w.met?' on':w.n?' part':''}" title="${esc(gDayLabel(w.k))}: ${w.n}"></i>`).join('')}</span><a class="btn sm" href="#${g.href}" style="text-decoration:none">${g.done?'Do more':'Go'}</a></div>`:''}</div>`}).join('')}</div>`;
 }
 function gCardHtml(D){
-  return`<section class="card gcard"><header><h3>Today's goals</h3><span class="sub">${D.allDone?'All done for today':D.done+' of '+D.n+' done'}${D.streak?' · '+D.streak+'-day streak':''}</span><a class="btn sm" href="#goals" style="text-decoration:none">Goals</a></header>${gRowsHtml(D,false)}</section>`;
+  return`<section class="card gcard" data-gcard="1"><header><h3>Today's goals</h3><span class="sub">${D.allDone?'All done for today':D.done+' of '+D.n+' done'}${D.streak?' · '+D.streak+'-day streak':''}</span><a class="btn sm" href="#goals" style="text-decoration:none">Goals</a>${gDoBtn()}</header>${gRowsHtml(D,false)}</section>`;
 }
 /* shown on the welcome page, the dashboard and the Reviews page: progress once goals are set, otherwise a way to set them */
 function gTopHtml(wel){
@@ -8275,20 +8302,72 @@ function gSumHtml(){
   const D=gData();if(!D.n)return'';
   return`<p class="gsum">Today's goals: ${D.goals.map(g=>`${esc(g.name)} <b>${g.count}/${g.target}</b>${g.done?' ✓':''}`).join(' · ')}${D.streak?' · '+D.streak+'-day streak':''}</p>`;
 }
-function viewGoals(){
-  const D=gData(),set=D.n>0,edit=!set||S.gedit;
-  if(edit&&!S.gdraft)S.gdraft=Object.assign({},gTargets());
-  return`<div class="sectionhead"><h2>Goals</h2><span class="muted">${set?'Daily goals and streaks':'Pick what you want to do each day'}</span></div>
-  ${set?`<section class="card gstreakcard"><div class="gbig"><b class="num">${D.streak}</b><span>day streak<br><small class="muted">${D.allDone?'Every goal is done today':'Reach every goal today to keep it going'}</small></span></div>
+/* the WaniKani goal needs a token that can send reviews: say so in the picker when WaniKani has said it cannot */
+const gWkWarn=()=>wkConnected()&&S.wk.chk&&!S.wk.chkP&&!rvWkOk()?'Your token cannot send reviews yet (see Settings).':'';
+const G_SECNAME={wk:'WaniKani',ek:'Extra Kanji',ev:'Extra Vocab',sw:'Saved words',wr:'Writing'};
+/* For each goal that can be done as reviews: how many it still needs today, how many are due, and so how many go in "My goals".
+   Typing reviews are mixed in random order; Writing is drawn by hand, so it follows. */
+function gPlan(){
+  const out={total:0,write:0,n:{},avail:{},parts:[],line:''};
+  const D=gData();if(!D.n)return out;
+  const tg=gTargets(),cnt=id=>{const g=D.goals.find(x=>x.id===id);return g?g.count:0};
+  for(const id of['wk','ek','ev','sw','wr']){
+    if(tg[id]===undefined)continue;
+    const need=Math.max(0,tg[id]-cnt(id));
+    const unknown=id==='wk'&&wkConnected()&&!S.wk.chk;
+    const av=id==='wk'?(rvWkOk()?rvWkDue().length:0):id==='ek'?xStats().due:id==='ev'?vStats().due:id==='sw'?rwStats().due:hwDueList().length;
+    const take=Math.min(need,av);
+    out.n[id]=take;out.avail[id]=av;
+    if(id==='wr')out.write=take;else out.total+=take;
+    out.parts.push({id,name:gLabel(id),need,avail:av,take,unknown});
+  }
+  out.line=out.parts.filter(p=>p.take>0).map(p=>p.take+' '+G_SECNAME[p.id]).join(' · ');
+  return out;
+}
+const gDoBtn=()=>{if(!gData().n)return'';const P=gPlan();return P.total+P.write>0?'<button type="button" class="btn sm primary" data-act="gdo">Do my reviews</button>':''};
+function gBigHtml(){
+  if(!gData().n)return'';
+  const P=gPlan();if(!P.parts.length)return'';
+  const n=P.total+P.write;
+  return`<button class="big green" data-act="gdo"${n?'':' disabled'}><span><span class="bl">My goals</span><br><span class="bt">${n?'Reviews left for today':'Nothing to do for them now'}</span></span><span class="bn">${n}</span></button>`;
+}
+function gGoalNoteHtml(){
+  if(!gData().n)return'';
+  const P=gPlan();if(!(P.total+P.write))return'';
+  return`<p class="hint" style="margin:4px 2px 0">My goals: ${esc(P.line)}, in random order${P.write&&P.total?', with Writing last':''}.</p>`;
+}
+function gPlanHtml(){
+  const P=gPlan(),n=P.total+P.write;
+  if(!P.parts.length)return'<p class="muted">None of today\'s goals is something you can review. Lessons and stories count too, from their own pages.</p>';
+  const rows=P.parts.map(p=>`<li><b>${esc(p.name)}</b>: ${p.unknown?'checking WaniKani…':p.take?`<span class="rvd" style="font-size:inherit">${p.take}</span> to do`:(p.need?'nothing due':'done')}<span class="muted"> · ${p.need} left on the goal, ${p.avail} due</span></li>`).join('');
+  return`<ul class="gwork">${rows}</ul>
+    <div class="tools" style="margin-top:12px"><button type="button" class="btn primary" data-act="gdo"${n?'':' disabled'}>Do my goals now${n?' ('+n+')':''}</button></div>
+    <p class="hint">One session with everything above, in random order. Writing is drawn by hand, so it comes at the end. Lessons and stories count toward the goals too, from their own pages.</p>`;
+}
+function gPlanCardHtml(){
+  const D=gData();if(!D.n)return'';
+  return`<section class="card" id="gplancard"><header><h3>Reviews for today's goals</h3><span class="sub">What is left of each goal, as reviews</span></header><div id="gplanbox">${gPlanHtml()}</div></section>`;
+}
+function gTopCardsHtml(D){
+  return`<section class="card gstreakcard"><div class="gbig"><b class="num">${D.streak}</b><span>day streak<br><small class="muted">${D.allDone?'Every goal is done today':'Reach every goal today to keep it going'}</small></span></div>
     <span class="gdots xl" role="img" aria-label="The last 7 days, oldest first">${D.week.map(w=>`<i class="gd${w.state==='all'?' on':w.state==='some'?' part':''}" title="${esc(gDayLabel(w.k))}"></i>`).join('')}</span>
     <span class="muted">Best: ${D.best} day${D.best===1?'':'s'}</span></section>
-  <section class="card"><header><h3>Today</h3><span class="sub">${D.done} of ${D.n} done</span>${S.gedit?'':'<button type="button" class="btn sm" data-act="gedit">Change goals</button>'}</header>${gRowsHtml(D,true)}</section>`:''}
+  <section class="card"><header><h3>Today</h3><span class="sub">${D.done} of ${D.n} done</span>${S.gedit?'':'<button type="button" class="btn sm" data-act="gedit">Change goals</button>'}</header>${gRowsHtml(D,true)}</section>`;
+}
+function viewGoals(){
+  const D=gData(),set=D.n>0,edit=!set||S.gedit;
+  rvWkKick();
+  if(edit&&!S.gdraft)S.gdraft=gCfgN();
+  return`<div class="sectionhead"><h2>Goals</h2><span class="muted">${set?'Daily goals and streaks':'Pick what you want to do each day'}</span></div>
+  ${set?`<div id="gtopbox" style="display:contents">${gTopCardsHtml(D)}</div>${gPlanCardHtml()}`:''}
   ${edit?`<section class="card gpick"><header><h3>${set?'Change your goals':'What are you here for?'}</h3><span class="sub">${set?'Your streaks are kept':'Pick as many as you like'}</span></header>
     ${set?'':'<p class="muted" style="max-width:68ch">KanjiPlus turns your picks into daily goals and keeps your streaks. Change the amounts to what suits you, and change everything later.</p>'}
     <div id="gpickbox">${gPickerHtml()}</div>${guestNote()}</section>`:''}
   <section class="card"><header><h3>How goals work</h3></header>
     <ul class="gwork">
       <li>Lessons and reviews both count toward a goal, from the moment you set it. A story counts when you mark it as finished.</li>
+      <li>WaniKani reviews can be a goal too (if you are connected with a token that can send reviews): choose an amount, or All, which is every review that comes due. Each WaniKani review you finish here counts.</li>
+      <li>“My goals” turns what is left of each goal into reviews: one session with all of them in random order, Writing last. It is on this page, on the Reviews page and on the goals card.</li>
       <li>Want lessons the size of a goal? On the Extra Kanji, Extra Vocab, Writing and Reviews pages, choose “My goal” as the lesson size. A goal of 1 then gives lessons of 1.</li>
       <li>A day runs from midnight to midnight on your device's clock. The streak is the number of days in a row you reached a goal. While today is still open, yesterday's streak stays alive.</li>
       <li>The big streak needs every goal you had that day. Changing an amount only changes today and the days after it, earlier days keep the amount they had.</li>
@@ -8306,11 +8385,13 @@ document.addEventListener('click',e=>{
   switch(d.act){
     case'gtog':{const dr=gDraft(),def=G_BY.get(d.id);if(!def)break;if(dr[d.id]!==undefined)delete dr[d.id];else dr[d.id]=def.def;gRepaintPicker();break}
     case'gstep':{
-      const dr=gDraft(),def=G_BY.get(d.id);if(!def||dr[d.id]===undefined)break;
+      const dr=gDraft(),def=G_BY.get(d.id);if(!def||dr[d.id]===undefined||dr[d.id]==='all')break;
       const v=dr[d.id],st=gStepOf(+d.d<0?v-1:v),nv=Math.max(1,Math.min(def.max,v+(+d.d)*st));
       dr[d.id]=nv;gRepaintPicker();break}
+    case'gall':{const dr=gDraft(),def=G_BY.get(d.id);if(!def||!def.all||dr[d.id]===undefined)break;dr[d.id]=dr[d.id]==='all'?def.def:'all';gRepaintPicker();break}
+    case'gdo':rvStart('goals');break;
     case'gsave':gSave();render();break;
-    case'gedit':S.gedit=true;S.gdraft=Object.assign({},gTargets());render();break;
+    case'gedit':S.gedit=true;S.gdraft=gCfgN();render();break;
     case'gcancel':S.gedit=false;S.gdraft=null;render();break;
     case'gnot':S.cfg.gHide=true;persistLater('cfg',()=>S.cfg);render();break;
   }
@@ -8318,7 +8399,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const el=e.target;if(!el||!el.dataset||!el.dataset.gid)return;
   const def=G_BY.get(el.dataset.gid);if(!def)return;
-  const dr=gDraft();if(dr[def.id]===undefined)return;
+  const dr=gDraft();if(dr[def.id]===undefined||dr[def.id]==='all')return;
   dr[def.id]=Math.max(1,Math.min(def.max,Math.round(+el.value)||def.def));
   gRepaintPicker();
 });
@@ -8477,23 +8558,34 @@ function rvOnItem(q,mistake){
   if(isRwKey(key))rwApply(key,mistake);
   else{S.srs[key]=applySrs(S.srs[key],mistake);persistLater('srs',()=>S.srs)}
 }
-function rvStart(){
-  const sel=rvSel();
-  const writeLeft=()=>sel.write?hwDueList().length:0;
+/* A session of typing reviews, then Writing. Normally: the due items of the ticked sections (and WaniKani when it is ticked), cut to Reviews per session.
+   "My goals" (mode 'goals'): the sections that have a goal, each with as many as its goal still needs today, all mixed in random order. */
+function rvStart(mode){
+  const goal=mode==='goals';
+  const sel=goal?{kanji:true,vocab:true,read:true,write:true,wk:true}:rvSel();
+  const writeLeft=()=>{if(!sel.write)return 0;const n=hwDueList().length;return goal?Math.min(n,gPlan().write):n};
   const wkOn=()=>!!(sel.wk&&rvWkOk());
-  const left=()=>rvDueItems(sel).length+(wkOn()?rvWkDue().length:0);
+  const left=()=>goal?gPlan().total:rvDueItems(sel).length+(wkOn()?rvWkDue().length:0);
   const busy=on=>{S.wk.starting=on;rvWkPaint()};
-  /* a session: the due items of the ticked sections, and when WaniKani is ticked its due reviews too, mixed. Reviews per session counts them all together. */
+  const toWriting=()=>{S.quiz=null;renderQuiz();hwStartReviews(goal?writeLeft():0)};
   const run=async()=>{
-    let pool=rvDueItems(sel).map(it=>({it})),note='';
-    if(wkOn()){
-      const w=S.wk;
-      if(!w.chk||Date.now()-w.chk.at>90000||w.chk.err){busy(true);try{await wkCheck()}catch(e){}finally{busy(false)}}
-      if(S.quiz)return;
-      if(rvWkOk()&&wkOn())pool=pool.concat(rvWkDue().map(p=>({p})));
-      else note='WaniKani is not ready ('+(wkState().text||'the check failed').replace(/\.$/,'')+'), so this session has no WaniKani reviews.';
+    const w=S.wk,wasOk=rvWkOk();
+    const wantWk=goal?gTargets().wk!==undefined:!!sel.wk;
+    let note='';
+    if(wantWk&&wkConnected()&&(!w.chk||((wasOk||goal)&&(Date.now()-w.chk.at>90000||w.chk.err)))){busy(true);try{await wkCheck()}catch(e){}finally{busy(false)}}
+    if(S.quiz)return;
+    const useWk=wantWk&&rvWkOk();
+    if(wantWk&&!useWk&&wkConnected()&&(goal||wasOk))note='WaniKani is not ready ('+((wkState().text||'the check failed').replace(/\.$/,''))+'), so this session has no WaniKani reviews.';
+    const P=goal?gPlan():null;
+    let pool=[];
+    if(goal){
+      for(const[id,sec]of[['ek','kanji'],['ev','vocab'],['sw','read']])if(P.n[id]>0)pool=pool.concat(shuffle(rvDueItems({[sec]:true})).slice(0,P.n[id]).map(it=>({it})));
+      if(useWk&&P.n.wk>0)pool=pool.concat(shuffle(rvWkDue()).slice(0,P.n.wk).map(p=>({p})));
+    }else{
+      pool=rvDueItems(sel).map(it=>({it}));
+      if(useWk)pool=pool.concat(rvWkDue().map(p=>({p})));
     }
-    const cut=revCut(shuffle(pool));
+    const cut=goal?shuffle(pool):revCut(shuffle(pool));
     const locals=cut.filter(x=>x.it).map(x=>x.it),picks=cut.filter(x=>x.p).map(x=>x.p);
     let wkIts=[];
     if(picks.length){
@@ -8509,15 +8601,15 @@ function rvStart(){
     const items=shuffle(locals.concat(wkIts));
     if(!items.length){
       S.quiz=null;renderQuiz();
-      if(writeLeft()){hwStartReviews();return}
+      if(writeLeft()){hwStartReviews(goal?writeLeft():0);return}
+      if(goal)toast('Nothing is due for your goals right now.');
       render();return;
     }
-    const w=S.wk;
     if(wkIts.length){
       w.sess={id:Date.now(),sent:0,up:0,down:0,same:0,guru:0,skip:0,total:wkIts.length};
       w.fail=w.fail==='denied'||w.fail==='acct'?w.fail:'';
     }
-    startQuiz({title:'Reviews',label:'Reviews',badge:'',items,wkMix:!!wkIts.length,
+    startQuiz({title:'Reviews',label:goal?'My goals':'Reviews',badge:'',items,wkMix:!!wkIts.length,
       stopTip:wkIts.length?'Stop here. Everything you finished is already saved, and the WaniKani items are on their way to WaniKani.':undefined,
       stageOf:q=>{if(q.wk)return null;const r=S.srs[q.sk||q.ch];return r&&r.s>=1?r.s:null},
       nextOf:q=>{if(q.wk)return null;const r=S.srs[q.sk||q.ch];return r&&r.n||null},
@@ -8525,10 +8617,12 @@ function rvStart(){
       onItem:(q,slip,st)=>q.wk?wkOnItem(q,slip,st):rvOnItem(q,slip),
       endExtra:wkIts.length?wkEndHtml:null,
       next:()=>{
-        const wl=writeLeft();
-        return revNext(left(),run,wl?{label:'Continue with Writing reviews ('+wl+')',fn:()=>{S.quiz=null;renderQuiz();hwStartReviews()}}:null);
+        const wl=writeLeft(),wn=wl?{label:'Continue with Writing reviews ('+wl+')',fn:toWriting}:null;
+        if(goal){const t=gPlan().total;return t>0?{label:'Continue with my goals ('+t+' left)',fn:run}:wn}
+        return revNext(left(),run,wn);
       }});
   };
+  if(goal){if(gData().n)run();return}
   if(!left()&&!writeLeft()){toast('Nothing is due in the sections you ticked.');return}
   run();
 }
@@ -8647,7 +8741,7 @@ function rvWkState(){
   const n=c.due?c.due.length:0;
   return{pending:false,st:n?{ok:true,n}:{ok:false,text:'Nothing to review right now'}};
 }
-const rvWkOk=()=>{const x=rvWkState();return!!(x&&!x.pending)};
+function rvWkOk(){const x=rvWkState();return!!(x&&!x.pending)}
 /* the due WaniKani reviews, without the ones that are finished and only waiting to be sent */
 function rvWkDue(){
   const c=S.wk.chk;if(!c||!c.due||!S.D)return[];
@@ -8684,15 +8778,26 @@ function rvBigHtml(m){
 function rvWkKick(){
   const w=S.wk;if(!wkConnected()||w.chkP)return;
   const c=w.chk,ok=!!(c&&c.acct&&!c.vac&&c.write!==false&&!c.err&&!c.badToken);
-  if(!c||Date.now()-c.at>(ok?120000:600000))setTimeout(()=>{if(S.route==='review'&&!S.quiz&&!S.wk.chkP)wkCheck()},0);
+  if(!c||Date.now()-c.at>(ok?120000:600000))setTimeout(()=>{if((S.route==='review'||S.route==='goals')&&!S.quiz&&!S.wk.chkP)wkCheck()},0);
 }
 /* the WaniKani check has finished (or a review was sent): the sections, the note, the Start button and the subtitle follow, without touching the rest of the page */
 function rvWkPaint(){
-  if(S.route!=='review'||S.quiz||!$('#rvtiles'))return;
+  /*p35*/gChipUpdate();
+  if(S.quiz)return;
+  document.querySelectorAll('section[data-gcard]').forEach(e=>{const a=document.activeElement;if(!(a&&e.contains(a))){const D=gData();if(D.n)e.outerHTML=gCardHtml(D)}});
+  if(S.route==='goals'){
+    const a=document.activeElement,p=$('#gplanbox'),k=$('#gpickbox');
+    if(p&&!(a&&p.contains(a)))p.innerHTML=gPlanHtml();
+    if(k&&!(a&&k.contains(a)))k.innerHTML=gPickerHtml();
+    const t=$('#gtopbox');if(t&&!(a&&t.contains(a)))t.innerHTML=gTopCardsHtml(gData());
+    return}
+  if(S.route!=='review'||!$('#rvtiles'))return;
   const m=rvSum(),a=document.activeElement;
   $('#rvtiles').innerHTML=rvTilesBox(m);
   const n=$('#rvwknote');if(n)n.innerHTML=rvNoteHtml(m);
   const b=$('#rvbig');if(b)b.innerHTML=rvBigHtml(m);
+  const g=$('#rvgoal');if(g)g.innerHTML=gBigHtml();
+  const gn=$('#rvgoalnote');if(gn)gn.innerHTML=gGoalNoteHtml();
   const h=$('#rvsub');if(h)h.textContent=rvSubText();
   const c=$('#rvctl');if(c&&!(a&&c.contains(a)))c.innerHTML=revCtl(m.dueSel,'Reviews per session');
 }
@@ -8716,8 +8821,10 @@ function viewReview(){
     <p class="hint">At the end of a session you can choose again how many the next one has.</p></section>
   <div class="bigs">
     <span id="rvbig" style="display:contents">${rvBigHtml(m)}</span>
+    <span id="rvgoal" style="display:contents">${gBigHtml()}</span>
     <button class="big pink" data-act="rwLessons"${batch?'':' disabled'}><span><span class="bl">Saved words</span><br><span class="bt">${batch?'Learn '+batch+' new word'+(batch===1?'':'s'):'No new saved words'}</span></span><span class="bn">${rs.fresh}</span></button>
   </div>
+  <div id="rvgoalnote">${gGoalNoteHtml()}</div>
   <p class="hint" style="margin:-4px 2px 0">Press Stop whenever you like, every answer you gave is already saved.</p>
   <section class="card" id="rvdups"><header><h3>Duplicates</h3><span class="sub">${dups.length?dups.length+' word'+(dups.length===1?' is':'s are')+' in more than one place':'None right now'}</span></header>
     <p class="hint" style="margin-top:0">A duplicate is the same word in two places: a saved word that is also in Extra Vocab, or a word you started here that WaniKani has since taught. Both copies would turn up in your reviews. Remove the one you do not want. Its progress is kept, hidden, and you can bring it back.</p>
