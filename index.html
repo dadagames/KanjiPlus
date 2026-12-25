@@ -1088,6 +1088,7 @@ button.srsbox[aria-expanded="true"]{outline:3px solid var(--ink);outline-offset:
 .qstage.up .ar,.qstage.up b{color:var(--good)}
 .qstage.down .ar,.qstage.down b{color:var(--bad)}
 .qstage.info{display:block}
+.qstage .pend{flex-basis:100%;font-size:13px;color:var(--ink3)}
 /* ==/FEAT:p16css== */
 /* ==FEAT:p18css== */
 /* WK Reviews */
@@ -2324,7 +2325,7 @@ function viewHelp(){
       <li><b>Typos.</b> If you turn on Fix typos in Settings, pressing Backspace or Fix typo after a wrong answer takes the answer back, so you can change it and it does not count as a miss. It is off until you turn it on, and while it is off both only tell you where the option is.</li>
       <li><b>Other readings.</b> A reading that belongs to the kanji but is not the one asked for (the on'yomi when the kun'yomi is wanted, say) gets a short warning instead of a miss, and you can answer again. So do Japanese typed for a meaning, and letters or kanji typed for a reading.</li>
       <li><b>The popup.</b> When both parts of an item are right, a small popup shows whether the item went up or down, which stage it is at now and when it comes back, for example Apprentice 3 · next review in 23 hours. The same line stays under your answer.</li>
-      <li><b>Next review.</b> It is shown in every review. For WaniKani reviews it is an estimate until WaniKani answers, and then it is WaniKani's own time. Practice does not change anything, so it shows where the item stands on WaniKani instead.</li>
+      <li><b>Next review.</b> It is shown in every review. After a wrong answer on the last part an item still needs, the same line already says where the item will drop to, and the popup follows once you get it right. For WaniKani reviews it is an estimate until WaniKani answers, and then it is WaniKani's own time. Practice does not change anything, so it shows where the item stands on WaniKani instead.</li>
       <li><b>The answer.</b> Nothing is shown by itself, after a right answer or a wrong one. The Answer button shows the meaning and the reading on two tabs, and the tab of the question you were asked is open first, so you can look at one without the other. Memory hook and Examples open when you tap them too.</li></ul>`),
     T('Saving, backup and syncing','',`<p>${SYNC_URL?'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser. Once you connect a WaniKani account they are also tied to your username, so connecting the same account on another device brings them along. Without an account they stay in this browser only.':'Your Extra Kanji, Vocab, Reading and Writing progress, your mnemonics and your accepted meanings are saved in this browser only.'}</p>
       <p>Settings has Download backup and Restore from backup, which are the way to move everything to another browser${SYNC_URL?' without syncing':''}. Delete my saved data needs two clicks and wipes everything saved in this browser.</p>`)
@@ -3090,7 +3091,7 @@ function startNewReviews(){
     if(!left.length){S.quiz=null;renderQuiz();render();return}
     const batch=shuffle(left);
     startQuiz({title:'Extra Kanji reviews',label:'Extra Kanji · Review',badge:'Not on WaniKani',badgeClass:'freq',items:batch.map(newQItem),
-      stageOf:q=>{const r=S.srs[q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.ch];return r&&r.n||null},
+      stageOf:q=>{const r=S.srs[q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.ch];return r&&r.n||null},peekOf:q=>peekSrs(q.ch),
       onItem:(q,mistake)=>{S.srs[q.ch]=applySrs(S.srs[q.ch],mistake);persistLater('srs',()=>S.srs)},
       next:()=>{const n=Object.keys(S.srs).filter(ch=>{const r=S.srs[ch];return NEW_BY.get(ch)&&!wkHas(ch)&&r.s<9&&r.n&&r.n<=nowS()}).length;return n?{label:'Review '+n+' more that came due',fn:run}:null}});
   };
@@ -3099,7 +3100,7 @@ function startNewReviews(){
 function startLessonQuiz(){
   const items=S.lesson.items;S.lesson=null;
   startQuiz({title:'Lesson quiz',label:'Extra Kanji · Lesson quiz',badge:'Not on WaniKani',badgeClass:'freq',items:items.map(newQItem),
-    stageOf:q=>{const r=S.srs[q.ch];return r&&r.s>=1?r.s:0},nextOf:q=>{const r=S.srs[q.ch];return r&&r.n||null},
+    stageOf:q=>{const r=S.srs[q.ch];return r&&r.s>=1?r.s:0},nextOf:q=>{const r=S.srs[q.ch];return r&&r.n||null},peekOf:peekLesson,
     onItem:(q)=>{S.srs[q.ch]={s:1,n:nowS()+SRS_HOURS[1]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs)},
     next:()=>{const p=lessonPool();return p.length?{label:lsNext(Math.min(lsz('batch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startLessons()}}:null}});
 }
@@ -3301,7 +3302,7 @@ function startVLessons(list){
 function startVLessonQuiz(){
   const items=S.lesson.items;S.lesson=null;
   startQuiz({title:'Lesson quiz',label:'Vocab · Lesson quiz',badge:'JLPT vocab',badgeClass:'jlpt',items:items.map(vQItem),
-    stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1&&!r.x?r.s:0},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},
+    stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1&&!r.x?r.s:0},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},peekOf:peekLesson,
     onItem:q=>{S.srs[q.sk]={s:1,n:nowS()+SRS_HOURS[1]*HOUR,c:0,w:0,u:nowS()};persistLater('srs',()=>S.srs)},
     next:()=>{const p=vPool();return p.length?{label:lsNext(Math.min(lsz('vbatch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startVLessons()}}:null}});
 }
@@ -3312,7 +3313,7 @@ function startVReviews(){
     if(!left.length){S.quiz=null;renderQuiz();render();return}
     const batch=shuffle(left);
     startQuiz({title:'Vocab reviews',label:'Vocab · Review',badge:'JLPT vocab',badgeClass:'jlpt',items:batch.map(vQItem),
-      stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},
+      stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},peekOf:q=>peekSrs(q.sk),
       onItem:(q,mistake)=>{S.srs[q.sk]=applySrs(S.srs[q.sk],mistake);persistLater('srs',()=>S.srs)},
       next:()=>{const n=vDue().length;return n?{label:'Review '+n+' more that came due',fn:run}:null}});
   };
@@ -5164,7 +5165,7 @@ const upFirst=t=>t.charAt(0).toUpperCase()+t.slice(1);
 /* the line itself: an arrow for up or down, the stage, and when it is next due */
 function stageLineHtml(n,cls){
   const dir=n.to>n.from?'up':n.to<n.from?'down':'same',ar=dir==='up'?'↑':dir==='down'?'↓':'=',nt=srsNextText(n.to,n.next);
-  return`<div class="${cls} ${dir}" role="status"><span class="ar" aria-hidden="true">${ar}</span><b>${esc(stageName(n.to))}</b>${nt?`<span class="nx"> · ${esc(nt)}</span>`:''}</div>`;
+  return`<div class="${cls} ${dir}${n.pending?' pending':''}" role="status"><span class="ar" aria-hidden="true">${ar}</span><b>${esc(stageName(n.to))}</b>${nt?`<span class="nx"> · ${esc(nt)}</span>`:''}${n.pending?'<span class="pend">when you get it right</span>':''}</div>`;
 }
 /* Practice never changes anything, so its line says where the item stands on WaniKani */
 function wkInfoText(r){
@@ -5223,7 +5224,7 @@ function qFbHtml(Q){
   const q=Q.cur,it=q.it,last=Q.last,ok=!!last.r;
   const verdict=last.r===2?'Correct':last.r===1?'Close enough':'Not quite';
   const head=`<div class="qv${ok?'':' fix'}"><b class="${ok?'okt':'bad'}">${verdict}</b>${ok?'':`<button type="button" class="qchip pri" data-act="qundo" title="Or press Backspace">Fix typo</button>`}</div>`;
-  const stg=ok?qStageHtml(Q):'';
+  const stg=ok||(Q.stageNote&&Q.stageNote.pending)?qStageHtml(Q):'';
   const typo=!ok&&Q.typoNote?`<div class="qtypo" role="status"><span>Fix typo is switched off. You can turn it on in Settings, under “Reviews and lessons”.</span><button type="button" class="btn sm" data-act="typoOn">Turn on and fix this</button></div>`:'';
   const parts=!ok&&last.parts?`<div class="qparts">${last.parts.map(x=>`<span class="${x.r?'okt':'bad'}">${x.r?'✓':'✗'} ${esc(x.p)}</span>`).join('')}</div>`:'';
   const ex=qAskOf(it),open=Q.open||(Q.open={ans:false,hook:false,ex:false});
@@ -5351,6 +5352,21 @@ function qStagePop(from,to,nx){
   setTimeout(()=>el.remove(),3600);
   return el;
 }
+/* A wrong answer on the last part an item still needs: the result is known, apart from answering it right once more, so the line under the wrong answer says
+   where the item will land and when it comes back. The popup waits until the item is really finished. */
+function qPeek(Q,it,st){
+  if(!Q.cfg.peekOf||st.got<st.need-1)return;
+  const p=Q.cfg.peekOf(it,st);
+  const from=p&&p.from!=null?p.from:(Q.cfg.stageOf?Q.cfg.stageOf(it):null);
+  if(!p||typeof from!=='number'||!(p.to>=1))return;
+  Q.stageNote={key:it.key,from,to:p.to,next:p.next||null,pending:true};
+}
+/* what an item that is finished with a slip would become: the stage applySrs gives it, and when it comes back */
+function peekSrs(key){
+  const r=S.srs[key];if(!(r&&r.s>=1))return null;
+  const n=applySrs(r,true);return{to:n.s,next:n.n};
+}
+const peekLesson=()=>({to:1,next:nowS()+SRS_HOURS[1]*HOUR});
 /* an item is finished: the popup, and a line under the answer that stays */
 function qStageDone(Q,it,from,to,nx){
   if(!(typeof from==='number'&&typeof to==='number'&&to>=1))return null;
@@ -5389,6 +5405,7 @@ function answerQ(){
   else{
     st.slips++;Q.wrong++;{const kk=q.k==='meaning'?'mw':'rw';st[kk]=(st[kk]|0)+1}
     Q.queue.splice(Math.min(Q.queue.length,2+Math.floor(Math.random()*3)),0,q);
+    qPeek(Q,it,st);
   }
   Q.ver=(Q.ver|0)+1;
   renderQuiz();
@@ -5397,6 +5414,7 @@ function answerQ(){
 function undoAnswer(){
   const Q=S.quiz;if(!Q||Q.phase!=='result'||Q.last.r)return false;
   const q=Q.cur,st=Q.stat.get(q.it.key);
+  Q.stageNote=null;
   st.slips--;Q.wrong--;{const kk=q.k==='meaning'?'mw':'rw';st[kk]=Math.max(0,(st[kk]|0)-1)}
   const i=Q.queue.indexOf(q);if(i>=0)Q.queue.splice(i,1);
   Q.draft=Q.last.shown;Q.phase='ask';Q.last=null;Q.open=null;Q.tab=null;Q.typoNote=false;Q.ver=(Q.ver|0)+1;
@@ -5423,7 +5441,7 @@ function overrideAsRight(){
   const bad=(Q.last.parts?Q.last.parts.filter(x=>!x.r).map(x=>x.p):[Q.last.shown.trim()]).filter(Boolean);
   let added=false;for(const b of bad)if(addSynonym(it.mk||it.key,b))added=true;
   if(!added)return;
-  const st=Q.stat.get(it.key);st.slips--;Q.wrong--;
+  const st=Q.stat.get(it.key);st.slips--;Q.wrong--;Q.stageNote=null;
   const idx=Q.queue.indexOf(q);if(idx>=0)Q.queue.splice(idx,1);
   Q.last.r=2;Q.last.parts=null;gotRight(Q,it,st);Q.ver=(Q.ver|0)+1;renderQuiz();
 }
@@ -5744,6 +5762,7 @@ async function wkStart(){
     startQuiz({items,wk:true,label:'WaniKani reviews',title:'WaniKani reviews',badgeFn:wkBadge,badgeClass:'name',
       stopTip:'Stop here. Items you finished are already on their way to WaniKani.',
       onItem:wkOnItem,endExtra:wkEndHtml,
+      peekOf:(it,st)=>{const from=it.wk.stg;if(!(typeof from==='number'&&from>=1))return null;const to=wkNewStage(from,st.mw|0,st.rw|0);return{from,to,next:wkNextAt(to,it.ref)}},
       next:()=>{const left=((w.chk&&w.chk.due)||[]).length;return left>0&&w.fail!=='denied'?{label:`More reviews (${left} left)`,fn:()=>wkStart()}:null}});
   }catch(e){
     w.err=e.code==='net'?'WaniKani could not be reached. Check your connection and try again.':(e.message||'Could not start.');
@@ -8047,7 +8066,7 @@ function rvStart(){
       if(writeLeft()){hwStartReviews();return}
       render();return;
     }
-    startQuiz({title:'Reviews',label:'Reviews',badge:'',items:shuffle(items),stageOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.n||null},onItem:rvOnItem,
+    startQuiz({title:'Reviews',label:'Reviews',badge:'',items:shuffle(items),stageOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.s>=1?r.s:null},nextOf:q=>{const r=S.srs[q.sk||q.ch];return r&&r.n||null},peekOf:q=>peekSrs(q.sk||q.ch),onItem:rvOnItem,
       next:()=>{
         const n=rvDueItems(sel).length;
         if(n)return{label:'Review '+n+' more that came due',fn:run};
@@ -8226,7 +8245,7 @@ function startRLessons(list){
 function startRLessonQuiz(){
   const items=S.lesson.items;S.lesson=null;
   startQuiz({title:'Lesson quiz',label:'Saved words · Lesson quiz',badge:'Saved word',badgeClass:'name',items:items.map(rwQItem),
-    stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1&&!r.x?r.s:0},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},
+    stageOf:q=>{const r=S.srs[q.sk];return r&&r.s>=1&&!r.x?r.s:0},nextOf:q=>{const r=S.srs[q.sk];return r&&r.n||null},peekOf:peekLesson,
     onItem:q=>rwStart(q.sk),
     next:()=>{const p=rwPool();return p.length?{label:lsNext(Math.min(lsz('rwBatch'),p.length)),fn:()=>{S.quiz=null;renderQuiz();startRLessons()}}:null}});
 }
