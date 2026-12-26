@@ -5257,12 +5257,16 @@ function itemTotalsCard(D){
   const xs=xStats(),vs=vStats(),hs=hwStats();
   const c=vctx(),vTotal=VW.filter(v=>!(c.wkv&&c.wkv.has(v.w))).length;
   const gu=g=>g.slice(2).reduce((a,b)=>a+b,0);
+  /* the words saved while reading and the burned WaniKani items brought back here get a row each once there is one (for Resurrected, Total is all the burned items) */
+  const rs=rwStats(),zs=rzStats();
+  const more=(rs.saved?row('Saved words',rs.saved,rs.started,gu(rs.groups),rs.burned):'')+(zs.n?row('Resurrected',sum(4),zs.n,gu(zs.groups),zs.burned):'');
+  const note=[rs.saved?'Saved words are the words you saved while reading.':'',zs.n?'For Resurrected, Total is all your burned WaniKani items and Started is how many of them you brought back here.':''].filter(Boolean).join(' ');
   return`<section class="card"><header><h3>Item totals</h3><span class="sub">Everything, by type. Started means at least Apprentice 1.</span></header>
     <div class="tbl tot"><table><thead><tr><th>WaniKani</th><th>Total</th><th>Started</th><th>Guru+</th><th>Burned</th></tr></thead><tbody>
     ${wkRows.map(r=>row(r[0],r[1],r[2],r[3],r[4])).join('')}${row('All WaniKani items',sum(1),sum(2),sum(3),sum(4),'sum')}
     </tbody><thead><tr><th>KanjiPlus</th><th>Total</th><th>Started</th><th>Guru+</th><th>Burned</th></tr></thead><tbody>
-    ${row('Extra kanji',xs.total,xs.started,gu(xs.groups),xs.burned)}${row('Vocab words',vTotal,vs.started,gu(vs.groups),vs.burned)}${row('Kanji written',hwAll().length,hs.started,gu(hs.g),hs.burned)}
-    </tbody></table></div></section>`;
+    ${row('Extra kanji',xs.total,xs.started,gu(xs.groups),xs.burned)}${row('Vocab words',vTotal,vs.started,gu(vs.groups),vs.burned)}${row('Kanji written',hwAll().length,hs.started,gu(hs.g),hs.burned)}${more}
+    </tbody></table></div>${note?`<p class="hint" style="margin:10px 2px 0">${esc(note)}</p>`:''}</section>`;
 }
 
 /* ---------- stroke order, drawn from the same stroke data the Writing page uses ---------- */
