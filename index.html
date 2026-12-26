@@ -137,6 +137,10 @@ main{display:flex;flex-direction:column;gap:16px;padding-top:16px}
 .row:hover{background:var(--card2)}
 .row .chk{display:grid;place-items:center;padding:4px}
 .row .chk input{width:17px;height:17px;accent-color:var(--kan)}
+.row.zon{background:color-mix(in srgb,var(--good) 12%,var(--card));box-shadow:inset 4px 0 0 var(--good)}
+.row.zon:hover{background:color-mix(in srgb,var(--good) 19%,var(--card))}
+.row .zdone{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--good) 62%,var(--ink));white-space:nowrap}
+.row.zon .why{color:var(--ink2)}
 .rmain{flex:1;min-width:0}
 .rn{font-weight:500;overflow-wrap:anywhere}
 .rr{color:var(--ink2);font-family:var(--jp);font-size:14px;overflow-wrap:anywhere}
@@ -2215,12 +2219,12 @@ function tile(it,cls=''){
   return`<span class="tile t-${t} ${cls}"${it.ch?'':` title="${esc((it.nm&&it.nm[0])||'')}"`}>${symHtml(it)}</span>`;
 }
 const pillSrs=s=>`<span class="pill s${stageGroup(s)}">${esc(stageName(s))}</span>`;
-function itemRow(it,why){
-  return`<div class="row" data-act="open" data-id="${it.id}">
+function itemRow(it,why,cls){
+  return`<div class="row${cls?' '+cls:''}" data-act="open" data-id="${it.id}">
     <label class="chk" title="Add to practice set"><input type="checkbox" data-act="sel" data-id="${it.id}" aria-label="Select"${S.sel.has(it.id)?' checked':''}></label>
     ${tile(it)}
     <div class="rmain"><div class="rn">${esc(it.nm.join(', '))}</div>${it.t!=='r'?`<div class="rr">${esc(it.rd.join('、'))}</div>`:''}${it.t==='k'&&it.ch?readCompactHtml(it.ch,3):''}<div class="why">${esc(why)}</div></div>
-    <div class="rside">${pillSrs(it.srs)}<span>Level ${it.lv}</span></div></div>`;
+    <div class="rside">${pillSrs(it.srs)}<span>Level ${it.lv}</span>${cls==='zon'?'<span class="zdone">\u2713 Resurrected</span>':''}</div></div>`;
 }
 function toast(msg){
   let t=$('#toast');
@@ -2463,12 +2467,16 @@ function viewStats(){
 function watchItems(){
   const W=S.watch,c=S.D.cats[W.cat];
   const q=W.q.trim().toLowerCase();
-  return c.items.filter(i=>(W.type==='all'||i.t===W.type)&&(!q||(i.ch||'').includes(q)||i.nm.join(' ').toLowerCase().includes(q)||i.rd.join(' ').includes(q)));
+  const hideZ=W.cat==='burned'&&W.zHide;
+  return c.items.filter(i=>(W.type==='all'||i.t===W.type)&&(!hideZ||!rzOn(i))&&(!q||(i.ch||'').includes(q)||i.nm.join(' ').toLowerCase().includes(q)||i.rd.join(' ').includes(q)));
 }
+/* what Select top 15 and Select all take: on the Burned list not the ones that are resurrected already */
+const watchPick=()=>S.watch.cat==='burned'?watchItems().filter(i=>!rzOn(i)):watchItems();
 function watchListHtml(){
   const W=S.watch,list=watchItems(),shown=list.slice(0,W.limit);
-  if(!list.length)return`<p class="muted" style="padding:12px 4px">Nothing here${W.q?' for that search':''}.</p>`;
-  return`<div class="rows">${shown.map(i=>itemRow(i,whyText(W.cat,i))).join('')}</div>${list.length>shown.length?`<div style="text-align:center;margin-top:10px"><button class="btn" data-act="wmore">Show ${Math.min(40,list.length-shown.length)} more of ${list.length-shown.length}</button></div>`:''}`;
+  if(!list.length)return`<p class="muted" style="padding:12px 4px">Nothing here${W.q?' for that search':W.cat==='burned'&&W.zHide?' that is not resurrected yet':''}.</p>`;
+  const zc=W.cat==='burned';
+  return`<div class="rows">${shown.map(i=>itemRow(i,whyText(W.cat,i),zc&&rzOn(i)?'zon':'')).join('')}</div>${list.length>shown.length?`<div style="text-align:center;margin-top:10px"><button class="btn" data-act="wmore">Show ${Math.min(40,list.length-shown.length)} more of ${list.length-shown.length}</button></div>`:''}`;
 }
 function selBar(){const z=S.route==='watchlist'&&S.watch.cat==='burned'?rzBarHtml():'';return`<div class="selbar${z?' zbar':''}"><span><b>${S.sel.size}</b> selected</span><span class="selacts" style="display:flex;gap:8px">${z}<button class="btn sm" style="background:transparent;border-color:currentColor;color:inherit" data-act="clearSel">Clear</button><button class="btn" data-act="practiceSel">Practice these</button></span></div>`}
 function viewWatch(){
@@ -2482,8 +2490,9 @@ function viewWatch(){
     <div class="tools" style="margin-bottom:10px">
       <div class="seg" role="group" aria-label="Type">${[['all','All'],['r','Radicals'],['k','Kanji'],['v','Vocab']].map(t=>`<button data-act="wtype" data-t="${t[0]}" aria-pressed="${W.type===t[0]}">${t[1]}</button>`).join('')}</div>
       <input type="search" id="wq" placeholder="Search meaning, reading or character" value="${esc(W.q)}" aria-label="Search" style="flex:1 1 200px">
+      ${W.cat==='burned'&&(W.zHide||rzStats().n)?`<button type="button" class="tgb" data-act="zHide" aria-pressed="${!!W.zHide}" style="margin:0"><i aria-hidden="true"></i><span>Hide resurrected</span></button>`:''}
       <button class="btn sm" data-act="selTop">Select top 15</button>
-      <button class="btn sm" data-act="selAll" title="Select every item that matches the filter and search above">Select all</button>
+      <button class="btn sm" data-act="selAll" title="Select every item that matches the filter and search above${W.cat==='burned'?', except the ones you already resurrected':''}">Select all</button>
     </div>
     <div id="wlist">${watchListHtml()}</div></section>
   ${S.sel.size?selBar():''}`;
@@ -2610,7 +2619,7 @@ function viewHelp(){
     T('Reviews',free,`<p>One page for everything you review that WaniKani does not do: Extra Kanji, Extra Vocab, Writing and the words you save while reading. They all use WaniKani's review timings, in a system of their own that never touches your WaniKani progress. Only the WaniKani section, if you tick it, does.</p><ul>
       <li><b>Pick your sections.</b> Tick the sections you want in this session. You can review only your Extra Kanji, or Extra Kanji and Writing without the saved words, or any mix. Kanji, vocabulary and saved words come mixed in one quiz, and Writing follows it.</li>
       <li><b>WaniKani reviews.</b> When your token is allowed to send reviews (see WK Reviews), a WaniKani section appears among the sections, unticked. Tick it and your due WaniKani reviews are mixed into the same session as the other sections, and every WaniKani item you finish is sent to WaniKani straight away (the others stay in KanjiPlus). The card above each item says WaniKani for those. The green My goals button builds a session from your goals instead (see Goals and streaks). Reviews per session counts them all together. Without a token that can send reviews the section is not shown. You can also do WaniKani reviews on their own on the WK Reviews page.</li>
-      <li><b>Resurrected items.</b> A burned WaniKani item can be resurrected here, from the Burned list on the Watchlist or from its own sheet. Choose the stage it starts at (Apprentice 1 unless you pick another) and it is due straight away. Radicals ask the name, kanji and words the meaning and the reading. It gets a section on this page, and a row on the Dashboard, once you have some. If you resurrect the item on WaniKani itself it is left to WaniKani. Send an item back from this page and it stays burned on WaniKani.</li>
+      <li><b>Resurrected items.</b> A burned WaniKani item can be resurrected here, from the Burned list on the Watchlist or from its own sheet. The ones you already resurrected are shaded green in that list, and a switch there hides them. Choose the stage it starts at (Apprentice 1 unless you pick another) and it is due straight away. Radicals ask the name, kanji and words the meaning and the reading. It gets a section on this page, and a row on the Dashboard, once you have some. If you resurrect the item on WaniKani itself it is left to WaniKani. Send an item back from this page and it stays burned on WaniKani.</li>
       <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
       <li><b>Duplicates.</b> If the same word is in two places (a saved word that is also in Extra Vocab, or a word that WaniKani has taught you since), both copies would turn up in your reviews. Duplicates lists them and lets you remove the copy you do not want, or tidy them all up at once. A removed copy is only hidden, and you can bring it back.</li>
       <li><b>Export.</b> Your saved words can be downloaded as a CSV file for Anki or a spreadsheet.</li></ul>`),
@@ -9435,8 +9444,9 @@ document.addEventListener('click',e=>{
     case'cat':S.watch.cat=d.cat;S.watch.limit=40;if(S.route!=='watchlist')go('watchlist');else render();break;
     case'wtype':S.watch.type=d.t;S.watch.limit=40;render();break;
     case'wmore':S.watch.limit+=40;$('#wlist').innerHTML=watchListHtml();break;
-    case'selTop':watchItems().slice(0,15).forEach(i=>S.sel.add(i.id));render();break;
-    case'selAll':watchItems().forEach(i=>S.sel.add(i.id));render();break;
+    case'selTop':watchPick().slice(0,15).forEach(i=>S.sel.add(i.id));render();break;
+    case'selAll':watchPick().forEach(i=>S.sel.add(i.id));render();break;
+    case'zHide':S.watch.zHide=!S.watch.zHide;S.watch.limit=40;render();break;
     case'clearSel':S.sel.clear();render();break;
     case'open':openItem(d.id);break;
     case'closeModal':closeModal();break;
@@ -9573,6 +9583,7 @@ document.addEventListener('change',e=>{
    of the due count and of the session. Typing questions are the ones Practice uses (radicals ask the name, kanji and words the meaning and the reading). */
 const RZ_P='Z',RZ_BIG=150,RZ_STAGES=[1,2,3,4,5,6,7,8];
 const rzKey=id=>RZ_P+id;
+const rzOn=it=>{const r=S.srs[RZ_P+it.id];return!!(r&&!r.x)};   // resurrected here (and not sent back)
 const isRzKey=k=>typeof k==='string'&&k.charCodeAt(0)===90&&/^Z\d+$/.test(k);
 const rzStart=()=>{const s=Math.round(+S.cfg.zStart);return s>=1&&s<=8?s:1};
 const rzLive=x=>x.it.srs>=9;
@@ -9640,7 +9651,7 @@ function rzBarHtml(){
 }
 function rzWatchNote(){
   const zs=rzStats();
-  return`<p class="hint" style="margin:0 0 10px">Resurrected items are reviewed in KanjiPlus, with WaniKani's timings and a record of their own, so WaniKani is not touched. Tick items, choose the stage to start at and press Resurrect.${zs.n?` You have ${fmtN(zs.n)} resurrected${zs.due?`, ${fmtN(zs.due)} due now`:''}. <a href="#review">Open Reviews</a>.`:''}</p>`;
+  return`<p class="hint" style="margin:0 0 10px">Resurrected items are reviewed in KanjiPlus, with WaniKani's timings and a record of their own, so WaniKani is not touched. Tick items, choose the stage to start at and press Resurrect.${zs.n?` You have ${fmtN(zs.n)} resurrected${zs.due?`, ${fmtN(zs.due)} due now`:''}. <a href="#review">Open Reviews</a>. The ones you already resurrected are shaded green below. Select top 15 and Select all leave them out, and Hide resurrected takes them off the list.`:''}</p>`;
 }
 const rzStgNote=()=>` <a href="#watchlist" data-act="zPick">Resurrect burned items</a> to review them again in KanjiPlus.`;
 /* the block at the bottom of an item's sheet, for an item that is burned on WaniKani */
