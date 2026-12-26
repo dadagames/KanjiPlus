@@ -1,13 +1,194 @@
 {
-  "v": 1,
+  "v": 2,
+  "note": "Part 1 is the first part of the course. More parts will be added here later.",
   "chapters": [
-    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして" },
-    { "id": "2", "file": "ch2.json", "title": "What is this?", "jp": "これは なんですか" },
-    { "id": "3", "file": "ch3.json", "title": "My day", "jp": "まいにち なにを しますか" },
-    { "id": "4", "file": "ch4.json", "title": "Last weekend", "jp": "せんしゅうまつ なにを しましたか" },
-    { "id": "5", "file": "ch5.json", "title": "Describing things", "jp": "どんな ところですか" },
-    { "id": "6", "file": "ch6.json", "title": "Home and family", "jp": "うちに なにが ありますか" },
-    { "id": "7", "file": "ch7.json", "title": "Please do", "jp": "どうぞ みて ください" },
-    { "id": "8", "file": "ch8.json", "title": "Wants, reasons, comparisons", "jp": "なにが したいですか" }
+    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして", "short": "Greet people, say who you are, ask questions, count to 100 and tell the time. You also learn hiragana.", "steps": 23, "words": 60 },
+    { "id": "2", "file": "ch2.json", "title": "What is this?", "jp": "これは なんですか", "short": "Point at things, say where places are, ask the price and buy things politely. You also learn katakana.", "steps": 23, "words": 85 },
+    { "id": "3", "file": "ch3.json", "title": "My day", "jp": "まいにち なにを しますか", "short": "Talk about your day: what you do, when and where. Invite people and say how often you do things.", "steps": 17, "words": 73 },
+    { "id": "4", "file": "ch4.json", "title": "Last weekend", "jp": "せんしゅうまつ なにを しましたか", "short": "Talk about the past: yesterday, last weekend, dates, trips and how long things take.", "steps": 15, "words": 88 },
+    { "id": "5", "file": "ch5.json", "title": "Describing things", "jp": "どんな ところですか", "short": "Describe things, places and people, the weather and the seasons, and say what you like.", "steps": 15, "words": 79 },
+    { "id": "6", "file": "ch6.json", "title": "Home and family", "jp": "うちに なにが ありますか", "short": "Your home and your family: what there is, where things are, and how to count people and things.", "steps": 15, "words": 83 },
+    { "id": "7", "file": "ch7.json", "title": "Please do", "jp": "どうぞ みて ください", "short": "Ask for things, give permission and ask the way, with the て-form and the ない-form.", "steps": 18, "words": 59 },
+    { "id": "8", "file": "ch8.json", "title": "Wants, reasons, comparisons", "jp": "なにが したいですか", "short": "Say what you want and why, compare things, make a guess and talk about being ill.", "steps": 19, "words": 46 }
+  ],
+  "vols": [
+    {
+      "id": "part1",
+      "name": "Part 1",
+      "title": "From zero to JLPT N5",
+      "jp": "ゼロから はじめよう",
+      "short": "Your very first hiragana up to the level of the JLPT N5, chapter by chapter.",
+      "chapters": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "blurb": "Part 1 is the whole beginner course in one place. You start with no Japanese at all and work through the chapters, in order, up to the level of the JLPT N5, the first level of the Japanese exam. Every chapter builds on the one before it, and every chapter ends with a test that shows how much you really learned.",
+      "know": [
+        "Hiragana and katakana: you can read both, and the Writing section teaches you to write them",
+        "More than {words} everyday words, from greetings and food to family, travel, clothes and the body",
+        "Numbers up to 10,000, prices in yen, the time, the date, and how to count people and things",
+        "The polite forms of verbs (now, past and negative) and of both kinds of adjectives",
+        "The particles that hold a sentence together: は, が, を, に, へ, で, と, も, の, か, から, まで, より",
+        "The て-form and what it is for: requests, permission, “is doing” and joining actions",
+        "How to say what you want, why, and what you prefer: 〜たい, 〜から, 〜より"
+      ],
+      "can": [
+        "Introduce yourself and talk about who you are, what you study and where you come from",
+        "Ask what things are and where places are, order something and ask the price",
+        "Talk about your day and your week, and invite someone to do something",
+        "Tell people what you did yesterday, at the weekend or on a trip",
+        "Describe people, places, the weather and the things you like",
+        "Say what there is in a room, where things are and who is in your family",
+        "Ask somebody to do something, ask for permission, and ask for or give directions",
+        "Say what you want, give a reason, compare two things and make a guess",
+        "Read short texts at the level of the JLPT N5, such as the stories in the Reading section"
+      ],
+      "path": [
+        [
+          "vocab",
+          "Words",
+          "Small sets of words with notes, then a quick quiz."
+        ],
+        [
+          "grammar",
+          "Grammar",
+          "One idea at a time, with examples and exercises."
+        ],
+        [
+          "dialogue",
+          "Dialogue",
+          "A short conversation to read, with the English one tap away."
+        ],
+        [
+          "reading",
+          "Story",
+          "A longer text built only from what you have learned."
+        ],
+        [
+          "practice",
+          "Practice",
+          "Mixed questions about the whole chapter. A wrong answer comes back later."
+        ],
+        [
+          "test",
+          "Test",
+          "No help, so you can see how much you really learned."
+        ]
+      ],
+      "pathNote": "Chapters 1 and 2 also teach hiragana and katakana, with romaji above the kana at first. Use the Review tab to practise the words, kanji and kana from the steps you have finished.",
+      "reading": {
+        "level": 5,
+        "style": "beginner",
+        "intro": "The Reading section has stories written for exactly this level. You can start reading them while you are still working through the chapters: every word has a card with its meaning and its kanji, and every sentence has a grammar breakdown, so nothing stays unclear for long.",
+        "settings": [
+          [
+            "Read",
+            "Stories",
+            "A story is easier to follow than loose sentences, because you know the people and the situation."
+          ],
+          [
+            "Level",
+            "JLPT N5",
+            "These stories use N5 words and grammar and are listed from short to long. “My progress” would sort by the kanji you know from WaniKani instead."
+          ],
+          [
+            "Style",
+            "Beginner",
+            "One sentence at a time, with the reading above every word, a card for each word when you point at it (or tap it on a phone), particles coloured and spaces between the words."
+          ],
+          [
+            "Help",
+            "Grammar and translation on a button",
+            "Try the sentence first, then open its grammar or its English to check."
+          ]
+        ],
+        "next": "When the Beginner style feels easy, switch to Intermediate (the whole story at once, readings only when you point at them), and later to Challenge. You can change the style at any time when you open a story.",
+        "groups": [
+          {
+            "title": "Short stories",
+            "sub": "About two minutes each. They use the past tense, so they suit you from Chapter 4.",
+            "picks": [
+              {
+                "t": "犬のさんぽ"
+              },
+              {
+                "t": "夏休みの日記",
+                "bg": "Japanese schoolchildren traditionally keep a diary during the summer holidays, which start in late July. A short date, the weather and what happened is all it takes. The 夏祭り in it is a summer festival."
+              },
+              {
+                "t": "桜の下で",
+                "bg": "お花見 (hanami) means “flower viewing”: in spring, families and friends picnic under the cherry trees with a お弁当, a packed lunch."
+              },
+              {
+                "t": "学校の遠足",
+                "bg": "A 遠足 is a school outing, usually a day trip to a mountain, a park or a zoo. Everybody brings a お弁当 and eats it together outside."
+              },
+              {
+                "t": "日曜日のカレー",
+                "bg": "Curry rice is an everyday home meal in Japan. It is usually made with a ready-made block of curry roux that dissolves in the pot."
+              },
+              {
+                "t": "朝のパン屋",
+                "bg": "メロンパン (melon bread) is a sweet bun with a crisp, cookie-like top. It is named after its looks, not its taste: there is no melon in it."
+              },
+              {
+                "t": "ねこカフェ",
+                "bg": "Cat cafés are popular in Japan, especially with people who cannot keep a cat at home. You pay for your time, the cats walk around freely, and you wash your hands and take off your shoes first."
+              },
+              {
+                "t": "友だちの家",
+                "bg": "In a Japanese home you take your shoes off in the entrance hall. Guests say お邪魔します (“sorry to intrude”) when they come in, and いただきます before eating."
+              },
+              {
+                "t": "夜のコンビニ",
+                "bg": "A コンビニ (convenience store) is open all night and sells hot food, rice balls and drinks, so a late snack is easy to find."
+              },
+              {
+                "t": "雪の日",
+                "bg": "Heavy snow can close schools in Japan. A 雪だるま (snowman) is a winter classic, and the snowman’s name here, ユキオ, contains ゆき, “snow”."
+              }
+            ]
+          },
+          {
+            "title": "A little longer",
+            "sub": "Three to five minutes. A good next step after Chapter 6.",
+            "picks": [
+              {
+                "t": "コンビニで昼ごはん",
+                "bg": "Many office workers buy their lunch at a コンビニ: rice balls (おにぎり), boxed lunches (お弁当) and sandwiches. The clerk asks whether to heat the lunch and whether you want chopsticks."
+              },
+              {
+                "t": "はじめての電車",
+                "bg": "Children in Japan often ride the train alone, and strangers are glad to help. The story is full of station and platform words, and the paper Ken carries is a note with station names and times."
+              },
+              {
+                "t": "ともだちの誕生日",
+                "bg": "A strawberry cake is the classic Japanese birthday cake. Many cake shops write a message on it in chocolate if you ask."
+              }
+            ]
+          },
+          {
+            "title": "Long stories for later",
+            "sub": "Five to ten minutes. Save these for when the shorter ones feel comfortable, perhaps after Chapter 8.",
+            "picks": [
+              {
+                "t": "はじめてのおつかい",
+                "bg": "「はじめてのおつかい」 is also the name of a famous Japanese TV programme in which small children do their first errand alone. In this story six-year-old Yuki goes to buy vegetables for the curry."
+              },
+              {
+                "t": "十円玉の旅",
+                "bg": "Coins in Japan are stamped with the year of the current era, such as 令和 (Reiwa) or 昭和 (Showa), and that is how the coins in the story compare their ages. The six coins are 1, 5, 10, 50, 100 and 500 yen."
+              }
+            ]
+          }
+        ]
+      }
+    }
   ]
 }

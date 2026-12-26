@@ -4,14 +4,51 @@ The "Learn Japanese" part of the site reads its lessons from this folder. Nothin
 
 ## Adding a chapter
 
-1. Copy `ch1.json` to `ch2.json` and replace its content with the new chapter. Keep `"id"` equal to the chapter's number (`"2"`).
-2. Add one line to `index.json`:
+1. Add the chapter file `ch<N>.json` (the format is below). Keep `"id"` equal to the chapter's number (`"9"`).
+2. Add one line to `chapters` in `index.json`, and the chapter's id to the `chapters` list of a Part in `vols` (see "Parts" below). A chapter that is in no Part is put at the end of the last Part by the page.
 
    ```json
-   { "id": "2", "file": "ch2.json", "title": "Daily life", "jp": "まいにち" }
+   { "id": "9", "file": "ch9.json", "title": "Daily life", "jp": "まいにち", "short": "One line for the card on the Part page.", "steps": 17, "words": 70 }
    ```
 
-The new chapter gets its own tab, a card on the start page and its own progress, saved with the rest of the person's progress (key `Lj<chapter>.<step>`, for example `Lj2.g1`).
+   `short`, `steps` and `words` are optional (the page counts steps and words itself once the chapter is loaded, and shows the blurb when there is no `short`).
+
+The chapter appears on the page of its Part and gets its own progress, saved with the rest of the person's progress (key `Lj<chapter>.<step>`, for example `Lj2.g1`).
+
+## Parts
+
+The tab bar of the Learn side is `Start | Part 1 | Review`. A Part is a tab with a page of its own that holds chapters: what the Part is, what you know and can do after it, how a chapter works, the chapters lined up with their progress, and reading that fits. Parts are listed in `vols` in `index.json` (in the code a Part is called a "vol", because the steps of a chapter are already called its parts). To add Part 2, add an entry with a new `id` (`"part2"`, never a number and never `review`) and list its chapters; its tab, its page, the Start page card and the breadcrumbs of its chapters appear by themselves. A chapter and all its steps belong to the tab of their Part.
+
+```json
+{
+  "v": 2,
+  "note": "Shown under the Part cards on the Start page.",
+  "chapters": [ { "id": "1", "file": "ch1.json", "title": "…", "jp": "…", "short": "…", "steps": 23, "words": 60 } ],
+  "vols": [
+    {
+      "id": "part1", "name": "Part 1", "title": "From zero to JLPT N5", "jp": "ゼロから はじめよう",
+      "short": "One line for the card on the Start page.",
+      "chapters": ["1", "2"],
+      "blurb": "What the Part is. {words}, {chapters} and {steps} are filled in from the chapters.",
+      "know": ["You will know …"],
+      "can": ["You will be able to …"],
+      "path": [["vocab", "Words", "What this kind of step is"]],
+      "pathNote": "A line under the list of step kinds.",
+      "reading": {
+        "level": 5, "style": "beginner",
+        "intro": "…",
+        "settings": [["Read", "Stories", "why"]],
+        "next": "What to do when this feels easy.",
+        "groups": [ { "title": "Short stories", "sub": "…", "picks": [ { "t": "犬のさんぽ", "bg": "Short background, where something is not clear." } ] } ]
+      }
+    }
+  ]
+}
+```
+
+Only `id`, `name` and `chapters` are required. `reading` is optional: `level` is the JLPT level of the Reading section's stories (5 to 1) and `style` one of its reading styles (`beginner`, `intermediate`, `challenge`). The "Use these settings" button sets Reading to Stories, that level and that style. A pick is a story of the Reading section with that level, found by its plain title `t` (a title that is not found is left out); `bg` is an optional short background shown under it. `know`, `can`, `path` and `reading.settings` hold plain text, with `**bold**` and `{kanji|reading}` markup allowed.
+
+`index.json` can be edited by hand. Counting the steps and the words of every chapter file is easier with a small script, so the authoring tools build the file from the chapter files and the text of the Parts.
 
 ## Chapter file
 

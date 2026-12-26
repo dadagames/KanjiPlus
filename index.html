@@ -1477,6 +1477,46 @@ summary.ljrvh::-webkit-details-marker{display:none}
 .ljwt{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:4px 6px 3px;text-align:center;font-size:24px;line-height:1.3;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .ljwt small{font:600 11px/1.2 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);color:var(--ink2);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.ljmeter i{transition:none}}
+/* p106: the Part tabs and the Part page */
+.ljchn.pt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:25px;line-height:1}
+.ljchn.pt small{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.ljchf{color:var(--ink3);font-size:12.5px}
+.ljsec{margin:24px 2px 0;font-size:17px}
+.ljfacts{margin:2px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ljfacts .fact{padding:9px 12px}
+.ljfacts .fact b{font-size:21px}
+.ljfacts .fact span{font-size:12.5px}
+.ljgoals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px}
+.ljgoals h4{margin:0 0 6px}
+.ljhow.k{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.ljhow.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ljhow.k>div{align-items:flex-start;gap:6px}
+.ljhow.k small{font-size:13.5px}
+.ljrd .ljsug{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.ljrd .ljsug h4{margin:0}
+.ljsrows{display:grid;gap:8px}
+.ljsrow{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.ljsl2{font-size:12.5px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.ljsrow b{display:block}
+.ljsrow small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.45}
+@media(max-width:480px){.ljsrow{grid-template-columns:minmax(0,1fr);gap:0}}
+.ljpkh{margin:6px 0 0;font-size:15px}
+.ljpkt{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;border-top:1px solid var(--line);padding:10px 2px 4px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:38px;touch-action:manipulation}
+.ljpkt small{color:var(--ink2);font-size:12.5px;font-weight:400;margin-left:4px}
+.ljpkt::after{content:'▾';color:var(--ink2);flex:0 0 auto}
+.ljpkt[aria-expanded=true]::after{content:'▴'}
+.ljpicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.ljpick{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+.ljpick.read{background:var(--card2)}
+.ljpkj{display:block;font-size:20px;line-height:2;font-weight:700;font-family:var(--jp)}
+.ljpkj ruby rt{font-size:.5em;font-weight:400;color:var(--ink2)}
+.ljpke{display:block;font-weight:600}
+.ljpkb{margin:0;color:var(--ink2);font-size:14px;line-height:1.45}
+.ljpkg{margin:0;font-size:13.5px;line-height:1.5;padding:7px 10px;border-radius:10px;border-left:3px solid var(--s2);background:var(--card2);color:var(--ink)}
+.ljpick.read .ljpkg{background:var(--card)}
+.ljpkg b{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-right:4px}
+.ljpkf{display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:auto;padding-top:2px;font-size:13px}
+.ljgoals li,.ljsrow small,.ljpkg,.ljpkb,.ljchb p,.ljhow.k small{word-break:keep-all;overflow-wrap:anywhere}
 /* ==/FEAT:learn== */
 </style>
 </head>
@@ -9490,7 +9530,7 @@ function kxSetHtml(){
 /* ==/FEAT:p27== */
 /* ---------- shell and routing ---------- */
 /* the Vocab page lives under the Extra tab */
-const tabOf=r=>/^learn/.test(r)?r.split('-').slice(0,2).join('-'):r==='vocab'||r==='archive'?'extra-kanji':r;
+const tabOf=r=>/^learn/.test(r)?ljTabOf(r):r==='vocab'||r==='archive'?'extra-kanji':r;
 function render(){
   _wmap=null;wcHide();if(typeof rdApplyScale==='function')rdApplyScale();
   const app=$('#app');
@@ -9877,7 +9917,7 @@ document.addEventListener('change',e=>{
    A second part of the site, with its own tabs: chapters of words, grammar, dialogues, a story and exercises.
    Each chapter is one file in lib/learn/ (listed in lib/learn/index.json, format in lib/learn/README.md), fetched when it is opened.
    Japanese text in the files uses {kanji|reading} for furigana. Progress is kept in S.srs under 'Lj<chapter>.<step>', so it syncs like the rest. */
-const LJ={idx:null,ch:{},err:{},pend:{},run:null,cover:false,bar:false,lastKp:'dashboard',lastLj:'learn',lastRoute:''};
+const LJ={idx:null,vols:null,ch:{},err:{},pend:{},run:null,cover:false,bar:false,lastKp:'dashboard',lastLj:'learn',lastRoute:''};
 const isLj=r=>r==='learn'||/^learn-/.test(r||'');
 function ljParse(r){const m=/^learn(?:-([a-z0-9]+)(?:-([a-z0-9]+))?)?$/.exec(r||'');return m?{ch:m[1]||'',part:m[2]||''}:null}
 const LJ_TYPES={vocab:'Words',grammar:'Grammar',dialogue:'Dialogue',reading:'Story',practice:'Practice',test:'Test',kana:'Kana'};
@@ -10072,7 +10112,7 @@ function ljRomMode(){
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
 /* the parts of a test, for the score by part at the end */
-const LJ_V='3';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_V='4';/* raise it when the lesson files change in a way an older page cannot read */
 const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
   const k=ljKey(c,p),o=S.srs[k]||{};
@@ -10095,7 +10135,7 @@ function ljLoadIndex(){
   if(LJ.idx||LJ.pend.idx||LJ.err.idx)return;
   LJ.pend.idx=1;
   exGet('lib/learn/index.json?v='+LJ_V,d=>d&&Array.isArray(d.chapters)&&d.chapters.every(c=>c&&c.id&&c.file))
-    .then(d=>{LJ.idx=d.chapters;LJ.note=typeof d.note==='string'?d.note:null},()=>{LJ.err.idx=1})
+    .then(d=>{LJ.idx=d.chapters;LJ.vols=ljMakeVols(d);LJ.note=typeof d.note==='string'?d.note:null},()=>{LJ.err.idx=1})
     .then(()=>{LJ.pend.idx=0;ljLoaded()});
 }
 function ljLoadCh(id){
@@ -10107,6 +10147,37 @@ function ljLoadCh(id){
     .then(()=>{LJ.pend[id]=0;ljLoaded()});
 }
 function ljRetry(){LJ.err={};LJ.pend={};render()}
+
+/* ---- Parts: the tabs of the Learn side. A Part (Part 1, later Part 2) is a tab with a page of its own that holds the chapters.
+   In the code it is called a "vol", because the steps inside a chapter are already called the chapter's parts. ---- */
+function ljMakeVols(d){
+  const ids=d.chapters.map(c=>c.id),seen=new Set();
+  let L=(Array.isArray(d.vols)?d.vols:[]).filter(v=>v&&typeof v.id==='string'&&/^[a-z][a-z0-9]*$/.test(v.id)&&v.id!=='review'&&Array.isArray(v.chapters)).map(v=>{
+    const own=v.chapters.filter(id=>ids.includes(id)&&!seen.has(id));
+    own.forEach(id=>seen.add(id));
+    return Object.assign({},v,{name:String(v.name||v.id),title:String(v.title||''),chapters:own});
+  }).filter(v=>v.chapters.length);
+  if(!L.length)L=[{id:'part1',name:'Part 1',title:'',chapters:[]}];
+  const rest=ids.filter(id=>!seen.has(id));
+  if(rest.length)L[L.length-1].chapters=L[L.length-1].chapters.concat(rest);/* a chapter that no Part lists still belongs somewhere */
+  return L;
+}
+const ljVolById=id=>(LJ.vols||[]).find(v=>v.id===id)||null;
+const ljVolOf=ch=>(LJ.vols||[]).find(v=>v.chapters.includes(ch))||null;
+/* the tab that a route belongs to: a chapter and all its steps belong to the tab of their Part */
+function ljTabOf(r){
+  const p=ljParse(r);
+  if(!p||!p.ch)return'learn';
+  if(p.ch==='review')return'learn-review';
+  const v=ljVolById(p.ch)||ljVolOf(p.ch);
+  return v?'learn-'+v.id:'learn';
+}
+function ljChStat(m){
+  const ch=LJ.ch[m.id];
+  if(!ch)return{steps:m.steps|0,words:m.words|0};
+  return{steps:ch.parts.length,words:ch.parts.reduce((a,p)=>a+(p.type==='vocab'?(p.items||[]).filter(w=>!w.g).length:0),0)};
+}
+const ljCrumbTop=chId=>{const v=ljVolOf(chId);return'<a href="#learn">Learn Japanese</a>'+(v?` › <a href="#learn-${esc(v.id)}">${esc(v.name)}</a>`:'')};
 
 /* ---- the header: which part of the site, and the chapter tabs ---- */
 function ljSite(){
@@ -10124,7 +10195,7 @@ function ljSite(){
 }
 function ljTabs(){
   const n=$('#tabs-lj');if(!n)return;
-  const cur=tabOf(S.route),L=[['learn','Start','Start','Start'],['learn-review','Review','Review','Review: words, kanji and kana from your lessons']].concat((LJ.idx||[]).map(c=>['learn-'+c.id,'Chapter '+c.id,'Ch '+c.id,c.title]));
+  const cur=tabOf(S.route),L=[['learn','Start','Start','Start']].concat((LJ.vols||[]).map(v=>['learn-'+v.id,v.name,v.name,v.name+(v.title?': '+v.title:'')]),[['learn-review','Review','Review','Review: words, kanji and kana from your lessons']]);
   n.innerHTML=L.map(t=>`<a href="#${esc(t[0])}" data-r="${esc(t[0])}" title="${esc(t[3])}" aria-current="${t[0]===cur?'page':'false'}"><span class="lg">${esc(t[1])}</span><span class="sh">${esc(t[2])}</span></a>`).join('');
   LJ.tabsFor=LJ.idx;
   const a=n.querySelector('[aria-current=page]');
@@ -10154,6 +10225,8 @@ function viewLearnInner(){
   if(LJ.err.idx)return`<div class="sectionhead"><h2>Learn Japanese</h2></div>`+ljLoadCard('The chapters could not be loaded. Check your connection.',true);
   if(!LJ.idx)return`<div class="sectionhead"><h2>Learn Japanese</h2></div>`+ljLoadCard('Loading…');
   if(r.ch==='review')return ljReviewPage();
+  const vol=!r.part&&ljVolById(r.ch);
+  if(vol)return ljVolPage(vol);
   if(!r.ch||!LJ.idx.some(c=>c.id===r.ch))return ljOverview();
   ljLoadCh(r.ch);
   const ch=LJ.ch[r.ch];
@@ -10163,20 +10236,133 @@ function viewLearnInner(){
 }
 function ljOverview(){
   for(const m of LJ.idx)ljLoadCh(m.id);
-  const cards=LJ.idx.map(m=>{
-    const ch=LJ.ch[m.id];
-    if(!ch)return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(m.id)}</div><div class="ljchb"><h3>Chapter ${esc(m.id)}: ${esc(m.title)}</h3><div class="jp ljchjp">${esc(m.jp||'')}</div><p class="muted">${LJ.err[m.id]?'This chapter could not be loaded. <button type="button" class="linkbtn" data-lj="retry">Try again</button>':'Loading…'}</p></div></section>`;
-    const P=ljProg(ch),pct=Math.round(100*P.done/P.total);
-    const go=P.done&&P.next?'#learn-'+ch.id+'-'+P.next.id:'#learn-'+ch.id;
-    return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(ch.id)}</div><div class="ljchb"><h3>Chapter ${esc(ch.id)}: ${esc(ch.title)}</h3><div class="jp ljchjp">${esc(ch.jp||'')}</div><p class="muted">${esc(ch.blurb||'')}</p><div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter ${esc(ch.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps</small></div></div><div class="ljchgo"><a class="btn primary" href="${go}">${!P.done?'Start chapter':P.next?'Continue':'Review chapter'}</a></div></section>`;
-  }).join('');
-  return`<div class="sectionhead"><h2>Learn Japanese</h2><span class="muted">Words, grammar and stories, chapter by chapter</span></div>
+  const cards=(LJ.vols||[]).map(ljVolCard).join('');
+  return`<div class="sectionhead"><h2>Learn Japanese</h2><span class="muted">Words, grammar and stories, from the very first step</span></div>
   <section class="card ljhero"><div><h3>Learn Japanese from the start</h3><p class="muted" style="margin-top:4px;max-width:66ch">Short chapters with words, grammar, dialogues, a longer story and plenty of exercises. Everything is explained in English, and you can show or hide furigana whenever you like. It works without a WaniKani account. Romaji above the kana helps you read at first, and chapters 1 and 2 end with the hiragana and the katakana lessons, so you can begin with no Japanese at all.</p></div>
     <div class="ljhow"><div><b>1. Learn the words</b><small>Small sets with notes and a quick quiz.</small></div><div><b>2. Study the grammar</b><small>One idea at a time, with examples and exercises.</small></div><div><b>3. Read and practise</b><small>Dialogues, then a long story built only from what you learned.</small></div></div></section>
   ${ljBar()}
   ${ljRvCard()}
   <div class="ljchs">${cards}</div>
-  ${LJ.note===''?'':`<p class="hint" style="margin:10px 2px 0">${esc(LJ.note||'More chapters will appear here as they are added.')}</p>`}`;
+  ${LJ.note===''?'':`<p class="hint" style="margin:10px 2px 0">${esc(LJ.note||'More parts will be added here later.')}</p>`}`;
+}
+/* ---- the chapter cards, shared by the Part pages ---- */
+function ljChCards(ids){
+  return ids.map(id=>{
+    const m=LJ.idx.find(c=>c.id===id);if(!m)return'';
+    const ch=LJ.ch[id],st=ljChStat(m);
+    const facts=st.steps?`<small class="ljchf">${st.steps} steps${st.words?' · '+st.words+' words':''}</small>`:'';
+    if(!ch)return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(m.id)}</div><div class="ljchb"><h3>Chapter ${esc(m.id)}: ${esc(m.title)}</h3><div class="jp ljchjp">${esc(m.jp||'')}</div>${facts}${m.short?`<p class="muted">${ljInline(m.short)}</p>`:''}<p class="muted">${LJ.err[m.id]?'This chapter could not be loaded. <button type="button" class="linkbtn" data-lj="retry">Try again</button>':'Loading…'}</p></div></section>`;
+    const P=ljProg(ch),pct=Math.round(100*P.done/P.total);
+    const go=P.done&&P.next?'#learn-'+ch.id+'-'+P.next.id:'#learn-'+ch.id;
+    return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(ch.id)}</div><div class="ljchb"><h3>Chapter ${esc(ch.id)}: ${esc(ch.title)}</h3><div class="jp ljchjp">${esc(ch.jp||'')}</div>${facts}<p class="muted">${ljInline(m.short||ch.blurb||'')}</p><div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter ${esc(ch.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps</small></div></div><div class="ljchgo"><a class="btn primary" href="${go}">${!P.done?'Start chapter':P.next?'Continue':'Review chapter'}</a></div></section>`;
+  }).join('');
+}
+/* how far a Part is: null until all its chapters are loaded */
+function ljVolProg(v){
+  const chs=v.chapters.map(id=>LJ.ch[id]);
+  if(!chs.every(Boolean))return null;
+  let done=0,total=0,nextCh=null,next=null;
+  for(const ch of chs){const P=ljProg(ch);done+=P.done;total+=P.total;if(!nextCh&&P.done<P.total){nextCh=ch;next=P.next}}
+  return{done,total,nextCh,next,chs};
+}
+/* a Part as a card on the Start page */
+function ljVolCard(v){
+  const pr=ljVolProg(v),n=v.chapters.length;
+  let prog='',label='Open '+v.name;
+  if(pr){
+    const pct=Math.round(100*pr.done/pr.total);
+    prog=`<div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="${esc(v.name)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${pr.done} of ${pr.total} steps</small></div>`;
+    label=!pr.done?'Start '+v.name:pr.done<pr.total?'Continue':'Open '+v.name;
+  }
+  const num=(/\d+/.exec(v.name)||[v.name.charAt(0)])[0],lab=v.name.replace(/\s*\d+\s*$/,'');
+  return`<section class="card ljch"><div class="ljchn pt" aria-hidden="true">${lab?`<small>${esc(lab)}</small>`:''}${esc(num)}</div><div class="ljchb"><h3>${esc(v.name)}: ${esc(v.title)}</h3><div class="jp ljchjp">${esc(v.jp||'')}</div><p class="muted">${esc(v.short||v.blurb||'')} ${n===1?'One chapter.':n+' chapters.'}</p>${prog}</div><div class="ljchgo"><a class="btn primary" href="#learn-${esc(v.id)}">${esc(label)}</a></div></section>`;
+}
+
+/* ---- the page of a Part: what it is, what you can do after it, the chapters and the reading that fits ---- */
+function ljVolPage(v){
+  for(const id of v.chapters)ljLoadCh(id);
+  const metas=v.chapters.map(id=>LJ.idx.find(c=>c.id===id)).filter(Boolean),sts=metas.map(ljChStat);
+  const steps=sts.reduce((a,x)=>a+x.steps,0),words=sts.reduce((a,x)=>a+x.words,0),nCh=metas.length;
+  const fill=t=>String(t).replace(/\{words\}/g,String(Math.floor(words/10)*10)).replace(/\{chapters\}/g,String(nCh)).replace(/\{steps\}/g,String(steps));
+  const pr=ljVolProg(v),failed=v.chapters.some(id=>LJ.err[id]);
+  let prog,cta;
+  if(pr){
+    const pct=Math.round(100*pr.done/pr.total);
+    prog=`<div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="${esc(v.name)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${pr.done} of ${pr.total} steps${pr.done===pr.total?' · complete':''}</small></div>`;
+    cta=!pr.nextCh?'<a class="btn primary" href="#learn-review">Go to Review</a>'
+      :!pr.done?`<a class="btn primary" href="#learn-${esc(pr.chs[0].id)}">Start with Chapter ${esc(pr.chs[0].id)}</a>`
+      :`<a class="btn primary" href="#learn-${esc(pr.nextCh.id)}-${esc(pr.next.id)}">Continue: Chapter ${esc(pr.nextCh.id)}, ${esc(pr.next.title)}</a>`;
+  }else{
+    prog=failed?'<p class="hint">Some chapters could not be loaded, so your progress is not shown. <button type="button" class="linkbtn" data-lj="retry">Try again</button></p>':'<p class="hint">Loading your progress…</p>';
+    cta=`<a class="btn primary" href="#learn-${esc(v.chapters[0])}">Start with Chapter ${esc(v.chapters[0])}</a>`;
+  }
+  const li=a=>(a||[]).map(x=>`<li>${ljInline(fill(x))}</li>`).join('');
+  const path=(v.path||[]).map(p=>`<div><span class="ljtag t-${esc(p[0])}">${esc(p[1])}</span><small>${esc(p[2])}</small></div>`).join('');
+  const facts=[[nCh,nCh===1?'chapter':'chapters'],[steps,'steps'],[Math.floor(words/10)*10+'+','words']].map(f=>`<div class="fact"><b>${typeof f[0]==='number'?fmtN(f[0]):esc(f[0])}</b><span>${f[1]}</span></div>`).join('');
+  return`<div class="ljcrumb"><a href="#learn">Learn Japanese</a> › ${esc(v.name)}</div>
+  <div class="sectionhead"><h2>${esc(v.name)}: ${esc(v.title)}</h2><span class="muted jp">${esc(v.jp||'')}</span></div>
+  <section class="card ljintro"><p>${ljInline(fill(v.blurb||''))}</p>
+    <div class="facts ljfacts">${facts}</div>
+    ${prog}
+    <div class="tools">${cta}</div></section>
+  ${path?`<section class="card ljintro"><h3>What is in it</h3><p class="muted" style="margin:0">Every chapter follows the same path, so you always know where you are.</p><div class="ljhow k">${path}</div>${v.pathNote?`<p class="hint" style="margin:0">${esc(v.pathNote)}</p>`:''}</section>`:''}
+  ${(v.know||[]).length||(v.can||[]).length?`<section class="card ljintro"><h3>After ${esc(v.name)}</h3><div class="ljgoals">${(v.know||[]).length?`<div><h4>You will know</h4><ul class="ljcan">${li(v.know)}</ul></div>`:''}${(v.can||[]).length?`<div><h4>You will be able to</h4><ul class="ljcan">${li(v.can)}</ul></div>`:''}</div></section>`:''}
+  <h3 class="ljsec">The chapters</h3>
+  <div class="ljchs" style="margin-top:8px">${ljChCards(v.chapters)}</div>
+  ${ljReadCard(v)}`;
+}
+
+/* ---- reading that fits a Part: suggested settings for the Reading section, and stories to start with ---- */
+const ljStPlain=e=>e.title.map(tokBase).join('');
+/* which groups of picks are open: the first one, until the reader opens or closes one */
+const ljGrpOpen=(vid,gi)=>{const k=vid+':'+gi;return LJ.rdGrp&&k in LJ.rdGrp?!!LJ.rdGrp[k]:gi===0};
+function ljGrpToggle(vid,gi){LJ.rdGrp=LJ.rdGrp||{};LJ.rdGrp[vid+':'+gi]=!ljGrpOpen(vid,gi);render()}
+function ljReadCard(v){
+  const R=v.reading;if(!R)return'';
+  const lvl=+R.level||5,style=RD2_PRE[R.style]?R.style:'beginner',o=rdo();
+  const applied=S.cfg.rdKind==='stories'&&S.cfg.rdMode==='jlpt'&&S.cfg.rdLevel===lvl&&o.preset===style&&S.cfg.rdFg===RD2_PRE[style].fg;
+  const c=vctx(),done=stRead(),have=STORIES.filter(e=>!e.my&&e.lv===lvl).length;
+  const sets=(R.settings||[]).map(s=>`<div class="ljsrow"><span class="ljsl2">${esc(s[0])}</span><span><b>${esc(s[1])}</b>${s[2]?`<small>${esc(s[2])}</small>`:''}</span></div>`).join('');
+  const groups=(R.groups||[]).map((g,gi)=>{
+    const cards=(g.picks||[]).map(p=>{
+      const i=STORIES.findIndex(e=>!e.my&&e.lv===lvl&&ljStPlain(e)===p.t);if(i<0)return'';
+      const e=STORIES[i],isRead=done.has(stId(e));
+      return`<article class="ljpick${isRead?' read':''}"><div><span class="ljpkj jp">${stTitleHtml(e,c,true)}</span><span class="ljpke">${esc(e.en||'')}</span></div>${e.blurb?`<p class="ljpkb">${esc(e.blurb)}</p>`:''}${p.bg?`<p class="ljpkg"><b>Good to know</b> ${esc(p.bg)}</p>`:''}<div class="ljpkf"><span class="muted">${stSents(e)} sentences · about ${stMins(e)} min${isRead?' · ✓ read':''}</span><button type="button" class="btn sm primary" data-lj="story" data-i="${i}">${isRead?'Read again':'Read it'}</button></div></article>`;
+    }).join('');
+    if(!cards)return'';
+    const n=(cards.match(/<article /g)||[]).length,open=ljGrpOpen(v.id,gi);
+    return`<h4 class="ljpkh"><button type="button" class="ljpkt" data-lj="rdgrp" data-v="${esc(v.id)}" data-g="${gi}" aria-expanded="${open}"><span><b>${esc(g.title||'')}</b> <small>${n} ${n===1?'story':'stories'}</small></span></button></h4>${open?`${g.sub?`<p class="hint" style="margin:0">${esc(g.sub)}</p>`:''}<div class="ljpicks">${cards}</div>`:''}`;
+  }).join('');
+  return`<h3 class="ljsec">Reading practice</h3>
+  <section class="card ljintro ljrd" style="margin-top:8px"><p>${esc(R.intro||'')}</p>
+    <div class="ljsug"><h4>Suggested Reading settings</h4><div class="ljsrows">${sets}</div>
+      <div class="tools"><button type="button" class="btn${applied?'':' primary'}" data-lj="rdset" data-v="${esc(v.id)}"${applied?' disabled':''}>${applied?'✓ These are your Reading settings':'Use these settings'}</button></div>
+      <p class="hint" style="margin:0">${applied?'Reading is set to Stories, N'+lvl+', '+RD2_PRE_TXT[style][0]+' style.':'This sets Reading to Stories, level N'+lvl+', in the '+RD2_PRE_TXT[style][0]+' style. Anything else you set in Reading stays as it is.'} ${esc(R.next||'')}</p></div>
+    ${groups}
+    <div class="tools"><button type="button" class="btn" data-lj="rdall" data-v="${esc(v.id)}">All ${have} N${lvl} stories</button><button type="button" class="btn" data-lj="rdsent" data-v="${esc(v.id)}">N${lvl} sentences, one at a time</button></div>
+  </section>`;
+}
+/* a story or a list from the Reading section, opened from here (the Reading section is on the other side of the site) */
+function ljOpenStory(i){
+  if(!STORIES[i])return;
+  S.cfg.rdKind='stories';persistLater('cfg',()=>S.cfg);
+  S.rs=null;S.rd=null;
+  setRoute('reading');
+  try{history.pushState(null,'','#reading')}catch(e){}
+  openStory(i);
+  if(S.rs)S.rs._y=0;
+}
+function ljRdGo(kind,vid){
+  const v=ljVolById(vid),R=(v&&v.reading)||{};
+  S.cfg.rdKind=kind;S.cfg.rdMode='jlpt';S.cfg.rdLevel=+R.level||5;S.rs=null;S.rd=null;
+  persistLater('cfg',()=>S.cfg);
+  go('reading');
+}
+function ljRdSet(vid){
+  const v=ljVolById(vid),R=v&&v.reading;if(!R)return;
+  S.cfg.rdKind='stories';S.cfg.rdMode='jlpt';S.cfg.rdLevel=+R.level||5;S.rd=null;
+  rdoApply(RD2_PRE[R.style]?R.style:'beginner');
+  render();
 }
 function ljChapterPage(ch){
   const P=ljProg(ch),pct=Math.round(100*P.done/P.total),nxc=ljNextCh(ch.id);
@@ -10186,10 +10372,10 @@ function ljChapterPage(ch){
   }).join('');
   const cta=!P.done?'Start the first step':P.next?'Continue: '+esc(P.next.title):'Review the chapter';
   const ctaHref='#learn-'+ch.id+'-'+(P.next?P.next.id:ch.parts[0].id);
-  return`<div class="ljcrumb"><a href="#learn">Learn Japanese</a> › Chapter ${esc(ch.id)}</div>
+  return`<div class="ljcrumb">${ljCrumbTop(ch.id)} › Chapter ${esc(ch.id)}</div>
   <div class="sectionhead"><h2>${esc(ch.title)}</h2><span class="muted jp">${esc(ch.jp||'')}</span></div>
-  <section class="card ljintro"><p>${esc(ch.blurb||'')}</p>
-    ${(ch.can||[]).length?`<div><h4 style="margin-bottom:6px">In this chapter you will learn to</h4><ul class="ljcan">${ch.can.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <section class="card ljintro"><p>${ljInline(ch.blurb||'')}</p>
+    ${(ch.can||[]).length?`<div><h4 style="margin-bottom:6px">In this chapter you will learn to</h4><ul class="ljcan">${ch.can.map(x=>`<li>${ljInline(x)}</li>`).join('')}</ul></div>`:''}
     <div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps${P.done===P.total?' · chapter complete':''}</small></div>
     <div class="tools"><a class="btn${P.done===P.total&&nxc?'':' primary'}" href="${ctaHref}">${cta}</a>${P.done===P.total&&nxc?`<a class="btn primary" href="#learn-${esc(nxc.id)}">Next: Chapter ${esc(nxc.id)}, ${esc(nxc.title)} →</a>`:''}</div></section>
   ${ljBar()}
@@ -10205,7 +10391,7 @@ function ljCount(p){
 function ljPartPage(ch,part){
   const i=ch.parts.indexOf(part),pv=ch.parts[i-1],nx=ch.parts[i+1];
   const nxc=!nx&&ljProg(ch).done===ljProg(ch).total?ljNextCh(ch.id):null;
-  const head=`<div class="ljcrumb"><a href="#learn">Learn Japanese</a> › <a href="#learn-${esc(ch.id)}">Chapter ${esc(ch.id)}</a> › Step ${i+1} of ${ch.parts.length}</div>
+  const head=`<div class="ljcrumb">${ljCrumbTop(ch.id)} › <a href="#learn-${esc(ch.id)}">Chapter ${esc(ch.id)}</a> › Step ${i+1} of ${ch.parts.length}</div>
   <div class="sectionhead"><h2>${esc(part.title)}</h2><span class="ljtag t-${esc(part.type)}">${esc(LJ_TYPES[part.type]||part.type)}</span></div>`;
   if(LJ.run&&LJ.run.ch===ch.id&&LJ.run.part===part.id)return head+ljBar()+`<section class="card ljrun" id="ljrun">${ljRunInner()}</section>`;
   const r=ljRec(ch.id,part.id),n=ljCount(part);
@@ -10581,6 +10767,11 @@ document.addEventListener('click',e=>{
     case'kcover':LJ.kcover=!LJ.kcover;render();break;
     case'kt':if(LJ.kcover)el.classList.toggle('on');break;
     case'retry':ljRetry();break;
+    case'story':ljOpenStory(+d.i);break;
+    case'rdset':ljRdSet(d.v);break;
+    case'rdall':ljRdGo('stories',d.v);break;
+    case'rdsent':ljRdGo('sentences',d.v);break;
+    case'rdgrp':ljGrpToggle(d.v,+d.g);break;
     case'rvdeck':LJ.rvDeck=d.d;render();break;
     case'rvstart':ljRvStart(String(d.d||'w,k,a').split(','));break;
     case'rvmove':ljRvMove(d.key);break;
