@@ -3,9 +3,8 @@
   "title": "What is this?",
   "jp": "これは なんですか",
   "romaji": "kata",
-  "blurb": "Learn the katakana, the script for foreign words. Then point at things and ask what they are, say where places are, ask the price and buy things politely. At the end you read a story about a shopping afternoon with a price puzzle and a game.",
+  "blurb": "Point at things and ask what they are, say where places are, ask the price and buy things politely, with romaji above the katakana to help you. Read a story about a shopping afternoon with a price puzzle and a game. Then learn to read the katakana, the script for foreign words, and finish with the chapter test.",
   "can": [
-    "Read the katakana, with romaji to help you",
     "Point at things and ask what they are (これ, それ, あれ)",
     "Say “this book” and “that bag over there” (この, その, あの)",
     "Say where a place is and ask “where?” (ここ, そこ, あそこ, どこ)",
@@ -13,9 +12,3219 @@
     "Ask a choice question and ask what kind of thing it is (A ですか、B ですか, {何|なん}の)",
     "Count up to 10,000, ask a price and say it in yen",
     "Count things and ask for them politely (ひとつ, ふたつ, 〜を ください)",
-    "Read a story about a shopping afternoon"
+    "Read a story about a shopping afternoon",
+    "Read the katakana, with romaji to help you at first"
   ],
   "parts": [
+    {
+      "id": "v1",
+      "type": "vocab",
+      "title": "Things around you",
+      "sub": "Books, bags and everyday objects",
+      "min": 7,
+      "intro": "These are the things you will point at and ask about in this chapter. Say each one out loud. Look for kanji you already know: the {本|ほん} in {本|ほん} (book) is the same one as in {日本|にほん}.",
+      "items": [
+        {
+          "g": "Things to study with"
+        },
+        {
+          "jp": "{本|ほん}",
+          "en": "book",
+          "note": "The same kanji as in {日本|にほん} (Japan)."
+        },
+        {
+          "jp": "{辞書|じしょ}",
+          "en": "dictionary"
+        },
+        {
+          "jp": "ノート",
+          "en": "notebook"
+        },
+        {
+          "jp": "ペン",
+          "en": "pen"
+        },
+        {
+          "jp": "{鉛筆|えんぴつ}",
+          "en": "pencil"
+        },
+        {
+          "jp": "{紙|かみ}",
+          "en": "paper"
+        },
+        {
+          "jp": "かばん",
+          "en": "bag",
+          "note": "Usually written in hiragana. A school bag, a briefcase or a shoulder bag."
+        },
+        {
+          "jp": "{雑誌|ざっし}",
+          "en": "magazine"
+        },
+        {
+          "jp": "{新聞|しんぶん}",
+          "en": "newspaper"
+        },
+        {
+          "jp": "{手紙|てがみ}",
+          "en": "letter",
+          "note": "A letter you send to someone."
+        },
+        {
+          "g": "Everyday things"
+        },
+        {
+          "jp": "{傘|かさ}",
+          "en": "umbrella"
+        },
+        {
+          "jp": "{時計|とけい}",
+          "en": "clock, watch",
+          "note": "Both a wall clock and a wristwatch."
+        },
+        {
+          "jp": "{電話|でんわ}",
+          "en": "telephone, phone call"
+        },
+        {
+          "jp": "{写真|しゃしん}",
+          "en": "photograph"
+        },
+        {
+          "jp": "{靴|くつ}",
+          "en": "shoes",
+          "note": "There is no plural: {靴|くつ} can be one pair or many."
+        },
+        {
+          "jp": "{帽子|ぼうし}",
+          "en": "hat, cap"
+        },
+        {
+          "jp": "{机|つくえ}",
+          "en": "desk"
+        },
+        {
+          "jp": "{椅子|いす}",
+          "en": "chair"
+        },
+        {
+          "jp": "テレビ",
+          "en": "television"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "grammar",
+      "title": "これ・それ・あれ",
+      "sub": "Point at things: this, that, that over there",
+      "min": 9,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "Japanese has a small family of words for pointing. Which one you use depends on **where the thing is**: near you, near the other person, or far from both of you. There is also a question word in each family."
+        },
+        {
+          "k": "table",
+          "head": [
+            "Word",
+            "Points to",
+            "Means"
+          ],
+          "rows": [
+            [
+              "これ",
+              "something near me",
+              "this"
+            ],
+            [
+              "それ",
+              "something near you (the listener)",
+              "that"
+            ],
+            [
+              "あれ",
+              "something far from both of us",
+              "that over there"
+            ],
+            [
+              "どれ",
+              "a choice of three or more things",
+              "which one?"
+            ]
+          ]
+        },
+        {
+          "k": "p",
+          "x": "These words work like nouns, so you can use them as the topic: **これは** {本|ほん}です。"
+        },
+        {
+          "k": "ex",
+          "jp": "これは {本|ほん}です。",
+          "en": "This is a book.",
+          "gl": [
+            [
+              "これ",
+              "this"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "{本|ほん}",
+              "book"
+            ],
+            [
+              "です",
+              "is"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "それは {辞書|じしょ}ですか。",
+          "en": "Is that a dictionary?",
+          "note": "You ask about something that is near the person you are talking to."
+        },
+        {
+          "k": "ex",
+          "jp": "あれは {時計|とけい}です。",
+          "en": "That over there is a clock.",
+          "note": "Perhaps the clock on the far wall, away from both of you."
+        },
+        {
+          "k": "h",
+          "x": "Whose side is it on?"
+        },
+        {
+          "k": "p",
+          "x": "こ, そ and あ follow the speaker and the listener. If you ask about something near the other person, you say **それ**. They answer with **これ**, because for them it is near."
+        },
+        {
+          "k": "ex",
+          "jp": "それは {何|なん}ですか。",
+          "en": "What is that? (a thing near the listener)"
+        },
+        {
+          "k": "ex",
+          "jp": "これは ペンです。",
+          "en": "This is a pen. (the listener answers about the thing in their own hand)"
+        },
+        {
+          "k": "tip",
+          "x": "When you stand side by side with someone, use これ for things near you both and あれ for things further away."
+        },
+        {
+          "k": "h",
+          "x": "どれ: which one?"
+        },
+        {
+          "k": "p",
+          "x": "Use **どれ** when you choose one thing out of three or more. The answer is usually これ, それ or あれ."
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんの {傘|かさ}は どれですか。",
+          "en": "Which one is Ken’s umbrella?"
+        },
+        {
+          "k": "ex",
+          "jp": "あれです。",
+          "en": "It is that one over there."
+        },
+        {
+          "k": "warn",
+          "x": "これ, それ and あれ are for **things**. To point at a person, say この{人|ひと} (this person) or あの{人|ひと} (that person). You will meet この and あの in the next step."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "A pen is in your own hand. Which word do you use for it?",
+          "opts": [
+            "これ",
+            "それ",
+            "あれ"
+          ],
+          "a": 0,
+          "why": "Things near the speaker are こ words."
+        },
+        {
+          "t": "mc",
+          "q": "You ask about a bag that is next to your friend. Which word do you use?",
+          "opts": [
+            "それ",
+            "これ",
+            "あれ"
+          ],
+          "a": 0,
+          "why": "Near the listener: そ."
+        },
+        {
+          "t": "mc",
+          "q": "A clock hangs on the far wall, away from both of you. Which word do you use?",
+          "opts": [
+            "あれ",
+            "これ",
+            "それ"
+          ],
+          "a": 0,
+          "why": "Far from both of you: あ."
+        },
+        {
+          "t": "fill",
+          "q": "Type the word for “this”.",
+          "a": [
+            "これ"
+          ],
+          "why": "こ means near me."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "What is this?",
+          "w": [
+            "これ",
+            "は",
+            "{何|なん}",
+            "です",
+            "か"
+          ],
+          "x": [
+            "それ",
+            "の"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "That (near you) is a dictionary.",
+          "w": [
+            "それ",
+            "は",
+            "{辞書|じしょ}",
+            "です"
+          ],
+          "x": [
+            "これ",
+            "か"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "That over there is a clock.",
+          "w": [
+            "あれ",
+            "は",
+            "{時計|とけい}",
+            "です"
+          ],
+          "x": [
+            "どれ",
+            "も"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "That over there is an umbrella.",
+          "a": [
+            "あれは {傘|かさ}です。"
+          ],
+          "why": "あれ is for things far from you both.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which question means “Which one is it?”",
+          "opts": [
+            "どれですか。",
+            "これですか。",
+            "{何|なん}ですか。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Mei is holding a notebook. Ken asks about it. What does Ken say?",
+          "opts": [
+            "それは {何|なん}ですか。",
+            "これは {何|なん}ですか。",
+            "あれは {何|なん}ですか。"
+          ],
+          "a": 0,
+          "why": "The notebook is near Mei, the listener, so Ken says それ."
+        },
+        {
+          "t": "mc",
+          "q": "Ken asks それは {何|なん}ですか。 about the notebook in Mei’s hand. What does Mei answer?",
+          "opts": [
+            "これは ノートです。",
+            "それは ノートです。",
+            "あれは ノートです。"
+          ],
+          "a": 0,
+          "why": "For Mei the notebook is near her, so she says これ."
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "grammar",
+      "title": "この・その・あの",
+      "sub": "Say “this book” and “that bag”",
+      "min": 9,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "これ, それ and あれ stand alone. To say “this book” or “that bag”, use **この**, **その** and **あの** and put a noun straight after them."
+        },
+        {
+          "k": "table",
+          "head": [
+            "Alone",
+            "With a noun",
+            "Means"
+          ],
+          "rows": [
+            [
+              "これ",
+              "この {本|ほん}",
+              "this book"
+            ],
+            [
+              "それ",
+              "その かばん",
+              "that bag (near you)"
+            ],
+            [
+              "あれ",
+              "あの {傘|かさ}",
+              "that umbrella over there"
+            ],
+            [
+              "どれ",
+              "どの {帽子|ぼうし}",
+              "which hat?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "この {本|ほん}は {日本語|にほんご}の {本|ほん}です。",
+          "en": "This book is a Japanese book.",
+          "gl": [
+            [
+              "この",
+              "this"
+            ],
+            [
+              "{本|ほん}",
+              "book"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "{日本語|にほんご}",
+              "Japanese"
+            ],
+            [
+              "の",
+              "of"
+            ],
+            [
+              "です",
+              "is"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "その かばんは ケンさんの かばんです。",
+          "en": "That bag is Ken’s bag.",
+          "note": "そ again means “near you”."
+        },
+        {
+          "k": "ex",
+          "jp": "あの {人|ひと}は だれですか。",
+          "en": "Who is that person over there?",
+          "note": "You met あの{人|ひと} in chapter 1. Now you know where the あの comes from."
+        },
+        {
+          "k": "ex",
+          "jp": "この {人|ひと}は {私|わたし}の {友達|ともだち}です。",
+          "en": "This person is my friend."
+        },
+        {
+          "k": "warn",
+          "x": "この, その and あの must always be followed by a noun. これ {本|ほん} is wrong: say この {本|ほん}."
+        },
+        {
+          "k": "h",
+          "x": "どの: which…?"
+        },
+        {
+          "k": "p",
+          "x": "Put **どの** in front of a noun to ask “which one?”."
+        },
+        {
+          "k": "ex",
+          "jp": "どの かばんですか。",
+          "en": "Which bag is it?"
+        },
+        {
+          "k": "ex",
+          "jp": "あの かばんです。",
+          "en": "It is that bag over there."
+        },
+        {
+          "k": "tip",
+          "x": "Notice the pattern: こ is near me, そ is near you, あ is far from both, and ど is a question. You will use the same four sounds for places in a moment."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Which one is right?",
+          "opts": [
+            "この {本|ほん}",
+            "これ {本|ほん}",
+            "これの {本|ほん}"
+          ],
+          "a": 0,
+          "why": "この must come before a noun. これ stands alone."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "＿ {辞書|じしょ}は {日本語|にほんご}の {辞書|じしょ}です。",
+          "en": "That dictionary (near you) is a Japanese dictionary.",
+          "a": [
+            "その"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "＿ {人|ひと}は だれですか。",
+          "en": "Who is that person over there?",
+          "a": [
+            "あの"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "This person is my friend.",
+          "w": [
+            "この",
+            "{人|ひと}",
+            "は",
+            "{私|わたし}",
+            "の",
+            "{友達|ともだち}",
+            "です"
+          ],
+          "x": [
+            "これ",
+            "あの"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Which bag is it?",
+          "w": [
+            "どの",
+            "かばん",
+            "です",
+            "か"
+          ],
+          "x": [
+            "どれ",
+            "の"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "How do you say “which umbrella?”",
+          "opts": [
+            "どの {傘|かさ}",
+            "どれ {傘|かさ}",
+            "これ {傘|かさ}"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "あの {先生|せんせい}は {田中|たなか}{先生|せんせい}です。",
+          "opts": [
+            "That teacher over there is Tanaka-sensei.",
+            "This teacher is Tanaka-sensei.",
+            "Is that teacher Tanaka-sensei?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "This dictionary is a Japanese dictionary.",
+          "a": [
+            "この {辞書|じしょ}は {日本語|にほんご}の {辞書|じしょ}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which word fits? ＿ {時計|とけい}は {私|わたし}の {時計|とけい}です。 (the clock far away)",
+          "opts": [
+            "あの",
+            "この",
+            "その"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence is wrong?",
+          "opts": [
+            "それ {写真|しゃしん}は メイさんの {写真|しゃしん}です。",
+            "その {写真|しゃしん}は メイさんの {写真|しゃしん}です。",
+            "あの {写真|しゃしん}は メイさんの {写真|しゃしん}です。"
+          ],
+          "a": 0,
+          "why": "それ cannot go in front of a noun. Say その {写真|しゃしん}."
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "type": "vocab",
+      "title": "Places",
+      "sub": "Around school and in town",
+      "min": 7,
+      "intro": "Now the places you will ask about. {学校|がっこう} is the school and {食堂|しょくどう} is the canteen where students eat. Shops come last, because the second half of the chapter is about buying things.",
+      "items": [
+        {
+          "g": "At school"
+        },
+        {
+          "jp": "{学校|がっこう}",
+          "en": "school"
+        },
+        {
+          "jp": "{教室|きょうしつ}",
+          "en": "classroom"
+        },
+        {
+          "jp": "{図書館|としょかん}",
+          "en": "library"
+        },
+        {
+          "jp": "{食堂|しょくどう}",
+          "en": "canteen, dining hall"
+        },
+        {
+          "jp": "{部屋|へや}",
+          "en": "room"
+        },
+        {
+          "jp": "トイレ",
+          "en": "toilet"
+        },
+        {
+          "jp": "お{手洗|てあら}い",
+          "en": "toilet (polite)",
+          "note": "The polite word. Use it with people you do not know well. トイレ is fine with friends."
+        },
+        {
+          "g": "In town"
+        },
+        {
+          "jp": "{駅|えき}",
+          "en": "station",
+          "note": "The train station."
+        },
+        {
+          "jp": "{銀行|ぎんこう}",
+          "en": "bank"
+        },
+        {
+          "jp": "{郵便局|ゆうびんきょく}",
+          "en": "post office"
+        },
+        {
+          "jp": "{病院|びょういん}",
+          "en": "hospital"
+        },
+        {
+          "jp": "{公園|こうえん}",
+          "en": "park"
+        },
+        {
+          "jp": "{会社|かいしゃ}",
+          "en": "company, office",
+          "note": "The same {会社|かいしゃ} as in {会社員|かいしゃいん} (office worker)."
+        },
+        {
+          "jp": "{国|くに}",
+          "en": "country",
+          "note": "Politely, お{国|くに}. You will use it to ask where someone is from."
+        },
+        {
+          "g": "Shops"
+        },
+        {
+          "jp": "{店|みせ}",
+          "en": "shop"
+        },
+        {
+          "jp": "{喫茶店|きっさてん}",
+          "en": "café, coffee shop",
+          "note": "A quiet place for coffee and tea. It is not a bar."
+        },
+        {
+          "jp": "レストラン",
+          "en": "restaurant"
+        },
+        {
+          "jp": "デパート",
+          "en": "department store"
+        },
+        {
+          "jp": "スーパー",
+          "en": "supermarket"
+        },
+        {
+          "jp": "{買|か}い{物|もの}",
+          "en": "shopping",
+          "note": "A thing you do: going out to buy things."
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "type": "grammar",
+      "title": "ここ・そこ・あそこ・どこ",
+      "sub": "Say where things are, and ask “where?”",
+      "min": 9,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "The same four sounds give you words for **places**: **ここ** (here, near me), **そこ** (there, near you), **あそこ** (over there) and **どこ** (where?)."
+        },
+        {
+          "k": "table",
+          "head": [
+            "Word",
+            "Means",
+            "Polite form"
+          ],
+          "rows": [
+            [
+              "ここ",
+              "here",
+              "こちら"
+            ],
+            [
+              "そこ",
+              "there (near you)",
+              "そちら"
+            ],
+            [
+              "あそこ",
+              "over there",
+              "あちら"
+            ],
+            [
+              "どこ",
+              "where?",
+              "どちら"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "ここは {学校|がっこう}です。",
+          "en": "This is the school.",
+          "gl": [
+            [
+              "ここ",
+              "here"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "{学校|がっこう}",
+              "school"
+            ],
+            [
+              "です",
+              "is"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "トイレは あそこです。",
+          "en": "The toilet is over there."
+        },
+        {
+          "k": "h",
+          "x": "Where is…?"
+        },
+        {
+          "k": "p",
+          "x": "To ask where something is, say the place, then **は どこですか**. The answer puts ここ, そこ or あそこ in the same spot."
+        },
+        {
+          "k": "ex",
+          "jp": "{駅|えき}は どこですか。",
+          "en": "Where is the station?"
+        },
+        {
+          "k": "ex",
+          "jp": "{駅|えき}は あそこです。",
+          "en": "The station is over there."
+        },
+        {
+          "k": "h",
+          "x": "こちら, そちら, あちら, どちら"
+        },
+        {
+          "k": "p",
+          "x": "These are the **polite** forms. They can mean a place, a direction (“this way”) or a person."
+        },
+        {
+          "k": "ex",
+          "jp": "トイレは あちらです。",
+          "en": "The toilet is that way.",
+          "note": "あちら is the polite あそこ, and it is what you say when you point someone in a direction."
+        },
+        {
+          "k": "ex",
+          "jp": "こちらは {山田|やまだ}さんです。",
+          "en": "This is Mr Yamada.",
+          "note": "こちら is also how you introduce someone politely."
+        },
+        {
+          "k": "ex",
+          "jp": "お{国|くに}は どちらですか。",
+          "en": "Where are you from? (Which country?)",
+          "note": "A polite way to ask someone’s country. The answer is just the country: アメリカです。"
+        },
+        {
+          "k": "warn",
+          "x": "ここ, そこ and あそこ are for **places**. For things, use これ, それ and あれ."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the word for “here”.",
+          "a": [
+            "ここ"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type “where?” in Japanese.",
+          "a": [
+            "どこ"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "You point at a door far away from you both and say “the toilet is…”. Which word do you use?",
+          "jp": "トイレは ＿＿です。",
+          "opts": [
+            "あそこ",
+            "ここ",
+            "そこ"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Where is the library?",
+          "w": [
+            "{図書館|としょかん}",
+            "は",
+            "どこ",
+            "です",
+            "か"
+          ],
+          "x": [
+            "あそこ",
+            "の"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "The station is over there.",
+          "w": [
+            "{駅|えき}",
+            "は",
+            "あそこ",
+            "です"
+          ],
+          "x": [
+            "どこ",
+            "か"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which word is the polite form of あそこ?",
+          "opts": [
+            "あちら",
+            "こちら",
+            "どちら"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What is the person asking?",
+          "jp": "お{国|くに}は どちらですか。",
+          "opts": [
+            "Which country you are from.",
+            "Where the station is.",
+            "Whose bag it is."
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "The toilet is over there.",
+          "a": [
+            "トイレは あそこです。",
+            "お{手洗|てあら}いは あそこです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "This is Mr Yamada. (polite introduction)",
+          "w": [
+            "こちら",
+            "は",
+            "{山田|やまだ}さん",
+            "です"
+          ],
+          "x": [
+            "ここ",
+            "の"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "トイレは あちらです。",
+          "opts": [
+            "The toilet is that way.",
+            "Where is the toilet?",
+            "This is the toilet."
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "dialogue",
+      "title": "Where is the library?",
+      "sub": "Mei shows Lisa around",
+      "min": 7,
+      "setting": "It is Lisa’s first week at the school. Mei is showing her around.",
+      "lines": [
+        {
+          "who": "メイ",
+          "jp": "リサさん、ここは {教室|きょうしつ}です。",
+          "en": "Lisa, this is the classroom."
+        },
+        {
+          "who": "リサ",
+          "jp": "ここですか。{日本語|にほんご}の {教室|きょうしつ}ですか。",
+          "en": "Here? Is it the Japanese classroom?"
+        },
+        {
+          "who": "メイ",
+          "jp": "はい、そうです。あそこは {食堂|しょくどう}です。",
+          "en": "Yes, it is. Over there is the canteen."
+        },
+        {
+          "who": "リサ",
+          "jp": "{食堂|しょくどう}ですか。トイレは どこですか。",
+          "en": "The canteen. Where is the toilet?"
+        },
+        {
+          "who": "メイ",
+          "jp": "トイレは あちらです。",
+          "en": "The toilet is that way."
+        },
+        {
+          "who": "リサ",
+          "jp": "ありがとうございます。{図書館|としょかん}も あちらですか。",
+          "en": "Thank you. Is the library that way too?"
+        },
+        {
+          "who": "メイ",
+          "jp": "いいえ、{図書館|としょかん}は こちらです。",
+          "en": "No, the library is this way."
+        },
+        {
+          "who": "リサ",
+          "jp": "そうですか。あの {人|ひと}は だれですか。",
+          "en": "I see. Who is that person?"
+        },
+        {
+          "who": "メイ",
+          "jp": "あの {人|ひと}ですか。{山田|やまだ}{先生|せんせい}です。",
+          "en": "That person? It is Yamada-sensei."
+        },
+        {
+          "who": "リサ",
+          "jp": "{山田|やまだ}{先生|せんせい}は {日本語|にほんご}の {先生|せんせい}ですか。",
+          "en": "Is Yamada-sensei a Japanese teacher?"
+        },
+        {
+          "who": "メイ",
+          "jp": "いいえ、{音楽|おんがく}の {先生|せんせい}です。",
+          "en": "No, he is a music teacher."
+        },
+        {
+          "who": "リサ",
+          "jp": "そうですか。ありがとうございます、メイさん。",
+          "en": "I see. Thank you, Mei."
+        },
+        {
+          "who": "メイ",
+          "jp": "どういたしまして。",
+          "en": "You’re welcome."
+        }
+      ],
+      "notes": [
+        {
+          "jp": "どういたしまして",
+          "en": "You’re welcome"
+        },
+        {
+          "jp": "そうですか",
+          "en": "I see. Said when you take in new information."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Where are Mei and Lisa at the start?",
+          "opts": [
+            "In the classroom",
+            "In the canteen",
+            "In the library",
+            "At the station"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which place is あそこ?",
+          "opts": [
+            "The canteen",
+            "The toilet",
+            "The library",
+            "The classroom"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the word Mei uses for “that way” when she points to the toilet.",
+          "a": [
+            "あちら"
+          ],
+          "why": "あちら is the polite way to point in a direction.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Where is the library?",
+          "opts": [
+            "This way (こちら)",
+            "That way (あちら)",
+            "Over there (あそこ)"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does Yamada-sensei teach?",
+          "opts": [
+            "Music",
+            "Japanese",
+            "History",
+            "Economics"
+          ],
+          "a": 0,
+          "why": "{音楽|おんがく}の {先生|せんせい} is a music teacher."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Where is the toilet?",
+          "w": [
+            "トイレ",
+            "は",
+            "どこ",
+            "です",
+            "か"
+          ],
+          "x": [
+            "あそこ",
+            "の"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "type": "grammar",
+      "title": "だれの and “mine”",
+      "sub": "Ask whose something is, and say it is yours",
+      "min": 8,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To ask **whose** something is, put **だれの** in front of the noun. The answer names the owner and adds **の**, just as in chapter 1."
+        },
+        {
+          "k": "ex",
+          "jp": "これは だれの かばんですか。",
+          "en": "Whose bag is this?",
+          "gl": [
+            [
+              "これ",
+              "this"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "だれの",
+              "whose"
+            ],
+            [
+              "かばん",
+              "bag"
+            ],
+            [
+              "ですか",
+              "is it?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "それは {私|わたし}の かばんです。",
+          "en": "That is my bag."
+        },
+        {
+          "k": "h",
+          "x": "Leaving the noun out"
+        },
+        {
+          "k": "p",
+          "x": "When it is clear what you are talking about, you can drop the noun after **の**. {私|わたし}の かばん (“my bag”) shortens to {私|わたし}の, which means **mine**."
+        },
+        {
+          "k": "ex",
+          "jp": "この かばんは だれのですか。",
+          "en": "Whose is this bag?"
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんのです。",
+          "en": "It is Ken’s."
+        },
+        {
+          "k": "ex",
+          "jp": "あの {傘|かさ}は {先生|せんせい}のです。",
+          "en": "That umbrella over there is the teacher’s."
+        },
+        {
+          "k": "ex",
+          "jp": "その {時計|とけい}は {私|わたし}のじゃありません。",
+          "en": "That watch is not mine."
+        },
+        {
+          "k": "warn",
+          "x": "Drop the noun only for **things**. People keep it: {私|わたし}の {友達|ともだち} (“my friend”) never becomes {私|わたし}の."
+        },
+        {
+          "k": "tip",
+          "x": "In polite speech だれの becomes **どなたの**. It means the same, and you will hear it in shops and offices."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "これは ＿ かばんですか。",
+          "en": "Whose bag is this?",
+          "a": [
+            "だれの"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Whose book is that?",
+          "w": [
+            "それ",
+            "は",
+            "だれ",
+            "の",
+            "{本|ほん}",
+            "です",
+            "か"
+          ],
+          "x": [
+            "あれ",
+            "も"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "あの {傘|かさ}は {先生|せんせい}のです。",
+          "opts": [
+            "That umbrella is the teacher’s.",
+            "That umbrella is a teacher.",
+            "Is that the teacher’s umbrella?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It is mine.",
+          "a": [
+            "{私|わたし}のです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It is Ken’s.",
+          "a": [
+            "ケンさんのです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "That watch is not mine.",
+          "w": [
+            "その",
+            "{時計|とけい}",
+            "は",
+            "{私|わたし}",
+            "の",
+            "じゃありません"
+          ],
+          "x": [
+            "です",
+            "か"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence is right?",
+          "opts": [
+            "あの {人|ひと}は {私|わたし}の {友達|ともだち}です。",
+            "あの {人|ひと}は {私|わたし}のです。"
+          ],
+          "a": 0,
+          "why": "People keep the noun. {私|わたし}のです would sound as if the person belonged to you."
+        },
+        {
+          "t": "mc",
+          "q": "What does this question ask?",
+          "jp": "この {辞書|じしょ}は だれのですか。",
+          "opts": [
+            "Whose is this dictionary?",
+            "What kind of dictionary is this?",
+            "Which dictionary is this?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Ken says それは {私|わたし}のです。 What does he mean?",
+          "opts": [
+            "That is mine.",
+            "That is my friend.",
+            "Whose is that?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Whose umbrella is this?",
+          "w": [
+            "この",
+            "{傘|かさ}",
+            "は",
+            "だれ",
+            "の",
+            "です",
+            "か"
+          ],
+          "x": [
+            "あの",
+            "も"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "type": "vocab",
+      "title": "Food and drink",
+      "sub": "Things to order and to buy",
+      "min": 7,
+      "intro": "Drinks and food for the café and the shop. Many of them are katakana words, the script for foreign words. You learn to read it at the end of this chapter, so the romaji above helps for now: コーヒー, ジュース, ケーキ.",
+      "items": [
+        {
+          "g": "Drinks"
+        },
+        {
+          "jp": "{水|みず}",
+          "en": "water"
+        },
+        {
+          "jp": "お{茶|ちゃ}",
+          "en": "tea, green tea",
+          "note": "お{茶|ちゃ} on its own usually means Japanese green tea."
+        },
+        {
+          "jp": "{紅茶|こうちゃ}",
+          "en": "black tea",
+          "note": "Literally “red tea”."
+        },
+        {
+          "jp": "コーヒー",
+          "en": "coffee"
+        },
+        {
+          "jp": "ジュース",
+          "en": "juice"
+        },
+        {
+          "jp": "{牛乳|ぎゅうにゅう}",
+          "en": "milk"
+        },
+        {
+          "jp": "ビール",
+          "en": "beer"
+        },
+        {
+          "jp": "お{酒|さけ}",
+          "en": "alcohol, sake",
+          "note": "Alcohol in general. It also means Japanese rice wine."
+        },
+        {
+          "g": "Food"
+        },
+        {
+          "jp": "パン",
+          "en": "bread"
+        },
+        {
+          "jp": "ご{飯|はん}",
+          "en": "cooked rice, a meal",
+          "note": "Plain cooked rice. It can also mean a whole meal."
+        },
+        {
+          "jp": "{卵|たまご}",
+          "en": "egg"
+        },
+        {
+          "jp": "{肉|にく}",
+          "en": "meat"
+        },
+        {
+          "jp": "{魚|さかな}",
+          "en": "fish"
+        },
+        {
+          "jp": "{野菜|やさい}",
+          "en": "vegetables"
+        },
+        {
+          "jp": "{果物|くだもの}",
+          "en": "fruit"
+        },
+        {
+          "jp": "りんご",
+          "en": "apple"
+        },
+        {
+          "jp": "ケーキ",
+          "en": "cake"
+        },
+        {
+          "jp": "お{菓子|かし}",
+          "en": "sweets, snacks"
+        },
+        {
+          "jp": "{料理|りょうり}",
+          "en": "cooking, a dish",
+          "note": "{日本|にほん}{料理|りょうり} is Japanese food."
+        },
+        {
+          "g": "Dishes you know already"
+        },
+        {
+          "jp": "カレー",
+          "en": "curry"
+        },
+        {
+          "jp": "ラーメン",
+          "en": "ramen, noodle soup"
+        },
+        {
+          "jp": "すし",
+          "en": "sushi"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "type": "grammar",
+      "title": "A ですか、B ですか",
+      "sub": "Ask “this or that?” and “what kind of…?”",
+      "min": 9,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To ask a choice question, say **both options**, each with **ですか**. The answer is the option that is right."
+        },
+        {
+          "k": "ex",
+          "jp": "これは {本|ほん}ですか、{雑誌|ざっし}ですか。",
+          "en": "Is this a book or a magazine?",
+          "gl": [
+            [
+              "これ",
+              "this"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "{本|ほん}ですか",
+              "is it a book?"
+            ],
+            [
+              "{雑誌|ざっし}ですか",
+              "or a magazine?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{雑誌|ざっし}です。",
+          "en": "It is a magazine."
+        },
+        {
+          "k": "ex",
+          "jp": "それは {水|みず}ですか、お{茶|ちゃ}ですか。",
+          "en": "Is that water or tea?"
+        },
+        {
+          "k": "ex",
+          "jp": "あの {人|ひと}は {日本人|にほんじん}ですか、{韓国人|かんこくじん}ですか。",
+          "en": "Is that person Japanese or Korean?"
+        },
+        {
+          "k": "warn",
+          "x": "Do not answer a choice question with はい or いいえ. Say the right option: {雑誌|ざっし}です。"
+        },
+        {
+          "k": "h",
+          "x": "{何|なん}の: what kind of…?"
+        },
+        {
+          "k": "p",
+          "x": "Put **{何|なん}の** in front of a noun to ask what **kind** of thing it is. The answer says the kind and adds の, exactly like の in chapter 1."
+        },
+        {
+          "k": "ex",
+          "jp": "それは {何|なん}の {本|ほん}ですか。",
+          "en": "What kind of book is that?"
+        },
+        {
+          "k": "ex",
+          "jp": "{日本語|にほんご}の {本|ほん}です。",
+          "en": "It is a Japanese book. (a book in Japanese)"
+        },
+        {
+          "k": "ex",
+          "jp": "これは {何|なん}の {雑誌|ざっし}ですか。",
+          "en": "What kind of magazine is this?"
+        },
+        {
+          "k": "ex",
+          "jp": "{音楽|おんがく}の {雑誌|ざっし}です。",
+          "en": "It is a music magazine."
+        },
+        {
+          "k": "ex",
+          "jp": "あの {店|みせ}は {何|なん}の {店|みせ}ですか。",
+          "en": "What kind of shop is that?"
+        },
+        {
+          "k": "ex",
+          "jp": "{果物|くだもの}の {店|みせ}です。",
+          "en": "It is a fruit shop."
+        },
+        {
+          "k": "h",
+          "x": "Three questions before a noun"
+        },
+        {
+          "k": "table",
+          "head": [
+            "Question",
+            "Asks",
+            "Example"
+          ],
+          "rows": [
+            [
+              "{何|なん}の {本|ほん}",
+              "what kind of book?",
+              "{日本語|にほんご}の {本|ほん}"
+            ],
+            [
+              "だれの {本|ほん}",
+              "whose book?",
+              "{私|わたし}の {本|ほん}"
+            ],
+            [
+              "どの {本|ほん}",
+              "which book?",
+              "その {本|ほん}"
+            ]
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "How do you answer this question? (It is a magazine.)",
+          "jp": "これは {本|ほん}ですか、{雑誌|ざっし}ですか。",
+          "opts": [
+            "{雑誌|ざっし}です。",
+            "はい、{雑誌|ざっし}です。",
+            "いいえ、{雑誌|ざっし}です。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "これは コーヒーですか、＿＿ですか。",
+          "en": "Is this coffee or black tea?",
+          "a": [
+            "{紅茶|こうちゃ}"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does {何|なん}の {本|ほん}ですか mean?",
+          "opts": [
+            "What kind of book is it?",
+            "Whose book is it?",
+            "Which book is it?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "それは ＿ {本|ほん}ですか。",
+          "en": "What kind of book is that?",
+          "a": [
+            "{何|なん}の"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "What kind of shop is that?",
+          "w": [
+            "あの",
+            "{店|みせ}",
+            "は",
+            "{何|なん}の",
+            "{店|みせ}",
+            "です",
+            "か"
+          ],
+          "x": [
+            "だれの",
+            "どの"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It is a book in Japanese.",
+          "a": [
+            "{日本語|にほんご}の {本|ほん}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "What does this question ask?",
+          "jp": "あの {人|ひと}は {日本人|にほんじん}ですか、{韓国人|かんこくじん}ですか。",
+          "opts": [
+            "Is that person Japanese or Korean?",
+            "Is that person Japanese?",
+            "Who is that person?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Is Mei a student or a teacher?",
+          "a": [
+            "メイさんは {学生|がくせい}ですか、{先生|せんせい}ですか。",
+            "メイは {学生|がくせい}ですか、{先生|せんせい}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which question word means “whose”?",
+          "opts": [
+            "だれの",
+            "{何|なん}の",
+            "どの"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "You want to know what kind of magazine it is. What do you ask?",
+          "opts": [
+            "これは {何|なん}の {雑誌|ざっし}ですか。",
+            "これは だれの {雑誌|ざっし}ですか。",
+            "これは どの {雑誌|ざっし}ですか。"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "type": "vocab",
+      "title": "Hundreds, thousands and yen",
+      "sub": "Count up to 10,000 and say prices",
+      "min": 9,
+      "intro": "Beyond 100 you only need two more words: {千|せん} (1,000) and {万|まん} (10,000). Build a number by saying the pieces in order: 350 is three hundreds and fifty, {三百五十|さんびゃくごじゅう}. A few sounds change, and they are marked below.",
+      "items": [
+        {
+          "g": "Hundreds"
+        },
+        {
+          "jp": "{百|ひゃく}",
+          "en": "100",
+          "note": "Just {百|ひゃく}, not “one hundred”."
+        },
+        {
+          "jp": "{二百|にひゃく}",
+          "en": "200"
+        },
+        {
+          "jp": "{三百|さんびゃく}",
+          "en": "300",
+          "note": "Special: ひゃく turns into びゃく."
+        },
+        {
+          "jp": "{四百|よんひゃく}",
+          "en": "400"
+        },
+        {
+          "jp": "{五百|ごひゃく}",
+          "en": "500"
+        },
+        {
+          "jp": "{六百|ろっぴゃく}",
+          "en": "600",
+          "note": "Special: ろっぴゃく, with a small っ."
+        },
+        {
+          "jp": "{七百|ななひゃく}",
+          "en": "700"
+        },
+        {
+          "jp": "{八百|はっぴゃく}",
+          "en": "800",
+          "note": "Special: はっぴゃく, with a small っ."
+        },
+        {
+          "jp": "{九百|きゅうひゃく}",
+          "en": "900"
+        },
+        {
+          "g": "Thousands"
+        },
+        {
+          "jp": "{千|せん}",
+          "en": "1,000",
+          "note": "Just {千|せん}, not “one thousand”."
+        },
+        {
+          "jp": "{二千|にせん}",
+          "en": "2,000"
+        },
+        {
+          "jp": "{三千|さんぜん}",
+          "en": "3,000",
+          "note": "Special: せん turns into ぜん."
+        },
+        {
+          "jp": "{四千|よんせん}",
+          "en": "4,000"
+        },
+        {
+          "jp": "{五千|ごせん}",
+          "en": "5,000"
+        },
+        {
+          "jp": "{六千|ろくせん}",
+          "en": "6,000"
+        },
+        {
+          "jp": "{七千|ななせん}",
+          "en": "7,000"
+        },
+        {
+          "jp": "{八千|はっせん}",
+          "en": "8,000",
+          "note": "Special: はっせん, with a small っ."
+        },
+        {
+          "jp": "{九千|きゅうせん}",
+          "en": "9,000"
+        },
+        {
+          "g": "Ten thousand, and money"
+        },
+        {
+          "jp": "{一万|いちまん}",
+          "en": "10,000",
+          "note": "Always say いちまん. {万|まん} on its own is not used."
+        },
+        {
+          "jp": "{千五百|せんごひゃく}",
+          "en": "1,500",
+          "note": "Pieces in order: 1,000 and 500."
+        },
+        {
+          "jp": "{円|えん}",
+          "en": "yen",
+          "note": "The money of Japan. It goes after the number: {百円|ひゃくえん}."
+        },
+        {
+          "jp": "お{金|かね}",
+          "en": "money"
+        },
+        {
+          "jp": "いくら",
+          "en": "how much?"
+        },
+        {
+          "jp": "{全部|ぜんぶ}で",
+          "en": "in total, altogether",
+          "note": "Say it before the price: {全部|ぜんぶ}で {千円|せんえん}です。"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "type": "grammar",
+      "title": "いくらですか",
+      "sub": "Ask how much something costs",
+      "min": 9,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To ask a price, use **いくら** (“how much?”). The answer is a number followed by **{円|えん}** (yen)."
+        },
+        {
+          "k": "ex",
+          "jp": "この りんごは いくらですか。",
+          "en": "How much is this apple?",
+          "gl": [
+            [
+              "この",
+              "this"
+            ],
+            [
+              "りんご",
+              "apple"
+            ],
+            [
+              "は",
+              "as for…"
+            ],
+            [
+              "いくら",
+              "how much"
+            ],
+            [
+              "ですか",
+              "is it?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{百円|ひゃくえん}です。",
+          "en": "It is 100 yen."
+        },
+        {
+          "k": "ex",
+          "jp": "その ケーキは {三百五十円|さんびゃくごじゅうえん}です。",
+          "en": "That cake is 350 yen.",
+          "gl": [
+            [
+              "{三百|さんびゃく}",
+              "300"
+            ],
+            [
+              "{五十|ごじゅう}",
+              "50"
+            ],
+            [
+              "{円|えん}",
+              "yen"
+            ]
+          ],
+          "note": "Say the pieces in order: 300 and 50."
+        },
+        {
+          "k": "h",
+          "x": "Bigger prices"
+        },
+        {
+          "k": "ex",
+          "jp": "この {本|ほん}は {千二百円|せんにひゃくえん}です。",
+          "en": "This book is 1,200 yen.",
+          "note": "{千|せん} (1,000) and {二百|にひゃく} (200). Do not say “one thousand”: just {千|せん}."
+        },
+        {
+          "k": "ex",
+          "jp": "その {時計|とけい}は {一万円|いちまんえん}です。",
+          "en": "That watch is 10,000 yen."
+        },
+        {
+          "k": "ex",
+          "jp": "{傘|かさ}は {八百円|はっぴゃくえん}です。",
+          "en": "The umbrella is 800 yen."
+        },
+        {
+          "k": "h",
+          "x": "In total"
+        },
+        {
+          "k": "p",
+          "x": "To ask for the sum of everything, say **{全部|ぜんぶ}で** (“altogether”) before the question or the price."
+        },
+        {
+          "k": "ex",
+          "jp": "{全部|ぜんぶ}で いくらですか。",
+          "en": "How much is it altogether?"
+        },
+        {
+          "k": "ex",
+          "jp": "{全部|ぜんぶ}で {千五百円|せんごひゃくえん}です。",
+          "en": "It is 1,500 yen altogether."
+        },
+        {
+          "k": "warn",
+          "x": "Remember the special sounds: {三百|さんびゃく} is さんびゃく, {六百|ろっぴゃく} is ろっぴゃく, {八百|はっぴゃく} is はっぴゃく, {三千|さんぜん} is さんぜん and {八千|はっせん} is はっせん."
+        },
+        {
+          "k": "tip",
+          "x": "In shops the price is usually written in digits, like 300{円|えん} or ¥300. Read it as you would the kanji: さんびゃくえん."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type 100 yen in Japanese.",
+          "a": [
+            "{百円|ひゃくえん}"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type 300 yen in Japanese.",
+          "a": [
+            "{三百円|さんびゃくえん}"
+          ],
+          "why": "300 is さんびゃく: ひゃく turns into びゃく after {三|さん}."
+        },
+        {
+          "t": "fill",
+          "q": "Type 600 yen in Japanese.",
+          "a": [
+            "{六百円|ろっぴゃくえん}"
+          ],
+          "why": "600 is ろっぴゃく, with a small っ."
+        },
+        {
+          "t": "fill",
+          "q": "Type 800 yen in Japanese.",
+          "a": [
+            "{八百円|はっぴゃくえん}"
+          ],
+          "why": "800 is はっぴゃく, with a small っ."
+        },
+        {
+          "t": "fill",
+          "q": "Type 3,000 yen in Japanese.",
+          "a": [
+            "{三千円|さんぜんえん}"
+          ],
+          "why": "3,000 is さんぜん: せん turns into ぜん after {三|さん}."
+        },
+        {
+          "t": "fill",
+          "q": "Type 1,200 yen in Japanese.",
+          "a": [
+            "{千二百円|せんにひゃくえん}"
+          ],
+          "why": "{千|せん} and {二百|にひゃく}: せん and にひゃく."
+        },
+        {
+          "t": "mc",
+          "q": "How much is the book?",
+          "jp": "この {本|ほん}は {千五百円|せんごひゃくえん}です。",
+          "opts": [
+            "1,500 yen",
+            "150 yen",
+            "1,050 yen",
+            "15,000 yen"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What is the total?",
+          "jp": "{全部|ぜんぶ}で {四千三百円|よんせんさんびゃくえん}です。",
+          "opts": [
+            "4,300 yen",
+            "3,400 yen",
+            "4,030 yen",
+            "43,000 yen"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "How much is this apple?",
+          "w": [
+            "この",
+            "りんご",
+            "は",
+            "いくら",
+            "です",
+            "か"
+          ],
+          "x": [
+            "だれ",
+            "の"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "It is 500 yen altogether.",
+          "w": [
+            "{全部|ぜんぶ}で",
+            "{五百円|ごひゃくえん}",
+            "です"
+          ],
+          "x": [
+            "いくら",
+            "か"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "How much is it altogether?",
+          "a": [
+            "{全部|ぜんぶ}で いくらですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "type": "grammar",
+      "title": "〜つ and 〜を ください",
+      "sub": "Count things and ask for them politely",
+      "min": 10,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "Up to ten, Japanese counts objects with its own set of numbers that end in **つ**. They work for most things: apples, cakes, bags."
+        },
+        {
+          "k": "table",
+          "head": [
+            "No.",
+            "Say",
+            "No.",
+            "Say"
+          ],
+          "rows": [
+            [
+              "1",
+              "ひとつ",
+              "6",
+              "むっつ"
+            ],
+            [
+              "2",
+              "ふたつ",
+              "7",
+              "ななつ"
+            ],
+            [
+              "3",
+              "みっつ",
+              "8",
+              "やっつ"
+            ],
+            [
+              "4",
+              "よっつ",
+              "9",
+              "ここのつ"
+            ],
+            [
+              "5",
+              "いつつ",
+              "10",
+              "とお"
+            ]
+          ]
+        },
+        {
+          "k": "warn",
+          "x": "Four things is **よっつ**, never よんつ, and eight is **やっつ**. Ten is **とお**, with no つ."
+        },
+        {
+          "k": "tip",
+          "x": "From eleven on, use the plain numbers: {十一|じゅういち} (じゅういち), {十二|じゅうに} (じゅうに)."
+        },
+        {
+          "k": "p",
+          "x": "Ask “how many?” with **いくつ**."
+        },
+        {
+          "k": "ex",
+          "jp": "りんごは いくつですか。",
+          "en": "How many apples?"
+        },
+        {
+          "k": "ex",
+          "jp": "{四つ|よっつ}です。",
+          "en": "Four."
+        },
+        {
+          "k": "h",
+          "x": "〜を ください"
+        },
+        {
+          "k": "p",
+          "x": "To ask for something politely, say what you want, then **を**, then **ください** (“please give me”). The particle を marks the thing you want. It is written を but said “o”. You will meet it with many more words in the next chapter."
+        },
+        {
+          "k": "ex",
+          "jp": "コーヒーを ください。",
+          "en": "Coffee, please.",
+          "gl": [
+            [
+              "コーヒー",
+              "coffee"
+            ],
+            [
+              "を",
+              "(marks the thing)"
+            ],
+            [
+              "ください",
+              "please give me"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "これを ください。",
+          "en": "This one, please."
+        },
+        {
+          "k": "ex",
+          "jp": "りんごを {三つ|みっつ} ください。",
+          "en": "Three apples, please.",
+          "note": "The number goes right in front of ください."
+        },
+        {
+          "k": "ex",
+          "jp": "コーヒーと ケーキを ください。",
+          "en": "Coffee and cake, please.",
+          "note": "と joins two nouns, as in chapter 1."
+        },
+        {
+          "k": "h",
+          "x": "Adding it up with で"
+        },
+        {
+          "k": "p",
+          "x": "A number followed by **で** gives the whole amount for that number: “for four”, “all together”."
+        },
+        {
+          "k": "ex",
+          "jp": "りんごは {四つ|よっつ}で {四百円|よんひゃくえん}です。",
+          "en": "Four apples are 400 yen.",
+          "note": "{四つ|よっつ}で {四百円|よんひゃくえん} means 400 yen for the four."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type “three things” in Japanese.",
+          "a": [
+            "{三つ|みっつ}"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type “eight things” in Japanese.",
+          "a": [
+            "{八つ|やっつ}"
+          ],
+          "why": "Eight is やっつ."
+        },
+        {
+          "t": "fill",
+          "q": "Type “four things” in Japanese.",
+          "a": [
+            "{四つ|よっつ}"
+          ],
+          "why": "Four is よっつ, not よんつ."
+        },
+        {
+          "t": "fill",
+          "q": "Type “ten things” in Japanese.",
+          "a": [
+            "{十|とお}"
+          ],
+          "why": "Ten is とお, with no つ."
+        },
+        {
+          "t": "fill",
+          "q": "Type the question word for “how many?”",
+          "a": [
+            "いくつ"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which word means “two things”?",
+          "opts": [
+            "ふたつ",
+            "みっつ",
+            "いつつ"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Coffee, please.",
+          "w": [
+            "コーヒー",
+            "を",
+            "ください"
+          ],
+          "x": [
+            "は",
+            "です"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Three apples, please.",
+          "w": [
+            "りんご",
+            "を",
+            "{三つ|みっつ}",
+            "ください"
+          ],
+          "x": [
+            "は",
+            "の"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "This one, please.",
+          "a": [
+            "これを ください。"
+          ],
+          "hint": "Type it as it is written: を is “wo”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Two cakes, please.",
+          "a": [
+            "ケーキを {二つ|ふたつ} ください。"
+          ],
+          "hint": "Type it as it is written: を is “wo”."
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "コーヒーと ケーキを ください。",
+          "opts": [
+            "Coffee and cake, please.",
+            "Coffee or cake?",
+            "How much are the coffee and the cake?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "りんごは {四つ|よっつ}で {四百円|よんひゃくえん}です。",
+          "opts": [
+            "Four apples are 400 yen altogether.",
+            "Each apple is 400 yen.",
+            "Four apples, please."
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "g8",
+      "type": "grammar",
+      "title": "ね and よ",
+      "sub": "Sound natural: agreeing, telling, and small shop words",
+      "min": 8,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "Two tiny words at the end of a sentence change how it sounds. You will hear them all the time in real Japanese."
+        },
+        {
+          "k": "h",
+          "x": "ね: “isn’t it? / right?”"
+        },
+        {
+          "k": "p",
+          "x": "**ね** asks the other person to agree, or checks that you understood. Your voice goes up a little."
+        },
+        {
+          "k": "ex",
+          "jp": "これは {日本語|にほんご}の {本|ほん}ですね。",
+          "en": "This is a Japanese book, isn’t it?"
+        },
+        {
+          "k": "ex",
+          "jp": "メイさんは {大学生|だいがくせい}ですね。",
+          "en": "You are a university student, aren’t you?"
+        },
+        {
+          "k": "ex",
+          "jp": "コーヒーを {一つ|ひとつ}ですね。",
+          "en": "One coffee, right? (a shop assistant checking your order)"
+        },
+        {
+          "k": "h",
+          "x": "よ: “you know”"
+        },
+        {
+          "k": "p",
+          "x": "**よ** gives the other person information they may not have. It adds a little push, like “I’m telling you”."
+        },
+        {
+          "k": "ex",
+          "jp": "それは {私|わたし}の {傘|かさ}ですよ。",
+          "en": "That is my umbrella, you know."
+        },
+        {
+          "k": "ex",
+          "jp": "トイレは あそこですよ。",
+          "en": "The toilet is over there, you know."
+        },
+        {
+          "k": "warn",
+          "x": "よ can sound too strong with a teacher or someone older. ね is the safe one."
+        },
+        {
+          "k": "h",
+          "x": "Small words that make you sound human"
+        },
+        {
+          "k": "table",
+          "head": [
+            "Word",
+            "Use"
+          ],
+          "rows": [
+            [
+              "あのう",
+              "a soft “um…” to get someone’s attention"
+            ],
+            [
+              "えーと",
+              "“let me see…” while you think"
+            ],
+            [
+              "じゃあ",
+              "“well then…”"
+            ],
+            [
+              "どうぞ",
+              "“please, go ahead” or “here you are”"
+            ],
+            [
+              "お{願|ねが}いします",
+              "“please” when you ask for something"
+            ],
+            [
+              "いらっしゃいませ",
+              "“welcome”: shop staff say it when you come in"
+            ],
+            [
+              "ありがとうございました",
+              "“thank you”: shop staff say it when you leave"
+            ]
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "You want to check that something is right: “This is a Japanese book, isn’t it?”",
+          "opts": [
+            "これは {日本語|にほんご}の {本|ほん}ですね。",
+            "これは {日本語|にほんご}の {本|ほん}ですよ。",
+            "これは {日本語|にほんご}の {本|ほん}ですか。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "You tell a friend something they do not know: the library is over there.",
+          "opts": [
+            "{図書館|としょかん}は あそこですよ。",
+            "{図書館|としょかん}は あそこですね。",
+            "{図書館|としょかん}は あそこですか。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the ending.",
+          "jp": "メイさんは {大学生|だいがくせい}＿＿＿。",
+          "en": "You are a university student, aren’t you?",
+          "a": [
+            "ですね"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the ending.",
+          "jp": "これは {私|わたし}の かばん＿＿＿。",
+          "en": "This is my bag, you know.",
+          "a": [
+            "ですよ"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "One coffee, right?",
+          "w": [
+            "コーヒー",
+            "を",
+            "{一つ|ひとつ}",
+            "です",
+            "ね"
+          ],
+          "x": [
+            "ください",
+            "よ"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does the shop staff say when you come in?",
+          "opts": [
+            "いらっしゃいませ。",
+            "ありがとうございました。",
+            "じゃあ。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which word do you use to get someone’s attention politely?",
+          "opts": [
+            "あのう",
+            "えーと",
+            "どうぞ"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Well then, this one please.",
+          "a": [
+            "じゃあ、これを ください。"
+          ],
+          "hint": "Type it as it is written: を is “wo”."
+        },
+        {
+          "t": "mc",
+          "q": "Someone hands you a cup of tea and says どうぞ. What does it mean?",
+          "opts": [
+            "Here you are.",
+            "Thank you.",
+            "How much is it?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the word that shop staff say when you come in.",
+          "a": [
+            "いらっしゃいませ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "type": "dialogue",
+      "title": "At the café",
+      "sub": "Ken and Mei order and pay",
+      "min": 8,
+      "setting": "Ken and Mei stop at a small café near the station for a drink and something sweet.",
+      "lines": [
+        {
+          "who": "さとう",
+          "jp": "いらっしゃいませ。",
+          "en": "Welcome."
+        },
+        {
+          "who": "ケン",
+          "jp": "すみません、コーヒーを ください。",
+          "en": "Excuse me, a coffee please."
+        },
+        {
+          "who": "さとう",
+          "jp": "はい、コーヒーを {一つ|ひとつ}ですね。",
+          "en": "Yes, one coffee, right?"
+        },
+        {
+          "who": "ケン",
+          "jp": "はい、お{願|ねが}いします。あのう、その ケーキは {何|なん}の ケーキですか。",
+          "en": "Yes, please. Um, what kind of cake is that one?"
+        },
+        {
+          "who": "さとう",
+          "jp": "これは りんごの ケーキですよ。",
+          "en": "This is an apple cake, you know."
+        },
+        {
+          "who": "ケン",
+          "jp": "そうですか。じゃあ、それを {一つ|ひとつ} ください。",
+          "en": "I see. Then one of those, please."
+        },
+        {
+          "who": "メイ",
+          "jp": "わたしは {紅茶|こうちゃ}と その ケーキを ください。",
+          "en": "I would like black tea and that cake, please."
+        },
+        {
+          "who": "さとう",
+          "jp": "{紅茶|こうちゃ}と ケーキですね。ありがとうございます。",
+          "en": "Black tea and cake, right? Thank you."
+        },
+        {
+          "who": "ケン",
+          "jp": "{全部|ぜんぶ}で いくらですか。",
+          "en": "How much is it altogether?"
+        },
+        {
+          "who": "さとう",
+          "jp": "コーヒーは {四百円|よんひゃくえん}、{紅茶|こうちゃ}は {三百五十円|さんびゃくごじゅうえん}、ケーキは {二つ|ふたつ}で {六百円|ろっぴゃくえん}です。{全部|ぜんぶ}で {千三百五十円|せんさんびゃくごじゅうえん}ですよ。",
+          "en": "The coffee is 400 yen, the tea is 350 yen and the cakes are 600 yen for two. It is 1,350 yen altogether."
+        },
+        {
+          "who": "ケン",
+          "jp": "{千三百五十円|せんさんびゃくごじゅうえん}ですね。はい、どうぞ。",
+          "en": "1,350 yen, right? Here you are."
+        },
+        {
+          "who": "さとう",
+          "jp": "ありがとうございました。",
+          "en": "Thank you very much."
+        },
+        {
+          "who": "メイ",
+          "jp": "ケンさん、ありがとうございます。",
+          "en": "Thank you, Ken."
+        },
+        {
+          "who": "ケン",
+          "jp": "どういたしまして。",
+          "en": "You’re welcome."
+        }
+      ],
+      "notes": [
+        {
+          "jp": "いらっしゃいませ",
+          "en": "Welcome. Shop staff say it when you come in."
+        },
+        {
+          "jp": "ありがとうございました",
+          "en": "Thank you. Shop staff say it when you have paid and are leaving."
+        },
+        {
+          "jp": "はい、どうぞ",
+          "en": "Here you are. Said when you hand something over."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "What does Ken order first?",
+          "opts": [
+            "Coffee",
+            "Tea",
+            "Cake",
+            "Juice"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What kind of cake is it?",
+          "opts": [
+            "An apple cake",
+            "A cheesecake",
+            "A milk cake",
+            "A fish cake"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Why does the shop assistant say これ, while Ken says それ?",
+          "opts": [
+            "The cake is near her, so for Ken it is “near you”.",
+            "The cake is far from both of them.",
+            "She is talking about a different cake."
+          ],
+          "a": 0,
+          "why": "こ is near the speaker, そ is near the listener. The cake is near her, so she says これ and Ken says それ."
+        },
+        {
+          "t": "mc",
+          "q": "What does Mei have?",
+          "opts": [
+            "Black tea and cake",
+            "Coffee and cake",
+            "Black tea only",
+            "Coffee and tea"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the price of the black tea in Japanese.",
+          "a": [
+            "{三百五十円|さんびゃくごじゅうえん}"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the total in Japanese.",
+          "a": [
+            "{千三百五十円|せんさんびゃくごじゅうえん}"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "How much is it altogether?",
+          "w": [
+            "{全部|ぜんぶ}で",
+            "いくら",
+            "です",
+            "か"
+          ],
+          "x": [
+            "だれ",
+            "の"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "reading",
+      "title": "Shopping for the party",
+      "sub": "A price puzzle and a “whose is it?” game",
+      "min": 10,
+      "setting": "Mei tells us about the afternoon before the class party. Tap a sentence to see what it means. There is a price puzzle and a game with clues: try to solve them before you read the answers!",
+      "extra": [
+        {
+          "jp": "メモ",
+          "en": "note, list"
+        },
+        {
+          "jp": "{店|みせ}の {人|ひと}",
+          "en": "shop assistant, person in the shop"
+        },
+        {
+          "jp": "メイ「…」",
+          "en": "Mei: “…”. A name followed by 「 」 shows who is speaking."
+        },
+        {
+          "jp": "みんな",
+          "en": "everyone, all"
+        },
+        {
+          "jp": "ゲーム",
+          "en": "game"
+        },
+        {
+          "jp": "カード",
+          "en": "card"
+        },
+        {
+          "jp": "{答|こた}え",
+          "en": "answer"
+        },
+        {
+          "jp": "だれのでしょう",
+          "en": "I wonder whose it is?"
+        },
+        {
+          "jp": "いい",
+          "en": "good, nice (before a noun)"
+        }
+      ],
+      "paras": [
+        {
+          "h": "Today",
+          "s": [
+            {
+              "jp": "{今日|きょう}は {日本語|にほんご}の クラスの パーティーです。",
+              "en": "Today is the Japanese class party."
+            },
+            {
+              "jp": "パーティーは {午後|ごご} {六時|ろくじ}です。",
+              "en": "The party is at 6 p.m."
+            },
+            {
+              "jp": "{今|いま}は {午後|ごご} {二時|にじ}です。",
+              "en": "It is 2 p.m. now."
+            },
+            {
+              "jp": "わたしと ケンさんと リサさんの {買|か}い{物|もの}です。",
+              "en": "It is shopping time for Ken, Lisa and me."
+            },
+            {
+              "jp": "ここは {駅|えき}です。{店|みせ}は あそこです。",
+              "en": "This is the station. The shops are over there."
+            }
+          ]
+        },
+        {
+          "h": "The list",
+          "s": [
+            {
+              "jp": "これは わたしの メモです。",
+              "en": "This is my list."
+            },
+            {
+              "jp": "「りんご、パン、ジュース、ケーキ」。",
+              "en": "“Apples, bread, juice, cake.”"
+            },
+            {
+              "jp": "わたしの {買|か}い{物|もの}は りんごと パンです。",
+              "en": "My shopping is apples and bread."
+            },
+            {
+              "jp": "ケンさんの {買|か}い{物|もの}は ジュースです。",
+              "en": "Ken’s shopping is juice."
+            },
+            {
+              "jp": "リサさんの {買|か}い{物|もの}は ケーキです。",
+              "en": "Lisa’s shopping is the cake."
+            }
+          ]
+        },
+        {
+          "h": "The fruit shop",
+          "s": [
+            {
+              "jp": "{果物|くだもの}の {店|みせ}は あそこです。",
+              "en": "The fruit shop is over there."
+            },
+            {
+              "jp": "{店|みせ}の {人|ひと}「いらっしゃいませ。」",
+              "en": "Shop assistant: “Welcome.”"
+            },
+            {
+              "jp": "メイ「すみません、この りんごは いくらですか。」",
+              "en": "Mei: “Excuse me, how much is this apple?”"
+            },
+            {
+              "jp": "{店|みせ}の {人|ひと}「{一つ|ひとつ} {百円|ひゃくえん}ですよ。」",
+              "en": "Shop assistant: “It is 100 yen each.”"
+            },
+            {
+              "jp": "メイ「じゃあ、りんごを {四つ|よっつ} ください。」",
+              "en": "Mei: “Then four apples, please.”"
+            },
+            {
+              "jp": "{店|みせ}の {人|ひと}「はい。{四つ|よっつ}で {四百円|よんひゃくえん}です。」",
+              "en": "Shop assistant: “Yes. Four for 400 yen.”"
+            },
+            {
+              "jp": "メイ「ありがとうございます。」",
+              "en": "Mei: “Thank you.”"
+            }
+          ]
+        },
+        {
+          "h": "The bread shop",
+          "s": [
+            {
+              "jp": "パンの {店|みせ}は こちらです。",
+              "en": "The bread shop is this way."
+            },
+            {
+              "jp": "パンは {一つ|ひとつ} {百五十円|ひゃくごじゅうえん}です。",
+              "en": "The bread is 150 yen each."
+            },
+            {
+              "jp": "メイ「すみません、パンを {三つ|みっつ} ください。」",
+              "en": "Mei: “Excuse me, three loaves of bread, please.”"
+            },
+            {
+              "jp": "{店|みせ}の {人|ひと}「{三つ|みっつ}で {四百五十円|よんひゃくごじゅうえん}です。」",
+              "en": "Shop assistant: “Three for 450 yen.”"
+            },
+            {
+              "jp": "メイ「はい、どうぞ。」",
+              "en": "Mei: “Here you are.”"
+            },
+            {
+              "jp": "{店|みせ}の {人|ひと}「ありがとうございました。」",
+              "en": "Shop assistant: “Thank you very much.”"
+            }
+          ]
+        },
+        {
+          "h": "Ken’s juice",
+          "s": [
+            {
+              "jp": "ケンさんの ジュースは あちらです。",
+              "en": "Ken’s juice is that way."
+            },
+            {
+              "jp": "ケン「すみません、ジュースは どこですか。」",
+              "en": "Ken: “Excuse me, where is the juice?”"
+            },
+            {
+              "jp": "{店|みせ}の {人|ひと}「ジュースは あちらですよ。」",
+              "en": "Shop assistant: “The juice is that way.”"
+            },
+            {
+              "jp": "ジュースは {一つ|ひとつ} {二百円|にひゃくえん}です。",
+              "en": "The juice is 200 yen each."
+            },
+            {
+              "jp": "ケン「ジュースを {二つ|ふたつ} ください。」",
+              "en": "Ken: “Two juices, please.”"
+            },
+            {
+              "jp": "{店|みせ}の {人|ひと}「{二つ|ふたつ}で {四百円|よんひゃくえん}です。」",
+              "en": "Shop assistant: “Two for 400 yen.”"
+            }
+          ]
+        },
+        {
+          "h": "Lisa’s cake",
+          "s": [
+            {
+              "jp": "ケーキの {店|みせ}は あそこです。",
+              "en": "The cake shop is over there."
+            },
+            {
+              "jp": "リサ「この ケーキは {一つ|ひとつ} {三百円|さんびゃくえん}ですね。」",
+              "en": "Lisa: “This cake is 300 yen each, isn’t it?”"
+            },
+            {
+              "jp": "{店|みせ}の {人|ひと}「はい、そうです。」",
+              "en": "Shop assistant: “Yes, that’s right.”"
+            },
+            {
+              "jp": "リサ「じゃあ、ケーキを {二つ|ふたつ} ください。」",
+              "en": "Lisa: “Then two cakes, please.”"
+            },
+            {
+              "jp": "{店|みせ}の {人|ひと}「{二つ|ふたつ}で {六百円|ろっぴゃくえん}です。」",
+              "en": "Shop assistant: “Two for 600 yen.”"
+            },
+            {
+              "jp": "リサ「ありがとうございます。」",
+              "en": "Lisa: “Thank you.”"
+            }
+          ]
+        },
+        {
+          "h": "The shopping card",
+          "s": [
+            {
+              "jp": "カード1。",
+              "en": "Card 1."
+            },
+            {
+              "jp": "「りんごは {四百円|よんひゃくえん}です。パンは {四百五十円|よんひゃくごじゅうえん}です。ジュースは {四百円|よんひゃくえん}です。ケーキは {六百円|ろっぴゃくえん}です。{全部|ぜんぶ}で いくらでしょう。」",
+              "en": "“The apples are 400 yen. The bread is 450 yen. The juice is 400 yen. The cake is 600 yen. How much is it altogether?”"
+            }
+          ]
+        },
+        {
+          "h": "At six o’clock",
+          "s": [
+            {
+              "jp": "{午後|ごご} {六時|ろくじ}です。パーティーです。",
+              "en": "It is 6 p.m. It is the party."
+            },
+            {
+              "jp": "{田中|たなか}{先生|せんせい}も {山田|やまだ}{先生|せんせい}も ここです。",
+              "en": "Tanaka-sensei and Yamada-sensei are here too."
+            },
+            {
+              "jp": "りんごと パンと ジュースと ケーキは ここです。",
+              "en": "The apples, the bread, the juice and the cakes are here."
+            },
+            {
+              "jp": "パーティーの ゲームは 「だれのでしょう」です。",
+              "en": "The party game is “Whose is it?”"
+            },
+            {
+              "jp": "{田中|たなか}{先生|せんせい}「これは {帽子|ぼうし}です。これは {傘|かさ}です。これは {電話|でんわ}です。」",
+              "en": "Tanaka-sensei: “This is a hat. This is an umbrella. This is a phone.”"
+            },
+            {
+              "jp": "{田中|たなか}{先生|せんせい}「メイさんと ケンさんと リサさんのです。だれのでしょう。」",
+              "en": "Tanaka-sensei: “They belong to Mei, Ken and Lisa. Whose is whose?”"
+            }
+          ]
+        },
+        {
+          "h": "The clues",
+          "s": [
+            {
+              "jp": "カード2。",
+              "en": "Card 2."
+            },
+            {
+              "jp": "「{傘|かさ}は リサさんのじゃありません。メイさんのじゃありません。」",
+              "en": "“The umbrella is not Lisa’s. It is not Mei’s.”"
+            },
+            {
+              "jp": "カード3。",
+              "en": "Card 3."
+            },
+            {
+              "jp": "「{電話|でんわ}は メイさんのじゃありません。」",
+              "en": "“The phone is not Mei’s.”"
+            },
+            {
+              "jp": "カード4。",
+              "en": "Card 4."
+            },
+            {
+              "jp": "「{帽子|ぼうし}は ケンさんのじゃありません。」",
+              "en": "“The hat is not Ken’s.”"
+            },
+            {
+              "jp": "{傘|かさ}は だれのでしょう。{帽子|ぼうし}は だれのでしょう。{電話|でんわ}は だれのでしょう。",
+              "en": "Whose is the umbrella? Whose is the hat? Whose is the phone?"
+            }
+          ]
+        },
+        {
+          "h": "The answers",
+          "s": [
+            {
+              "jp": "{答|こた}えは…",
+              "en": "The answers are…"
+            },
+            {
+              "jp": "カード1は {全部|ぜんぶ}で {千八百五十円|せんはっぴゃくごじゅうえん}です。",
+              "en": "Card 1 is 1,850 yen altogether."
+            },
+            {
+              "jp": "{傘|かさ}は ケンさんのです。",
+              "en": "The umbrella is Ken’s."
+            },
+            {
+              "jp": "{帽子|ぼうし}は わたしのです。",
+              "en": "The hat is mine."
+            },
+            {
+              "jp": "{電話|でんわ}は リサさんのです。",
+              "en": "The phone is Lisa’s."
+            },
+            {
+              "jp": "いい パーティーです。",
+              "en": "It is a good party."
+            },
+            {
+              "jp": "みなさん、ありがとうございます。",
+              "en": "Thank you, everyone."
+            },
+            {
+              "jp": "{田中|たなか}{先生|せんせい}「どういたしまして。」",
+              "en": "Tanaka-sensei: “You’re welcome.”"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "What time is the party?",
+          "opts": [
+            "6 p.m.",
+            "2 p.m.",
+            "6:30 p.m.",
+            "9 p.m."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Whose shopping is the juice?",
+          "opts": [
+            "Ken’s",
+            "Mei’s",
+            "Lisa’s",
+            "Tanaka-sensei’s"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "How much is one apple?",
+          "opts": [
+            "100 yen",
+            "150 yen",
+            "400 yen",
+            "10 yen"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "How much do the three loaves of bread cost altogether?",
+          "opts": [
+            "450 yen",
+            "150 yen",
+            "350 yen",
+            "1,450 yen"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "How many cakes does Lisa buy? Type the word in Japanese.",
+          "a": [
+            "{二つ|ふたつ}"
+          ],
+          "why": "Lisa asks for ケーキを {二つ|ふたつ}.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Where is the juice?",
+          "opts": [
+            "That way (あちら)",
+            "Over there (あそこ)",
+            "This way (こちら)",
+            "Here (ここ)"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Card 1: add up the four prices and type the total in Japanese.",
+          "a": [
+            "{千八百五十円|せんはっぴゃくごじゅうえん}"
+          ],
+          "why": "400 + 450 + 400 + 600 = 1,850: {千|せん} + {八百|はっぴゃく} + {五十|ごじゅう}.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Whose umbrella is it?",
+          "opts": [
+            "Ken’s",
+            "Mei’s",
+            "Lisa’s"
+          ],
+          "a": 0,
+          "why": "Card 2 says it is not Lisa’s and not Mei’s, so it must be Ken’s."
+        },
+        {
+          "t": "mc",
+          "q": "Whose hat is it?",
+          "opts": [
+            "Mei’s",
+            "Ken’s",
+            "Lisa’s"
+          ],
+          "a": 0,
+          "why": "Card 4 says it is not Ken’s. The phone is Lisa’s, so the hat is Mei’s."
+        },
+        {
+          "t": "fill",
+          "q": "Who owns the phone? Type the name in Japanese.",
+          "a": [
+            "リサ"
+          ],
+          "why": "Card 3 says it is not Mei’s. The umbrella is Ken’s, so the phone is Lisa’s.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "type": "practice",
+      "title": "Mixed practice",
+      "sub": "Everything from this chapter, mixed up",
+      "min": 8,
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "You point at a clock on the far wall. Which word do you use?",
+          "opts": [
+            "あれ",
+            "これ",
+            "それ"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "＿ {本|ほん}は {私|わたし}の {本|ほん}です。",
+          "en": "This book is my book.",
+          "a": [
+            "この"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{図書館|としょかん}は ＿＿ですか。",
+          "en": "Where is the library?",
+          "a": [
+            "どこ"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "The toilet is over there.",
+          "w": [
+            "トイレ",
+            "は",
+            "あそこ",
+            "です"
+          ],
+          "x": [
+            "どこ",
+            "か"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Whose umbrella is that over there?",
+          "a": [
+            "あの {傘|かさ}は だれのですか。",
+            "あれは だれの {傘|かさ}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which one is right?",
+          "opts": [
+            "その かばん",
+            "それ かばん",
+            "それの かばん"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "How do you answer? (It is a book.)",
+          "jp": "これは {本|ほん}ですか、{雑誌|ざっし}ですか。",
+          "opts": [
+            "{本|ほん}です。",
+            "はい、{本|ほん}です。",
+            "いいえ、{本|ほん}です。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type 500 yen in Japanese.",
+          "a": [
+            "{五百円|ごひゃくえん}"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type 8,000 yen in Japanese.",
+          "a": [
+            "{八千円|はっせんえん}"
+          ],
+          "why": "8,000 is はっせん, with a small っ."
+        },
+        {
+          "t": "fill",
+          "q": "Type “five things” in Japanese.",
+          "a": [
+            "{五つ|いつつ}"
+          ],
+          "why": "Five things is いつつ."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Two apples, please.",
+          "a": [
+            "りんごを {二つ|ふたつ} ください。"
+          ],
+          "hint": "Type it as it is written: を is “wo”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "How much is this cake?",
+          "a": [
+            "この ケーキは いくらですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which ending asks the other person to agree?",
+          "opts": [
+            "これは {日本語|にほんご}の {本|ほん}ですね。",
+            "これは {日本語|にほんご}の {本|ほん}ですよ。",
+            "これは {日本語|にほんご}の {本|ほん}です。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does this question ask?",
+          "jp": "あの {店|みせ}は {何|なん}の {店|みせ}ですか。",
+          "opts": [
+            "What kind of shop is that?",
+            "Whose shop is that?",
+            "Where is that shop?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "It is Ken’s.",
+          "w": [
+            "ケンさん",
+            "の",
+            "です"
+          ],
+          "x": [
+            "は",
+            "か"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which word is the polite form of どこ?",
+          "opts": [
+            "どちら",
+            "あちら",
+            "こちら"
+          ],
+          "a": 0
+        }
+      ]
+    },
     {
       "id": "k1",
       "type": "kana",
@@ -34,7 +3243,7 @@
         },
         {
           "k": "tip",
-          "x": "In this chapter the katakana have romaji above them, as the hiragana had in chapter 1, and the hiragana have none. Reading options lets you switch the romaji off."
+          "x": "Until now the katakana had romaji above them in this chapter, as the hiragana had in chapter 1, and the hiragana had none. The exercises of the katakana steps and the chapter test show no romaji. Reading options lets you switch it off in the lessons too."
         },
         {
           "k": "h",
@@ -2020,6 +5229,7 @@
       "sub": "Voiced sounds, a small ッ and the long mark ー",
       "min": 14,
       "ro": "lesson",
+      "write": "ッー",
       "blocks": [
         {
           "k": "p",
@@ -4131,3215 +7341,6 @@
       ]
     },
     {
-      "id": "v1",
-      "type": "vocab",
-      "title": "Things around you",
-      "sub": "Books, bags and everyday objects",
-      "min": 7,
-      "intro": "These are the things you will point at and ask about in this chapter. Say each one out loud. Look for kanji you already know: the {本|ほん} in {本|ほん} (book) is the same one as in {日本|にほん}.",
-      "items": [
-        {
-          "g": "Things to study with"
-        },
-        {
-          "jp": "{本|ほん}",
-          "en": "book",
-          "note": "The same kanji as in {日本|にほん} (Japan)."
-        },
-        {
-          "jp": "{辞書|じしょ}",
-          "en": "dictionary"
-        },
-        {
-          "jp": "ノート",
-          "en": "notebook"
-        },
-        {
-          "jp": "ペン",
-          "en": "pen"
-        },
-        {
-          "jp": "{鉛筆|えんぴつ}",
-          "en": "pencil"
-        },
-        {
-          "jp": "{紙|かみ}",
-          "en": "paper"
-        },
-        {
-          "jp": "かばん",
-          "en": "bag",
-          "note": "Usually written in hiragana. A school bag, a briefcase or a shoulder bag."
-        },
-        {
-          "jp": "{雑誌|ざっし}",
-          "en": "magazine"
-        },
-        {
-          "jp": "{新聞|しんぶん}",
-          "en": "newspaper"
-        },
-        {
-          "jp": "{手紙|てがみ}",
-          "en": "letter",
-          "note": "A letter you send to someone."
-        },
-        {
-          "g": "Everyday things"
-        },
-        {
-          "jp": "{傘|かさ}",
-          "en": "umbrella"
-        },
-        {
-          "jp": "{時計|とけい}",
-          "en": "clock, watch",
-          "note": "Both a wall clock and a wristwatch."
-        },
-        {
-          "jp": "{電話|でんわ}",
-          "en": "telephone, phone call"
-        },
-        {
-          "jp": "{写真|しゃしん}",
-          "en": "photograph"
-        },
-        {
-          "jp": "{靴|くつ}",
-          "en": "shoes",
-          "note": "There is no plural: {靴|くつ} can be one pair or many."
-        },
-        {
-          "jp": "{帽子|ぼうし}",
-          "en": "hat, cap"
-        },
-        {
-          "jp": "{机|つくえ}",
-          "en": "desk"
-        },
-        {
-          "jp": "{椅子|いす}",
-          "en": "chair"
-        },
-        {
-          "jp": "テレビ",
-          "en": "television"
-        }
-      ]
-    },
-    {
-      "id": "g1",
-      "type": "grammar",
-      "title": "これ・それ・あれ",
-      "sub": "Point at things: this, that, that over there",
-      "min": 9,
-      "blocks": [
-        {
-          "k": "p",
-          "x": "Japanese has a small family of words for pointing. Which one you use depends on **where the thing is**: near you, near the other person, or far from both of you. There is also a question word in each family."
-        },
-        {
-          "k": "table",
-          "head": [
-            "Word",
-            "Points to",
-            "Means"
-          ],
-          "rows": [
-            [
-              "これ",
-              "something near me",
-              "this"
-            ],
-            [
-              "それ",
-              "something near you (the listener)",
-              "that"
-            ],
-            [
-              "あれ",
-              "something far from both of us",
-              "that over there"
-            ],
-            [
-              "どれ",
-              "a choice of three or more things",
-              "which one?"
-            ]
-          ]
-        },
-        {
-          "k": "p",
-          "x": "These words work like nouns, so you can use them as the topic: **これは** {本|ほん}です。"
-        },
-        {
-          "k": "ex",
-          "jp": "これは {本|ほん}です。",
-          "en": "This is a book.",
-          "gl": [
-            [
-              "これ",
-              "this"
-            ],
-            [
-              "は",
-              "as for…"
-            ],
-            [
-              "{本|ほん}",
-              "book"
-            ],
-            [
-              "です",
-              "is"
-            ]
-          ]
-        },
-        {
-          "k": "ex",
-          "jp": "それは {辞書|じしょ}ですか。",
-          "en": "Is that a dictionary?",
-          "note": "You ask about something that is near the person you are talking to."
-        },
-        {
-          "k": "ex",
-          "jp": "あれは {時計|とけい}です。",
-          "en": "That over there is a clock.",
-          "note": "Perhaps the clock on the far wall, away from both of you."
-        },
-        {
-          "k": "h",
-          "x": "Whose side is it on?"
-        },
-        {
-          "k": "p",
-          "x": "こ, そ and あ follow the speaker and the listener. If you ask about something near the other person, you say **それ**. They answer with **これ**, because for them it is near."
-        },
-        {
-          "k": "ex",
-          "jp": "それは {何|なん}ですか。",
-          "en": "What is that? (a thing near the listener)"
-        },
-        {
-          "k": "ex",
-          "jp": "これは ペンです。",
-          "en": "This is a pen. (the listener answers about the thing in their own hand)"
-        },
-        {
-          "k": "tip",
-          "x": "When you stand side by side with someone, use これ for things near you both and あれ for things further away."
-        },
-        {
-          "k": "h",
-          "x": "どれ: which one?"
-        },
-        {
-          "k": "p",
-          "x": "Use **どれ** when you choose one thing out of three or more. The answer is usually これ, それ or あれ."
-        },
-        {
-          "k": "ex",
-          "jp": "ケンさんの {傘|かさ}は どれですか。",
-          "en": "Which one is Ken’s umbrella?"
-        },
-        {
-          "k": "ex",
-          "jp": "あれです。",
-          "en": "It is that one over there."
-        },
-        {
-          "k": "warn",
-          "x": "これ, それ and あれ are for **things**. To point at a person, say この{人|ひと} (this person) or あの{人|ひと} (that person). You will meet この and あの in the next step."
-        }
-      ],
-      "exercises": [
-        {
-          "t": "mc",
-          "q": "A pen is in your own hand. Which word do you use for it?",
-          "opts": [
-            "これ",
-            "それ",
-            "あれ"
-          ],
-          "a": 0,
-          "why": "Things near the speaker are こ words."
-        },
-        {
-          "t": "mc",
-          "q": "You ask about a bag that is next to your friend. Which word do you use?",
-          "opts": [
-            "それ",
-            "これ",
-            "あれ"
-          ],
-          "a": 0,
-          "why": "Near the listener: そ."
-        },
-        {
-          "t": "mc",
-          "q": "A clock hangs on the far wall, away from both of you. Which word do you use?",
-          "opts": [
-            "あれ",
-            "これ",
-            "それ"
-          ],
-          "a": 0,
-          "why": "Far from both of you: あ."
-        },
-        {
-          "t": "fill",
-          "q": "Type the word for “this”.",
-          "a": [
-            "これ"
-          ],
-          "why": "こ means near me."
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "What is this?",
-          "w": [
-            "これ",
-            "は",
-            "{何|なん}",
-            "です",
-            "か"
-          ],
-          "x": [
-            "それ",
-            "の"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "That (near you) is a dictionary.",
-          "w": [
-            "それ",
-            "は",
-            "{辞書|じしょ}",
-            "です"
-          ],
-          "x": [
-            "これ",
-            "か"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "That over there is a clock.",
-          "w": [
-            "あれ",
-            "は",
-            "{時計|とけい}",
-            "です"
-          ],
-          "x": [
-            "どれ",
-            "も"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "That over there is an umbrella.",
-          "a": [
-            "あれは {傘|かさ}です。"
-          ],
-          "why": "あれ is for things far from you both.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "mc",
-          "q": "Which question means “Which one is it?”",
-          "opts": [
-            "どれですか。",
-            "これですか。",
-            "{何|なん}ですか。"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "Mei is holding a notebook. Ken asks about it. What does Ken say?",
-          "opts": [
-            "それは {何|なん}ですか。",
-            "これは {何|なん}ですか。",
-            "あれは {何|なん}ですか。"
-          ],
-          "a": 0,
-          "why": "The notebook is near Mei, the listener, so Ken says それ."
-        },
-        {
-          "t": "mc",
-          "q": "Ken asks それは {何|なん}ですか。 about the notebook in Mei’s hand. What does Mei answer?",
-          "opts": [
-            "これは ノートです。",
-            "それは ノートです。",
-            "あれは ノートです。"
-          ],
-          "a": 0,
-          "why": "For Mei the notebook is near her, so she says これ."
-        }
-      ]
-    },
-    {
-      "id": "g2",
-      "type": "grammar",
-      "title": "この・その・あの",
-      "sub": "Say “this book” and “that bag”",
-      "min": 9,
-      "blocks": [
-        {
-          "k": "p",
-          "x": "これ, それ and あれ stand alone. To say “this book” or “that bag”, use **この**, **その** and **あの** and put a noun straight after them."
-        },
-        {
-          "k": "table",
-          "head": [
-            "Alone",
-            "With a noun",
-            "Means"
-          ],
-          "rows": [
-            [
-              "これ",
-              "この {本|ほん}",
-              "this book"
-            ],
-            [
-              "それ",
-              "その かばん",
-              "that bag (near you)"
-            ],
-            [
-              "あれ",
-              "あの {傘|かさ}",
-              "that umbrella over there"
-            ],
-            [
-              "どれ",
-              "どの {帽子|ぼうし}",
-              "which hat?"
-            ]
-          ]
-        },
-        {
-          "k": "ex",
-          "jp": "この {本|ほん}は {日本語|にほんご}の {本|ほん}です。",
-          "en": "This book is a Japanese book.",
-          "gl": [
-            [
-              "この",
-              "this"
-            ],
-            [
-              "{本|ほん}",
-              "book"
-            ],
-            [
-              "は",
-              "as for…"
-            ],
-            [
-              "{日本語|にほんご}",
-              "Japanese"
-            ],
-            [
-              "の",
-              "of"
-            ],
-            [
-              "です",
-              "is"
-            ]
-          ]
-        },
-        {
-          "k": "ex",
-          "jp": "その かばんは ケンさんの かばんです。",
-          "en": "That bag is Ken’s bag.",
-          "note": "そ again means “near you”."
-        },
-        {
-          "k": "ex",
-          "jp": "あの {人|ひと}は だれですか。",
-          "en": "Who is that person over there?",
-          "note": "You met あの{人|ひと} in chapter 1. Now you know where the あの comes from."
-        },
-        {
-          "k": "ex",
-          "jp": "この {人|ひと}は {私|わたし}の {友達|ともだち}です。",
-          "en": "This person is my friend."
-        },
-        {
-          "k": "warn",
-          "x": "この, その and あの must always be followed by a noun. これ {本|ほん} is wrong: say この {本|ほん}."
-        },
-        {
-          "k": "h",
-          "x": "どの: which…?"
-        },
-        {
-          "k": "p",
-          "x": "Put **どの** in front of a noun to ask “which one?”."
-        },
-        {
-          "k": "ex",
-          "jp": "どの かばんですか。",
-          "en": "Which bag is it?"
-        },
-        {
-          "k": "ex",
-          "jp": "あの かばんです。",
-          "en": "It is that bag over there."
-        },
-        {
-          "k": "tip",
-          "x": "Notice the pattern: こ is near me, そ is near you, あ is far from both, and ど is a question. You will use the same four sounds for places in a moment."
-        }
-      ],
-      "exercises": [
-        {
-          "t": "mc",
-          "q": "Which one is right?",
-          "opts": [
-            "この {本|ほん}",
-            "これ {本|ほん}",
-            "これの {本|ほん}"
-          ],
-          "a": 0,
-          "why": "この must come before a noun. これ stands alone."
-        },
-        {
-          "t": "fill",
-          "q": "Type the missing word.",
-          "jp": "＿ {辞書|じしょ}は {日本語|にほんご}の {辞書|じしょ}です。",
-          "en": "That dictionary (near you) is a Japanese dictionary.",
-          "a": [
-            "その"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Type the missing word.",
-          "jp": "＿ {人|ひと}は だれですか。",
-          "en": "Who is that person over there?",
-          "a": [
-            "あの"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "This person is my friend.",
-          "w": [
-            "この",
-            "{人|ひと}",
-            "は",
-            "{私|わたし}",
-            "の",
-            "{友達|ともだち}",
-            "です"
-          ],
-          "x": [
-            "これ",
-            "あの"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "Which bag is it?",
-          "w": [
-            "どの",
-            "かばん",
-            "です",
-            "か"
-          ],
-          "x": [
-            "どれ",
-            "の"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "How do you say “which umbrella?”",
-          "opts": [
-            "どの {傘|かさ}",
-            "どれ {傘|かさ}",
-            "これ {傘|かさ}"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "What does this sentence mean?",
-          "jp": "あの {先生|せんせい}は {田中|たなか}{先生|せんせい}です。",
-          "opts": [
-            "That teacher over there is Tanaka-sensei.",
-            "This teacher is Tanaka-sensei.",
-            "Is that teacher Tanaka-sensei?"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "This dictionary is a Japanese dictionary.",
-          "a": [
-            "この {辞書|じしょ}は {日本語|にほんご}の {辞書|じしょ}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "mc",
-          "q": "Which word fits? ＿ {時計|とけい}は {私|わたし}の {時計|とけい}です。 (the clock far away)",
-          "opts": [
-            "あの",
-            "この",
-            "その"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "Which sentence is wrong?",
-          "opts": [
-            "それ {写真|しゃしん}は メイさんの {写真|しゃしん}です。",
-            "その {写真|しゃしん}は メイさんの {写真|しゃしん}です。",
-            "あの {写真|しゃしん}は メイさんの {写真|しゃしん}です。"
-          ],
-          "a": 0,
-          "why": "それ cannot go in front of a noun. Say その {写真|しゃしん}."
-        }
-      ]
-    },
-    {
-      "id": "v2",
-      "type": "vocab",
-      "title": "Places",
-      "sub": "Around school and in town",
-      "min": 7,
-      "intro": "Now the places you will ask about. {学校|がっこう} is the school and {食堂|しょくどう} is the canteen where students eat. Shops come last, because the second half of the chapter is about buying things.",
-      "items": [
-        {
-          "g": "At school"
-        },
-        {
-          "jp": "{学校|がっこう}",
-          "en": "school"
-        },
-        {
-          "jp": "{教室|きょうしつ}",
-          "en": "classroom"
-        },
-        {
-          "jp": "{図書館|としょかん}",
-          "en": "library"
-        },
-        {
-          "jp": "{食堂|しょくどう}",
-          "en": "canteen, dining hall"
-        },
-        {
-          "jp": "{部屋|へや}",
-          "en": "room"
-        },
-        {
-          "jp": "トイレ",
-          "en": "toilet"
-        },
-        {
-          "jp": "お{手洗|てあら}い",
-          "en": "toilet (polite)",
-          "note": "The polite word. Use it with people you do not know well. トイレ is fine with friends."
-        },
-        {
-          "g": "In town"
-        },
-        {
-          "jp": "{駅|えき}",
-          "en": "station",
-          "note": "The train station."
-        },
-        {
-          "jp": "{銀行|ぎんこう}",
-          "en": "bank"
-        },
-        {
-          "jp": "{郵便局|ゆうびんきょく}",
-          "en": "post office"
-        },
-        {
-          "jp": "{病院|びょういん}",
-          "en": "hospital"
-        },
-        {
-          "jp": "{公園|こうえん}",
-          "en": "park"
-        },
-        {
-          "jp": "{会社|かいしゃ}",
-          "en": "company, office",
-          "note": "The same {会社|かいしゃ} as in {会社員|かいしゃいん} (office worker)."
-        },
-        {
-          "jp": "{国|くに}",
-          "en": "country",
-          "note": "Politely, お{国|くに}. You will use it to ask where someone is from."
-        },
-        {
-          "g": "Shops"
-        },
-        {
-          "jp": "{店|みせ}",
-          "en": "shop"
-        },
-        {
-          "jp": "{喫茶店|きっさてん}",
-          "en": "café, coffee shop",
-          "note": "A quiet place for coffee and tea. It is not a bar."
-        },
-        {
-          "jp": "レストラン",
-          "en": "restaurant"
-        },
-        {
-          "jp": "デパート",
-          "en": "department store"
-        },
-        {
-          "jp": "スーパー",
-          "en": "supermarket"
-        },
-        {
-          "jp": "{買|か}い{物|もの}",
-          "en": "shopping",
-          "note": "A thing you do: going out to buy things."
-        }
-      ]
-    },
-    {
-      "id": "g3",
-      "type": "grammar",
-      "title": "ここ・そこ・あそこ・どこ",
-      "sub": "Say where things are, and ask “where?”",
-      "min": 9,
-      "blocks": [
-        {
-          "k": "p",
-          "x": "The same four sounds give you words for **places**: **ここ** (here, near me), **そこ** (there, near you), **あそこ** (over there) and **どこ** (where?)."
-        },
-        {
-          "k": "table",
-          "head": [
-            "Word",
-            "Means",
-            "Polite form"
-          ],
-          "rows": [
-            [
-              "ここ",
-              "here",
-              "こちら"
-            ],
-            [
-              "そこ",
-              "there (near you)",
-              "そちら"
-            ],
-            [
-              "あそこ",
-              "over there",
-              "あちら"
-            ],
-            [
-              "どこ",
-              "where?",
-              "どちら"
-            ]
-          ]
-        },
-        {
-          "k": "ex",
-          "jp": "ここは {学校|がっこう}です。",
-          "en": "This is the school.",
-          "gl": [
-            [
-              "ここ",
-              "here"
-            ],
-            [
-              "は",
-              "as for…"
-            ],
-            [
-              "{学校|がっこう}",
-              "school"
-            ],
-            [
-              "です",
-              "is"
-            ]
-          ]
-        },
-        {
-          "k": "ex",
-          "jp": "トイレは あそこです。",
-          "en": "The toilet is over there."
-        },
-        {
-          "k": "h",
-          "x": "Where is…?"
-        },
-        {
-          "k": "p",
-          "x": "To ask where something is, say the place, then **は どこですか**. The answer puts ここ, そこ or あそこ in the same spot."
-        },
-        {
-          "k": "ex",
-          "jp": "{駅|えき}は どこですか。",
-          "en": "Where is the station?"
-        },
-        {
-          "k": "ex",
-          "jp": "{駅|えき}は あそこです。",
-          "en": "The station is over there."
-        },
-        {
-          "k": "h",
-          "x": "こちら, そちら, あちら, どちら"
-        },
-        {
-          "k": "p",
-          "x": "These are the **polite** forms. They can mean a place, a direction (“this way”) or a person."
-        },
-        {
-          "k": "ex",
-          "jp": "トイレは あちらです。",
-          "en": "The toilet is that way.",
-          "note": "あちら is the polite あそこ, and it is what you say when you point someone in a direction."
-        },
-        {
-          "k": "ex",
-          "jp": "こちらは {山田|やまだ}さんです。",
-          "en": "This is Mr Yamada.",
-          "note": "こちら is also how you introduce someone politely."
-        },
-        {
-          "k": "ex",
-          "jp": "お{国|くに}は どちらですか。",
-          "en": "Where are you from? (Which country?)",
-          "note": "A polite way to ask someone’s country. The answer is just the country: アメリカです。"
-        },
-        {
-          "k": "warn",
-          "x": "ここ, そこ and あそこ are for **places**. For things, use これ, それ and あれ."
-        }
-      ],
-      "exercises": [
-        {
-          "t": "fill",
-          "q": "Type the word for “here”.",
-          "a": [
-            "ここ"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Type “where?” in Japanese.",
-          "a": [
-            "どこ"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "You point at a door far away from you both and say “the toilet is…”. Which word do you use?",
-          "jp": "トイレは ＿＿です。",
-          "opts": [
-            "あそこ",
-            "ここ",
-            "そこ"
-          ],
-          "a": 0
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "Where is the library?",
-          "w": [
-            "{図書館|としょかん}",
-            "は",
-            "どこ",
-            "です",
-            "か"
-          ],
-          "x": [
-            "あそこ",
-            "の"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "The station is over there.",
-          "w": [
-            "{駅|えき}",
-            "は",
-            "あそこ",
-            "です"
-          ],
-          "x": [
-            "どこ",
-            "か"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "Which word is the polite form of あそこ?",
-          "opts": [
-            "あちら",
-            "こちら",
-            "どちら"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "What is the person asking?",
-          "jp": "お{国|くに}は どちらですか。",
-          "opts": [
-            "Which country you are from.",
-            "Where the station is.",
-            "Whose bag it is."
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "The toilet is over there.",
-          "a": [
-            "トイレは あそこです。",
-            "お{手洗|てあら}いは あそこです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "This is Mr Yamada. (polite introduction)",
-          "w": [
-            "こちら",
-            "は",
-            "{山田|やまだ}さん",
-            "です"
-          ],
-          "x": [
-            "ここ",
-            "の"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "What does this sentence mean?",
-          "jp": "トイレは あちらです。",
-          "opts": [
-            "The toilet is that way.",
-            "Where is the toilet?",
-            "This is the toilet."
-          ],
-          "a": 0
-        }
-      ]
-    },
-    {
-      "id": "d1",
-      "type": "dialogue",
-      "title": "Where is the library?",
-      "sub": "Mei shows Lisa around",
-      "min": 7,
-      "setting": "It is Lisa’s first week at the school. Mei is showing her around.",
-      "lines": [
-        {
-          "who": "メイ",
-          "jp": "リサさん、ここは {教室|きょうしつ}です。",
-          "en": "Lisa, this is the classroom."
-        },
-        {
-          "who": "リサ",
-          "jp": "ここですか。{日本語|にほんご}の {教室|きょうしつ}ですか。",
-          "en": "Here? Is it the Japanese classroom?"
-        },
-        {
-          "who": "メイ",
-          "jp": "はい、そうです。あそこは {食堂|しょくどう}です。",
-          "en": "Yes, it is. Over there is the canteen."
-        },
-        {
-          "who": "リサ",
-          "jp": "{食堂|しょくどう}ですか。トイレは どこですか。",
-          "en": "The canteen. Where is the toilet?"
-        },
-        {
-          "who": "メイ",
-          "jp": "トイレは あちらです。",
-          "en": "The toilet is that way."
-        },
-        {
-          "who": "リサ",
-          "jp": "ありがとうございます。{図書館|としょかん}も あちらですか。",
-          "en": "Thank you. Is the library that way too?"
-        },
-        {
-          "who": "メイ",
-          "jp": "いいえ、{図書館|としょかん}は こちらです。",
-          "en": "No, the library is this way."
-        },
-        {
-          "who": "リサ",
-          "jp": "そうですか。あの {人|ひと}は だれですか。",
-          "en": "I see. Who is that person?"
-        },
-        {
-          "who": "メイ",
-          "jp": "あの {人|ひと}ですか。{山田|やまだ}{先生|せんせい}です。",
-          "en": "That person? It is Yamada-sensei."
-        },
-        {
-          "who": "リサ",
-          "jp": "{山田|やまだ}{先生|せんせい}は {日本語|にほんご}の {先生|せんせい}ですか。",
-          "en": "Is Yamada-sensei a Japanese teacher?"
-        },
-        {
-          "who": "メイ",
-          "jp": "いいえ、{音楽|おんがく}の {先生|せんせい}です。",
-          "en": "No, he is a music teacher."
-        },
-        {
-          "who": "リサ",
-          "jp": "そうですか。ありがとうございます、メイさん。",
-          "en": "I see. Thank you, Mei."
-        },
-        {
-          "who": "メイ",
-          "jp": "どういたしまして。",
-          "en": "You’re welcome."
-        }
-      ],
-      "notes": [
-        {
-          "jp": "どういたしまして",
-          "en": "You’re welcome"
-        },
-        {
-          "jp": "そうですか",
-          "en": "I see. Said when you take in new information."
-        }
-      ],
-      "exercises": [
-        {
-          "t": "mc",
-          "q": "Where are Mei and Lisa at the start?",
-          "opts": [
-            "In the classroom",
-            "In the canteen",
-            "In the library",
-            "At the station"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "Which place is あそこ?",
-          "opts": [
-            "The canteen",
-            "The toilet",
-            "The library",
-            "The classroom"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Type the word Mei uses for “that way” when she points to the toilet.",
-          "a": [
-            "あちら"
-          ],
-          "why": "あちら is the polite way to point in a direction.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "mc",
-          "q": "Where is the library?",
-          "opts": [
-            "This way (こちら)",
-            "That way (あちら)",
-            "Over there (あそこ)"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "What does Yamada-sensei teach?",
-          "opts": [
-            "Music",
-            "Japanese",
-            "History",
-            "Economics"
-          ],
-          "a": 0,
-          "why": "{音楽|おんがく}の {先生|せんせい} is a music teacher."
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "Where is the toilet?",
-          "w": [
-            "トイレ",
-            "は",
-            "どこ",
-            "です",
-            "か"
-          ],
-          "x": [
-            "あそこ",
-            "の"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "g4",
-      "type": "grammar",
-      "title": "だれの and “mine”",
-      "sub": "Ask whose something is, and say it is yours",
-      "min": 8,
-      "blocks": [
-        {
-          "k": "p",
-          "x": "To ask **whose** something is, put **だれの** in front of the noun. The answer names the owner and adds **の**, just as in chapter 1."
-        },
-        {
-          "k": "ex",
-          "jp": "これは だれの かばんですか。",
-          "en": "Whose bag is this?",
-          "gl": [
-            [
-              "これ",
-              "this"
-            ],
-            [
-              "は",
-              "as for…"
-            ],
-            [
-              "だれの",
-              "whose"
-            ],
-            [
-              "かばん",
-              "bag"
-            ],
-            [
-              "ですか",
-              "is it?"
-            ]
-          ]
-        },
-        {
-          "k": "ex",
-          "jp": "それは {私|わたし}の かばんです。",
-          "en": "That is my bag."
-        },
-        {
-          "k": "h",
-          "x": "Leaving the noun out"
-        },
-        {
-          "k": "p",
-          "x": "When it is clear what you are talking about, you can drop the noun after **の**. {私|わたし}の かばん (“my bag”) shortens to {私|わたし}の, which means **mine**."
-        },
-        {
-          "k": "ex",
-          "jp": "この かばんは だれのですか。",
-          "en": "Whose is this bag?"
-        },
-        {
-          "k": "ex",
-          "jp": "ケンさんのです。",
-          "en": "It is Ken’s."
-        },
-        {
-          "k": "ex",
-          "jp": "あの {傘|かさ}は {先生|せんせい}のです。",
-          "en": "That umbrella over there is the teacher’s."
-        },
-        {
-          "k": "ex",
-          "jp": "その {時計|とけい}は {私|わたし}のじゃありません。",
-          "en": "That watch is not mine."
-        },
-        {
-          "k": "warn",
-          "x": "Drop the noun only for **things**. People keep it: {私|わたし}の {友達|ともだち} (“my friend”) never becomes {私|わたし}の."
-        },
-        {
-          "k": "tip",
-          "x": "In polite speech だれの becomes **どなたの**. It means the same, and you will hear it in shops and offices."
-        }
-      ],
-      "exercises": [
-        {
-          "t": "fill",
-          "q": "Type the missing word.",
-          "jp": "これは ＿ かばんですか。",
-          "en": "Whose bag is this?",
-          "a": [
-            "だれの"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "Whose book is that?",
-          "w": [
-            "それ",
-            "は",
-            "だれ",
-            "の",
-            "{本|ほん}",
-            "です",
-            "か"
-          ],
-          "x": [
-            "あれ",
-            "も"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "What does this sentence mean?",
-          "jp": "あの {傘|かさ}は {先生|せんせい}のです。",
-          "opts": [
-            "That umbrella is the teacher’s.",
-            "That umbrella is a teacher.",
-            "Is that the teacher’s umbrella?"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "It is mine.",
-          "a": [
-            "{私|わたし}のです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "It is Ken’s.",
-          "a": [
-            "ケンさんのです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "That watch is not mine.",
-          "w": [
-            "その",
-            "{時計|とけい}",
-            "は",
-            "{私|わたし}",
-            "の",
-            "じゃありません"
-          ],
-          "x": [
-            "です",
-            "か"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "Which sentence is right?",
-          "opts": [
-            "あの {人|ひと}は {私|わたし}の {友達|ともだち}です。",
-            "あの {人|ひと}は {私|わたし}のです。"
-          ],
-          "a": 0,
-          "why": "People keep the noun. {私|わたし}のです would sound as if the person belonged to you."
-        },
-        {
-          "t": "mc",
-          "q": "What does this question ask?",
-          "jp": "この {辞書|じしょ}は だれのですか。",
-          "opts": [
-            "Whose is this dictionary?",
-            "What kind of dictionary is this?",
-            "Which dictionary is this?"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "Ken says それは {私|わたし}のです。 What does he mean?",
-          "opts": [
-            "That is mine.",
-            "That is my friend.",
-            "Whose is that?"
-          ],
-          "a": 0
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "Whose umbrella is this?",
-          "w": [
-            "この",
-            "{傘|かさ}",
-            "は",
-            "だれ",
-            "の",
-            "です",
-            "か"
-          ],
-          "x": [
-            "あの",
-            "も"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "v3",
-      "type": "vocab",
-      "title": "Food and drink",
-      "sub": "Things to order and to buy",
-      "min": 7,
-      "intro": "Drinks and food for the café and the shop. Many of them are katakana words, so you can read them at once: コーヒー, ジュース, ケーキ.",
-      "items": [
-        {
-          "g": "Drinks"
-        },
-        {
-          "jp": "{水|みず}",
-          "en": "water"
-        },
-        {
-          "jp": "お{茶|ちゃ}",
-          "en": "tea, green tea",
-          "note": "お{茶|ちゃ} on its own usually means Japanese green tea."
-        },
-        {
-          "jp": "{紅茶|こうちゃ}",
-          "en": "black tea",
-          "note": "Literally “red tea”."
-        },
-        {
-          "jp": "コーヒー",
-          "en": "coffee"
-        },
-        {
-          "jp": "ジュース",
-          "en": "juice"
-        },
-        {
-          "jp": "{牛乳|ぎゅうにゅう}",
-          "en": "milk"
-        },
-        {
-          "jp": "ビール",
-          "en": "beer"
-        },
-        {
-          "jp": "お{酒|さけ}",
-          "en": "alcohol, sake",
-          "note": "Alcohol in general. It also means Japanese rice wine."
-        },
-        {
-          "g": "Food"
-        },
-        {
-          "jp": "パン",
-          "en": "bread"
-        },
-        {
-          "jp": "ご{飯|はん}",
-          "en": "cooked rice, a meal",
-          "note": "Plain cooked rice. It can also mean a whole meal."
-        },
-        {
-          "jp": "{卵|たまご}",
-          "en": "egg"
-        },
-        {
-          "jp": "{肉|にく}",
-          "en": "meat"
-        },
-        {
-          "jp": "{魚|さかな}",
-          "en": "fish"
-        },
-        {
-          "jp": "{野菜|やさい}",
-          "en": "vegetables"
-        },
-        {
-          "jp": "{果物|くだもの}",
-          "en": "fruit"
-        },
-        {
-          "jp": "りんご",
-          "en": "apple"
-        },
-        {
-          "jp": "ケーキ",
-          "en": "cake"
-        },
-        {
-          "jp": "お{菓子|かし}",
-          "en": "sweets, snacks"
-        },
-        {
-          "jp": "{料理|りょうり}",
-          "en": "cooking, a dish",
-          "note": "{日本|にほん}{料理|りょうり} is Japanese food."
-        },
-        {
-          "g": "Dishes you know already"
-        },
-        {
-          "jp": "カレー",
-          "en": "curry"
-        },
-        {
-          "jp": "ラーメン",
-          "en": "ramen, noodle soup"
-        },
-        {
-          "jp": "すし",
-          "en": "sushi"
-        }
-      ]
-    },
-    {
-      "id": "g5",
-      "type": "grammar",
-      "title": "A ですか、B ですか",
-      "sub": "Ask “this or that?” and “what kind of…?”",
-      "min": 9,
-      "blocks": [
-        {
-          "k": "p",
-          "x": "To ask a choice question, say **both options**, each with **ですか**. The answer is the option that is right."
-        },
-        {
-          "k": "ex",
-          "jp": "これは {本|ほん}ですか、{雑誌|ざっし}ですか。",
-          "en": "Is this a book or a magazine?",
-          "gl": [
-            [
-              "これ",
-              "this"
-            ],
-            [
-              "は",
-              "as for…"
-            ],
-            [
-              "{本|ほん}ですか",
-              "is it a book?"
-            ],
-            [
-              "{雑誌|ざっし}ですか",
-              "or a magazine?"
-            ]
-          ]
-        },
-        {
-          "k": "ex",
-          "jp": "{雑誌|ざっし}です。",
-          "en": "It is a magazine."
-        },
-        {
-          "k": "ex",
-          "jp": "それは {水|みず}ですか、お{茶|ちゃ}ですか。",
-          "en": "Is that water or tea?"
-        },
-        {
-          "k": "ex",
-          "jp": "あの {人|ひと}は {日本人|にほんじん}ですか、{韓国人|かんこくじん}ですか。",
-          "en": "Is that person Japanese or Korean?"
-        },
-        {
-          "k": "warn",
-          "x": "Do not answer a choice question with はい or いいえ. Say the right option: {雑誌|ざっし}です。"
-        },
-        {
-          "k": "h",
-          "x": "{何|なん}の: what kind of…?"
-        },
-        {
-          "k": "p",
-          "x": "Put **{何|なん}の** in front of a noun to ask what **kind** of thing it is. The answer says the kind and adds の, exactly like の in chapter 1."
-        },
-        {
-          "k": "ex",
-          "jp": "それは {何|なん}の {本|ほん}ですか。",
-          "en": "What kind of book is that?"
-        },
-        {
-          "k": "ex",
-          "jp": "{日本語|にほんご}の {本|ほん}です。",
-          "en": "It is a Japanese book. (a book in Japanese)"
-        },
-        {
-          "k": "ex",
-          "jp": "これは {何|なん}の {雑誌|ざっし}ですか。",
-          "en": "What kind of magazine is this?"
-        },
-        {
-          "k": "ex",
-          "jp": "{音楽|おんがく}の {雑誌|ざっし}です。",
-          "en": "It is a music magazine."
-        },
-        {
-          "k": "ex",
-          "jp": "あの {店|みせ}は {何|なん}の {店|みせ}ですか。",
-          "en": "What kind of shop is that?"
-        },
-        {
-          "k": "ex",
-          "jp": "{果物|くだもの}の {店|みせ}です。",
-          "en": "It is a fruit shop."
-        },
-        {
-          "k": "h",
-          "x": "Three questions before a noun"
-        },
-        {
-          "k": "table",
-          "head": [
-            "Question",
-            "Asks",
-            "Example"
-          ],
-          "rows": [
-            [
-              "{何|なん}の {本|ほん}",
-              "what kind of book?",
-              "{日本語|にほんご}の {本|ほん}"
-            ],
-            [
-              "だれの {本|ほん}",
-              "whose book?",
-              "{私|わたし}の {本|ほん}"
-            ],
-            [
-              "どの {本|ほん}",
-              "which book?",
-              "その {本|ほん}"
-            ]
-          ]
-        }
-      ],
-      "exercises": [
-        {
-          "t": "mc",
-          "q": "How do you answer this question? (It is a magazine.)",
-          "jp": "これは {本|ほん}ですか、{雑誌|ざっし}ですか。",
-          "opts": [
-            "{雑誌|ざっし}です。",
-            "はい、{雑誌|ざっし}です。",
-            "いいえ、{雑誌|ざっし}です。"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Type the missing word.",
-          "jp": "これは コーヒーですか、＿＿ですか。",
-          "en": "Is this coffee or black tea?",
-          "a": [
-            "{紅茶|こうちゃ}"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "What does {何|なん}の {本|ほん}ですか mean?",
-          "opts": [
-            "What kind of book is it?",
-            "Whose book is it?",
-            "Which book is it?"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Type the missing word.",
-          "jp": "それは ＿ {本|ほん}ですか。",
-          "en": "What kind of book is that?",
-          "a": [
-            "{何|なん}の"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "What kind of shop is that?",
-          "w": [
-            "あの",
-            "{店|みせ}",
-            "は",
-            "{何|なん}の",
-            "{店|みせ}",
-            "です",
-            "か"
-          ],
-          "x": [
-            "だれの",
-            "どの"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "It is a book in Japanese.",
-          "a": [
-            "{日本語|にほんご}の {本|ほん}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "mc",
-          "q": "What does this question ask?",
-          "jp": "あの {人|ひと}は {日本人|にほんじん}ですか、{韓国人|かんこくじん}ですか。",
-          "opts": [
-            "Is that person Japanese or Korean?",
-            "Is that person Japanese?",
-            "Who is that person?"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "Is Mei a student or a teacher?",
-          "a": [
-            "メイさんは {学生|がくせい}ですか、{先生|せんせい}ですか。",
-            "メイは {学生|がくせい}ですか、{先生|せんせい}ですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "mc",
-          "q": "Which question word means “whose”?",
-          "opts": [
-            "だれの",
-            "{何|なん}の",
-            "どの"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "You want to know what kind of magazine it is. What do you ask?",
-          "opts": [
-            "これは {何|なん}の {雑誌|ざっし}ですか。",
-            "これは だれの {雑誌|ざっし}ですか。",
-            "これは どの {雑誌|ざっし}ですか。"
-          ],
-          "a": 0
-        }
-      ]
-    },
-    {
-      "id": "v4",
-      "type": "vocab",
-      "title": "Hundreds, thousands and yen",
-      "sub": "Count up to 10,000 and say prices",
-      "min": 9,
-      "intro": "Beyond 100 you only need two more words: {千|せん} (1,000) and {万|まん} (10,000). Build a number by saying the pieces in order: 350 is three hundreds and fifty, {三百五十|さんびゃくごじゅう}. A few sounds change, and they are marked below.",
-      "items": [
-        {
-          "g": "Hundreds"
-        },
-        {
-          "jp": "{百|ひゃく}",
-          "en": "100",
-          "note": "Just {百|ひゃく}, not “one hundred”."
-        },
-        {
-          "jp": "{二百|にひゃく}",
-          "en": "200"
-        },
-        {
-          "jp": "{三百|さんびゃく}",
-          "en": "300",
-          "note": "Special: ひゃく turns into びゃく."
-        },
-        {
-          "jp": "{四百|よんひゃく}",
-          "en": "400"
-        },
-        {
-          "jp": "{五百|ごひゃく}",
-          "en": "500"
-        },
-        {
-          "jp": "{六百|ろっぴゃく}",
-          "en": "600",
-          "note": "Special: ろっぴゃく, with a small っ."
-        },
-        {
-          "jp": "{七百|ななひゃく}",
-          "en": "700"
-        },
-        {
-          "jp": "{八百|はっぴゃく}",
-          "en": "800",
-          "note": "Special: はっぴゃく, with a small っ."
-        },
-        {
-          "jp": "{九百|きゅうひゃく}",
-          "en": "900"
-        },
-        {
-          "g": "Thousands"
-        },
-        {
-          "jp": "{千|せん}",
-          "en": "1,000",
-          "note": "Just {千|せん}, not “one thousand”."
-        },
-        {
-          "jp": "{二千|にせん}",
-          "en": "2,000"
-        },
-        {
-          "jp": "{三千|さんぜん}",
-          "en": "3,000",
-          "note": "Special: せん turns into ぜん."
-        },
-        {
-          "jp": "{四千|よんせん}",
-          "en": "4,000"
-        },
-        {
-          "jp": "{五千|ごせん}",
-          "en": "5,000"
-        },
-        {
-          "jp": "{六千|ろくせん}",
-          "en": "6,000"
-        },
-        {
-          "jp": "{七千|ななせん}",
-          "en": "7,000"
-        },
-        {
-          "jp": "{八千|はっせん}",
-          "en": "8,000",
-          "note": "Special: はっせん, with a small っ."
-        },
-        {
-          "jp": "{九千|きゅうせん}",
-          "en": "9,000"
-        },
-        {
-          "g": "Ten thousand, and money"
-        },
-        {
-          "jp": "{一万|いちまん}",
-          "en": "10,000",
-          "note": "Always say いちまん. {万|まん} on its own is not used."
-        },
-        {
-          "jp": "{千五百|せんごひゃく}",
-          "en": "1,500",
-          "note": "Pieces in order: 1,000 and 500."
-        },
-        {
-          "jp": "{円|えん}",
-          "en": "yen",
-          "note": "The money of Japan. It goes after the number: {百円|ひゃくえん}."
-        },
-        {
-          "jp": "お{金|かね}",
-          "en": "money"
-        },
-        {
-          "jp": "いくら",
-          "en": "how much?"
-        },
-        {
-          "jp": "{全部|ぜんぶ}で",
-          "en": "in total, altogether",
-          "note": "Say it before the price: {全部|ぜんぶ}で {千円|せんえん}です。"
-        }
-      ]
-    },
-    {
-      "id": "g6",
-      "type": "grammar",
-      "title": "いくらですか",
-      "sub": "Ask how much something costs",
-      "min": 9,
-      "blocks": [
-        {
-          "k": "p",
-          "x": "To ask a price, use **いくら** (“how much?”). The answer is a number followed by **{円|えん}** (yen)."
-        },
-        {
-          "k": "ex",
-          "jp": "この りんごは いくらですか。",
-          "en": "How much is this apple?",
-          "gl": [
-            [
-              "この",
-              "this"
-            ],
-            [
-              "りんご",
-              "apple"
-            ],
-            [
-              "は",
-              "as for…"
-            ],
-            [
-              "いくら",
-              "how much"
-            ],
-            [
-              "ですか",
-              "is it?"
-            ]
-          ]
-        },
-        {
-          "k": "ex",
-          "jp": "{百円|ひゃくえん}です。",
-          "en": "It is 100 yen."
-        },
-        {
-          "k": "ex",
-          "jp": "その ケーキは {三百五十円|さんびゃくごじゅうえん}です。",
-          "en": "That cake is 350 yen.",
-          "gl": [
-            [
-              "{三百|さんびゃく}",
-              "300"
-            ],
-            [
-              "{五十|ごじゅう}",
-              "50"
-            ],
-            [
-              "{円|えん}",
-              "yen"
-            ]
-          ],
-          "note": "Say the pieces in order: 300 and 50."
-        },
-        {
-          "k": "h",
-          "x": "Bigger prices"
-        },
-        {
-          "k": "ex",
-          "jp": "この {本|ほん}は {千二百円|せんにひゃくえん}です。",
-          "en": "This book is 1,200 yen.",
-          "note": "{千|せん} (1,000) and {二百|にひゃく} (200). Do not say “one thousand”: just {千|せん}."
-        },
-        {
-          "k": "ex",
-          "jp": "その {時計|とけい}は {一万円|いちまんえん}です。",
-          "en": "That watch is 10,000 yen."
-        },
-        {
-          "k": "ex",
-          "jp": "{傘|かさ}は {八百円|はっぴゃくえん}です。",
-          "en": "The umbrella is 800 yen."
-        },
-        {
-          "k": "h",
-          "x": "In total"
-        },
-        {
-          "k": "p",
-          "x": "To ask for the sum of everything, say **{全部|ぜんぶ}で** (“altogether”) before the question or the price."
-        },
-        {
-          "k": "ex",
-          "jp": "{全部|ぜんぶ}で いくらですか。",
-          "en": "How much is it altogether?"
-        },
-        {
-          "k": "ex",
-          "jp": "{全部|ぜんぶ}で {千五百円|せんごひゃくえん}です。",
-          "en": "It is 1,500 yen altogether."
-        },
-        {
-          "k": "warn",
-          "x": "Remember the special sounds: {三百|さんびゃく} is さんびゃく, {六百|ろっぴゃく} is ろっぴゃく, {八百|はっぴゃく} is はっぴゃく, {三千|さんぜん} is さんぜん and {八千|はっせん} is はっせん."
-        },
-        {
-          "k": "tip",
-          "x": "In shops the price is usually written in digits, like 300{円|えん} or ¥300. Read it as you would the kanji: さんびゃくえん."
-        }
-      ],
-      "exercises": [
-        {
-          "t": "fill",
-          "q": "Type 100 yen in Japanese.",
-          "a": [
-            "{百円|ひゃくえん}"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Type 300 yen in Japanese.",
-          "a": [
-            "{三百円|さんびゃくえん}"
-          ],
-          "why": "300 is さんびゃく: ひゃく turns into びゃく after {三|さん}."
-        },
-        {
-          "t": "fill",
-          "q": "Type 600 yen in Japanese.",
-          "a": [
-            "{六百円|ろっぴゃくえん}"
-          ],
-          "why": "600 is ろっぴゃく, with a small っ."
-        },
-        {
-          "t": "fill",
-          "q": "Type 800 yen in Japanese.",
-          "a": [
-            "{八百円|はっぴゃくえん}"
-          ],
-          "why": "800 is はっぴゃく, with a small っ."
-        },
-        {
-          "t": "fill",
-          "q": "Type 3,000 yen in Japanese.",
-          "a": [
-            "{三千円|さんぜんえん}"
-          ],
-          "why": "3,000 is さんぜん: せん turns into ぜん after {三|さん}."
-        },
-        {
-          "t": "fill",
-          "q": "Type 1,200 yen in Japanese.",
-          "a": [
-            "{千二百円|せんにひゃくえん}"
-          ],
-          "why": "{千|せん} and {二百|にひゃく}: せん and にひゃく."
-        },
-        {
-          "t": "mc",
-          "q": "How much is the book?",
-          "jp": "この {本|ほん}は {千五百円|せんごひゃくえん}です。",
-          "opts": [
-            "1,500 yen",
-            "150 yen",
-            "1,050 yen",
-            "15,000 yen"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "What is the total?",
-          "jp": "{全部|ぜんぶ}で {四千三百円|よんせんさんびゃくえん}です。",
-          "opts": [
-            "4,300 yen",
-            "3,400 yen",
-            "4,030 yen",
-            "43,000 yen"
-          ],
-          "a": 0
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "How much is this apple?",
-          "w": [
-            "この",
-            "りんご",
-            "は",
-            "いくら",
-            "です",
-            "か"
-          ],
-          "x": [
-            "だれ",
-            "の"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "It is 500 yen altogether.",
-          "w": [
-            "{全部|ぜんぶ}で",
-            "{五百円|ごひゃくえん}",
-            "です"
-          ],
-          "x": [
-            "いくら",
-            "か"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "How much is it altogether?",
-          "a": [
-            "{全部|ぜんぶ}で いくらですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        }
-      ]
-    },
-    {
-      "id": "g7",
-      "type": "grammar",
-      "title": "〜つ and 〜を ください",
-      "sub": "Count things and ask for them politely",
-      "min": 10,
-      "blocks": [
-        {
-          "k": "p",
-          "x": "Up to ten, Japanese counts objects with its own set of numbers that end in **つ**. They work for most things: apples, cakes, bags."
-        },
-        {
-          "k": "table",
-          "head": [
-            "No.",
-            "Say",
-            "No.",
-            "Say"
-          ],
-          "rows": [
-            [
-              "1",
-              "ひとつ",
-              "6",
-              "むっつ"
-            ],
-            [
-              "2",
-              "ふたつ",
-              "7",
-              "ななつ"
-            ],
-            [
-              "3",
-              "みっつ",
-              "8",
-              "やっつ"
-            ],
-            [
-              "4",
-              "よっつ",
-              "9",
-              "ここのつ"
-            ],
-            [
-              "5",
-              "いつつ",
-              "10",
-              "とお"
-            ]
-          ]
-        },
-        {
-          "k": "warn",
-          "x": "Four things is **よっつ**, never よんつ, and eight is **やっつ**. Ten is **とお**, with no つ."
-        },
-        {
-          "k": "tip",
-          "x": "From eleven on, use the plain numbers: {十一|じゅういち} (じゅういち), {十二|じゅうに} (じゅうに)."
-        },
-        {
-          "k": "p",
-          "x": "Ask “how many?” with **いくつ**."
-        },
-        {
-          "k": "ex",
-          "jp": "りんごは いくつですか。",
-          "en": "How many apples?"
-        },
-        {
-          "k": "ex",
-          "jp": "{四つ|よっつ}です。",
-          "en": "Four."
-        },
-        {
-          "k": "h",
-          "x": "〜を ください"
-        },
-        {
-          "k": "p",
-          "x": "To ask for something politely, say what you want, then **を**, then **ください** (“please give me”). The particle を marks the thing you want. It is written を but said “o”. You will meet it with many more words in the next chapter."
-        },
-        {
-          "k": "ex",
-          "jp": "コーヒーを ください。",
-          "en": "Coffee, please.",
-          "gl": [
-            [
-              "コーヒー",
-              "coffee"
-            ],
-            [
-              "を",
-              "(marks the thing)"
-            ],
-            [
-              "ください",
-              "please give me"
-            ]
-          ]
-        },
-        {
-          "k": "ex",
-          "jp": "これを ください。",
-          "en": "This one, please."
-        },
-        {
-          "k": "ex",
-          "jp": "りんごを {三つ|みっつ} ください。",
-          "en": "Three apples, please.",
-          "note": "The number goes right in front of ください."
-        },
-        {
-          "k": "ex",
-          "jp": "コーヒーと ケーキを ください。",
-          "en": "Coffee and cake, please.",
-          "note": "と joins two nouns, as in chapter 1."
-        },
-        {
-          "k": "h",
-          "x": "Adding it up with で"
-        },
-        {
-          "k": "p",
-          "x": "A number followed by **で** gives the whole amount for that number: “for four”, “all together”."
-        },
-        {
-          "k": "ex",
-          "jp": "りんごは {四つ|よっつ}で {四百円|よんひゃくえん}です。",
-          "en": "Four apples are 400 yen.",
-          "note": "{四つ|よっつ}で {四百円|よんひゃくえん} means 400 yen for the four."
-        }
-      ],
-      "exercises": [
-        {
-          "t": "fill",
-          "q": "Type “three things” in Japanese.",
-          "a": [
-            "{三つ|みっつ}"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Type “eight things” in Japanese.",
-          "a": [
-            "{八つ|やっつ}"
-          ],
-          "why": "Eight is やっつ."
-        },
-        {
-          "t": "fill",
-          "q": "Type “four things” in Japanese.",
-          "a": [
-            "{四つ|よっつ}"
-          ],
-          "why": "Four is よっつ, not よんつ."
-        },
-        {
-          "t": "fill",
-          "q": "Type “ten things” in Japanese.",
-          "a": [
-            "{十|とお}"
-          ],
-          "why": "Ten is とお, with no つ."
-        },
-        {
-          "t": "fill",
-          "q": "Type the question word for “how many?”",
-          "a": [
-            "いくつ"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "Which word means “two things”?",
-          "opts": [
-            "ふたつ",
-            "みっつ",
-            "いつつ"
-          ],
-          "a": 0
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "Coffee, please.",
-          "w": [
-            "コーヒー",
-            "を",
-            "ください"
-          ],
-          "x": [
-            "は",
-            "です"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "Three apples, please.",
-          "w": [
-            "りんご",
-            "を",
-            "{三つ|みっつ}",
-            "ください"
-          ],
-          "x": [
-            "は",
-            "の"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "This one, please.",
-          "a": [
-            "これを ください。"
-          ],
-          "hint": "Type it as it is written: を is “wo”."
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "Two cakes, please.",
-          "a": [
-            "ケーキを {二つ|ふたつ} ください。"
-          ],
-          "hint": "Type it as it is written: を is “wo”."
-        },
-        {
-          "t": "mc",
-          "q": "What does this sentence mean?",
-          "jp": "コーヒーと ケーキを ください。",
-          "opts": [
-            "Coffee and cake, please.",
-            "Coffee or cake?",
-            "How much are the coffee and the cake?"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "What does this sentence mean?",
-          "jp": "りんごは {四つ|よっつ}で {四百円|よんひゃくえん}です。",
-          "opts": [
-            "Four apples are 400 yen altogether.",
-            "Each apple is 400 yen.",
-            "Four apples, please."
-          ],
-          "a": 0
-        }
-      ]
-    },
-    {
-      "id": "g8",
-      "type": "grammar",
-      "title": "ね and よ",
-      "sub": "Sound natural: agreeing, telling, and small shop words",
-      "min": 8,
-      "blocks": [
-        {
-          "k": "p",
-          "x": "Two tiny words at the end of a sentence change how it sounds. You will hear them all the time in real Japanese."
-        },
-        {
-          "k": "h",
-          "x": "ね: “isn’t it? / right?”"
-        },
-        {
-          "k": "p",
-          "x": "**ね** asks the other person to agree, or checks that you understood. Your voice goes up a little."
-        },
-        {
-          "k": "ex",
-          "jp": "これは {日本語|にほんご}の {本|ほん}ですね。",
-          "en": "This is a Japanese book, isn’t it?"
-        },
-        {
-          "k": "ex",
-          "jp": "メイさんは {大学生|だいがくせい}ですね。",
-          "en": "You are a university student, aren’t you?"
-        },
-        {
-          "k": "ex",
-          "jp": "コーヒーを {一つ|ひとつ}ですね。",
-          "en": "One coffee, right? (a shop assistant checking your order)"
-        },
-        {
-          "k": "h",
-          "x": "よ: “you know”"
-        },
-        {
-          "k": "p",
-          "x": "**よ** gives the other person information they may not have. It adds a little push, like “I’m telling you”."
-        },
-        {
-          "k": "ex",
-          "jp": "それは {私|わたし}の {傘|かさ}ですよ。",
-          "en": "That is my umbrella, you know."
-        },
-        {
-          "k": "ex",
-          "jp": "トイレは あそこですよ。",
-          "en": "The toilet is over there, you know."
-        },
-        {
-          "k": "warn",
-          "x": "よ can sound too strong with a teacher or someone older. ね is the safe one."
-        },
-        {
-          "k": "h",
-          "x": "Small words that make you sound human"
-        },
-        {
-          "k": "table",
-          "head": [
-            "Word",
-            "Use"
-          ],
-          "rows": [
-            [
-              "あのう",
-              "a soft “um…” to get someone’s attention"
-            ],
-            [
-              "えーと",
-              "“let me see…” while you think"
-            ],
-            [
-              "じゃあ",
-              "“well then…”"
-            ],
-            [
-              "どうぞ",
-              "“please, go ahead” or “here you are”"
-            ],
-            [
-              "お{願|ねが}いします",
-              "“please” when you ask for something"
-            ],
-            [
-              "いらっしゃいませ",
-              "“welcome”: shop staff say it when you come in"
-            ],
-            [
-              "ありがとうございました",
-              "“thank you”: shop staff say it when you leave"
-            ]
-          ]
-        }
-      ],
-      "exercises": [
-        {
-          "t": "mc",
-          "q": "You want to check that something is right: “This is a Japanese book, isn’t it?”",
-          "opts": [
-            "これは {日本語|にほんご}の {本|ほん}ですね。",
-            "これは {日本語|にほんご}の {本|ほん}ですよ。",
-            "これは {日本語|にほんご}の {本|ほん}ですか。"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "You tell a friend something they do not know: the library is over there.",
-          "opts": [
-            "{図書館|としょかん}は あそこですよ。",
-            "{図書館|としょかん}は あそこですね。",
-            "{図書館|としょかん}は あそこですか。"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Type the ending.",
-          "jp": "メイさんは {大学生|だいがくせい}＿＿＿。",
-          "en": "You are a university student, aren’t you?",
-          "a": [
-            "ですね"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Type the ending.",
-          "jp": "これは {私|わたし}の かばん＿＿＿。",
-          "en": "This is my bag, you know.",
-          "a": [
-            "ですよ"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "One coffee, right?",
-          "w": [
-            "コーヒー",
-            "を",
-            "{一つ|ひとつ}",
-            "です",
-            "ね"
-          ],
-          "x": [
-            "ください",
-            "よ"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "What does the shop staff say when you come in?",
-          "opts": [
-            "いらっしゃいませ。",
-            "ありがとうございました。",
-            "じゃあ。"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "Which word do you use to get someone’s attention politely?",
-          "opts": [
-            "あのう",
-            "えーと",
-            "どうぞ"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "Well then, this one please.",
-          "a": [
-            "じゃあ、これを ください。"
-          ],
-          "hint": "Type it as it is written: を is “wo”."
-        },
-        {
-          "t": "mc",
-          "q": "Someone hands you a cup of tea and says どうぞ. What does it mean?",
-          "opts": [
-            "Here you are.",
-            "Thank you.",
-            "How much is it?"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Type the word that shop staff say when you come in.",
-          "a": [
-            "いらっしゃいませ"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "d2",
-      "type": "dialogue",
-      "title": "At the café",
-      "sub": "Ken and Mei order and pay",
-      "min": 8,
-      "setting": "Ken and Mei stop at a small café near the station for a drink and something sweet.",
-      "lines": [
-        {
-          "who": "さとう",
-          "jp": "いらっしゃいませ。",
-          "en": "Welcome."
-        },
-        {
-          "who": "ケン",
-          "jp": "すみません、コーヒーを ください。",
-          "en": "Excuse me, a coffee please."
-        },
-        {
-          "who": "さとう",
-          "jp": "はい、コーヒーを {一つ|ひとつ}ですね。",
-          "en": "Yes, one coffee, right?"
-        },
-        {
-          "who": "ケン",
-          "jp": "はい、お{願|ねが}いします。あのう、その ケーキは {何|なん}の ケーキですか。",
-          "en": "Yes, please. Um, what kind of cake is that one?"
-        },
-        {
-          "who": "さとう",
-          "jp": "これは りんごの ケーキですよ。",
-          "en": "This is an apple cake, you know."
-        },
-        {
-          "who": "ケン",
-          "jp": "そうですか。じゃあ、それを {一つ|ひとつ} ください。",
-          "en": "I see. Then one of those, please."
-        },
-        {
-          "who": "メイ",
-          "jp": "わたしは {紅茶|こうちゃ}と その ケーキを ください。",
-          "en": "I would like black tea and that cake, please."
-        },
-        {
-          "who": "さとう",
-          "jp": "{紅茶|こうちゃ}と ケーキですね。ありがとうございます。",
-          "en": "Black tea and cake, right? Thank you."
-        },
-        {
-          "who": "ケン",
-          "jp": "{全部|ぜんぶ}で いくらですか。",
-          "en": "How much is it altogether?"
-        },
-        {
-          "who": "さとう",
-          "jp": "コーヒーは {四百円|よんひゃくえん}、{紅茶|こうちゃ}は {三百五十円|さんびゃくごじゅうえん}、ケーキは {二つ|ふたつ}で {六百円|ろっぴゃくえん}です。{全部|ぜんぶ}で {千三百五十円|せんさんびゃくごじゅうえん}ですよ。",
-          "en": "The coffee is 400 yen, the tea is 350 yen and the cakes are 600 yen for two. It is 1,350 yen altogether."
-        },
-        {
-          "who": "ケン",
-          "jp": "{千三百五十円|せんさんびゃくごじゅうえん}ですね。はい、どうぞ。",
-          "en": "1,350 yen, right? Here you are."
-        },
-        {
-          "who": "さとう",
-          "jp": "ありがとうございました。",
-          "en": "Thank you very much."
-        },
-        {
-          "who": "メイ",
-          "jp": "ケンさん、ありがとうございます。",
-          "en": "Thank you, Ken."
-        },
-        {
-          "who": "ケン",
-          "jp": "どういたしまして。",
-          "en": "You’re welcome."
-        }
-      ],
-      "notes": [
-        {
-          "jp": "いらっしゃいませ",
-          "en": "Welcome. Shop staff say it when you come in."
-        },
-        {
-          "jp": "ありがとうございました",
-          "en": "Thank you. Shop staff say it when you have paid and are leaving."
-        },
-        {
-          "jp": "はい、どうぞ",
-          "en": "Here you are. Said when you hand something over."
-        }
-      ],
-      "exercises": [
-        {
-          "t": "mc",
-          "q": "What does Ken order first?",
-          "opts": [
-            "Coffee",
-            "Tea",
-            "Cake",
-            "Juice"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "What kind of cake is it?",
-          "opts": [
-            "An apple cake",
-            "A cheesecake",
-            "A milk cake",
-            "A fish cake"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "Why does the shop assistant say これ, while Ken says それ?",
-          "opts": [
-            "The cake is near her, so for Ken it is “near you”.",
-            "The cake is far from both of them.",
-            "She is talking about a different cake."
-          ],
-          "a": 0,
-          "why": "こ is near the speaker, そ is near the listener. The cake is near her, so she says これ and Ken says それ."
-        },
-        {
-          "t": "mc",
-          "q": "What does Mei have?",
-          "opts": [
-            "Black tea and cake",
-            "Coffee and cake",
-            "Black tea only",
-            "Coffee and tea"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Type the price of the black tea in Japanese.",
-          "a": [
-            "{三百五十円|さんびゃくごじゅうえん}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type the total in Japanese.",
-          "a": [
-            "{千三百五十円|せんさんびゃくごじゅうえん}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "How much is it altogether?",
-          "w": [
-            "{全部|ぜんぶ}で",
-            "いくら",
-            "です",
-            "か"
-          ],
-          "x": [
-            "だれ",
-            "の"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "r1",
-      "type": "reading",
-      "title": "Shopping for the party",
-      "sub": "A price puzzle and a “whose is it?” game",
-      "min": 10,
-      "setting": "Mei tells us about the afternoon before the class party. Tap a sentence to see what it means. There is a price puzzle and a game with clues: try to solve them before you read the answers!",
-      "extra": [
-        {
-          "jp": "メモ",
-          "en": "note, list"
-        },
-        {
-          "jp": "{店|みせ}の {人|ひと}",
-          "en": "shop assistant, person in the shop"
-        },
-        {
-          "jp": "メイ「…」",
-          "en": "Mei: “…”. A name followed by 「 」 shows who is speaking."
-        },
-        {
-          "jp": "みんな",
-          "en": "everyone, all"
-        },
-        {
-          "jp": "ゲーム",
-          "en": "game"
-        },
-        {
-          "jp": "カード",
-          "en": "card"
-        },
-        {
-          "jp": "{答|こた}え",
-          "en": "answer"
-        },
-        {
-          "jp": "だれのでしょう",
-          "en": "I wonder whose it is?"
-        },
-        {
-          "jp": "いい",
-          "en": "good, nice (before a noun)"
-        }
-      ],
-      "paras": [
-        {
-          "h": "Today",
-          "s": [
-            {
-              "jp": "{今日|きょう}は {日本語|にほんご}の クラスの パーティーです。",
-              "en": "Today is the Japanese class party."
-            },
-            {
-              "jp": "パーティーは {午後|ごご} {六時|ろくじ}です。",
-              "en": "The party is at 6 p.m."
-            },
-            {
-              "jp": "{今|いま}は {午後|ごご} {二時|にじ}です。",
-              "en": "It is 2 p.m. now."
-            },
-            {
-              "jp": "わたしと ケンさんと リサさんの {買|か}い{物|もの}です。",
-              "en": "It is shopping time for Ken, Lisa and me."
-            },
-            {
-              "jp": "ここは {駅|えき}です。{店|みせ}は あそこです。",
-              "en": "This is the station. The shops are over there."
-            }
-          ]
-        },
-        {
-          "h": "The list",
-          "s": [
-            {
-              "jp": "これは わたしの メモです。",
-              "en": "This is my list."
-            },
-            {
-              "jp": "「りんご、パン、ジュース、ケーキ」。",
-              "en": "“Apples, bread, juice, cake.”"
-            },
-            {
-              "jp": "わたしの {買|か}い{物|もの}は りんごと パンです。",
-              "en": "My shopping is apples and bread."
-            },
-            {
-              "jp": "ケンさんの {買|か}い{物|もの}は ジュースです。",
-              "en": "Ken’s shopping is juice."
-            },
-            {
-              "jp": "リサさんの {買|か}い{物|もの}は ケーキです。",
-              "en": "Lisa’s shopping is the cake."
-            }
-          ]
-        },
-        {
-          "h": "The fruit shop",
-          "s": [
-            {
-              "jp": "{果物|くだもの}の {店|みせ}は あそこです。",
-              "en": "The fruit shop is over there."
-            },
-            {
-              "jp": "{店|みせ}の {人|ひと}「いらっしゃいませ。」",
-              "en": "Shop assistant: “Welcome.”"
-            },
-            {
-              "jp": "メイ「すみません、この りんごは いくらですか。」",
-              "en": "Mei: “Excuse me, how much is this apple?”"
-            },
-            {
-              "jp": "{店|みせ}の {人|ひと}「{一つ|ひとつ} {百円|ひゃくえん}ですよ。」",
-              "en": "Shop assistant: “It is 100 yen each.”"
-            },
-            {
-              "jp": "メイ「じゃあ、りんごを {四つ|よっつ} ください。」",
-              "en": "Mei: “Then four apples, please.”"
-            },
-            {
-              "jp": "{店|みせ}の {人|ひと}「はい。{四つ|よっつ}で {四百円|よんひゃくえん}です。」",
-              "en": "Shop assistant: “Yes. Four for 400 yen.”"
-            },
-            {
-              "jp": "メイ「ありがとうございます。」",
-              "en": "Mei: “Thank you.”"
-            }
-          ]
-        },
-        {
-          "h": "The bread shop",
-          "s": [
-            {
-              "jp": "パンの {店|みせ}は こちらです。",
-              "en": "The bread shop is this way."
-            },
-            {
-              "jp": "パンは {一つ|ひとつ} {百五十円|ひゃくごじゅうえん}です。",
-              "en": "The bread is 150 yen each."
-            },
-            {
-              "jp": "メイ「すみません、パンを {三つ|みっつ} ください。」",
-              "en": "Mei: “Excuse me, three loaves of bread, please.”"
-            },
-            {
-              "jp": "{店|みせ}の {人|ひと}「{三つ|みっつ}で {四百五十円|よんひゃくごじゅうえん}です。」",
-              "en": "Shop assistant: “Three for 450 yen.”"
-            },
-            {
-              "jp": "メイ「はい、どうぞ。」",
-              "en": "Mei: “Here you are.”"
-            },
-            {
-              "jp": "{店|みせ}の {人|ひと}「ありがとうございました。」",
-              "en": "Shop assistant: “Thank you very much.”"
-            }
-          ]
-        },
-        {
-          "h": "Ken’s juice",
-          "s": [
-            {
-              "jp": "ケンさんの ジュースは あちらです。",
-              "en": "Ken’s juice is that way."
-            },
-            {
-              "jp": "ケン「すみません、ジュースは どこですか。」",
-              "en": "Ken: “Excuse me, where is the juice?”"
-            },
-            {
-              "jp": "{店|みせ}の {人|ひと}「ジュースは あちらですよ。」",
-              "en": "Shop assistant: “The juice is that way.”"
-            },
-            {
-              "jp": "ジュースは {一つ|ひとつ} {二百円|にひゃくえん}です。",
-              "en": "The juice is 200 yen each."
-            },
-            {
-              "jp": "ケン「ジュースを {二つ|ふたつ} ください。」",
-              "en": "Ken: “Two juices, please.”"
-            },
-            {
-              "jp": "{店|みせ}の {人|ひと}「{二つ|ふたつ}で {四百円|よんひゃくえん}です。」",
-              "en": "Shop assistant: “Two for 400 yen.”"
-            }
-          ]
-        },
-        {
-          "h": "Lisa’s cake",
-          "s": [
-            {
-              "jp": "ケーキの {店|みせ}は あそこです。",
-              "en": "The cake shop is over there."
-            },
-            {
-              "jp": "リサ「この ケーキは {一つ|ひとつ} {三百円|さんびゃくえん}ですね。」",
-              "en": "Lisa: “This cake is 300 yen each, isn’t it?”"
-            },
-            {
-              "jp": "{店|みせ}の {人|ひと}「はい、そうです。」",
-              "en": "Shop assistant: “Yes, that’s right.”"
-            },
-            {
-              "jp": "リサ「じゃあ、ケーキを {二つ|ふたつ} ください。」",
-              "en": "Lisa: “Then two cakes, please.”"
-            },
-            {
-              "jp": "{店|みせ}の {人|ひと}「{二つ|ふたつ}で {六百円|ろっぴゃくえん}です。」",
-              "en": "Shop assistant: “Two for 600 yen.”"
-            },
-            {
-              "jp": "リサ「ありがとうございます。」",
-              "en": "Lisa: “Thank you.”"
-            }
-          ]
-        },
-        {
-          "h": "The shopping card",
-          "s": [
-            {
-              "jp": "カード1。",
-              "en": "Card 1."
-            },
-            {
-              "jp": "「りんごは {四百円|よんひゃくえん}です。パンは {四百五十円|よんひゃくごじゅうえん}です。ジュースは {四百円|よんひゃくえん}です。ケーキは {六百円|ろっぴゃくえん}です。{全部|ぜんぶ}で いくらでしょう。」",
-              "en": "“The apples are 400 yen. The bread is 450 yen. The juice is 400 yen. The cake is 600 yen. How much is it altogether?”"
-            }
-          ]
-        },
-        {
-          "h": "At six o’clock",
-          "s": [
-            {
-              "jp": "{午後|ごご} {六時|ろくじ}です。パーティーです。",
-              "en": "It is 6 p.m. It is the party."
-            },
-            {
-              "jp": "{田中|たなか}{先生|せんせい}も {山田|やまだ}{先生|せんせい}も ここです。",
-              "en": "Tanaka-sensei and Yamada-sensei are here too."
-            },
-            {
-              "jp": "りんごと パンと ジュースと ケーキは ここです。",
-              "en": "The apples, the bread, the juice and the cakes are here."
-            },
-            {
-              "jp": "パーティーの ゲームは 「だれのでしょう」です。",
-              "en": "The party game is “Whose is it?”"
-            },
-            {
-              "jp": "{田中|たなか}{先生|せんせい}「これは {帽子|ぼうし}です。これは {傘|かさ}です。これは {電話|でんわ}です。」",
-              "en": "Tanaka-sensei: “This is a hat. This is an umbrella. This is a phone.”"
-            },
-            {
-              "jp": "{田中|たなか}{先生|せんせい}「メイさんと ケンさんと リサさんのです。だれのでしょう。」",
-              "en": "Tanaka-sensei: “They belong to Mei, Ken and Lisa. Whose is whose?”"
-            }
-          ]
-        },
-        {
-          "h": "The clues",
-          "s": [
-            {
-              "jp": "カード2。",
-              "en": "Card 2."
-            },
-            {
-              "jp": "「{傘|かさ}は リサさんのじゃありません。メイさんのじゃありません。」",
-              "en": "“The umbrella is not Lisa’s. It is not Mei’s.”"
-            },
-            {
-              "jp": "カード3。",
-              "en": "Card 3."
-            },
-            {
-              "jp": "「{電話|でんわ}は メイさんのじゃありません。」",
-              "en": "“The phone is not Mei’s.”"
-            },
-            {
-              "jp": "カード4。",
-              "en": "Card 4."
-            },
-            {
-              "jp": "「{帽子|ぼうし}は ケンさんのじゃありません。」",
-              "en": "“The hat is not Ken’s.”"
-            },
-            {
-              "jp": "{傘|かさ}は だれのでしょう。{帽子|ぼうし}は だれのでしょう。{電話|でんわ}は だれのでしょう。",
-              "en": "Whose is the umbrella? Whose is the hat? Whose is the phone?"
-            }
-          ]
-        },
-        {
-          "h": "The answers",
-          "s": [
-            {
-              "jp": "{答|こた}えは…",
-              "en": "The answers are…"
-            },
-            {
-              "jp": "カード1は {全部|ぜんぶ}で {千八百五十円|せんはっぴゃくごじゅうえん}です。",
-              "en": "Card 1 is 1,850 yen altogether."
-            },
-            {
-              "jp": "{傘|かさ}は ケンさんのです。",
-              "en": "The umbrella is Ken’s."
-            },
-            {
-              "jp": "{帽子|ぼうし}は わたしのです。",
-              "en": "The hat is mine."
-            },
-            {
-              "jp": "{電話|でんわ}は リサさんのです。",
-              "en": "The phone is Lisa’s."
-            },
-            {
-              "jp": "いい パーティーです。",
-              "en": "It is a good party."
-            },
-            {
-              "jp": "みなさん、ありがとうございます。",
-              "en": "Thank you, everyone."
-            },
-            {
-              "jp": "{田中|たなか}{先生|せんせい}「どういたしまして。」",
-              "en": "Tanaka-sensei: “You’re welcome.”"
-            }
-          ]
-        }
-      ],
-      "exercises": [
-        {
-          "t": "mc",
-          "q": "What time is the party?",
-          "opts": [
-            "6 p.m.",
-            "2 p.m.",
-            "6:30 p.m.",
-            "9 p.m."
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "Whose shopping is the juice?",
-          "opts": [
-            "Ken’s",
-            "Mei’s",
-            "Lisa’s",
-            "Tanaka-sensei’s"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "How much is one apple?",
-          "opts": [
-            "100 yen",
-            "150 yen",
-            "400 yen",
-            "10 yen"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "How much do the three loaves of bread cost altogether?",
-          "opts": [
-            "450 yen",
-            "150 yen",
-            "350 yen",
-            "1,450 yen"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "How many cakes does Lisa buy? Type the word in Japanese.",
-          "a": [
-            "{二つ|ふたつ}"
-          ],
-          "why": "Lisa asks for ケーキを {二つ|ふたつ}.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "mc",
-          "q": "Where is the juice?",
-          "opts": [
-            "That way (あちら)",
-            "Over there (あそこ)",
-            "This way (こちら)",
-            "Here (ここ)"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Card 1: add up the four prices and type the total in Japanese.",
-          "a": [
-            "{千八百五十円|せんはっぴゃくごじゅうえん}"
-          ],
-          "why": "400 + 450 + 400 + 600 = 1,850: {千|せん} + {八百|はっぴゃく} + {五十|ごじゅう}.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "mc",
-          "q": "Whose umbrella is it?",
-          "opts": [
-            "Ken’s",
-            "Mei’s",
-            "Lisa’s"
-          ],
-          "a": 0,
-          "why": "Card 2 says it is not Lisa’s and not Mei’s, so it must be Ken’s."
-        },
-        {
-          "t": "mc",
-          "q": "Whose hat is it?",
-          "opts": [
-            "Mei’s",
-            "Ken’s",
-            "Lisa’s"
-          ],
-          "a": 0,
-          "why": "Card 4 says it is not Ken’s. The phone is Lisa’s, so the hat is Mei’s."
-        },
-        {
-          "t": "fill",
-          "q": "Who owns the phone? Type the name in Japanese.",
-          "a": [
-            "リサ"
-          ],
-          "why": "Card 3 says it is not Mei’s. The umbrella is Ken’s, so the phone is Lisa’s.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        }
-      ]
-    },
-    {
-      "id": "p1",
-      "type": "practice",
-      "title": "Mixed practice",
-      "sub": "Everything from this chapter, mixed up",
-      "min": 8,
-      "exercises": [
-        {
-          "t": "mc",
-          "q": "You point at a clock on the far wall. Which word do you use?",
-          "opts": [
-            "あれ",
-            "これ",
-            "それ"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Type the missing word.",
-          "jp": "＿ {本|ほん}は {私|わたし}の {本|ほん}です。",
-          "en": "This book is my book.",
-          "a": [
-            "この"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Type the missing word.",
-          "jp": "{図書館|としょかん}は ＿＿ですか。",
-          "en": "Where is the library?",
-          "a": [
-            "どこ"
-          ]
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "The toilet is over there.",
-          "w": [
-            "トイレ",
-            "は",
-            "あそこ",
-            "です"
-          ],
-          "x": [
-            "どこ",
-            "か"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "Whose umbrella is that over there?",
-          "a": [
-            "あの {傘|かさ}は だれのですか。",
-            "あれは だれの {傘|かさ}ですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "mc",
-          "q": "Which one is right?",
-          "opts": [
-            "その かばん",
-            "それ かばん",
-            "それの かばん"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "How do you answer? (It is a book.)",
-          "jp": "これは {本|ほん}ですか、{雑誌|ざっし}ですか。",
-          "opts": [
-            "{本|ほん}です。",
-            "はい、{本|ほん}です。",
-            "いいえ、{本|ほん}です。"
-          ],
-          "a": 0
-        },
-        {
-          "t": "fill",
-          "q": "Type 500 yen in Japanese.",
-          "a": [
-            "{五百円|ごひゃくえん}"
-          ]
-        },
-        {
-          "t": "fill",
-          "q": "Type 8,000 yen in Japanese.",
-          "a": [
-            "{八千円|はっせんえん}"
-          ],
-          "why": "8,000 is はっせん, with a small っ."
-        },
-        {
-          "t": "fill",
-          "q": "Type “five things” in Japanese.",
-          "a": [
-            "{五つ|いつつ}"
-          ],
-          "why": "Five things is いつつ."
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "Two apples, please.",
-          "a": [
-            "りんごを {二つ|ふたつ} ください。"
-          ],
-          "hint": "Type it as it is written: を is “wo”."
-        },
-        {
-          "t": "fill",
-          "q": "Say it in Japanese.",
-          "en": "How much is this cake?",
-          "a": [
-            "この ケーキは いくらですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "mc",
-          "q": "Which ending asks the other person to agree?",
-          "opts": [
-            "これは {日本語|にほんご}の {本|ほん}ですね。",
-            "これは {日本語|にほんご}の {本|ほん}ですよ。",
-            "これは {日本語|にほんご}の {本|ほん}です。"
-          ],
-          "a": 0
-        },
-        {
-          "t": "mc",
-          "q": "What does this question ask?",
-          "jp": "あの {店|みせ}は {何|なん}の {店|みせ}ですか。",
-          "opts": [
-            "What kind of shop is that?",
-            "Whose shop is that?",
-            "Where is that shop?"
-          ],
-          "a": 0
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "It is Ken’s.",
-          "w": [
-            "ケンさん",
-            "の",
-            "です"
-          ],
-          "x": [
-            "は",
-            "か"
-          ]
-        },
-        {
-          "t": "mc",
-          "q": "Which word is the polite form of どこ?",
-          "opts": [
-            "どちら",
-            "あちら",
-            "こちら"
-          ],
-          "a": 0
-        }
-      ]
-    },
-    {
       "id": "t1",
       "type": "test",
       "title": "Chapter test",
@@ -7557,7 +7558,8 @@
             "じゃありません",
             "じゃないです",
             "ではありません"
-          ]
+          ],
+          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk."
         },
         {
           "t": "mc",
@@ -7577,8 +7579,8 @@
           "jp": "それは {私|わたし}のです。",
           "opts": [
             "It stands for a noun that is left out (“mine”).",
-            "It asks a question.",
-            "It means “also”."
+            "It turns the sentence into a polite question.",
+            "It means “also”, as in “mine too”."
           ],
           "a": 0
         },
@@ -7708,7 +7710,8 @@
             "それは {私|わたし}のじゃないです。",
             "それは {私|わたし}のではありません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk."
         },
         {
           "t": "fill",
@@ -7978,7 +7981,7 @@
         {
           "t": "mc",
           "k": "rd",
-          "q": "What kind of cake is it?",
+          "q": "What is the cake made with?",
           "ctx": [
             "その ケーキは {何|なん}の ケーキですか。",
             "これは りんごの ケーキですよ。"
@@ -7993,7 +7996,7 @@
         {
           "t": "mc",
           "k": "rd",
-          "q": "How much is one apple?",
+          "q": "What does one apple cost?",
           "ctx": [
             "りんごを {三つ|みっつ} ください。",
             "{全部|ぜんぶ}で {三百円|さんびゃくえん}です。"
@@ -8066,6 +8069,734 @@
             "How much the tea is."
           ],
           "a": 0
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "You hand someone the tea they asked for. Which word do you say as you give it?",
+          "opts": [
+            "どうぞ。",
+            "ください。",
+            "いらっしゃいませ。",
+            "あのう。"
+          ],
+          "a": 0,
+          "why": "どうぞ means “please, go ahead” or “here you are”."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "You need a moment to think before you answer. Which word fills the pause?",
+          "opts": [
+            "えーと。",
+            "どうぞ。",
+            "いらっしゃいませ。",
+            "ありがとうございました。"
+          ],
+          "a": 0,
+          "why": "えーと is “let me see…” while you think."
+        },
+        {
+          "t": "fill",
+          "k": "ph",
+          "q": "Type the missing word.",
+          "jp": "コーヒーを {一つ|ひとつ}、＿＿＿＿＿＿＿＿＿＿。",
+          "en": "One coffee, please.",
+          "a": [
+            "おねがいします",
+            "ください"
+          ],
+          "why": "Both ください and お{願|ねが}いします are polite ways to ask."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "The assistant says 「ケーキは {二つ|ふたつ}ですね。」 but you want three. What do you say?",
+          "opts": [
+            "いいえ、{三つ|みっつ}です。",
+            "はい、そうです。",
+            "どうぞ。",
+            "いらっしゃいませ。"
+          ],
+          "a": 0,
+          "why": "ね checks that the assistant understood you. You say いいえ and then give the right number."
+        },
+        {
+          "t": "fill",
+          "k": "ph",
+          "q": "Type the word shop staff say when you walk in: “Welcome”.",
+          "a": [
+            "いらっしゃいませ"
+          ],
+          "why": "いらっしゃいませ is “welcome”. Staff say it when a customer comes in."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "Which ending gives the listener information, a bit like “I’m telling you”?",
+          "opts": [
+            "よ",
+            "ね",
+            "か",
+            "も"
+          ],
+          "a": 0,
+          "why": "よ adds new information with a little push. ね asks for agreement."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "＿＿は ペンです。",
+          "en": "This is a pen.",
+          "a": [
+            "これ"
+          ],
+          "why": "これ is for something near you.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "＿＿ かばんは ケンさんのです。",
+          "en": "That bag (near you) is Ken’s.",
+          "a": [
+            "その"
+          ],
+          "why": "その goes in front of a noun: that bag, near the listener.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "あの {傘|かさ}は だれ＿ですか。",
+          "en": "Whose is that umbrella over there?",
+          "a": [
+            "の"
+          ],
+          "why": "だれの with the noun left out means “whose?”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "メイさんの {帽子|ぼうし}は ＿＿ですか。",
+          "en": "Which one is Mei’s hat?",
+          "a": [
+            "どれ"
+          ],
+          "why": "どれ is “which one?” when you choose from three or more things.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{病院|びょういん}は ＿＿ですか。",
+          "en": "Where is the hospital?",
+          "a": [
+            "どこ"
+          ],
+          "why": "どこ is “where?”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "ここは {学校|がっこう}です。{食堂|しょくどう}は ＿＿＿＿です。",
+          "en": "This is the school. The canteen is over there.",
+          "a": [
+            "あそこ",
+            "あちら"
+          ],
+          "why": "あそこ is “over there”, far from both of you. あちら is the polite form.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "この ペンは ＿＿＿＿ですか。",
+          "en": "How much is this pen?",
+          "a": [
+            "いくら"
+          ],
+          "why": "いくら asks for a price.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "これを {二つ|ふたつ} ＿＿＿＿＿。",
+          "en": "Two of these, please.",
+          "a": [
+            "ください",
+            "おねがいします"
+          ],
+          "why": "〜を ください is the polite way to ask for something.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing ending of the number.",
+          "jp": "パンを {五|いつ}＿ ください。",
+          "en": "Five loaves of bread, please.",
+          "a": [
+            "つ"
+          ],
+          "why": "Things up to ten are counted ひとつ, ふたつ, みっつ… with つ, except ten (とお).",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "これは {日本語|にほんご}の {本|ほん}です＿。",
+          "en": "This is a Japanese book, isn’t it?",
+          "a": [
+            "ね"
+          ],
+          "why": "ね asks the other person to agree.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "トイレは あそこです＿。",
+          "en": "The toilet is over there, you know.",
+          "a": [
+            "よ"
+          ],
+          "why": "よ gives the other person information they may not have.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which of these sentences breaks a rule?",
+          "opts": [
+            "これ {本|ほん}は {私|わたし}のです。",
+            "この {本|ほん}は {私|わたし}のです。",
+            "それは {私|わたし}の {本|ほん}です。",
+            "あれは {辞書|じしょ}ですか。"
+          ],
+          "a": 0,
+          "why": "これ stands alone. In front of a noun you need この: この {本|ほん}."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which one can you use to point at a person?",
+          "opts": [
+            "あの {人|ひと}",
+            "あれ",
+            "それ",
+            "ここ"
+          ],
+          "a": 0,
+          "why": "これ, それ and あれ are for things. For a person say この{人|ひと}, その{人|ひと} or あの{人|ひと}."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Someone asks this question. Which answer does not fit?",
+          "jp": "これは {紅茶|こうちゃ}ですか、{水|みず}ですか。",
+          "opts": [
+            "はい、そうです。",
+            "{水|みず}です。",
+            "{紅茶|こうちゃ}です。",
+            "{紅茶|こうちゃ}じゃありません。{水|みず}です。"
+          ],
+          "a": 0,
+          "why": "Do not answer a choice question with はい or いいえ. Say which option is right."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which sentence means “That is Lisa’s.”?",
+          "opts": [
+            "それは リサさんのです。",
+            "それは リサさんです。",
+            "それは リサさんの {友達|ともだち}です。",
+            "それは リサさんの かばんですか。"
+          ],
+          "a": 0,
+          "why": "の with the noun left out means “’s”. リサさんです would mean “that is Lisa”."
+        },
+        {
+          "t": "order",
+          "k": "gr",
+          "q": "Put the words in order.",
+          "en": "Which one is Mei’s hat?",
+          "w": [
+            "メイさん",
+            "の",
+            "{帽子|ぼうし}",
+            "は",
+            "どれ",
+            "です",
+            "か"
+          ],
+          "x": [
+            "この",
+            "だれ"
+          ],
+          "why": "どれ asks which one of several things."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "This is a dictionary.",
+          "a": [
+            "これは {辞書|じしょ}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Is that a pen?",
+          "a": [
+            "それは ペンですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "That umbrella over there is Ken’s.",
+          "a": [
+            "あの {傘|かさ}は ケンさんのです。",
+            "あの {傘|かさ}は ケンのです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Where is the post office?",
+          "a": [
+            "{郵便局|ゆうびんきょく}は どこですか。",
+            "{郵便局|ゆうびんきょく}は どちらですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "The station is over there.",
+          "a": [
+            "{駅|えき}は あそこです。",
+            "{駅|えき}は あちらです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "How much is this hat?",
+          "a": [
+            "この {帽子|ぼうし}は いくらですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Three apples, please.",
+          "a": [
+            "りんごを {三つ|みっつ} ください。",
+            "りんごを {三つ|みっつ} おねがいします。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Coffee and tea, please.",
+          "a": [
+            "コーヒーと お{茶|ちゃ}を ください。",
+            "コーヒーと お{茶|ちゃ}を おねがいします。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Is this tea or water?",
+          "a": [
+            "これは お{茶|ちゃ}ですか、{水|みず}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Whose hat is that over there?",
+          "a": [
+            "あれは だれの {帽子|ぼうし}ですか。",
+            "あの {帽子|ぼうし}は だれのですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "What kind of shop is this?",
+          "a": [
+            "ここは {何|なん}の {店|みせ}ですか。",
+            "この {店|みせ}は {何|なん}の {店|みせ}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "The post office is not here.",
+          "a": [
+            "{郵便局|ゆうびんきょく}は ここじゃありません。",
+            "{郵便局|ゆうびんきょく}は ここじゃないです。",
+            "{郵便局|ゆうびんきょく}は ここではありません。"
+          ],
+          "why": "Both じゃありません and じゃないです are polite, so both count.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "These shoes are 3,000 yen.",
+          "a": [
+            "この {靴|くつ}は {三千円|さんぜんえん}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "It is 700 yen altogether.",
+          "a": [
+            "{全部|ぜんぶ}で {七百円|ななひゃくえん}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Which one is my bag?",
+          "a": [
+            "{私|わたし}の かばんは どれですか。",
+            "かばんは どれですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "The toilet is this way.",
+          "a": [
+            "トイレは こちらです。",
+            "トイレは ここです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 1,300 yen in Japanese.",
+          "a": [
+            "{千三百円|せんさんびゃくえん}"
+          ],
+          "why": "300 is さんびゃく, with び.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 1,600 yen in Japanese.",
+          "a": [
+            "{千六百円|せんろっぴゃくえん}"
+          ],
+          "why": "600 is ろっぴゃく.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 2,800 yen in Japanese.",
+          "a": [
+            "{二千八百円|にせんはっぴゃくえん}"
+          ],
+          "why": "800 is はっぴゃく.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 1,000 yen in Japanese.",
+          "a": [
+            "{千円|せんえん}"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 2,400 yen in Japanese.",
+          "a": [
+            "{二千四百円|にせんよんひゃくえん}"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 7,000 yen in Japanese.",
+          "a": [
+            "{七千円|ななせんえん}"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 400 yen in Japanese.",
+          "a": [
+            "{四百円|よんひゃくえん}"
+          ],
+          "why": "400 is よんひゃく, with no sound change.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 5,300 yen in Japanese.",
+          "a": [
+            "{五千三百円|ごせんさんびゃくえん}"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type 10,000 yen in Japanese.",
+          "a": [
+            "{一万円|いちまんえん}"
+          ],
+          "why": "10,000 is いちまん, with いち.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type “two things” in Japanese.",
+          "a": [
+            "{二つ|ふたつ}"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type “six things” in Japanese.",
+          "a": [
+            "{六つ|むっつ}"
+          ],
+          "why": "Six things is むっつ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "k": "nt",
+          "q": "How much is this?",
+          "jp": "{四百五十円|よんひゃくごじゅうえん}",
+          "opts": [
+            "450 yen",
+            "540 yen",
+            "4,500 yen",
+            "400 yen"
+          ],
+          "a": 0,
+          "why": "{四百五十円|よんひゃくごじゅうえん}: four hundred and fifty."
+        },
+        {
+          "t": "mc",
+          "k": "nt",
+          "q": "Which price is ごせんろっぴゃくえん?",
+          "opts": [
+            "5,600 yen",
+            "5,060 yen",
+            "6,500 yen",
+            "560 yen"
+          ],
+          "a": 0,
+          "why": "ごせん is 5,000 and ろっぴゃく is 600."
+        },
+        {
+          "t": "mc",
+          "k": "nt",
+          "q": "How many is ここのつ?",
+          "opts": [
+            "9",
+            "6",
+            "7",
+            "10"
+          ],
+          "a": 0,
+          "why": "ここのつ is nine things. Ten is とお."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Which drink is cheaper?",
+          "ctx": [
+            "ここは {喫茶店|きっさてん}です。コーヒーは {四百円|よんひゃくえん}です。{紅茶|こうちゃ}は {三百五十円|さんびゃくごじゅうえん}です。"
+          ],
+          "opts": [
+            "Black tea",
+            "Coffee",
+            "They cost the same",
+            "You cannot tell"
+          ],
+          "a": 0,
+          "why": "{紅茶|こうちゃ} is 350 yen and コーヒー is 400 yen."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Which is more expensive?",
+          "ctx": [
+            "メイ：この かばんは {千五百円|せんごひゃくえん}です。",
+            "ケン：その {靴|くつ}は {二千円|にせんえん}ですね。"
+          ],
+          "opts": [
+            "The shoes",
+            "The bag",
+            "They cost the same",
+            "You cannot tell"
+          ],
+          "a": 0,
+          "why": "The bag is 1,500 yen and the shoes are 2,000 yen."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Who owns the umbrella?",
+          "ctx": [
+            "リサ：あれは ケンさんの {傘|かさ}ですか。",
+            "ケン：いいえ、{私|わたし}のじゃありません。メイさんのです。"
+          ],
+          "opts": [
+            "Mei’s",
+            "Ken’s",
+            "Lisa’s",
+            "The teacher’s"
+          ],
+          "a": 0,
+          "why": "Ken says it is not his, and gives メイさんの, Mei’s."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "How much is one cake?",
+          "ctx": [
+            "ケーキを {三つ|みっつ} ください。{全部|ぜんぶ}で {九百円|きゅうひゃくえん}ですね。"
+          ],
+          "opts": [
+            "300 yen",
+            "900 yen",
+            "270 yen",
+            "600 yen"
+          ],
+          "a": 0,
+          "why": "900 yen for three cakes is 300 yen each."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What does this person want?",
+          "ctx": [
+            "{私|わたし}は パンと {牛乳|ぎゅうにゅう}を ください。パンは {二つ|ふたつ}です。"
+          ],
+          "opts": [
+            "Two loaves of bread and some milk",
+            "Two loaves of bread and some tea",
+            "One loaf of bread and some milk",
+            "Two cakes and some milk"
+          ],
+          "a": 0,
+          "why": "パンと {牛乳|ぎゅうにゅう}: bread and milk. The bread is {二つ|ふたつ}, two."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What does the shop sell?",
+          "ctx": [
+            "A：これは {何|なん}の {店|みせ}ですか。",
+            "B：{果物|くだもの}の {店|みせ}です。りんごは {百円|ひゃくえん}ですよ。"
+          ],
+          "opts": [
+            "Fruit",
+            "Bread",
+            "Cakes",
+            "Books"
+          ],
+          "a": 0,
+          "why": "{果物|くだもの}の {店|みせ} is a fruit shop."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Whose watch is it?",
+          "ctx": [
+            "リサ：ケンさん、その {時計|とけい}は {私|わたし}のですよ。",
+            "ケン：すみません。"
+          ],
+          "opts": [
+            "Lisa’s",
+            "Ken’s",
+            "Mei’s",
+            "The teacher’s"
+          ],
+          "a": 0,
+          "why": "Lisa says {私|わたし}の, “mine”."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "How many things does Ken ask for altogether?",
+          "ctx": [
+            "ケン：{水|みず}を {二つ|ふたつ}、パンを {三つ|みっつ}、りんごを {五つ|いつつ} ください。"
+          ],
+          "opts": [
+            "10",
+            "8",
+            "12",
+            "23"
+          ],
+          "a": 0,
+          "why": "2 + 3 + 5 = 10."
         }
       ],
       "pass": 80

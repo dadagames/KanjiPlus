@@ -116,7 +116,9 @@ A `kana` step has `blocks` like a grammar step, with two more block kinds, and `
 - `kana` is a chart. Every row has a label `l`, a number of columns `n` and its cells `c` (`[glyph, romaji]`, or `null` for an empty place). A button above the chart covers the romaji so the reader can test themselves.
 - `words` is a short list of words the reader can read with the kana they know so far (`jp`, `en`).
 - Add `"big": 1` to an exercise to show its kana in a large size (kana drills use it for `mc` and `match`).
+- Every `kana` step shows a card at the bottom, "Write these hiragana" (or katakana), that opens the Writing page's lessons for the kana of that step. The kana are taken from the charts of the step: the single kana of every `kana` block (a chart of 8 or more rows made only of single kana is a review chart and is skipped), and the small kana (ゃ ゅ ょ ァ ィ and so on) inside combined sounds such as きゃ. Add `"write": "っ"` to the step for kana that are taught in the text and not in a chart (a string of kana, in any order). The stroke data is in `index.html` (`KWK`), for every hiragana and katakana, the voiced and p-sounds, the small kana and ー. A step with no kana to write shows no card.
 - Only use kana that earlier steps taught in the words and the questions of a step.
+- Put the `kana` steps after the normal steps (vocabulary, grammar, dialogues, story, practice) and before the test, so a learner meets real Japanese first and the writing systems as a separate track. The steps are done in the order of `parts`, and progress is saved under each step's `id`, so the order can change without losing anything.
 
 ### `practice` and `test`
 
@@ -126,7 +128,8 @@ A `kana` step has `blocks` like a grammar step, with two more block kinds, and `
 
 - `words` of them (default 40% of `count`) are made from the chapter's word lists and are always typed (never multiple choice).
 - The rest come from the pool. `mix` says how many to take of each kind first; the kind of a question is its `k` tag. Whatever is left over is filled from the pool at random.
-- The learner needs `pass` percent (default 80) right at the first try.
+- The page remembers which questions a learner was asked (a short list of fingerprints in the test's progress record) and draws the ones asked least recently first. A pool therefore has to be big: a run takes 17 questions from the pool (25 minus 8 words), and a pool of 120 questions gives about seven runs without a single repeat. Aim for at least 16 `ph`, 34 `gr`, 28 `tr`, 24 `nt` and 18 `rd` questions for the `mix` below.
+- The learner needs `pass` percent (default 80) right.
 
 ```json
 { "id": "t1", "type": "test", "title": "Chapter test", "sub": "...", "min": 12, "count": 25, "pass": 80,
@@ -134,7 +137,11 @@ A `kana` step has `blocks` like a grammar step, with two more block kinds, and `
   "exercises": [ ... ] }
 ```
 
-Write the pool with at least twice as many questions of each kind as `mix` asks for, so every run is different. Every question in a test has to make sense on its own: nothing that can only be answered by remembering a story or a dialogue ("What is Tanaka's job?"). A question about a text shows that text on screen with `ctx` (see below).
+How a test run goes: there is no help (no romaji and no English on tap), every question is asked **once**, and a bar shows green for every right answer and red for every wrong one. When the bar is full the score is final and saved. Then the learner can go over the questions they missed (revision) or skip that; revision never changes the score. A test never shows romaji over kana the learner has learnt. A chapter with `"romaji": "all"` keeps the romaji over katakana only in its test, because katakana is taught in the next chapter.
+
+Every question in a test has to make sense on its own: nothing that can only be answered by remembering a story or a dialogue ("What is Tanaka's job?"). A question about a text shows that text on screen with `ctx` (see below). Do not put hints in a test question that give the answer away; `hint` is for how to type (the particle は is typed "ha"), and `why` is only shown after the answer.
+
+A typed answer that is wrong gets one more chance when it is worth it: the learner is asked to check it (and can fix it or hand it in as it is) when it is a letter or two off the right answer (no tolerance up to 3 letters, one slip for 4 to 6, two for 7 or more), when it is the casual form of a polite answer (`ありがとう` for `ありがとうございます`, `じゃない` for `じゃありません`), or when it matches a `near` entry (see below). The learner can type katakana with capital letters or the ア button; answers are compared without telling hiragana and katakana apart, so write answers in hiragana (or kanji with its reading) and the katakana spelling is accepted too.
 
 The `k` tags the end screen groups its score by: `ph` Phrases, `gr` Grammar, `tr` Translation, `nt` Numbers and time, `rd` Reading. Word questions made by the page carry the tag `w` (Words).
 
@@ -157,8 +164,9 @@ Other fields every exercise may have:
 | `hint` | The small line under a typed answer (instead of "Type in romaji. It turns into kana as you type."). Use it when the answer has a trap, for example that the particle は is typed "ha". |
 | `ctx` | A list of lines of Japanese (with `{漢字|かんじ}` as usual) shown in a box above the question, for questions about a short text. Use it for every reading question in a test. |
 | `k` | The part of the test the question belongs to (see `test`). |
+| `near` | Wrong answers that are worth a second try, for a typed question: `[{ "a": ["ありがとう"], "say": "That is the casual form. Add ございます to make it polite." }]`. If the learner types one of the `a` answers (in kana), the page shows `say` (with the title `title`, default "Use the polite form.") and lets them fix the answer or hand it in as it is. |
 
-A wrong answer comes back later in the same run. The score is the share answered right at the first try, shown as a percentage. The chapter page shows each step's best score; a step counts as done after its first finished run, and a test only when it reaches the pass mark. In practice, prefer typing and building sentences to multiple choice and matching: a learner can guess a multiple-choice question without knowing the answer.
+In a practice step or a lesson step a wrong answer comes back later in the same run, and the score is the share answered right at the first try, shown as a percentage. In a test every question is asked once and the score is the share of questions answered right (see `test`). The chapter page shows each step's best score; a step counts as done after its first finished run, and a test only when it reaches the pass mark. In practice, prefer typing and building sentences to multiple choice and matching: a learner can guess a multiple-choice question without knowing the answer.
 
 ## What the Review tab takes from a chapter
 
@@ -175,6 +183,6 @@ Two words with the same spelling and reading are one item, whichever chapter the
 - The file is valid JSON and its `id` matches the line in `index.json`.
 - Every `mc` has `a` inside `opts`, and no two options are the same.
 - Every `{漢字|よみ}` has both parts, and `**` comes in pairs.
-- A test has its own questions: none is a copy of a question in a step, every reading question has its `ctx`, and the pool is at least twice as big as one run needs.
+- A test has its own questions: none is a copy of a question in a step, every reading question has its `ctx`, and the pool is big enough for several runs without repeats (see `test`). Every typed question lists all the natural ways to say it (with or without 私は, with or without さん, `じゃありません` and `じゃないです` and `ではありません`).
 - Words and grammar in a chapter only use what earlier steps or earlier chapters taught (and the story's `extra` list).
 - All text is your own writing.
