@@ -6,6 +6,7 @@
     { "id": "3", "file": "ch3.json", "title": "My day", "jp": "まいにち なにを しますか" },
     { "id": "4", "file": "ch4.json", "title": "Last weekend", "jp": "せんしゅうまつ なにを しましたか" },
     { "id": "5", "file": "ch5.json", "title": "Describing things", "jp": "どんな ところですか" },
-    { "id": "6", "file": "ch6.json", "title": "Home and family", "jp": "うちに なにが ありますか" }
+    { "id": "6", "file": "ch6.json", "title": "Home and family", "jp": "うちに なにが ありますか" },
+    { "id": "7", "file": "ch7.json", "title": "Please do", "jp": "どうぞ みて ください" }
   ]
 }
