@@ -9710,7 +9710,9 @@ document.addEventListener('change',e=>{
    of the due count and of the session. Typing questions are the ones Practice uses (radicals ask the name, kanji and words the meaning and the reading). */
 const RZ_P='Z',RZ_BIG=150,RZ_STAGES=[1,2,3,4,5,6,7,8];
 const rzKey=id=>RZ_P+id;
-const rzOn=it=>{const r=S.srs[RZ_P+it.id];return!!(r&&!r.x)};   // resurrected here (and not sent back)
+/* a record made while the demo data was on (d:1) only counts while the demo data is on: its item number means nothing in a real account, and progress made before connecting moves over to the account that connects */
+const rzRec=key=>{const r=S.srs[key];return r&&r.d&&S.source!=='sample'?null:r};
+const rzOn=it=>{const r=rzRec(RZ_P+it.id);return!!(r&&!r.x)};   // resurrected here (and not sent back)
 const isRzKey=k=>typeof k==='string'&&k.charCodeAt(0)===90&&/^Z\d+$/.test(k);
 const rzStart=()=>{const s=Math.round(+S.cfg.zStart);return s>=1&&s<=8?s:1};
 const rzLive=x=>x.it.srs>=9;
@@ -9718,7 +9720,7 @@ function rzAll(){
   const out=[];if(!(S.D&&S.D.by))return out;
   for(const key in S.srs){
     if(key.charCodeAt(0)!==90||!isRzKey(key))continue;
-    const r=S.srs[key];if(!r||r.x)continue;
+    const r=rzRec(key);if(!r||r.x)continue;
     const it=S.D.by.get(+key.slice(1));if(it)out.push({key,id:it.id,it,r});
   }
   return out;
@@ -9741,9 +9743,10 @@ function rzAdd(ids,stage){
   for(const id of ids){
     const it=S.D&&S.D.by.get(+id);
     if(!it||!(it.srs>=9)){skipped++;continue}
-    const key=rzKey(it.id),old=S.srs[key];
+    const key=rzKey(it.id),old=rzRec(key);
     if(old&&!old.x){kept++;continue}
     S.srs[key]={s:stage,n:t,c:old?old.c||0:0,w:old?old.w||0:0,u:t,a:t};
+    if(S.source==='sample')S.srs[key].d=1;
     added++;
   }
   if(added)persistLater('srs',()=>S.srs);
@@ -9752,7 +9755,7 @@ function rzAdd(ids,stage){
 function rzWhy(it){
   const d=it.burned?Math.max(0,Math.round((nowS()-it.burned)/DAY)):null;
   const when=d==null?'Burned':d<1?'Burned today':d===1?'Burned yesterday':d<90?'Burned '+d+' days ago':'Burned '+Math.round(d/30.44)+' months ago';
-  const r=S.srs[rzKey(it.id)];
+  const r=rzRec(rzKey(it.id));
   return when+(r&&!r.x?' · resurrected here, '+stageName(r.s):'');
 }
 function rzToast(r,st){
@@ -9784,7 +9787,7 @@ const rzStgNote=()=>` <a href="#watchlist" data-act="zPick">Resurrect burned ite
 /* the block at the bottom of an item's sheet, for an item that is burned on WaniKani */
 function zSheetHtml(it){
   if(!it||!(it.srs>=9)||!S.D)return'';
-  const key=rzKey(it.id),r=S.srs[key],on=!!(r&&!r.x);
+  const key=rzKey(it.id),r=rzRec(key),on=!!(r&&!r.x);
   if(on){
     const when=r.s>=9?'burned again, no more reviews':r.n?(r.n<=nowS()?'due now':'next review in '+inText(r.n)):'';
     return`<div class="zsheet"><h4 class="subhead">Resurrected in KanjiPlus</h4>
