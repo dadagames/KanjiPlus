@@ -1,0 +1,6555 @@
+{
+  "id": "8",
+  "title": "Wants, reasons, comparisons",
+  "jp": "なにが したいですか",
+  "blurb": "Say what you want, give your reasons and compare things. You learn to say what you want to do (〜たい) and what you want to have (〜が ほしい), to give and receive presents, to say why you go somewhere (〜に {行|い}きます), to give a reason (〜から) and to ask for one (どうして). You also compare two things (〜より, 〜の ほうが), choose the best of many ({一番|いちばん}), guess (〜でしょう), and say what comes before and after (〜{前|まえ}に, 〜の あとで) and what has or has not happened yet (もう, まだ). New words cover free time, shops and places, the body and being ill. At the end you read a puzzle in which every friend has a wish about where to eat, and only one restaurant suits them all. With this chapter you have met the main grammar of the beginner level of the Japanese exam (N5).",
+  "can": [
+    "Say what you want to do and what you want: 〜たいです, 〜が ほしいです",
+    "Give and receive presents: {友達|ともだち}に {本|ほん}を あげます, {母|はは}に {時計|とけい}を もらいました",
+    "Say why you are going somewhere: {本|ほん}を {買|か}いに {行|い}きます, {勉強|べんきょう}しに {来|き}ました",
+    "Give a reason and ask for one: {雨|あめ}ですから、{行|い}きません。 どうして {来|き}ませんでしたか。",
+    "Compare two things and choose the best: 〜より, 〜の ほうが, どちらも, {一番|いちばん}",
+    "Make a guess: {明日|あした}は {雨|あめ}でしょう。 たぶん {来|こ}ないでしょう。",
+    "Say what comes before and after: {寝|ね}る {前|まえ}に, クラスの あとで",
+    "Say what has already happened, and what has not happened yet: もう {食|た}べました。 まだ {食|た}べて いません。",
+    "Talk about illness and the body: {頭|あたま}が {痛|いた}いです。 {熱|ねつ}が あります。 お{大事|だいじ}に。",
+    "Read a puzzle and find the one restaurant that suits everybody"
+  ],
+  "parts": [
+    {
+      "id": "v1",
+      "type": "vocab",
+      "title": "Free time and wishes",
+      "sub": "Words for hobbies, and for things you might want",
+      "min": 9,
+      "intro": "You are going to say what you want, so you need some words to want. First come words for free time, then a few things that many people would like to have.",
+      "items": [
+        {
+          "g": "Free time"
+        },
+        {
+          "jp": "{趣味|しゅみ}",
+          "en": "hobby",
+          "note": "Read しゅみ. {趣味|しゅみ}は {何|なん}ですか。 is a common question: “What is your hobby?”"
+        },
+        {
+          "jp": "{野球|やきゅう}",
+          "en": "baseball",
+          "note": "Read やきゅう."
+        },
+        {
+          "jp": "ゲーム",
+          "en": "game; video game"
+        },
+        {
+          "jp": "アニメ",
+          "en": "anime, animated film"
+        },
+        {
+          "jp": "カラオケ",
+          "en": "karaoke"
+        },
+        {
+          "jp": "{歌|うた}",
+          "en": "song",
+          "note": "Read うた. You know {歌|うた}います, “sing”."
+        },
+        {
+          "jp": "{絵|え}",
+          "en": "picture, painting",
+          "note": "Read え."
+        },
+        {
+          "g": "Things you may want"
+        },
+        {
+          "jp": "パソコン",
+          "en": "computer",
+          "note": "Short for パーソナル コンピューター."
+        },
+        {
+          "jp": "スマホ",
+          "en": "smartphone",
+          "note": "Short for スマートフォン. You know {電話|でんわ}, “telephone”."
+        },
+        {
+          "jp": "ペット",
+          "en": "pet"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "grammar",
+      "title": "〜たい",
+      "sub": "Say what you want to do",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To say what you **want to do**, take the **ます-stem** of the verb and add **たい**. The ます-stem is the polite form without ます: {食|た}べます becomes {食|た}べ, and {飲|の}みます becomes {飲|の}み."
+        },
+        {
+          "k": "table",
+          "head": [
+            "Polite form",
+            "Want to …"
+          ],
+          "rows": [
+            [
+              "{食|た}べます",
+              "{食|た}べたいです"
+            ],
+            [
+              "{飲|の}みます",
+              "{飲|の}みたいです"
+            ],
+            [
+              "{行|い}きます",
+              "{行|い}きたいです"
+            ],
+            [
+              "{見|み}ます",
+              "{見|み}たいです"
+            ],
+            [
+              "{買|か}います",
+              "{買|か}いたいです"
+            ],
+            [
+              "します",
+              "したいです"
+            ],
+            [
+              "{来|き}ます",
+              "{来|き}たいです"
+            ]
+          ]
+        },
+        {
+          "k": "note",
+          "x": "{来|き}たい is read **きたい**. The kanji {来|き} is read き, as in {来|き}ます."
+        },
+        {
+          "k": "ex",
+          "jp": "{日本|にほん}へ {行|い}きたいです。",
+          "en": "I want to go to Japan.",
+          "gl": [
+            [
+              "{日本|にほん}へ",
+              "to Japan"
+            ],
+            [
+              "{行|い}きたいです",
+              "want to go"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{水|みず}を {飲|の}みたいです。",
+          "en": "I want to drink water.",
+          "gl": [
+            [
+              "{水|みず}を",
+              "water"
+            ],
+            [
+              "{飲|の}みたいです",
+              "want to drink"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{映画|えいが}を {見|み}たいです。",
+          "en": "I want to watch a film."
+        },
+        {
+          "k": "ex",
+          "jp": "{今日|きょう}は {何|なに}も したくないです。",
+          "en": "I do not want to do anything today."
+        },
+        {
+          "k": "h",
+          "x": "Asking"
+        },
+        {
+          "k": "ex",
+          "jp": "{何|なに}を {食|た}べたいですか。",
+          "en": "What do you want to eat?",
+          "gl": [
+            [
+              "{何|なに}を",
+              "what"
+            ],
+            [
+              "{食|た}べたいですか",
+              "do you want to eat?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "どこへ {行|い}きたいですか。",
+          "en": "Where do you want to go?"
+        },
+        {
+          "k": "ex",
+          "jp": "{夏休|なつやす}みに {何|なに}が したいですか。",
+          "en": "What do you want to do in the summer holiday?"
+        },
+        {
+          "k": "note",
+          "x": "The thing you want to eat or drink usually takes **を**, as with any verb. You may also hear **が**: {水|みず}が {飲|の}みたいです. Both are right."
+        },
+        {
+          "k": "h",
+          "x": "Negative and past"
+        },
+        {
+          "k": "p",
+          "x": "**たい** works like an い-adjective. You already know how an い-adjective changes:"
+        },
+        {
+          "k": "table",
+          "head": [
+            "Form",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "{食|た}べたいです",
+              "I want to eat."
+            ],
+            [
+              "{食|た}べたくないです",
+              "I do not want to eat."
+            ],
+            [
+              "{食|た}べたかったです",
+              "I wanted to eat."
+            ],
+            [
+              "{食|た}べたくなかったです",
+              "I did not want to eat."
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{昨日|きのう}は {早|はや}く {寝|ね}たかったです。",
+          "en": "Yesterday I wanted to go to bed early."
+        },
+        {
+          "k": "ex",
+          "jp": "{昨日|きのう}は {何|なに}も {食|た}べたくなかったです。",
+          "en": "Yesterday I did not want to eat anything."
+        },
+        {
+          "k": "warn",
+          "x": "**たい** says what **you** want, and in a question it asks what the other person wants. Do not use it to say what a third person wants: for that Japanese has another form, which you will meet later."
+        },
+        {
+          "k": "tip",
+          "x": "To invite somebody, use **〜ませんか**: いっしょに {映画|えいが}を {見|み}ませんか。 To say what you want, use **〜たいです**."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{食|た}べます",
+          "en": "eat",
+          "a": [
+            "{食|た}べたい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{飲|の}みます",
+          "en": "drink",
+          "a": [
+            "{飲|の}みたい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{行|い}きます",
+          "en": "go",
+          "a": [
+            "{行|い}きたい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{見|み}ます",
+          "en": "see, watch",
+          "a": [
+            "{見|み}たい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "します",
+          "en": "do",
+          "a": [
+            "したい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{来|き}ます",
+          "en": "come",
+          "a": [
+            "{来|き}たい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{日本|にほん}へ {行|い}き＿＿です。",
+          "en": "I want to go to Japan.",
+          "a": [
+            "たい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the negative.",
+          "jp": "{食|た}べたいです",
+          "en": "I want to eat.",
+          "a": [
+            "{食|た}べたくないです"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the past.",
+          "jp": "{行|い}きたいです",
+          "en": "I want to go.",
+          "a": [
+            "{行|い}きたかったです"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I want to drink water.",
+          "a": [
+            "{水|みず}を {飲|の}みたいです。",
+            "{水|みず}が {飲|の}みたいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "What do you want to eat?",
+          "a": [
+            "{何|なに}を {食|た}べたいですか。",
+            "{何|なに}が {食|た}べたいですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I do not want to study today.",
+          "a": [
+            "{今日|きょう}は {勉強|べんきょう}したくないです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I wanted to go to bed early yesterday.",
+          "a": [
+            "{昨日|きのう}は {早|はや}く {寝|ね}たかったです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence means “I want to watch a film”?",
+          "opts": [
+            "{映画|えいが}を {見|み}たいです。",
+            "{映画|えいが}を {見|み}ます。",
+            "{映画|えいが}を {見|み}て います。",
+            "{映画|えいが}を {見|み}ましょう。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does {食|た}べたくないです mean?",
+          "opts": [
+            "I do not want to eat.",
+            "I will not eat.",
+            "I do not eat.",
+            "Please do not eat."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which form is right?",
+          "opts": [
+            "{飲|の}みたいです",
+            "{飲|の}むたいです",
+            "{飲|の}んたいです",
+            "{飲|の}みいです"
+          ],
+          "a": 0,
+          "why": "You add たい to the ます-stem: {飲|の}み + たい."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I want to watch television.",
+          "w": [
+            "テレビ",
+            "を",
+            "{見|み}たいです"
+          ],
+          "x": [
+            "に",
+            "で"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each form to its meaning.",
+          "pairs": [
+            [
+              "{食|た}べたいです",
+              "I want to eat."
+            ],
+            [
+              "{食|た}べたくないです",
+              "I do not want to eat."
+            ],
+            [
+              "{食|た}べたかったです",
+              "I wanted to eat."
+            ],
+            [
+              "{食|た}べたくなかったです",
+              "I did not want to eat."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "grammar",
+      "title": "〜が ほしい",
+      "sub": "Say what you want to have",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To say that you **want a thing**, use **ほしい**. It is an **い-adjective**, and the thing you want takes **が**."
+        },
+        {
+          "k": "ex",
+          "jp": "{新|あたら}しい {車|くるま}が ほしいです。",
+          "en": "I want a new car.",
+          "gl": [
+            [
+              "{新|あたら}しい",
+              "new"
+            ],
+            [
+              "{車|くるま}が",
+              "a car"
+            ],
+            [
+              "ほしいです",
+              "want"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{友達|ともだち}が ほしいです。",
+          "en": "I want friends."
+        },
+        {
+          "k": "ex",
+          "jp": "{時間|じかん}が ほしいです。",
+          "en": "I want time."
+        },
+        {
+          "k": "ex",
+          "jp": "パソコンが ほしいです。",
+          "en": "I want a computer."
+        },
+        {
+          "k": "h",
+          "x": "Asking"
+        },
+        {
+          "k": "ex",
+          "jp": "{何|なに}が ほしいですか。",
+          "en": "What do you want?"
+        },
+        {
+          "k": "ex",
+          "jp": "{誕生日|たんじょうび}に {何|なに}が ほしいですか。",
+          "en": "What do you want for your birthday?",
+          "gl": [
+            [
+              "{誕生日|たんじょうび}に",
+              "for your birthday"
+            ],
+            [
+              "{何|なに}が",
+              "what"
+            ],
+            [
+              "ほしいですか",
+              "do you want?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{新|あたら}しい {時計|とけい}が ほしいです。",
+          "en": "I want a new watch."
+        },
+        {
+          "k": "h",
+          "x": "Negative and past"
+        },
+        {
+          "k": "p",
+          "x": "Like every い-adjective, ほしい changes its ending:"
+        },
+        {
+          "k": "table",
+          "head": [
+            "Form",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "ほしいです",
+              "I want it."
+            ],
+            [
+              "ほしくないです",
+              "I do not want it."
+            ],
+            [
+              "ほしかったです",
+              "I wanted it."
+            ],
+            [
+              "ほしくなかったです",
+              "I did not want it."
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "ペットは ほしくないです。",
+          "en": "I do not want a pet."
+        },
+        {
+          "k": "ex",
+          "jp": "{子供|こども}の とき、{自転車|じてんしゃ}が ほしかったです。",
+          "en": "When I was a child, I wanted a bicycle."
+        },
+        {
+          "k": "h",
+          "x": "A thing or an action?"
+        },
+        {
+          "k": "p",
+          "x": "**ほしい** goes with a **noun**: the thing you want. **たい** goes with a **verb**: the thing you want to do."
+        },
+        {
+          "k": "ex",
+          "jp": "{車|くるま}が ほしいです。",
+          "en": "I want a car."
+        },
+        {
+          "k": "ex",
+          "jp": "{車|くるま}を {買|か}いたいです。",
+          "en": "I want to buy a car."
+        },
+        {
+          "k": "warn",
+          "x": "Do not put ほしい after a verb. Say {買|か}いたいです, not {買|か}うが ほしいです."
+        },
+        {
+          "k": "tip",
+          "x": "Both ほしい and たい describe your own wishes. Use them to answer {何|なに}が ほしいですか and {何|なに}を したいですか."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the missing particle.",
+          "jp": "{新|あたら}しい {車|くるま}＿ ほしいです。",
+          "en": "I want a new car.",
+          "a": [
+            "が"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "パソコンが ＿＿＿です。",
+          "en": "I want a computer.",
+          "a": [
+            "ほしい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the negative.",
+          "jp": "ほしいです",
+          "en": "I want it.",
+          "a": [
+            "ほしくないです"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the past.",
+          "jp": "ほしいです",
+          "en": "I want it.",
+          "a": [
+            "ほしかったです"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I want time.",
+          "a": [
+            "{時間|じかん}が ほしいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "What do you want?",
+          "a": [
+            "{何|なに}が ほしいですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I want friends.",
+          "a": [
+            "{友達|ともだち}が ほしいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I do not want a pet.",
+          "a": [
+            "ペットは ほしくないです。",
+            "ペットが ほしくないです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "What do you want for your birthday?",
+          "a": [
+            "{誕生日|たんじょうび}に {何|なに}が ほしいですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I wanted a computer.",
+          "a": [
+            "パソコンが ほしかったです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence is right?",
+          "opts": [
+            "{車|くるま}が ほしいです。",
+            "{車|くるま}を ほしいです。",
+            "{車|くるま}に ほしいです。",
+            "{車|くるま}で ほしいです。"
+          ],
+          "a": 0,
+          "why": "What you want takes が."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence means “I want to buy a car”?",
+          "opts": [
+            "{車|くるま}を {買|か}いたいです。",
+            "{車|くるま}が ほしいです。",
+            "{車|くるま}を {買|か}います。",
+            "{車|くるま}を {買|か}って ください。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What do you add to the ます-stem of a verb to say “want to”?",
+          "opts": [
+            "たい",
+            "ほしい",
+            "から",
+            "でしょう"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I want a new bag.",
+          "w": [
+            "{新|あたら}しい",
+            "かばん",
+            "が",
+            "ほしいです"
+          ],
+          "x": [
+            "を",
+            "に"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I do not want a pet.",
+          "w": [
+            "ペット",
+            "が",
+            "ほしくないです"
+          ],
+          "x": [
+            "を",
+            "で"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each form to its meaning.",
+          "pairs": [
+            [
+              "ほしいです",
+              "I want it."
+            ],
+            [
+              "ほしくないです",
+              "I do not want it."
+            ],
+            [
+              "ほしかったです",
+              "I wanted it."
+            ],
+            [
+              "ほしくなかったです",
+              "I did not want it."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "type": "grammar",
+      "title": "あげます・もらいます",
+      "sub": "Give a present, and get one",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "**あげます** means “give” and **もらいます** means “receive, get”. You write both in kana. あげます is a group 2 verb (あげて, あげない) and もらいます is a group 1 verb (もらって, もらわない)."
+        },
+        {
+          "k": "p",
+          "x": "With **あげます** the person who gets the present takes **に**:"
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}は {友達|ともだち}に {本|ほん}を あげます。",
+          "en": "I give my friend a book.",
+          "gl": [
+            [
+              "{私|わたし}は",
+              "I"
+            ],
+            [
+              "{友達|ともだち}に",
+              "to a friend"
+            ],
+            [
+              "{本|ほん}を",
+              "a book"
+            ],
+            [
+              "あげます",
+              "give"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "ケンさんは メイさんに {花|はな}を あげました。",
+          "en": "Ken gave Mei flowers."
+        },
+        {
+          "k": "ex",
+          "jp": "{母|はは}に プレゼントを あげました。",
+          "en": "I gave my mother a present."
+        },
+        {
+          "k": "p",
+          "x": "With **もらいます** the person you get it from takes **に** or **から**:"
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}は {友達|ともだち}に {本|ほん}を もらいました。",
+          "en": "I got a book from a friend.",
+          "gl": [
+            [
+              "{私|わたし}は",
+              "I"
+            ],
+            [
+              "{友達|ともだち}に",
+              "from a friend"
+            ],
+            [
+              "{本|ほん}を",
+              "a book"
+            ],
+            [
+              "もらいました",
+              "received"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{誕生日|たんじょうび}に {母|はは}から {時計|とけい}を もらいました。",
+          "en": "For my birthday I got a watch from my mother."
+        },
+        {
+          "k": "ex",
+          "jp": "メイさんに {切符|きっぷ}を もらいました。",
+          "en": "I got a ticket from Mei."
+        },
+        {
+          "k": "h",
+          "x": "Asking"
+        },
+        {
+          "k": "ex",
+          "jp": "{誕生日|たんじょうび}に {何|なに}を もらいましたか。",
+          "en": "What did you get for your birthday?"
+        },
+        {
+          "k": "ex",
+          "jp": "だれに あげますか。",
+          "en": "Who will you give it to?"
+        },
+        {
+          "k": "note",
+          "x": "The topic of the sentence is the one who does the action. With **あげます** that is the **giver**. With **もらいます** it is the **receiver**."
+        },
+        {
+          "k": "warn",
+          "x": "**あげます** is for giving to somebody else. When somebody gives something to **you**, say it from your side with もらいます: ケンさんに {本|ほん}を もらいました, “I got a book from Ken”. (Japanese also has the verb くれます for this, which you will meet later.)"
+        },
+        {
+          "k": "tip",
+          "x": "The particle **に** is the same, but the verb tells you who is who. {母|はは}に {花|はな}を あげました means “I gave my mother flowers”, and {母|はは}に {花|はな}を もらいました means “I got flowers from my mother”."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the missing particle.",
+          "jp": "{友達|ともだち}＿ {本|ほん}を あげます。",
+          "en": "I give my friend a book.",
+          "a": [
+            "に"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing verb.",
+          "jp": "ケンさんは メイさんに {花|はな}を ＿＿＿＿＿。",
+          "en": "Ken gave Mei flowers.",
+          "a": [
+            "あげました"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing verb.",
+          "jp": "{私|わたし}は {母|はは}に {時計|とけい}を ＿＿＿＿＿＿。",
+          "en": "I got a watch from my mother.",
+          "a": [
+            "もらいました"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing particle.",
+          "jp": "{母|はは}＿ {時計|とけい}を もらいました。",
+          "en": "I got a watch from my mother.",
+          "a": [
+            "から",
+            "に"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I gave my friend a present.",
+          "a": [
+            "{私|わたし}は {友達|ともだち}に プレゼントを あげました。",
+            "{友達|ともだち}に プレゼントを あげました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I got a book from Mei.",
+          "a": [
+            "{私|わたし}は メイさんに {本|ほん}を もらいました。",
+            "{私|わたし}は メイさんから {本|ほん}を もらいました。",
+            "メイさんに {本|ほん}を もらいました。",
+            "メイさんから {本|ほん}を もらいました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Ken gave Lisa a pen.",
+          "a": [
+            "ケンさんは リサさんに ペンを あげました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "What did you get for your birthday?",
+          "a": [
+            "{誕生日|たんじょうび}に {何|なに}を もらいましたか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I will give my mother flowers.",
+          "a": [
+            "{私|わたし}は {母|はは}に {花|はな}を あげます。",
+            "{母|はは}に {花|はな}を あげます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "{私|わたし}は ケンさんに {本|ほん}を あげました。",
+          "opts": [
+            "I gave Ken a book.",
+            "Ken gave me a book.",
+            "I borrowed Ken’s book.",
+            "Ken lent me a book."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "ケンさんに {本|ほん}を もらいました。",
+          "opts": [
+            "I got a book from Ken.",
+            "I gave Ken a book.",
+            "I lent Ken a book.",
+            "Ken borrowed my book."
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which verb do you use for “I got a present”?",
+          "opts": [
+            "もらいました",
+            "あげました",
+            "{貸|か}しました",
+            "{返|かえ}しました"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which particle marks the person who gets the present with あげます?",
+          "opts": [
+            "に",
+            "を",
+            "が",
+            "で"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I gave my teacher flowers.",
+          "w": [
+            "{先生|せんせい}",
+            "に",
+            "{花|はな}",
+            "を",
+            "あげました"
+          ],
+          "x": [
+            "が",
+            "で"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I got a bag from a friend.",
+          "w": [
+            "{友達|ともだち}",
+            "に",
+            "かばん",
+            "を",
+            "もらいました"
+          ],
+          "x": [
+            "が",
+            "で"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "type": "vocab",
+      "title": "Places to go",
+      "sub": "Places you go to see, buy or enjoy something",
+      "min": 9,
+      "intro": "Soon you will say why you go somewhere: “I go to the zoo to see the pandas.” These are some of the places. Notice that **{屋|や}** is a handy ending: it turns what you sell into the shop that sells it.",
+      "items": [
+        {
+          "g": "Places to see things"
+        },
+        {
+          "jp": "{映画館|えいがかん}",
+          "en": "cinema",
+          "note": "Read えいがかん. You know {映画|えいが}, “film”. {館|かん} is a building for a purpose."
+        },
+        {
+          "jp": "{動物園|どうぶつえん}",
+          "en": "zoo",
+          "note": "Read どうぶつえん. {園|えん} is a garden or park."
+        },
+        {
+          "jp": "{動物|どうぶつ}",
+          "en": "animal",
+          "note": "Read どうぶつ."
+        },
+        {
+          "jp": "パンダ",
+          "en": "panda"
+        },
+        {
+          "jp": "{美術館|びじゅつかん}",
+          "en": "art museum",
+          "note": "Read びじゅつかん."
+        },
+        {
+          "jp": "お{祭|まつ}り",
+          "en": "festival",
+          "note": "Read おまつり."
+        },
+        {
+          "g": "Shops"
+        },
+        {
+          "jp": "{本屋|ほんや}",
+          "en": "bookshop",
+          "note": "Read ほんや. {屋|や} (や) means a shop or a person who sells something."
+        },
+        {
+          "jp": "パン{屋|や}",
+          "en": "bakery",
+          "note": "Read パンや."
+        },
+        {
+          "jp": "{花屋|はなや}",
+          "en": "flower shop",
+          "note": "Read はなや."
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "type": "grammar",
+      "title": "〜に いきます",
+      "sub": "Say why you go somewhere",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To say **why** you go somewhere, put the **ます-stem** of a verb in front of **に**, and then add {行|い}きます, {来|き}ます or {帰|かえ}ります. The ます-stem is the polite form without ます: {見|み}ます becomes {見|み}, and {買|か}います becomes {買|か}い."
+        },
+        {
+          "k": "ex",
+          "jp": "{図書館|としょかん}へ {本|ほん}を {借|か}りに {行|い}きます。",
+          "en": "I go to the library to borrow books.",
+          "gl": [
+            [
+              "{図書館|としょかん}へ",
+              "to the library"
+            ],
+            [
+              "{本|ほん}を",
+              "books"
+            ],
+            [
+              "{借|か}りに",
+              "to borrow"
+            ],
+            [
+              "{行|い}きます",
+              "go"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{駅|えき}へ {友達|ともだち}に {会|あ}いに {行|い}きます。",
+          "en": "I am going to the station to meet a friend."
+        },
+        {
+          "k": "ex",
+          "jp": "{映画|えいが}を {見|み}に {行|い}きませんか。",
+          "en": "Shall we go to see a film?"
+        },
+        {
+          "k": "ex",
+          "jp": "レストランへ ご{飯|はん}を {食|た}べに {来|き}ました。",
+          "en": "I came to the restaurant to eat."
+        },
+        {
+          "k": "note",
+          "x": "The place takes **へ** or **に**, and the purpose takes **に**. In {友達|ともだち}に {会|あ}いに {行|い}きます the first に belongs to {会|あ}います, “meet”."
+        },
+        {
+          "k": "h",
+          "x": "A noun that is an action"
+        },
+        {
+          "k": "p",
+          "x": "A noun such as {買|か}い{物|もの}, {散歩|さんぽ} or {旅行|りょこう} already names an action. Put **に** right after it:"
+        },
+        {
+          "k": "ex",
+          "jp": "{買|か}い{物|もの}に {行|い}きます。",
+          "en": "I go shopping."
+        },
+        {
+          "k": "ex",
+          "jp": "{京都|きょうと}へ {旅行|りょこう}に {行|い}きました。",
+          "en": "I went to Kyoto on a trip."
+        },
+        {
+          "k": "ex",
+          "jp": "{公園|こうえん}へ {散歩|さんぽ}に {行|い}きましょう。",
+          "en": "Let us go for a walk in the park."
+        },
+        {
+          "k": "p",
+          "x": "A noun that goes with します can also take the stem of します. {勉強|べんきょう} is one: {勉強|べんきょう}しに {来|き}ました, “I came to study”."
+        },
+        {
+          "k": "ex",
+          "jp": "{日本|にほん}へ {日本語|にほんご}を {勉強|べんきょう}しに {来|き}ました。",
+          "en": "I came to Japan to study Japanese.",
+          "gl": [
+            [
+              "{日本|にほん}へ",
+              "to Japan"
+            ],
+            [
+              "{日本語|にほんご}を",
+              "Japanese"
+            ],
+            [
+              "{勉強|べんきょう}しに",
+              "to study"
+            ],
+            [
+              "{来|き}ました",
+              "came"
+            ]
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Asking and wanting"
+        },
+        {
+          "k": "ex",
+          "jp": "{何|なに}を しに {行|い}きますか。",
+          "en": "What are you going to do?"
+        },
+        {
+          "k": "ex",
+          "jp": "{何|なに}を {買|か}いに {行|い}きますか。",
+          "en": "What are you going to buy?"
+        },
+        {
+          "k": "ex",
+          "jp": "{動物園|どうぶつえん}へ パンダを {見|み}に {行|い}きたいです。",
+          "en": "I want to go to the zoo to see the pandas."
+        },
+        {
+          "k": "warn",
+          "x": "Use the **ます-stem**, not the dictionary form: {見|み}に {行|い}きます, not {見|み}るに {行|い}きます."
+        },
+        {
+          "k": "tip",
+          "x": "Places and purposes go well together: {本屋|ほんや}へ {本|ほん}を {買|か}いに {行|い}きます, パン{屋|や}へ パンを {買|か}いに {行|い}きます, {花屋|はなや}へ {花|はな}を {買|か}いに {行|い}きます."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the verb with に: “to buy”.",
+          "jp": "{買|か}います",
+          "en": "buy",
+          "a": [
+            "{買|か}いに"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the verb with に: “to see”.",
+          "jp": "{見|み}ます",
+          "en": "see",
+          "a": [
+            "{見|み}に"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the verb with に: “to eat”.",
+          "jp": "{食|た}べます",
+          "en": "eat",
+          "a": [
+            "{食|た}べに"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the verb with に: “to meet”.",
+          "jp": "{会|あ}います",
+          "en": "meet",
+          "a": [
+            "{会|あ}いに"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the verb with に: “to do”.",
+          "jp": "します",
+          "en": "do",
+          "a": [
+            "しに"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{映画|えいが}を {見|み}＿ {行|い}きます。",
+          "en": "I go to see a film.",
+          "a": [
+            "に"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I go to the library to read a book.",
+          "a": [
+            "{私|わたし}は {図書館|としょかん}へ {本|ほん}を {読|よ}みに {行|い}きます。",
+            "{私|わたし}は {図書館|としょかん}に {本|ほん}を {読|よ}みに {行|い}きます。",
+            "{図書館|としょかん}へ {本|ほん}を {読|よ}みに {行|い}きます。",
+            "{図書館|としょかん}に {本|ほん}を {読|よ}みに {行|い}きます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I am going to Kyoto on a trip.",
+          "a": [
+            "{京都|きょうと}へ {旅行|りょこう}に {行|い}きます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Shall we go shopping?",
+          "a": [
+            "{買|か}い{物|もの}に {行|い}きませんか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I came to Japan to study Japanese.",
+          "a": [
+            "{日本|にほん}へ {日本語|にほんご}を {勉強|べんきょう}しに {来|き}ました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "What are you going to buy?",
+          "a": [
+            "{何|なに}を {買|か}いに {行|い}きますか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I want to go to the zoo to see the pandas.",
+          "a": [
+            "{動物園|どうぶつえん}へ パンダを {見|み}に {行|い}きたいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence is right?",
+          "opts": [
+            "{駅|えき}へ {友達|ともだち}に {会|あ}いに {行|い}きます。",
+            "{駅|えき}へ {友達|ともだち}に {会|あ}うに {行|い}きます。",
+            "{駅|えき}へ {友達|ともだち}を {会|あ}いに {行|い}きます。",
+            "{駅|えき}へ {友達|ともだち}に {会|あ}いを {行|い}きます。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "{本屋|ほんや}へ {本|ほん}を {買|か}いに {行|い}きます。",
+          "opts": [
+            "I go to the bookshop to buy a book.",
+            "I buy a book in the bookshop.",
+            "I read a book at the bookshop.",
+            "Let us buy a book."
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I go to the park for a walk.",
+          "w": [
+            "{公園|こうえん}",
+            "へ",
+            "{散歩|さんぽ}",
+            "に",
+            "{行|い}きます"
+          ],
+          "x": [
+            "を",
+            "で"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I went to the station to buy a ticket.",
+          "w": [
+            "{駅|えき}",
+            "へ",
+            "{切符|きっぷ}",
+            "を",
+            "{買|か}いに",
+            "{行|い}きました"
+          ],
+          "x": [
+            "が",
+            "で"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each purpose to its place.",
+          "pairs": [
+            [
+              "{本|ほん}を {買|か}いに",
+              "{本屋|ほんや}へ"
+            ],
+            [
+              "パンを {買|か}いに",
+              "パン{屋|や}へ"
+            ],
+            [
+              "{花|はな}を {買|か}いに",
+              "{花屋|はなや}へ"
+            ],
+            [
+              "パンダを {見|み}に",
+              "{動物園|どうぶつえん}へ"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "type": "vocab",
+      "title": "Body and health",
+      "sub": "Parts of the body, and what you say when you are ill",
+      "min": 10,
+      "intro": "When you are ill in Japan, you need these words at the doctor’s or at the chemist’s. The sore part of the body comes with **が**: {頭|あたま}が {痛|いた}いです.",
+      "items": [
+        {
+          "g": "Parts of the body"
+        },
+        {
+          "jp": "{頭|あたま}",
+          "en": "head",
+          "note": "Read あたま."
+        },
+        {
+          "jp": "{目|め}",
+          "en": "eye",
+          "note": "Read め."
+        },
+        {
+          "jp": "{耳|みみ}",
+          "en": "ear",
+          "note": "Read みみ."
+        },
+        {
+          "jp": "{口|くち}",
+          "en": "mouth",
+          "note": "Read くち."
+        },
+        {
+          "jp": "{歯|は}",
+          "en": "tooth",
+          "note": "Read は. It sounds like the particle は, but this is a noun."
+        },
+        {
+          "jp": "{手|て}",
+          "en": "hand",
+          "note": "Read て."
+        },
+        {
+          "jp": "{足|あし}",
+          "en": "foot, leg",
+          "note": "Read あし."
+        },
+        {
+          "jp": "お{腹|なか}",
+          "en": "stomach, belly",
+          "note": "Read おなか."
+        },
+        {
+          "jp": "{体|からだ}",
+          "en": "body",
+          "note": "Read からだ."
+        },
+        {
+          "g": "Being ill"
+        },
+        {
+          "jp": "{病気|びょうき}",
+          "en": "illness",
+          "note": "Read びょうき."
+        },
+        {
+          "jp": "{風邪|かぜ}",
+          "en": "a cold",
+          "note": "Read かぜ. {風邪|かぜ}を ひきます is “catch a cold”."
+        },
+        {
+          "jp": "{熱|ねつ}",
+          "en": "fever",
+          "note": "Read ねつ. {熱|あつ}が あります is “have a fever”. You know {熱|あつ}い, “hot to the touch”."
+        },
+        {
+          "jp": "{薬|くすり}",
+          "en": "medicine",
+          "note": "Read くすり. {薬|くすり}を {飲|の}みます is “take medicine”."
+        },
+        {
+          "jp": "{痛|いた}い",
+          "en": "painful, sore",
+          "note": "Read いたい. It is an い-adjective: {頭|あたま}が {痛|いた}いです, “I have a headache”."
+        },
+        {
+          "jp": "ひきます",
+          "en": "catch (a cold)",
+          "note": "Written in kana. You only use it with {風邪|かぜ}."
+        },
+        {
+          "jp": "どうしましたか",
+          "en": "What is the matter?",
+          "note": "Read どうしましたか. A doctor or a friend asks this when you look unwell."
+        },
+        {
+          "jp": "お{大事|だいじ}に",
+          "en": "Take care. Get well soon.",
+          "note": "Read おだいじに. You say it to somebody who is ill."
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "type": "grammar",
+      "title": "〜から・どうして",
+      "sub": "Give a reason, and ask for one",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To give a **reason**, put **から** after a polite sentence. The reason comes first, and what follows from it comes second."
+        },
+        {
+          "k": "ex",
+          "jp": "{雨|あめ}ですから、{行|い}きません。",
+          "en": "It is raining, so I will not go.",
+          "gl": [
+            [
+              "{雨|あめ}ですから",
+              "because it is raining"
+            ],
+            [
+              "{行|い}きません",
+              "I will not go"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{頭|あたま}が {痛|いた}いですから、{薬|くすり}を {飲|の}みます。",
+          "en": "I have a headache, so I will take medicine."
+        },
+        {
+          "k": "ex",
+          "jp": "{安|やす}かったですから、たくさん {買|か}いました。",
+          "en": "It was cheap, so I bought a lot."
+        },
+        {
+          "k": "ex",
+          "jp": "{時間|じかん}が ありませんから、タクシーに {乗|の}りましょう。",
+          "en": "We have no time, so let us take a taxi."
+        },
+        {
+          "k": "h",
+          "x": "Asking why"
+        },
+        {
+          "k": "p",
+          "x": "To ask **why**, use **どうして**. You answer with the reason and **から**."
+        },
+        {
+          "k": "ex",
+          "jp": "どうして {日本語|にほんご}を {勉強|べんきょう}して いますか。",
+          "en": "Why are you studying Japanese?",
+          "gl": [
+            [
+              "どうして",
+              "why"
+            ],
+            [
+              "{日本語|にほんご}を",
+              "Japanese"
+            ],
+            [
+              "{勉強|べんきょう}して いますか",
+              "are you studying?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{日本|にほん}が {好|す}きですから。",
+          "en": "Because I like Japan."
+        },
+        {
+          "k": "ex",
+          "jp": "どうして {昨日|きのう}は {学校|がっこう}を {休|やす}みましたか。",
+          "en": "Why were you absent from school yesterday?"
+        },
+        {
+          "k": "ex",
+          "jp": "{風邪|かぜ}を ひきましたから。",
+          "en": "Because I caught a cold."
+        },
+        {
+          "k": "h",
+          "x": "So …"
+        },
+        {
+          "k": "p",
+          "x": "At the start of a sentence, **だから** means “so” or “that is why”. It points back to the sentence before."
+        },
+        {
+          "k": "ex",
+          "jp": "{昨日|きのう}は {雨|あめ}でした。だから、{家|うち}に いました。",
+          "en": "It rained yesterday. So I stayed at home."
+        },
+        {
+          "k": "ex",
+          "jp": "{明日|あした}は {休|やす}みです。だから、{今晩|こんばん}は ゆっくり {寝|ね}ます。",
+          "en": "Tomorrow is a holiday. So I will sleep in tonight."
+        },
+        {
+          "k": "h",
+          "x": "から or が?"
+        },
+        {
+          "k": "p",
+          "x": "**から** gives a reason: “so”. **が** shows a contrast: “but”. The first part can look the same, but the meaning is different."
+        },
+        {
+          "k": "ex",
+          "jp": "{高|たか}いですから、{買|か}いません。",
+          "en": "It is expensive, so I will not buy it."
+        },
+        {
+          "k": "ex",
+          "jp": "{高|たか}いですが、{買|か}います。",
+          "en": "It is expensive, but I will buy it."
+        },
+        {
+          "k": "warn",
+          "x": "Japanese puts the reason **first** and から after it. English can start with “because”, but から can never start the sentence on its own. (だから is different: it means “so” and points back to the sentence before.)"
+        },
+        {
+          "k": "tip",
+          "x": "A reason makes a wish clearer: {日本|にほん}へ {行|い}きたいですから、{日本語|にほんご}を {勉強|べんきょう}して います。"
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{雨|あめ}です＿、{行|い}きません。",
+          "en": "It is raining, so I will not go.",
+          "a": [
+            "から"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{高|たか}いです＿、{買|か}いません。",
+          "en": "It is expensive, so I will not buy it.",
+          "a": [
+            "から"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{高|たか}いです＿、{買|か}います。",
+          "en": "It is expensive, but I will buy it.",
+          "a": [
+            "が"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the question word.",
+          "jp": "＿＿＿＿ {日本語|にほんご}を {勉強|べんきょう}して いますか。",
+          "en": "Why are you studying Japanese?",
+          "a": [
+            "どうして"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{風邪|かぜ}を ひきました＿。",
+          "en": "Because I caught a cold.",
+          "a": [
+            "から"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It is raining, so I will stay at home.",
+          "a": [
+            "{雨|あめ}ですから、{私|わたし}は {家|うち}に います。",
+            "{雨|あめ}ですから、{家|うち}に います。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I have a headache, so I will take medicine.",
+          "a": [
+            "{頭|あたま}が {痛|いた}いですから、{薬|くすり}を {飲|の}みます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Why are you studying Japanese?",
+          "a": [
+            "どうして {日本語|にほんご}を {勉強|べんきょう}して いますか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Because I like Japan.",
+          "a": [
+            "{日本|にほん}が {好|す}きですから。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It was cheap, so I bought a lot.",
+          "a": [
+            "{安|やす}かったですから、たくさん {買|か}いました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence means “It is cold, so I will close the window”?",
+          "opts": [
+            "{寒|さむ}いですから、{窓|まど}を {閉|し}めます。",
+            "{寒|さむ}いですが、{窓|まど}を {閉|し}めます。",
+            "{窓|まど}を {閉|し}めますから、{寒|さむ}いです。",
+            "{寒|さむ}いですから、{窓|まど}を {開|あ}けます。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which word starts a sentence and means “so”?",
+          "opts": [
+            "だから",
+            "から",
+            "でも",
+            "それから"
+          ],
+          "a": 0,
+          "why": "だから points back to the sentence before."
+        },
+        {
+          "t": "mc",
+          "q": "What does どうして ask?",
+          "opts": [
+            "Why",
+            "When",
+            "Where",
+            "Who"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "A friend asks どうして {来|き}ませんでしたか。 Which answer is right?",
+          "opts": [
+            "{頭|あたま}が {痛|いた}かったですから。",
+            "{頭|あたま}が {痛|いた}いですが。",
+            "{来|き}ませんから、{頭|あたま}が {痛|いた}いです。",
+            "から {頭|あたま}が {痛|いた}かったです。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "It is raining, so I will not go.",
+          "w": [
+            "{雨|あめ}",
+            "です",
+            "から",
+            "{行|い}きません"
+          ],
+          "x": [
+            "が",
+            "で"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I have a cold, so I will rest.",
+          "w": [
+            "{風邪|かぜ}",
+            "を",
+            "ひきました",
+            "から",
+            "{休|やす}みます"
+          ],
+          "x": [
+            "が",
+            "で"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each sentence to its meaning.",
+          "pairs": [
+            [
+              "{高|たか}いですから、{買|か}いません。",
+              "It is expensive, so I will not buy it."
+            ],
+            [
+              "{高|たか}いですが、{買|か}います。",
+              "It is expensive, but I will buy it."
+            ],
+            [
+              "どうして {買|か}いませんか。",
+              "Why do you not buy it?"
+            ],
+            [
+              "だから、{買|か}いません。",
+              "So I will not buy it."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "type": "vocab",
+      "title": "Comparing and guessing",
+      "sub": "Small words for “the most”, “more”, “both” and “probably”",
+      "min": 9,
+      "intro": "These are the small words you need to compare things and to guess. They have no difficult forms. You use them with the new patterns of the chapter.",
+      "items": [
+        {
+          "g": "Comparing"
+        },
+        {
+          "jp": "{一番|いちばん}",
+          "en": "the most; number one",
+          "note": "Read いちばん. It goes in front of an adjective: {一番|いちばん} {大|おお}きい."
+        },
+        {
+          "jp": "どちら",
+          "en": "which (of two); which way",
+          "note": "Read どちら. You use it when you choose between two things."
+        },
+        {
+          "jp": "どちらも",
+          "en": "both; neither (with a negative verb)",
+          "note": "Read どちらも."
+        },
+        {
+          "jp": "もっと",
+          "en": "more, even more",
+          "note": "Written in kana. もっと {大|おお}きい is “bigger”."
+        },
+        {
+          "jp": "{同|おな}じ",
+          "en": "the same",
+          "note": "Read おなじ. It comes straight before a noun: {同|おな}じ {色|いろ}, “the same colour”."
+        },
+        {
+          "g": "Guessing and other small words"
+        },
+        {
+          "jp": "たぶん",
+          "en": "probably",
+          "note": "Written in kana."
+        },
+        {
+          "jp": "いろいろ",
+          "en": "various, many kinds",
+          "note": "Written in kana. いろいろな {国|くに}, “various countries”."
+        },
+        {
+          "jp": "ニュース",
+          "en": "the news"
+        },
+        {
+          "jp": "あさって",
+          "en": "the day after tomorrow",
+          "note": "Written in kana. {明日|あした} is “tomorrow”, and あさって is one day later."
+        },
+        {
+          "jp": "{何|なに}か",
+          "en": "something; anything (in a question)",
+          "note": "Read なにか. {何|なに}か {食|た}べましたか is “Did you eat anything?”"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "type": "grammar",
+      "title": "〜より・〜の ほうが",
+      "sub": "Compare two things",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To say that A is more … than B, use **AはBより〜です**. The thing you compare with takes **より**, and the adjective comes last."
+        },
+        {
+          "k": "ex",
+          "jp": "{東京|とうきょう}は {大阪|おおさか}より {大|おお}きいです。",
+          "en": "Tokyo is bigger than Osaka.",
+          "gl": [
+            [
+              "{東京|とうきょう}は",
+              "Tokyo"
+            ],
+            [
+              "{大阪|おおさか}より",
+              "than Osaka"
+            ],
+            [
+              "{大|おお}きいです",
+              "is big"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{電車|でんしゃ}は バスより {速|はや}いです。",
+          "en": "The train is faster than the bus."
+        },
+        {
+          "k": "ex",
+          "jp": "{今日|きょう}は {昨日|きのう}より {暑|あつ}いです。",
+          "en": "Today is hotter than yesterday."
+        },
+        {
+          "k": "ex",
+          "jp": "この {部屋|へや}は あの {部屋|へや}より {広|ひろ}いです。",
+          "en": "This room is bigger than that room."
+        },
+        {
+          "k": "h",
+          "x": "Which one?"
+        },
+        {
+          "k": "p",
+          "x": "To ask which of **two** things is more … or which you like better, use **どちら**."
+        },
+        {
+          "k": "ex",
+          "jp": "コーヒーと お{茶|ちゃ}と、どちらが {好|す}きですか。",
+          "en": "Which do you like better, coffee or tea?",
+          "gl": [
+            [
+              "コーヒーと お{茶|ちゃ}と",
+              "coffee or tea"
+            ],
+            [
+              "どちらが",
+              "which"
+            ],
+            [
+              "{好|す}きですか",
+              "do you like?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "コーヒーの ほうが {好|す}きです。",
+          "en": "I like coffee better."
+        },
+        {
+          "k": "ex",
+          "jp": "どちらも {好|す}きです。",
+          "en": "I like both."
+        },
+        {
+          "k": "ex",
+          "jp": "バスと {電車|でんしゃ}と、どちらが {速|はや}いですか。",
+          "en": "Which is faster, the bus or the train?"
+        },
+        {
+          "k": "ex",
+          "jp": "{電車|でんしゃ}の ほうが {速|はや}いです。",
+          "en": "The train is faster."
+        },
+        {
+          "k": "note",
+          "x": "**ほう** means “side”. {電車|でんしゃ}の ほうが is “on the side of the train”, that is, “the train”. You can put both parts together: {電車|でんしゃ}の ほうが バスより {速|はや}いです."
+        },
+        {
+          "k": "h",
+          "x": "More, and the same"
+        },
+        {
+          "k": "p",
+          "x": "**もっと** means “more”. It goes in front of an adjective."
+        },
+        {
+          "k": "ex",
+          "jp": "もっと {安|やす}い かばんが ほしいです。",
+          "en": "I want a cheaper bag."
+        },
+        {
+          "k": "ex",
+          "jp": "もっと ゆっくり {話|はな}して ください。",
+          "en": "Please speak more slowly."
+        },
+        {
+          "k": "ex",
+          "jp": "これと それは {同|おな}じです。",
+          "en": "This and that are the same."
+        },
+        {
+          "k": "ex",
+          "jp": "{同|おな}じ {色|いろ}の セーターが ほしいです。",
+          "en": "I want a sweater of the same colour."
+        },
+        {
+          "k": "warn",
+          "x": "Use **どちら** to choose between **two** things. For three or more things you need {一番|いちばん}, which comes in the next step."
+        },
+        {
+          "k": "tip",
+          "x": "The pattern never changes: first the topic (A), then the thing you compare with (B + より), and the adjective last."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{東京|とうきょう}は {大阪|おおさか}＿＿ {大|おお}きいです。",
+          "en": "Tokyo is bigger than Osaka.",
+          "a": [
+            "より"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{電車|でんしゃ}は バス＿＿ {速|はや}いです。",
+          "en": "The train is faster than the bus.",
+          "a": [
+            "より"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the question word.",
+          "jp": "コーヒーと お{茶|ちゃ}と、＿＿＿が {好|す}きですか。",
+          "en": "Which do you like better, coffee or tea?",
+          "a": [
+            "どちら"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{電車|でんしゃ}の ＿＿が {速|はや}いです。",
+          "en": "The train is faster.",
+          "a": [
+            "ほう"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "＿＿＿ {安|やす}い かばんが ほしいです。",
+          "en": "I want a cheaper bag.",
+          "a": [
+            "もっと"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Today is colder than yesterday.",
+          "a": [
+            "{今日|きょう}は {昨日|きのう}より {寒|さむ}いです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "This room is bigger than that room.",
+          "a": [
+            "この {部屋|へや}は あの {部屋|へや}より {広|ひろ}いです。",
+            "この {部屋|へや}は あの {部屋|へや}より {大|おお}きいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Which do you like better, tea or coffee?",
+          "a": [
+            "お{茶|ちゃ}と コーヒーと、どちらが {好|す}きですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I like coffee better.",
+          "a": [
+            "コーヒーの ほうが {好|す}きです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I like both.",
+          "a": [
+            "どちらも {好|す}きです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "The train is faster than the bus.",
+          "a": [
+            "{電車|でんしゃ}の ほうが バスより {速|はや}いです。",
+            "{電車|でんしゃ}は バスより {速|はや}いです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I want a cheaper bag.",
+          "a": [
+            "もっと {安|やす}い かばんが ほしいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence means “Mei is younger than Ken”?",
+          "opts": [
+            "メイさんは ケンさんより {若|わか}いです。",
+            "ケンさんは メイさんより {若|わか}いです。",
+            "メイさんと ケンさんは {若|わか}いです。",
+            "メイさんは ケンさんの {若|わか}いです。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which word do you use to choose between two things?",
+          "opts": [
+            "どちら",
+            "どれ",
+            "どこ",
+            "だれ"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does どちらも {好|す}きです mean?",
+          "opts": [
+            "I like both.",
+            "I like neither.",
+            "I like one of them.",
+            "Which do you like?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "The train is faster than the bus.",
+          "w": [
+            "{電車|でんしゃ}",
+            "は",
+            "バス",
+            "より",
+            "{速|はや}いです"
+          ],
+          "x": [
+            "が",
+            "を"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I like dogs better than cats.",
+          "w": [
+            "{猫|ねこ}",
+            "より",
+            "{犬|いぬ}",
+            "の",
+            "ほうが",
+            "{好|す}きです"
+          ],
+          "x": [
+            "は",
+            "を"
+          ],
+          "alt": [
+            [
+              "{犬|いぬ}",
+              "の",
+              "ほうが",
+              "{猫|ねこ}",
+              "より",
+              "{好|す}きです"
+            ]
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each question to its answer.",
+          "pairs": [
+            [
+              "どちらが {好|す}きですか。",
+              "どちらも {好|す}きです。"
+            ],
+            [
+              "どちらが {速|はや}いですか。",
+              "{電車|でんしゃ}の ほうが {速|はや}いです。"
+            ],
+            [
+              "どちらが {安|やす}いですか。",
+              "バスの ほうが {安|やす}いです。"
+            ],
+            [
+              "どちらが {大|おお}きいですか。",
+              "{犬|いぬ}の ほうが {大|おお}きいです。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "type": "grammar",
+      "title": "いちばん",
+      "sub": "Say what is the most …",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "To say that something is **the most** …, put **{一番|いちばん}** in front of the adjective: {一番|いちばん} {大|おお}きい, “the biggest”. Use it when you choose from **three or more** things."
+        },
+        {
+          "k": "ex",
+          "jp": "{日本|にほん}で {一番|いちばん} {大|おお}きい {町|まち}は {東京|とうきょう}です。",
+          "en": "The biggest city in Japan is Tokyo.",
+          "gl": [
+            [
+              "{日本|にほん}で",
+              "in Japan"
+            ],
+            [
+              "{一番|いちばん}",
+              "the most"
+            ],
+            [
+              "{大|おお}きい",
+              "big"
+            ],
+            [
+              "{町|まち}は",
+              "the city"
+            ],
+            [
+              "{東京|とうきょう}です",
+              "is Tokyo"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}は {春|はる}が {一番|いちばん} {好|す}きです。",
+          "en": "I like spring best."
+        },
+        {
+          "k": "ex",
+          "jp": "{果物|くだもの}の {中|なか}で、りんごが {一番|いちばん} {好|す}きです。",
+          "en": "Of all fruit, I like apples best."
+        },
+        {
+          "k": "ex",
+          "jp": "クラスで だれが {一番|いちばん} {若|わか}いですか。",
+          "en": "Who is the youngest in the class?"
+        },
+        {
+          "k": "h",
+          "x": "Asking"
+        },
+        {
+          "k": "p",
+          "x": "Put the question word in front of **が**: {何|なに}が, だれが, いつが, どこが, どれが."
+        },
+        {
+          "k": "ex",
+          "jp": "どれが {一番|いちばん} {高|たか}いですか。",
+          "en": "Which one is the most expensive?"
+        },
+        {
+          "k": "ex",
+          "jp": "どこが {一番|いちばん} {静|しず}かですか。",
+          "en": "Which place is the quietest?"
+        },
+        {
+          "k": "ex",
+          "jp": "{春|はる}と {夏|なつ}と {秋|あき}と {冬|ふゆ}の {中|なか}で、いつが {一番|いちばん} {好|す}きですか。",
+          "en": "Of spring, summer, autumn and winter, which do you like best?"
+        },
+        {
+          "k": "note",
+          "x": "Use **で** after a place or a group: {日本|にほん}で, クラスで, {家族|かぞく}で. Use **の {中|なか}で** after a list or a kind of thing: {果物|くだもの}の {中|なか}で, {動物|どうぶつ}の {中|なか}で."
+        },
+        {
+          "k": "h",
+          "x": "With verbs too"
+        },
+        {
+          "k": "ex",
+          "jp": "だれが {一番|いちばん} {早|はや}く {来|き}ましたか。",
+          "en": "Who came first?",
+          "gl": [
+            [
+              "だれが",
+              "who"
+            ],
+            [
+              "{一番|いちばん}",
+              "the most"
+            ],
+            [
+              "{早|はや}く",
+              "early"
+            ],
+            [
+              "{来|き}ましたか",
+              "came?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{私|わたし}は {家族|かぞく}の {中|なか}で {一番|いちばん} {早|はや}く {起|お}きます。",
+          "en": "I get up the earliest in my family."
+        },
+        {
+          "k": "warn",
+          "x": "Do not use {一番|いちばん} to choose between just two things. For two things use **どちら**: コーヒーと お{茶|ちゃ}と、どちらが {好|す}きですか。"
+        },
+        {
+          "k": "tip",
+          "x": "{一番|いちばん} is also “number one”. {一番|いちばん} いい is “the best”."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{日本|にほん}で ＿＿＿＿ {大|おお}きい {町|まち}は {東京|とうきょう}です。",
+          "en": "The biggest city in Japan is Tokyo.",
+          "a": [
+            "{一番|いちばん}"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing particle.",
+          "jp": "クラス＿ だれが {一番|いちばん} {若|わか}いですか。",
+          "en": "Who is the youngest in the class?",
+          "a": [
+            "で"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing words.",
+          "jp": "{果物|くだもの}＿＿＿＿、りんごが {一番|いちばん} {好|す}きです。",
+          "en": "Of all fruit, I like apples best.",
+          "a": [
+            "の{中|なか}で"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the question word.",
+          "jp": "クラスで ＿＿が {一番|いちばん} {若|わか}いですか。",
+          "en": "Who is the youngest in the class?",
+          "a": [
+            "だれ"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I like spring best.",
+          "a": [
+            "{私|わたし}は {春|はる}が {一番|いちばん} {好|す}きです。",
+            "{春|はる}が {一番|いちばん} {好|す}きです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Who is the youngest in the class?",
+          "a": [
+            "クラスで だれが {一番|いちばん} {若|わか}いですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Which one is the most expensive?",
+          "a": [
+            "どれが {一番|いちばん} {高|たか}いですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "The biggest city in Japan is Tokyo.",
+          "a": [
+            "{日本|にほん}で {一番|いちばん} {大|おお}きい {町|まち}は {東京|とうきょう}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Which place is the quietest?",
+          "a": [
+            "どこが {一番|いちばん} {静|しず}かですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Of spring, summer, autumn and winter, which do you like best?",
+          "a": [
+            "{春|はる}と {夏|なつ}と {秋|あき}と {冬|ふゆ}の {中|なか}で、いつが {一番|いちばん} {好|す}きですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence means “I like summer best”?",
+          "opts": [
+            "{夏|なつ}が {一番|いちばん} {好|す}きです。",
+            "{夏|なつ}が もっと {好|す}きです。",
+            "{夏|なつ}の ほうが {好|す}きです。",
+            "{夏|なつ}は どちらも {好|す}きです。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which particle comes after a group such as クラス in 〜で だれが {一番|いちばん}?",
+          "opts": [
+            "で",
+            "を",
+            "に",
+            "が"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "For two things you use どちら. For three or more things you use …",
+          "opts": [
+            "{一番|いちばん}",
+            "もっと",
+            "たぶん",
+            "から"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which question asks about a person?",
+          "opts": [
+            "クラスで だれが {一番|いちばん} {若|わか}いですか。",
+            "クラスで どれが {一番|いちばん} {高|たか}いですか。",
+            "クラスで いつが {一番|いちばん} {好|す}きですか。",
+            "クラスで どこが {一番|いちばん} {広|ひろ}いですか。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I like fish best.",
+          "w": [
+            "{魚|さかな}",
+            "が",
+            "{一番|いちばん}",
+            "{好|す}きです"
+          ],
+          "x": [
+            "を",
+            "で"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Who came first?",
+          "w": [
+            "だれ",
+            "が",
+            "{一番|いちばん}",
+            "{早|はや}く",
+            "{来|き}ましたか"
+          ],
+          "x": [
+            "を",
+            "で"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match the question words to what they ask about.",
+          "pairs": [
+            [
+              "だれが",
+              "a person"
+            ],
+            [
+              "いつが",
+              "a time"
+            ],
+            [
+              "どこが",
+              "a place"
+            ],
+            [
+              "どれが",
+              "one of several things"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8",
+      "type": "grammar",
+      "title": "〜でしょう",
+      "sub": "Say what is probably true",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "**でしょう** means “probably” or “I think so”. You use it to guess. It follows a noun, an い-adjective, a な-adjective, and also the dictionary form or the ない-form of a verb."
+        },
+        {
+          "k": "table",
+          "head": [
+            "Before でしょう",
+            "Example"
+          ],
+          "rows": [
+            [
+              "a noun",
+              "{雨|あめ}でしょう"
+            ],
+            [
+              "an い-adjective",
+              "{高|たか}いでしょう"
+            ],
+            [
+              "a な-adjective",
+              "{静|しず}かでしょう"
+            ],
+            [
+              "a verb",
+              "{来|く}るでしょう"
+            ],
+            [
+              "a verb, ない-form",
+              "{来|こ}ないでしょう"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "{明日|あした}は {雨|あめ}でしょう。",
+          "en": "It will probably rain tomorrow.",
+          "gl": [
+            [
+              "{明日|あした}は",
+              "tomorrow"
+            ],
+            [
+              "{雨|あめ}",
+              "rain"
+            ],
+            [
+              "でしょう",
+              "probably"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "あの {店|みせ}は {高|たか}いでしょう。",
+          "en": "That shop is probably expensive."
+        },
+        {
+          "k": "ex",
+          "jp": "{京都|きょうと}は {静|しず}かでしょう。",
+          "en": "Kyoto is probably quiet."
+        },
+        {
+          "k": "ex",
+          "jp": "{先生|せんせい}は {来|く}るでしょう。",
+          "en": "The teacher will probably come."
+        },
+        {
+          "k": "ex",
+          "jp": "メイさんは {来|こ}ないでしょう。",
+          "en": "Mei probably will not come."
+        },
+        {
+          "k": "p",
+          "x": "**たぶん** (“probably”) often comes in front, and makes the guess clearer:"
+        },
+        {
+          "k": "ex",
+          "jp": "たぶん {明日|あした}は {晴|は}れでしょう。",
+          "en": "Tomorrow will probably be fine."
+        },
+        {
+          "k": "ex",
+          "jp": "ニュースで {言|い}いました。「{金曜日|きんようび}は {雨|あめ}でしょう。」",
+          "en": "The news said: “It will probably rain on Friday.”"
+        },
+        {
+          "k": "h",
+          "x": "Asking for agreement"
+        },
+        {
+          "k": "p",
+          "x": "With a rising voice, **でしょう** asks the other person to agree: “…, don’t you think?”"
+        },
+        {
+          "k": "ex",
+          "jp": "この ラーメンは おいしいでしょう？",
+          "en": "This ramen is good, isn’t it?"
+        },
+        {
+          "k": "ex",
+          "jp": "はい、おいしいですね。",
+          "en": "Yes, it is good."
+        },
+        {
+          "k": "note",
+          "x": "A weather forecast always uses でしょう, because nobody knows the weather for sure: {日曜日|にちようび}は {曇|くも}りでしょう."
+        },
+        {
+          "k": "warn",
+          "x": "Use **でしょう** only for guesses. For something you know, use です: {私|わたし}は {学生|がくせい}です, not {私|わたし}は {学生|がくせい}でしょう."
+        },
+        {
+          "k": "tip",
+          "x": "Compare the endings: {雨|あめ}です (It is raining.), {雨|あめ}でしょう (It will probably rain.), {雨|あめ}ですか (Is it raining?)."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{明日|あした}は {雨|あめ}＿＿＿＿。",
+          "en": "It will probably rain tomorrow.",
+          "a": [
+            "でしょう"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "あの {店|みせ}は {高|たか}い＿＿＿＿。",
+          "en": "That shop is probably expensive.",
+          "a": [
+            "でしょう"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the verb in the dictionary form.",
+          "jp": "{先生|せんせい}は ＿＿でしょう。",
+          "en": "The teacher will probably come.",
+          "a": [
+            "{来|く}る"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the verb in the ない-form.",
+          "jp": "メイさんは ＿＿＿でしょう。",
+          "en": "Mei probably will not come.",
+          "a": [
+            "{来|こ}ない"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "＿＿＿ {明日|あした}は {晴|は}れでしょう。",
+          "en": "Tomorrow will probably be fine.",
+          "a": [
+            "たぶん"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It will probably rain tomorrow.",
+          "a": [
+            "たぶん {明日|あした}は {雨|あめ}でしょう。",
+            "{明日|あした}は {雨|あめ}でしょう。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "That shop is probably expensive.",
+          "a": [
+            "あの {店|みせ}は {高|たか}いでしょう。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Kyoto is probably quiet.",
+          "a": [
+            "{京都|きょうと}は {静|しず}かでしょう。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "The teacher will probably come.",
+          "a": [
+            "たぶん {先生|せんせい}は {来|く}るでしょう。",
+            "{先生|せんせい}は {来|く}るでしょう。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Mei probably will not come.",
+          "a": [
+            "たぶん メイさんは {来|こ}ないでしょう。",
+            "メイさんは {来|こ}ないでしょう。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It will probably be cloudy on Sunday.",
+          "a": [
+            "{日曜日|にちようび}は {曇|くも}りでしょう。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence is a guess?",
+          "opts": [
+            "{明日|あした}は {雨|あめ}でしょう。",
+            "{明日|あした}は {雨|あめ}です。",
+            "{明日|あした}は {雨|あめ}でした。",
+            "{明日|あした}は {雨|あめ}ですか。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "The news says {日曜日|にちようび}は {晴|は}れでしょう。 What does it mean?",
+          "opts": [
+            "It will probably be fine on Sunday.",
+            "It is fine on Sunday.",
+            "It was fine on Sunday.",
+            "Is it fine on Sunday?"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence is wrong?",
+          "opts": [
+            "{私|わたし}は {学生|がくせい}でしょう。",
+            "あの {人|ひと}は {学生|がくせい}でしょう。",
+            "{明日|あした}は {雨|あめ}でしょう。",
+            "{先生|せんせい}は {来|く}るでしょう。"
+          ],
+          "a": 0,
+          "why": "You know whether you are a student, so you do not guess."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Mei probably will not come.",
+          "w": [
+            "メイさん",
+            "は",
+            "{来|こ}ないでしょう"
+          ],
+          "x": [
+            "を",
+            "に"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "That shop is probably expensive.",
+          "w": [
+            "あの",
+            "{店|みせ}",
+            "は",
+            "{高|たか}いでしょう"
+          ],
+          "x": [
+            "を",
+            "に"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each sentence to its meaning.",
+          "pairs": [
+            [
+              "{雨|あめ}です",
+              "It is raining."
+            ],
+            [
+              "{雨|あめ}でしょう",
+              "It will probably rain."
+            ],
+            [
+              "{雨|あめ}ですか",
+              "Is it raining?"
+            ],
+            [
+              "{雨|あめ}でした",
+              "It rained."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g9",
+      "type": "grammar",
+      "title": "〜まえに・〜の あとで",
+      "sub": "Say what comes before and after",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "**〜{前|まえ}に** means “before …”. In front of {前|まえ}に you put the **dictionary form** of the verb, and it stays the same even when the whole sentence is in the past."
+        },
+        {
+          "k": "ex",
+          "jp": "{寝|ね}る {前|まえ}に、シャワーを あびます。",
+          "en": "Before I go to bed, I take a shower.",
+          "gl": [
+            [
+              "{寝|ね}る",
+              "go to bed"
+            ],
+            [
+              "{前|まえ}に",
+              "before"
+            ],
+            [
+              "シャワーを あびます",
+              "take a shower"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "ご{飯|はん}を {食|た}べる {前|まえ}に、{手|て}を {洗|あら}います。",
+          "en": "Before I eat, I wash my hands."
+        },
+        {
+          "k": "ex",
+          "jp": "{出|で}かける {前|まえ}に、{電気|でんき}を {消|け}します。",
+          "en": "Before I go out, I turn off the light."
+        },
+        {
+          "k": "ex",
+          "jp": "{昨日|きのう}は {寝|ね}る {前|まえ}に、{本|ほん}を {読|よ}みました。",
+          "en": "Yesterday, before going to bed, I read a book."
+        },
+        {
+          "k": "h",
+          "x": "A noun in front of {前|まえ}に"
+        },
+        {
+          "k": "p",
+          "x": "After a noun, add **の**: **〜の {前|まえ}に**."
+        },
+        {
+          "k": "ex",
+          "jp": "クラスの {前|まえ}に、コーヒーを {飲|の}みます。",
+          "en": "Before class, I drink coffee."
+        },
+        {
+          "k": "ex",
+          "jp": "{晩|ばん}ご{飯|はん}の {前|まえ}に、{散歩|さんぽ}を します。",
+          "en": "Before dinner, I take a walk."
+        },
+        {
+          "k": "h",
+          "x": "After"
+        },
+        {
+          "k": "p",
+          "x": "**〜の あとで** means “after …”. It follows a noun."
+        },
+        {
+          "k": "ex",
+          "jp": "クラスの あとで、{図書館|としょかん}へ {行|い}きます。",
+          "en": "After class, I go to the library."
+        },
+        {
+          "k": "ex",
+          "jp": "{晩|ばん}ご{飯|はん}の あとで、テレビを {見|み}ます。",
+          "en": "After dinner, I watch television."
+        },
+        {
+          "k": "p",
+          "x": "**あとで** on its own means “later”:"
+        },
+        {
+          "k": "ex",
+          "jp": "あとで {電話|でんわ}します。",
+          "en": "I will phone later."
+        },
+        {
+          "k": "h",
+          "x": "Which form?"
+        },
+        {
+          "k": "table",
+          "head": [
+            "Pattern",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "{食|た}べる {前|まえ}に",
+              "before eating"
+            ],
+            [
+              "{食|た}べてから",
+              "after eating"
+            ],
+            [
+              "クラスの {前|まえ}に",
+              "before class"
+            ],
+            [
+              "クラスの あとで",
+              "after class"
+            ]
+          ]
+        },
+        {
+          "k": "warn",
+          "x": "The verb in front of {前|まえ}に is always in the **dictionary form**. Do not say {食|た}べて {前|まえ}に or {食|た}べました {前|まえ}に."
+        },
+        {
+          "k": "tip",
+          "x": "For “after doing something” you already know 〜てから: ご{飯|はん}を {食|た}べてから、{薬|くすり}を {飲|の}みます. For “after” a noun, use の あとで."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the verb in the dictionary form.",
+          "jp": "＿＿ {前|まえ}に、シャワーを あびます。",
+          "en": "Before I go to bed, I take a shower.",
+          "a": [
+            "{寝|ね}る"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the verb in the dictionary form.",
+          "jp": "ご{飯|はん}を ＿＿＿ {前|まえ}に、{手|て}を {洗|あら}います。",
+          "en": "Before I eat, I wash my hands.",
+          "a": [
+            "{食|た}べる"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the verb in the dictionary form.",
+          "jp": "＿＿＿＿ {前|まえ}に、{電気|でんき}を {消|け}します。",
+          "en": "Before I go out, I turn off the light.",
+          "a": [
+            "{出|で}かける"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing particle.",
+          "jp": "クラス＿ {前|まえ}に、コーヒーを {飲|の}みます。",
+          "en": "Before class, I drink coffee.",
+          "a": [
+            "の"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "クラスの ＿＿＿、{図書館|としょかん}へ {行|い}きます。",
+          "en": "After class, I go to the library.",
+          "a": [
+            "あとで"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "{晩|ばん}ご{飯|はん}を {食|た}べて＿、{薬|くすり}を {飲|の}みます。",
+          "en": "After dinner, I take medicine.",
+          "a": [
+            "から"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Before I go to bed, I read a book.",
+          "a": [
+            "{寝|ね}る {前|まえ}に、{本|ほん}を {読|よ}みます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Before I go out, I drink water.",
+          "a": [
+            "{出|で}かける {前|まえ}に、{水|みず}を {飲|の}みます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Before dinner, I do my homework.",
+          "a": [
+            "{晩|ばん}ご{飯|はん}の {前|まえ}に、{宿題|しゅくだい}を します。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "After dinner, I take a bath.",
+          "a": [
+            "{晩|ばん}ご{飯|はん}の あとで、お{風呂|ふろ}に {入|はい}ります。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I will phone you later.",
+          "a": [
+            "あとで {電話|でんわ}します。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Yesterday, before I went to bed, I took a shower.",
+          "a": [
+            "{昨日|きのう}は {寝|ね}る {前|まえ}に、シャワーを あびました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence is right?",
+          "opts": [
+            "{食|た}べる {前|まえ}に、{手|て}を {洗|あら}います。",
+            "{食|た}べて {前|まえ}に、{手|て}を {洗|あら}います。",
+            "{食|た}べました {前|まえ}に、{手|て}を {洗|あら}います。",
+            "{食|た}べる {前|まえ}の、{手|て}を {洗|あら}います。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does クラスの あとで mean?",
+          "opts": [
+            "after class",
+            "before class",
+            "during class",
+            "every class"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which one means “after eating”?",
+          "opts": [
+            "{食|た}べてから",
+            "{食|た}べる {前|まえ}に",
+            "{食|た}べる あとに",
+            "{食|た}べない {前|まえ}に"
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Before I go to bed, I read a book.",
+          "w": [
+            "{寝|ね}る",
+            "{前|まえ}に",
+            "{本|ほん}",
+            "を",
+            "{読|よ}みます"
+          ],
+          "x": [
+            "が",
+            "で"
+          ]
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "After dinner, I watch television.",
+          "w": [
+            "{晩|ばん}ご{飯|はん}",
+            "の",
+            "あとで",
+            "テレビ",
+            "を",
+            "{見|み}ます"
+          ],
+          "x": [
+            "が",
+            "に"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each pattern to its meaning.",
+          "pairs": [
+            [
+              "{寝|ね}る {前|まえ}に",
+              "before going to bed"
+            ],
+            [
+              "{寝|ね}てから",
+              "after going to bed"
+            ],
+            [
+              "クラスの {前|まえ}に",
+              "before class"
+            ],
+            [
+              "クラスの あとで",
+              "after class"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "type": "grammar",
+      "title": "もう・まだ",
+      "sub": "Already, not yet and still",
+      "min": 12,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "**もう** means “already” and **まだ** means “not yet” or “still”. To ask “have you already …?”, use **もう** and the polite past."
+        },
+        {
+          "k": "ex",
+          "jp": "もう {昼|ひる}ご{飯|はん}を {食|た}べましたか。",
+          "en": "Have you already eaten lunch?",
+          "gl": [
+            [
+              "もう",
+              "already"
+            ],
+            [
+              "{昼|ひる}ご{飯|はん}を",
+              "lunch"
+            ],
+            [
+              "{食|た}べましたか",
+              "did you eat?"
+            ]
+          ]
+        },
+        {
+          "k": "ex",
+          "jp": "はい、もう {食|た}べました。",
+          "en": "Yes, I have already eaten."
+        },
+        {
+          "k": "ex",
+          "jp": "いいえ、まだです。",
+          "en": "No, not yet."
+        },
+        {
+          "k": "ex",
+          "jp": "いいえ、まだ {食|た}べて いません。",
+          "en": "No, I have not eaten yet.",
+          "gl": [
+            [
+              "まだ",
+              "not yet"
+            ],
+            [
+              "{食|た}べて いません",
+              "have not eaten"
+            ]
+          ]
+        },
+        {
+          "k": "note",
+          "x": "For “not yet” you say **〜て いません**, not 〜ませんでした. You are still waiting to do it. {食|た}べませんでした would mean that you did not eat at that time."
+        },
+        {
+          "k": "h",
+          "x": "Still"
+        },
+        {
+          "k": "ex",
+          "jp": "まだ {雨|あめ}が {降|ふ}って います。",
+          "en": "It is still raining."
+        },
+        {
+          "k": "ex",
+          "jp": "まだ {学生|がくせい}です。",
+          "en": "I am still a student."
+        },
+        {
+          "k": "ex",
+          "jp": "もう {少|すこ}し {待|ま}って ください。",
+          "en": "Please wait a little longer."
+        },
+        {
+          "k": "warn",
+          "x": "**もう {一度|いちど}** (“once more”) and **もう {少|すこ}し** (“a little more”) are other expressions that start with もう. They do not mean “already”."
+        },
+        {
+          "k": "tip",
+          "x": "A question with もう has an easy answer: はい、もう 〜ました。 or いいえ、まだです。"
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "＿＿ {昼|ひる}ご{飯|はん}を {食|た}べましたか。",
+          "en": "Have you already eaten lunch?",
+          "a": [
+            "もう"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "いいえ、＿＿です。",
+          "en": "No, not yet.",
+          "a": [
+            "まだ"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing word.",
+          "jp": "＿＿ {食|た}べて いません。",
+          "en": "I have not eaten yet.",
+          "a": [
+            "まだ"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the missing verb.",
+          "jp": "{宿題|しゅくだい}は まだ ＿＿ いません。",
+          "en": "I have not done my homework yet.",
+          "a": [
+            "して"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Have you already done your homework?",
+          "a": [
+            "{宿題|しゅくだい}は もう しましたか。",
+            "もう {宿題|しゅくだい}を しましたか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Yes, I have already done it.",
+          "a": [
+            "はい、もう しました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "No, not yet.",
+          "a": [
+            "いいえ、まだです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I have not eaten yet.",
+          "a": [
+            "まだ {食|た}べて いません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It is still raining.",
+          "a": [
+            "まだ {雨|あめ}が {降|ふ}って います。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Please wait a little longer.",
+          "a": [
+            "もう {少|すこ}し {待|ま}って ください。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Somebody asks もう {食|た}べましたか。 You have not eaten. What do you say?",
+          "opts": [
+            "いいえ、まだです。",
+            "いいえ、もうです。",
+            "はい、まだです。",
+            "いいえ、{食|た}べました。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence means “I have not eaten yet”?",
+          "opts": [
+            "まだ {食|た}べて いません。",
+            "まだ {食|た}べました。",
+            "もう {食|た}べて いません。",
+            "もう {食|た}べません。"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does まだ {学生|がくせい}です mean?",
+          "opts": [
+            "I am still a student.",
+            "I am already a student.",
+            "I was a student.",
+            "I will be a student."
+          ],
+          "a": 0
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Have you already eaten lunch?",
+          "w": [
+            "もう",
+            "{昼|ひる}ご{飯|はん}",
+            "を",
+            "{食|た}べましたか"
+          ],
+          "x": [
+            "まだ",
+            "に"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each sentence to its meaning.",
+          "pairs": [
+            [
+              "もう {食|た}べました。",
+              "I have already eaten."
+            ],
+            [
+              "まだ {食|た}べて いません。",
+              "I have not eaten yet."
+            ],
+            [
+              "まだ {食|た}べて います。",
+              "I am still eating."
+            ],
+            [
+              "もう {食|た}べましたか。",
+              "Have you eaten already?"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "dialogue",
+      "title": "Choosing a present",
+      "sub": "Anna buys a birthday present for a friend",
+      "min": 9,
+      "setting": "Next week it is a friend’s birthday. Anna goes to a department store to buy a bag. She wants a blue one, but the shop assistant shows her more than one.",
+      "lines": [
+        {
+          "who": "店の 人",
+          "jp": "いらっしゃいませ。",
+          "en": "Welcome."
+        },
+        {
+          "who": "アンナ",
+          "jp": "すみません。{友達|ともだち}に プレゼントを あげたいです。かばんを {買|か}いに {来|き}ました。",
+          "en": "Excuse me. I want to give a present to a friend. I came to buy a bag."
+        },
+        {
+          "who": "店の 人",
+          "jp": "{誕生日|たんじょうび}の プレゼントですか。",
+          "en": "Is it a birthday present?"
+        },
+        {
+          "who": "アンナ",
+          "jp": "はい。{来週|らいしゅう}の {金曜日|きんようび}が {友達|ともだち}の {誕生日|たんじょうび}です。",
+          "en": "Yes. My friend’s birthday is next Friday."
+        },
+        {
+          "who": "店の 人",
+          "jp": "どんな かばんが いいですか。",
+          "en": "What kind of bag would be good?"
+        },
+        {
+          "who": "アンナ",
+          "jp": "{友達|ともだち}は {青|あお}が {一番|いちばん} {好|す}きです。{青|あお}い かばんが いいです。",
+          "en": "My friend likes blue best. A blue bag would be good."
+        },
+        {
+          "who": "店の 人",
+          "jp": "この かばんは どうですか。{青|あお}いです。",
+          "en": "How about this bag? It is blue."
+        },
+        {
+          "who": "アンナ",
+          "jp": "きれいですね。でも、ちょっと {大|おお}きいです。もっと {小|ちい}さい かばんは ありませんか。",
+          "en": "It is pretty. But it is a little big. Do you have a smaller bag?"
+        },
+        {
+          "who": "店の 人",
+          "jp": "では、こちらは どうですか。これも {青|あお}いです。それより {小|ちい}さいです。",
+          "en": "Then how about this one? It is blue too. It is smaller than that one."
+        },
+        {
+          "who": "アンナ",
+          "jp": "いいですね。いくらですか。",
+          "en": "Nice. How much is it?"
+        },
+        {
+          "who": "店の 人",
+          "jp": "{五千円|ごせんえん}です。",
+          "en": "It is 5,000 yen."
+        },
+        {
+          "who": "アンナ",
+          "jp": "ちょっと {高|たか}いですね。あちらの {白|しろ}い かばんは いくらですか。",
+          "en": "It is a little expensive. How much is that white bag over there?"
+        },
+        {
+          "who": "店の 人",
+          "jp": "あちらは {三千円|さんぜんえん}です。こちらより {安|やす}いです。",
+          "en": "That one is 3,000 yen. It is cheaper than this one."
+        },
+        {
+          "who": "アンナ",
+          "jp": "{安|やす}いですが、{友達|ともだち}は {青|あお}が {一番|いちばん} {好|す}きですから、この {青|あお}い かばんを ください。",
+          "en": "It is cheaper, but my friend likes blue best, so please give me this blue bag."
+        },
+        {
+          "who": "店の 人",
+          "jp": "ありがとうございます。いい プレゼントですね。",
+          "en": "Thank you very much. It is a good present."
+        },
+        {
+          "who": "アンナ",
+          "jp": "{去年|きょねん}の {誕生日|たんじょうび}に、{友達|ともだち}に {時計|とけい}を もらいました。だから、{今年|ことし}は {私|わたし}が あげたいです。",
+          "en": "For my birthday last year I got a watch from my friend. So this year I want to give her something."
+        },
+        {
+          "who": "店の 人",
+          "jp": "{友達|ともだち}は たぶん {好|す}きでしょう。",
+          "en": "Your friend will probably like it."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "What does Anna want to buy?",
+          "opts": [
+            "A bag",
+            "A watch",
+            "A sweater",
+            "A book"
+          ],
+          "a": 0,
+          "why": "かばんを {買|か}いに {来|き}ました."
+        },
+        {
+          "t": "mc",
+          "q": "When is her friend’s birthday?",
+          "opts": [
+            "Next Friday",
+            "Next Monday",
+            "Today",
+            "Last Friday"
+          ],
+          "a": 0,
+          "why": "{来週|らいしゅう}の {金曜日|きんようび}が {友達|ともだち}の {誕生日|たんじょうび}です."
+        },
+        {
+          "t": "mc",
+          "q": "Which colour does Anna’s friend like best?",
+          "opts": [
+            "Blue",
+            "White",
+            "Red",
+            "Black"
+          ],
+          "a": 0,
+          "why": "{友達|ともだち}は {青|あお}が {一番|いちばん} {好|す}きです."
+        },
+        {
+          "t": "mc",
+          "q": "Why does Anna not take the first bag?",
+          "opts": [
+            "It is a little too big.",
+            "It is too expensive.",
+            "It is white.",
+            "It is too small."
+          ],
+          "a": 0,
+          "why": "ちょっと {大|おお}きいです."
+        },
+        {
+          "t": "fill",
+          "q": "How much is the second blue bag? Type the price in Japanese.",
+          "a": [
+            "{五千円|ごせんえん}"
+          ],
+          "why": "{五千円|ごせんえん}です.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which is cheaper, the white bag or the second blue bag?",
+          "opts": [
+            "The white bag",
+            "The second blue bag",
+            "They cost the same.",
+            "The shop assistant does not say."
+          ],
+          "a": 0,
+          "why": "あちらは {三千円|さんぜんえん}です. こちらより {安|やす}いです."
+        },
+        {
+          "t": "mc",
+          "q": "Why does Anna buy the blue bag?",
+          "opts": [
+            "Her friend likes blue best.",
+            "It is the cheapest.",
+            "It is the biggest.",
+            "The shop assistant likes it."
+          ],
+          "a": 0,
+          "why": "{友達|ともだち}は {青|あお}が {一番|いちばん} {好|す}きですから."
+        },
+        {
+          "t": "mc",
+          "q": "What did Anna get from her friend last year?",
+          "opts": [
+            "A watch",
+            "A bag",
+            "A book",
+            "Flowers"
+          ],
+          "a": 0,
+          "why": "{去年|きょねん}の {誕生日|たんじょうび}に、{友達|ともだち}に {時計|とけい}を もらいました."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I came to buy a bag.",
+          "w": [
+            "かばん",
+            "を",
+            "{買|か}いに",
+            "{来|き}ました"
+          ],
+          "x": [
+            "が",
+            "で"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "type": "dialogue",
+      "title": "At the doctor’s",
+      "sub": "Ken has a cold",
+      "min": 9,
+      "setting": "Ken does not feel well, so he goes to see the doctor. The doctor tells him what to do.",
+      "lines": [
+        {
+          "who": "医者",
+          "jp": "こんにちは。どうしましたか。",
+          "en": "Hello. What is the matter?"
+        },
+        {
+          "who": "ケン",
+          "jp": "{頭|あたま}が {痛|いた}いです。それから、{熱|ねつ}も あります。",
+          "en": "I have a headache. And I have a fever too."
+        },
+        {
+          "who": "医者",
+          "jp": "そうですか。いつ {痛|いた}く なりましたか。",
+          "en": "I see. When did it start to hurt?"
+        },
+        {
+          "who": "ケン",
+          "jp": "{昨日|きのう}の {夜|よる}、{痛|いた}く なりました。",
+          "en": "It started to hurt last night."
+        },
+        {
+          "who": "医者",
+          "jp": "{口|くち}を {開|あ}けて ください。",
+          "en": "Please open your mouth."
+        },
+        {
+          "who": "ケン",
+          "jp": "はい。",
+          "en": "Yes."
+        },
+        {
+          "who": "医者",
+          "jp": "{風邪|かぜ}ですね。{今朝|けさ}、{何|なに}か {食|た}べましたか。",
+          "en": "It is a cold. Did you eat anything this morning?"
+        },
+        {
+          "who": "ケン",
+          "jp": "いいえ、まだ {何|なに}も {食|た}べて いません。",
+          "en": "No, I have not eaten anything yet."
+        },
+        {
+          "who": "医者",
+          "jp": "ご{飯|はん}の あとで、{薬|くすり}を {飲|の}んで ください。",
+          "en": "Please take the medicine after a meal."
+        },
+        {
+          "who": "医者",
+          "jp": "{熱|ねつ}が ありますから、{今日|きょう}は {学校|がっこう}を {休|やす}んで ください。",
+          "en": "You have a fever, so please stay away from school today."
+        },
+        {
+          "who": "ケン",
+          "jp": "{分|わ}かりました。お{風呂|ふろ}に {入|はい}っても いいですか。",
+          "en": "I understand. May I take a bath?"
+        },
+        {
+          "who": "医者",
+          "jp": "いいえ、{今晩|こんばん}は {入|はい}らないで ください。{寝|ね}る {前|まえ}に、もう {一度|いちど} {薬|くすり}を {飲|の}んで ください。",
+          "en": "No, please do not take a bath tonight. Before you go to bed, please take the medicine once more."
+        },
+        {
+          "who": "ケン",
+          "jp": "{明日|あした}は {学校|がっこう}へ {行|い}きたいです。",
+          "en": "I want to go to school tomorrow."
+        },
+        {
+          "who": "医者",
+          "jp": "{明日|あした}は まだ {行|い}かないで ください。たぶん あさっては {元気|げんき}でしょう。",
+          "en": "Please do not go yet tomorrow. You will probably be well the day after tomorrow."
+        },
+        {
+          "who": "ケン",
+          "jp": "はい、{分|わ}かりました。ありがとうございます。",
+          "en": "Yes, I understand. Thank you very much."
+        },
+        {
+          "who": "医者",
+          "jp": "お{大事|だいじ}に。",
+          "en": "Take care."
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Where does Ken have a pain?",
+          "opts": [
+            "In his head",
+            "In his stomach",
+            "In his tooth",
+            "In his ear"
+          ],
+          "a": 0,
+          "why": "{頭|あたま}が {痛|いた}いです."
+        },
+        {
+          "t": "fill",
+          "q": "What else does Ken have? Type the word in Japanese.",
+          "a": [
+            "{熱|ねつ}"
+          ],
+          "why": "{熱|ねつ}も あります.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "When did the pain start?",
+          "opts": [
+            "Last night",
+            "This morning",
+            "Two days ago",
+            "Today"
+          ],
+          "a": 0,
+          "why": "{昨日|きのう}の {夜|よる}、{痛|いた}く なりました."
+        },
+        {
+          "t": "mc",
+          "q": "What is wrong with Ken?",
+          "opts": [
+            "He has a cold.",
+            "He has a broken leg.",
+            "He is tired.",
+            "He has a toothache."
+          ],
+          "a": 0,
+          "why": "{風邪|かぜ}ですね."
+        },
+        {
+          "t": "mc",
+          "q": "Has Ken eaten anything today?",
+          "opts": [
+            "No, not yet.",
+            "Yes, breakfast.",
+            "Yes, lunch.",
+            "He does not say."
+          ],
+          "a": 0,
+          "why": "まだ {何|なに}も {食|た}べて いません."
+        },
+        {
+          "t": "mc",
+          "q": "When must Ken take the medicine?",
+          "opts": [
+            "After a meal, and before going to bed",
+            "Before a meal only",
+            "In the morning only",
+            "Only when he has a headache"
+          ],
+          "a": 0,
+          "why": "ご{飯|はん}の あとで. {寝|ね}る {前|まえ}に、もう {一度|いちど}."
+        },
+        {
+          "t": "mc",
+          "q": "Why must Ken stay away from school today?",
+          "opts": [
+            "He has a fever.",
+            "He has an exam.",
+            "It is a holiday.",
+            "He is late."
+          ],
+          "a": 0,
+          "why": "{熱|ねつ}が ありますから."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Please do not take a bath tonight.",
+          "w": [
+            "{今晩|こんばん}",
+            "は",
+            "お{風呂|ふろ}",
+            "に",
+            "{入|はい}らないで",
+            "ください"
+          ],
+          "x": [
+            "を",
+            "で"
+          ],
+          "alt": [
+            [
+              "お{風呂|ふろ}",
+              "に",
+              "{今晩|こんばん}",
+              "は",
+              "{入|はい}らないで",
+              "ください"
+            ]
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "When will Ken probably be well?",
+          "opts": [
+            "The day after tomorrow",
+            "Tomorrow",
+            "Today",
+            "Next week"
+          ],
+          "a": 0,
+          "why": "たぶん あさっては {元気|げんき}でしょう."
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "reading",
+      "title": "Where shall we eat?",
+      "sub": "Find the one restaurant that suits everybody",
+      "min": 12,
+      "setting": "The class ends next week, and the students want to have dinner together. Min has written down three restaurants and asks everybody what they like. Every person has a wish, and the clues are all in the text. Tap a sentence to see what it means. Which restaurant suits everybody?",
+      "extra": [
+        {
+          "jp": "ガンジス",
+          "en": "The Ganges is a great river in India. Here it is just the name of the curry restaurant."
+        },
+        {
+          "jp": "ひまわり",
+          "en": "ひまわり means “sunflower”. Here it is the name of the ramen restaurant."
+        },
+        {
+          "jp": "はま",
+          "en": "はま means “beach”. Here it is the name of the sushi restaurant."
+        }
+      ],
+      "paras": [
+        {
+          "h": "The last day",
+          "s": [
+            {
+              "jp": "{来週|らいしゅう}の {金曜日|きんようび}に クラスが {終|お}わります。",
+              "en": "The class ends next Friday."
+            },
+            {
+              "jp": "みんなで {晩|ばん}ご{飯|はん}を {食|た}べに {行|い}きたいです。",
+              "en": "We all want to go and eat dinner together."
+            },
+            {
+              "jp": "{私|わたし}は {店|みせ}の {名前|なまえ}を {三つ|みっつ} {書|か}きました。",
+              "en": "I wrote down the names of three restaurants."
+            },
+            {
+              "jp": "でも、どの {店|みせ}に {行|い}きますか。",
+              "en": "But which restaurant shall we go to?"
+            },
+            {
+              "jp": "{先生|せんせい}は {言|い}いました。「みんなに {聞|き}いて ください。」",
+              "en": "The teacher said: “Please ask everybody.”"
+            },
+            {
+              "jp": "だから、{私|わたし}は みんなに {聞|き}きました。",
+              "en": "So I asked everybody."
+            }
+          ]
+        },
+        {
+          "h": "Three restaurants",
+          "s": [
+            {
+              "jp": "「はま」は すしの {店|みせ}です。",
+              "en": "“Hama” is a sushi restaurant."
+            },
+            {
+              "jp": "すしは おいしいですが、{高|たか}いです。",
+              "en": "Sushi is delicious, but it is expensive."
+            },
+            {
+              "jp": "{一人|ひとり} {二千五百円|にせんごひゃくえん}です。",
+              "en": "It costs 2,500 yen per person."
+            },
+            {
+              "jp": "{駅|えき}から {歩|ある}いて {二十分|にじゅっぷん}です。",
+              "en": "It is twenty minutes on foot from the station."
+            },
+            {
+              "jp": "{静|しず}かな {店|みせ}です。",
+              "en": "It is a quiet restaurant."
+            },
+            {
+              "jp": "「ひまわり」は ラーメンの {店|みせ}です。",
+              "en": "“Himawari” is a ramen restaurant."
+            },
+            {
+              "jp": "{駅|えき}の {前|まえ}に あります。",
+              "en": "It is in front of the station."
+            },
+            {
+              "jp": "いろいろな ラーメンが あります。",
+              "en": "There are many kinds of ramen."
+            },
+            {
+              "jp": "ラーメンは {八百円|はっぴゃくえん}です。{安|やす}いです。",
+              "en": "Ramen costs 800 yen. It is cheap."
+            },
+            {
+              "jp": "いつも {人|ひと}が たくさん いますから、とても うるさいです。",
+              "en": "There are always a lot of people, so it is very noisy."
+            },
+            {
+              "jp": "「ガンジス」は カレーの {店|みせ}です。",
+              "en": "“Ganges” is a curry restaurant."
+            },
+            {
+              "jp": "{駅|えき}から {歩|ある}いて {三分|さんぷん}です。",
+              "en": "It is three minutes on foot from the station."
+            },
+            {
+              "jp": "{静|しず}かな {店|みせ}です。カレーは {千円|せんえん}です。",
+              "en": "It is a quiet restaurant. Curry costs 1,000 yen."
+            },
+            {
+              "jp": "でも、{金曜日|きんようび}は {休|やす}みです。",
+              "en": "But it is closed on Fridays."
+            }
+          ]
+        },
+        {
+          "h": "Mei, Ken and Lisa",
+          "s": [
+            {
+              "jp": "メイさんは {言|い}いました。",
+              "en": "Mei said:"
+            },
+            {
+              "jp": "「ニュースで {言|い}いました。{金曜日|きんようび}は {雨|あめ}でしょう。」",
+              "en": "“The news said that it will probably rain on Friday.”"
+            },
+            {
+              "jp": "「{雨|あめ}の {日|ひ}は {遠|とお}い {店|みせ}へ {歩|ある}いて {行|い}きたくないです。」",
+              "en": "“On a rainy day I do not want to walk to a faraway restaurant.”"
+            },
+            {
+              "jp": "ケンさんは お{金|かね}が あまり ありません。",
+              "en": "Ken does not have much money."
+            },
+            {
+              "jp": "「{千円|せんえん}より {高|たか}い {店|みせ}へは {行|い}きたくないです。」",
+              "en": "“I do not want to go to a restaurant that is more expensive than 1,000 yen.”"
+            },
+            {
+              "jp": "リサさんは {魚|さかな}が きらいです。",
+              "en": "Lisa does not like fish."
+            },
+            {
+              "jp": "「すしは {食|た}べたくないです。ラーメンも カレーも {好|す}きです。」",
+              "en": "“I do not want to eat sushi. I like both ramen and curry.”"
+            }
+          ]
+        },
+        {
+          "h": "Anna, John and me",
+          "s": [
+            {
+              "jp": "アンナさんは {静|しず}かな {店|みせ}が {一番|いちばん} {好|す}きです。",
+              "en": "Anna likes quiet restaurants best."
+            },
+            {
+              "jp": "「うるさい {店|みせ}は {好|す}きじゃ ありません。」",
+              "en": "“I do not like noisy restaurants.”"
+            },
+            {
+              "jp": "ジョンさんは カレーが {一番|いちばん} {好|す}きです。",
+              "en": "John likes curry best."
+            },
+            {
+              "jp": "「{毎日|まいにち} {食|た}べても いいです。」",
+              "en": "“I could eat it every day.”"
+            },
+            {
+              "jp": "{私|わたし}は すしも ラーメンも カレーも {好|す}きです。",
+              "en": "I like sushi, ramen and curry."
+            },
+            {
+              "jp": "だから、どの {店|みせ}へ {行|い}っても いいです。",
+              "en": "So it is fine whichever restaurant we go to."
+            }
+          ]
+        },
+        {
+          "h": "Thinking it over",
+          "s": [
+            {
+              "jp": "{三つ|みっつ}の {店|みせ}の {中|なか}で、ひまわりが {一番|いちばん} {安|やす}いです。",
+              "en": "Of the three restaurants, Himawari is the cheapest."
+            },
+            {
+              "jp": "はまは ひまわりより {高|たか}いです。",
+              "en": "Hama is more expensive than Himawari."
+            },
+            {
+              "jp": "ガンジスは はまより {近|ちか}いです。",
+              "en": "Ganges is nearer than Hama."
+            },
+            {
+              "jp": "メイさんも ケンさんも リサさんも、はまへは {行|い}かないでしょう。",
+              "en": "Mei, Ken and Lisa will probably not go to Hama."
+            },
+            {
+              "jp": "アンナさんは、ひまわりへは {行|い}かないでしょう。",
+              "en": "Anna will probably not go to Himawari."
+            },
+            {
+              "jp": "では、どの {店|みせ}が いいですか。",
+              "en": "So which restaurant is good?"
+            }
+          ]
+        },
+        {
+          "h": "A problem",
+          "s": [
+            {
+              "jp": "ガンジスは {金曜日|きんようび}が {休|やす}みです。",
+              "en": "Ganges is closed on Fridays."
+            },
+            {
+              "jp": "{私|わたし}は {先生|せんせい}に {聞|き}きました。",
+              "en": "I asked the teacher."
+            },
+            {
+              "jp": "「{先生|せんせい}、{金曜日|きんようび}の {晩|ばん}は どこへ {行|い}きましょうか。」",
+              "en": "“Sensei, where shall we go on Friday evening?”"
+            },
+            {
+              "jp": "{先生|せんせい}は {言|い}いました。「{木曜日|もくようび}は どうですか。」",
+              "en": "The teacher said: “How about Thursday?”"
+            },
+            {
+              "jp": "「{木曜日|もくようび}も クラスが ありますから、クラスの あとで {行|い}きましょう。」",
+              "en": "“There is a class on Thursday too, so let us go after class.”"
+            },
+            {
+              "jp": "みんなは {言|い}いました。「はい、{行|い}きましょう！」",
+              "en": "Everybody said: “Yes, let us go!”"
+            }
+          ]
+        },
+        {
+          "h": "Thursday",
+          "s": [
+            {
+              "jp": "{木曜日|もくようび}も {雨|あめ}が {降|ふ}って いました。",
+              "en": "It was raining on Thursday too."
+            },
+            {
+              "jp": "でも、ガンジスは {駅|えき}から {三分|さんぷん}ですから、{大丈夫|だいじょうぶ}でした。",
+              "en": "But Ganges is three minutes from the station, so it was all right."
+            },
+            {
+              "jp": "クラスの あとで、みんなで {行|い}きました。",
+              "en": "After class we all went."
+            },
+            {
+              "jp": "{食|た}べる {前|まえ}に、みんなで {写真|しゃしん}を {撮|と}りました。",
+              "en": "Before eating, we all took a photo."
+            },
+            {
+              "jp": "{私|わたし}は もう {全部|ぜんぶ} {食|た}べました。",
+              "en": "I have already eaten everything."
+            },
+            {
+              "jp": "ジョンさんは まだ {食|た}べて います。",
+              "en": "John is still eating."
+            },
+            {
+              "jp": "カレーは とても おいしかったです。",
+              "en": "The curry was very delicious."
+            },
+            {
+              "jp": "みんなで いっしょに {食|た}べましたから、{楽|たの}しかったです。",
+              "en": "We ate together, so it was fun."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "When does the class end?",
+          "opts": [
+            "Next Friday",
+            "Next Thursday",
+            "This Friday",
+            "Next Monday"
+          ],
+          "a": 0,
+          "why": "{来週|らいしゅう}の {金曜日|きんようび}に クラスが {終|お}わります."
+        },
+        {
+          "t": "mc",
+          "q": "What kind of restaurant is Hama?",
+          "opts": [
+            "A sushi restaurant",
+            "A ramen restaurant",
+            "A curry restaurant",
+            "A café"
+          ],
+          "a": 0,
+          "why": "「はま」は すしの {店|みせ}です."
+        },
+        {
+          "t": "fill",
+          "q": "How long does it take to walk from the station to Hama? Type the time in Japanese.",
+          "a": [
+            "{二十分|にじゅっぷん}"
+          ],
+          "why": "{駅|えき}から {歩|ある}いて {二十分|にじゅっぷん}です.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Where is Himawari?",
+          "opts": [
+            "In front of the station",
+            "Three minutes from the station",
+            "Twenty minutes from the station",
+            "Next to the school"
+          ],
+          "a": 0,
+          "why": "{駅|えき}の {前|まえ}に あります."
+        },
+        {
+          "t": "mc",
+          "q": "Why is Himawari noisy?",
+          "opts": [
+            "There are always a lot of people.",
+            "It is next to a school.",
+            "It is open late.",
+            "It is a very small shop."
+          ],
+          "a": 0,
+          "why": "いつも {人|ひと}が たくさん いますから、とても うるさいです."
+        },
+        {
+          "t": "fill",
+          "q": "How much is the curry at Ganges? Type the price in Japanese.",
+          "a": [
+            "{千円|せんえん}"
+          ],
+          "why": "カレーは {千円|せんえん}です.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "On which day is Ganges closed?",
+          "opts": [
+            "Friday",
+            "Thursday",
+            "Saturday",
+            "Sunday"
+          ],
+          "a": 0,
+          "why": "{金曜日|きんようび}は {休|やす}みです."
+        },
+        {
+          "t": "mc",
+          "q": "What did the news say about Friday?",
+          "opts": [
+            "It will probably rain.",
+            "It will be fine.",
+            "It will snow.",
+            "It will be cold."
+          ],
+          "a": 0,
+          "why": "{金曜日|きんようび}は {雨|あめ}でしょう."
+        },
+        {
+          "t": "mc",
+          "q": "Why does Mei not want to go to Hama?",
+          "opts": [
+            "It is far to walk in the rain.",
+            "She does not like sushi.",
+            "It is too expensive.",
+            "It is too noisy."
+          ],
+          "a": 0,
+          "why": "Mei does not want to walk to a faraway restaurant on a rainy day, and Hama is twenty minutes away."
+        },
+        {
+          "t": "mc",
+          "q": "What does Ken not want?",
+          "opts": [
+            "A restaurant that costs more than 1,000 yen",
+            "A restaurant with ramen",
+            "A restaurant far from the school",
+            "A restaurant that is noisy"
+          ],
+          "a": 0,
+          "why": "{千円|せんえん}より {高|たか}い {店|みせ}へは {行|い}きたくないです."
+        },
+        {
+          "t": "mc",
+          "q": "What does Lisa not like?",
+          "opts": [
+            "Fish",
+            "Ramen",
+            "Curry",
+            "Rain"
+          ],
+          "a": 0,
+          "why": "リサさんは {魚|さかな}が きらいです."
+        },
+        {
+          "t": "mc",
+          "q": "Who does not like noisy restaurants?",
+          "opts": [
+            "Anna",
+            "John",
+            "Ken",
+            "Mei"
+          ],
+          "a": 0,
+          "why": "アンナさんは {静|しず}かな {店|みせ}が {一番|いちばん} {好|す}きです."
+        },
+        {
+          "t": "mc",
+          "q": "Who likes curry best?",
+          "opts": [
+            "John",
+            "Lisa",
+            "Ken",
+            "Min"
+          ],
+          "a": 0,
+          "why": "ジョンさんは カレーが {一番|いちばん} {好|す}きです."
+        },
+        {
+          "t": "mc",
+          "q": "Which restaurant will Anna probably not go to?",
+          "opts": [
+            "Himawari",
+            "Hama",
+            "Ganges",
+            "All of them"
+          ],
+          "a": 0,
+          "why": "ひまわりは うるさいですから、アンナさんは {行|い}かないでしょう."
+        },
+        {
+          "t": "mc",
+          "q": "Which restaurant is good for everybody?",
+          "opts": [
+            "Ganges",
+            "Hama",
+            "Himawari",
+            "None of them"
+          ],
+          "a": 0,
+          "why": "Ganges is near, quiet, costs 1,000 yen and serves curry, so it suits Mei, Ken, Lisa, Anna and John."
+        },
+        {
+          "t": "mc",
+          "q": "When do they go to Ganges?",
+          "opts": [
+            "On Thursday, after class",
+            "On Friday evening",
+            "On Thursday morning",
+            "On Saturday"
+          ],
+          "a": 0,
+          "why": "{木曜日|もくようび}の クラスの あとで {行|い}きました."
+        },
+        {
+          "t": "mc",
+          "q": "Who is still eating at the end?",
+          "opts": [
+            "John",
+            "Min",
+            "Mei",
+            "Ken"
+          ],
+          "a": 0,
+          "why": "ジョンさんは まだ {食|た}べて います."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "Before eating, we all took a photo.",
+          "w": [
+            "{食|た}べる",
+            "{前|まえ}に",
+            "みんな",
+            "で",
+            "{写真|しゃしん}",
+            "を",
+            "{撮|と}りました"
+          ],
+          "x": [
+            "が",
+            "に"
+          ],
+          "alt": [
+            [
+              "みんな",
+              "で",
+              "{食|た}べる",
+              "{前|まえ}に",
+              "{写真|しゃしん}",
+              "を",
+              "{撮|と}りました"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "type": "practice",
+      "title": "Mixed practice",
+      "sub": "Everything from this chapter, mixed up",
+      "min": 9,
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{読|よ}みます",
+          "en": "read",
+          "a": [
+            "{読|よ}みたい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{書|か}きます",
+          "en": "write",
+          "a": [
+            "{書|か}きたい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{歌|うた}います",
+          "en": "sing",
+          "a": [
+            "{歌|うた}いたい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{教|おし}えます",
+          "en": "teach",
+          "a": [
+            "{教|おし}えたい"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the negative.",
+          "jp": "{飲|の}みたいです",
+          "en": "I want to drink.",
+          "a": [
+            "{飲|の}みたくないです"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type the past.",
+          "jp": "{見|み}たいです",
+          "en": "I want to see.",
+          "a": [
+            "{見|み}たかったです"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I want to go to Kyoto.",
+          "a": [
+            "{私|わたし}は {京都|きょうと}へ {行|い}きたいです。",
+            "{京都|きょうと}へ {行|い}きたいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I want to buy new shoes.",
+          "a": [
+            "{新|あたら}しい {靴|くつ}を {買|か}いたいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I want a new watch.",
+          "a": [
+            "{私|わたし}は {新|あたら}しい {時計|とけい}が ほしいです。",
+            "{新|あたら}しい {時計|とけい}が ほしいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I gave my father a book.",
+          "a": [
+            "{私|わたし}は {父|ちち}に {本|ほん}を あげました。",
+            "{父|ちち}に {本|ほん}を あげました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I got a present from my friend.",
+          "a": [
+            "{私|わたし}は {友達|ともだち}に プレゼントを もらいました。",
+            "{私|わたし}は {友達|ともだち}から プレゼントを もらいました。",
+            "{友達|ともだち}に プレゼントを もらいました。",
+            "{友達|ともだち}から プレゼントを もらいました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I am going to the shop to buy a dictionary.",
+          "a": [
+            "{私|わたし}は {店|みせ}へ {辞書|じしょ}を {買|か}いに {行|い}きます。",
+            "{店|みせ}へ {辞書|じしょ}を {買|か}いに {行|い}きます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It is cold, so I will wear a sweater.",
+          "a": [
+            "{寒|さむ}いですから、{私|わたし}は セーターを {着|き}ます。",
+            "{寒|さむ}いですから、セーターを {着|き}ます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Why did you come to Japan?",
+          "a": [
+            "どうして {日本|にほん}へ {来|き}ましたか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "This bag is lighter than that bag.",
+          "a": [
+            "この かばんは その かばんより {軽|かる}いです。",
+            "この かばんは あの かばんより {軽|かる}いです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I like winter best.",
+          "a": [
+            "{私|わたし}は {冬|ふゆ}が {一番|いちばん} {好|す}きです。",
+            "{冬|ふゆ}が {一番|いちばん} {好|す}きです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "It will probably be hot tomorrow.",
+          "a": [
+            "たぶん {明日|あした}は {暑|あつ}いでしょう。",
+            "{明日|あした}は {暑|あつ}いでしょう。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Before I go out, I put on a coat.",
+          "a": [
+            "{出|で}かける {前|まえ}に、コートを {着|き}ます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "After dinner I read a book.",
+          "a": [
+            "{晩|ばん}ご{飯|はん}の あとで、{本|ほん}を {読|よ}みます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Have you already eaten dinner?",
+          "a": [
+            "もう {晩|ばん}ご{飯|はん}を {食|た}べましたか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "I have not read this book yet.",
+          "a": [
+            "この {本|ほん}は まだ {読|よ}んで いません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence means “I want to see a film”?",
+          "opts": [
+            "{映画|えいが}を {見|み}たいです。",
+            "{映画|えいが}を {見|み}ませんか。",
+            "{映画|えいが}が ほしいです。"
+          ],
+          "a": 0,
+          "why": "{見|み}たいです goes with an action. ほしいです goes with a thing."
+        },
+        {
+          "t": "mc",
+          "q": "Which word means “because” and comes after a polite sentence?",
+          "opts": [
+            "から",
+            "より",
+            "もう"
+          ],
+          "a": 0,
+          "why": "{雨|あめ}ですから、{行|い}きません."
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "I want to drink coffee.",
+          "w": [
+            "コーヒー",
+            "を",
+            "{飲|の}みたいです"
+          ],
+          "x": [
+            "に",
+            "で"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match each pattern to its meaning.",
+          "pairs": [
+            [
+              "〜たい",
+              "want to do"
+            ],
+            [
+              "〜が ほしい",
+              "want a thing"
+            ],
+            [
+              "〜に {行|い}きます",
+              "go in order to do"
+            ],
+            [
+              "〜から",
+              "because, so"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "type": "test",
+      "title": "Chapter test",
+      "sub": "25 questions of its own, new every time",
+      "min": 12,
+      "count": 25,
+      "words": 8,
+      "mix": {
+        "ph": 2,
+        "gr": 5,
+        "tr": 4,
+        "nt": 3,
+        "rd": 3
+      },
+      "exercises": [
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "You are very thirsty. What do you say?",
+          "opts": [
+            "{冷|つめ}たい {水|みず}が {飲|の}みたいです。",
+            "{冷|つめ}たい {水|みず}を {飲|の}みたくないです。",
+            "{冷|つめ}たい {水|みず}を {飲|の}みました。",
+            "{冷|つめ}たい {水|みず}を あげたいです。"
+          ],
+          "a": 0,
+          "why": "〜たいです says what you want to do. The thing you want to drink takes を or が."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "A shop assistant asks you {何|なに}が ほしいですか。 You would like a bigger bag. What do you say?",
+          "opts": [
+            "{大|おお}きい かばんが ほしいです。",
+            "{大|おお}きい かばんを あげます。",
+            "{大|おお}きい かばんが ほしくないです。",
+            "{大|おお}きい かばんに ほしいです。"
+          ],
+          "a": 0,
+          "why": "What you want takes が, and ほしい is the adjective."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "Today is your mother’s birthday and you bought her some flowers. What do you tell your friend?",
+          "opts": [
+            "{母|はは}に {花|はな}を あげました。",
+            "{母|はは}に {花|はな}を もらいました。",
+            "{母|はは}が {花|はな}を あげました。",
+            "{母|はは}を {花|はな}に あげました。"
+          ],
+          "a": 0,
+          "why": "The person who gets the present takes に, and the giver is the topic: あげました."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "A friend gave you a book. What do you tell somebody?",
+          "opts": [
+            "{友達|ともだち}に {本|ほん}を もらいました。",
+            "{友達|ともだち}に {本|ほん}を あげました。",
+            "{友達|ともだち}が {本|ほん}を もらいました。",
+            "{友達|ともだち}を {本|ほん}に もらいました。"
+          ],
+          "a": 0,
+          "why": "もらいます is “receive”. The person you got it from takes に or から."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "A friend asks where you are going. You are on your way to post a letter. What do you say?",
+          "opts": [
+            "{手紙|てがみ}を {出|だ}しに {行|い}きます。",
+            "{手紙|てがみ}を {出|だ}すに {行|い}きます。",
+            "{手紙|てがみ}を {出|だ}しを {行|い}きます。",
+            "{手紙|てがみ}を {出|だ}しに {行|い}きません。"
+          ],
+          "a": 0,
+          "why": "The ます-stem {出|だ}し plus に tells why you go."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "A friend asks どうして {食|た}べませんか。 You have a stomachache. What do you say?",
+          "opts": [
+            "お{腹|なか}が {痛|いた}いですから。",
+            "お{腹|なか}が {痛|いた}いですが。",
+            "から お{腹|なか}が {痛|いた}いです。",
+            "お{腹|なか}が {痛|いた}いより。"
+          ],
+          "a": 0,
+          "why": "The reason comes first and から after it."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "Somebody asks {夏|なつ}と {冬|ふゆ}と、どちらが {好|す}きですか。 You like winter better. What do you say?",
+          "opts": [
+            "{冬|ふゆ}の ほうが {好|す}きです。",
+            "{夏|なつ}の ほうが {好|す}きです。",
+            "{冬|ふゆ}は {好|す}きじゃ ありません。",
+            "どちらも {好|す}きです。"
+          ],
+          "a": 0,
+          "why": "Aの ほうが Bより …, or just Aの ほうが …, names the one you prefer."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "You want to say that among all the foods you like sushi best. What do you say?",
+          "opts": [
+            "{食|た}べ{物|もの}の {中|なか}で、すしが {一番|いちばん} {好|す}きです。",
+            "{食|た}べ{物|もの}の {中|なか}で、すしが もっと {好|す}きです。",
+            "{食|た}べ{物|もの}の ほうが すしより {好|す}きです。",
+            "{食|た}べ{物|もの}の {中|なか}で、すしが どちら {好|す}きです。"
+          ],
+          "a": 0,
+          "why": "For three or more things you use {一番|いちばん}, and the group takes の {中|なか}で."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "The news says that tomorrow will probably be cold. Which sentence matches?",
+          "opts": [
+            "{明日|あした}は {寒|さむ}いでしょう。",
+            "{明日|あした}は {寒|さむ}いです。",
+            "{明日|あした}は {寒|さむ}かったです。",
+            "{明日|あした}は {寒|さむ}く ないです。"
+          ],
+          "a": 0,
+          "why": "でしょう is a guess: “probably”."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "You want to say that you drink water before going to bed. What do you say?",
+          "opts": [
+            "{寝|ね}る {前|まえ}に、{水|みず}を {飲|の}みます。",
+            "{寝|ね}た {前|まえ}に、{水|みず}を {飲|の}みます。",
+            "{寝|ね}て {前|まえ}に、{水|みず}を {飲|の}みます。",
+            "{寝|ね}る {前|まえ}の、{水|みず}を {飲|の}みます。"
+          ],
+          "a": 0,
+          "why": "In front of {前|まえ}に the verb stays in the dictionary form."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "You want to say that you will go shopping after class. What do you say?",
+          "opts": [
+            "クラスの あとで、{買|か}い{物|もの}に {行|い}きます。",
+            "クラスの {前|まえ}に、{買|か}い{物|もの}に {行|い}きます。",
+            "クラスを あとで、{買|か}い{物|もの}に {行|い}きます。",
+            "クラスの あとで、{買|か}い{物|もの}が {行|い}きます。"
+          ],
+          "a": 0,
+          "why": "After a noun, あとで needs の: クラスの あとで."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "A friend asks もう {宿題|しゅくだい}を しましたか。 You have not done it yet. What do you say?",
+          "opts": [
+            "いいえ、まだ して いません。",
+            "いいえ、もう して いません。",
+            "はい、まだ しました。",
+            "いいえ、まだ しました。"
+          ],
+          "a": 0,
+          "why": "“Not yet” is まだ with 〜て いません."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "You go to see the doctor, who asks どうしましたか。 You have a fever. What do you say?",
+          "opts": [
+            "{熱|ねつ}が あります。",
+            "{熱|ねつ}を ありません。",
+            "{熱|ねつ}が {痛|いた}いです。",
+            "{熱|ねつ}に なりました。"
+          ],
+          "a": 0,
+          "why": "You say {熱|あつ}が あります, “I have a fever”."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "A friend is ill and you are leaving. What do you say?",
+          "opts": [
+            "お{大事|だいじ}に。",
+            "おめでとうございます。",
+            "いただきます。",
+            "ごちそうさまでした。"
+          ],
+          "a": 0,
+          "why": "お{大事|だいじ}に is what you say to somebody who is ill."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "Somebody asks {魚|さかな}と {肉|にく}と、どちらが {好|す}きですか。 You like neither. What do you say?",
+          "opts": [
+            "どちらも {好|す}きじゃ ありません。",
+            "どちらが {好|す}きじゃ ありません。",
+            "どちらを {好|す}きです。",
+            "どちらも {好|す}きです。"
+          ],
+          "a": 0,
+          "why": "どちらも with a negative means “neither”."
+        },
+        {
+          "t": "mc",
+          "k": "ph",
+          "q": "A friend asks どうして {昨日|きのう}は {来|き}ませんでしたか。 You were ill. What do you say?",
+          "opts": [
+            "{病気|びょうき}でしたから。",
+            "{病気|びょうき}でしたが。",
+            "{病気|びょうき}に {来|き}ませんでした。",
+            "{病気|びょうき}でしょう。"
+          ],
+          "a": 0,
+          "why": "The reason comes before から."
+        },
+        {
+          "t": "fill",
+          "k": "ph",
+          "q": "Say to a sick friend: “Take care.” Type it.",
+          "a": [
+            "お{大事|だいじ}に。",
+            "お{大事|だいじ}に"
+          ],
+          "why": "お{大事|だいじ}に is what you say to somebody who is ill.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "ph",
+          "q": "Tell the dentist: “I have a toothache.” Type it.",
+          "a": [
+            "{歯|は}が {痛|いた}いです。",
+            "{歯|は}が {痛|いた}いです"
+          ],
+          "why": "{歯|は} is “tooth”. You say {歯|は}が {痛|いた}いです.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "ph",
+          "q": "Ask a friend: “What do you want to drink?” Type the question.",
+          "a": [
+            "{何|なに}を {飲|の}みたいですか。",
+            "{何|なに}を {飲|の}みたいですか"
+          ],
+          "why": "{飲|の}みます becomes {飲|の}みたい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "ph",
+          "q": "Ask a friend: “Have you already read this book?” Type the question.",
+          "a": [
+            "もう この {本|ほん}を {読|よ}みましたか。",
+            "もう この {本|ほん}を {読|よ}みましたか"
+          ],
+          "why": "もう with the polite past asks “already?”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing verb.",
+          "jp": "{友達|ともだち}に ＿＿たいです。",
+          "en": "I want to meet a friend.",
+          "a": [
+            "{会|あ}い"
+          ],
+          "why": "{会|あ}います becomes {会|あ}い + たい. The person you meet takes に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "あの {映画|えいが}は {見|み}＿＿＿＿です。",
+          "en": "I do not want to see that film.",
+          "a": [
+            "たくない"
+          ],
+          "why": "たい changes like an い-adjective: たくない.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{昨日|きのう}は {友達|ともだち}に {会|あ}い＿＿＿＿です。",
+          "en": "Yesterday I wanted to meet my friend.",
+          "a": [
+            "たかった"
+          ],
+          "why": "たい changes like an い-adjective: たかった.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "{新|あたら}しい {靴|くつ}＿ ほしいです。",
+          "en": "I want new shoes.",
+          "a": [
+            "が"
+          ],
+          "why": "What you want takes が."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{子供|こども}の とき、ペットは ＿＿＿＿＿＿＿です。",
+          "en": "When I was a child, I did not want a pet.",
+          "a": [
+            "ほしくなかった"
+          ],
+          "why": "ほしい changes like an い-adjective: ほしくなかった.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "ジョンさんは {妹|いもうと}＿ {時計|とけい}を あげました。",
+          "en": "John gave his younger sister a watch.",
+          "a": [
+            "に"
+          ],
+          "why": "The person who gets the present takes に."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing verb.",
+          "jp": "{私|わたし}は {兄|あに}に {本|ほん}を ＿＿＿＿＿＿。",
+          "en": "I got a book from my older brother.",
+          "a": [
+            "もらいました"
+          ],
+          "why": "もらいます is “receive”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the verb with に.",
+          "jp": "{公園|こうえん}へ {写真|しゃしん}を ＿＿＿ {行|い}きます。",
+          "en": "I go to the park to take photos.",
+          "a": [
+            "{撮|と}りに"
+          ],
+          "why": "{撮|と}ります becomes {撮|と}り + に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the verb with に.",
+          "jp": "{海|うみ}へ ＿＿＿＿ {行|い}きます。",
+          "en": "I go to the sea to swim.",
+          "a": [
+            "{泳|およ}ぎに"
+          ],
+          "why": "{泳|およ}ぎます becomes {泳|およ}ぎ + に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "{手紙|てがみ}を {出|だ}し＿ {行|い}きます。",
+          "en": "I am going to post a letter.",
+          "a": [
+            "に"
+          ],
+          "why": "The ます-stem plus に tells why you go."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{明日|あした}は {休|やす}みです＿、{今晩|こんばん}は {遅|おそ}く {寝|ね}ます。",
+          "en": "Tomorrow is a holiday, so I will go to bed late tonight.",
+          "a": [
+            "から"
+          ],
+          "why": "A reason goes in front of から."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{安|やす}いです＿、あまり おいしくないです。",
+          "en": "It is cheap, but it is not very delicious.",
+          "a": [
+            "が"
+          ],
+          "why": "が shows a contrast: “but”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the question word.",
+          "jp": "＿＿＿＿ {窓|まど}を {開|あ}けましたか。",
+          "en": "Why did you open the window?",
+          "a": [
+            "どうして"
+          ],
+          "why": "どうして asks for a reason.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{私|わたし}の {部屋|へや}は ケンさんの {部屋|へや}＿＿ {狭|せま}いです。",
+          "en": "My room is narrower than Ken’s room.",
+          "a": [
+            "より"
+          ],
+          "why": "The thing you compare with takes より.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{夏|なつ}より {冬|ふゆ}の ＿＿が {好|す}きです。",
+          "en": "I like winter better than summer.",
+          "a": [
+            "ほう"
+          ],
+          "why": "Aの ほうが means “A is the one”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{動物|どうぶつ}の {中|なか}で、{犬|いぬ}が ＿＿＿＿ {好|す}きです。",
+          "en": "Of all animals, I like dogs best.",
+          "a": [
+            "{一番|いちばん}"
+          ],
+          "why": "{一番|いちばん} is “the most”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing particle.",
+          "jp": "{私|わたし}の {家族|かぞく}＿ {母|はは}が {一番|いちばん} {早|はや}く {起|お}きます。",
+          "en": "In my family, my mother gets up the earliest.",
+          "a": [
+            "で"
+          ],
+          "why": "A group takes で: {家族|かぞく}で."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{京都|きょうと}の {冬|ふゆ}は {寒|さむ}い＿＿＿＿。",
+          "en": "Winter in Kyoto is probably cold.",
+          "a": [
+            "でしょう"
+          ],
+          "why": "でしょう is “probably”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the verb in the dictionary form.",
+          "jp": "{学校|がっこう}へ ＿＿ {前|まえ}に、{新聞|しんぶん}を {読|よ}みます。",
+          "en": "Before I go to school, I read the newspaper.",
+          "a": [
+            "{行|い}く"
+          ],
+          "why": "In front of {前|まえ}に the verb is in the dictionary form.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "シャワーの ＿＿＿、ご{飯|はん}を {食|た}べます。",
+          "en": "After the shower I eat.",
+          "a": [
+            "あとで"
+          ],
+          "why": "After a noun, あとで needs の.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "{先生|せんせい}は ＿＿ {来|き}て いません。",
+          "en": "The teacher has not come yet.",
+          "a": [
+            "まだ"
+          ],
+          "why": "まだ with 〜て いません is “not yet”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "gr",
+          "q": "Type the missing word.",
+          "jp": "リサさんは ＿＿ {帰|かえ}りました。",
+          "en": "Lisa has already gone home.",
+          "a": [
+            "もう"
+          ],
+          "why": "もう with the polite past means “already”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which is the たい-form of {買|か}います?",
+          "opts": [
+            "{買|か}いたい",
+            "{買|か}うたい",
+            "{買|か}ったい",
+            "{買|か}わたい"
+          ],
+          "a": 0,
+          "why": "You add たい to the ます-stem: {買|か}い + たい."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which is the たい-form of {乗|の}ります?",
+          "opts": [
+            "{乗|の}りたい",
+            "{乗|の}るたい",
+            "{乗|の}ったい",
+            "{乗|の}らたい"
+          ],
+          "a": 0,
+          "why": "You add たい to the ます-stem: {乗|の}り + たい."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "What does this sentence mean?",
+          "jp": "{来|き}たくなかったです。",
+          "opts": [
+            "I did not want to come.",
+            "I do not want to come.",
+            "I wanted to come.",
+            "I will not come."
+          ],
+          "a": 0,
+          "why": "たくなかった is the past negative of たい."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "What does this sentence mean?",
+          "jp": "{姉|あね}に かばんを もらいました。",
+          "opts": [
+            "I got a bag from my sister.",
+            "I gave my sister a bag.",
+            "My sister gave a bag to a friend.",
+            "I lent my sister a bag."
+          ],
+          "a": 0,
+          "why": "もらいます is “receive”."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Who got the flowers?",
+          "jp": "ケンさんは リサさんに {花|はな}を あげました。",
+          "opts": [
+            "Lisa",
+            "Ken",
+            "Both of them",
+            "Nobody"
+          ],
+          "a": 0,
+          "why": "The person who gets the present takes に: リサさんに."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "What does this sentence mean?",
+          "jp": "{忙|いそが}しいですから、{行|い}きません。",
+          "opts": [
+            "I am busy, so I will not go.",
+            "I am busy, but I will go.",
+            "I will not go, so I am busy.",
+            "I am not busy, so I will go."
+          ],
+          "a": 0,
+          "why": "から gives the reason."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which sentence is right?",
+          "opts": [
+            "この かばんは あの かばんより {高|たか}いです。",
+            "この かばんは あの かばんを {高|たか}いです。",
+            "この かばんは あの かばんが {高|たか}いです。",
+            "この かばんは あの かばんに {高|たか}いです。"
+          ],
+          "a": 0,
+          "why": "The thing you compare with takes より."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "What does this sentence mean?",
+          "jp": "{先生|せんせい}は {来|こ}ないでしょう。",
+          "opts": [
+            "The teacher will probably not come.",
+            "The teacher did not come.",
+            "The teacher will come.",
+            "The teacher does not like coming."
+          ],
+          "a": 0,
+          "why": "ない-form + でしょう is “probably not”."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "What does this sentence mean?",
+          "jp": "{出|で}かける {前|まえ}に、{窓|まど}を {閉|し}めます。",
+          "opts": [
+            "Before I go out, I close the window.",
+            "After I go out, I close the window.",
+            "When I go out, I open the window.",
+            "I do not go out until I close the window."
+          ],
+          "a": 0,
+          "why": "{前|まえ}に is “before”."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "What does this sentence mean?",
+          "jp": "ケンさんは まだ {寝|ね}て います。",
+          "opts": [
+            "Ken is still asleep.",
+            "Ken has already got up.",
+            "Ken will go to sleep.",
+            "Ken does not sleep."
+          ],
+          "a": 0,
+          "why": "まだ with 〜て います is “still”."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which sentence means “I went to the library to borrow a book”?",
+          "opts": [
+            "{図書館|としょかん}へ {本|ほん}を {借|か}りに {行|い}きました。",
+            "{図書館|としょかん}へ {本|ほん}を {借|か}りて {行|い}きました。",
+            "{図書館|としょかん}で {本|ほん}を {借|か}りに {行|い}きました。",
+            "{図書館|としょかん}へ {本|ほん}を {借|か}りる {行|い}きました。"
+          ],
+          "a": 0,
+          "why": "The place takes へ and the purpose takes に."
+        },
+        {
+          "t": "mc",
+          "k": "gr",
+          "q": "Which word do you use for a choice between two things?",
+          "opts": [
+            "どちら",
+            "{一番|いちばん}",
+            "もっと",
+            "たぶん"
+          ],
+          "a": 0,
+          "why": "どちら is for two things. {一番|いちばん} is for three or more."
+        },
+        {
+          "t": "order",
+          "k": "gr",
+          "q": "Put the words in order.",
+          "en": "I want to eat sushi.",
+          "w": [
+            "すし",
+            "を",
+            "{食|た}べたいです"
+          ],
+          "x": [
+            "に",
+            "で"
+          ],
+          "why": "What you want to eat takes を."
+        },
+        {
+          "t": "order",
+          "k": "gr",
+          "q": "Put the words in order.",
+          "en": "I do not want a car.",
+          "w": [
+            "{車|くるま}",
+            "が",
+            "ほしくないです"
+          ],
+          "x": [
+            "を",
+            "に"
+          ],
+          "why": "What you want takes が."
+        },
+        {
+          "t": "order",
+          "k": "gr",
+          "q": "Put the words in order.",
+          "en": "Ken gave Mei a present.",
+          "w": [
+            "ケンさん",
+            "は",
+            "メイさん",
+            "に",
+            "プレゼント",
+            "を",
+            "あげました"
+          ],
+          "x": [
+            "が",
+            "で"
+          ],
+          "alt": [
+            [
+              "ケンさん",
+              "は",
+              "プレゼント",
+              "を",
+              "メイさん",
+              "に",
+              "あげました"
+            ]
+          ],
+          "why": "The person who gets the present takes に."
+        },
+        {
+          "t": "order",
+          "k": "gr",
+          "q": "Put the words in order.",
+          "en": "This book is more interesting than that book.",
+          "w": [
+            "この",
+            "{本|ほん}",
+            "は",
+            "あの",
+            "{本|ほん}",
+            "より",
+            "{面白|おもしろ}いです"
+          ],
+          "x": [
+            "が",
+            "を"
+          ],
+          "alt": [
+            [
+              "あの",
+              "{本|ほん}",
+              "より",
+              "この",
+              "{本|ほん}",
+              "は",
+              "{面白|おもしろ}いです"
+            ]
+          ],
+          "why": "The thing you compare with takes より."
+        },
+        {
+          "t": "order",
+          "k": "gr",
+          "q": "Put the words in order.",
+          "en": "Of all animals I like dogs best.",
+          "w": [
+            "{動物|どうぶつ}",
+            "の",
+            "{中|なか}で",
+            "{犬|いぬ}",
+            "が",
+            "{一番|いちばん}",
+            "{好|す}きです"
+          ],
+          "x": [
+            "を",
+            "は"
+          ],
+          "why": "The group takes の {中|なか}で, and {一番|いちばん} stands in front of the adjective."
+        },
+        {
+          "t": "order",
+          "k": "gr",
+          "q": "Put the words in order.",
+          "en": "Mei will probably come.",
+          "w": [
+            "メイさん",
+            "は",
+            "{来|く}るでしょう"
+          ],
+          "x": [
+            "を",
+            "に"
+          ],
+          "why": "The dictionary form plus でしょう is “probably”."
+        },
+        {
+          "t": "order",
+          "k": "gr",
+          "q": "Put the words in order.",
+          "en": "After class I go shopping.",
+          "w": [
+            "クラス",
+            "の",
+            "あとで",
+            "{買|か}い{物|もの}",
+            "に",
+            "{行|い}きます"
+          ],
+          "x": [
+            "が",
+            "を"
+          ],
+          "why": "After a noun, あとで needs の."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I want to go to the sea.",
+          "a": [
+            "{私|わたし}は {海|うみ}へ {行|い}きたいです。",
+            "{海|うみ}へ {行|い}きたいです。"
+          ],
+          "why": "{行|い}きます becomes {行|い}き + たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I want to drink hot tea.",
+          "a": [
+            "{私|わたし}は {熱|あつ}い お{茶|ちゃ}を {飲|の}みたいです。",
+            "{私|わたし}は {熱|あつ}い お{茶|ちゃ}が {飲|の}みたいです。",
+            "{熱|あつ}い お{茶|ちゃ}を {飲|の}みたいです。",
+            "{熱|あつ}い お{茶|ちゃ}が {飲|の}みたいです。"
+          ],
+          "why": "{飲|の}みます becomes {飲|の}み + たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "What do you want to do on Sunday?",
+          "a": [
+            "{日曜日|にちようび}に {何|なに}を したいですか。",
+            "{日曜日|にちようび}は {何|なに}を したいですか。"
+          ],
+          "why": "します becomes し + たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I do not want to get up early tomorrow.",
+          "a": [
+            "{明日|あした}は {早|はや}く {起|お}きたくないです。"
+          ],
+          "why": "{起|お}きます becomes {起|お}き + たい, and たい changes like an い-adjective.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Yesterday I did not want to go to school.",
+          "a": [
+            "{昨日|きのう}は {学校|がっこう}へ {行|い}きたくなかったです。"
+          ],
+          "why": "たくなかったです is the past negative of たいです.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I want to meet Mei.",
+          "a": [
+            "{私|わたし}は メイさんに {会|あ}いたいです。",
+            "メイさんに {会|あ}いたいです。"
+          ],
+          "why": "The person you meet takes に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I want a bicycle.",
+          "a": [
+            "{私|わたし}は {自転車|じてんしゃ}が ほしいです。",
+            "{自転車|じてんしゃ}が ほしいです。"
+          ],
+          "why": "What you want takes が.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I want more time.",
+          "a": [
+            "{私|わたし}は もっと {時間|じかん}が ほしいです。",
+            "もっと {時間|じかん}が ほしいです。"
+          ],
+          "why": "もっと goes in front of the thing you want more of.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I do not want a new telephone.",
+          "a": [
+            "{私|わたし}は {新|あたら}しい {電話|でんわ}は ほしくないです。",
+            "{私|わたし}は {新|あたら}しい {電話|でんわ}が ほしくないです。",
+            "{新|あたら}しい {電話|でんわ}は ほしくないです。",
+            "{新|あたら}しい {電話|でんわ}が ほしくないです。"
+          ],
+          "why": "ほしい changes like an い-adjective.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I gave my younger sister a bag.",
+          "a": [
+            "{私|わたし}は {妹|いもうと}に かばんを あげました。",
+            "{妹|いもうと}に かばんを あげました。",
+            "{私|わたし}は かばんを {妹|いもうと}に あげました。",
+            "かばんを {妹|いもうと}に あげました。"
+          ],
+          "why": "The person who gets the present takes に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I got a watch from my father.",
+          "a": [
+            "{私|わたし}は {父|ちち}に {時計|とけい}を もらいました。",
+            "{私|わたし}は {父|ちち}から {時計|とけい}を もらいました。",
+            "{父|ちち}に {時計|とけい}を もらいました。",
+            "{父|ちち}から {時計|とけい}を もらいました。"
+          ],
+          "why": "もらいます is “receive”. The giver takes に or から.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "What will you give your mother for her birthday?",
+          "a": [
+            "{母|はは}の {誕生日|たんじょうび}に {何|なに}を あげますか。"
+          ],
+          "why": "The thing you give takes を.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Mei got a book from Ken.",
+          "a": [
+            "メイさんは ケンさんに {本|ほん}を もらいました。",
+            "メイさんは ケンさんから {本|ほん}を もらいました。"
+          ],
+          "why": "もらいます is “receive”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I came to Tokyo to study.",
+          "a": [
+            "{私|わたし}は {東京|とうきょう}へ {勉強|べんきょう}しに {来|き}ました。",
+            "{東京|とうきょう}へ {勉強|べんきょう}しに {来|き}ました。",
+            "{私|わたし}は {勉強|べんきょう}しに {東京|とうきょう}へ {来|き}ました。",
+            "{勉強|べんきょう}しに {東京|とうきょう}へ {来|き}ました。"
+          ],
+          "why": "A noun that is an action takes に: {勉強|べんきょう}しに.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I am going to the park to take photos.",
+          "a": [
+            "{私|わたし}は {公園|こうえん}へ {写真|しゃしん}を {撮|と}りに {行|い}きます。",
+            "{公園|こうえん}へ {写真|しゃしん}を {撮|と}りに {行|い}きます。",
+            "{私|わたし}は {写真|しゃしん}を {撮|と}りに {公園|こうえん}へ {行|い}きます。",
+            "{写真|しゃしん}を {撮|と}りに {公園|こうえん}へ {行|い}きます。"
+          ],
+          "why": "{撮|と}ります becomes {撮|と}り + に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I am going to see my grandmother.",
+          "a": [
+            "{私|わたし}は おばあさんに {会|あ}いに {行|い}きます。",
+            "おばあさんに {会|あ}いに {行|い}きます。"
+          ],
+          "why": "{会|あ}います becomes {会|あ}い + に. The person you meet takes に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Shall we go to eat ramen?",
+          "a": [
+            "ラーメンを {食|た}べに {行|い}きませんか。"
+          ],
+          "why": "{食|た}べます becomes {食|た}べ + に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "It is hot, so I will open the window.",
+          "a": [
+            "{暑|あつ}いですから、{私|わたし}は {窓|まど}を {開|あ}けます。",
+            "{暑|あつ}いですから、{窓|まど}を {開|あ}けます。"
+          ],
+          "why": "The reason goes in front of から.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I had a cold, so I went to bed early.",
+          "a": [
+            "{風邪|かぜ}を ひきましたから、{私|わたし}は {早|はや}く {寝|ね}ました。",
+            "{風邪|かぜ}を ひきましたから、{早|はや}く {寝|ね}ました。"
+          ],
+          "why": "The reason goes in front of から.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Why did you buy this bag?",
+          "a": [
+            "どうして この かばんを {買|か}いましたか。"
+          ],
+          "why": "どうして asks for a reason.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Because it was cheap.",
+          "a": [
+            "{安|やす}かったですから。"
+          ],
+          "why": "A reason ends with から.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "My bag is heavier than Ken’s bag.",
+          "a": [
+            "{私|わたし}の かばんは ケンさんの かばんより {重|おも}いです。"
+          ],
+          "why": "The thing you compare with takes より.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Which is cheaper, the bus or the train?",
+          "a": [
+            "バスと {電車|でんしゃ}と、どちらが {安|やす}いですか。"
+          ],
+          "why": "どちらが asks about two things.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I like cats better than dogs.",
+          "a": [
+            "{犬|いぬ}より {猫|ねこ}の ほうが {好|す}きです。",
+            "{猫|ねこ}の ほうが {犬|いぬ}より {好|す}きです。"
+          ],
+          "why": "Aの ほうが Bより …",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Who is the quietest in the class?",
+          "a": [
+            "クラスで だれが {一番|いちばん} {静|しず}かですか。"
+          ],
+          "why": "A group takes で, and {一番|いちばん} stands in front of the adjective.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "The cheapest bag is this one.",
+          "a": [
+            "{一番|いちばん} {安|やす}い かばんは これです。"
+          ],
+          "why": "{一番|いちばん} stands in front of the adjective.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "It will probably snow tomorrow.",
+          "a": [
+            "たぶん {明日|あした}は {雪|ゆき}でしょう。",
+            "{明日|あした}は {雪|ゆき}でしょう。"
+          ],
+          "why": "A noun plus でしょう is “probably”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "That film is probably interesting.",
+          "a": [
+            "たぶん あの {映画|えいが}は {面白|おもしろ}いでしょう。",
+            "あの {映画|えいが}は {面白|おもしろ}いでしょう。"
+          ],
+          "why": "An い-adjective plus でしょう is “probably”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Mr Tanaka is probably busy.",
+          "a": [
+            "たぶん {田中|たなか}さんは {忙|いそが}しいでしょう。",
+            "{田中|たなか}さんは {忙|いそが}しいでしょう。"
+          ],
+          "why": "An い-adjective plus でしょう is “probably”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Before I go to school I eat breakfast.",
+          "a": [
+            "{学校|がっこう}へ {行|い}く {前|まえ}に、{朝|あさ}ご{飯|はん}を {食|た}べます。"
+          ],
+          "why": "In front of {前|まえ}に the verb stays in the dictionary form.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "After the test I want to sleep.",
+          "a": [
+            "テストの あとで、{私|わたし}は {寝|ね}たいです。",
+            "テストの あとで、{寝|ね}たいです。"
+          ],
+          "why": "After a noun, あとで needs の.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "After lunch I drink coffee.",
+          "a": [
+            "{昼|ひる}ご{飯|はん}の あとで、{私|わたし}は コーヒーを {飲|の}みます。",
+            "{昼|ひる}ご{飯|はん}の あとで、コーヒーを {飲|の}みます。"
+          ],
+          "why": "After a noun, あとで needs の.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "Have you already read this book?",
+          "a": [
+            "もう この {本|ほん}を {読|よ}みましたか。"
+          ],
+          "why": "もう with the polite past asks “already?”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "tr",
+          "q": "Say it in Japanese.",
+          "en": "I have not eaten breakfast yet.",
+          "a": [
+            "まだ {朝|あさ}ご{飯|はん}を {食|た}べて いません。"
+          ],
+          "why": "“Not yet” is まだ with 〜て いません.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{待|ま}ちます",
+          "en": "wait",
+          "a": [
+            "{待|ま}ちたい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{着|き}ます",
+          "en": "put on",
+          "a": [
+            "{着|き}たい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{話|はな}します",
+          "en": "talk",
+          "a": [
+            "{話|はな}したい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{休|やす}みます",
+          "en": "rest",
+          "a": [
+            "{休|やす}みたい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{泳|およ}ぎます",
+          "en": "swim",
+          "a": [
+            "{泳|およ}ぎたい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{遊|あそ}びます",
+          "en": "play",
+          "a": [
+            "{遊|あそ}びたい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{帰|かえ}ります",
+          "en": "go home",
+          "a": [
+            "{帰|かえ}りたい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{起|お}きます",
+          "en": "get up",
+          "a": [
+            "{起|お}きたい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{作|つく}ります",
+          "en": "make",
+          "a": [
+            "{作|つく}りたい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the たい-form of this verb.",
+          "jp": "{乗|の}ります",
+          "en": "get on",
+          "a": [
+            "{乗|の}りたい"
+          ],
+          "why": "Take the ます-stem and add たい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the negative.",
+          "jp": "{話|はな}したいです",
+          "en": "I want to talk.",
+          "a": [
+            "{話|はな}したくないです"
+          ],
+          "why": "たい changes like an い-adjective: たくない.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the negative.",
+          "jp": "{帰|かえ}りたいです",
+          "en": "I want to go home.",
+          "a": [
+            "{帰|かえ}りたくないです"
+          ],
+          "why": "たい changes like an い-adjective: たくない.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the past.",
+          "jp": "{休|やす}みたいです",
+          "en": "I want to rest.",
+          "a": [
+            "{休|やす}みたかったです"
+          ],
+          "why": "たい changes like an い-adjective: たかった.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the past.",
+          "jp": "{作|つく}りたいです",
+          "en": "I want to make it.",
+          "a": [
+            "{作|つく}りたかったです"
+          ],
+          "why": "たい changes like an い-adjective: たかった.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the past negative.",
+          "jp": "{歌|うた}いたいです",
+          "en": "I want to sing.",
+          "a": [
+            "{歌|うた}いたくなかったです"
+          ],
+          "why": "たい changes like an い-adjective: たくなかった.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the past negative.",
+          "jp": "ほしいです",
+          "en": "I want a car.",
+          "a": [
+            "ほしくなかったです"
+          ],
+          "why": "ほしい changes like an い-adjective: ほしくなかった.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the verb with に.",
+          "jp": "{習|なら}います",
+          "en": "learn",
+          "a": [
+            "{習|なら}いに"
+          ],
+          "why": "Take the ます-stem and add に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the verb with に.",
+          "jp": "{遊|あそ}びます",
+          "en": "play",
+          "a": [
+            "{遊|あそ}びに"
+          ],
+          "why": "Take the ます-stem and add に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the verb with に.",
+          "jp": "{話|はな}します",
+          "en": "talk",
+          "a": [
+            "{話|はな}しに"
+          ],
+          "why": "Take the ます-stem and add に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the dictionary form of this verb.",
+          "jp": "{帰|かえ}ります",
+          "en": "go home",
+          "a": [
+            "{帰|かえ}る"
+          ],
+          "why": "り becomes る. {帰|かえ}る is group 1, even though it looks like group 2.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the dictionary form of this verb.",
+          "jp": "{洗|あら}います",
+          "en": "wash",
+          "a": [
+            "{洗|あら}う"
+          ],
+          "why": "い becomes う.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the dictionary form of this verb.",
+          "jp": "{歩|ある}きます",
+          "en": "walk",
+          "a": [
+            "{歩|ある}く"
+          ],
+          "why": "き becomes く.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the dictionary form of this verb.",
+          "jp": "{座|すわ}ります",
+          "en": "sit down",
+          "a": [
+            "{座|すわ}る"
+          ],
+          "why": "り becomes る. {座|すわ}る is group 1, even though it looks like group 2.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "k": "nt",
+          "q": "Type the ない-form of this verb.",
+          "jp": "{持|も}ちます",
+          "en": "hold",
+          "a": [
+            "{持|も}たない"
+          ],
+          "why": "ち becomes た.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What does the writer want to eat in Kyoto?",
+          "ctx": [
+            "{私|わたし}は {来週|らいしゅう} {京都|きょうと}へ {行|い}きたいです。",
+            "お{寺|てら}を {見|み}たいです。",
+            "それから、おいしい ラーメンも {食|た}べたいです。"
+          ],
+          "opts": [
+            "Ramen",
+            "Sushi",
+            "Curry",
+            "Cake"
+          ],
+          "a": 0,
+          "why": "おいしい ラーメンも {食|た}べたいです."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What will A give B?",
+          "ctx": [
+            "A「{誕生日|たんじょうび}に {何|なに}が ほしいですか。」",
+            "B「{新|あたら}しい {時計|とけい}が ほしいです。」",
+            "A「じゃあ、{私|わたし}は {時計|とけい}を あげます。」"
+          ],
+          "opts": [
+            "A watch",
+            "A bag",
+            "A book",
+            "A sweater"
+          ],
+          "a": 0,
+          "why": "{私|わたし}は {時計|とけい}を あげます."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What will the writer give the older brother?",
+          "ctx": [
+            "{私|わたし}は {去年|きょねん}の {誕生日|たんじょうび}に、{兄|あに}に かばんを もらいました。",
+            "{今年|ことし}は {私|わたし}が {兄|あに}に {靴|くつ}を あげます。"
+          ],
+          "opts": [
+            "Shoes",
+            "A bag",
+            "A watch",
+            "A book"
+          ],
+          "a": 0,
+          "why": "{今年|ことし}は {私|わたし}が {兄|あに}に {靴|くつ}を あげます."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Why did the writer go to the zoo?",
+          "ctx": [
+            "{日曜日|にちようび}、{友達|ともだち}と {動物園|どうぶつえん}へ パンダを {見|み}に {行|い}きました。",
+            "パンダは とても かわいかったです。"
+          ],
+          "opts": [
+            "To see the pandas",
+            "To meet a teacher",
+            "To take a test",
+            "To buy a bag"
+          ],
+          "a": 0,
+          "why": "パンダを {見|み}に {行|い}きました."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Why did B not come to school?",
+          "ctx": [
+            "A「どうして {昨日|きのう}は {学校|がっこう}へ {来|き}ませんでしたか。」",
+            "B「{頭|あたま}が {痛|いた}かったですから、{家|うち}で {寝|ね}て いました。」"
+          ],
+          "opts": [
+            "B had a headache.",
+            "B had a test.",
+            "B was in Kyoto.",
+            "B was late."
+          ],
+          "a": 0,
+          "why": "{頭|あたま}が {痛|いた}かったですから."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Which does the writer drink?",
+          "ctx": [
+            "コーヒーは {三百円|さんびゃくえん}です。お{茶|ちゃ}は {二百円|にひゃくえん}です。",
+            "{私|わたし}は お{茶|ちゃ}の ほうが {好|す}きですから、お{茶|ちゃ}を {飲|の}みます。"
+          ],
+          "opts": [
+            "Tea",
+            "Coffee",
+            "Water",
+            "Milk"
+          ],
+          "a": 0,
+          "why": "お{茶|ちゃ}の ほうが {好|す}きですから、お{茶|ちゃ}を {飲|の}みます."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Why does the writer take the train?",
+          "ctx": [
+            "バスは {三十分|さんじゅっぷん}です。{電車|でんしゃ}は {五分|ごふん}です。",
+            "バスより {電車|でんしゃ}の ほうが {速|はや}いですから、{私|わたし}は いつも {電車|でんしゃ}で {学校|がっこう}へ {行|い}きます。"
+          ],
+          "opts": [
+            "It is faster than the bus.",
+            "It is cheaper.",
+            "It is quieter.",
+            "It is nearer to school."
+          ],
+          "a": 0,
+          "why": "バスより {電車|でんしゃ}の ほうが {速|はや}いですから."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Who gets up the earliest?",
+          "ctx": [
+            "{私|わたし}の {家族|かぞく}の {中|なか}で、{父|ちち}が {一番|いちばん} {早|はや}く {起|お}きます。",
+            "{六時|ろくじ}に {起|お}きます。",
+            "{母|はは}は {七時|しちじ}に {起|お}きます。"
+          ],
+          "opts": [
+            "The father",
+            "The mother",
+            "The writer",
+            "The brother"
+          ],
+          "a": 0,
+          "why": "{父|ちち}が {一番|いちばん} {早|はや}く {起|お}きます."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What will the weather probably be tomorrow?",
+          "ctx": [
+            "ニュースで {言|い}いました。「{明日|あした}は {雪|ゆき}でしょう。」",
+            "{寒|さむ}いですから、コートを {着|き}て {行|い}きます。"
+          ],
+          "opts": [
+            "Snowy",
+            "Rainy",
+            "Hot",
+            "Fine"
+          ],
+          "a": 0,
+          "why": "{明日|あした}は {雪|ゆき}でしょう."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "When does the writer read a book?",
+          "ctx": [
+            "{寝|ね}る {前|まえ}に、{私|わたし}は {本|ほん}を {読|よ}みます。",
+            "{朝|あさ}は {七時|しちじ}に {起|お}きます。",
+            "{朝|あさ}ご{飯|はん}の あとで、{学校|がっこう}へ {行|い}きます。"
+          ],
+          "opts": [
+            "Before going to bed",
+            "After breakfast",
+            "At seven in the morning",
+            "On the way to school"
+          ],
+          "a": 0,
+          "why": "{寝|ね}る {前|まえ}に、{私|わたし}は {本|ほん}を {読|よ}みます."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Has B eaten lunch?",
+          "ctx": [
+            "A「もう {昼|ひる}ご{飯|はん}を {食|た}べましたか。」",
+            "B「いいえ、まだです。」",
+            "A「じゃあ、いっしょに {食|た}べませんか。」"
+          ],
+          "opts": [
+            "No, not yet.",
+            "Yes, already.",
+            "Yes, with A.",
+            "B does not say."
+          ],
+          "a": 0,
+          "why": "いいえ、まだです."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What must Ken do tonight?",
+          "ctx": [
+            "ケン「{先生|せんせい}、{熱|ねつ}が あります。{頭|あたま}も {痛|いた}いです。」",
+            "{医者|いしゃ}「{風邪|かぜ}ですね。{薬|くすり}を {飲|の}んで、{今晩|こんばん}は {早|はや}く {寝|ね}て ください。」"
+          ],
+          "opts": [
+            "Take medicine and go to bed early",
+            "Go to school",
+            "Take a long bath",
+            "Eat a lot"
+          ],
+          "a": 0,
+          "why": "{薬|くすり}を {飲|の}んで、{今晩|こんばん}は {早|はや}く {寝|ね}て ください."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Where did the writer not go?",
+          "ctx": [
+            "{私|わたし}は {本屋|ほんや}で {雑誌|ざっし}を {買|か}いました。",
+            "パン{屋|や}で パンも {買|か}いました。",
+            "{花屋|はなや}へは {行|い}きませんでした。"
+          ],
+          "opts": [
+            "To the flower shop",
+            "To the bookshop",
+            "To the bakery",
+            "To the station"
+          ],
+          "a": 0,
+          "why": "{花屋|はなや}へは {行|い}きませんでした."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Why does the writer eat ramen?",
+          "ctx": [
+            "ラーメンは {八百円|はっぴゃくえん}です。すしは {千五百円|せんごひゃくえん}です。",
+            "{私|わたし}は お{金|かね}が ありませんから、ラーメンを {食|た}べます。"
+          ],
+          "opts": [
+            "The writer has little money.",
+            "The writer dislikes fish.",
+            "The writer likes noise.",
+            "The writer is in a hurry."
+          ],
+          "a": 0,
+          "why": "お{金|かね}が ありませんから."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Which animal does Mei like best?",
+          "ctx": [
+            "メイさんは {動物|どうぶつ}が {好|す}きです。",
+            "{犬|いぬ}も {猫|ねこ}も {好|す}きです。",
+            "でも、{一番|いちばん} {好|す}きな {動物|どうぶつ}は パンダです。"
+          ],
+          "opts": [
+            "The panda",
+            "The dog",
+            "The cat",
+            "The horse"
+          ],
+          "a": 0,
+          "why": "{一番|いちばん} {好|す}きな {動物|どうぶつ}は パンダです."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What is next to the bookshop?",
+          "ctx": [
+            "{駅|えき}の {前|まえ}に {本屋|ほんや}と {花屋|はなや}が あります。",
+            "{本屋|ほんや}の {隣|となり}に パン{屋|や}が あります。",
+            "{私|わたし}は {毎朝|まいあさ} パン{屋|や}で パンを {買|か}って、{学校|がっこう}へ {行|い}きます。"
+          ],
+          "opts": [
+            "The bakery",
+            "The flower shop",
+            "The station",
+            "The school"
+          ],
+          "a": 0,
+          "why": "{本屋|ほんや}の {隣|となり}に パン{屋|や}が あります."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "Why does A want to go to Kyoto?",
+          "ctx": [
+            "A「{私|わたし}は {来年|らいねん} {日本|にほん}へ {勉強|べんきょう}しに {行|い}きたいです。」",
+            "B「いいですね。どこへ {行|い}きたいですか。」",
+            "A「{東京|とうきょう}は {高|たか}いですから、{京都|きょうと}へ {行|い}きたいです。」"
+          ],
+          "opts": [
+            "Tokyo is expensive.",
+            "Kyoto is bigger.",
+            "A has friends there.",
+            "A likes temples."
+          ],
+          "a": 0,
+          "why": "{東京|とうきょう}は {高|たか}いですから、{京都|きょうと}へ {行|い}きたいです."
+        },
+        {
+          "t": "mc",
+          "k": "rd",
+          "q": "What does the writer do on Sundays?",
+          "ctx": [
+            "{私|わたし}の {趣味|しゅみ}は {歌|うた}です。",
+            "{毎週|まいしゅう} {日曜日|にちようび}に、{友達|ともだち}と カラオケへ {歌|うた}を {歌|うた}いに {行|い}きます。"
+          ],
+          "opts": [
+            "Goes to karaoke with a friend",
+            "Plays football",
+            "Studies Japanese",
+            "Goes to the zoo"
+          ],
+          "a": 0,
+          "why": "{友達|ともだち}と カラオケへ {歌|うた}を {歌|うた}いに {行|い}きます."
+        }
+      ],
+      "pass": 80
+    }
+  ]
+}

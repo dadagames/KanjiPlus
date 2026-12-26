@@ -9914,7 +9914,25 @@ function ljJp(s,furi,pk){
   if(pk===undefined)pk=/[ \u3000。！？!?]/.test(s);/* a text with spaces or sentence marks is a sentence: its particles get romaji of their own */
   return ljRuby(ljCfg().sp?s:ljNoSp(s),furi,pk);
 }
-const ljInline=s=>ljRuby(s,undefined,0).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+/* **bold** becomes <b>…</b>. A bold run is closed before a word box starts or ends and opened again after it, so that the tags always nest properly (a browser would otherwise put them in another order and split the line); a lone ** stays as it is */
+function ljBold(h){
+  let n=(h.match(/\*\*/g)||[]).length;
+  if(!n)return h;
+  n-=n%2;
+  let out='',bold=false,depth=0,box=-1;
+  for(const t of h.split(/(\*\*|<\/?span\b[^>]*>)/)){
+    if(t==='**'&&n>0){n--;bold=!bold;out+=bold?'<b>':'</b>';continue}
+    if(t.slice(0,6)==='</span'){
+      depth--;
+      if(depth===box){box=-1;out+=bold?'</b>'+t+'<b>':t}else out+=t;
+    }else if(t.slice(0,5)==='<span'){
+      if(box<0&&t.indexOf('ljbx')>0){out+=bold?'</b>'+t+'<b>':t;box=depth}else out+=t;
+      depth++;
+    }else out+=t;
+  }
+  return out;
+}
+const ljInline=s=>ljBold(ljRuby(s,undefined,0));
 const ljAuto=s=>ljIsJp(s)?'<span class="jp">'+ljJp(s)+'</span>':ljInline(s);
 const ljAnsList=e=>{const out=[];for(const a of e.a||[]){out.push(ljNorm(ljKana(a)));const p=ljPlain(a);if(p!==ljKana(a))out.push(ljNorm(p))}return out};
 const ljCtxHtml=c=>`<div class="ljctx" lang="ja">${[].concat(c).map(l=>`<div class="jp">${ljJp(l)}</div>`).join('')}</div>`;
