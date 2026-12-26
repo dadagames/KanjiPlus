@@ -1222,6 +1222,9 @@ body:not(.lj) .tabs.lj{display:none}
 }
 body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljv.lj-sp .jp{word-break:keep-all;overflow-wrap:anywhere}
+.ljv.lj-sp .ljp,.ljv.lj-sp .ljgh,.ljv.lj-sp .ljul li,.ljv.lj-sp .ljcall span,.ljv.lj-sp .ljexe,.ljv.lj-sp .ljexn,.ljv.lj-sp .ljqi,.ljv.lj-sp .ljqen,.ljv.lj-sp .ljfw,.ljv.lj-sp .ljset,.ljv.lj-sp .ljsen,.ljv.lj-sp .ljben,.ljv.lj-sp .hint{word-break:keep-all;overflow-wrap:anywhere}
+.ljv.lj-sp .ljwm,.ljv.lj-sp .ljwn,.ljv.lj-sp .ljglc small,.ljv.lj-sp .ljtw td,.ljv.lj-sp .ljtw th{word-break:keep-all}
+.ljbx{display:inline-block;max-width:100%}
 .ljv .jp ruby{white-space:nowrap}/* a furigana word is one piece: when its annotation could wrap, the browser stretched the word across the line or past it */
 .ljv .jp{max-width:100%}
 .ljcrumb{font-size:13px;color:var(--ink2);margin:16px 2px 0}
@@ -9880,9 +9883,12 @@ function ljRuby(s,furi,pk){
     .replace(/(ありがとう|おはよう|ごちそうさま|おやすみ|いらっしゃい|どうぞ|よろしく)(?=ございま|でした|なさい|ませ|よろしく|お)/g,'$1\uE000')
     .replace(/([^\s\uE000])(じゃありません|じゃない|ではありません|ではない)/g,'$1\uE000$2')
     .replace(/([^\s＿\uE000])(＿+)/g,'$1\uE000$2');
+  /* with the spaces on, a word that has furigana is one box: a browser may otherwise break between an annotated kanji and the kana after it (\uE002 and \uE003 mark where the box starts and ends; a word wider than the line still breaks inside the box) */
+  const bx=c=>c.indexOf('{')>=0||(ro==='kata'&&/[\u30a1-\u30fa]/.test(c));/* a word that gets a box of its own: one with furigana, or (romaji over katakana) one with katakana; the chapter that shows romaji over every kana has none */
+  if(sp&&ro!=='all')s=s.replace(/[^ \u3000\uE000]+/g,c=>bx(c)?'\uE002'+c+'\uE003':c);
   const T=x=>ro?ljRomHtml(x,ro,peel,sp):esc(x);
   /* with the spaces on, a word is kept in one piece, but a chunk longer than LJ_LONG characters may still break next to an annotated word */
-  const lng=i=>{if(!sp)return true;let a=i,b=i;while(a>0&&!/[ \u3000]/.test(s[a-1]))a--;while(b<s.length&&!/[ \u3000]/.test(s[b]))b++;return [...ljPlain(s.slice(a,b)).replace(/[\uE000\uE001]/g,'')].length>LJ_LONG};
+  const lng=i=>{if(!sp)return true;const B=/[ \u3000\uE000\uE002\uE003]/;let a=i,b=i;while(a>0&&!B.test(s[a-1]))a--;while(b<s.length&&!B.test(s[b]))b++;if(s[a-1]==='\uE002')return false;return [...ljPlain(s.slice(a,b))].length>LJ_LONG};
   const after=(c,i)=>!c||/[\s。、，．！？!?）」』】〕…‥\u3000\uE000]/.test(c)||!lng(i)?'':'\uE001';
   const before=(c,i)=>!c||/[\s（「『【〔\u3000\uE000]/.test(c)||!lng(i)?'':'\uE001';
   const re=/\{([^{}|]+)\|([^{}|]+)\}/g;let out='',last=0,m;
@@ -9897,7 +9903,7 @@ function ljRuby(s,furi,pk){
     else out+=furi==='ruby'?j+'<ruby>'+esc(b)+'<rt>'+esc(r)+'</rt></ruby>'+k:furi==='kana'?esc(r):esc(b);
     last=m.index+m[0].length;
   }
-  return(out+T(s.slice(last))).replace(/[\uE000\uE001]/g,'<wbr>');
+  return(out+T(s.slice(last))).replace(/[\uE000\uE001]/g,'<wbr>').replace(/\uE002/g,'<span class="ljbx">').replace(/\uE003/g,'</span>');
 }
 const ljPlain=s=>String(s==null?'':s).replace(/\{([^{}|]+)\|[^{}|]+\}/g,'$1');/*~ readings are romaji notes: the kana is the base*/
 const ljKana=s=>String(s==null?'':s).replace(/\{([^{}|]+)\|([^{}|]+)\}/g,(m,b,r)=>r[0]==='~'?b:r);
