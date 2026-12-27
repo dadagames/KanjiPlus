@@ -1543,6 +1543,45 @@ summary.ljrvh::-webkit-details-marker{display:none}
 .ljwrite .ljkopt{margin-top:2px}
 @media (max-width:420px){.ljkts{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}}
 
+/* p111: the cast */
+.ljav{display:inline-block;flex:none;border-radius:50%;overflow:hidden;line-height:0;vertical-align:middle;background:var(--card2)}
+.ljav svg{display:block;width:100%;height:100%}
+.ljavx{display:inline-grid;place-items:center;font-weight:700;color:var(--ink2);line-height:1;border:1px solid var(--line)}
+.ljline{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.ljline.r{flex-direction:row-reverse}
+.ljline .ljbub{max-width:min(calc(100% - 52px),560px);min-width:0}
+.ljfc{flex:none;display:block;line-height:0}
+.ljlegend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 4px}
+.ljlg{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.ljlg small{margin-left:6px;font-weight:400;font-size:13px}
+.ljcast{display:inline-flex;align-items:center;flex:none}
+.ljcast .ljav{box-shadow:0 0 0 2px var(--card)}
+.ljcast .ljav+.ljav{margin-left:-9px}
+.ljepi{display:flex;gap:14px;align-items:center;padding:12px 14px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.ljepi .ljcast{flex-wrap:nowrap;max-width:46%}
+.ljepb{display:grid;gap:3px;min-width:0}
+.ljepb b{font-size:16.5px}
+.ljepb p{margin:0;line-height:1.45}
+.ljepm{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
+.ljheroh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center}
+.ljheroh>div{display:contents}
+.ljheroh h3{margin:0}
+.ljheroh p{grid-column:1/-1;margin-top:0!important}
+.ljheroav{flex:none}
+.ljepb .ljtag{justify-self:start}
+.ljendm{display:block;line-height:0}
+.ljmq{margin:-4px 0 0;font-style:italic}
+@media (max-width:370px){/*p113*/
+  .ljline{display:flex;position:relative;gap:0}
+  .ljline.l{justify-content:flex-start;flex-direction:row}.ljline.r{justify-content:flex-end;flex-direction:row}
+  .ljline .ljbub{max-width:100%}
+  .ljfc{position:absolute;top:8px;z-index:1}
+  .ljline.l .ljfc{left:10px}.ljline.r .ljfc{right:10px}
+  .ljfc .ljav{width:26px!important;height:26px!important}
+  .ljline .ljwho{display:flex;align-items:center;min-height:28px}
+  .ljline.l .ljwho{padding-left:34px}.ljline.r .ljwho{padding-right:34px;justify-content:flex-start}
+}
+@media (max-width:520px){.ljepi{flex-direction:column;align-items:flex-start}.ljepi .ljcast{max-width:100%}.ljheroav .ljav{width:52px!important;height:52px!important}}
 /* ==/FEAT:learn== */
 </style>
 </head>
@@ -10139,7 +10178,7 @@ function ljRomMode(){
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
 /* the parts of a test, for the score by part at the end */
-const LJ_V='5';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_V='6';/* raise it when the lesson files change in a way an older page cannot read */
 const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
   ljKjSeal();
@@ -10266,7 +10305,7 @@ function ljOverview(){
   for(const m of LJ.idx)ljLoadCh(m.id);
   const cards=(LJ.vols||[]).map(ljVolCard).join('');
   return`<div class="sectionhead"><h2>Learn Japanese</h2><span class="muted">Words, grammar and stories, from the very first step</span></div>
-  <section class="card ljhero"><div><h3>Learn Japanese from the start</h3><p class="muted" style="margin-top:4px;max-width:66ch">Short chapters with words, grammar, dialogues, a longer story and plenty of exercises. Everything is explained in English, and you can show or hide furigana whenever you like. It works without a WaniKani account. Romaji above the kana helps you read at first, and chapters 1 and 2 end with the hiragana and the katakana lessons, so you can begin with no Japanese at all.</p></div>
+  <section class="card ljhero"><div class="ljheroh"><span class="ljheroav" aria-hidden="true">${ljMochi(64,'happy')}</span><div><h3>Learn Japanese from the start</h3><p class="muted" style="margin-top:4px;max-width:66ch">Short chapters with words, grammar, dialogues, a longer story and plenty of exercises. Everything is explained in English, and you can show or hide furigana whenever you like. It works without a WaniKani account. Romaji above the kana helps you read at first, and chapters 1 and 2 end with the hiragana and the katakana lessons, so you can begin with no Japanese at all. Follow Mei, Ken and their classmates through a school year in Japan, with Mochi the cat as your study buddy.</p></div></div>
     <div class="ljhow"><div><b>1. Learn the words</b><small>Small sets with notes and a quick quiz.</small></div><div><b>2. Study the grammar</b><small>One idea at a time, with examples and exercises.</small></div><div><b>3. Read and practise</b><small>Dialogues, then a long story built only from what you learned.</small></div></div></section>
   ${ljBar()}
   ${ljRvCard()}
@@ -10274,15 +10313,16 @@ function ljOverview(){
   ${LJ.note===''?'':`<p class="hint" style="margin:10px 2px 0">${esc(LJ.note||'More parts will be added here later.')}</p>`}`;
 }
 /* ---- the chapter cards, shared by the Part pages ---- */
+const ljChEpisode=m=>(m&&(m.when||(m.cast||[]).length))?`<div class="ljepm">${m.when?`<span class="ljtag">${esc(m.when)}</span>`:''}${ljCastRow(m.cast,24,6)}</div>`:'';
 function ljChCards(ids){
   return ids.map(id=>{
     const m=LJ.idx.find(c=>c.id===id);if(!m)return'';
     const ch=LJ.ch[id],st=ljChStat(m);
     const facts=st.steps?`<small class="ljchf">${st.steps} steps${st.words?' · '+st.words+' words':''}</small>`:'';
-    if(!ch)return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(m.id)}</div><div class="ljchb"><h3>Chapter ${esc(m.id)}: ${esc(m.title)}</h3><div class="jp ljchjp">${esc(m.jp||'')}</div>${facts}${m.short?`<p class="muted">${ljInline(m.short)}</p>`:''}<p class="muted">${LJ.err[m.id]?'This chapter could not be loaded. <button type="button" class="linkbtn" data-lj="retry">Try again</button>':'Loading…'}</p></div></section>`;
+    if(!ch)return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(m.id)}</div><div class="ljchb"><h3>Chapter ${esc(m.id)}: ${esc(m.title)}</h3><div class="jp ljchjp">${esc(m.jp||'')}</div>${ljChEpisode(m)}${facts}${m.short?`<p class="muted">${ljInline(m.short)}</p>`:''}<p class="muted">${LJ.err[m.id]?'This chapter could not be loaded. <button type="button" class="linkbtn" data-lj="retry">Try again</button>':'Loading…'}</p></div></section>`;
     const P=ljProg(ch),pct=Math.round(100*P.done/P.total);
     const go=P.done&&P.next?'#learn-'+ch.id+'-'+P.next.id:'#learn-'+ch.id;
-    return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(ch.id)}</div><div class="ljchb"><h3>Chapter ${esc(ch.id)}: ${esc(ch.title)}</h3><div class="jp ljchjp">${esc(ch.jp||'')}</div>${facts}<p class="muted">${ljInline(m.short||ch.blurb||'')}</p><div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter ${esc(ch.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps</small></div></div><div class="ljchgo"><a class="btn primary" href="${go}">${!P.done?'Start chapter':P.next?'Continue':'Review chapter'}</a></div></section>`;
+    return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(ch.id)}</div><div class="ljchb"><h3>Chapter ${esc(ch.id)}: ${esc(ch.title)}</h3><div class="jp ljchjp">${esc(ch.jp||'')}</div>${ljChEpisode(ch.story?Object.assign({},m,{when:ch.story.when,cast:ch.story.cast}):m)}${facts}<p class="muted">${ljInline(m.short||ch.blurb||'')}</p><div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter ${esc(ch.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps</small></div></div><div class="ljchgo"><a class="btn primary" href="${go}">${!P.done?'Start chapter':P.next?'Continue':'Review chapter'}</a></div></section>`;
   }).join('');
 }
 /* how far a Part is: null until all its chapters are loaded */
@@ -10409,7 +10449,7 @@ function ljChapterPage(ch){
   const ctaHref='#learn-'+ch.id+'-'+(P.next?P.next.id:ch.parts[0].id);
   return`<div class="ljcrumb">${ljCrumbTop(ch.id)} › Chapter ${esc(ch.id)}</div>
   <div class="sectionhead"><h2>${esc(ch.title)}</h2><span class="muted jp">${esc(ch.jp||'')}</span></div>
-  <section class="card ljintro"><p>${ljInline(ch.blurb||'')}</p>
+  <section class="card ljintro">${ljEpisodeBox(ch)}<p>${ljInline(ch.blurb||'')}</p>
     ${(ch.can||[]).length?`<div><h4 style="margin-bottom:6px">In this chapter you will learn to</h4><ul class="ljcan">${ch.can.map(x=>`<li>${ljInline(x)}</li>`).join('')}</ul></div>`:''}
     ${ljChapterNotes(ch)}
     <div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps${P.done===P.total?' · chapter complete':''}</small></div>
@@ -10476,11 +10516,97 @@ function ljBlock(b){
 function ljKanaChart(b){
   return`<div class="ljkcw${LJ.kcover?' ljkcover':''}">${(b.rows||[]).map(r=>`${r.l?`<div class="ljkl">${esc(r.l)}</div>`:''}<div class="ljkc" style="--n:${+r.n||5}">${(r.c||[]).map(t=>t?`<button type="button" class="ljkt${[...String(t[0])].length>1?' ljk2':''}" data-lj="kt" aria-label="${esc(t[0])}, ${esc(t[1])}"><small>${esc(t[1])}</small><span class="jp">${esc(t[0])}</span></button>`:'<span class="ljkt e" aria-hidden="true"></span>').join('')}</div>`).join('')}</div>`;
 }
+/* p111: the cast */
+/* The cast of Part 1 and Mochi the cat, drawn as small inline SVG. No images are loaded: each face is a few shapes. */
+const LJ_SK={a:'#f7d6bf',b:'#f1c5a2',c:'#e3a982',d:'#c98e68',e:'#8d5a3d'};
+const LJ_CAST={
+  mei:   {n:'Mei',   jp:'メイ',   sk:'b',hair:'#2a2130',st:'bob',    shirt:'#e8577e',bg:'#ffe0e8'},
+  ken:   {n:'Ken',   jp:'ケン',   sk:'a',hair:'#7a5233',st:'short',  shirt:'#3f7fd9',bg:'#dcecff',acc:'glasses'},
+  john:  {n:'John',  jp:'ジョン', sk:'d',hair:'#1c1a1f',st:'cap',    shirt:'#2f9e6b',bg:'#d9f4e6'},
+  lisa:  {n:'Lisa',  jp:'リサ',   sk:'a',hair:'#c8702c',st:'pony',   shirt:'#f0a02e',bg:'#fff0d4'},
+  min:   {n:'Min',   jp:'ミン',   sk:'b',hair:'#17161c',st:'side',   shirt:'#7a5cd6',bg:'#e9e2fb'},
+  anna:  {n:'Anna',  jp:'アンナ', sk:'a',hair:'#e0b95c',st:'long',   shirt:'#38a8b8',bg:'#d8f1f4'},
+  tanaka:{n:'Tanaka-sensei',jp:'田中先生',sk:'b',hair:'#8d8f98',st:'short',shirt:'#4a5568',bg:'#e6e9ee',acc:'glasses',tie:1},
+  yamada:{n:'Yamada-sensei',jp:'山田先生',sk:'b',hair:'#3b2a22',st:'bun',shirt:'#b65b7a',bg:'#f6e2ea',acc:'glasses'},
+  sato:  {n:'Sato-san',jp:'さとうさん',sk:'b',hair:'#6c6a72',st:'bun',shirt:'#6aa84f',bg:'#e5f2dc',apron:1},
+  man:   {n:'A man',jp:'男の人',sk:'b',hair:'#2b2625',st:'short',shirt:'#8a6f55',bg:'#efe8df'},
+  woman: {n:'A woman',jp:'女の人',sk:'b',hair:'#3a2a26',st:'bob',shirt:'#c26d5c',bg:'#f6e6e1'},
+  shop:  {n:'Shop assistant',jp:'店の人',sk:'a',hair:'#4a3328',st:'short',shirt:'#e24b4b',bg:'#fde0e0',apron:1,hat:1},
+  doctor:{n:'Doctor',jp:'医者',sk:'b',hair:'#2b2625',st:'side',shirt:'#f4f6f8',bg:'#dff1f5',coat:1},
+};
+const LJ_HAIR={
+  /* [behind the head, in front of the forehead] drawn in a 64x64 box, head centre (32,29) radius 15 */
+  short:['','M17.5 27c0-9 6.5-15 14.5-15s14.5 6 14.5 15c-3-4.5-7-6.4-12-6.4-3.2 0-6 .9-8.4 2.6-2.2-.9-5.3.2-8.6 3.8z'],
+  bob:['M15.5 26c0-10 7-16 16.5-16s16.5 6 16.5 16v14c0 2-1.5 3.4-3.4 3.4H18.9c-1.9 0-3.4-1.4-3.4-3.4z','M16.8 27c1-8.6 7.3-13.6 15.2-13.6S46.2 18.4 47.2 27c-3.6-1.6-8-4.4-11.4-8-1.6 3.6-8 7.8-19 8z'],
+  long:['M15 26c0-10.5 7-17 17-17s17 6.5 17 17v21c0 2-1.6 3.3-3.4 3.3H18.4c-1.8 0-3.4-1.3-3.4-3.3z','M16.5 28c.5-9.2 7-14.6 15.5-14.6S47 18.8 47.5 28c-5-1.4-10.5-5-13-10-2.4 5.4-9.5 9.4-18 10z'],
+  pony:['M44 20c6 0 10 5 9 12-.6 4-3 7-5.5 8 1-4 .4-8-1.5-11z','M17.5 27c0-9 6.5-15 14.5-15s14.5 6 14.5 15c-3.4-1.8-7.4-4.6-10-8.2-2.4 4.2-7.6 7.2-19 8.2z'],
+  side:['','M17 28c0-9.5 6.8-15.8 15-15.8 8.4 0 15 6 15 15.2-1.2-3-3.4-5.2-6-6.2-3 4.2-10.4 6.4-24 6.8z'],
+  cap:['','M16.5 24.5c.8-8 7-13 15.5-13s14.7 5 15.5 13z M15 24.8h24c1 0 1.6 1 1 1.8-.5.8-1.4 1.2-2.4 1.2H17c-1.4 0-2.6-1-2.6-2.2 0-.4.2-.8.6-.8z'],
+  bun:['M25.5 8.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0z','M17.2 28c0-9.5 6.4-15.2 14.8-15.2S46.8 18.5 46.8 28c-3.4-3.4-8.4-5.6-14.8-5.6S20.6 24.6 17.2 28z'],
+};
+function ljAvatar(id,size,opt){
+  const c=LJ_CAST[id];if(!c)return'';
+  const sk=LJ_SK[c.sk]||LJ_SK.b,hr=LJ_HAIR[c.st]||LJ_HAIR.short,s=size||40,mood=(opt&&opt.mood)||'smile';
+  const eyes=mood==='wow'?'<ellipse cx="26.2" cy="30.5" rx="1.9" ry="2.3" fill="#1d1a22"/><ellipse cx="37.8" cy="30.5" rx="1.9" ry="2.3" fill="#1d1a22"/>'
+    :mood==='happy'?'<path d="M23.6 31.2q2.6-3.2 5.2 0M35.2 31.2q2.6-3.2 5.2 0" fill="none" stroke="#1d1a22" stroke-width="1.8" stroke-linecap="round"/>'
+    :'<ellipse cx="26.2" cy="30.8" rx="1.55" ry="1.9" fill="#1d1a22"/><ellipse cx="37.8" cy="30.8" rx="1.55" ry="1.9" fill="#1d1a22"/>';
+  const mouth=mood==='wow'?'<ellipse cx="32" cy="38.2" rx="2" ry="2.5" fill="#8a2f3c"/>'
+    :mood==='happy'?'<path d="M27.6 36.2q4.4 5.2 8.8 0z" fill="#8a2f3c" stroke="#8a2f3c" stroke-width="1" stroke-linejoin="round"/>'
+    :'<path d="M28.2 36.6q3.8 3.2 7.6 0" fill="none" stroke="#8a2f3c" stroke-width="1.6" stroke-linecap="round"/>';
+  let acc='';
+  if(c.acc==='glasses')acc='<g fill="none" stroke="#2c2c34" stroke-width="1.4"><circle cx="26.2" cy="30.6" r="4.4"/><circle cx="37.8" cy="30.6" r="4.4"/><path d="M30.6 30.4h2.8"/></g>';
+  const body=c.coat?`<path d="M9 64c0-9.5 7.4-15.5 23-15.5S55 54.5 55 64z" fill="#fff"/><path d="M26 49l6 9 6-9" fill="none" stroke="#9fb3c2" stroke-width="1.6"/><circle cx="32" cy="58.5" r="1.2" fill="#6aa7c9"/>`
+    :`<path d="M9 64c0-9.5 7.4-15.5 23-15.5S55 54.5 55 64z" fill="${c.shirt}"/>`+(c.apron?'<path d="M22 64l1.6-13.6h16.8L42 64z" fill="#fff" opacity=".92"/>':'')+(c.tie?'<path d="M30.4 49.2h3.2l1.4 9-3 3-3-3z" fill="#c0392b"/>':'');
+  const hat=c.hat?'<path d="M18 17.5c2-4.6 7.2-6.8 14-6.8s12 2.2 14 6.8z" fill="#fff"/><rect x="17" y="16.4" width="30" height="3.4" rx="1.7" fill="#e24b4b"/>':'';
+  return`<span class="ljav" style="width:${s}px;height:${s}px"><svg viewBox="0 0 64 64" width="${s}" height="${s}" role="img" aria-label="${c.n}" focusable="false"><title>${c.n}</title><rect width="64" height="64" fill="${c.bg}"/><g>${hr[0]?`<path d="${hr[0]}" fill="${c.hair}"/>`:''}${body}<rect x="27.4" y="40" width="9.2" height="10" rx="3" fill="${sk}"/><ellipse cx="32" cy="29" rx="14.4" ry="15.2" fill="${sk}"/><ellipse cx="17.6" cy="30.2" rx="2.3" ry="3.2" fill="${sk}"/><ellipse cx="46.4" cy="30.2" rx="2.3" ry="3.2" fill="${sk}"/>${hr[1]?`<path d="${hr[1]}" fill="${c.hair}"/>`:''}${hat}<ellipse cx="22.4" cy="34.8" rx="2.8" ry="1.8" fill="#f08a8a" opacity=".38"/><ellipse cx="41.6" cy="34.8" rx="2.8" ry="1.8" fill="#f08a8a" opacity=".38"/>${eyes}${mouth}${acc}</g></svg></span>`;
+}
+/* Mochi, a small white cat. moods: smile, happy, wow, sleep */
+function ljMochi(size,mood){
+  const s=size||40,m=mood||'smile';
+  const eyes=m==='happy'?'<path d="M21.5 31.4q2.8-3.4 5.6 0M36.9 31.4q2.8-3.4 5.6 0" fill="none" stroke="#33323a" stroke-width="1.9" stroke-linecap="round"/>'
+    :m==='sleep'?'<path d="M21.5 31q2.8 2.4 5.6 0M36.9 31q2.8 2.4 5.6 0" fill="none" stroke="#33323a" stroke-width="1.9" stroke-linecap="round"/>'
+    :m==='wow'?'<ellipse cx="24.4" cy="31" rx="2.5" ry="3.1" fill="#33323a"/><ellipse cx="39.6" cy="31" rx="2.5" ry="3.1" fill="#33323a"/><circle cx="25.2" cy="29.8" r=".9" fill="#fff"/><circle cx="40.4" cy="29.8" r=".9" fill="#fff"/>'
+    :'<ellipse cx="24.4" cy="31" rx="2.1" ry="2.7" fill="#33323a"/><ellipse cx="39.6" cy="31" rx="2.1" ry="2.7" fill="#33323a"/><circle cx="25.1" cy="30" r=".75" fill="#fff"/><circle cx="40.3" cy="30" r=".75" fill="#fff"/>';
+  const mouth=m==='wow'?'<ellipse cx="32" cy="42.4" rx="1.9" ry="2.4" fill="#b64a5a"/>':'<path d="M28.6 39.6q1.7 2.6 3.4 0 1.7 2.6 3.4 0" fill="none" stroke="#7a5560" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  return`<span class="ljav ljmochi" style="width:${s}px;height:${s}px"><svg viewBox="0 0 64 64" width="${s}" height="${s}" role="img" aria-label="Mochi the cat" focusable="false"><title>Mochi</title><rect width="64" height="64" fill="#dff0ff"/><g><path d="M12.5 28.5l-1.4-15.8 12.4 7.6z" fill="#fdfcfa" stroke="#d9d4cc" stroke-width="1.3" stroke-linejoin="round"/><path d="M51.5 28.5l1.4-15.8-12.4 7.6z" fill="#fdfcfa" stroke="#d9d4cc" stroke-width="1.3" stroke-linejoin="round"/><path d="M15.4 24.4l-.6-8 6.2 3.8z" fill="#f6b3bf"/><path d="M48.6 24.4l.6-8-6.2 3.8z" fill="#f6b3bf"/><ellipse cx="32" cy="35" rx="21.5" ry="18.5" fill="#fdfcfa" stroke="#d9d4cc" stroke-width="1.3"/><path d="M40.5 17.6c4.4 1 7.6 4 8.6 8.2-3-.5-6-2.4-8.6-8.2z" fill="#f0b676"/>${eyes}<path d="M30.2 36.4h3.6l-1.8 2.2z" fill="#f08aa0"/>${mouth}<g stroke="#bdb6ac" stroke-width="1.1" stroke-linecap="round"><path d="M17.4 37.2l-8 -1.6M17.6 40.2l-7.6 2.4M46.6 37.2l8-1.6M46.4 40.2l7.6 2.4"/></g><ellipse cx="21.5" cy="38" rx="2.8" ry="1.8" fill="#f6b3bf" opacity=".5"/><ellipse cx="42.5" cy="38" rx="2.8" ry="1.8" fill="#f6b3bf" opacity=".5"/><path d="M24 52.4q8 4.2 16 0" fill="none" stroke="#e24b4b" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="55.2" r="2.7" fill="#f2c94c" stroke="#cf9f1c" stroke-width=".9"/></g></svg></span>`;
+}
+/* who says it: the speaker's name in a dialogue -> a character of the cast */
+const LJ_WHO={'メイ':'mei','ケン':'ken','ジョン':'john','リサ':'lisa','ミン':'min','アンナ':'anna','せんせい':'tanaka','先生':'tanaka','さとう':'sato','男の人':'man','おとこのひと':'man','女の人':'woman','おんなのひと':'woman','みせの人':'shop','店の人':'shop','いしゃ':'doctor','医者':'doctor'};
+const ljCastId=w=>{const s=String(w==null?'':w).replace(/\s+/g,'');return LJ_WHO[s]||null};
+const ljMood=l=>/[！!]/.test(l&&l.jp||'')?'happy':'smile';
+function ljFace(l,size){
+  const id=ljCastId(l.who);
+  return id?ljAvatar(id,size,{mood:ljMood(l)}):`<span class="ljav ljavx" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.46)}px" aria-hidden="true">${esc([...String(l.who||'').replace(/\s/g,'')][0]||'?')}</span>`;
+}
+/* the faces of a scene, with their names */
+function ljLegend(lines){
+  const seen=[],out=[];
+  for(const l of lines){
+    if(seen.includes(l.who))continue;seen.push(l.who);
+    const id=ljCastId(l.who);
+    out.push(`<span class="ljlg">${ljFace(l,28)}<span>${id?esc(LJ_CAST[id].n):''} <small class="jp" lang="ja">${esc(l.who)}</small></span></span>`);
+  }
+  return out.length>1?`<div class="ljlegend" role="group" aria-label="Who is who">${out.join('')}</div>`:'';
+}
+/* a row of overlapping faces */
+function ljCastRow(ids,size,max){
+  ids=(ids||[]).filter(id=>LJ_CAST[id]);if(!ids.length)return'';
+  const show=ids.slice(0,max||6),more=ids.length-show.length;
+  return`<span class="ljcast" aria-hidden="true">${show.map(id=>ljAvatar(id,size)).join('')}${more>0?`<span class="ljav ljavx ljavm" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.4)}px">+${more}</span>`:''}</span>`;
+}
+const ljCastNames=ids=>(ids||[]).filter(id=>LJ_CAST[id]).map(id=>LJ_CAST[id].n);
+function ljEpisodeBox(ch){
+  const st=ch.story;if(!st||!st.title)return'';
+  return`<div class="ljepi">${ljCastRow(st.cast,38,6)}<div class="ljepb"><span class="ljtag">Episode ${esc(ch.id)} · ${esc(st.when||'')}</span><b>${esc(st.title)}</b><p class="muted">${esc(st.line||'')}</p><small class="muted">With ${esc(ljCastNames(st.cast).join(', '))}</small></div></div>`;
+}
+function ljMochiLine(pct){return pct>=90?'Mochi approves.':pct>=70?'Mochi is pleased.':''}
+
 function ljDialogue(part){
   const who=[],c=ljCfg();for(const l of part.lines||[])if(!who.includes(l.who))who.push(l.who);
   let h=part.setting?`<p class="ljset">${ljInline(part.setting)}</p>`:'';
+  h+=ljLegend(part.lines||[]);
   h+=`${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}<div class="ljtalk">`;
-  h+=(part.lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp">${ljJp(l.jp)}</span></div><div class="ljben">${ljInline(l.en)}</div></div>`}).join('');
+  h+=(part.lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljline ${k%2?'r':'l'}"><span class="ljfc" aria-hidden="true">${ljFace(l,42)}</span><div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp">${ljJp(l.jp)}</span></div><div class="ljben">${ljInline(l.en)}</div></div></div>`}).join('');
   h+='</div>';
   if((part.notes||[]).length)h+=`<h4 class="ljgh" style="margin-top:12px">Useful to know</h4><ul class="ljvoc">${part.notes.map(n=>`<li class="ljw"><span class="jp ljwj">${ljJp(n.jp)}</span><span class="ljwm">${ljInline(n.en)}</span></li>`).join('')}</ul>`;
   return h;
@@ -10788,7 +10914,7 @@ function ljEndHtml(){
     :`${R.first} of ${R.total} right at the first try.`;
   const kinds=Object.keys(LJ_KINDS).filter(k=>R.by&&R.by[k]);
   const by=test&&kinds.length>1?`<table class="ljby"><thead><tr><th scope="col">Part of the test</th><th scope="col">${R.test?'Right':'Right at the first try'}</th></tr></thead><tbody>${kinds.map(k=>`<tr><td>${esc(LJ_KINDS[k])}</td><td><b>${R.by[k][0]}</b> of ${R.by[k][1]}</td></tr>`).join('')}</tbody></table>`:'';
-  return`<div class="ljend"><h3>${title}</h3><div class="ljscore" aria-label="Score">${E.pct}%</div><p>${msg}</p>${by}${rec?`<p class="muted">Best: ${rec.b}%</p>`:''}
+  return`<div class="ljend"><span class="ljendm" aria-hidden="true">${ljMochi(84,E.pct>=90?'happy':'smile')}</span><h3>${title}</h3><div class="ljscore" aria-label="Score">${E.pct}%</div><p>${msg}</p>${ljMochiLine(E.pct)?`<p class="muted ljmq">${ljMochiLine(E.pct)}</p>`:''}${by}${rec?`<p class="muted">Best: ${rec.b}%</p>`:''}
     <div class="tools"><button type="button" class="btn${E.ok&&(nx||nxc)?'':' primary'}" data-lj="again">Try again</button>${E.ok&&nx?`<a class="btn primary" href="#learn-${esc(R.ch)}-${esc(nx.id)}">Next: ${esc(nx.title)} →</a>`:''}${nxc?`<a class="btn primary" href="#learn-${esc(nxc.id)}">Next: Chapter ${esc(nxc.id)}, ${esc(nxc.title)} →</a>`:''}<a class="btn" href="#learn-${esc(R.ch)}">Back to the chapter</a></div></div>`;
 }
 /* ---- events ---- */
@@ -11039,7 +11165,7 @@ function ljRvEndHtml(){
   const R=LJ.run,E=R.end,up=R.done.filter(x=>x.to>x.from).length,down=R.done.filter(x=>x.to<x.from).length,slips=R.done.filter(x=>x.mistake),left=ljRvLeft(R.decks);
   const nxt=R.done.reduce((m,x)=>{const r=S.srs[x.it.key];return r&&r.n&&r.s<9&&(m==null||r.n<m)?r.n:m},null);
   const row=x=>{const it=x.it;return`<li class="ljw"><span class="jp ljwj">${it.deck==='w'?ljJp(it.jp):esc(it.ch||it.glyph)}</span><span class="ljwm">${it.deck==='w'?ljInline(it.en):it.deck==='k'?esc(it.means.slice(0,3).join(', ')):'“'+esc(it.rom)+'”'}</span></li>`};
-  return`<div class="ljend"><h3>Review finished</h3><div class="ljscore" aria-label="Score">${E.pct}%</div><p>${R.first} of ${R.total} answers right at the first try.</p>
+  return`<div class="ljend"><span class="ljendm" aria-hidden="true">${ljMochi(84,E.pct>=90?'happy':'smile')}</span><h3>Review finished</h3><div class="ljscore" aria-label="Score">${E.pct}%</div><p>${R.first} of ${R.total} answers right at the first try.</p>
     <div class="facts ljrvfacts"><div class="fact"><b>${R.done.length}</b><span>items finished</span></div><div class="fact"><b>${up}</b><span>moved up a stage</span></div><div class="fact"><b>${down}</b><span>moved down</span></div>${nxt?`<div class="fact"><b>${esc(waitWords(Math.max(60,nxt-nowS())))}</b><span>until your next review</span></div>`:''}</div>
     ${slips.length?`<h4 class="ljgh" style="margin-top:12px">Needs another look</h4><ul class="ljvoc">${slips.map(row).join('')}</ul>`:''}
     <div class="tools">${left?`<button type="button" class="btn primary" data-lj="rvstart" data-d="${esc(R.decks.join(','))}">Review ${plural(left,'more item','more items')}</button>`:''}<button type="button" class="btn${left?'':' primary'}" data-lj="quit">Back to Review</button></div></div>`;
@@ -11259,7 +11385,7 @@ function ljReviewPage(){
   if(LJ.run&&LJ.run.rv)return head+ljBar()+`<section class="card ljrun" id="ljrun">${ljRunInner()}</section>`;
   const D=ljRvData(),o=ljRvStats(D),tot=o.due+o.fresh,n=Math.min(tot,revSize()||tot);
   const open=D.decks.w.length+D.decks.k.length+D.decks.a.length;
-  if(!open)return head+`<section class="card ljrvtop"><div><h3>Nothing to review yet</h3><p class="muted" style="margin-top:4px;max-width:66ch">When you finish a step, its words, kanji and kana come back here on a schedule, first after four hours, then after eight hours, a day, two days, a week and so on. You type the meaning and the reading, and a wrong answer comes back in the same session. Finish the first step of chapter 1 to start.</p></div><div class="tools"><a class="btn primary" href="#learn-1">Go to chapter 1</a></div></section>`;
+  if(!open)return head+`<section class="card ljrvtop"><div class="ljheroh"><span class="ljheroav" aria-hidden="true">${ljMochi(64,'sleep')}</span><div><h3>Nothing to review yet</h3><p class="muted" style="margin-top:4px;max-width:66ch">When you finish a step, its words and kana come back here on a schedule, first after four hours, then after eight hours, a day, two days, a week and so on. Kanji join when you add them from a chapter page or a word step. You type the meaning and the reading, and a wrong answer comes back in the same session. Finish the first step of chapter 1 to start. Mochi is having a nap until then.</p></div></div><div class="tools"><a class="btn primary" href="#learn-1">Go to chapter 1</a></div></section>`;
   const deck=['w','k','a','e'].includes(LJ.rvDeck)?LJ.rvDeck:'w';
   const els=[];
   for(const d of['w','k','a'])for(const it of D.decks[d]){const st=ljRvState(it).st;if(st==='moved'||st==='removed')els.push(it)}

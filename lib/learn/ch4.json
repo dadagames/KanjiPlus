@@ -3,6 +3,18 @@
   "title": "Last weekend",
   "jp": "せんしゅうまつ なにを しましたか",
   "blurb": "Talk about the past: what you did yesterday, last weekend and in the holidays. You learn the polite past, the months and the dates, how to say how you travelled and for how long, and how to say “about”. At the end you read the story of a trip to Kyoto, with times and dates to work out.",
+  "story": {
+    "when": "October",
+    "title": "After the holidays",
+    "cast": [
+      "mei",
+      "ken",
+      "anna",
+      "tanaka",
+      "lisa"
+    ],
+    "line": "The holidays are over and everyone has a story: a weekend in Kyoto, a summer trip to Hokkaido, three days in Kyoto in October."
+  },
   "can": [
     "Say what you did and what you did not do ({食|た}べました, {食|た}べませんでした)",
     "Say what something was (にちようびでした, {学生|がくせい}じゃありませんでした)",

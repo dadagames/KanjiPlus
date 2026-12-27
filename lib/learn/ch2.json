@@ -4,6 +4,17 @@
   "jp": "これは なんですか",
   "romaji": "kata",
   "blurb": "Point at things and ask what they are, say where places are, ask the price and buy things politely, with romaji above the katakana to help you. Read a story about a shopping afternoon with a price puzzle and a game. Then learn to read the katakana, the script for foreign words, and finish with the chapter test.",
+  "story": {
+    "when": "April and May",
+    "title": "A new student, a café and a party",
+    "cast": [
+      "lisa",
+      "mei",
+      "ken",
+      "sato"
+    ],
+    "line": "Lisa joins the school and Mei shows her around. Ken and Mei stop at a café, and the class gets ready for another party."
+  },
   "can": [
     "Point at things and ask what they are (これ, それ, あれ)",
     "Say “this book” and “that bag over there” (この, その, あの)",

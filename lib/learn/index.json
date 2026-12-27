@@ -2,14 +2,14 @@
   "v": 2,
   "note": "Part 1 is the first part of the course. More parts will be added here later.",
   "chapters": [
-    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして", "short": "Greet people, say who you are, ask questions, count to 100 and tell the time. You also learn hiragana.", "steps": 23, "words": 60, "kanji": 14 },
-    { "id": "2", "file": "ch2.json", "title": "What is this?", "jp": "これは なんですか", "short": "Point at things, say where places are, ask the price and buy things politely. You also learn katakana.", "steps": 23, "words": 85, "kanji": 13 },
-    { "id": "3", "file": "ch3.json", "title": "My day", "jp": "まいにち なにを しますか", "short": "Talk about your day: what you do, when and where. Invite people and say how often you do things.", "steps": 17, "words": 73, "kanji": 11 },
-    { "id": "4", "file": "ch4.json", "title": "Last weekend", "jp": "せんしゅうまつ なにを しましたか", "short": "Talk about the past: yesterday, last weekend, dates, trips and how long things take.", "steps": 15, "words": 88, "kanji": 10 },
-    { "id": "5", "file": "ch5.json", "title": "Describing things", "jp": "どんな ところですか", "short": "Describe things, places and people, the weather and the seasons, and say what you like.", "steps": 15, "words": 79, "kanji": 8 },
-    { "id": "6", "file": "ch6.json", "title": "Home and family", "jp": "うちに なにが ありますか", "short": "Your home and your family: what there is, where things are, and how to count people and things.", "steps": 15, "words": 83, "kanji": 14 },
-    { "id": "7", "file": "ch7.json", "title": "Please do", "jp": "どうぞ みて ください", "short": "Ask for things, give permission and ask the way, with the て-form and the ない-form.", "steps": 18, "words": 59, "kanji": 8 },
-    { "id": "8", "file": "ch8.json", "title": "Wants, reasons, comparisons", "jp": "なにが したいですか", "short": "Say what you want and why, compare things, make a guess and talk about being ill.", "steps": 19, "words": 46, "kanji": 0 }
+    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして", "short": "Greet people, say who you are, ask questions, count to 100 and tell the time. You also learn hiragana.", "steps": 23, "words": 60, "kanji": 14, "when": "April", "cast": ["mei", "ken", "tanaka"] },
+    { "id": "2", "file": "ch2.json", "title": "What is this?", "jp": "これは なんですか", "short": "Point at things, say where places are, ask the price and buy things politely. You also learn katakana.", "steps": 23, "words": 85, "kanji": 13, "when": "April and May", "cast": ["lisa", "mei", "ken", "sato"] },
+    { "id": "3", "file": "ch3.json", "title": "My day", "jp": "まいにち なにを しますか", "short": "Talk about your day: what you do, when and where. Invite people and say how often you do things.", "steps": 17, "words": 73, "kanji": 11, "when": "June", "cast": ["lisa", "mei", "ken", "john"] },
+    { "id": "4", "file": "ch4.json", "title": "Last weekend", "jp": "せんしゅうまつ なにを しましたか", "short": "Talk about the past: yesterday, last weekend, dates, trips and how long things take.", "steps": 15, "words": 88, "kanji": 10, "when": "October", "cast": ["mei", "ken", "anna", "tanaka", "lisa"] },
+    { "id": "5", "file": "ch5.json", "title": "Describing things", "jp": "どんな ところですか", "short": "Describe things, places and people, the weather and the seasons, and say what you like.", "steps": 15, "words": 79, "kanji": 8, "when": "Late October", "cast": ["ken", "mei", "anna", "tanaka", "lisa"] },
+    { "id": "6", "file": "ch6.json", "title": "Home and family", "jp": "うちに なにが ありますか", "short": "Your home and your family: what there is, where things are, and how to count people and things.", "steps": 15, "words": 83, "kanji": 14, "when": "November", "cast": ["ken", "mei", "lisa", "tanaka", "min"] },
+    { "id": "7", "file": "ch7.json", "title": "Please do", "jp": "どうぞ みて ください", "short": "Ask for things, give permission and ask the way, with the て-form and the ない-form.", "steps": 18, "words": 59, "kanji": 8, "when": "December", "cast": ["tanaka", "ken", "john", "mei", "lisa", "anna", "min", "man"] },
+    { "id": "8", "file": "ch8.json", "title": "Wants, reasons, comparisons", "jp": "なにが したいですか", "short": "Say what you want and why, compare things, make a guess and talk about being ill.", "steps": 19, "words": 46, "kanji": 0, "when": "December", "cast": ["anna", "shop", "ken", "doctor", "min"] }
   ],
   "vols": [
     {

@@ -65,6 +65,8 @@ Only `id`, `name` and `chapters` are required. `reading` is optional: `level` is
 }
 ```
 
+`story` (optional) is the chapter's episode of the school year the course follows: `{ "when": "April", "title": "The first class", "cast": ["mei", "ken", "tanaka"], "line": "One or two sentences." }`. The chapter page and the chapter cards show it with the faces of the `cast` (ids from the page's list: mei, ken, john, lisa, min, anna, tanaka, yamada, sato, man, woman, shop, doctor). In a dialogue the speaker's name in `who` (メイ, ケン, ジョン, リサ, ミン, アンナ, せんせい or 先生, さとう, 男の人, みせの 人, いしゃ ...) decides which face is shown. The index copies `when` and `cast` of each chapter, so the Part page can show them before a chapter is loaded.
+
 `kanji` (optional) lists the kanji this chapter introduces, in the order they are taught (see "Kanji in the lessons"). The chapter page and the word steps offer them for the Review tab and for Writing.
 
 `romaji` is optional. `"all"` puts romaji above every kana of the chapter, `"kata"` above the katakana only (a reader can switch it off in Reading options). Leave it out for a chapter without romaji. The page works the romaji out itself (particles は, へ, を read "wa", "e", "o"; long vowels and small っ as written), so lesson text needs no romaji of its own.

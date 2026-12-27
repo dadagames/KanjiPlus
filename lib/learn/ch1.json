@@ -4,6 +4,16 @@
   "jp": "はじめまして",
   "romaji": "all",
   "blurb": "Start from nothing, with romaji above the kana to help you: say hello, tell people who you are, ask questions, count to 100, tell the time and read your first long story. Then learn to read the hiragana, and finish with the chapter test.",
+  "story": {
+    "when": "April",
+    "title": "The first class",
+    "cast": [
+      "mei",
+      "ken",
+      "tanaka"
+    ],
+    "line": "Mei and Ken sit next to each other on the first morning of the Japanese class. By the evening of the class party they know everyone."
+  },
   "can": [
     "Greet people and say goodbye",
     "Say who you are and what you study",

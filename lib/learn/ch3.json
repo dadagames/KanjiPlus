@@ -3,6 +3,17 @@
   "title": "My day",
   "jp": "まいにち なにを しますか",
   "blurb": "Talk about your day: when you get up, where you go and what you do there. You learn the days of the week, how to invite someone, and how to say how often you do things. At the end you read a story with a scheduling puzzle.",
+  "story": {
+    "when": "June",
+    "title": "Ordinary days",
+    "cast": [
+      "lisa",
+      "mei",
+      "ken",
+      "john"
+    ],
+    "line": "Lunch in the canteen, a date to play tennis and an evening at the cinema: what the class does in a normal week."
+  },
   "can": [
     "Say what you do and what you do not do ({食|た}べます, {食|た}べません)",
     "Say what you eat, drink, read and watch (を)",

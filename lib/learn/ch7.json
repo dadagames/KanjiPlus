@@ -3,6 +3,21 @@
   "title": "Please do",
   "jp": "どうぞ みて ください",
   "blurb": "Ask for things, give permission and ask the way. You learn the three groups of Japanese verbs, the て-form and the ない-form, and what you can do with them: “please do …”, “please do not …”, “may I …?”, “you must not …”, “is doing …”, “and then …” and “shall I …?”. You also learn the verbs and words for clothes and for directions. At the end you read a small mystery in which a birthday cake disappears, and you work out who ate it from the clues.",
+  "story": {
+    "when": "December",
+    "title": "Test day",
+    "cast": [
+      "tanaka",
+      "ken",
+      "john",
+      "mei",
+      "lisa",
+      "anna",
+      "min",
+      "man"
+    ],
+    "line": "The class has its test, Anna cannot find the station and asks the way, and then the teacher’s birthday cake goes missing."
+  },
   "can": [
     "Tell the three verb groups apart and make the dictionary form ({食|た}べる, のむ, {来|く}る)",
     "Make the て-form of any verb (かって, のんで, {書|か}いて, {話|はな}して, {食|た}べて, {行|い}って)",

@@ -3,6 +3,18 @@
   "title": "Describing things",
   "jp": "どんな ところですか",
   "blurb": "Describe things, places and people: big and small, new and old, cheap and expensive, quiet and busy. You learn the two kinds of adjectives, how to put them in the past and make them negative, how to say what you like and what you are good at, and how to talk about the weather, the seasons and colours. At the end you read a message about three hotels and work out which one suits three friends best.",
+  "story": {
+    "when": "Late October",
+    "title": "A new room",
+    "cast": [
+      "ken",
+      "mei",
+      "anna",
+      "tanaka",
+      "lisa"
+    ],
+    "line": "Mei moves into a new room, Anna compares the seasons in Germany and Japan, and three friends choose a hotel for a trip in November."
+  },
   "can": [
     "Describe things and people with い-adjectives ({高|たか}いです, あたらしい {本|ほん})",
     "Say what something is not and what it was ({高|たか}くないです, {高|たか}かったです)",
@@ -2906,7 +2918,7 @@
       "title": "Which hotel?",
       "sub": "Three hotels, three friends, six wishes",
       "min": 11,
-      "setting": "Mei, Lisa and Ken want to travel together in September. Mei looked at three hotels and wrote a message to her friends. Tap a sentence to see what it means. The message does not say which hotel is best, so you have to work it out from what each friend wants.",
+      "setting": "Mei, Lisa and Ken want to travel together in November. Mei looked at three hotels and wrote a message to her friends. Tap a sentence to see what it means. The message does not say which hotel is best, so you have to work it out from what each friend wants.",
       "extra": [
         {
           "jp": "{三日|みっか}で",
@@ -2934,20 +2946,20 @@
               "en": "I am well."
             },
             {
-              "jp": "{九月|くがつ}の りょこうの ホテルを {三つ|みっつ} {見|み}ました。",
-              "en": "I looked at three hotels for our trip in September."
+              "jp": "{十一月|じゅういちがつ}の りょこうの ホテルを {三つ|みっつ} {見|み}ました。",
+              "en": "I looked at three hotels for our trip in November."
             },
             {
-              "jp": "りょこうは {九月|くがつ} {十日|とおか}から {十二日|じゅうににち}までです。",
-              "en": "The trip is from the 10th to the 12th of September."
+              "jp": "りょこうは {十一月|じゅういちがつ} {十日|とおか}から {十二日|じゅうににち}までです。",
+              "en": "The trip is from the 10th to the 12th of November."
             },
             {
               "jp": "{三日|みっか}です。",
               "en": "That is three days."
             },
             {
-              "jp": "{九月|くがつ}は ちょっと あついですが、よるは すずしいです。",
-              "en": "In September it is a bit hot, but the nights are cool."
+              "jp": "{十一月|じゅういちがつ}は ちょっと さむいですが、ひるは あたたかいです。",
+              "en": "In November it is a bit cold, but the days are warm."
             },
             {
               "jp": "でも、{雨|あめ}が おおいです。",
@@ -3141,15 +3153,15 @@
         },
         {
           "t": "mc",
-          "q": "What is the weather like in September, Mei says?",
+          "q": "What is the weather like in November, Mei says?",
           "opts": [
-            "A bit hot in the day, cool at night, and a lot of rain",
+            "A bit cold, but warm in the day, and a lot of rain",
             "Cold, with a lot of snow",
             "Cool all day, with no rain",
             "Very hot and fine"
           ],
           "a": 0,
-          "why": "{九月|くがつ}は ちょっと あついですが、よるは すずしいです。でも、{雨|あめ}が おおいです。"
+          "why": "{十一月|じゅういちがつ}は ちょっと さむいですが、ひるは あたたかいです。でも、{雨|あめ}が おおいです。"
         },
         {
           "t": "mc",

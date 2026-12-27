@@ -3,6 +3,18 @@
   "title": "Home and family",
   "jp": "うちに なにが ありますか",
   "blurb": "Talk about your home and your family: what there is in a room, who is there and where things are. You learn the two verbs for “there is”, the words for positions (on, under, next to, between), the family words, how to count people and things, and how to say “nothing” and “nobody”. At the end you read about a class photo and work out who stands where.",
+  "story": {
+    "when": "November",
+    "title": "Rooms, families and photos",
+    "cast": [
+      "ken",
+      "mei",
+      "lisa",
+      "tanaka",
+      "min"
+    ],
+    "line": "Ken visits Mei’s new room, Lisa shows Tanaka-sensei a photo of her family, and Min tells us about the class trip to the park."
+  },
   "can": [
     "Say what there is in a place and who is there (あります, います)",
     "Say where something is (つくえの {上|うえ}に, えきの となりに, 〜は どこに ありますか)",
