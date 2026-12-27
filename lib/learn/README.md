@@ -84,7 +84,7 @@ Only `id`, `name` and `chapters` are required. `reading` is optional: `level` is
 
 ## Kanji in the lessons
 
-The lessons teach kanji slowly, and only the easy N5 ones. A kanji may appear in a chapter only if it was introduced in that chapter or an earlier one (the `kanji` list of each chapter). Every other word is written in hiragana, the way Genki does, even when the word has a common kanji: so *ちがいます*, *げつようび*, *わたし* and *あたらしい* stay in hiragana and a learner does not meet 違, 曜, 私 or 新 before the chapter that introduces them. Kanji that are not N5 are never used in a chapter's text, not even with furigana.
+The lessons teach kanji slowly, and only N5 ones: the ten chapters together introduce all 80 kanji of the usual JLPT N5 list, a few per chapter (14, 13, 11, 10, 8, 14, 8, 0, 1 and 1). The Part 1 page shows all of them in one card, with a button that adds them all to the Review tab and a button that starts the Writing lessons for them, so a chapter's `kanji` list is also what that card is built from. A kanji may appear in a chapter only if it was introduced in that chapter or an earlier one (the `kanji` list of each chapter). Every other word is written in hiragana, the way Genki does, even when the word has a common kanji: so *ちがいます*, *げつようび*, *わたし* and *あたらしい* stay in hiragana and a learner does not meet 違, 曜, 私 or 新 before the chapter that introduces them. Kanji that are not N5 are never used in a chapter's text, not even with furigana.
 
 - Write kanji with furigana as usual (`{日本|にほん}`). A kanji that is not introduced yet is simply written as its reading.
 - When a word loses a kanji, keep the old spelling in `old` on the word, and in `more` on typed questions, so that nothing a learner already knows turns wrong.

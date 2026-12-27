@@ -1483,7 +1483,8 @@ summary.ljrvh::-webkit-details-marker{display:none}
 .ljchn.pt small{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
 .ljchf{color:var(--ink3);font-size:12.5px}
 .ljsec{margin:24px 2px 0;font-size:17px}
-.ljfacts{margin:2px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ljfacts{margin:2px 0;grid-template-columns:repeat(4,minmax(0,1fr))}/*p134*/
+@media(max-width:480px){.ljfacts{gap:6px}.ljfacts .fact{padding:8px 7px}.ljfacts .fact b{font-size:19px}.ljfacts .fact span{font-size:11.5px}}
 .ljfacts .fact{padding:9px 12px}
 .ljfacts .fact b{font-size:21px}
 .ljfacts .fact span{font-size:12.5px}
@@ -1520,6 +1521,10 @@ summary.ljrvh::-webkit-details-marker{display:none}
 .ljgoals li,.ljsrow small,.ljpkg,.ljpkb,.ljchb p,.ljhow.k small{word-break:keep-all;overflow-wrap:anywhere}
 /* p108: new kanji and kana choices */
 .ljkj,.ljka{margin-top:14px;scroll-margin-top:96px}
+.ljkpart .ljkgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 0;font-size:14px;color:var(--ink2)}
+.ljkpart .ljkgh small{font-weight:500;color:var(--ink3)}
+.ljkpart .ljkts{margin:8px 0 4px}/*p135*/
+.ljkpart .ljp{margin-bottom:12px}
 .ljnote{margin:2px 0 0;color:var(--ink2);line-height:1.5}
 .ljlinkb{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--link);text-decoration:underline;cursor:pointer}
 .ljkj header,.ljka header{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:6px}
@@ -2824,6 +2829,7 @@ function viewHelp(){
     T('Learn Japanese',free,`<p>A second part of the site, for learning Japanese from the start. The two buttons at the top left (KanjiPlus and Learn Japanese) switch between them. In Learn Japanese the tabs at the top are Start, Review and the chapters instead of the KanjiPlus pages, and each part remembers where you were.</p><ul>
       <li><b>Chapters.</b> Each chapter is a path of short steps: words, grammar, dialogues, a longer story to read, mixed practice and a test. Do them in order or jump around. The chapter page shows which steps you finished and your best score.</li>
       <li><b>Kana.</b> Chapter 1 ends with the hiragana lessons and chapter 2 with the katakana lessons, in short steps with charts, example words and exercises. Until you know them, the romaji above the kana helps you read (the exercises of the kana steps and the chapter tests never show it), and you can switch it off at any time.</li>
+      <li><b>Kanji.</b> Part 1 teaches all 80 kanji of the JLPT N5 list, a few in each chapter, and writes them with furigana until you know them. Every chapter page and word step has a card with its new kanji: tap a kanji to add it to your Review, or add them all, and Learn to write opens the Writing lessons for them. The Part 1 page has one card with all 80, to add them all to your review at once and to work through the Writing lessons in batches.</li>
       <li><b>Exercises.</b> Every step ends with exercises: multiple choice, typing (in romaji, which turns into kana as you type), building a sentence from word tiles, and matching. A wrong answer comes back later until you get it right. Your score is the share you got right at the first try. The chapter test needs 80% to pass, and it asks different questions every time.</li>
       <li><b>Review.</b> The Review tab brings back the words, kanji and kana of every step you finished, on a schedule of their own (after 4 hours, 8 hours, a day, two days, a week and so on). You type the meaning and the reading, a wrong answer comes back in the same session, and kana are chosen from a few options. Each word and kanji has a Move to main site button: a word goes to Saved words under Reviews, and a kanji goes to Writing, where you practise writing it. It keeps its stage, and you can move it back from the Elsewhere list, which also holds the items you removed. The size of a session is the same setting as the other reviews.</li>
       <li><b>Reading help.</b> The bar at the top of each step has switches for furigana (on, kana only or off), spaces between words, and English (tap a line to see it, or always show it). In chapters 1 and 2 there is one more: romaji, the Latin letters above the kana. In dialogues and stories, tap a line to see what it means.</li>
@@ -10439,15 +10445,16 @@ function ljVolPage(v){
   }
   const li=a=>(a||[]).map(x=>`<li>${ljInline(fill(x))}</li>`).join('');
   const path=(v.path||[]).map(p=>`<div><span class="ljtag t-${esc(p[0])}">${esc(p[1])}</span><small>${esc(p[2])}</small></div>`).join('');
-  const facts=[[nCh,nCh===1?'chapter':'chapters'],[steps,'steps'],[Math.floor(words/10)*10+'+','words']].map(f=>`<div class="fact"><b>${typeof f[0]==='number'?fmtN(f[0]):esc(f[0])}</b><span>${f[1]}</span></div>`).join('');
+  const facts=[[nCh,nCh===1?'chapter':'chapters'],[steps,'steps'],[Math.floor(words/10)*10+'+','words']].concat(kanji?[[kanji,'N5 kanji']]:[]).map(f=>`<div class="fact"><b>${typeof f[0]==='number'?fmtN(f[0]):esc(f[0])}</b><span>${f[1]}</span></div>`).join('');
   return`<div class="ljcrumb"><a href="#learn">Learn Japanese</a> › ${esc(v.name)}</div>
   <div class="sectionhead"><h2>${esc(v.name)}: ${esc(v.title)}</h2><span class="muted jp">${esc(v.jp||'')}</span></div>
   <section class="card ljintro"><p>${ljInline(fill(v.blurb||''))}</p>
     <div class="facts ljfacts">${facts}</div>
     ${prog}
     <div class="tools">${cta}</div></section>
-  ${path?`<section class="card ljintro"><h3>What is in it</h3><p class="muted" style="margin:0">Every chapter follows the same path, so you always know where you are.</p><div class="ljhow k">${path}</div>${v.pathNote?`<p class="hint" style="margin:0">${esc(v.pathNote)}</p>`:''}</section>`:''}
+  ${path?`<section class="card ljintro"><h3>What is in it</h3><p class="muted" style="margin:0">Every chapter follows the same path, so you always know where you are.</p><div class="ljhow k">${path}</div>${v.pathNote?`<p class="hint" style="margin:0">${esc(fill(v.pathNote))}</p>`:''}</section>`:''}
   ${(v.know||[]).length||(v.can||[]).length?`<section class="card ljintro"><h3>After ${esc(v.name)}</h3><div class="ljgoals">${(v.know||[]).length?`<div><h4>You will know</h4><ul class="ljcan">${li(v.know)}</ul></div>`:''}${(v.can||[]).length?`<div><h4>You will be able to</h4><ul class="ljcan">${li(v.can)}</ul></div>`:''}</div></section>`:''}
+  ${ljKjPartCard(v)}
   <h3 class="ljsec">The chapters</h3>
   <div class="ljchs" style="margin-top:8px">${ljChCards(v.chapters)}</div>
   ${ljReadCard(v)}`;
@@ -11053,6 +11060,7 @@ document.addEventListener('click',e=>{
     case'jump':{const t=document.querySelector(d.to);if(t)t.scrollIntoView({block:'start',behavior:'smooth'});break}
     case'kjtog':ljKjToggle(d.c);break;
     case'kjall':ljKjAll(d.cs);break;
+    case'kjshow':LJ.kjOpen=!LJ.kjOpen;render();break;
     case'kjwrite':ljKjWrite(d.cs);break;
     case'kaon':ljKaSet(d.sc,!ljKaOn(d.sc));break;
     case'kawrite':ljKaWriteAll(d.ch);break;
@@ -11415,6 +11423,34 @@ function ljKjChapterCard(ch){
   const l=ljKjList(ch);
   return l.length?ljKjCard(l,'New kanji in this chapter','These '+l.length+' kanji come in this chapter. They are written with furigana above them in the lessons. Add the ones you want to your review and to Writing.'):'';
 }
+/* all the kanji of the chapters, in the order they are taught, as one string */
+/*p134*/
+function ljKjAllChars(){
+  const seen=new Set(),out=[];
+  for(const m of LJ.idx){const ch=LJ.ch[m.id];if(!ch)continue;for(const c of ljKjList(ch))if(!seen.has(c)){seen.add(c);out.push(c)}}
+  return out.join('');
+}
+/* the Part page: every kanji of the Part, by chapter, with one button to add them all to Review and one to start the Writing lessons */
+function ljKjPartCard(v){
+  if(!v.chapters.every(id=>LJ.ch[id]))return'';
+  const groups=[],seen=new Set();
+  for(const id of v.chapters){const l=ljKjList(LJ.ch[id]).filter(c=>!seen.has(c));l.forEach(c=>seen.add(c));if(l.length)groups.push({id,title:LJ.ch[id].title,list:l})}
+  const all=groups.reduce((a,g)=>a.concat(g.list),[]);if(!all.length)return'';
+  const nIn=all.filter(c=>{const s=ljKjState(c);return s==='in'||s==='moved'}).length,rest=all.length-nIn,todo=all.filter(c=>!hwStarted(c)),nW=all.length-todo.length;
+  const chars=all.join(''),open=!!LJ.kjOpen,nb=Math.min(hwBatch(),todo.length);
+  return`<section class="card ljkj ljkpart" id="ljkpart"><header><h3>All the N5 kanji</h3><span class="muted">${nIn} of ${all.length} in your review · ${nW} of ${all.length} in Writing</span></header>
+    <p class="ljp">Part 1 teaches every kanji of the JLPT N5 list: ${all.length} in all, a few in each chapter, in the order you meet them in the lessons. Add them all to your review in one go, or a few at a time from the chapter pages. To learn them, start the Writing lessons: each one shows the meaning, the readings and the radicals of a kanji, and you copy its strokes and then write it from memory.</p>
+    <div class="tools"><button type="button" class="btn primary" data-lj="kjall" data-cs="${esc(chars)}"${rest?'':' disabled'}>${rest?(nIn?'Add the other '+rest:'Add all '+rest)+' to review':'All in your review'}</button><button type="button" class="btn" data-lj="kjwrite" data-cs="${esc(chars)}"${todo.length?'':' disabled'}>${todo.length?'Learn to write the next '+nb:'All started in Writing'}</button><button type="button" class="btn" data-lj="kjshow" aria-expanded="${open}">${open?'Hide the kanji':'Show the kanji'}</button></div>
+    ${open?groups.map(g=>`<h4 class="ljkgh"><span>Chapter ${esc(g.id)} · ${esc(g.title)}</span><small>${g.list.length} kanji</small></h4><div class="ljkts">${g.list.map(ljKjTile).join('')}</div>`).join('')+'<p class="hint">Tap a kanji to add it to your review, or to take it out again.</p>':''}
+    <p class="hint">In Review you type the meaning and a reading. The kanji you write well in the Writing lessons join your Writing reviews.</p></section>`;
+}
+/* the Kanji deck of the Review tab: add the N5 kanji that are not in it yet */
+function ljKjAddRest(){
+  const all=ljKjAllChars();if(!all)return'';
+  const l=[...all],left=l.filter(c=>{const s=ljKjState(c);return!(s==='in'||s==='moved')}).length;
+  if(!left)return'';
+  return`<div class="tools"><button type="button" class="btn sm" data-lj="kjall" data-cs="${esc(all)}">${left===l.length?'Add all '+left:'Add the other '+left} N5 kanji to review</button></div>`;
+}
 function ljKjToggle(c){
   const s=ljKjState(c);
   if(s==='in'||s==='moved')ljRvRemove(ljKjKey(c),1);
@@ -11499,7 +11535,7 @@ function ljReviewPage(){
   if(LJ.run&&LJ.run.rv)return head+ljBar()+`<section class="card ljrun" id="ljrun">${ljRunInner()}</section>`;
   const D=ljRvData(),o=ljRvStats(D),tot=o.due+o.fresh,n=Math.min(tot,revSize()||tot);
   const open=D.decks.w.length+D.decks.k.length+D.decks.a.length;
-  if(!open)return head+`<section class="card ljrvtop"><div class="ljheroh"><span class="ljheroav" aria-hidden="true">${ljMochi(64,'sleep')}</span><div><h3>Nothing to review yet</h3><p class="muted" style="margin-top:4px;max-width:66ch">When you finish a step, its words and kana come back here on a schedule, first after four hours, then after eight hours, a day, two days, a week and so on. Kanji join when you add them from a chapter page or a word step. You type the meaning and the reading, and a wrong answer comes back in the same session. Finish the first step of chapter 1 to start. Mochi is having a nap until then.</p></div></div><div class="tools"><a class="btn primary" href="#learn-1">Go to chapter 1</a></div></section>`;
+  if(!open)return head+`<section class="card ljrvtop"><div class="ljheroh"><span class="ljheroav" aria-hidden="true">${ljMochi(64,'sleep')}</span><div><h3>Nothing to review yet</h3><p class="muted" style="margin-top:4px;max-width:66ch">When you finish a step, its words and kana come back here on a schedule, first after four hours, then after eight hours, a day, two days, a week and so on. Kanji join when you add them from the Part 1 page, a chapter page or a word step. You type the meaning and the reading, and a wrong answer comes back in the same session. Finish the first step of chapter 1 to start. Mochi is having a nap until then.</p></div></div><div class="tools"><a class="btn primary" href="#learn-1">Go to chapter 1</a></div></section>`;
   const deck=['w','k','a','e'].includes(LJ.rvDeck)?LJ.rvDeck:'w';
   const els=[];
   for(const d of['w','k','a'])for(const it of D.decks[d]){const st=ljRvState(it).st;if(st==='moved'||st==='removed')els.push(it)}
@@ -11508,7 +11544,7 @@ function ljReviewPage(){
   const seg=[['w','Words',o.by.w.n],['k','Kanji',o.by.k.n],['a','Kana',o.by.a.n],['e','Elsewhere',els.length]].map(x=>`<button type="button" data-lj="rvdeck" data-d="${x[0]}" aria-pressed="${deck===x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('');
   const hints={
     w:'Tap a word to move it to the main site, where it joins your Saved words under Reviews, or to remove it. It keeps its stage when you move it, and you can move it back.',
-    k:'These are the kanji you added. Tap one to move it to the main site, where you practise writing it under Writing, or to remove it. It keeps its stage when you move it, and you can move it back. Add kanji from the new-kanji card on a chapter page or under a word step.',
+    k:'These are the kanji you added. Tap one to move it to the main site, where you practise writing it under Writing, or to remove it. It keeps its stage when you move it, and you can move it back. Add kanji from the new-kanji card on a chapter page or under a word step, or add all the N5 kanji at once with the button below.',
     a:'Kana stay here: you see a kana and type its sound, and you choose the kana for a sound. Tap one to remove it, or switch a script off here.'
   };
   let body;
@@ -11518,8 +11554,9 @@ function ljReviewPage(){
     const b=o.by[deck],list=rows(deck),lk=D.locked[deck];
     body=`<div class="tools"><button type="button" class="btn sm primary" data-lj="rvstart" data-d="${deck}"${b.due+b.fresh?'':' disabled'}>Review these (${b.due+b.fresh})</button><span class="muted">${b.due?plural(b.due,'item is','items are')+' due, ':''}${plural(b.fresh,'new item','new items')}</span></div>
       <p class="hint">${hints[deck]}</p>
+      ${deck==='k'?ljKjAddRest():''}
       ${deck==='a'?ljKaSwitches():''}
-      ${list.length?`<ul class="ljrvl">${list.map(it=>ljRvRow(it)).join('')}</ul>`:`<p class="muted">${deck==='k'?'No kanji here yet. Add the new kanji of a chapter from its page: open <a href="#learn-1">Chapter 1</a> and look for the new-kanji card.':'Nothing in this deck yet.'}</p>`}
+      ${list.length?`<ul class="ljrvl">${list.map(it=>ljRvRow(it)).join('')}</ul>`:`<p class="muted">${deck==='k'?'No kanji here yet. Add all the N5 kanji with the button above, or the new kanji of one chapter from its page: open <a href="#learn-1">Chapter 1</a> and look for the new-kanji card.':'Nothing in this deck yet.'}</p>`}
       ${lk?`<p class="hint">${plural(lk,'more item unlocks','more items unlock')} as you finish more steps.</p>`:''}`;
   }
   const facts=`<div class="facts"><div class="fact"><b>${o.due}</b><span>due now</span></div><div class="fact"><b>${o.fresh}</b><span>new, not started</span></div><div class="fact"><b>${o.due?'now':o.next?esc(waitWords(Math.max(60,o.next-nowS()))):'–'}</b><span>next review</span></div><div class="fact"><b>${open}</b><span>unlocked so far</span></div></div>`;

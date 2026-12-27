@@ -32,12 +32,12 @@
         "9",
         "10"
       ],
-      "blurb": "Part 1 is the whole beginner course in one place. You start with no Japanese at all and work through the ten chapters, in order, until you have covered everything on the JLPT N5, the first level of the Japanese exam: its words, its grammar and its easiest kanji. Every chapter builds on the one before it, and every chapter ends with a test that shows how much you really learned. The chapters are also one long story, about a small class in a Japanese town, a landlady with a white cat called Mochi, and the year they spend together, so the new words always come with a scene you can picture.",
+      "blurb": "Part 1 is the whole beginner course in one place. You start with no Japanese at all and work through the ten chapters, in order, until you have covered everything on the JLPT N5, the first level of the Japanese exam: its words, its grammar and all {kanji} of its kanji. Every chapter builds on the one before it, and every chapter ends with a test that shows how much you really learned. The chapters are also one long story, about a small class in a Japanese town, a landlady with a white cat called Mochi, and the year they spend together, so the new words always come with a scene you can picture.",
       "know": [
         "Hiragana and katakana: you can read both, and the Writing section teaches you to write them",
         "More than {words} everyday words, from greetings and food to family, travel, clothes, the body and the weather",
         "Numbers up to 10,000, prices in yen, the time, the date, and how to count people and things",
-        "The {kanji} easiest N5 kanji, such as the numbers, 日本人, the months and the family words, with furigana above them until you know them",
+        "All {kanji} N5 kanji, from the numbers, 日本人 and the months to the family words, with furigana above them until you know them",
         "The polite forms of verbs (now, past and negative) and of both kinds of adjectives",
         "The particles that hold a sentence together: は, が, を, に, へ, で, と, も, の, か, から, まで, より",
         "The て-form and what it is for: requests, permission, “is doing” and joining actions",
@@ -92,7 +92,7 @@
           "No help, so you can see how much you really learned."
         ]
       ],
-      "pathNote": "Chapters 1 and 2 also teach hiragana and katakana, with romaji above the kana at first. Kanji come in slowly, like in a first Japanese textbook: each chapter adds a few of the easiest N5 kanji, and every other word is written in hiragana until you need it. Use the Review tab to practise the words, kanji and kana from the steps you have finished.",
+      "pathNote": "Chapters 1 and 2 also teach hiragana and katakana, with romaji above the kana at first. Kanji come in slowly, like in a first Japanese textbook: each chapter adds a few N5 kanji, so that by Chapter 10 you have met all {kanji} of them, and every other word is written in hiragana until you need it. Use the Review tab to practise the words, kanji and kana from the steps you have finished.",
       "reading": {
         "level": 5,
         "style": "beginner",
