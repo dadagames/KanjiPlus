@@ -43,37 +43,77 @@
         {
           "jp": "しゅみ",
           "en": "hobby",
-          "note": "Read しゅみ. しゅみは {何|なん}ですか。 is a common question: “What is your hobby?”",
+          "note": "しゅみは {何|なん}ですか。 is a common question: “What is your hobby?”",
+          "pic": "🧩",
+          "ex": {
+            "jp": "わたしの しゅみは おんがくです。",
+            "en": "My hobby is music."
+          },
+          "clue": "A very common first question in Japan, and a very easy one to answer: わたしの しゅみは ＿＿＿です.",
           "old": "{趣味|しゅみ}"
         },
         {
           "jp": "やきゅう",
           "en": "baseball",
-          "note": "Read やきゅう.",
+          "pic": "⚾",
+          "ex": {
+            "jp": "にちようびに やきゅうを します。",
+            "en": "I play baseball on Sundays."
+          },
+          "clue": "Baseball is huge in Japan. The high-school tournament is watched by the whole country.",
           "old": "{野球|やきゅう}"
         },
         {
           "jp": "ゲーム",
-          "en": "game; video game"
+          "en": "game; video game",
+          "pic": "🎮",
+          "ex": {
+            "jp": "{毎日|まいにち} ゲームを します。",
+            "en": "I play games every day."
+          },
+          "clue": "In Japanese you “do” a game: ゲームを します. あそびます is for playing around."
         },
         {
           "jp": "アニメ",
-          "en": "anime, animated film"
+          "en": "anime, animated film",
+          "pic": "📺",
+          "ex": {
+            "jp": "{日本語|にほんご}の アニメを {見|み}ます。",
+            "en": "I watch anime in Japanese."
+          },
+          "clue": "Short for アニメーション. In Japan it means any animated series or film, and plenty of them are made for adults."
         },
         {
           "jp": "カラオケ",
-          "en": "karaoke"
+          "en": "karaoke",
+          "pic": "🎤",
+          "ex": {
+            "jp": "きんようびに カラオケに {行|い}きます。",
+            "en": "I go to karaoke on Fridays."
+          },
+          "clue": "から means “empty” and オケ is short for “orchestra”: an empty orchestra, music without a singer!"
         },
         {
           "jp": "うた",
           "en": "song",
-          "note": "Read うた. You know うたいます, “sing”.",
+          "note": "You know うたいます, “sing”.",
+          "pic": "🎵",
+          "ex": {
+            "jp": "この うたが だいすきです。",
+            "en": "I love this song."
+          },
+          "clue": "You know うたいます, “sing”. A うた is what you うたいます.",
           "old": "{歌|うた}"
         },
         {
           "jp": "え",
           "en": "picture, painting",
-          "note": "Read え.",
+          "pic": "🖼️",
+          "ex": {
+            "jp": "メイさんの えは きれいです。",
+            "en": "Mei’s pictures are beautiful."
+          },
+          "clue": "えが じょうずです, with the じょうず you know, means “good at drawing”.",
           "old": "{絵|え}"
         },
         {
@@ -82,18 +122,108 @@
         {
           "jp": "パソコン",
           "en": "computer",
-          "note": "Short for パーソナル コンピューター."
+          "note": "Short for パーソナル コンピューター.",
+          "pic": "💻",
+          "ex": {
+            "jp": "パソコンで {日本語|にほんご}を {書|か}きます。",
+            "en": "I write Japanese on the computer."
+          },
+          "clue": "パーソナル コンピューター, cut short: パソ + コン. Japanese loves short forms: スマホ, コンビニ, アニメ."
         },
         {
           "jp": "スマホ",
           "en": "smartphone",
-          "note": "Short for スマートフォン. You know {電話|でんわ}, “telephone”."
+          "note": "Short for スマートフォン. You know {電話|でんわ}, “telephone”.",
+          "pic": "📱",
+          "ex": {
+            "jp": "スマホで しゃしんを とります。",
+            "en": "I take photos with my smartphone."
+          },
+          "clue": "The little で after a tool tells you what you use: スマホで {見|み}ます, “I look on my phone”."
         },
         {
           "jp": "ペット",
-          "en": "pet"
+          "en": "pet",
+          "pic": "🐾",
+          "ex": {
+            "jp": "モチは さとうさんの ペットです。",
+            "en": "Mochi is Sato-san’s pet."
+          },
+          "clue": "Many flats in Japan do not allow pets, so having one is a big thing."
         }
-      ]
+      ],
+      "tip": "Hobbies are the best small talk in a new town. The classic question is **しゅみは {何|なん}ですか**, and the answer is **わたしの しゅみは ＿＿＿です**. Look at how many words here are English words, shortened: **パソコン**, **スマホ**, **アニメ**, **カラオケ**. Mochi’s tip: katakana words are the cheapest vocabulary you will ever learn. If you can read the katakana, you can often guess the English.",
+      "scene": {
+        "title": "The class notebook",
+        "setting": "Tuesday 17 December, lunch break in the canteen. The class ends next week, so Min has started a notebook with a page for everybody. He wants to know everyone’s hobby.",
+        "lines": [
+          {
+            "who": "ミン",
+            "jp": "みなさん、**しゅみ**は {何|なん}ですか。クラスの ノートに {書|か}きます。",
+            "en": "Everybody, what is your hobby? I am writing it in the class notebook."
+          },
+          {
+            "who": "ケン",
+            "jp": "わたしの **しゅみ**は **ゲーム**です。{毎日|まいにち} **スマホ**で **ゲーム**を します。",
+            "en": "My hobby is games. I play games on my smartphone every day."
+          },
+          {
+            "who": "リサ",
+            "jp": "{毎日|まいにち}ですか！しゅくだいは？",
+            "en": "Every day?! What about homework?"
+          },
+          {
+            "who": "ジョン",
+            "jp": "わたしは **やきゅう**が だいすきです。しゅうまつに **やきゅう**を します。",
+            "en": "I love baseball. At the weekend I play baseball."
+          },
+          {
+            "who": "メイ",
+            "jp": "わたしの **しゅみ**は **え**です。**うた**も すきです。**カラオケ**に {行|い}きます。",
+            "en": "My hobby is painting. I like songs too. I go to karaoke."
+          },
+          {
+            "who": "アンナ",
+            "jp": "わたしは **アニメ**が すきです。{日本語|にほんご}の **アニメ**を {見|み}ます。",
+            "en": "I like anime. I watch anime in Japanese."
+          },
+          {
+            "who": "ミン",
+            "jp": "アンナさんは **パソコン**で {見|み}ますか。",
+            "en": "Do you watch it on a computer?"
+          },
+          {
+            "who": "アンナ",
+            "jp": "いいえ、**スマホ**で {見|み}ます。バスの {中|なか}でも {見|み}ます。",
+            "en": "No, on my smartphone. I watch it on the bus too."
+          },
+          {
+            "who": "リサ",
+            "jp": "わたしは **ペット**が すきです。わたしの **ペット**は いぬの モモです。",
+            "en": "I like pets. My pet is the dog Momo."
+          },
+          {
+            "who": "ミン",
+            "jp": "ケンさんも **カラオケ**が すきですか。",
+            "en": "Ken, do you like karaoke too?"
+          },
+          {
+            "who": "ケン",
+            "jp": "はい！でも、**うた**は へたです。",
+            "en": "Yes! But I am bad at singing."
+          },
+          {
+            "who": "メイ",
+            "jp": "だいじょうぶですよ。みんなで {行|い}きましょう。",
+            "en": "That is all right. Let’s all go together."
+          },
+          {
+            "who": "ミン",
+            "jp": "では、ノートに {書|か}きます。「ケンさんの **しゅみ**は **ゲーム**と **カラオケ**」。",
+            "en": "Then I will write in the notebook: “Ken’s hobby is games and karaoke”."
+          }
+        ]
+      }
     },
     {
       "id": "g1",
@@ -1133,35 +1263,68 @@
         {
           "jp": "えいがかん",
           "en": "cinema",
-          "note": "Read えいがかん. You know えいが, “film”. かん is a building for a purpose.",
+          "note": "You know えいが, “film”. かん is a building for a purpose.",
+          "pic": "🍿",
+          "ex": {
+            "jp": "にちようびに えいがかんに {行|い}きます。",
+            "en": "On Sunday I go to the cinema."
+          },
+          "clue": "The ending かん means a building for a purpose: えいがかん, びじゅつかん, and the としょかん (library) you know.",
           "old": "{映画館|えいがかん}"
         },
         {
           "jp": "どうぶつえん",
           "en": "zoo",
-          "note": "Read どうぶつえん. えん is a garden or park.",
+          "note": "えん is a garden or park.",
+          "pic": "🦁",
+          "ex": {
+            "jp": "どうぶつえんで パンダを {見|み}ました。",
+            "en": "I saw pandas at the zoo."
+          },
+          "clue": "どうぶつ (animals) + えん (garden): an “animal garden”. A こうえん is a “public garden”, that is, a park.",
           "old": "{動物園|どうぶつえん}"
         },
         {
           "jp": "どうぶつ",
           "en": "animal",
-          "note": "Read どうぶつ.",
+          "pic": "🐘",
+          "ex": {
+            "jp": "どうぶつが だいすきです。",
+            "en": "I love animals."
+          },
+          "clue": "どう means “move” and ぶつ means “thing”: a “moving thing”. Plants stay put, animals move.",
           "old": "{動物|どうぶつ}"
         },
         {
           "jp": "パンダ",
-          "en": "panda"
+          "en": "panda",
+          "pic": "🐼",
+          "ex": {
+            "jp": "パンダは {白|しろ}と くろの どうぶつです。",
+            "en": "A panda is a black and white animal."
+          },
+          "clue": "A panda is a celebrity in Japan: a baby panda makes the evening news."
         },
         {
           "jp": "びじゅつかん",
           "en": "art museum",
-          "note": "Read びじゅつかん.",
+          "pic": "🏛️",
+          "ex": {
+            "jp": "びじゅつかんで えを {見|み}ます。",
+            "en": "I look at paintings in the art museum."
+          },
+          "clue": "The ending かん again: a building made for art.",
           "old": "{美術館|びじゅつかん}"
         },
         {
           "jp": "おまつり",
           "en": "festival",
-          "note": "Read おまつり.",
+          "pic": "🏮",
+          "ex": {
+            "jp": "にちようびに こうえんで おまつりが あります。",
+            "en": "On Sunday there is a festival in the park."
+          },
+          "clue": "In summer many people wear a light cotton kimono, a ゆかた, and eat from food stalls.",
           "old": "お{祭|まつ}り"
         },
         {
@@ -1170,22 +1333,110 @@
         {
           "jp": "ほんや",
           "en": "bookshop",
-          "note": "Read ほんや. や (や) means a shop or a person who sells something.",
+          "note": "The ending や means a shop or a person who sells something.",
+          "pic": "📚",
+          "ex": {
+            "jp": "ほんやで {日本語|にほんご}の {本|ほん}を かいます。",
+            "en": "I buy a Japanese book at the bookshop."
+          },
+          "clue": "The ending や turns what is sold into the shop: ほん → ほんや, パン → パンや, はな → はなや.",
           "old": "{本屋|ほんや}"
         },
         {
           "jp": "パンや",
           "en": "bakery",
-          "note": "Read パンや.",
+          "pic": "🥖",
+          "ex": {
+            "jp": "パンやで パンを かいます。",
+            "en": "I buy bread at the bakery."
+          },
+          "clue": "Add さん and it is the friendly name for the person: パンやさん, the baker.",
           "old": "パン{屋|や}"
         },
         {
           "jp": "はなや",
           "en": "flower shop",
-          "note": "Read はなや.",
+          "pic": "💐",
+          "ex": {
+            "jp": "はなやで はなを かいます。",
+            "en": "I buy flowers at the flower shop."
+          },
+          "clue": "Handy for a farewell: in Japan you often give flowers to someone who is leaving.",
           "old": "{花屋|はなや}"
         }
-      ]
+      ],
+      "tip": "Places are easy to learn when you see how they are built. A **えいがかん** is a “film building”, a **どうぶつえん** an “animal garden” and a **びじゅつかん** an “art building”. The ending **かん** means a building for a purpose, **えん** a garden or park, and **や** a shop or the person who runs it: **ほんや**, **パンや**, **はなや**. Mochi’s tip: with や you can invent shops that you have never heard of. A fish shop is a さかなや!",
+      "scene": {
+        "title": "Where shall we go on Sunday?",
+        "setting": "Wednesday 18 December, after class. It is nearly the end of the course and nobody wants it to end. They plan one last free Sunday together.",
+        "lines": [
+          {
+            "who": "リサ",
+            "jp": "にちようびは みんな ひまですか。どこへ {行|い}きましょうか。",
+            "en": "Is everybody free on Sunday? Where shall we go?"
+          },
+          {
+            "who": "ミン",
+            "jp": "わたしは **どうぶつえん**に {行|い}きたいです。**パンダ**が {見|み}たいです。",
+            "en": "I want to go to the zoo. I want to see the pandas."
+          },
+          {
+            "who": "リサ",
+            "jp": "いいですね！わたしも **どうぶつ**が だいすきです。",
+            "en": "Nice! I love animals too."
+          },
+          {
+            "who": "ケン",
+            "jp": "わたしは **えいがかん**に {行|い}きたいです。あたらしい えいがが あります。",
+            "en": "I want to go to the cinema. There is a new film."
+          },
+          {
+            "who": "メイ",
+            "jp": "わたしは **びじゅつかん**に {行|い}きたいです。えが {見|み}たいです。",
+            "en": "I want to go to the art museum. I want to see paintings."
+          },
+          {
+            "who": "アンナ",
+            "jp": "にちようびは こうえんで **おまつり**が あります。わたしは **おまつり**に {行|い}きたいです。",
+            "en": "There is a festival in the park on Sunday. I want to go to the festival."
+          },
+          {
+            "who": "ジョン",
+            "jp": "みんな ちがいますね！",
+            "en": "You all want something different!"
+          },
+          {
+            "who": "ミン",
+            "jp": "じゃあ、{午前|ごぜん}は **どうぶつえん**、{午後|ごご}は **おまつり**に {行|い}きましょう。",
+            "en": "Then let’s go to the zoo in the morning and to the festival in the afternoon."
+          },
+          {
+            "who": "ケン",
+            "jp": "えきの {前|まえ}に **パンや**が あります。パンが {食|た}べたいです。",
+            "en": "There is a bakery in front of the station. I want to eat some bread."
+          },
+          {
+            "who": "メイ",
+            "jp": "わたしは **はなや**に {行|い}きたいです。さとうさんに はなを あげたいです。",
+            "en": "I want to go to the flower shop. I want to give Sato-san some flowers."
+          },
+          {
+            "who": "ジョン",
+            "jp": "わたしは **ほんや**に {行|い}きたいです。{日本語|にほんご}の {本|ほん}が ほしいです。",
+            "en": "I want to go to the bookshop. I want a Japanese book."
+          },
+          {
+            "who": "リサ",
+            "jp": "どうぶつえん、おまつり、**パンや**、**はなや**、**ほんや**…{長|なが}い {一日|いちにち}ですね！",
+            "en": "The zoo, the festival, the bakery, the flower shop, the bookshop… that is a long day!"
+          },
+          {
+            "who": "ミン",
+            "jp": "だいじょうぶです。みんなで {行|い}きましょう！",
+            "en": "That is all right. Let’s all go together!"
+          }
+        ]
+      }
     },
     {
       "id": "g4",
@@ -1556,55 +1807,101 @@
         {
           "jp": "あたま",
           "en": "head",
-          "note": "Read あたま.",
+          "pic": "🤕",
+          "ex": {
+            "jp": "あたまが いたいです。",
+            "en": "I have a headache."
+          },
+          "clue": "あたまが いいです is a compliment: “clever”. The head is good.",
           "old": "{頭|あたま}"
         },
         {
           "jp": "め",
           "en": "eye",
-          "note": "Read め.",
+          "pic": "👁️",
+          "ex": {
+            "jp": "めが いたいです。",
+            "en": "My eyes hurt."
+          },
+          "clue": "You know めがね, glasses. They sit right in front of your め.",
           "old": "{目|め}"
         },
         {
           "jp": "みみ",
           "en": "ear",
-          "note": "Read みみ.",
+          "pic": "👂",
+          "ex": {
+            "jp": "みみが いたいです。",
+            "en": "My ear hurts."
+          },
+          "clue": "みみ: the same sound twice, just as you have two of them.",
           "old": "{耳|みみ}"
         },
         {
           "jp": "くち",
           "en": "mouth",
-          "note": "Read くち.",
+          "pic": "👄",
+          "ex": {
+            "jp": "くちを あけて ください。",
+            "en": "Please open your mouth."
+          },
+          "clue": "くち is also the opening of things. You will see でぐち (exit) and いりぐち (entrance) on every station sign.",
           "old": "{口|くち}"
         },
         {
           "jp": "は",
           "en": "tooth",
-          "note": "Read は. It sounds like the particle は, but this is a noun.",
+          "note": "It sounds like the particle は, but this is a noun.",
+          "pic": "🦷",
+          "ex": {
+            "jp": "はが いたいです。",
+            "en": "My tooth hurts."
+          },
+          "clue": "A dentist is a はいしゃ: a “tooth doctor”.",
           "old": "{歯|は}"
         },
         {
           "jp": "て",
           "en": "hand",
-          "note": "Read て.",
+          "pic": "✋",
+          "ex": {
+            "jp": "てを あらいます。",
+            "en": "I wash my hands."
+          },
+          "clue": "You already met it in じょうず and へた: the “upper hand” and the “lower hand”.",
           "old": "{手|て}"
         },
         {
           "jp": "あし",
           "en": "foot, leg",
-          "note": "Read あし.",
+          "pic": "🦶",
+          "ex": {
+            "jp": "あしが いたいです。",
+            "en": "My foot hurts."
+          },
+          "clue": "One word for the whole thing below your hip: foot and leg.",
           "old": "{足|あし}"
         },
         {
           "jp": "おなか",
           "en": "stomach, belly",
-          "note": "Read おなか.",
+          "pic": "🤢",
+          "ex": {
+            "jp": "おなかが いたいです。",
+            "en": "My stomach hurts."
+          },
+          "clue": "Very useful soon: おなかが すきました, “I am hungry”.",
           "old": "お{腹|なか}"
         },
         {
           "jp": "からだ",
           "en": "body",
-          "note": "Read からだ.",
+          "pic": "🧍",
+          "ex": {
+            "jp": "からだが おもいです。",
+            "en": "My body feels heavy."
+          },
+          "clue": "からだに {気|き}を つけて ください is “take care of yourself”, a common wish when people say goodbye.",
           "old": "{体|からだ}"
         },
         {
@@ -1613,50 +1910,169 @@
         {
           "jp": "びょうき",
           "en": "illness",
-          "note": "Read びょうき.",
+          "pic": "🤒",
+          "ex": {
+            "jp": "リサさんは びょうきです。",
+            "en": "Lisa is ill."
+          },
+          "clue": "びょうき is for a real illness. For a simple cold you say かぜ.",
           "old": "{病気|びょうき}"
         },
         {
           "jp": "かぜ",
           "en": "a cold",
-          "note": "Read かぜ. かぜを ひきます is “catch a cold”.",
+          "note": "かぜを ひきます is “catch a cold”.",
+          "pic": "🤧",
+          "ex": {
+            "jp": "かぜですね。",
+            "en": "It is a cold, is it not?"
+          },
+          "clue": "An old idea: the “wind” brings the illness.",
           "old": "{風邪|かぜ}"
         },
         {
           "jp": "ねつ",
           "en": "fever",
-          "note": "Read ねつ. あつが あります is “have a fever”. You know あつい, “hot to the touch”.",
+          "note": "ねつが あります is “have a fever”. You know あつい, “hot to the touch”.",
+          "pic": "🌡️",
+          "ex": {
+            "jp": "ねつが あります。",
+            "en": "I have a fever."
+          },
+          "clue": "You know あつい, “hot to the touch”. A fever is “heat”.",
           "old": "{熱|ねつ}"
         },
         {
           "jp": "くすり",
           "en": "medicine",
-          "note": "Read くすり. くすりを のみます is “take medicine”.",
+          "note": "くすりを のみます is “take medicine”.",
+          "pic": "💊",
+          "ex": {
+            "jp": "くすりを のみます。",
+            "en": "I take medicine."
+          },
+          "clue": "くすり + や = くすりや, the chemist’s. You will also see ドラッグストア everywhere.",
           "old": "{薬|くすり}"
         },
         {
           "jp": "いたい",
           "en": "painful, sore",
-          "note": "Read いたい. It is an い-adjective: あたまが いたいです, “I have a headache”.",
+          "note": "It is an い-adjective: あたまが いたいです, “I have a headache”.",
+          "pic": "😣",
+          "ex": {
+            "jp": "どこが いたいですか。",
+            "en": "Where does it hurt?"
+          },
+          "clue": "You say it for any pain: あたまが いたい, おなかが いたい, あしが いたい.",
           "old": "{痛|いた}い"
         },
         {
           "jp": "ひきます",
           "en": "catch (a cold)",
-          "note": "Written in kana. You only use it with かぜ."
+          "note": "Written in kana. You only use it with かぜ.",
+          "pic": "🎣",
+          "ex": {
+            "jp": "ふゆは かぜを ひきます。",
+            "en": "In winter I catch colds."
+          },
+          "clue": "ひく also means “pull” and “play (the piano)”, but with かぜ it always means “catch”."
         },
         {
           "jp": "どうしましたか",
           "en": "What is the matter?",
-          "note": "Read どうしましたか. A doctor or a friend asks this when you look unwell."
+          "note": "A doctor or a friend asks this when you look unwell.",
+          "pic": "🩺",
+          "ex": {
+            "jp": "どうしましたか。あたまが いたいです。",
+            "en": "What is the matter? I have a headache."
+          },
+          "clue": "どう (how) + しました (did): “What happened?”"
         },
         {
           "jp": "おだいじに",
           "en": "Take care. Get well soon.",
-          "note": "Read おだいじに. You say it to somebody who is ill.",
+          "note": "You say it to somebody who is ill.",
+          "pic": "💐",
+          "ex": {
+            "jp": "かぜですか。おだいじに。",
+            "en": "A cold? Get well soon."
+          },
+          "clue": "It says “treat (your health) as important”. You say it when you leave someone who is ill, or end a phone call.",
           "old": "お{大事|だいじ}に"
         }
-      ]
+      ],
+      "tip": "In Japanese the sore part of the body comes with **が**: **あたまが いたいです**, **おなかが いたいです**. At the doctor’s you are asked **どうしましたか**, and you answer with the part of the body and いたいです, or with ねつが あります and かぜを ひきました. The verb for catching a cold is **ひきます**, and nothing else will do. Mochi’s tip: **おだいじに** is the kind thing to say to anyone who is ill, whether it is your neighbour or a colleague with a cough.",
+      "scene": {
+        "title": "Lisa has a cold",
+        "setting": "Thursday 19 December, morning at school. Lisa comes in wearing a mask. She does not look well, and Ken has decided that he is a doctor.",
+        "lines": [
+          {
+            "who": "メイ",
+            "jp": "リサさん、おはよう。どうしましたか。げんきが ありませんね。",
+            "en": "Good morning, Lisa. What is the matter? You do not look well."
+          },
+          {
+            "who": "リサ",
+            "jp": "おはよう。**あたま**が **いたい**です。**おなか**も **いたい**です。",
+            "en": "Good morning. My head hurts. My stomach hurts too."
+          },
+          {
+            "who": "ケン",
+            "jp": "**ねつ**は ありますか。",
+            "en": "Do you have a fever?"
+          },
+          {
+            "who": "リサ",
+            "jp": "はい、あります。**かぜ**を **ひきました**。",
+            "en": "Yes, I do. I have caught a cold."
+          },
+          {
+            "who": "ミン",
+            "jp": "**びょうき**ですね。{学校|がっこう}に {来|き}ましたか！",
+            "en": "You are ill! And you came to school!"
+          },
+          {
+            "who": "リサ",
+            "jp": "でも、**からだ**は だいじょうぶです。クラスが すきですから。",
+            "en": "But my body is all right. I like the class."
+          },
+          {
+            "who": "ケン",
+            "jp": "わたしは いしゃです。**くち**を あけて ください。",
+            "en": "I am a doctor. Please open your mouth."
+          },
+          {
+            "who": "リサ",
+            "jp": "ケンさんは いしゃじゃ ありません！",
+            "en": "Ken is not a doctor!"
+          },
+          {
+            "who": "ケン",
+            "jp": "**め**も {見|み}ます。**みみ**も {見|み}ます。**は**も {見|み}ます。**あし**も…！",
+            "en": "I will look at your eyes. I will look at your ears. And your teeth. And your feet…!"
+          },
+          {
+            "who": "せんせい",
+            "jp": "ケンさん！リサさんは **びょうき**です。リサさん、びょういんへ **くすり**を もらいに {行|い}って ください。",
+            "en": "Ken! Lisa is ill. Lisa, please go to the hospital to get some medicine."
+          },
+          {
+            "who": "リサ",
+            "jp": "はい。ありがとうございます。",
+            "en": "Yes. Thank you very much."
+          },
+          {
+            "who": "せんせい",
+            "jp": "**おだいじに**。",
+            "en": "Take care."
+          },
+          {
+            "who": "ケン",
+            "jp": "**おだいじに**、リサさん。わたしは **て**を あらいます。**かぜ**は きらいです！",
+            "en": "Get well soon, Lisa. I will wash my hands. I do not like colds!"
+          }
+        ]
+      }
     },
     {
       "id": "g5",
@@ -2009,28 +2425,57 @@
         {
           "jp": "いちばん",
           "en": "the most; number one",
-          "note": "Read いちばん. It goes in front of an adjective: いちばん {大|おお}きい.",
+          "note": "It goes in front of an adjective: いちばん {大|おお}きい.",
+          "pic": "🥇",
+          "ex": {
+            "jp": "この ケーキが いちばん おいしいです。",
+            "en": "This cake is the most delicious."
+          },
+          "clue": "いち + ばん, “number one”. Put it in front of an adjective to make the top: いちばん おいしい, いちばん {高|たか}い.",
           "old": "{一番|いちばん}"
         },
         {
           "jp": "どちら",
           "en": "which (of two); which way",
-          "note": "Read どちら. You use it when you choose between two things."
+          "note": "You use it when you choose between two things.",
+          "pic": "⚖️",
+          "ex": {
+            "jp": "コーヒーと おちゃと、どちらが すきですか。",
+            "en": "Coffee or tea, which do you like?"
+          },
+          "clue": "It is the polite form of どっち. It also means “which way” and the polite “where”: えきは どちらですか。"
         },
         {
           "jp": "どちらも",
           "en": "both; neither (with a negative verb)",
-          "note": "Read どちらも."
+          "pic": "🙌",
+          "ex": {
+            "jp": "どちらも すきです。",
+            "en": "I like both."
+          },
+          "clue": "With a negative it flips to “neither”: どちらも すきじゃ ありません."
         },
         {
           "jp": "もっと",
           "en": "more, even more",
-          "note": "Written in kana. もっと {大|おお}きい is “bigger”."
+          "note": "Written in kana. もっと {大|おお}きい is “bigger”.",
+          "pic": "➕",
+          "ex": {
+            "jp": "もっと やすい かばんは ありませんか。",
+            "en": "Do you have a cheaper bag?"
+          },
+          "clue": "Handy at the table: もっと ください, “more, please”."
         },
         {
           "jp": "おなじ",
           "en": "the same",
-          "note": "Read おなじ. It comes straight before a noun: おなじ いろ, “the same colour”.",
+          "note": "It comes straight before a noun: おなじ いろ, “the same colour”.",
+          "pic": "👯",
+          "ex": {
+            "jp": "メイさんと おなじ セーターです。",
+            "en": "It is the same sweater as Mei’s."
+          },
+          "clue": "It goes straight in front of a noun, with no な: おなじ {本|ほん}, not おなじな {本|ほん}.",
           "old": "{同|おな}じ"
         },
         {
@@ -2039,28 +2484,130 @@
         {
           "jp": "たぶん",
           "en": "probably",
-          "note": "Written in kana."
+          "note": "Written in kana.",
+          "pic": "🤔",
+          "ex": {
+            "jp": "あしたは たぶん {雨|あめ}です。",
+            "en": "Tomorrow it will probably rain."
+          },
+          "clue": "A soft “perhaps” that weather forecasts love. Later in this chapter you pair it with でしょう."
         },
         {
           "jp": "いろいろ",
           "en": "various, many kinds",
-          "note": "Written in kana. いろいろな {国|くに}, “various countries”."
+          "note": "Written in kana. いろいろな {国|くに}, “various countries”.",
+          "pic": "🌈",
+          "ex": {
+            "jp": "みせに いろいろな ケーキが あります。",
+            "en": "The shop has all kinds of cakes."
+          },
+          "clue": "Think of いろ (colour) twice: many colours, so many kinds."
         },
         {
           "jp": "ニュース",
-          "en": "the news"
+          "en": "the news",
+          "pic": "📰",
+          "ex": {
+            "jp": "よるの ニュースを {見|み}ます。",
+            "en": "I watch the news in the evening."
+          },
+          "clue": "The weather forecast comes at the end of every ニュース. You know {天気|てんき}."
         },
         {
           "jp": "あさって",
           "en": "the day after tomorrow",
-          "note": "Written in kana. あした is “tomorrow”, and あさって is one day later."
+          "note": "Written in kana. あした is “tomorrow”, and あさって is one day later.",
+          "pic": "📅",
+          "ex": {
+            "jp": "あさっては にちようびです。",
+            "en": "The day after tomorrow is Sunday."
+          },
+          "clue": "A row you can sing: きのう, きょう, あした, あさって."
         },
         {
           "jp": "{何|なに}か",
           "en": "something; anything (in a question)",
-          "note": "Read なにか. {何|なに}か {食|た}べましたか is “Did you eat anything?”"
+          "note": "Read なにか. {何|なに}か {食|た}べましたか is “Did you eat anything?”",
+          "pic": "❓",
+          "ex": {
+            "jp": "{何|なに}か のみますか。",
+            "en": "Will you drink something?"
+          },
+          "clue": "{何|なに}か + a question is “something”. {何|なに}も + a negative is “nothing”."
         }
-      ]
+      ],
+      "tip": "These small words make your Japanese sound natural. **どちら** asks about two things, **いちばん** picks the winner out of three or more, **もっと** says “even more” and **たぶん** softens a guess. Mochi’s tip: **{何|なに}か** in a question means “something”, but **{何|なに}も** with a negative means “nothing”: {何|なに}か {食|た}べましたか。いいえ、{何|なに}も {食|た}べませんでした。 Learn them as a pair.",
+      "scene": {
+        "title": "Two cakes, one choice",
+        "setting": "Friday 20 December, afternoon at Sato-san’s café. Mei and Anna cannot decide which cake to have, and Ken arrives with some bad news.",
+        "lines": [
+          {
+            "who": "さとう",
+            "jp": "いらっしゃいませ。ケーキは **いろいろ** ありますよ。",
+            "en": "Welcome. We have all kinds of cakes."
+          },
+          {
+            "who": "メイ",
+            "jp": "りんごの ケーキと コーヒーの ケーキが ありますね。**どちら**が おいしいですか。",
+            "en": "There is an apple cake and a coffee cake. Which one is tastier?"
+          },
+          {
+            "who": "さとう",
+            "jp": "**どちらも** おいしいですよ。わたしは りんごの ケーキが **いちばん** すきです。",
+            "en": "Both are tasty. I like the apple cake best."
+          },
+          {
+            "who": "アンナ",
+            "jp": "じゃあ、わたしは りんごの ケーキに します。",
+            "en": "Then I will have the apple cake."
+          },
+          {
+            "who": "メイ",
+            "jp": "わたしも **おなじ**に します。",
+            "en": "I will have the same."
+          },
+          {
+            "who": "さとう",
+            "jp": "**{何|なに}か** のみますか。",
+            "en": "Will you drink something?"
+          },
+          {
+            "who": "メイ",
+            "jp": "コーヒーを ください。",
+            "en": "A coffee, please."
+          },
+          {
+            "who": "アンナ",
+            "jp": "おいしいです！**もっと** ほしいです。",
+            "en": "It is delicious! I want more."
+          },
+          {
+            "who": "さとう",
+            "jp": "まだ あります。もう {一つ|ひとつ} どうぞ。",
+            "en": "There is more. Have another one."
+          },
+          {
+            "who": "ケン",
+            "jp": "こんにちは！**ニュース**を {見|み}ましたか。**あさって**は {雨|あめ}ですよ。",
+            "en": "Hello! Did you see the news? The day after tomorrow it will rain."
+          },
+          {
+            "who": "アンナ",
+            "jp": "えっ！あさっては にちようびですね。どうぶつえんは {行|い}きませんね。",
+            "en": "What! The day after tomorrow is Sunday. We will not go to the zoo."
+          },
+          {
+            "who": "ケン",
+            "jp": "**たぶん** おまつりも {休|やす}みです。**えいがかん**に {行|い}きましょう！",
+            "en": "Probably the festival is cancelled too. Let’s go to the cinema!"
+          },
+          {
+            "who": "メイ",
+            "jp": "ケンさんは **えいがかん**が **いちばん** すきですね。",
+            "en": "The cinema is what you like best, Ken."
+          }
+        ]
+      }
     },
     {
       "id": "g6",

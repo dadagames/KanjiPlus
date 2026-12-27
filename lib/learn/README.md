@@ -107,6 +107,30 @@ A word may carry `"old": "{私|わたし}"`, the spelling it had before a kanji 
 
 `{ "g": "..." }` starts a group with a heading. Exercises for a word list are made from the words themselves (meaning, typing the word, typing the reading, matching), so a `vocab` step needs no `exercises`. Add `exercises` only for extra questions. Start a word with `〜` for endings (such as `〜さん`): it is left out of the typing questions.
 
+#### Making a word list fun: tip, scene, pictures, examples and clues
+
+A word list is more than twelve words to learn by heart. These fields are all optional, and each one only adds to the step:
+
+```json
+{ "id": "v1", "type": "vocab", "title": "Home", "sub": "Rooms and things", "min": 8,
+  "intro": "One line of explanation.",
+  "tip": "How to learn this group: look for the pattern. **Bold** and {漢字|かんじ} work as everywhere.",
+  "scene": { "title": "Where is Mochi?", "setting": "Thursday 31 October, evening, in the house.",
+    "lines": [ { "who": "さとう", "jp": "モチが いません！**台所**にも いません。", "en": "Mochi is not here! He is not in the kitchen either." } ] },
+  "items": [
+    { "g": "Rooms", "jp": "台所", "en": "kitchen",
+      "pic": "🍳", "ex": { "jp": "台所で ご飯を 作ります。", "en": "I cook in the kitchen." }, "clue": "Optional extra line when the word is opened." }
+  ] }
+```
+
+- `tip` is shown in a box with the school cat Mochi as its guide, above the list. It says how to remember the group of words, not what each word means.
+- `scene` is a small episode of the storyline that uses the step's words in a real situation, shown as chat bubbles with the speakers' faces, just like a dialogue (`who` works the same way; a name that is not known gets a grey circle). `title` and `lines` (at least five) are needed, `setting` is optional. Put the step's words in `**bold**` in `jp` so that a learner sees them stand out. The scene may use only grammar that the learner has met in the chapter so far.
+- `pic` is one emoji shown beside the word, as a memory aid. It is not a question.
+- `ex` is an example sentence `{ "jp": "...", "en": "..." }`. It has to contain the word's `jp` exactly once, spelled the same way (a verb in the same ます form as in the list; a word that starts with `〜` is the exception). Words with an example, a clue or a picture open when a learner taps them (or presses Enter or Space on them), and the list stays a plain list for a word without any of them.
+- `clue` is one short line that helps to remember or place the word: how it is built, a word that it hides in, or a small thing about life in Japan. Avoid claims that can go out of date.
+- With `ex`, the practice of the step also asks **gap questions**: the sentence with the word taken out (written `＿＿＿`), and the learner types the missing word. About three in four of the questions for words with an example are made this way, and each example is used once per practice set. A gap question is always typed, never multiple choice, and after a wrong answer it shows the whole sentence. Chapter tests never use the gap questions, so a test stays as hard as before.
+- Keep to the kanji rule above in every one of these fields: a kanji that is not introduced yet is written as its reading, in `{漢字|よみ}` form or in kana.
+
 ### `grammar`: explanation, examples and exercises
 
 ```json

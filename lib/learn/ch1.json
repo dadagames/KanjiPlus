@@ -52,78 +52,199 @@
           "g": "Greetings",
           "jp": "おはようございます",
           "en": "Good morning",
-          "note": "With friends, drop ございます: おはよう."
+          "note": "With friends, drop ございます: おはよう.",
+          "pic": "🌅",
+          "clue": "Say “oh-ha-yo” and you are nearly there. Use it until about lunchtime; after that it is こんにちは."
         },
         {
           "jp": "こんにちは",
           "en": "Hello, good afternoon",
-          "note": "Written with は, but said “konnichiwa”."
+          "note": "Written with は, but said “konnichiwa”.",
+          "pic": "☀️",
+          "clue": "It began as “as for today…”, which is why the は is read “wa”."
         },
         {
           "jp": "こんばんは",
           "en": "Good evening",
-          "note": "The は is said “wa” here too."
+          "note": "The は is said “wa” here too.",
+          "pic": "🌆"
         },
         {
           "jp": "おやすみなさい",
           "en": "Good night",
-          "note": "Said when you or someone else is going to bed."
+          "note": "Said when you or someone else is going to bed.",
+          "pic": "😴",
+          "clue": "It comes from やすむ, “to rest”: something like “please rest well”."
         },
         {
           "jp": "さようなら",
           "en": "Goodbye",
-          "note": "It sounds quite final. Friends often say じゃあね or またね (see you)."
+          "note": "It sounds quite final. Friends often say じゃあね or またね (see you).",
+          "pic": "👋",
+          "clue": "At the end of the school day a whole Japanese class says せんせい、さようなら to the teacher."
         },
         {
           "jp": "はじめまして",
           "en": "How do you do? (first meeting)",
-          "note": "Said once, when you meet someone for the first time."
+          "note": "Said once, when you meet someone for the first time.",
+          "pic": "🤝",
+          "ex": {
+            "jp": "はじめまして。ケンです。どうぞよろしく。",
+            "en": "How do you do? I am Ken. Pleased to meet you."
+          },
+          "clue": "The pattern to remember: はじめまして + your name + どうぞよろしく."
         },
         {
           "jp": "どうぞよろしく",
           "en": "Pleased to meet you",
-          "note": "The longer, more polite form is どうぞよろしくおねがいします."
+          "note": "The longer, more polite form is どうぞよろしくおねがいします.",
+          "pic": "🙏",
+          "ex": {
+            "jp": "メイです。どうぞよろしく。― こちらこそ。",
+            "en": "I am Mei. Pleased to meet you. — Likewise."
+          },
+          "clue": "Word by word: どうぞ is “please” and よろしく is “kindly (be good to me)”."
         },
         {
           "jp": "こちらこそ",
-          "en": "Likewise, the pleasure is mine"
+          "en": "Likewise, the pleasure is mine",
+          "pic": "🔁",
+          "ex": {
+            "jp": "ありがとうございます。― こちらこそ。",
+            "en": "Thank you. — No, thank *you*."
+          },
+          "clue": "こちら is “this side” (me) and こそ adds stress: “it is *I* who should say that”."
         },
         {
           "jp": "ありがとうございます",
-          "en": "Thank you"
+          "en": "Thank you",
+          "pic": "🎁",
+          "ex": {
+            "jp": "ケンさん、ありがとうございます。",
+            "en": "Thank you, Ken."
+          },
+          "clue": "With friends, just say ありがとう."
         },
         {
           "jp": "どういたしまして",
-          "en": "You’re welcome"
+          "en": "You’re welcome",
+          "pic": "😊",
+          "ex": {
+            "jp": "ありがとうございます。― どういたしまして。",
+            "en": "Thank you. — You’re welcome."
+          },
+          "clue": "Think “how could I have done anything?”: the modest way to say you are welcome."
         },
         {
           "jp": "すみません",
           "en": "Excuse me, I’m sorry",
-          "note": "Also used to say “thank you for the trouble”."
+          "note": "Also used to say “thank you for the trouble”.",
+          "pic": "🙇",
+          "ex": {
+            "jp": "すみません、ケンさんですか。",
+            "en": "Excuse me, are you Ken?"
+          }
         },
         {
           "g": "Yes, no and “I see”",
           "jp": "はい",
-          "en": "Yes"
+          "en": "Yes",
+          "pic": "👍",
+          "ex": {
+            "jp": "ケンさんですか。― はい、ケンです。",
+            "en": "Are you Ken? — Yes, I am Ken."
+          },
+          "clue": "It can also mean “I am listening”, like “uh-huh”: not always a yes."
         },
         {
           "jp": "いいえ",
-          "en": "No"
+          "en": "No",
+          "pic": "🙅",
+          "ex": {
+            "jp": "ジョンさんですか。― いいえ、ちがいます。",
+            "en": "Are you John? — No, I am not."
+          },
+          "clue": "After a thank-you or a sorry, いいえ means “not at all”."
         },
         {
           "jp": "そうです",
-          "en": "That’s right"
+          "en": "That’s right",
+          "pic": "✅",
+          "ex": {
+            "jp": "ケンさんですか。― はい、そうです。",
+            "en": "Are you Ken? — Yes, that’s right."
+          },
+          "clue": "そう is “so” and です is “is”: “it is so”."
         },
         {
           "jp": "ちがいます",
           "en": "That’s wrong, no it isn’t",
+          "pic": "❌",
+          "ex": {
+            "jp": "メイさんですか。― いいえ、ちがいます。",
+            "en": "Are you Mei? — No, I am not."
+          },
+          "clue": "The verb ちがう means “to differ”: “it differs” means “no, that is not it”.",
           "old": "{違|ちが}います"
         },
         {
           "jp": "そうですか",
-          "en": "Is that so? I see"
+          "en": "Is that so? I see",
+          "pic": "🤔",
+          "ex": {
+            "jp": "ジョンさんですか。― いいえ、ちがいます。― そうですか。",
+            "en": "Are you John? — No, I am not. — I see."
+          },
+          "clue": "Falling voice: “Ah, I see.” Rising voice: “Oh, really?”"
         }
-      ]
+      ],
+      "tip": "Greetings follow the clock: **おはよう** in the morning, **こんにちは** in the day, **こんばんは** in the evening, and **おやすみなさい** only when somebody is off to bed. Ken says **いいえ** twice in the scene: first it means “no”, then “not at all”. You will learn **さん**, the polite “Mr/Ms” after a name, in the next step.",
+      "scene": {
+        "title": "The night before class",
+        "setting": "Ken has just arrived at his new share house. It is late in the evening. Sato-san, the landlady, opens the door and takes his heavy bag.",
+        "lines": [
+          {
+            "who": "さとう",
+            "jp": "**こんばんは**。ジョンさんですか。",
+            "en": "Good evening. Are you John?"
+          },
+          {
+            "who": "ケン",
+            "jp": "**いいえ**、**ちがいます**。",
+            "en": "No, I am not."
+          },
+          {
+            "who": "さとう",
+            "jp": "**そうですか**。ケンさんですか。",
+            "en": "I see. Are you Ken, then?"
+          },
+          {
+            "who": "ケン",
+            "jp": "**はい**、**そうです**。**はじめまして**。**どうぞよろしく**。",
+            "en": "Yes, that’s right. How do you do? Pleased to meet you."
+          },
+          {
+            "who": "さとう",
+            "jp": "**こちらこそ**。あ、**すみません**！",
+            "en": "Likewise. Oh, I am sorry!"
+          },
+          {
+            "who": "ケン",
+            "jp": "**いいえ**、いいえ。**ありがとうございます**。",
+            "en": "No, no, not at all. Thank you."
+          },
+          {
+            "who": "さとう",
+            "jp": "**どういたしまして**。**おやすみなさい**、ケンさん。",
+            "en": "You’re welcome. Good night, Ken."
+          },
+          {
+            "who": "ケン",
+            "jp": "**おやすみなさい**。",
+            "en": "Good night."
+          }
+        ]
+      }
     },
     {
       "id": "v2",
@@ -137,87 +258,233 @@
           "g": "People",
           "jp": "わたし",
           "en": "I, me",
+          "pic": "🙋",
+          "ex": {
+            "jp": "わたしは だいがくせいです。",
+            "en": "I am a university student."
+          },
+          "clue": "Japanese leaves it out when it is clear who is speaking: メイです already means “I am Mei”.",
           "old": "{私|わたし}"
         },
         {
           "jp": "ともだち",
           "en": "friend",
+          "pic": "👫",
+          "ex": {
+            "jp": "ケンさんは わたしの ともだちです。",
+            "en": "Ken is my friend."
+          },
           "old": "{友達|ともだち}"
         },
         {
           "jp": "せんせい",
           "en": "teacher",
           "note": "You also call a teacher by it: たなかせんせい. Never use it about yourself.",
+          "pic": "👩‍🏫",
+          "ex": {
+            "jp": "せんせい、おはようございます。",
+            "en": "Good morning, teacher."
+          },
+          "clue": "It means “born before”: somebody who is further down the road than you.",
           "old": "{先生|せんせい}"
         },
         {
           "jp": "がくせい",
           "en": "student",
+          "pic": "🎒",
+          "ex": {
+            "jp": "わたしは がくせいです。",
+            "en": "I am a student."
+          },
           "old": "{学生|がくせい}"
         },
         {
           "jp": "だいがくせい",
           "en": "university student",
+          "pic": "🎓",
+          "ex": {
+            "jp": "メイさんは だいがくせいです。",
+            "en": "Mei is a university student."
+          },
           "old": "{大学生|だいがくせい}"
         },
         {
           "jp": "こうこうせい",
           "en": "high-school student",
+          "pic": "🏫",
+          "ex": {
+            "jp": "ミンさんは こうこうせいです。",
+            "en": "Min is a high-school student."
+          },
           "old": "{高校生|こうこうせい}"
         },
         {
           "jp": "りゅうがくせい",
           "en": "international student",
+          "pic": "🌏",
+          "ex": {
+            "jp": "ケンさんは りゅうがくせいです。",
+            "en": "Ken is an international student."
+          },
+          "clue": "A りゅうがくせい studies abroad: a Japanese student in Berlin is one too.",
           "old": "{留学生|りゅうがくせい}"
         },
         {
           "jp": "かいしゃいん",
           "en": "office worker",
+          "pic": "💼",
+          "ex": {
+            "jp": "アンナさんは かいしゃいんです。",
+            "en": "Anna is an office worker."
+          },
           "old": "{会社員|かいしゃいん}"
         },
         {
           "jp": "いしゃ",
           "en": "doctor",
+          "pic": "🩺",
+          "ex": {
+            "jp": "メイさんの ともだちは いしゃです。",
+            "en": "Mei’s friend is a doctor."
+          },
           "old": "{医者|いしゃ}"
         },
         {
           "jp": "さん",
           "en": "Mr, Ms (after a name)",
-          "note": "Add it to other people’s names, never to your own."
+          "note": "Add it to other people’s names, never to your own.",
+          "pic": "🙂",
+          "ex": {
+            "jp": "ケンさん、おはようございます。",
+            "en": "Good morning, Ken."
+          }
         },
         {
           "g": "School",
           "jp": "だいがく",
           "en": "university",
+          "pic": "🏛️",
+          "ex": {
+            "jp": "わたしは だいがくの がくせいです。",
+            "en": "I am a student at the university."
+          },
           "old": "{大学|だいがく}"
         },
         {
           "jp": "せんこう",
           "en": "major, field of study",
+          "pic": "📚",
+          "ex": {
+            "jp": "ケンさんの せんこうは {何|なん}ですか。",
+            "en": "What is Ken’s major?"
+          },
           "old": "{専攻|せんこう}"
         },
         {
           "jp": "おんがく",
           "en": "music",
+          "pic": "🎵",
+          "ex": {
+            "jp": "ケンさんは おんがくの がくせいです。",
+            "en": "Ken is a music student."
+          },
+          "clue": "It is built from “sound” and “enjoyment”: enjoyable sounds.",
           "old": "{音楽|おんがく}"
         },
         {
           "jp": "れきし",
           "en": "history",
+          "pic": "🏺",
+          "ex": {
+            "jp": "リサさんの せんこうは れきしです。",
+            "en": "Lisa’s major is history."
+          },
           "old": "{歴史|れきし}"
         },
         {
           "jp": "けいざい",
           "en": "economics",
+          "pic": "💹",
+          "ex": {
+            "jp": "ジョンさんの せんこうは けいざいです。",
+            "en": "John’s major is economics."
+          },
           "old": "{経済|けいざい}"
         },
         {
           "jp": "なまえ",
           "en": "name",
           "note": "Said politely about someone else’s name: おなまえ.",
+          "pic": "📛",
+          "ex": {
+            "jp": "おなまえは？― ケンです。",
+            "en": "What is your name? — I am Ken."
+          },
           "old": "{名前|なまえ}"
         }
-      ]
+      ],
+      "tip": "Spot the pattern: がくせい, だいがくせい, こうこうせい and りゅうがくせい all end in **せい**, “student”. Put the kind of school in front and you have a new word. And remember: **さん** goes on other people’s names, never on your own (ケンです, not ケンさんです), and teachers are called **せんせい**, not さん.",
+      "scene": {
+        "title": "Breakfast at the share house",
+        "setting": "The next morning. Sato-san makes breakfast for Ken and John, and asks about her new housemates.",
+        "lines": [
+          {
+            "who": "さとう",
+            "jp": "おはようございます。ケン**さん**は **がくせい**ですか。",
+            "en": "Good morning. Are you a student, Ken?"
+          },
+          {
+            "who": "ケン",
+            "jp": "はい、**だいがくせい**です。**りゅうがくせい**です。",
+            "en": "Yes, a university student. An international student."
+          },
+          {
+            "who": "さとう",
+            "jp": "**せんこう**は？",
+            "en": "And your major?"
+          },
+          {
+            "who": "ケン",
+            "jp": "**おんがく**です。",
+            "en": "Music."
+          },
+          {
+            "who": "さとう",
+            "jp": "ジョン**さん**は？",
+            "en": "And you, John?"
+          },
+          {
+            "who": "ジョン",
+            "jp": "**せんこう**は **けいざい**です。ケンは **ともだち**です。",
+            "en": "Economics. Ken is my friend."
+          },
+          {
+            "who": "ケン",
+            "jp": "さとう**さん**は **せんせい**ですか。",
+            "en": "Are you a teacher, Sato-san?"
+          },
+          {
+            "who": "さとう",
+            "jp": "いいえ、ちがいます。",
+            "en": "No, I am not."
+          },
+          {
+            "who": "ケン",
+            "jp": "**かいしゃいん**ですか。",
+            "en": "An office worker, then?"
+          },
+          {
+            "who": "さとう",
+            "jp": "**わたし**は… ひみつです！",
+            "en": "Me? It is a secret!"
+          },
+          {
+            "who": "ジョン",
+            "jp": "そうですか。",
+            "en": "I see."
+          }
+        ]
+      }
     },
     {
       "id": "v3",
@@ -230,71 +497,185 @@
         {
           "g": "Countries",
           "jp": "{日本|にほん}",
-          "en": "Japan"
+          "en": "Japan",
+          "pic": "🗾",
+          "ex": {
+            "jp": "ここは {日本|にほん}です。",
+            "en": "This is Japan."
+          }
         },
         {
           "jp": "アメリカ",
-          "en": "the USA, America"
+          "en": "the USA, America",
+          "pic": "🗽",
+          "ex": {
+            "jp": "ケンさんは アメリカ{人|じん}です。",
+            "en": "Ken is American."
+          }
         },
         {
           "jp": "イギリス",
-          "en": "Britain, the UK"
+          "en": "Britain, the UK",
+          "pic": "💂",
+          "ex": {
+            "jp": "リサさんは イギリス{人|じん}です。",
+            "en": "Lisa is British."
+          }
         },
         {
           "jp": "カナダ",
-          "en": "Canada"
+          "en": "Canada",
+          "pic": "🍁",
+          "ex": {
+            "jp": "メイさんの ともだちは カナダ{人|じん}です。",
+            "en": "Mei’s friend is Canadian."
+          }
         },
         {
           "jp": "オーストラリア",
-          "en": "Australia"
+          "en": "Australia",
+          "pic": "🦘",
+          "ex": {
+            "jp": "ジョンさんの ともだちは オーストラリア{人|じん}です。",
+            "en": "John’s friend is Australian."
+          }
         },
         {
           "jp": "ドイツ",
-          "en": "Germany"
+          "en": "Germany",
+          "pic": "🥨",
+          "ex": {
+            "jp": "アンナさんは ドイツ{人|じん}です。",
+            "en": "Anna is German."
+          }
         },
         {
           "jp": "ちゅうごく",
           "en": "China",
+          "pic": "🐼",
+          "ex": {
+            "jp": "メイさんは ちゅうごく{人|じん}です。",
+            "en": "Mei is Chinese."
+          },
           "old": "{中国|ちゅうごく}"
         },
         {
           "jp": "かんこく",
           "en": "South Korea",
+          "pic": "🌶️",
+          "ex": {
+            "jp": "ミンさんは かんこく{人|じん}です。",
+            "en": "Min is Korean."
+          },
           "old": "{韓国|かんこく}"
         },
         {
           "g": "People and languages",
           "jp": "〜{人|じん}",
           "en": "person from …",
-          "note": "アメリカ{人|じん} is an American, {日本人|にほんじん} a Japanese person."
+          "note": "アメリカ{人|じん} is an American, {日本人|にほんじん} a Japanese person.",
+          "pic": "🧑",
+          "ex": {
+            "jp": "たなかせんせいは {日本人|にほんじん}です。",
+            "en": "Tanaka-sensei is Japanese."
+          }
         },
         {
           "jp": "〜ご",
           "en": "language",
           "note": "Add it to a country name: {日本|にほん} → にほんご.",
+          "pic": "🗣️",
+          "clue": "It never stands alone: country + ご = language. The exception is English: えいご, not イギリスご.",
           "old": "〜{語|ご}"
         },
         {
           "jp": "にほんご",
           "en": "Japanese (language)",
+          "pic": "🎌",
+          "ex": {
+            "jp": "メイさんの せんこうは にほんごです。",
+            "en": "Mei’s major is Japanese."
+          },
           "old": "{日本語|にほんご}"
         },
         {
           "jp": "えいご",
           "en": "English (language)",
+          "pic": "📖",
+          "ex": {
+            "jp": "ここは えいごの クラスです。",
+            "en": "This is the English class."
+          },
           "old": "{英語|えいご}"
         },
         {
           "jp": "ちゅうごくご",
           "en": "Chinese (language)",
+          "pic": "🀄",
+          "ex": {
+            "jp": "メイさんの ともだちは ちゅうごくごの せんせいです。",
+            "en": "Mei’s friend is a Chinese teacher."
+          },
           "old": "{中国語|ちゅうごくご}"
         },
         {
           "jp": "かんこくご",
           "en": "Korean (language)",
+          "pic": "🗣️",
+          "ex": {
+            "jp": "わたしの ともだちは かんこくごの がくせいです。",
+            "en": "My friend is a student of Korean."
+          },
           "old": "{韓国語|かんこくご}"
         }
-      ]
+      ],
+      "tip": "Two little endings do all the work. Put **〜{人|じん}** after a country for a person and **〜ご** after it for the language: アメリカ{人|じん} is an American, にほんご is Japanese. One exception to remember: English is **えいご**, not イギリスご. And **ちょっと** in the scene means “a little”; said with a trailing voice it is also a very polite “no”.",
+      "scene": {
+        "title": "The map in the hall",
+        "setting": "Before they leave for school, Sato-san shows Ken and John the world map in the hall. Every student who has lived in her house has put a pin in their country.",
+        "lines": [
+          {
+            "who": "さとう",
+            "jp": "ケンさんと ジョンさんは **アメリカ{人|じん}**ですね。",
+            "en": "Ken and John, you are Americans, right?"
+          },
+          {
+            "who": "ジョン",
+            "jp": "はい、**アメリカ{人|じん}**です。",
+            "en": "Yes, we are Americans."
+          },
+          {
+            "who": "ケン",
+            "jp": "あ、**イギリス**、**カナダ**、**オーストラリア**、**ドイツ**…",
+            "en": "Oh, Britain, Canada, Australia, Germany…"
+          },
+          {
+            "who": "さとう",
+            "jp": "**ちゅうごく**と **かんこく**も。",
+            "en": "And China and Korea too."
+          },
+          {
+            "who": "ジョン",
+            "jp": "**{日本|にほん}**は？",
+            "en": "And Japan?"
+          },
+          {
+            "who": "さとう",
+            "jp": "ここです！ここは **にほんご**です。",
+            "en": "Right here! Here we speak Japanese."
+          },
+          {
+            "who": "ケン",
+            "jp": "**えいご**は？",
+            "en": "And English?"
+          },
+          {
+            "who": "さとう",
+            "jp": "**えいご**も ちょっと。**ちゅうごくご**も **かんこくご**も ちょっと。",
+            "en": "English, a little. Chinese and Korean, a little too."
+          }
+        ]
+      }
     },
     {
       "id": "g1",
@@ -1457,19 +1838,35 @@
           "alt": [
             "れい"
           ],
-          "note": "Also れい."
+          "note": "Also れい.",
+          "ex": {
+            "jp": "{一|いち}と ゼロは {一|いち}です。",
+            "en": "1 and 0 is 1."
+          },
+          "clue": "The same sound as English “zero”, written in katakana."
         },
         {
           "jp": "{一|いち}",
-          "en": "1"
+          "en": "1",
+          "clue": "いち sounds like “itch”. The kanji is one stroke: {一|いち}."
         },
         {
           "jp": "{二|に}",
-          "en": "2"
+          "en": "2",
+          "ex": {
+            "jp": "{一|いち}と {一|いち}は {二|に}です。",
+            "en": "1 and 1 is 2."
+          },
+          "clue": "に sounds like “knee”, and you have two. The kanji has two strokes: {二|に}."
         },
         {
           "jp": "{三|さん}",
-          "en": "3"
+          "en": "3",
+          "ex": {
+            "jp": "{一|いち}と {二|に}は {三|さん}です。",
+            "en": "1 and 2 is 3."
+          },
+          "clue": "さん is close to “sun”. The kanji has three strokes: {三|さん}."
         },
         {
           "jp": "{四|よん}",
@@ -1477,15 +1874,30 @@
           "alt": [
             "し"
           ],
-          "note": "Also し. Use よん unless a word needs し."
+          "note": "Also し. Use よん unless a word needs し.",
+          "ex": {
+            "jp": "{二|に}と {二|に}は {四|よん}です。",
+            "en": "2 and 2 is 4."
+          },
+          "clue": "よん sounds like “yawn”: four yawns before bed."
         },
         {
           "jp": "{五|ご}",
-          "en": "5"
+          "en": "5",
+          "ex": {
+            "jp": "{二|に}と {三|さん}は {五|ご}です。",
+            "en": "2 and 3 is 5."
+          },
+          "clue": "ご is “go!”: five fingers, go."
         },
         {
           "jp": "{六|ろく}",
-          "en": "6"
+          "en": "6",
+          "ex": {
+            "jp": "{三|さん}と {三|さん}は {六|ろく}です。",
+            "en": "3 and 3 is 6."
+          },
+          "clue": "ろく sounds like “rock”: six rocks."
         },
         {
           "jp": "{七|なな}",
@@ -1493,11 +1905,21 @@
           "alt": [
             "しち"
           ],
-          "note": "Also しち."
+          "note": "Also しち.",
+          "ex": {
+            "jp": "{三|さん}と {四|よん}は {七|なな}です。",
+            "en": "3 and 4 is 7."
+          },
+          "clue": "なな is “nana”: seven bananas."
         },
         {
           "jp": "{八|はち}",
-          "en": "8"
+          "en": "8",
+          "ex": {
+            "jp": "{四|よん}と {四|よん}は {八|はち}です。",
+            "en": "4 and 4 is 8."
+          },
+          "clue": "はち sounds like “hatch”: eight eggs hatch."
         },
         {
           "jp": "{九|きゅう}",
@@ -1505,64 +1927,165 @@
           "alt": [
             "く"
           ],
-          "note": "Also く."
+          "note": "Also く.",
+          "ex": {
+            "jp": "{四|よん}と {五|ご}は {九|きゅう}です。",
+            "en": "4 and 5 is 9."
+          },
+          "clue": "きゅう sounds like “queue”: nine people in a queue."
         },
         {
           "jp": "{十|じゅう}",
-          "en": "10"
+          "en": "10",
+          "ex": {
+            "jp": "{五|ご}と {五|ご}は {十|じゅう}です。",
+            "en": "5 and 5 is 10."
+          },
+          "clue": "じゅう sounds like “juice”: ten glasses of juice."
         },
         {
           "g": "Tens and a hundred",
           "jp": "{二十|にじゅう}",
-          "en": "20"
+          "en": "20",
+          "ex": {
+            "jp": "{十|じゅう}と {十|じゅう}は {二十|にじゅう}です。",
+            "en": "10 and 10 is 20."
+          }
         },
         {
           "jp": "{三十|さんじゅう}",
-          "en": "30"
+          "en": "30",
+          "ex": {
+            "jp": "{二十|にじゅう}と {十|じゅう}は {三十|さんじゅう}です。",
+            "en": "20 and 10 is 30."
+          }
         },
         {
           "jp": "{四十|よんじゅう}",
-          "en": "40"
+          "en": "40",
+          "ex": {
+            "jp": "{三十|さんじゅう}と {十|じゅう}は {四十|よんじゅう}です。",
+            "en": "30 and 10 is 40."
+          }
         },
         {
           "jp": "{五十|ごじゅう}",
-          "en": "50"
+          "en": "50",
+          "ex": {
+            "jp": "{四十|よんじゅう}と {十|じゅう}は {五十|ごじゅう}です。",
+            "en": "40 and 10 is 50."
+          }
         },
         {
           "jp": "{六十|ろくじゅう}",
-          "en": "60"
+          "en": "60",
+          "ex": {
+            "jp": "{五十|ごじゅう}と {十|じゅう}は {六十|ろくじゅう}です。",
+            "en": "50 and 10 is 60."
+          }
         },
         {
           "jp": "{七十|ななじゅう}",
-          "en": "70"
+          "en": "70",
+          "ex": {
+            "jp": "{六十|ろくじゅう}と {十|じゅう}は {七十|ななじゅう}です。",
+            "en": "60 and 10 is 70."
+          }
         },
         {
           "jp": "{八十|はちじゅう}",
-          "en": "80"
+          "en": "80",
+          "ex": {
+            "jp": "{七十|ななじゅう}と {十|じゅう}は {八十|はちじゅう}です。",
+            "en": "70 and 10 is 80."
+          }
         },
         {
           "jp": "{九十|きゅうじゅう}",
-          "en": "90"
+          "en": "90",
+          "ex": {
+            "jp": "{八十|はちじゅう}と {十|じゅう}は {九十|きゅうじゅう}です。",
+            "en": "80 and 10 is 90."
+          }
         },
         {
           "jp": "ひゃく",
           "en": "100",
+          "ex": {
+            "jp": "{九十|きゅうじゅう}と {十|じゅう}は ひゃくです。",
+            "en": "90 and 10 is 100."
+          },
+          "clue": "Just ひゃく on its own for 100; you do not say “one hundred”.",
           "old": "{百|ひゃく}"
         },
         {
           "g": "Put them together",
           "jp": "{十五|じゅうご}",
-          "en": "15"
+          "en": "15",
+          "ex": {
+            "jp": "{十|じゅう}と {五|ご}は {十五|じゅうご}です。",
+            "en": "10 and 5 is 15."
+          }
         },
         {
           "jp": "{四十二|よんじゅうに}",
-          "en": "42"
+          "en": "42",
+          "ex": {
+            "jp": "{四十|よんじゅう}と {二|に}は {四十二|よんじゅうに}です。",
+            "en": "40 and 2 is 42."
+          }
         },
         {
           "jp": "{九十九|きゅうじゅうきゅう}",
-          "en": "99"
+          "en": "99",
+          "ex": {
+            "jp": "{九十|きゅうじゅう}と {九|きゅう}は {九十九|きゅうじゅうきゅう}です。",
+            "en": "90 and 9 is 99."
+          }
         }
-      ]
+      ],
+      "tip": "Numbers are Lego: ten + five is じゅうご, four tens + two is よんじゅうに. Why よん and なな instead of し and しち? し sounds like the word for “death”, so people avoid it, and many hospitals have no room 4. Count the stairs on your way up tonight: いち、に、さん…",
+      "scene": {
+        "title": "Number bingo",
+        "setting": "Tanaka-sensei likes games. Today the class plays number bingo.",
+        "lines": [
+          {
+            "who": "せんせい",
+            "jp": "みなさん、**ゼロ**から **{十|じゅう}**まで。",
+            "en": "Everyone, from zero to ten."
+          },
+          {
+            "who": "メイ",
+            "jp": "**ゼロ**、**{一|いち}**、**{二|に}**、**{三|さん}**、**{四|よん}**、**{五|ご}**…",
+            "en": "Zero, one, two, three, four, five…"
+          },
+          {
+            "who": "ケン",
+            "jp": "**{六|ろく}**、**{七|なな}**、**{八|はち}**、**{九|きゅう}**、**{十|じゅう}**！",
+            "en": "…six, seven, eight, nine, ten!"
+          },
+          {
+            "who": "せんせい",
+            "jp": "いいですね。では ビンゴです。**{四十二|よんじゅうに}**、**{十五|じゅうご}**、**{九十九|きゅうじゅうきゅう}**。",
+            "en": "Good. Now it is bingo. 42, 15, 99."
+          },
+          {
+            "who": "ケン",
+            "jp": "ビンゴ！**{九十九|きゅうじゅうきゅう}**、**{十五|じゅうご}**、**{四十二|よんじゅうに}**！",
+            "en": "Bingo! 99, 15, 42!"
+          },
+          {
+            "who": "せんせい",
+            "jp": "すごい！では **{二十|にじゅう}**、**{三十|さんじゅう}**、**{四十|よんじゅう}**、**{五十|ごじゅう}**、**{六十|ろくじゅう}**、**{七十|ななじゅう}**、**{八十|はちじゅう}**、**{九十|きゅうじゅう}**、**ひゃく**。",
+            "en": "Great! Now: 20, 30, 40, 50, 60, 70, 80, 90, 100."
+          },
+          {
+            "who": "メイ",
+            "jp": "**ひゃく**…！すごいですね。",
+            "en": "A hundred…! Amazing, isn’t it?"
+          }
+        ]
+      }
     },
     {
       "id": "g6",

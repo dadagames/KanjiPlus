@@ -1300,6 +1300,7 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljglc small{font-size:12px;color:var(--ink2)}
 /* an annotated word: its romaji in a row of its own above it (above the furigana too). Plain boxes, so every browser stacks and wraps them alike. */
 .ljrw{display:inline-block;text-align:center;white-space:nowrap;vertical-align:baseline;cursor:default}
+.ljnb{white-space:nowrap}
 .ljrb{display:block;line-height:1.3}
 .ljrb.fu{padding-top:.56em}
 .ljrr{display:block;font-family:var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);font-size:max(.5em,9.5px);line-height:1.15;letter-spacing:.02em;font-weight:500;color:var(--ink2);user-select:none;-webkit-user-select:none;margin-bottom:2px}
@@ -1582,6 +1583,35 @@ summary.ljrvh::-webkit-details-marker{display:none}
   .ljline.l .ljwho{padding-left:34px}.ljline.r .ljwho{padding-right:34px;justify-content:flex-start}
 }
 @media (max-width:520px){.ljepi{flex-direction:column;align-items:flex-start}.ljepi .ljcast{max-width:100%}.ljheroav .ljav{width:52px!important;height:52px!important}}
+/* p114: richer word steps */
+.ljscene{margin:14px 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.ljtext h4.ljsct{margin:12px 0 2px;font-size:17px;line-height:1.3;color:var(--ink);text-transform:none;letter-spacing:0}
+.ljsct::before{content:"🎬";margin-right:8px;font-size:.9em}
+.ljscene .ljtalk{margin-top:8px}
+.ljscene .ljbub{background:var(--card)}
+.ljscene .ljbub.r{background:var(--card)}
+.ljscene .ljbt{font-size:17px;line-height:1.8}
+.ljscene .ljbt .jp{font-size:18px}
+.ljv.lj-sp .ljtip p,.ljv.lj-sp .ljwcl{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:340px){.ljw .ljwj{font-size:19px}.ljw .ljwp{min-width:0;margin-right:3px;font-size:.8em}}
+.ljgap{white-space:nowrap}
+@media (max-width:340px){.ljscene{padding:10px 8px}.ljscene .ljbub{padding:8px 10px}}
+.ljtip{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--kan);border-radius:12px;background:var(--card2)}
+.ljtip>div{flex:1;min-width:0}
+.ljtiph{display:block;margin-bottom:2px}
+.ljtip p{margin:0;line-height:1.55}
+.ljtipav{flex:none}
+.ljwp{display:inline-block;min-width:1.7em;margin-right:4px;text-align:center;font-size:.85em}
+.ljwe{cursor:pointer}
+.ljwe:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.ljwc{grid-column:-2/-1;grid-row:1;justify-self:end;color:var(--ink3);transition:transform .15s}
+.ljw.open .ljwc{transform:rotate(180deg)}
+.ljwx{display:none;grid-column:1/-1;gap:6px;margin-top:4px;padding-top:6px;border-top:1px dashed var(--line)}
+.ljw.open .ljwx{display:grid}
+.ljwex .jp{display:block;font-size:18px;line-height:1.9}
+.ljwex small{display:block;color:var(--ink2);font-size:13.5px}
+.ljwcl{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.ljcover .ljw:not(.ljrev) .ljwex small{visibility:hidden}
 /* ==/FEAT:learn== */
 </style>
 </head>
@@ -10035,7 +10065,8 @@ const ljNoSp=s=>s.split(/(\{[^{}]*\})/).map((x,i)=>i%2?x:x.replace(/ /g,'')).joi
 function ljJp(s,furi,pk){
   s=String(s==null?'':s);
   if(pk===undefined)pk=/[ \u3000。！？!?]/.test(s);/* a text with spaces or sentence marks is a sentence: its particles get romaji of their own */
-  return ljRuby(ljCfg().sp?s:ljNoSp(s),furi,pk);
+  const h=ljRuby(ljCfg().sp?s:ljNoSp(s),furi,pk);
+  return h.indexOf('＿＿')<0?h:h.replace(/＿{2,}/g,m=>'<span class="ljgap">'+m+'</span>');/* a blank is kept in one piece: a line break must not cut it in two */
 }
 /* **bold** becomes <b>…</b>. A bold run is closed before a word box starts or ends and opened again after it, so that the tags always nest properly (a browser would otherwise put them in another order and split the line); a lone ** stays as it is */
 function ljBold(h){
@@ -10146,14 +10177,23 @@ function ljRomHtml(t,mode,peel,sp){
   while((m=re.exec(t))){
     out+=esc(t.slice(last,m.index));
     const toks=ljRomTokens(m[0],peel&&mode!=='kata'),tail=t[m.index+m[0].length];
+    /* a closing mark right after a short word stays with it: a browser may otherwise drop the mark alone onto the next line */
+    let end=m.index+m[0].length,pun='';
+    if(toks.length&&[...toks[toks.length-1]].length<=6){
+      let e2=end,n=0;
+      if(t.slice(e2,e2+2)==='**')e2+=2;/* the word may end a bold run: the marks of the run stay inside the piece, where the bold code finds them */
+      while(n<2&&/[。、，．！？!?）」』】〕…‥]/.test(t[e2]||'')){e2++;n++}
+      if(n){pun=t.slice(end,e2);end=e2}
+    }
     toks.forEach((k,i)=>{
       const r=/^[ぁぃぅぇぉゃゅょゎっァィゥェォャュョヮッー]+$/.test(k)?'':ljRomaji(k);/* a small kana on its own has no sound to show */
       const nc=i<toks.length-1?'あ':tail,nx=toks[i+1];
       /* spaces off: a break after every word; spaces on: only between a word and the next word, never between a word and its particle */
       const brk=!nc||/[\s。、，．！？!?）」』】〕…‥\u3000\uE000]/.test(nc)?false:sp?(i<toks.length-1&&!LJ_RO_PART.has(nx)):true;
-      out+=(r?ljRw(esc(k),r):esc(k))+(brk?'\uE001':'');
+      const piece=r?ljRw(esc(k),r):esc(k);
+      out+=(pun&&i===toks.length-1?'<span class="ljbx ljnb">'+piece+esc(pun)+'</span>':piece)+(brk?'\uE001':'');
     });
-    last=m.index+m[0].length;
+    last=end;
   }
   return out+esc(t.slice(last));
 }
@@ -10178,7 +10218,7 @@ function ljRomMode(){
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
 /* the parts of a test, for the score by part at the end */
-const LJ_V='6';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_V='7';/* raise it when the lesson files change in a way an older page cannot read */
 const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
   ljKjSeal();
@@ -10488,13 +10528,15 @@ function ljPartPage(ch,part){
 }
 function ljVocab(part){
   let h=part.intro?`<p class="ljp">${ljInline(part.intro)}</p>`:'';
+  h+=ljTipBox(part.tip)+ljScene(part);
   h+=`<div class="tools"><button type="button" class="btn sm" data-lj="cover" aria-pressed="${LJ.cover}">${LJ.cover?'Show the English':'Cover the English'}</button><span class="hint">${LJ.cover?'Tap a word to peek at its meaning.':'Cover the meanings to test yourself.'}</span></div>`;
   let open=false;
   h+=`<div class="${LJ.cover?'ljcover':''}">`;
   for(const w of part.items||[]){
     if(w.g){if(open)h+='</ul>';h+=`<h4 class="ljgh" style="margin:10px 0 6px">${ljInline(w.g)}</h4><ul class="ljvoc">`;open=true}
     else if(!open){h+='<ul class="ljvoc">';open=true}
-    h+=`<li class="ljw" data-lj="wrd"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span>${w.note?`<span class="ljwn">${ljInline(w.note)}</span>`:''}</li>`;
+    const more=!!((w.ex&&w.ex.jp)||w.clue);
+    h+=`<li class="ljw${more?' ljwe':''}" data-lj="wrd"${more||LJ.cover?' tabindex="0" role="button"':''}${more?' aria-expanded="false"':''}><span class="jp ljwj">${w.pic?`<span class="ljwp" aria-hidden="true">${esc(w.pic)}</span>`:''}${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span>${more?'<span class="ljwc" aria-hidden="true">▾</span>':''}${w.note?`<span class="ljwn">${ljInline(w.note)}</span>`:''}${more?ljWordMore(w):''}</li>`;
   }
   return h+(open?'</ul>':'')+'</div>';
 }
@@ -10571,7 +10613,7 @@ function ljMochi(size,mood){
   return`<span class="ljav ljmochi" style="width:${s}px;height:${s}px"><svg viewBox="0 0 64 64" width="${s}" height="${s}" role="img" aria-label="Mochi the cat" focusable="false"><title>Mochi</title><rect width="64" height="64" fill="#dff0ff"/><g><path d="M12.5 28.5l-1.4-15.8 12.4 7.6z" fill="#fdfcfa" stroke="#d9d4cc" stroke-width="1.3" stroke-linejoin="round"/><path d="M51.5 28.5l1.4-15.8-12.4 7.6z" fill="#fdfcfa" stroke="#d9d4cc" stroke-width="1.3" stroke-linejoin="round"/><path d="M15.4 24.4l-.6-8 6.2 3.8z" fill="#f6b3bf"/><path d="M48.6 24.4l.6-8-6.2 3.8z" fill="#f6b3bf"/><ellipse cx="32" cy="35" rx="21.5" ry="18.5" fill="#fdfcfa" stroke="#d9d4cc" stroke-width="1.3"/><path d="M40.5 17.6c4.4 1 7.6 4 8.6 8.2-3-.5-6-2.4-8.6-8.2z" fill="#f0b676"/>${eyes}<path d="M30.2 36.4h3.6l-1.8 2.2z" fill="#f08aa0"/>${mouth}<g stroke="#bdb6ac" stroke-width="1.1" stroke-linecap="round"><path d="M17.4 37.2l-8 -1.6M17.6 40.2l-7.6 2.4M46.6 37.2l8-1.6M46.4 40.2l7.6 2.4"/></g><ellipse cx="21.5" cy="38" rx="2.8" ry="1.8" fill="#f6b3bf" opacity=".5"/><ellipse cx="42.5" cy="38" rx="2.8" ry="1.8" fill="#f6b3bf" opacity=".5"/><path d="M24 52.4q8 4.2 16 0" fill="none" stroke="#e24b4b" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="55.2" r="2.7" fill="#f2c94c" stroke="#cf9f1c" stroke-width=".9"/></g></svg></span>`;
 }
 /* who says it: the speaker's name in a dialogue -> a character of the cast */
-const LJ_WHO={'メイ':'mei','ケン':'ken','ジョン':'john','リサ':'lisa','ミン':'min','アンナ':'anna','せんせい':'tanaka','先生':'tanaka','さとう':'sato','男の人':'man','おとこのひと':'man','女の人':'woman','おんなのひと':'woman','みせの人':'shop','店の人':'shop','いしゃ':'doctor','医者':'doctor'};
+const LJ_WHO={'メイ':'mei','ケン':'ken','ジョン':'john','リサ':'lisa','ミン':'min','アンナ':'anna','せんせい':'tanaka','先生':'tanaka','さとう':'sato','男の人':'man','おとこのひと':'man','女の人':'woman','おんなのひと':'woman','みせの人':'shop','店の人':'shop','いしゃ':'doctor','医者':'doctor','やまだせんせい':'yamada','山田先生':'yamada'};
 const ljCastId=w=>{const s=String(w==null?'':w).replace(/\s+/g,'');return LJ_WHO[s]||null};
 const ljMood=l=>/[！!]/.test(l&&l.jp||'')?'happy':'smile';
 function ljFace(l,size){
@@ -10601,13 +10643,26 @@ function ljEpisodeBox(ch){
 }
 function ljMochiLine(pct){return pct>=90?'Mochi approves.':pct>=70?'Mochi is pleased.':''}
 
+/* p114 */
+/* ---- richer word steps: a scene with the characters, a tip from Mochi, pictures, examples and clues ---- */
+function ljTalk(lines,size){
+  const who=[],c=ljCfg();for(const l of lines||[])if(!who.includes(l.who))who.push(l.who);
+  return'<div class="ljtalk">'+(lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljline ${k%2?'r':'l'}"><span class="ljfc" aria-hidden="true">${ljFace(l,size)}</span><div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp">${ljBold(ljJp(l.jp))}</span></div><div class="ljben">${ljInline(l.en)}</div></div></div>`}).join('')+'</div>';
+}
+function ljScene(part){
+  const sc=part.scene;if(!sc||!(sc.lines||[]).length)return'';
+  const c=ljCfg();
+  return`<section class="ljscene"><h4 class="ljsct">${esc(sc.title||'The words in a scene')}</h4>${sc.setting?`<p class="ljset">${ljInline(sc.setting)}</p>`:''}${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}${ljTalk(sc.lines,36)}</section>`;
+}
+const ljTipBox=t=>t?`<aside class="ljtip"><span class="ljtipav" aria-hidden="true">${ljMochi(44,'smile')}</span><div><b class="ljtiph">Mochi’s tip</b><p>${ljInline(t)}</p></div></aside>`:'';
+const ljWordMore=w=>`<div class="ljwx">${w.ex&&w.ex.jp?`<div class="ljwex"><span class="jp">${ljJp(w.ex.jp)}</span><small>${ljInline(w.ex.en||'')}</small></div>`:''}${w.clue?`<p class="ljwcl"><b>Clue</b> ${ljInline(w.clue)}</p>`:''}</div>`;
+
 function ljDialogue(part){
-  const who=[],c=ljCfg();for(const l of part.lines||[])if(!who.includes(l.who))who.push(l.who);
+  const c=ljCfg();
   let h=part.setting?`<p class="ljset">${ljInline(part.setting)}</p>`:'';
   h+=ljLegend(part.lines||[]);
-  h+=`${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}<div class="ljtalk">`;
-  h+=(part.lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljline ${k%2?'r':'l'}"><span class="ljfc" aria-hidden="true">${ljFace(l,42)}</span><div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp">${ljJp(l.jp)}</span></div><div class="ljben">${ljInline(l.en)}</div></div></div>`}).join('');
-  h+='</div>';
+  h+=`${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}`;
+  h+=ljTalk(part.lines,42);
   if((part.notes||[]).length)h+=`<h4 class="ljgh" style="margin-top:12px">Useful to know</h4><ul class="ljvoc">${part.notes.map(n=>`<li class="ljw"><span class="jp ljwj">${ljJp(n.jp)}</span><span class="ljwm">${ljInline(n.en)}</span></li>`).join('')}</ul>`;
   return h;
 }
@@ -10634,6 +10689,12 @@ function ljSentTap(el){
 
 /* ---- exercises: made from the step's own questions, and for words, from the word list ---- */
 const ljClone=x=>JSON.parse(JSON.stringify(x));
+/* a sentence with the word left out: its English is shown, the learner types the missing word */
+function ljClozeQ(w,acc){
+  const e=w.ex;if(!e||!e.jp||!e.en||/^〜/.test(w.jp))return null;
+  const i=e.jp.indexOf(w.jp);if(i<0)return null;
+  return{t:'fill',k:'w',wid:ljHash(w.jp),q:'Fill the gap: type the missing word.',jp:e.jp.slice(0,i)+'＿＿＿'+e.jp.slice(i+w.jp.length),en:e.en,a:acc,why:'In full: '+e.jp};
+}
 function ljVocabEx(items,n,withMatch,typed,rank){
   const L=(items||[]).filter(w=>w&&w.jp&&w.en);
   if(!L.length)return[];
@@ -10646,13 +10707,16 @@ function ljVocabEx(items,n,withMatch,typed,rank){
   // a word with 〜 cannot be typed and a word without kanji has no reading to type: those go to the multiple-choice slots first
   kd.forEach((x,i)=>{if(x==='read')got[i]=grab(w=>kj(w)&&!tl(w))});
   kd.forEach((x,i)=>{if(x==='jp2en'&&!got[i])got[i]=grab(tl)});
+  if(!typed)kd.forEach((x,i)=>{if(x==='fill'&&!got[i])got[i]=grab(w=>!tl(w)&&w.ex&&w.ex.jp&&w.ex.jp.includes(w.jp))});/* words with an example sentence take the typed-gap slots first */
   kd.forEach((x,i)=>{if(!got[i])got[i]=grab(w=>x==='fill'?!tl(w):true)||left.shift()});
+  const usedEx=new Set();/* a sentence is used once: its other words must not give the answer away */
   for(const w of got){
     const tilde=/^〜/.test(w.jp),kanji=/\{/.test(w.jp);
     let kind=kinds[k++%kinds.length];
     if(kind==='read'&&(!kanji||tilde))kind=typed?'fill':'jp2en';
     if(kind==='fill'&&tilde)kind='jp2en';
     const kana=ljKana(w.jp).replace(/〜/g,''),acc=[kana,ljPlain(w.jp).replace(/〜/g,'')].concat(w.alt||[],w.old?[ljPlain(w.old).replace(/〜/g,'')]:[]);
+    if(kind==='fill'&&!typed&&w.ex&&!usedEx.has(w.ex.jp)&&Math.random()<.75){const cz=ljClozeQ(w,acc);if(cz){usedEx.add(w.ex.jp);out.push(cz);continue}}
     if(kind==='jp2en')out.push({t:'mc',k:'w',wid:ljHash(w.jp),q:'What does this mean?',jp:w.jp,opts:[w.en].concat(others(w,x=>x.en)),a:0});
     else if(kind==='fill')out.push({t:'fill',k:'w',wid:ljHash(w.jp),q:'Type “'+w.en+'” in Japanese.',a:acc});
     else out.push({t:'fill',k:'w',wid:ljHash(w.jp),q:'Type the reading in kana.',jp:w.jp,plain:1,a:acc});
@@ -10926,7 +10990,7 @@ document.addEventListener('click',e=>{
     case'bar':LJ.bar=!LJ.bar;ljKeep();render();break;
     case'sent':ljSentTap(el);break;
     case'bub':el.classList.toggle('on');break;
-    case'wrd':if(LJ.cover)el.classList.toggle('ljrev');break;
+    case'wrd':{if(LJ.cover)el.classList.toggle('ljrev');if(el.classList.contains('ljwe')){el.classList.toggle('open');el.setAttribute('aria-expanded',el.classList.contains('open')?'true':'false')}break}
     case'cover':LJ.cover=!LJ.cover;render();break;
     case'kcover':LJ.kcover=!LJ.kcover;render();break;
     case'kt':if(LJ.kcover)el.classList.toggle('on');break;

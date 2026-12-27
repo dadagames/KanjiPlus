@@ -56,50 +56,101 @@
         {
           "jp": "{本|ほん}",
           "en": "book",
-          "note": "The same kanji as in {日本|にほん} (Japan)."
+          "note": "The same kanji as in {日本|にほん} (Japan).",
+          "pic": "📖",
+          "ex": {
+            "jp": "これは {日本語|にほんご}の {本|ほん}です。",
+            "en": "This is a Japanese book."
+          }
         },
         {
           "jp": "じしょ",
           "en": "dictionary",
+          "pic": "📕",
+          "ex": {
+            "jp": "メイさんの じしょは ちゅうごくごと {日本語|にほんご}です。",
+            "en": "Mei’s dictionary is Chinese and Japanese."
+          },
           "old": "{辞書|じしょ}"
         },
         {
           "jp": "ノート",
-          "en": "notebook"
+          "en": "notebook",
+          "pic": "📓",
+          "ex": {
+            "jp": "これは わたしの ノートです。",
+            "en": "This is my notebook."
+          },
+          "clue": "It comes from English “note”, but it means a notebook, not a short message."
         },
         {
           "jp": "ペン",
-          "en": "pen"
+          "en": "pen",
+          "pic": "🖊️",
+          "ex": {
+            "jp": "それは ケンさんの ペンです。",
+            "en": "That is Ken’s pen."
+          }
         },
         {
           "jp": "えんぴつ",
           "en": "pencil",
+          "pic": "✏️",
+          "ex": {
+            "jp": "これは えんぴつです。ペンじゃありません。",
+            "en": "This is a pencil. It is not a pen."
+          },
           "old": "{鉛筆|えんぴつ}"
         },
         {
           "jp": "かみ",
           "en": "paper",
+          "pic": "📄",
+          "ex": {
+            "jp": "これは かみです。ノートじゃありません。",
+            "en": "This is paper. It is not a notebook."
+          },
           "old": "{紙|かみ}"
         },
         {
           "jp": "かばん",
           "en": "bag",
-          "note": "Usually written in hiragana. A school bag, a briefcase or a shoulder bag."
+          "note": "Usually written in hiragana. A school bag, a briefcase or a shoulder bag.",
+          "pic": "👜",
+          "ex": {
+            "jp": "それは だれの かばんですか。",
+            "en": "Whose bag is that?"
+          }
         },
         {
           "jp": "ざっし",
           "en": "magazine",
+          "pic": "📔",
+          "ex": {
+            "jp": "これは おんがくの ざっしです。",
+            "en": "This is a music magazine."
+          },
           "old": "{雑誌|ざっし}"
         },
         {
           "jp": "しんぶん",
           "en": "newspaper",
+          "pic": "📰",
+          "ex": {
+            "jp": "しんぶんは {日本語|にほんご}です。",
+            "en": "The newspaper is in Japanese."
+          },
           "old": "{新聞|しんぶん}"
         },
         {
           "jp": "てがみ",
           "en": "letter",
           "note": "A letter you send to someone.",
+          "pic": "✉️",
+          "ex": {
+            "jp": "これは メイさんの てがみです。",
+            "en": "This is Mei’s letter."
+          },
           "old": "{手紙|てがみ}"
         },
         {
@@ -108,49 +159,151 @@
         {
           "jp": "かさ",
           "en": "umbrella",
+          "pic": "☂️",
+          "ex": {
+            "jp": "それは ケンさんの かさですか。",
+            "en": "Is that Ken’s umbrella?"
+          },
           "old": "{傘|かさ}"
         },
         {
           "jp": "とけい",
           "en": "clock, watch",
           "note": "Both a wall clock and a wristwatch.",
+          "pic": "⏰",
+          "ex": {
+            "jp": "あれは とけいです。",
+            "en": "That over there is a clock."
+          },
           "old": "{時計|とけい}"
         },
         {
           "jp": "{電話|でんわ}",
-          "en": "telephone, phone call"
+          "en": "telephone, phone call",
+          "pic": "📞",
+          "ex": {
+            "jp": "これは わたしの {電話|でんわ}です。",
+            "en": "This is my phone."
+          }
         },
         {
           "jp": "しゃしん",
           "en": "photograph",
+          "pic": "📷",
+          "ex": {
+            "jp": "ともだちの しゃしんです。",
+            "en": "It is my friend’s photo."
+          },
           "old": "{写真|しゃしん}"
         },
         {
           "jp": "くつ",
           "en": "shoes",
           "note": "There is no plural: くつ can be one pair or many.",
+          "pic": "👟",
+          "ex": {
+            "jp": "あれは わたしの くつです。",
+            "en": "Those over there are my shoes."
+          },
           "old": "{靴|くつ}"
         },
         {
           "jp": "ぼうし",
           "en": "hat, cap",
+          "pic": "🧢",
+          "ex": {
+            "jp": "その ぼうしは ケンさんのです。",
+            "en": "That hat is Ken’s."
+          },
           "old": "{帽子|ぼうし}"
         },
         {
           "jp": "つくえ",
           "en": "desk",
+          "ex": {
+            "jp": "これは わたしの つくえです。",
+            "en": "This is my desk."
+          },
           "old": "{机|つくえ}"
         },
         {
           "jp": "いす",
           "en": "chair",
+          "pic": "🪑",
+          "ex": {
+            "jp": "あの いすは {先生|せんせい}のです。",
+            "en": "That chair over there is the teacher’s."
+          },
           "old": "{椅子|いす}"
         },
         {
           "jp": "テレビ",
-          "en": "television"
+          "en": "television",
+          "pic": "📺",
+          "ex": {
+            "jp": "これは {日本|にほん}の テレビです。",
+            "en": "This is a Japanese TV."
+          },
+          "clue": "Short for “television”: te-re-bi."
         }
-      ]
+      ],
+      "tip": "Say each word and point at the thing: it sticks far better than reading the list. In the scene **これ** is “this” (near me), **それ** is “that” (near you) and **あれ** is “that over there”; the next two lessons explain them. Three words here are borrowed from English: ノート, ペン and テレビ.",
+      "scene": {
+        "title": "The mystery box",
+        "setting": "Tanaka-sensei brings a box to class and takes things out of it. Lisa has only just joined the class, so she goes first.",
+        "lines": [
+          {
+            "who": "せんせい",
+            "jp": "リサさん、これは {何|なん}ですか。",
+            "en": "Lisa, what is this?"
+          },
+          {
+            "who": "リサ",
+            "jp": "それは **{本|ほん}**です。",
+            "en": "That is a book."
+          },
+          {
+            "who": "せんせい",
+            "jp": "そうです。ケンさん、これは？",
+            "en": "Right. Ken, what is this?"
+          },
+          {
+            "who": "ケン",
+            "jp": "それは **じしょ**ですか。",
+            "en": "Is that a dictionary?"
+          },
+          {
+            "who": "せんせい",
+            "jp": "いいえ、ちがいます。**ざっし**です。",
+            "en": "No. It is a magazine."
+          },
+          {
+            "who": "メイ",
+            "jp": "せんせい、あれも **ざっし**ですか。",
+            "en": "Teacher, is that one over there a magazine too?"
+          },
+          {
+            "who": "せんせい",
+            "jp": "いいえ、あれは **しんぶん**です。",
+            "en": "No, that one is a newspaper."
+          },
+          {
+            "who": "ケン",
+            "jp": "じゃあ、その **かばん**の なかは？",
+            "en": "Then what is in that bag?"
+          },
+          {
+            "who": "せんせい",
+            "jp": "**かさ**と **ぼうし**と **くつ**です。ケンさんのですね。",
+            "en": "An umbrella, a hat and shoes. They are yours, Ken, aren’t they?"
+          },
+          {
+            "who": "ケン",
+            "jp": "あ、はい！すみません。",
+            "en": "Oh, yes! Sorry."
+          }
+        ]
+      }
     },
     {
       "id": "g1",
@@ -660,36 +813,71 @@
         },
         {
           "jp": "{学校|がっこう}",
-          "en": "school"
+          "en": "school",
+          "pic": "🏫",
+          "ex": {
+            "jp": "わたしの {学校|がっこう}は あそこです。",
+            "en": "My school is over there."
+          }
         },
         {
           "jp": "きょうしつ",
           "en": "classroom",
+          "pic": "🚪",
+          "ex": {
+            "jp": "ここは {日本語|にほんご}の きょうしつです。",
+            "en": "This is the Japanese classroom."
+          },
           "old": "{教室|きょうしつ}"
         },
         {
           "jp": "としょかん",
           "en": "library",
+          "pic": "📚",
+          "ex": {
+            "jp": "としょかんは あちらです。",
+            "en": "The library is that way."
+          },
           "old": "{図書館|としょかん}"
         },
         {
           "jp": "しょくどう",
           "en": "canteen, dining hall",
+          "pic": "🍱",
+          "ex": {
+            "jp": "しょくどうは ここですか。",
+            "en": "Is the canteen here?"
+          },
           "old": "{食堂|しょくどう}"
         },
         {
           "jp": "へや",
           "en": "room",
+          "pic": "🛏️",
+          "ex": {
+            "jp": "これは ケンさんの へやです。",
+            "en": "This is Ken’s room."
+          },
           "old": "{部屋|へや}"
         },
         {
           "jp": "トイレ",
-          "en": "toilet"
+          "en": "toilet",
+          "pic": "🚻",
+          "ex": {
+            "jp": "トイレは どこですか。",
+            "en": "Where is the toilet?"
+          }
         },
         {
           "jp": "おてあらい",
           "en": "toilet (polite)",
           "note": "The polite word. Use it with people you do not know well. トイレ is fine with friends.",
+          "pic": "🚻",
+          "ex": {
+            "jp": "すみません、おてあらいは どこですか。",
+            "en": "Excuse me, where is the toilet?"
+          },
           "old": "お{手洗|てあら}い"
         },
         {
@@ -699,38 +887,74 @@
           "jp": "えき",
           "en": "station",
           "note": "The train station.",
+          "pic": "🚉",
+          "ex": {
+            "jp": "えきは あそこです。",
+            "en": "The station is over there."
+          },
           "old": "{駅|えき}"
         },
         {
           "jp": "ぎんこう",
           "en": "bank",
+          "pic": "🏦",
+          "ex": {
+            "jp": "ぎんこうは あちらです。",
+            "en": "The bank is that way."
+          },
           "old": "{銀行|ぎんこう}"
         },
         {
           "jp": "ゆうびんきょく",
           "en": "post office",
+          "pic": "📮",
+          "ex": {
+            "jp": "ゆうびんきょくも あそこです。",
+            "en": "The post office is over there too."
+          },
           "old": "{郵便局|ゆうびんきょく}"
         },
         {
           "jp": "びょういん",
           "en": "hospital",
+          "pic": "🏥",
+          "ex": {
+            "jp": "びょういんは こちらです。",
+            "en": "The hospital is this way."
+          },
           "old": "{病院|びょういん}"
         },
         {
           "jp": "こうえん",
           "en": "park",
+          "pic": "🌳",
+          "ex": {
+            "jp": "あれは こうえんですか。",
+            "en": "Is that over there a park?"
+          },
           "old": "{公園|こうえん}"
         },
         {
           "jp": "かいしゃ",
           "en": "company, office",
           "note": "The same かいしゃ as in かいしゃいん (office worker).",
+          "pic": "🏢",
+          "ex": {
+            "jp": "ここは アンナさんの かいしゃです。",
+            "en": "This is Anna’s office."
+          },
           "old": "{会社|かいしゃ}"
         },
         {
           "jp": "{国|くに}",
           "en": "country",
-          "note": "Politely, お{国|くに}. You will use it to ask where someone is from."
+          "note": "Politely, お{国|くに}. You will use it to ask where someone is from.",
+          "pic": "🌍",
+          "ex": {
+            "jp": "メイさんの {国|くに}は ちゅうごくです。",
+            "en": "Mei’s country is China."
+          },
+          "clue": "Say お{国|くに} to ask politely about somebody’s country."
         },
         {
           "g": "Shops"
@@ -738,33 +962,122 @@
         {
           "jp": "みせ",
           "en": "shop",
+          "pic": "🏪",
+          "ex": {
+            "jp": "あの みせは きっさてんです。",
+            "en": "That shop over there is a café."
+          },
           "old": "{店|みせ}"
         },
         {
           "jp": "きっさてん",
           "en": "café, coffee shop",
           "note": "A quiet place for coffee and tea. It is not a bar.",
+          "pic": "☕",
+          "ex": {
+            "jp": "きっさてんは えきの まえです。",
+            "en": "The café is in front of the station."
+          },
           "old": "{喫茶店|きっさてん}"
         },
         {
           "jp": "レストラン",
-          "en": "restaurant"
+          "en": "restaurant",
+          "pic": "🍽️",
+          "ex": {
+            "jp": "あれは {日本|にほん}の レストランです。",
+            "en": "That is a Japanese restaurant."
+          }
         },
         {
           "jp": "デパート",
-          "en": "department store"
+          "en": "department store",
+          "pic": "🛍️",
+          "ex": {
+            "jp": "デパートは こちらです。",
+            "en": "The department store is this way."
+          },
+          "clue": "Short for “department store”."
         },
         {
           "jp": "スーパー",
-          "en": "supermarket"
+          "en": "supermarket",
+          "pic": "🛒",
+          "ex": {
+            "jp": "スーパーは あそこです。",
+            "en": "The supermarket is over there."
+          },
+          "clue": "Short for “supermarket”."
         },
         {
           "jp": "かいもの",
           "en": "shopping",
           "note": "A thing you do: going out to buy things.",
+          "pic": "🛒",
+          "ex": {
+            "jp": "かいものは スーパーです。",
+            "en": "We shop at the supermarket."
+          },
           "old": "{買|か}い{物|もの}"
         }
-      ]
+      ],
+      "tip": "Most of these places are written with kanji you will meet later, so for now you see them in hiragana: just match the sound with the place. Notice **おてあらい**: you ask for the toilet politely with it, and **トイレ** is the everyday word. In the scene, **こちら**, **そちら** and **あちら** are the polite ways to say “this way”, “that way” and “that way over there”.",
+      "scene": {
+        "title": "A walk to the station",
+        "setting": "Friday afternoon. Mei walks Lisa from the school to the station and shows her the town.",
+        "lines": [
+          {
+            "who": "リサ",
+            "jp": "メイさん、**ぎんこう**は どこですか。",
+            "en": "Mei, where is the bank?"
+          },
+          {
+            "who": "メイ",
+            "jp": "**ぎんこう**は あそこです。**ゆうびんきょく**も あそこです。",
+            "en": "The bank is over there. The post office too."
+          },
+          {
+            "who": "リサ",
+            "jp": "**びょういん**は？",
+            "en": "And the hospital?"
+          },
+          {
+            "who": "メイ",
+            "jp": "**びょういん**は あちらです。**こうえん**も あちらです。",
+            "en": "The hospital is that way. The park too."
+          },
+          {
+            "who": "リサ",
+            "jp": "**デパート**も あちらですか。",
+            "en": "Is the department store that way too?"
+          },
+          {
+            "who": "メイ",
+            "jp": "いいえ、**デパート**は こちらです。**スーパー**も こちらです。",
+            "en": "No, the department store is this way. The supermarket too."
+          },
+          {
+            "who": "リサ",
+            "jp": "**きっさてん**は？",
+            "en": "And a café?"
+          },
+          {
+            "who": "メイ",
+            "jp": "**きっさてん**は **えき**の まえです。",
+            "en": "The café is in front of the station."
+          },
+          {
+            "who": "リサ",
+            "jp": "いいですね。**かいもの**は **デパート**ですか、**スーパー**ですか。",
+            "en": "Nice. Do we shop at the department store or at the supermarket?"
+          },
+          {
+            "who": "メイ",
+            "jp": "**スーパー**です。**レストラン**も あそこです。",
+            "en": "At the supermarket. The restaurant is over there too."
+          }
+        ]
+      }
     },
     {
       "id": "g3",
@@ -1380,41 +1693,82 @@
         },
         {
           "jp": "{水|みず}",
-          "en": "water"
+          "en": "water",
+          "pic": "💧",
+          "ex": {
+            "jp": "{水|みず}を ください。",
+            "en": "Water, please."
+          }
         },
         {
           "jp": "おちゃ",
           "en": "tea, green tea",
           "note": "おちゃ on its own usually means Japanese green tea.",
+          "pic": "🍵",
+          "ex": {
+            "jp": "メイさんは おちゃですか。",
+            "en": "Is Mei having tea?"
+          },
+          "clue": "On its own it usually means Japanese green tea.",
           "old": "お{茶|ちゃ}"
         },
         {
           "jp": "こうちゃ",
           "en": "black tea",
           "note": "Literally “red tea”.",
+          "pic": "🫖",
+          "ex": {
+            "jp": "わたしは こうちゃです。",
+            "en": "I will have black tea."
+          },
           "old": "{紅茶|こうちゃ}"
         },
         {
           "jp": "コーヒー",
-          "en": "coffee"
+          "en": "coffee",
+          "pic": "☕",
+          "ex": {
+            "jp": "コーヒーを ください。",
+            "en": "Coffee, please."
+          }
         },
         {
           "jp": "ジュース",
-          "en": "juice"
+          "en": "juice",
+          "pic": "🧃",
+          "ex": {
+            "jp": "ジュースは どこですか。",
+            "en": "Where is the juice?"
+          }
         },
         {
           "jp": "ぎゅうにゅう",
           "en": "milk",
+          "pic": "🥛",
+          "ex": {
+            "jp": "ぎゅうにゅうも ください。",
+            "en": "Milk too, please."
+          },
           "old": "{牛乳|ぎゅうにゅう}"
         },
         {
           "jp": "ビール",
-          "en": "beer"
+          "en": "beer",
+          "pic": "🍺",
+          "ex": {
+            "jp": "ケンさんは ビールですか。",
+            "en": "Is Ken having a beer?"
+          }
         },
         {
           "jp": "おさけ",
           "en": "alcohol, sake",
           "note": "Alcohol in general. It also means Japanese rice wine.",
+          "pic": "🍶",
+          "ex": {
+            "jp": "おさけは ちょっと…",
+            "en": "I will pass on the alcohol, thanks…"
+          },
           "old": "お{酒|さけ}"
         },
         {
@@ -1422,56 +1776,112 @@
         },
         {
           "jp": "パン",
-          "en": "bread"
+          "en": "bread",
+          "pic": "🍞",
+          "ex": {
+            "jp": "パンと コーヒーを ください。",
+            "en": "Bread and coffee, please."
+          },
+          "clue": "Borrowed from Portuguese “pão”, brought by traders in the 1500s."
         },
         {
           "jp": "ごはん",
           "en": "cooked rice, a meal",
           "note": "Plain cooked rice. It can also mean a whole meal.",
+          "pic": "🍚",
+          "ex": {
+            "jp": "ごはんと さかなです。",
+            "en": "It is rice and fish."
+          },
           "old": "ご{飯|はん}"
         },
         {
           "jp": "たまご",
           "en": "egg",
+          "pic": "🥚",
+          "ex": {
+            "jp": "これは たまごです。",
+            "en": "This is an egg."
+          },
           "old": "{卵|たまご}"
         },
         {
           "jp": "にく",
           "en": "meat",
+          "pic": "🥩",
+          "ex": {
+            "jp": "にくは ちょっと…",
+            "en": "Meat is a bit… (no, thanks)"
+          },
           "old": "{肉|にく}"
         },
         {
           "jp": "さかな",
           "en": "fish",
+          "pic": "🐟",
+          "ex": {
+            "jp": "さかなは あちらです。",
+            "en": "The fish is that way."
+          },
           "old": "{魚|さかな}"
         },
         {
           "jp": "やさい",
           "en": "vegetables",
+          "pic": "🥦",
+          "ex": {
+            "jp": "リサさんは やさいの カレーです。",
+            "en": "Lisa has the vegetable curry."
+          },
           "old": "{野菜|やさい}"
         },
         {
           "jp": "くだもの",
           "en": "fruit",
+          "pic": "🍇",
+          "ex": {
+            "jp": "くだものも ください。",
+            "en": "Fruit too, please."
+          },
           "old": "{果物|くだもの}"
         },
         {
           "jp": "りんご",
-          "en": "apple"
+          "en": "apple",
+          "pic": "🍎",
+          "ex": {
+            "jp": "この りんごは いくらですか。",
+            "en": "How much is this apple?"
+          }
         },
         {
           "jp": "ケーキ",
-          "en": "cake"
+          "en": "cake",
+          "pic": "🍰",
+          "ex": {
+            "jp": "これは りんごの ケーキです。",
+            "en": "This is an apple cake."
+          }
         },
         {
           "jp": "おかし",
           "en": "sweets, snacks",
+          "pic": "🍬",
+          "ex": {
+            "jp": "おかしは スーパーです。",
+            "en": "The sweets are at the supermarket."
+          },
           "old": "お{菓子|かし}"
         },
         {
           "jp": "りょうり",
           "en": "cooking, a dish",
           "note": "{日本|にほん}りょうり is Japanese food.",
+          "pic": "🍳",
+          "ex": {
+            "jp": "これは {日本|にほん}の りょうりです。",
+            "en": "This is a Japanese dish."
+          },
           "old": "{料理|りょうり}"
         },
         {
@@ -1479,17 +1889,80 @@
         },
         {
           "jp": "カレー",
-          "en": "curry"
+          "en": "curry",
+          "pic": "🍛",
+          "ex": {
+            "jp": "カレーを ください。",
+            "en": "Curry, please."
+          },
+          "clue": "Curry rice is one of Japan’s most loved dishes."
         },
         {
           "jp": "ラーメン",
-          "en": "ramen, noodle soup"
+          "en": "ramen, noodle soup",
+          "pic": "🍜",
+          "ex": {
+            "jp": "ラーメンは {日本|にほん}の りょうりです。",
+            "en": "Ramen is a Japanese dish."
+          }
         },
         {
           "jp": "すし",
-          "en": "sushi"
+          "en": "sushi",
+          "pic": "🍣",
+          "ex": {
+            "jp": "すしも ください。",
+            "en": "Sushi too, please."
+          }
         }
-      ]
+      ],
+      "tip": "Many of these are katakana words (コーヒー, ジュース, ケーキ…); you learn to read katakana at the end of this chapter. **おちゃ**, **おかね** and **おかし** start with お to sound a little more polite. In the scene Lisa says **にくは ちょっと…**: remember ちょっと from chapter 1? It is how Japanese people say “no, thanks” without saying no.",
+      "scene": {
+        "title": "Lunch in the canteen",
+        "setting": "Lunchtime in the school canteen. Lisa, Mei and Ken order at the counter.",
+        "lines": [
+          {
+            "who": "みせの人",
+            "jp": "いらっしゃいませ。",
+            "en": "Welcome."
+          },
+          {
+            "who": "リサ",
+            "jp": "すみません、**カレー**を ください。",
+            "en": "Excuse me, curry, please."
+          },
+          {
+            "who": "みせの人",
+            "jp": "はい。**にく**の **カレー**ですね。",
+            "en": "Yes. A meat curry, right?"
+          },
+          {
+            "who": "リサ",
+            "jp": "あ、**にく**は ちょっと… **やさい**の **カレー**を ください。",
+            "en": "Oh, meat is a bit… A vegetable curry, please."
+          },
+          {
+            "who": "メイ",
+            "jp": "わたしは **ラーメン**を ください。**おちゃ**も ください。",
+            "en": "Ramen for me, please. And tea too."
+          },
+          {
+            "who": "ケン",
+            "jp": "わたしは **ごはん**と **さかな**を ください。**ビール**も！",
+            "en": "Rice and fish for me. And a beer!"
+          },
+          {
+            "who": "メイ",
+            "jp": "ケンさん、ここは **{学校|がっこう}**ですよ！",
+            "en": "Ken, this is a school!"
+          },
+          {
+            "who": "ケン",
+            "jp": "あ、そうですね。すみません。**{水|みず}**を ください。",
+            "en": "Oh, you’re right. Sorry. Water, please."
+          }
+        ]
+      }
     },
     {
       "id": "g5",
@@ -1739,42 +2212,78 @@
         {
           "jp": "{百|ひゃく}",
           "en": "100",
-          "note": "Just {百|ひゃく}, not “one hundred”."
+          "note": "Just {百|ひゃく}, not “one hundred”.",
+          "ex": {
+            "jp": "メイさんの ノートは {百|ひゃく}{円|えん}です。",
+            "en": "Mei’s notebook is 100 yen."
+          }
         },
         {
           "jp": "{二百|にひゃく}",
-          "en": "200"
+          "en": "200",
+          "ex": {
+            "jp": "この ペンは {二百|にひゃく}{円|えん}です。",
+            "en": "This pen is 200 yen."
+          }
         },
         {
           "jp": "{三百|さんびゃく}",
           "en": "300",
-          "note": "Special: ひゃく turns into びゃく."
+          "note": "Special: ひゃく turns into びゃく.",
+          "ex": {
+            "jp": "この かみは {三百|さんびゃく}{円|えん}です。",
+            "en": "This paper is 300 yen."
+          }
         },
         {
           "jp": "{四百|よんひゃく}",
-          "en": "400"
+          "en": "400",
+          "ex": {
+            "jp": "コーヒーは {四百|よんひゃく}{円|えん}です。",
+            "en": "The coffee is 400 yen."
+          }
         },
         {
           "jp": "{五百|ごひゃく}",
-          "en": "500"
+          "en": "500",
+          "ex": {
+            "jp": "この ケーキは {五百|ごひゃく}{円|えん}です。",
+            "en": "This cake is 500 yen."
+          }
         },
         {
           "jp": "{六百|ろっぴゃく}",
           "en": "600",
-          "note": "Special: ろっぴゃく, with a small っ."
+          "note": "Special: ろっぴゃく, with a small っ.",
+          "ex": {
+            "jp": "おちゃは {六百|ろっぴゃく}{円|えん}です。",
+            "en": "The tea is 600 yen."
+          }
         },
         {
           "jp": "{七百|ななひゃく}",
-          "en": "700"
+          "en": "700",
+          "ex": {
+            "jp": "この かさは {七百|ななひゃく}{円|えん}です。",
+            "en": "This umbrella is 700 yen."
+          }
         },
         {
           "jp": "{八百|はっぴゃく}",
           "en": "800",
-          "note": "Special: はっぴゃく, with a small っ."
+          "note": "Special: はっぴゃく, with a small っ.",
+          "ex": {
+            "jp": "この ぼうしは {八百|はっぴゃく}{円|えん}です。",
+            "en": "This hat is 800 yen."
+          }
         },
         {
           "jp": "{九百|きゅうひゃく}",
-          "en": "900"
+          "en": "900",
+          "ex": {
+            "jp": "その {本|ほん}は {九百|きゅうひゃく}{円|えん}です。",
+            "en": "That book is 900 yen."
+          }
         },
         {
           "g": "Thousands"
@@ -1782,41 +2291,77 @@
         {
           "jp": "{千|せん}",
           "en": "1,000",
-          "note": "Just {千|せん}, not “one thousand”."
+          "note": "Just {千|せん}, not “one thousand”.",
+          "ex": {
+            "jp": "この じしょは {千|せん}{円|えん}です。",
+            "en": "This dictionary is 1,000 yen."
+          }
         },
         {
           "jp": "{二千|にせん}",
-          "en": "2,000"
+          "en": "2,000",
+          "ex": {
+            "jp": "この かばんは {二千|にせん}{円|えん}です。",
+            "en": "This bag is 2,000 yen."
+          }
         },
         {
           "jp": "{三千|さんぜん}",
           "en": "3,000",
-          "note": "Special: せん turns into ぜん."
+          "note": "Special: せん turns into ぜん.",
+          "ex": {
+            "jp": "この くつは {三千|さんぜん}{円|えん}です。",
+            "en": "These shoes are 3,000 yen."
+          }
         },
         {
           "jp": "{四千|よんせん}",
-          "en": "4,000"
+          "en": "4,000",
+          "ex": {
+            "jp": "その とけいは {四千|よんせん}{円|えん}です。",
+            "en": "That clock is 4,000 yen."
+          }
         },
         {
           "jp": "{五千|ごせん}",
-          "en": "5,000"
+          "en": "5,000",
+          "ex": {
+            "jp": "この {電話|でんわ}は {五千|ごせん}{円|えん}です。",
+            "en": "This phone is 5,000 yen."
+          }
         },
         {
           "jp": "{六千|ろくせん}",
-          "en": "6,000"
+          "en": "6,000",
+          "ex": {
+            "jp": "あの いすは {六千|ろくせん}{円|えん}です。",
+            "en": "That chair over there is 6,000 yen."
+          }
         },
         {
           "jp": "{七千|ななせん}",
-          "en": "7,000"
+          "en": "7,000",
+          "ex": {
+            "jp": "この つくえは {七千|ななせん}{円|えん}です。",
+            "en": "This desk is 7,000 yen."
+          }
         },
         {
           "jp": "{八千|はっせん}",
           "en": "8,000",
-          "note": "Special: はっせん, with a small っ."
+          "note": "Special: はっせん, with a small っ.",
+          "ex": {
+            "jp": "この テレビは {八千|はっせん}{円|えん}です。",
+            "en": "This TV is 8,000 yen."
+          }
         },
         {
           "jp": "{九千|きゅうせん}",
-          "en": "9,000"
+          "en": "9,000",
+          "ex": {
+            "jp": "この しゃしんは {九千|きゅうせん}{円|えん}です。",
+            "en": "This photo is 9,000 yen."
+          }
         },
         {
           "g": "Ten thousand, and money"
@@ -1824,34 +2369,121 @@
         {
           "jp": "{一万|いちまん}",
           "en": "10,000",
-          "note": "Always say いちまん. {万|まん} on its own is not used."
+          "note": "Always say いちまん. {万|まん} on its own is not used.",
+          "ex": {
+            "jp": "この {電話|でんわ}は {一万|いちまん}{円|えん}です。",
+            "en": "This phone is 10,000 yen."
+          },
+          "clue": "Always say いちまん, never just まん."
         },
         {
           "jp": "{千五百|せんごひゃく}",
           "en": "1,500",
-          "note": "Pieces in order: 1,000 and 500."
+          "note": "Pieces in order: 1,000 and 500.",
+          "ex": {
+            "jp": "この ケーキは {千五百|せんごひゃく}{円|えん}です。",
+            "en": "This cake is 1,500 yen."
+          }
         },
         {
           "jp": "{円|えん}",
           "en": "yen",
-          "note": "The money of Japan. It goes after the number: {百円|ひゃくえん}."
+          "note": "The money of Japan. It goes after the number: {百円|ひゃくえん}.",
+          "pic": "💴",
+          "ex": {
+            "jp": "これは {三百|さんびゃく}{円|えん}です。",
+            "en": "This is 300 yen."
+          },
+          "clue": "{円|えん} means “round”: the shape of a coin."
         },
         {
           "jp": "おかね",
           "en": "money",
+          "pic": "💰",
+          "ex": {
+            "jp": "おかねは あそこです。",
+            "en": "The money is over there."
+          },
           "old": "お{金|かね}"
         },
         {
           "jp": "いくら",
-          "en": "how much?"
+          "en": "how much?",
+          "pic": "🏷️",
+          "ex": {
+            "jp": "この {本|ほん}は いくらですか。",
+            "en": "How much is this book?"
+          }
         },
         {
           "jp": "ぜんぶで",
           "en": "in total, altogether",
           "note": "Say it before the price: ぜんぶで {千円|せんえん}です。",
+          "pic": "🧾",
+          "ex": {
+            "jp": "ぜんぶで {千円|せんえん}です。",
+            "en": "It is 1,000 yen altogether."
+          },
           "old": "{全部|ぜんぶ}で"
         }
-      ]
+      ],
+      "tip": "The odd sounds are all in the same few numbers, so learn them as a rhyme: **さんびゃく** (300), **ろっぴゃく** (600), **はっぴゃく** (800), **さんぜん** (3,000), **はっせん** (8,000). Every other hundred and thousand is plain. And 10,000 is always **いちまん**: Japanese counts in tens of thousands, so 100,000 is “ten ten-thousands”.",
+      "scene": {
+        "title": "At the supermarket till",
+        "setting": "Mei and Lisa are buying things for the class party. At the till, Mei does the sums.",
+        "lines": [
+          {
+            "who": "メイ",
+            "jp": "すみません、この **りんご**は **いくら**ですか。",
+            "en": "Excuse me, how much is this apple?"
+          },
+          {
+            "who": "みせの人",
+            "jp": "**{三百円|さんびゃくえん}**です。",
+            "en": "It is 300 yen."
+          },
+          {
+            "who": "リサ",
+            "jp": "**ジュース**は？",
+            "en": "And the juice?"
+          },
+          {
+            "who": "みせの人",
+            "jp": "**ジュース**は **{百五十円|ひゃくごじゅうえん}**です。",
+            "en": "The juice is 150 yen."
+          },
+          {
+            "who": "メイ",
+            "jp": "**おかし**は **{六百円|ろっぴゃくえん}**… **ぜんぶで** **いくら**ですか。",
+            "en": "The sweets are 600 yen… How much is it altogether?"
+          },
+          {
+            "who": "みせの人",
+            "jp": "**ぜんぶで** **{千五百円|せんごひゃくえん}**です。",
+            "en": "It is 1,500 yen altogether."
+          },
+          {
+            "who": "メイ",
+            "jp": "はい、**{一万円|いちまんえん}**です。",
+            "en": "Here, 10,000 yen."
+          },
+          {
+            "who": "みせの人",
+            "jp": "**{一万円|いちまんえん}**ですね。**{八千|はっせん}{五百円|ごひゃくえん}**の おつりです。",
+            "en": "10,000 yen. Here is 8,500 yen change."
+          },
+          {
+            "who": "リサ",
+            "jp": "それは メイさんの **おかね**ですか。",
+            "en": "Is that your money, Mei?"
+          },
+          {
+            "who": "メイ",
+            "jp": "いいえ、クラスの **おかね**です。パーティーの **かいもの**ですよ。",
+            "en": "No, it is the class’s money. It is for the party shopping."
+          }
+        ]
+      }
     },
     {
       "id": "g6",

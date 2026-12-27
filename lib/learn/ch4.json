@@ -52,38 +52,77 @@
         {
           "jp": "きのう",
           "en": "yesterday",
-          "note": "Read きのう.",
+          "pic": "📆",
+          "ex": {
+            "jp": "きのうは {何|なに}を しましたか。",
+            "en": "What did you do yesterday?"
+          },
+          "clue": "Say it like “key-no-oh!”: yesterday I lost my key. No! Oh!",
           "old": "{昨日|きのう}"
         },
         {
           "jp": "おととい",
           "en": "the day before yesterday",
-          "note": "Also written おととい, but you mostly see it in kana."
+          "note": "Also written おととい, but you mostly see it in kana.",
+          "pic": "⏮️",
+          "ex": {
+            "jp": "おとといは どようびでした。",
+            "en": "The day before yesterday was Saturday."
+          },
+          "clue": "Two “to” sounds: o-**to-to**-i. Two days back, two “to”s."
         },
         {
           "jp": "ゆうべ",
           "en": "last night, yesterday evening",
-          "note": "Also written ゆうべ, but you mostly see it in kana. For “tonight” say こんばん."
+          "note": "Also written ゆうべ, but you mostly see it in kana. For “tonight” say こんばん.",
+          "pic": "🌆",
+          "ex": {
+            "jp": "ゆうべは {十一時|じゅういちじ}に ねました。",
+            "en": "Last night I went to bed at eleven."
+          },
+          "clue": "The same ゆう as in ゆうがた (early evening): ゆうべ is the evening that has just gone."
         },
         {
           "jp": "せんしゅう",
           "en": "last week",
+          "pic": "🗓️",
+          "ex": {
+            "jp": "せんしゅうは {日本語|にほんご}の テストでした。",
+            "en": "Last week there was a Japanese test."
+          },
           "old": "{先週|せんしゅう}"
         },
         {
           "jp": "せんしゅうまつ",
           "en": "last weekend",
           "note": "しゅうまつ is “weekend”. Put {先|せん} (“previous”) in front of it.",
+          "pic": "🏖️",
+          "ex": {
+            "jp": "メイさんは せんしゅうまつ きょうとへ {行|い}きました。",
+            "en": "Mei went to Kyoto last weekend."
+          },
+          "clue": "しゅうまつ is “weekend”: put {先|せん} in front and you get the weekend of last week.",
           "old": "{先週末|せんしゅうまつ}"
         },
         {
           "jp": "{先月|せんげつ}",
-          "en": "last month"
+          "en": "last month",
+          "pic": "⏪",
+          "ex": {
+            "jp": "{先月|せんげつ} ともだちと おおさかへ {行|い}きました。",
+            "en": "Last month I went to Osaka with a friend."
+          }
         },
         {
           "jp": "きょねん",
           "en": "last year",
-          "note": "Read きょねん. It uses きょ instead of {先|せん}.",
+          "note": "It uses きょ instead of {先|せん}.",
+          "pic": "🍂",
+          "ex": {
+            "jp": "きょねんは ほっかいどうへ {行|い}きました。",
+            "en": "Last year I went to Hokkaido."
+          },
+          "clue": "Not せんねん! The year row has its own word for last year: きょねん.",
           "old": "{去年|きょねん}"
         },
         {
@@ -91,20 +130,41 @@
         },
         {
           "jp": "{今月|こんげつ}",
-          "en": "this month"
+          "en": "this month",
+          "pic": "🗓️",
+          "ex": {
+            "jp": "{今月|こんげつ}は {十月|じゅうがつ}です。",
+            "en": "This month is October."
+          }
         },
         {
           "jp": "{今年|ことし}",
           "en": "this year",
-          "note": "Read ことし, not こんねん."
+          "note": "Read ことし, not こんねん.",
+          "pic": "🎍",
+          "ex": {
+            "jp": "{今年|ことし}は {日本|にほん}で べんきょうします。",
+            "en": "This year I am studying in Japan."
+          },
+          "clue": "The odd one of the row: ことし, not こんねん."
         },
         {
           "jp": "{来月|らいげつ}",
-          "en": "next month"
+          "en": "next month",
+          "pic": "⏩",
+          "ex": {
+            "jp": "{来月|らいげつ}は メイさんの たんじょうびです。",
+            "en": "Next month is Mei’s birthday."
+          }
         },
         {
           "jp": "{来年|らいねん}",
-          "en": "next year"
+          "en": "next year",
+          "pic": "🔮",
+          "ex": {
+            "jp": "{来年|らいねん}も {日本語|にほんご}を べんきょうします。",
+            "en": "I will study Japanese next year too."
+          }
         },
         {
           "g": "Every month, every year"
@@ -112,12 +172,22 @@
         {
           "jp": "{毎月|まいつき}",
           "en": "every month",
-          "note": "Read まいつき."
+          "note": "Read まいつき.",
+          "pic": "🔁",
+          "ex": {
+            "jp": "{毎月|まいつき} ともだちと えいがを {見|み}ます。",
+            "en": "Every month I watch a film with my friends."
+          }
         },
         {
           "jp": "{毎年|まいとし}",
           "en": "every year",
-          "note": "Read まいとし."
+          "note": "Read まいとし.",
+          "pic": "🎂",
+          "ex": {
+            "jp": "{毎年|まいとし} ともだちと たんじょうびの パーティーを します。",
+            "en": "Every year I have a birthday party with my friends."
+          }
         },
         {
           "g": "Special days"
@@ -125,26 +195,112 @@
         {
           "jp": "たんじょうび",
           "en": "birthday",
+          "pic": "🎂",
+          "ex": {
+            "jp": "わたしの たんじょうびは {三月|さんがつ}です。",
+            "en": "My birthday is in March."
+          },
+          "clue": "Say it たん-じょう-び. A little extra: たんじょう is “being born”, and the same {生|せい} is in {学生|がくせい} and {先生|せんせい}.",
           "old": "{誕生日|たんじょうび}"
         },
         {
           "jp": "なつやすみ",
           "en": "summer holiday",
           "note": "{休|やす}み is a day off or a holiday, and なつ means “summer”. University holidays in Japan are long: the summer one lasts about two months.",
+          "pic": "🏖️",
+          "ex": {
+            "jp": "なつやすみは ほっかいどうへ {行|い}きました。",
+            "en": "In the summer holiday I went to Hokkaido."
+          },
+          "clue": "Japanese universities have a long summer break, often two months.",
           "old": "{夏休|なつやす}み"
         },
         {
           "jp": "ふゆやすみ",
           "en": "winter holiday",
           "note": "The same with ふゆ, “winter”.",
+          "pic": "⛄",
+          "ex": {
+            "jp": "ふゆやすみは {十二月|じゅうにがつ}から {一月|いちがつ}までです。",
+            "en": "The winter holiday is from December to January."
+          },
+          "clue": "It is shorter than the summer one: about two or three weeks.",
           "old": "{冬休|ふゆやす}み"
         },
         {
           "jp": "おめでとうございます",
           "en": "Congratulations!",
-          "note": "Say おたんじょうび おめでとうございます (“happy birthday”) to a friend on the day."
+          "note": "Say おたんじょうび おめでとうございます (“happy birthday”) to a friend on the day.",
+          "pic": "🎉",
+          "ex": {
+            "jp": "おたんじょうび おめでとうございます！",
+            "en": "Happy birthday!"
+          },
+          "clue": "Among friends you can drop ございます, just like in おはよう: おめでとう!"
         }
-      ]
+      ],
+      "tip": "Learn these in rows, not one by one. **{先|せん}** means “before” ({先月|せんげつ}, last month), **{今|こん}** “this” ({今月|こんげつ}), **{来|らい}** “coming” ({来月|らいげつ}) and **{毎|まい}** “every” ({毎月|まいつき}). The year works the same way: {今年|ことし}, {来年|らいねん}, {毎年|まいとし}. Only one word breaks the pattern: this year is read **ことし**, and last year is **きょねん**. Mochi’s tip: {先|せん} is also in {先生|せんせい}, the teacher, who went on **before** you.",
+      "scene": {
+        "title": "Ken’s birthday",
+        "setting": "Monday 7 October, before class. Lisa has just heard that it was Ken’s birthday at the weekend.",
+        "lines": [
+          {
+            "who": "リサ",
+            "jp": "お**たんじょうび** **おめでとうございます**、ケンさん！",
+            "en": "Happy birthday, Ken!"
+          },
+          {
+            "who": "ケン",
+            "jp": "ありがとう。でも **たんじょうび**は **きのう**じゃありません。**おととい**でした。",
+            "en": "Thank you. But my birthday was not yesterday. It was the day before yesterday."
+          },
+          {
+            "who": "メイ",
+            "jp": "**おととい**… どようびですね。**ゆうべ**は パーティーでしたか。",
+            "en": "The day before yesterday… that was Saturday. Was there a party last night?"
+          },
+          {
+            "who": "ケン",
+            "jp": "はい。**ゆうべ** みんなで ケーキを {食|た}べました。",
+            "en": "Yes. Last night we all ate cake together."
+          },
+          {
+            "who": "リサ",
+            "jp": "**きょねん**の **たんじょうび**は どうでしたか。",
+            "en": "How was your birthday last year?"
+          },
+          {
+            "who": "ケン",
+            "jp": "**きょねん**は アメリカでした。**{毎年|まいとし}** ともだちが ケーキを つくります。**{今年|ことし}**は {日本|にほん}です！",
+            "en": "Last year I was in America. Every year my friends make a cake. This year it is Japan!"
+          },
+          {
+            "who": "メイ",
+            "jp": "**{来月|らいげつ}**は わたしの **たんじょうび**です。",
+            "en": "Next month is my birthday."
+          },
+          {
+            "who": "ケン",
+            "jp": "そうですか！**{来月|らいげつ}**は わたしが ケーキを つくります。**{来年|らいねん}**も！",
+            "en": "Is that so! Next month I will make the cake. And next year too!"
+          },
+          {
+            "who": "リサ",
+            "jp": "ケンさんの ケーキ… **{先月|せんげつ}**の カレーは ちょっと…",
+            "en": "Ken’s cake… last month’s curry was a bit…"
+          },
+          {
+            "who": "ケン",
+            "jp": "でも **せんしゅうまつ**の ラーメンは おいしかったです！",
+            "en": "But last weekend’s ramen was delicious!"
+          },
+          {
+            "who": "メイ",
+            "jp": "あれは インスタント ラーメンですよ。",
+            "en": "That was instant ramen!"
+          }
+        ]
+      }
     },
     {
       "id": "g1",
@@ -777,60 +933,135 @@
         {
           "jp": "{一月|いちがつ}",
           "en": "January",
-          "note": "A month is the number plus {月|がつ}."
+          "note": "A month is the number plus {月|がつ}.",
+          "pic": "🎍",
+          "ex": {
+            "jp": "{一月|いちがつ}に ともだちと おてらへ {行|い}きます。",
+            "en": "In January I go to a temple with my friends."
+          },
+          "clue": "The New Year visit to a temple or shrine, はつもうで, happens in the first days of January."
         },
         {
           "jp": "{二月|にがつ}",
-          "en": "February"
+          "en": "February",
+          "pic": "🍫",
+          "ex": {
+            "jp": "{二月|にがつ}{十四日|じゅうよっか}は バレンタインデーです。",
+            "en": "The 14th of February is Valentine’s Day."
+          },
+          "clue": "In Japan, women usually give chocolate to men on Valentine’s Day. Men answer a month later, on 14 March."
         },
         {
           "jp": "{三月|さんがつ}",
-          "en": "March"
+          "en": "March",
+          "pic": "🎎",
+          "ex": {
+            "jp": "{三月|さんがつ}は {学校|がっこう}が {休|やす}みです。",
+            "en": "In March school is on holiday."
+          },
+          "clue": "The Japanese school year ends in March. It starts again in April."
         },
         {
           "jp": "{四月|しがつ}",
           "en": "April",
-          "note": "Read しがつ. Never よんがつ."
+          "note": "Read しがつ. Never よんがつ.",
+          "pic": "🌸",
+          "ex": {
+            "jp": "{日本|にほん}の {学校|がっこう}は {四月|しがつ}に はじまります。",
+            "en": "Japanese schools start in April."
+          },
+          "clue": "In Japan April is when everything starts: school, university and new jobs. It is also the cherry blossom month."
         },
         {
           "jp": "{五月|ごがつ}",
-          "en": "May"
+          "en": "May",
+          "pic": "🎏",
+          "ex": {
+            "jp": "{五月|ごがつ}は ゴールデンウィークです。",
+            "en": "May is Golden Week."
+          },
+          "clue": "Golden Week: a string of public holidays at the end of April and the start of May. Everybody travels, so trains and hotels are full."
         },
         {
           "jp": "{六月|ろくがつ}",
-          "en": "June"
+          "en": "June",
+          "pic": "☔",
+          "ex": {
+            "jp": "{六月|ろくがつ}は つゆです。",
+            "en": "June is the rainy season."
+          },
+          "clue": "つゆ is the rainy season: about a month of rain from June to July."
         },
         {
           "jp": "{七月|しちがつ}",
           "en": "July",
-          "note": "Read しちがつ. Never ななかつ."
+          "note": "Read しちがつ. Never ななかつ.",
+          "pic": "🎋",
+          "ex": {
+            "jp": "{七月|しちがつ}{七日|なのか}は たなばたです。",
+            "en": "On 7 July it is Tanabata, the star festival."
+          },
+          "clue": "On Tanabata people write a wish on a strip of paper and hang it on a bamboo branch."
         },
         {
           "jp": "{八月|はちがつ}",
-          "en": "August"
+          "en": "August",
+          "pic": "🎆",
+          "ex": {
+            "jp": "{八月|はちがつ}は なつやすみです。",
+            "en": "August is the summer holiday."
+          },
+          "clue": "The month of hot, humid weather, big fireworks festivals and the Obon holidays in the middle, when many people visit their family."
         },
         {
           "jp": "{九月|くがつ}",
           "en": "September",
-          "note": "Read くがつ. Never きゅうがつ."
+          "note": "Read くがつ. Never きゅうがつ.",
+          "pic": "🎑",
+          "ex": {
+            "jp": "{九月|くがつ}に なつやすみが おわります。",
+            "en": "The summer holiday ends in September."
+          }
         },
         {
           "jp": "{十月|じゅうがつ}",
           "en": "October",
-          "note": "Read じゅうがつ."
+          "note": "Read じゅうがつ.",
+          "pic": "🍁",
+          "ex": {
+            "jp": "{十月|じゅうがつ}に ともだちと きょうとへ {行|い}きます。",
+            "en": "In October I am going to Kyoto with my friends."
+          },
+          "clue": "Sports Day, a public holiday, is on the second Monday of October."
         },
         {
           "jp": "{十一月|じゅういちがつ}",
-          "en": "November"
+          "en": "November",
+          "pic": "🍂",
+          "ex": {
+            "jp": "メイさんの たんじょうびは {十一月|じゅういちがつ}です。",
+            "en": "Mei’s birthday is in November."
+          }
         },
         {
           "jp": "{十二月|じゅうにがつ}",
-          "en": "December"
+          "en": "December",
+          "pic": "🎄",
+          "ex": {
+            "jp": "{十二月|じゅうにがつ}に ふゆやすみが はじまります。",
+            "en": "The winter holiday starts in December."
+          }
         },
         {
           "jp": "{何月|なんがつ}",
           "en": "which month?",
-          "note": "Read なんがつ."
+          "note": "Read なんがつ.",
+          "pic": "❓",
+          "ex": {
+            "jp": "{今日|きょう}は {何月|なんがつ} {何日|なんにち}ですか。",
+            "en": "What is the date today (what month, what day)?"
+          },
+          "clue": "The question word takes the place of the number: {何|なん} + {月|がつ}. You use the same trick for {何日|なんにち}, {何時|なんじ} and なんようび."
         },
         {
           "g": "The days of the month"
@@ -838,64 +1069,198 @@
         {
           "jp": "{一日|ついたち}",
           "en": "the 1st",
-          "note": "The first day of a month is ついたち. The same characters read いちにち mean “one day”, which you meet later in this chapter."
+          "note": "The first day of a month is ついたち. The same characters read いちにち mean “one day”, which you meet later in this chapter.",
+          "pic": "☝️",
+          "ex": {
+            "jp": "{毎月|まいつき} {一日|ついたち}は {休|やす}みです。",
+            "en": "The first of every month is a day off."
+          },
+          "clue": "ついたち comes from つきたち, “the month begins”: the first day of the month."
         },
         {
           "jp": "{二日|ふつか}",
           "en": "the 2nd, two days",
-          "note": "Read ふつか."
+          "note": "Read ふつか.",
+          "pic": "✌️",
+          "ex": {
+            "jp": "メイさんの たんじょうびは {十一月|じゅういちがつ} {二日|ふつか}です。",
+            "en": "Mei’s birthday is on 2 November."
+          },
+          "clue": "ふつか starts like ふたつ (two things)."
         },
         {
           "jp": "{三日|みっか}",
           "en": "the 3rd, three days",
-          "note": "Read みっか."
+          "note": "Read みっか.",
+          "pic": "🍡",
+          "ex": {
+            "jp": "{五月|ごがつ} {三日|みっか}は {休|やす}みです。",
+            "en": "The 3rd of May is a day off."
+          },
+          "clue": "みっか starts like みっつ (three things). Three dumplings on a stick: 🍡."
         },
         {
           "jp": "{四日|よっか}",
           "en": "the 4th, four days",
-          "note": "Read よっか."
+          "note": "Read よっか.",
+          "pic": "🍀",
+          "ex": {
+            "jp": "{五月|ごがつ} {四日|よっか}も {休|やす}みです。",
+            "en": "The 4th of May is a holiday too."
+          },
+          "clue": "よっか starts like よっつ (four things). A four-leaf clover brings luck."
         },
         {
           "jp": "{五日|いつか}",
           "en": "the 5th, five days",
-          "note": "Read いつか."
+          "note": "Read いつか.",
+          "pic": "🖐️",
+          "ex": {
+            "jp": "{五月|ごがつ} {五日|いつか}は こどもの{日|ひ}です。",
+            "en": "The 5th of May is Children’s Day."
+          },
+          "clue": "いつか starts like いつつ (five things). Five fingers: 🖐️."
         },
         {
           "jp": "{六日|むいか}",
           "en": "the 6th, six days",
-          "note": "Read むいか."
+          "note": "Read むいか.",
+          "pic": "🎲",
+          "ex": {
+            "jp": "{六日|むいか}は きんようびです。",
+            "en": "The 6th is a Friday."
+          },
+          "clue": "むいか starts like むっつ (six things). A die has six sides."
         },
         {
           "jp": "{七日|なのか}",
           "en": "the 7th, seven days",
-          "note": "Read なのか."
+          "note": "Read なのか.",
+          "pic": "🎰",
+          "ex": {
+            "jp": "{七日|なのか}から {十日|とおか}まで りょこうします。",
+            "en": "I will travel from the 7th to the 10th."
+          },
+          "clue": "なのか starts like ななつ (seven things). Careful: July is しちがつ, but the 7th is なのか."
         },
         {
           "jp": "{八日|ようか}",
           "en": "the 8th, eight days",
-          "note": "Read ようか."
+          "note": "Read ようか.",
+          "pic": "🎱",
+          "ex": {
+            "jp": "{八日|ようか}は すいようびです。",
+            "en": "The 8th is a Wednesday."
+          },
+          "clue": "ようか is a cousin of やっつ (eight things)."
         },
         {
           "jp": "{九日|ここのか}",
           "en": "the 9th, nine days",
-          "note": "Read ここのか."
+          "note": "Read ここのか.",
+          "pic": "⚾",
+          "ex": {
+            "jp": "{九日|ここのか}に ともだちが {来|き}ます。",
+            "en": "A friend is coming on the 9th."
+          },
+          "clue": "ここのか starts like ここのつ (nine things). A baseball team has nine players."
         },
         {
           "jp": "{十日|とおか}",
           "en": "the 10th, ten days",
-          "note": "Read とおか. From the 11th the days are simply number + にち: {十一日|じゅういちにち} じゅういちにち, {十二日|じゅうににち} じゅうににち… Three of them are special again: the 14th (じゅうよっか), the 20th (はつか) and the 24th (にじゅうよっか)."
+          "note": "Read とおか. From the 11th the days are simply number + にち: {十一日|じゅういちにち} じゅういちにち, {十二日|じゅうににち} じゅうににち… Three of them are special again: the 14th (じゅうよっか), the 20th (はつか) and the 24th (にじゅうよっか).",
+          "pic": "🔟",
+          "ex": {
+            "jp": "{十日|とおか}は わたしの たんじょうびです。",
+            "en": "The 10th is my birthday."
+          },
+          "clue": "とおか comes from とお (ten). Write it with お: とおか, not とうか."
         },
         {
           "jp": "{二十日|はつか}",
           "en": "the 20th, twenty days",
-          "note": "Read はつか."
+          "note": "Read はつか.",
+          "pic": "📆",
+          "ex": {
+            "jp": "リサさんの たんじょうびは {三月|さんがつ} {二十日|はつか}です。",
+            "en": "Lisa’s birthday is on 20 March."
+          },
+          "clue": "Special again: はつか, not にじゅうにち. It shares its start with はたち, “twenty years old”."
         },
         {
           "jp": "{何日|なんにち}",
           "en": "which day of the month? how many days?",
-          "note": "Read なんにち."
+          "note": "Read なんにち.",
+          "pic": "❓",
+          "ex": {
+            "jp": "テストは {何日|なんにち}ですか。",
+            "en": "What date is the test?"
+          },
+          "clue": "Two uses: “which day of the month?” and “how many days?”. Only the sentence tells you which."
         }
-      ]
+      ],
+      "tip": "Months are the easy part: number + **{月|がつ}**, so {十月|じゅうがつ} is “the tenth month”. Watch the three odd readings: **しがつ, しちがつ, くがつ**. The days are harder, but there is a pattern. From the 2nd to the 10th they are cousins of the old counting words ふたつ, みっつ, よっつ… (“two things, three things…”, you will meet them later): look how ふたつ and **ふつか**, みっつ and **みっか**, よっつ and **よっか** start the same. Mochi’s tip: the same words also mean “how many days”, so {三日|みっか} is “the 3rd” **or** “three days”.",
+      "scene": {
+        "title": "The class calendar",
+        "setting": "Monday 7 October, in the Japanese class. Tanaka-sensei has hung a big empty calendar on the wall: everybody writes their birthday on it.",
+        "lines": [
+          {
+            "who": "先生",
+            "jp": "{今日|きょう}は **{何月|なんがつ}** **{何日|なんにち}**ですか。ケンさん。",
+            "en": "What month and what day is it today, Ken?"
+          },
+          {
+            "who": "ケン",
+            "jp": "**{十月|じゅうがつ}** **{七日|なのか}**です。",
+            "en": "It is October 7th."
+          },
+          {
+            "who": "先生",
+            "jp": "そうです。では、みんなの たんじょうびを カレンダーに {書|か}きましょう。リサさんは？",
+            "en": "Right. Now let’s write everybody’s birthday on the calendar. Lisa?"
+          },
+          {
+            "who": "リサ",
+            "jp": "**{三月|さんがつ}**の **{二十日|はつか}**です。",
+            "en": "March 20th."
+          },
+          {
+            "who": "先生",
+            "jp": "**{三月|さんがつ}** **{二十日|はつか}**ですね。ケンさんは？",
+            "en": "March 20th. And Ken?"
+          },
+          {
+            "who": "ケン",
+            "jp": "**{十月|じゅうがつ}**の **{五日|いつか}**です。**おととい**でした！",
+            "en": "October 5th. It was the day before yesterday!"
+          },
+          {
+            "who": "メイ",
+            "jp": "わたしは **{十一月|じゅういちがつ}**の **{二日|ふつか}**です。{来月|らいげつ}です。",
+            "en": "Mine is November 2nd. That is next month."
+          },
+          {
+            "who": "アンナ",
+            "jp": "わたしは **{九月|くがつ}**の **{七日|なのか}**です。",
+            "en": "Mine is September 7th."
+          },
+          {
+            "who": "ケン",
+            "jp": "**{九月|くがつ}**は きゅうがつ、**{七日|なのか}**は ななにち、ですね。",
+            "en": "September is “kyuu-gatsu” and the 7th is “nana-nichi”, right? (He gets both of them wrong.)"
+          },
+          {
+            "who": "アンナ",
+            "jp": "いいえ、**{九月|くがつ}**は くがつです！**{七日|なのか}**は なのかです。",
+            "en": "No, September is くがつ! The 7th is なのか."
+          },
+          {
+            "who": "ケン",
+            "jp": "むずかしいですね…",
+            "en": "It is difficult…"
+          }
+        ]
+      }
     },
     {
       "id": "g3",
@@ -1225,45 +1590,97 @@
         {
           "jp": "{電車|でんしゃ}",
           "en": "train",
-          "note": "The ordinary trains in a city and between towns."
+          "note": "The ordinary trains in a city and between towns.",
+          "pic": "🚃",
+          "ex": {
+            "jp": "まいあさ {電車|でんしゃ}で {学校|がっこう}へ {行|い}きます。",
+            "en": "I go to school by train every morning."
+          },
+          "clue": "{電|でん} (electricity), as in {電話|でんわ}, plus {車|くるま} (vehicle): an electric vehicle, which is a train."
         },
         {
           "jp": "ちかてつ",
           "en": "subway, underground",
+          "pic": "🚇",
+          "ex": {
+            "jp": "ちかてつで だいがくへ {行|い}きます。",
+            "en": "I go to the university by subway."
+          },
+          "clue": "ちか is “underground” and てつ is “iron”: the underground iron road.",
           "old": "{地下鉄|ちかてつ}"
         },
         {
           "jp": "しんかんせん",
           "en": "shinkansen, the bullet train",
           "note": "The fast train that joins the big cities, such as Tokyo and Kyoto.",
+          "pic": "🚄",
+          "ex": {
+            "jp": "しんかんせんで きょうとへ {行|い}きます。",
+            "en": "I go to Kyoto by shinkansen."
+          },
+          "clue": "しんかんせん means “new trunk line”. The first one opened in 1964, just before the Tokyo Olympics.",
           "old": "{新幹線|しんかんせん}"
         },
         {
           "jp": "バス",
-          "en": "bus"
+          "en": "bus",
+          "pic": "🚌",
+          "ex": {
+            "jp": "えきから {学校|がっこう}まで バスで {行|い}きます。",
+            "en": "I go from the station to school by bus."
+          }
         },
         {
           "jp": "{車|くるま}",
-          "en": "car"
+          "en": "car",
+          "pic": "🚗",
+          "ex": {
+            "jp": "ともだちの {車|くるま}で {山|やま}へ {行|い}きました。",
+            "en": "I went to the mountains in my friend’s car."
+          },
+          "clue": "On its own it is くるま. Inside a word it is usually しゃ, as in でんしゃ (train) and じてんしゃ (bicycle)."
         },
         {
           "jp": "じてんしゃ",
           "en": "bicycle",
+          "pic": "🚲",
+          "ex": {
+            "jp": "だいがくまで じてんしゃで {行|い}きます。",
+            "en": "I go to the university by bicycle."
+          },
+          "clue": "じてんしゃ: じてん is “turning by itself” and しゃ is the vehicle: a vehicle that turns by itself (well, with your legs).",
           "old": "{自転車|じてんしゃ}"
         },
         {
           "jp": "ひこうき",
           "en": "aeroplane",
+          "pic": "✈️",
+          "ex": {
+            "jp": "ほっかいどうまで ひこうきで {行|い}きます。",
+            "en": "I go to Hokkaido by plane."
+          },
+          "clue": "ひこうき: ひ (fly), こう (go), き (machine): a fly-go machine.",
           "old": "{飛行機|ひこうき}"
         },
         {
           "jp": "タクシー",
-          "en": "taxi"
+          "en": "taxi",
+          "pic": "🚕",
+          "ex": {
+            "jp": "えきから タクシーで {行|い}きます。",
+            "en": "I go from the station by taxi."
+          },
+          "clue": "Taxi doors in Japan open and close automatically, operated by the driver. Don’t pull the door!"
         },
         {
           "jp": "あるいて",
           "en": "on foot",
           "note": "This comes from あるきます (walk). The form あるいて is the て-form, which you will learn in chapter 7. For now just learn it as one word: あるいて {行|い}きます, “go on foot”.",
+          "pic": "🚶",
+          "ex": {
+            "jp": "うちから {学校|がっこう}まで あるいて {行|い}きます。",
+            "en": "I walk from home to school."
+          },
           "old": "{歩|ある}いて"
         },
         {
@@ -1272,54 +1689,114 @@
         {
           "jp": "くうこう",
           "en": "airport",
+          "pic": "🛫",
+          "ex": {
+            "jp": "くうこうまで バスで {行|い}きます。",
+            "en": "I go to the airport by bus."
+          },
+          "clue": "くうこう: くう is “sky”, こう is “harbour”: a harbour for the sky.",
           "old": "{空港|くうこう}"
         },
         {
           "jp": "きっぷ",
           "en": "ticket",
           "note": "For a train, a bus or a film.",
+          "pic": "🎫",
+          "ex": {
+            "jp": "えきで きっぷを かいます。",
+            "en": "I buy a ticket at the station."
+          },
+          "clue": "きっぷ: the small っ makes a quick stop. Say “kip-pu”.",
           "old": "{切符|きっぷ}"
         },
         {
           "jp": "とうきょう",
           "en": "Tokyo",
+          "pic": "🗼",
+          "ex": {
+            "jp": "わたしは とうきょうの だいがくに {行|い}きます。",
+            "en": "I go to a university in Tokyo."
+          },
+          "clue": "とうきょう has two long vowels: tō-kyō. In English it is written “Tokyo”, so the long vowels disappear.",
           "old": "{東京|とうきょう}"
         },
         {
           "jp": "きょうと",
           "en": "Kyoto",
           "note": "Japan’s capital for over a thousand years, and full of temples.",
+          "pic": "⛩️",
+          "ex": {
+            "jp": "きょうとで おてらの しゃしんを とりました。",
+            "en": "I took photos of temples in Kyoto."
+          },
+          "clue": "きょう means “capital” in both names: とうきょう is the “eastern capital” and きょうと is “the capital city”. It was the capital for over a thousand years.",
           "old": "{京都|きょうと}"
         },
         {
           "jp": "おおさか",
           "en": "Osaka",
+          "pic": "🏯",
+          "ex": {
+            "jp": "わたしは おおさかへ {行|い}きます。",
+            "en": "I am going to Osaka."
+          },
+          "clue": "おおさか is famous for food. People call it “the kitchen of Japan”.",
           "old": "{大阪|おおさか}"
         },
         {
           "jp": "ほっかいどう",
           "en": "Hokkaido",
           "note": "The large island in the north.",
+          "pic": "🐄",
+          "ex": {
+            "jp": "なつやすみに ほっかいどうへ {行|い}きます。",
+            "en": "In the summer holiday I am going to Hokkaido."
+          },
+          "clue": "ほっかいどう: the small っ is a quick stop, hok-kai-dō. The big northern island is famous for snow, milk and ramen.",
           "old": "{北海道|ほっかいどう}"
         },
         {
           "jp": "まち",
           "en": "town",
+          "pic": "🏘️",
+          "ex": {
+            "jp": "まちの えきで ともだちに あいます。",
+            "en": "I meet my friend at the station of the town."
+          },
+          "clue": "まち is a town, or a district in a big city.",
           "old": "{町|まち}"
         },
         {
           "jp": "{山|やま}",
-          "en": "mountain"
+          "en": "mountain",
+          "pic": "⛰️",
+          "ex": {
+            "jp": "なつは {山|やま}へ {行|い}きます。",
+            "en": "In summer I go to the mountains."
+          },
+          "clue": "Look at the three peaks: {山|やま} is a picture of a mountain."
         },
         {
           "jp": "うみ",
           "en": "sea, the seaside",
+          "pic": "🌊",
+          "ex": {
+            "jp": "なつは うみへ {行|い}きます。",
+            "en": "In summer I go to the sea."
+          },
+          "clue": "うみ: Japan is an island country, so you can reach the sea within a few hours from almost anywhere.",
           "old": "{海|うみ}"
         },
         {
           "jp": "おてら",
           "en": "temple",
           "note": "A Buddhist temple. A Shinto shrine is a different word.",
+          "pic": "🛕",
+          "ex": {
+            "jp": "きょうとで おてらの しゃしんを たくさん とりました。",
+            "en": "I took a lot of photos of temples in Kyoto."
+          },
+          "clue": "At an おてら you see statues of the Buddha and hear a big bell. A Shinto shrine is a じんじゃ, and you walk through a red gate to enter it.",
           "old": "お{寺|てら}"
         },
         {
@@ -1332,6 +1809,12 @@
           "alt": [
             "のる"
           ],
+          "pic": "🚉",
+          "ex": {
+            "jp": "{電車|でんしゃ}に のります。",
+            "en": "I get on the train."
+          },
+          "clue": "Also for bicycles, taxis and planes: ひこうきに のります.",
           "old": "{乗|の}ります"
         },
         {
@@ -1341,6 +1824,12 @@
           "alt": [
             "おりる"
           ],
+          "pic": "⬇️",
+          "ex": {
+            "jp": "きょうとえきで {電車|でんしゃ}を おります。",
+            "en": "I get off the train at Kyoto Station."
+          },
+          "clue": "Opposite of のります. On: に. Off: を.",
           "old": "{降|お}ります"
         },
         {
@@ -1350,6 +1839,11 @@
           "alt": [
             "つく"
           ],
+          "pic": "📍",
+          "ex": {
+            "jp": "{九時|くじ}に えきに つきます。",
+            "en": "I arrive at the station at nine."
+          },
           "old": "{着|つ}きます"
         },
         {
@@ -1358,7 +1852,13 @@
           "note": "Dictionary form: {出|で}る. You leave a place with を: うちを {出|で}ます.",
           "alt": [
             "{出|で}る"
-          ]
+          ],
+          "pic": "🚪",
+          "ex": {
+            "jp": "まいあさ {八時|はちじ}に うちを {出|で}ます。",
+            "en": "I leave home at eight every morning."
+          },
+          "clue": "{出|で}ます also means “to appear”: テレビに {出|で}ます is “to appear on TV”."
         },
         {
           "jp": "りょこうします",
@@ -1367,9 +1867,82 @@
           "alt": [
             "りょこうする"
           ],
+          "pic": "🧳",
+          "ex": {
+            "jp": "なつやすみに ほっかいどうを りょこうします。",
+            "en": "I will travel around Hokkaido in the summer holiday."
+          },
+          "clue": "The noun りょこう alone means “a trip”: りょこうに {行|い}きます.",
           "old": "{旅行|りょこう}します"
         }
-      ]
+      ],
+      "tip": "Two little words do most of the work. **で** says how you travel ({電車|でんしゃ}**で** {行|い}きます, “by train”), and the verbs of a journey take **に** or **を**: you get **on** with に ({電車|でんしゃ}に のります) and get **off** with を ({電車|でんしゃ}を おります), because you “leave” it, just as you leave home with を (うちを {出|で}ます). Mochi’s tip: Japanese trains are famously punctual. If the timetable says 8:15, the train leaves at 8:15, not 8:16.",
+      "scene": {
+        "title": "How do we get to Kyoto?",
+        "setting": "Wednesday 9 October. Mei, Lisa and Ken plan their three-day trip to Kyoto. John cannot come: he has his part-time job.",
+        "lines": [
+          {
+            "who": "リサ",
+            "jp": "{三人|さんにん}で **りょこうします**。**きょうと**へ {何|なん}で {行|い}きますか。",
+            "en": "The three of us are going on a trip. How shall we go to Kyoto?"
+          },
+          {
+            "who": "ケン",
+            "jp": "**じてんしゃ**は どうですか。",
+            "en": "How about bicycles?"
+          },
+          {
+            "who": "メイ",
+            "jp": "**じてんしゃ**で！？ **とうきょう**から **きょうと**まで {五百|ごひゃく}キロぐらいですよ！",
+            "en": "By bicycle?! It is about five hundred kilometres from Tokyo to Kyoto!"
+          },
+          {
+            "who": "ケン",
+            "jp": "じゃあ、**あるいて** {行|い}きましょう。",
+            "en": "Then let’s go on foot."
+          },
+          {
+            "who": "リサ",
+            "jp": "ケンさん！",
+            "en": "Ken!"
+          },
+          {
+            "who": "メイ",
+            "jp": "**しんかんせん**で {二時間|にじかん}ぐらいです。**とうきょう**えきで **しんかんせん**に **のります**。",
+            "en": "By shinkansen it is about two hours. We get on the shinkansen at Tokyo Station."
+          },
+          {
+            "who": "リサ",
+            "jp": "**きっぷ**は えきで かいましょう。**きょうと**えきで **おります**。",
+            "en": "Let’s buy the tickets at the station. We get off at Kyoto Station."
+          },
+          {
+            "who": "ケン",
+            "jp": "{何時|なんじ}に **きょうと**に **つきます**か。",
+            "en": "What time do we arrive in Kyoto?"
+          },
+          {
+            "who": "メイ",
+            "jp": "{十時|じゅうじ}ごろです。あさ {七時|しちじ}に うちを **{出|で}ます**。",
+            "en": "About ten o’clock. We leave home at seven in the morning."
+          },
+          {
+            "who": "ケン",
+            "jp": "{七時|しちじ}！？",
+            "en": "Seven?!"
+          },
+          {
+            "who": "リサ",
+            "jp": "だいじょうぶです。わたしが {電話|でんわ}を かけます。",
+            "en": "Don’t worry. I will phone you."
+          },
+          {
+            "who": "ジョン",
+            "jp": "いいですね。わたしは アルバイトです…",
+            "en": "Sounds great. I have my part-time job…"
+          }
+        ]
+      }
     },
     {
       "id": "g4",
@@ -1708,6 +2281,12 @@
           "alt": [
             "とる"
           ],
+          "pic": "📸",
+          "ex": {
+            "jp": "きょうとで しゃしんを とります。",
+            "en": "I take photos in Kyoto."
+          },
+          "clue": "English “takes” a photo, a bus and a bath. Japanese uses three verbs: とります, のります and はいります.",
           "old": "{撮|と}ります"
         },
         {
@@ -1717,6 +2296,12 @@
           "alt": [
             "つくる"
           ],
+          "pic": "🍳",
+          "ex": {
+            "jp": "ばんごはんを つくります。",
+            "en": "I make dinner."
+          },
+          "clue": "Use it for meals, cakes… and also for friends: ともだちを つくります is “make friends”.",
           "old": "{作|つく}ります"
         },
         {
@@ -1726,6 +2311,12 @@
           "alt": [
             "うたう"
           ],
+          "pic": "🎤",
+          "ex": {
+            "jp": "ともだちと カラオケで うたいます。",
+            "en": "I sing at karaoke with my friends."
+          },
+          "clue": "Karaoke is a Japanese word: から (empty) + オケ (orchestra).",
           "old": "{歌|うた}います"
         },
         {
@@ -1735,6 +2326,12 @@
           "alt": [
             "まつ"
           ],
+          "pic": "⏳",
+          "ex": {
+            "jp": "えきで ともだちを まちます。",
+            "en": "I wait for my friend at the station."
+          },
+          "clue": "You wait **for** someone with を, not に: ともだちを まちます.",
           "old": "{待|ま}ちます"
         },
         {
@@ -1744,6 +2341,11 @@
           "alt": [
             "そうじする"
           ],
+          "pic": "🧹",
+          "ex": {
+            "jp": "にちようびに へやを そうじします。",
+            "en": "On Sunday I clean my room."
+          },
           "old": "{掃除|そうじ}します"
         },
         {
@@ -1752,6 +2354,11 @@
           "alt": [
             "せんたくする"
           ],
+          "pic": "🧺",
+          "ex": {
+            "jp": "どようびに せんたくします。",
+            "en": "On Saturday I do the laundry."
+          },
           "old": "{洗濯|せんたく}します"
         },
         {
@@ -1760,7 +2367,13 @@
           "note": "Dictionary form: かける. You phone a person with に: ともだちに {電話|でんわ}を かけます.",
           "alt": [
             "{電話|でんわ}を かける"
-          ]
+          ],
+          "pic": "📞",
+          "ex": {
+            "jp": "ともだちに {電話|でんわ}を かけます。",
+            "en": "I phone my friend."
+          },
+          "clue": "You “hang” a call: かけます also means to hang up a picture or a coat."
         },
         {
           "jp": "おしえます",
@@ -1769,6 +2382,12 @@
           "alt": [
             "おしえる"
           ],
+          "pic": "👩‍🏫",
+          "ex": {
+            "jp": "{先生|せんせい}は {日本語|にほんご}を おしえます。",
+            "en": "The teacher teaches Japanese."
+          },
+          "clue": "Also “to tell”: みちを おしえます is “tell someone the way”.",
           "old": "{教|おし}えます"
         },
         {
@@ -1778,6 +2397,12 @@
           "alt": [
             "ならう"
           ],
+          "pic": "🎹",
+          "ex": {
+            "jp": "ピアノを ならいます。",
+            "en": "I take piano lessons."
+          },
+          "clue": "おしえます is the teacher’s verb, ならいます is the student’s verb.",
           "old": "{習|なら}います"
         },
         {
@@ -1785,32 +2410,68 @@
         },
         {
           "jp": "パーティー",
-          "en": "party"
+          "en": "party",
+          "pic": "🎉",
+          "ex": {
+            "jp": "きんようびの よるは パーティーでした。",
+            "en": "Friday night was a party."
+          }
         },
         {
           "jp": "コンサート",
-          "en": "concert"
+          "en": "concert",
+          "pic": "🎶",
+          "ex": {
+            "jp": "にちようびは コンサートへ {行|い}きます。",
+            "en": "On Sunday I am going to a concert."
+          }
         },
         {
           "jp": "ピアノ",
-          "en": "piano"
+          "en": "piano",
+          "pic": "🎹",
+          "ex": {
+            "jp": "まいばん ピアノを ききます。",
+            "en": "I listen to the piano every evening."
+          }
         },
         {
           "jp": "ギター",
-          "en": "guitar"
+          "en": "guitar",
+          "pic": "🎸",
+          "ex": {
+            "jp": "ケンさんは ギターを かいました。",
+            "en": "Ken bought a guitar."
+          }
         },
         {
           "jp": "ホテル",
-          "en": "hotel"
+          "en": "hotel",
+          "pic": "🏨",
+          "ex": {
+            "jp": "きょうとで ホテルに つきました。",
+            "en": "In Kyoto we arrived at the hotel."
+          }
         },
         {
           "jp": "プレゼント",
-          "en": "present, gift"
+          "en": "present, gift",
+          "pic": "🎁",
+          "ex": {
+            "jp": "ともだちに プレゼントを かいます。",
+            "en": "I buy a present for my friend."
+          }
         },
         {
           "jp": "おみやげ",
           "en": "souvenir",
           "note": "The present you bring home for family, friends and colleagues after a trip. It is a Japanese custom, and nearly everyone does it.",
+          "pic": "🍡",
+          "ex": {
+            "jp": "きょうとの おみやげを かいました。",
+            "en": "I bought a souvenir from Kyoto."
+          },
+          "clue": "Typical おみやげ: boxes of sweets, packed one by one so that you can share them in the office.",
           "old": "お{土産|みやげ}"
         },
         {
@@ -1818,12 +2479,24 @@
         },
         {
           "jp": "たくさん",
-          "en": "a lot, many"
+          "en": "a lot, many",
+          "pic": "🍱",
+          "ex": {
+            "jp": "おてらで しゃしんを たくさん とりました。",
+            "en": "I took a lot of photos at the temple."
+          },
+          "clue": "Sits before the verb, no particle needed: たくさん {食|た}べます."
         },
         {
           "jp": "みんな",
           "en": "everyone, all",
-          "note": "みんなで means “all together”."
+          "note": "みんなで means “all together”.",
+          "pic": "👨‍👩‍👧‍👦",
+          "ex": {
+            "jp": "みんなで きょうとへ {行|い}きました。",
+            "en": "All of us went to Kyoto."
+          },
+          "clue": "みんなで = “all together”: で marks how, like in {電車|でんしゃ}で."
         },
         {
           "g": "How was it?"
@@ -1831,25 +2504,111 @@
         {
           "jp": "どうでしたか",
           "en": "How was it?",
-          "note": "The past of どうですか."
+          "note": "The past of どうですか.",
+          "pic": "❔",
+          "ex": {
+            "jp": "りょこうは どうでしたか。",
+            "en": "How was the trip?"
+          },
+          "clue": "Past of どうですか. The answer is one of the phrases below."
         },
         {
           "jp": "たのしかったです",
           "en": "It was fun.",
           "note": "This is the past of an adjective, which you learn in chapter 5. For now learn it as one phrase.",
+          "pic": "😄",
+          "ex": {
+            "jp": "きょうとは たのしかったです。",
+            "en": "Kyoto was fun."
+          },
+          "clue": "From たのしい (fun). Past: い becomes かった.",
           "old": "{楽|たの}しかったです"
         },
         {
           "jp": "おいしかったです",
           "en": "It was delicious.",
-          "note": "Another adjective in the past. Learn it as it is."
+          "note": "Another adjective in the past. Learn it as it is.",
+          "pic": "😋",
+          "ex": {
+            "jp": "ごはんは おいしかったです。",
+            "en": "The food was delicious."
+          },
+          "clue": "From おいしい (delicious)."
         },
         {
           "jp": "よかったです",
           "en": "That was good. I am glad.",
-          "note": "Also what you say to good news: よかったですね."
+          "note": "Also what you say to good news: よかったですね.",
+          "pic": "👍",
+          "ex": {
+            "jp": "ホテルも よかったです。",
+            "en": "The hotel was good too."
+          },
+          "clue": "From いい (good), which turns into よ- in the past. A reply to good news: よかったですね!"
         }
-      ]
+      ],
+      "tip": "Past-tense verbs end in **ました** (とりました, “took”), which you met in the grammar a few steps ago. The last group, **たのしかったです**, **おいしかったです** and **よかったです**, are the answers to どうでしたか: learn them as phrases for now. Mochi’s tip: after a trip you bring back an **おみやげ**, a small present for the people at home or at work, usually sweets from the place you visited. Coming home without one is a bit rude!",
+      "scene": {
+        "title": "Souvenirs for John",
+        "setting": "Tuesday 15 October. Lisa, Mei and Ken are back from Kyoto. John had to work all weekend and wants to hear everything.",
+        "lines": [
+          {
+            "who": "ジョン",
+            "jp": "**みんな**、きょうとは **どうでしたか**。",
+            "en": "Everyone, how was Kyoto?"
+          },
+          {
+            "who": "リサ",
+            "jp": "**たのしかったです**！**おてら**で しゃしんを **たくさん** **とり**ました。",
+            "en": "It was fun! We took lots of photos at the temples."
+          },
+          {
+            "who": "メイ",
+            "jp": "**ホテル**も **よかったです**。ごはんも **おいしかったです**。",
+            "en": "The hotel was good too. And the food was delicious."
+          },
+          {
+            "who": "ケン",
+            "jp": "ジョンさん、**おみやげ**です。どうぞ。",
+            "en": "Here is a souvenir for you, John. Please."
+          },
+          {
+            "who": "ジョン",
+            "jp": "ありがとうございます！ケンさんは {何|なに}を しましたか。",
+            "en": "Thank you! What did you do, Ken?"
+          },
+          {
+            "who": "リサ",
+            "jp": "ケンさんは きょうとまで ねました。",
+            "en": "Ken slept all the way to Kyoto."
+          },
+          {
+            "who": "ジョン",
+            "jp": "わたしは うちで **そうじ**しました。**せんたく**も しました。",
+            "en": "I cleaned the house. I did the laundry too."
+          },
+          {
+            "who": "メイ",
+            "jp": "ケンさんの へやも **そうじ**しましたか。",
+            "en": "Did you clean Ken’s room too?"
+          },
+          {
+            "who": "ジョン",
+            "jp": "いいえ、ケンさんの へやは… にちようびの よるは リサさんの {電話|でんわ}を **まち**ました。",
+            "en": "No, Ken’s room… On Sunday night I waited for Lisa’s phone call."
+          },
+          {
+            "who": "リサ",
+            "jp": "ホテルから **{電話|でんわ}**を **かけ**ました！そして… これは **プレゼント**です。",
+            "en": "I phoned from the hotel! And… this is a present."
+          },
+          {
+            "who": "ジョン",
+            "jp": "えっ、わたしの **プレゼント**？ ありがとうございます！",
+            "en": "What, a present for me? Thank you!"
+          }
+        ]
+      }
     },
     {
       "id": "g5",
