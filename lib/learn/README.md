@@ -160,7 +160,7 @@ Four blocks make a grammar step livelier, and each one is meant to be useful, no
 
 - `scene` is a small conversation with the characters' faces, the same bubbles as in a dialogue (tap a line to see the English). Use it to show the pattern in a real situation. `who` works as in a dialogue.
 - `chat` is the same thing in a phone frame, for messages between friends. Use it for short, casual sentences.
-- `sign` is a real sign as you see it in the street. `tone` is `red`, `blue`, `green`, `yellow` or `white`; `where` is an optional small label such as "On a door". Only use signs that exist and are really written that way.
+- `sign` is a real sign as you see it in the street. `tone` is `red`, `blue`, `green`, `yellow` or `white`; `where` is an optional small label such as "On a door". A line break (`\n`) in `jp` starts a new line on the board, so a longer sign can be laid out like a real one. Only use signs that exist and are really written that way.
 - `mochi` is a tip from Mochi the cat, the same box that a word list has.
 
 The text of all four follows the kanji rule above, like every other text.

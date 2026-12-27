@@ -2101,6 +2101,20 @@
         {
           "k": "tip",
           "x": "You can put すみません in front of a request to make it softer: すみません、ちょっと まって ください。"
+        },
+        {
+          "k": "sign",
+          "jp": "くつを ぬいで ください。",
+          "en": "Please take off your shoes.",
+          "tone": "blue",
+          "where": "At the entrance of a restaurant"
+        },
+        {
+          "k": "sign",
+          "jp": "ドアを おして ください。",
+          "en": "Please push the door.",
+          "tone": "green",
+          "where": "On a heavy door"
         }
       ],
       "exercises": [
@@ -3429,6 +3443,13 @@
         {
           "k": "tip",
           "x": "〜ては いけません is for rules. To ask a person nicely not to do something, use 〜ないで ください."
+        },
+        {
+          "k": "sign",
+          "jp": "ここから {入|はい}っては いけません。",
+          "en": "You must not go in from here.",
+          "tone": "red",
+          "where": "At a building site"
         }
       ],
       "exercises": [
@@ -4322,6 +4343,10 @@
         {
           "k": "tip",
           "x": "Repeat the directions to be sure: しんごうを {右|みぎ}ですね。 This is polite and very common."
+        },
+        {
+          "k": "mochi",
+          "x": "Most streets in Japan have no names. So people do not say “turn left into Oak Street”. They give directions with landmarks: a convenience store, a bridge, a traffic light. That is why you hear コンビニ, はし and しんごう so often."
         }
       ],
       "exercises": [

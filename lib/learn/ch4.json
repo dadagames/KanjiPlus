@@ -1410,6 +1410,13 @@
         {
           "k": "tip",
           "x": "Telling a date to a Japanese friend, you can leave out the year and say just the month and the day. {何月|なんがつ} {何日|なんにち} is the usual question."
+        },
+        {
+          "k": "sign",
+          "jp": "ふゆやすみ\n12{月|がつ} 28{日|にち} 〜\n1{月|がつ} {5日|いつか}",
+          "en": "Winter holiday: the shop is closed from 28 December to 5 January.",
+          "tone": "yellow",
+          "where": "On the door of a small shop"
         }
       ],
       "exercises": [

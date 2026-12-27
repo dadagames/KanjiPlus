@@ -1010,6 +1010,10 @@
         {
           "k": "tip",
           "x": "To ask someone directly, use their name and **さん** instead of あなた (“you”), which can sound blunt. Ask メイさんは がくせいですか。 instead of あなたは…"
+        },
+        {
+          "k": "mochi",
+          "x": "In a Japanese conversation, はい does not always mean “yes, I agree”. Very often it only means “I am listening”. Listen to people talking and you will hear はい and そうですか all the time. Use them yourself: they make you sound friendly, even when you know only a few words."
         }
       ],
       "exercises": [
@@ -2308,6 +2312,17 @@
         {
           "k": "tip",
           "x": "Asking someone’s age is normal between students. With older people, be careful: it can feel direct."
+        },
+        {
+          "k": "sign",
+          "jp": "ごぜん じゅうじ\n〜 ごご はちじ",
+          "en": "Open from 10 a.m. to 8 p.m.",
+          "tone": "yellow",
+          "where": "On a shop door"
+        },
+        {
+          "k": "mochi",
+          "x": "Station boards and cinema tickets often use the 24-hour clock instead. After noon, take away 12: 20:00 is ごご はちじ, and 15:30 is ごご さんじはん."
         }
       ],
       "exercises": [

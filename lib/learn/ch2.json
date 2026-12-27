@@ -2593,6 +2593,13 @@
         {
           "k": "tip",
           "x": "In shops the price is usually written in digits, like 300{円|えん} or ¥300. Read it as you would the kanji: さんびゃくえん."
+        },
+        {
+          "k": "sign",
+          "jp": "コーヒー 400{円|えん}\nこうちゃ 350{円|えん}\nケーキ 300{円|えん}",
+          "en": "Coffee 400 yen, black tea 350 yen, cake 300 yen.",
+          "tone": "white",
+          "where": "On the board outside a small café near the station"
         }
       ],
       "exercises": [

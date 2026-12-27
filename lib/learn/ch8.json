@@ -400,6 +400,38 @@
         {
           "k": "tip",
           "x": "To invite somebody, use **〜ませんか**: いっしょに えいがを {見|み}ませんか。 To say what you want, use **〜たいです**."
+        },
+        {
+          "k": "chat",
+          "title": "Winter holiday plans",
+          "lines": [
+            {
+              "who": "ケン",
+              "jp": "リサさん、ふゆやすみに {何|なに}を したいですか。",
+              "en": "Lisa, what do you want to do in the winter holiday?"
+            },
+            {
+              "who": "リサ",
+              "jp": "わたしは ほっかいどうへ {行|い}きたいです。ゆきを {見|み}たいです。",
+              "en": "I want to go to Hokkaido. I want to see snow."
+            },
+            {
+              "who": "ケン",
+              "jp": "いいですね！ わたしは うちで ねたいです。",
+              "en": "Sounds good! I want to sleep at home."
+            },
+            {
+              "who": "リサ",
+              "jp": "ケンさんは いつも ねたいですね。",
+              "en": "You always want to sleep, Ken."
+            },
+            {
+              "who": "ケン",
+              "jp": "はい。ゆっくり {休|やす}みたいです。",
+              "en": "Yes. I want to rest in peace."
+            }
+          ],
+          "setting": "Monday 16 December, evening. The class ends next week. Ken and Lisa write to each other about the winter holiday."
         }
       ],
       "exercises": [

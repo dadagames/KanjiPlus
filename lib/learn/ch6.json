@@ -1289,6 +1289,43 @@
         {
           "k": "tip",
           "x": "Answer a question with the same verb: ねこは どこに いますか。 いすの {下|した}に います。"
+        },
+        {
+          "k": "chat",
+          "title": "Where is my watch?",
+          "lines": [
+            {
+              "who": "ケン",
+              "jp": "メイさん、わたしの とけいが ありません。",
+              "en": "Mei, my watch is not here."
+            },
+            {
+              "who": "メイ",
+              "jp": "つくえの {上|うえ}に ありませんか。",
+              "en": "Is it not on the desk?"
+            },
+            {
+              "who": "ケン",
+              "jp": "ありません。",
+              "en": "No, it is not."
+            },
+            {
+              "who": "メイ",
+              "jp": "かばんの {中|なか}は？",
+              "en": "What about in your bag?"
+            },
+            {
+              "who": "ケン",
+              "jp": "ありました！ かばんの {中|なか}に ありました。",
+              "en": "Found it! It was in my bag."
+            },
+            {
+              "who": "メイ",
+              "jp": "よかったですね。",
+              "en": "I am glad."
+            }
+          ],
+          "setting": "Friday 1 November, early morning. Ken has to leave for school in five minutes, and his watch is missing. He writes to Mei."
         }
       ],
       "exercises": [
