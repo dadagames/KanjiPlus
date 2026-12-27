@@ -2829,7 +2829,7 @@ function viewHelp(){
       <li><b>Reading help.</b> The bar at the top of each step has switches for furigana (on, kana only or off), spaces between words, and English (tap a line to see it, or always show it). In chapters 1 and 2 there is one more: romaji, the Latin letters above the kana. In dialogues and stories, tap a line to see what it means.</li>
       <li><b>Progress.</b> It is saved with the rest of your progress, so it follows you to your other devices when you are connected. You do not need a WaniKani account for this part.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
-      <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read. Once you have finished some, set Finished stories to Hide and they leave the list, so you do not have to scroll past them. Show brings them back with a ✓.</li>
+      <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read. Once you have finished some, set Finished stories to Hide and they leave the list, so you do not have to scroll past them. Show brings them back with a ✓. Which stories you have finished follows you to your other devices when you are connected; Show or Hide is set on each device.</li>
       <li><b>How you read.</b> When you open a story you choose a style. <i>Beginner</i> shows one sentence at a time with readings, explains every word when you point at it and colours the particles. <i>Intermediate</i> shows the whole story, with readings when you point at them; click a word for its meaning and a sentence for its grammar. <i>Challenge</i> has no readings, and each sentence stays blurred until you click it, with the English shown first. Under the style you can pick the text size, from extra small to extra extra large.</li>
       <li><b>Reading settings.</b> The same settings are on the Stories, Short sentences and News pages and before every text, so you can set them wherever you are. Open a group to change the details: readings, word help, grammar, English, colours and spacing, one sentence at a time, and the challenge. Each group says what is chosen right now, a sentence above the groups shows the effect, and your choices apply to everything you read. While you read, A− and A+ change the text size and Reading options brings the full screen back. In sentence-by-sentence view the arrow keys move on.</li>
       <li><b>Readings and translation.</b> Words you have not learned yet always show their reading (dotted line). A word counts as learned once it reaches Guru on WaniKani, in Extra Vocab or in your saved words, and then its reading fades the way your Readings setting says. Words in none of those lists go by their kanji instead, except readings that cannot be worked out from the kanji (今日 is きょう), which stay until you know the word. In the Readings group of the reading settings you can change the stage, or fade by kanji as before. The Translate button after a sentence shows its English. Your own texts and the news have no English of their own: their Translate button fetches a machine translation from an online service (MyMemory) when you press it, only for that sentence, and keeps it in this browser.</li>
@@ -2929,7 +2929,7 @@ function viewSettings(){
     <p class="muted" style="max-width:70ch">Pick the mnemonics you wrote, turn them into a short code, and post it on the forum. Anyone can load it and choose which of your mnemonics to take, like an Anki deck. Mnemonics they replace are kept under Previous mnemonics.</p>
     <div class="tools" style="margin-top:10px"><button class="btn primary" data-act="mnShare">Share my mnemonics</button><button class="btn" data-act="mnImport">Import shared mnemonics</button></div></section>
   <section class="card"><header><h3>Your data</h3><span class="sub">Saved in this browser${S.user==='_guest'?'':' for '+esc(S.user)}.${S.storeNote?' '+esc(S.storeNote):''}</span></header>
-    <p class="muted">Mnemonics, accepted meanings, extra-kanji progress, saved words, goals and practice history. ${SYNC_URL?'With syncing on, they also follow you to other browsers. A backup file is still a good safety net.':'Back them up if you switch browsers or clear site data.'}${SYNC_URL?' Deleting here also deletes the synced copy.':''}</p>
+    <p class="muted">Mnemonics, accepted meanings, extra-kanji progress, saved words, goals, finished stories and practice history. ${SYNC_URL?'With syncing on, they also follow you to other browsers. A backup file is still a good safety net.':'Back them up if you switch browsers or clear site data.'}${SYNC_URL?' Deleting here also deletes the synced copy.':''}</p>
     <div class="tools" style="margin-top:10px"><button class="btn" data-act="exportBackup">Download backup</button><label class="btn" style="cursor:pointer">Restore from backup<input type="file" id="backupIn" accept=".json,application/json" hidden></label>
       <button class="btn" data-act="wipe">${S.armed?'Click again to delete everything':'Delete my saved data'}</button></div></section>
   ${real?`<section class="card"><header><h3>WaniKani word list</h3><span class="sub">Optional</span></header>
@@ -4024,7 +4024,21 @@ const ST_LEN_TXT={short:'under 60 sentences',medium:'60 to 250 sentences',long:'
 function stKanji(e){if(!e._k){const set=new Set();for(const p of e.paras)for(const s of p)for(const t of s.t)for(const c of tokBase(t))if(isKanjiCh(c))set.add(c);e._k=[...set]}return e._k}
 function stChars(e){if(e._n==null){let n=0;for(const p of e.paras)for(const s of p)for(const t of s.t)n+=[...tokBase(t)].length;e._n=n}return e._n}
 const stMins=e=>Math.max(1,Math.round(stChars(e)/170));
-const stRead=()=>new Set(S.cfg.rdStoryRead||[]);
+/*p133*/
+/* Which stories are finished. A mark is a record in the practice record (S.prac), which is synced: the key is 'r:' + the story's id and the value
+   is [1,0,when] for read or [0,0,when] once it is marked unread again (the record stays, so the un-marking reaches the other devices too).
+   When two devices disagree the newer mark wins, so a story finished on the phone is finished on the laptop as well.
+   Stories finished before this was added were kept per browser in S.cfg.rdStoryRead: stMoveOld() carries them over once. */
+const stRead=()=>{const o=new Set(),p=S.prac||{};for(const k in p){if(k.startsWith('r:')){const v=p[k];if(v&&v[0]===1)o.add(k.slice(2))}}return o};
+function stSetRead(id,on){S.prac['r:'+id]=[on?1:0,0,nowS()];persistLater('prac',()=>S.prac)}
+function stMoveOld(){
+  const old=S.cfg&&S.cfg.rdStoryRead;
+  if(!Array.isArray(old)||!old.length)return;
+  for(const id of old)if(typeof id==='string'&&id&&!S.prac['r:'+id])S.prac['r:'+id]=[1,0,1];
+  S.cfg.rdStoryRead=[];
+  LS.set(ukey('prac'),S.prac);LS.set(ukey('cfg'),S.cfg);
+  syncSoon();
+}
 const stTitleHtml=(e,c,hide)=>e.title.map(t=>rdTok(t,c,hide)).join('');
 const rdSrc=()=>S.cfg.rdKind!=='sentences'&&S.rs?S.rs:S.rd;
 /* "My progress" shows the stories that use few kanji you have not met; "A JLPT level" shows that level in reading order */
@@ -4795,7 +4809,7 @@ document.addEventListener('click',e=>{
     case'sthide':setCfg('rdHideRead',!!+d.v);break;
     case'stopen':openStory(+d.i);break;
     case'stback':{const y=S.rs&&S.rs._y;S.rs=null;render();scrollTo(0,y||0);break}
-    case'stdone':{if(!S.rs)break;const id=stId(STORIES[S.rs.i]),a=new Set(S.cfg.rdStoryRead||[]);if(a.has(id))a.delete(id);else{a.add(id);gCount('rd')}S.cfg.rdStoryRead=[...a];persistLater('cfg',()=>S.cfg);render();break}
+    case'stdone':{if(!S.rs)break;const id=stId(STORIES[S.rs.i]),was=stRead().has(id);stSetRead(id,!was);if(!was)gCount('rd');render();break}
     case'stnext':{if(!S.rs)break;const n=stNext(S.rs.i);if(n!=null){const y=S.rs._y;openStory(n,true);S.rs._y=y}break}
   }
 });
@@ -5946,7 +5960,7 @@ function syncCardHtml(){
   if(!SYNC_URL)return`<section class="card"><header><h3>Sync across devices</h3></header><p class="muted">Not set up for this copy of KanjiPlus, so your progress is saved in this browser only. Use the backup buttons below to move it to another browser.</p></section>`;
   return`<section class="card"><header><h3>Sync across devices</h3><span class="sub" id="syncStatus">${syncStatusHtml()}</span></header>${syncChoiceHtml()}
     <div class="tools" style="margin-top:8px"><button class="btn" data-act="syncNow"${syncActive()?'':' disabled'}>Sync now</button></div>
-    <p class="hint">Your mnemonics, accepted meanings and extra-kanji progress follow your WaniKani username to any browser where you enter your token.</p></section>`;
+    <p class="hint">Your mnemonics, accepted meanings, extra-kanji progress and the stories you have finished follow your WaniKani username to any browser where you enter your token.</p></section>`;
 }
 
 /* ---------- quiz ---------- */
@@ -6894,6 +6908,7 @@ function switchUser(name){
   S.syn=LS.get(ukey('syn'))||{};S.synT=LS.get(ukey('synT'))||{};S.prac=LS.get(ukey('prac'))||{};
   const c=LS.get(ukey('cfg'))||{};
   S.cfg=Object.assign(defaultCfg(),c);S.cfg.src=Object.assign({joyo:true,freq:true,jlpt:true},c.src||{});S.cfg.vlv=Object.assign(defaultCfg().vlv,c.vlv||{});
+  stMoveOld();
   S.sel.clear();S.lesson=null;p4Reload();
   kxNeed();
 }
@@ -9847,6 +9862,7 @@ document.addEventListener('change',e=>{
       for(const k in j.mnemH||{}){const a=S.mnemH[k]||(S.mnemH[k]=[]);for(const e of j.mnemH[k])if(!a.some(x=>x.x===e.x))a.push(e);a.sort((x,y)=>y.t-x.t);a.length=Math.min(a.length,12)}
       for(const k in j.syn||{}){const a=S.syn[k]||(S.syn[k]=[]);let add=false;for(const v of j.syn[k])if(!a.includes(v)){a.push(v);add=true}if(add)S.synT[k]=t}
       Object.assign(S.prac,j.prac||{});
+      if(j.cfg&&Array.isArray(j.cfg.rdStoryRead))for(const id of j.cfg.rdStoryRead)if(typeof id==='string'&&id&&!S.prac['r:'+id])S.prac['r:'+id]=[1,0,1];
       for(const n of ['srs','mnem','mnemT','mnemS','mnemH','syn','synT','prac'])persistLater(n,()=>S[n]);flushAll();
       toast('Backup restored.');render();
     }catch(err){toast('That file is not a KanjiPlus backup.')}
