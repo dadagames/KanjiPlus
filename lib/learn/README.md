@@ -116,30 +116,40 @@ The lessons teach kanji slowly, and only N5 ones: the ten chapters together intr
 
 A word may carry `"old": "{私|わたし}"`, the spelling it had before a kanji was left out (see "Kanji in the lessons"): a learner who types the old spelling is still right, and a review schedule that was started under the old spelling moves to the new one.
 
-`{ "g": "..." }` starts a group with a heading. Exercises for a word list are made from the words themselves (meaning, typing the word, typing the reading, matching), so a `vocab` step needs no `exercises`. Add `exercises` only for extra questions. Start a word with `〜` for endings (such as `〜さん`): it is left out of the typing questions.
+An item without `jp` is not a word. `{ "g": "Heading", "blocks": [ … ] }` starts a group: the heading, then its blocks (`p`, `culture`, `note`, `tip`, `warn`, `mochi`, `scene`, `ex`: the same kinds as in a grammar step), then the words that follow. `{ "blocks": [ … ] }` on its own is a break between two groups of words, for a note, a little scene or a tip from Mochi in the middle of a list. Keep a group to three to six words: a long list is hard to remember, and the notes and scenes between the groups are what make the words stay. Exercises for a word list are made from the words themselves (meaning, typing the word, typing the reading, matching), so a `vocab` step needs `exercises` only for extra questions, such as questions about its scene. Start a word with `〜` for endings (such as `〜さん`): it is left out of the typing questions.
 
-#### Making a word list fun: tip, scene, pictures, examples and clues
+#### Making a word list followable: groups, scenes, examples and clues
 
 A word list is more than twelve words to learn by heart. These fields are all optional, and each one only adds to the step:
 
 ```json
-{ "id": "v1", "type": "vocab", "title": "Home", "sub": "Rooms and things", "min": 8,
-  "intro": "One line of explanation.",
-  "tip": "How to learn this group: look for the pattern. **Bold** and {漢字|かんじ} work as everywhere.",
+{ "id": "v1", "type": "vocab", "title": "Home", "sub": "Rooms and things", "min": 9,
+  "intro": "One or two lines of explanation.",
   "scene": { "title": "Where is Mochi?", "setting": "Thursday 31 October, evening, in the house.",
-    "lines": [ { "who": "さとう", "jp": "モチが いません！**台所**にも いません。", "en": "Mochi is not here! He is not in the kitchen either." } ] },
+    "lines": [ { "n": "Sato-san looks under the table." },
+               { "who": "さとう", "jp": "モチが いません！**台所**にも いません。", "en": "Mochi is not here! He is not in the kitchen either." } ] },
+  "apart": [ ["台所", "部屋"] ],
   "items": [
-    { "g": "Rooms", "jp": "台所", "en": "kitchen",
-      "pic": "🍳", "ex": { "jp": "台所で ご飯を 作ります。", "en": "I cook in the kitchen." }, "clue": "Optional extra line when the word is opened." }
+    { "g": "Rooms", "blocks": [ { "k": "p", "x": "A line about this group of words." } ] },
+    { "jp": "台所", "en": "kitchen", "ex": { "jp": "台所で ご飯を 作ります。", "en": "I cook in the kitchen." }, "clue": "Optional extra line when the word is opened." },
+    { "blocks": [ { "k": "scene", "title": "In the kitchen", "lines": [ { "n": "…" }, { "who": "ケン", "jp": "…", "en": "…" } ] },
+                  { "k": "mochi", "x": "A tip from Mochi about the words above." } ] }
   ] }
 ```
 
-- `tip` is shown in a box with the school cat Mochi as its guide, above the list. It says how to remember the group of words, not what each word means.
-- `scene` is a small episode of the storyline that uses the step's words in a real situation, shown as chat bubbles with the speakers' faces, just like a dialogue (`who` works the same way; a name that is not known gets a grey circle). `title` and `lines` (at least five) are needed, `setting` is optional. Put the step's words in `**bold**` in `jp` so that a learner sees them stand out. The scene may use only grammar that the learner has met in the chapter so far.
-- `pic` is one emoji shown beside the word, as a memory aid. It is not a question.
-- `ex` is an example sentence `{ "jp": "...", "en": "..." }`. It has to contain the word's `jp` exactly once, spelled the same way (a verb in the same ます form as in the list; a word that starts with `〜` is the exception). Words with an example, a clue or a picture open when a learner taps them (or presses Enter or Space on them), and the list stays a plain list for a word without any of them.
+- `scene` is the story of the step: a small episode that uses the step's words in a real situation, shown last, as chat bubbles with the speakers' faces, just like a dialogue (`who` works the same way; a name that is not known gets a grey circle). `title` and `lines` are needed, `setting` is optional. Put the step's words in `**bold**` in `jp`. A line without `who` and `jp` but with `n` is **narration**: a sentence of English between the bubbles that says where we are, who comes in and what happens. A reader who is still learning cannot follow bare lines like すみません / こちらこそ / ありがとう, so a scene has narration at every change of place or time and a reason for every line. A scene may be long (15 to 25 lines): the longer it is, the more it repeats the words. It may use only grammar and words that the learner has met so far, and every speaker must keep to the facts of the story (ages, countries, majors) that other steps state.
+- Little scenes inside the `blocks` of a group work the same way. They show the words of that group in use, right under the words, and they may happen on any day of the story; the step's own `scene` is the one that moves the story forward.
+- `mochi` blocks (a tip from Mochi the cat) go inside a group, where they say how to remember the words above. The old step field `tip` is still shown after the list, but new steps do not use it.
+- Word cards have no pictures. An old `pic` field is ignored; do not add it.
+- `ex` is an example sentence `{ "jp": "...", "en": "..." }`. It has to contain the word's `jp` exactly once, spelled the same way (a verb in the same ます form as in the list; a word that starts with `〜` is the exception). Words with an example or a clue open when a learner taps them (or presses Enter or Space on them), and the list stays a plain list for a word without either.
 - `clue` is one short line that helps to remember or place the word: how it is built, a word that it hides in, or a small thing about life in Japan. Avoid claims that can go out of date.
-- With `ex`, the practice of the step also asks **gap questions**: the sentence with the word taken out (written `＿＿＿`), and the learner types the missing word. About three in four of the questions for words with an example are made this way, and each example is used once per practice set. A gap question is always typed, never multiple choice, and after a wrong answer it shows the whole sentence. Chapter tests never use the gap questions, so a test stays as hard as before.
+- With `ex`, the practice of the step (and the test) also asks **gap questions**: the sentence with the word taken out (written `＿＿＿`), and the learner types the missing word. Most questions for words with an example are made this way, and each example is used once per practice set. A gap question is always typed, never multiple choice, and after a wrong answer it shows the whole sentence.
+- Typed questions must be fair. A learner who knows the word must never be marked wrong, and the question must say which answer it wants:
+  - `ask`: the question for this word, in place of "Type “…” in Japanese." Use it when the English alone fits two words (“Excuse me” and “I’m sorry”, “How do you do?” and “Pleased to meet you”): say the situation in it, for example “You have just told someone your name. Which words do you add?”.
+  - `alt`: other answers that count as this word itself (for example どうぞよろしくおねがいします for どうぞよろしく).
+  - `ok`: `[ { "a": ["よろしく"], "note": "Also right. …" } ]`, answers that are right too, with a note that is shown after a right answer. The casual form of a polite word (ございます, です and ます endings left off) is accepted automatically, with a note.
+  - `near` and `hint`: as in the exercise fields below; `hint` is also shown with the generated typed questions.
+  - two words with almost the same English must not stand in for each other: give each a different `ask`, and list them in the step's `apart` (lists of words, spelled as in `jp` without readings), so that they are never offered together as choices in a multiple-choice or matching question.
 - Keep to the kanji rule above in every one of these fields: a kanji that is not introduced yet is written as its reading, in `{漢字|よみ}` form or in kana.
 
 ### `grammar`: explanation, examples and exercises
@@ -219,7 +229,26 @@ A `kana` step has `blocks` like a grammar step, with two more block kinds, and `
 - Add `"big": 1` to an exercise to show its kana in a large size (kana drills use it for `mc` and `match`).
 - Every `kana` step shows a card at the bottom, "Write these hiragana" (or katakana), that opens the Writing page's lessons for the kana of that step. The kana are taken from the charts of the step: the single kana of every `kana` block (a chart of 8 or more rows made only of single kana is a review chart and is skipped), and the small kana (ゃ ゅ ょ ァ ィ and so on) inside combined sounds such as きゃ. Add `"write": "っ"` to the step for kana that are taught in the text and not in a chart (a string of kana, in any order). The stroke data is in `index.html` (`KWK`), for every hiragana and katakana, the voiced and p-sounds, the small kana and ー. A step with no kana to write shows no card.
 - Only use kana that earlier steps taught in the words and the questions of a step.
-- Put the `kana` steps after the normal steps (vocabulary, grammar, dialogues, story, practice) and before the test, so a learner meets real Japanese first and the writing systems as a separate track. The steps are done in the order of `parts`, and progress is saved under each step's `id`, so the order can change without losing anything.
+- Spread the `kana` steps through the chapter, between the word and grammar steps, so that no more than a few characters arrive at a time and a learner never has a whole block of kana to get through at the end; keep at least one other step between two `kana` steps. A kana step may only use words that are taught before it or that the learner can read with the kana taught so far. The steps are done in the order of `parts`, and progress is saved under each step's `id`, so the order can change without losing anything.
+
+### `kanji`: a step on the kanji of the chapter
+
+A chapter that introduces four or more kanji (ch1 to ch7) gets one `kanji` step, placed once the learner has met the kanji in the words. A chapter with one to three kanji gets none: they are covered by the words. A `kanji` step has `blocks` like a grammar step, with one more block kind, `kj`, and `exercises`.
+
+```json
+{ "id": "j1", "type": "kanji", "title": "Your first kanji", "sub": "The 14 kanji of this chapter, one by one", "min": 12,
+  "blocks": [
+    { "k": "p", "x": "An introduction." },
+    { "k": "h", "x": "The numbers" },
+    { "k": "kj", "c": "四", "m": "four", "on": "シ", "kun": "よん・よ-", "x": "How to remember it.",
+      "w": [ { "jp": "{四|よん}", "en": "4" } ] }
+  ],
+  "exercises": [ ... ] }
+```
+
+- `kj` is one kanji: `c` the character, `m` its meaning, `on` and `kun` the readings (either may be left out), `x` the story that helps to remember it and `w` the words of this chapter that use it. Every kanji of the chapter's `kanji` list is shown once, grouped by headings.
+- The questions ask for the meaning (both ways), the reading of numbers and words, and a match. Show a bare kanji in a question with `"jp": "{四|よん}", "plain": 1, "big": 1` (the reading in the markup is only for the checks; `plain` hides it). Accept every common reading of the number or word in `a`.
+- Like a word step, a `kanji` step ends with the card that adds its kanji to the learner's review and to the Writing page. Add `"kanji": ["一", "二"]` to the step to add only some of the chapter's kanji.
 
 ### `practice` and `test`
 
@@ -266,6 +295,7 @@ Other fields every exercise may have:
 | `ctx` | A list of lines of Japanese (with `{漢字|かんじ}` as usual) shown in a box above the question, for questions about a short text. Use it for every reading question in a test. |
 | `k` | The part of the test the question belongs to (see `test`). |
 | `more` | Extra accepted answers for a typed question, in the same form as `a`. Use it for the spelling a word had before a kanji was left out of the chapter, so that a learner who knows the kanji is still right. |
+| `ok` | Other right answers, each with a note: `[{ "a": ["よろしく"], "note": "Also right. …" }]`. The learner is marked right and sees the note. Use it for answers that are fine but not the one the lesson teaches (the casual form, a shorter way to say it). |
 | `near` | Wrong answers that are worth a second try, for a typed question: `[{ "a": ["ありがとう"], "say": "That is the casual form. Add ございます to make it polite." }]`. If the learner types one of the `a` answers (in kana), the page shows `say` (with the title `title`, default "Use the polite form.") and lets them fix the answer or hand it in as it is. |
 
 In a practice step or a lesson step a wrong answer comes back later in the same run, and the score is the share answered right at the first try, shown as a percentage. In a test every question is asked once and the score is the share of questions answered right (see `test`). The chapter page shows each step's best score; a step counts as done after its first finished run, and a test only when it reaches the pass mark. In practice, prefer typing and building sentences to multiple choice and matching: a learner can guess a multiple-choice question without knowing the answer.

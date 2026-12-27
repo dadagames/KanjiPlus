@@ -1278,7 +1278,16 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljtag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);white-space:nowrap}
 .ljtag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc,var(--ink3))}
 .ljtag.t-vocab{--tc:var(--voc)}.ljtag.t-grammar{--tc:var(--s1)}.ljtag.t-dialogue{--tc:var(--s2)}
-.ljtag.t-kana{--tc:var(--app)}.ljtag.t-reading{--tc:var(--s3)}.ljtag.t-practice{--tc:var(--kan)}.ljtag.t-test{--tc:var(--ink)}
+.ljtag.t-kana{--tc:var(--app)}.ljtag.t-reading{--tc:var(--s3)}.ljtag.t-practice{--tc:var(--kan)}.ljtag.t-test{--tc:var(--ink)}.ljtag.t-kanji{--tc:var(--kan)}
+.ljkjb{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);margin:6px 0}
+.ljkjg{font-size:58px;line-height:1.15;min-width:66px;text-align:center;color:var(--ink)}
+.ljkjm{min-width:0;display:grid;gap:4px}
+.ljtext h4.ljkjh{margin:0;font-size:17px;line-height:1.3;color:var(--ink);text-transform:none;letter-spacing:0}
+.ljkjr{margin:0;display:flex;flex-wrap:wrap;gap:2px 18px;color:var(--ink);font-size:17px}
+.ljkjr small{margin-right:4px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.ljkjm .ljvoc{margin-top:4px}
+@media(max-width:430px){.ljkjb{grid-template-columns:1fr}.ljkjg{text-align:left;font-size:52px}}
+.ljnarr{margin:2px auto;max-width:36em;padding:2px 10px;text-align:center;font-size:13.5px;line-height:1.55;color:var(--ink2);font-style:italic}
 @media(max-width:560px){.ljstep{grid-template-columns:auto 1fr}.ljmeta{grid-column:2;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}}
 .ljbody{margin-top:12px;display:grid;gap:12px}
 .ljbody .card{padding:16px}
@@ -1605,7 +1614,6 @@ lj-t.ljwon{background:color-mix(in srgb,var(--s1) 22%,transparent);text-decorati
 /* p114: richer word steps */
 .ljscene{margin:14px 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
 .ljtext h4.ljsct{margin:12px 0 2px;font-size:17px;line-height:1.3;color:var(--ink);text-transform:none;letter-spacing:0}
-.ljsct::before{content:"🎬";margin-right:8px;font-size:.9em}
 .ljscene .ljtalk{margin-top:8px}
 .ljscene .ljbub{background:var(--card)}
 .ljscene .ljbub.r{background:var(--card)}
@@ -1613,7 +1621,6 @@ lj-t.ljwon{background:color-mix(in srgb,var(--s1) 22%,transparent);text-decorati
 .ljscene .ljbt .jp{font-size:18px}
 .ljv.lj-sp .ljtip p,.ljv.lj-sp .ljwcl{word-break:keep-all;overflow-wrap:anywhere}
 .ljchat{border:2px solid var(--line);border-radius:22px;padding:12px 12px 14px}
-.ljchat .ljsct::before{content:"📱"}
 .ljchat .ljbub{border-radius:18px;background:var(--card)}
 .ljchat .ljbub.r{background:var(--card2);background:color-mix(in srgb,var(--good) 16%,var(--card))}
 .ljsign{margin:14px auto;max-width:380px;display:grid;gap:8px;text-align:center}
@@ -10069,7 +10076,7 @@ document.addEventListener('change',e=>{
 const LJ={idx:null,vols:null,ch:{},err:{},pend:{},run:null,cover:false,bar:false,lastKp:'dashboard',lastLj:'learn',lastRoute:''};
 const isLj=r=>r==='learn'||/^learn-/.test(r||'');
 function ljParse(r){const m=/^learn(?:-([a-z0-9]+)(?:-([a-z0-9]+))?)?$/.exec(r||'');return m?{ch:m[1]||'',part:m[2]||''}:null}
-const LJ_TYPES={vocab:'Words',grammar:'Grammar',dialogue:'Dialogue',reading:'Story',practice:'Practice',test:'Test',kana:'Kana'};
+const LJ_TYPES={vocab:'Words',grammar:'Grammar',dialogue:'Dialogue',reading:'Story',practice:'Practice',test:'Test',kana:'Kana',kanji:'Kanji'};
 
 /* ---- what the reader chose: furigana, spaces between words, English ---- */
 function ljCfg(){const c=S.cfg||{};return{furi:c.ljFuri==='kana'||c.ljFuri==='kanji'?c.ljFuri:'ruby',sp:c.ljSp!==0,en:c.ljEn==='all'?'all':'tap',ro:c.ljRo!==0,wm:c.ljWm!==0}}
@@ -10271,7 +10278,7 @@ function ljRomMode(){
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
 /* the parts of a test, for the score by part at the end */
-const LJ_V='10';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_V='12';/* raise it when the lesson files change in a way an older page cannot read */
 const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
   ljKjSeal();
@@ -10335,7 +10342,7 @@ function ljTabOf(r){
 function ljChStat(m){
   const ch=LJ.ch[m.id];
   if(!ch)return{steps:m.steps|0,words:m.words|0,kanji:m.kanji|0};
-  return{steps:ch.parts.length,words:ch.parts.reduce((a,p)=>a+(p.type==='vocab'?(p.items||[]).filter(w=>!w.g).length:0),0),kanji:(ch.kanji||[]).length};
+  return{steps:ch.parts.length,words:ch.parts.reduce((a,p)=>a+(p.type==='vocab'?(p.items||[]).filter(w=>w&&w.jp).length:0),0),kanji:(ch.kanji||[]).length};
 }
 const ljCrumbTop=chId=>{const v=ljVolOf(chId);return'<a href="#learn">Learn Japanese</a>'+(v?` › <a href="#learn-${esc(v.id)}">${esc(v.name)}</a>`:'')};
 
@@ -10556,7 +10563,7 @@ function ljChapterPage(ch){
 
 /* ---- a step: words, grammar, dialogue, story, practice or test ---- */
 function ljCount(p){
-  const n=(p.items||[]).length;
+  const n=(p.items||[]).filter(w=>w&&w.jp&&w.en).length;/*p142*/
   if(p.type==='test')return p.count||20;
   return(p.exercises||[]).length+(p.type==='vocab'?Math.min(14,n)+(n>=4?1:0):0);
 }
@@ -10569,13 +10576,13 @@ function ljPartPage(ch,part){
   const r=ljRec(ch.id,part.id),n=ljCount(part);
   let body='';
   if(part.type==='vocab')body=ljVocab(part);
-  else if(part.type==='grammar')body=(part.blocks||[]).map(ljBlock).join('');
+  else if(part.type==='grammar'||part.type==='kanji')body=(part.blocks||[]).map(ljBlock).join('');
   else if(part.type==='kana')body=((part.blocks||[]).some(b=>b.k==='kana')?`<div class="tools"><button type="button" class="btn sm" data-lj="kcover" aria-pressed="${!!LJ.kcover}">${LJ.kcover?'Show the romaji':'Cover the romaji'}</button><span class="hint">${LJ.kcover?'Tap a character to see its romaji.':'Cover the romaji in the charts to test yourself.'}</span></div>`:'')+(part.blocks||[]).map(ljBlock).join('')+ljKanaWrite(ch,part);
   else if(part.type==='dialogue')body=ljDialogue(part);
   else if(part.type==='reading')body=ljReading(part);
   else if(part.type==='test')body=`<p class="ljp">This test has ${n} questions about the whole chapter: words you type, grammar, translating into Japanese, numbers and time, and short texts to read. They are not the questions from the steps, and a new run brings questions you have not seen lately.</p><p class="ljp"><b>No help.</b> There are no hints: no English on tap and no romaji.${ljRomMode()==='kata'?' Only katakana keeps its romaji, because you learn katakana in chapter 2.':''}</p><p class="ljp"><b>One go each.</b> Every question is asked once. The bar fills green for every answer you get right and red for every one you get wrong.</p><p class="ljp"><b>Then revision.</b> When the bar is full, your score is final. After that you can go over the questions you missed, or skip that.</p><p class="ljp"><b>Close answers.</b> If you are only a letter or two off, or you use the casual form, you get a chance to fix it before it counts. You can type katakana with capital letters or the ア button.</p><p class="ljp">You need ${part.pass||80}% to pass, and you can take the test as often as you like.</p>`;
   else if(part.type==='practice')body=`<p class="ljp">${n} questions that mix everything from this chapter. A wrong answer comes back later until you get it right.</p>`;
-  const kjc=part.type==='vocab'?ljKjStepCard(ch,part):'';
+  const kjc=part.type==='vocab'?ljKjStepCard(ch,part):part.type==='kanji'?ljKjCard((part.kanji&&part.kanji.length?part.kanji:ljKjList(ch)).filter(c=>KWd[c]),'Add these kanji to your review','Tap a kanji to add it to your review, or add them all. In Review you type the meaning and a reading, and on the Writing page you learn to write them. You can also do this later from the chapter page.'):'';
   const tried=!!(r&&r.c&&!r.d);
   const act=n?`<div class="card ljact">${r&&r.d?`<span class="ljdone">✓ Done <span class="muted">best ${r.b}%</span></span>`:tried?`<span class="muted">${n} questions · best so far ${r.b}%, pass mark ${part.pass||80}%</span>`:`<span class="muted">${n} questions</span>`}<span class="grow"></span><button type="button" class="btn primary" data-lj="start">${r&&r.d?'Practise again':part.type==='test'?(tried?'Try the test again':'Start the test'):'Practise'}</button></div>`:'';
   const nav=`<div class="ljnav">${pv?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(pv.id)}">← ${esc(pv.title)}</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">← Chapter ${esc(ch.id)}</a>`}${nx?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(nx.id)}">${esc(nx.title)} →</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">Back to the chapter</a>${nxc?`<a class="btn" href="#learn-${esc(nxc.id)}">Chapter ${esc(nxc.id)} →</a>`:''}`}</div>`;
@@ -10587,13 +10594,23 @@ function ljVocab(part){
   let open=false;
   h+=`<div class="${LJ.cover?'ljcover':''}">`;
   for(const w of part.items||[]){
-    if(w.g){if(open)h+='</ul>';h+=`<h4 class="ljgh" style="margin:10px 0 6px">${ljInline(w.g)}</h4><ul class="ljvoc">`;open=true;if(!w.jp)continue/*p139,p140: a heading that has no word of its own*/}
-    else if(!open){h+='<ul class="ljvoc">';open=true}
+    if(w.g||!w.jp){/*p142: a heading, or a break with notes and a little scene between two groups of words*/
+      if(open){h+='</ul>';open=false}
+      if(w.g)h+=`<h4 class="ljgh" style="margin:10px 0 6px">${ljInline(w.g)}</h4>`;
+      if(w.blocks)h+=w.blocks.map(ljBlock).join('');
+      if(!w.jp)continue;
+    }
+    if(!open){h+='<ul class="ljvoc">';open=true}
     const more=!!((w.ex&&w.ex.jp)||w.clue);
-    h+=`<li class="ljw${more?' ljwe':''}" data-lj="wrd"${more||LJ.cover?' tabindex="0" role="button"':''}${more?' aria-expanded="false"':''}><span class="jp ljwj">${w.pic?`<span class="ljwp" aria-hidden="true">${esc(w.pic)}</span>`:''}${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span>${more?'<span class="ljwc" aria-hidden="true">▾</span>':''}${w.note?`<span class="ljwn">${ljInline(w.note)}</span>`:''}${more?ljWordMore(w):''}</li>`;
+    h+=`<li class="ljw${more?' ljwe':''}" data-lj="wrd"${more||LJ.cover?' tabindex="0" role="button"':''}${more?' aria-expanded="false"':''}><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span>${more?'<span class="ljwc" aria-hidden="true">▾</span>':''}${w.note?`<span class="ljwn">${ljInline(w.note)}</span>`:''}${more?ljWordMore(w):''}</li>`;
   }
   h+=(open?'</ul>':'')+'</div>';
   return h+ljTipBox(part.tip)+ljScene(part);/*p136: the words come before the scene that uses them*/
+}
+/* a kanji of a Kanji step: the character, its meaning and readings, how to remember it, and the words of the chapter that use it */
+function ljKjBlock(b){
+  const ws=b.w||[];
+  return`<section class="ljkjb"><div class="ljkjg jp" lang="ja" aria-hidden="true">${esc(b.c)}</div><div class="ljkjm"><h4 class="ljkjh">${ljInline(b.m||'')}</h4>${b.on||b.kun?`<p class="ljkjr">${b.on?`<span><small>On</small> <span class="jp" lang="ja">${esc(b.on)}</span></span>`:''}${b.kun?`<span><small>Kun</small> <span class="jp" lang="ja">${esc(b.kun)}</span></span>`:''}</p>`:''}${b.x?`<p class="ljp">${ljInline(b.x)}</p>`:''}${ws.length?`<ul class="ljvoc ljwords">${ws.map(w=>`<li class="ljw"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul>`:''}</div></section>`;
 }
 function ljBlock(b){
   switch(b.k){
@@ -10606,6 +10623,7 @@ function ljBlock(b){
     case'kana':return ljKanaChart(b);
     case'scene':case'chat':return ljBlockScene(b);/*p125*/
     case'mochi':return ljTipBox(b.x);
+    case'kj':return ljKjBlock(b);/*p142*/
     case'sign':return ljSign(b);
     case'words':return`<ul class="ljvoc ljwords">${(b.items||[]).map(w=>`<li class="ljw${[...String(w.jp)].length>6?' ljwide':''}"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul>`;
     case'ex':return`<div class="ljex"><div class="ljexj"><span class="jp"${ljWm(b.jp)}>${ljJp(b.jp)}</span></div>${b.gl?`<div class="ljgl">${b.gl.map(g=>`<span class="ljglc"><span class="jp">${ljJp(g[0])}</span><small>${ljInline(g[1])}</small></span>`).join('')}</div>`:''}<div class="ljexe">${ljInline(b.en)}</div>${b.note?`<div class="ljexn">${ljInline(b.note)}</div>`:''}</div>`;
@@ -10684,7 +10702,7 @@ function ljFace(l,size){
 function ljLegend(lines){
   const seen=[],out=[];
   for(const l of lines){
-    if(seen.includes(l.who))continue;seen.push(l.who);
+    if(!l.who||seen.includes(l.who))continue;seen.push(l.who);
     const id=ljCastId(l.who);
     out.push(`<span class="ljlg">${ljFace(l,28)}<span>${id?esc(LJ_CAST[id].n):''} <small class="jp" lang="ja">${esc(l.who)}</small></span></span>`);
   }
@@ -10706,8 +10724,8 @@ function ljMochiLine(pct){return pct>=90?'Mochi approves.':pct>=70?'Mochi is ple
 /* p114 */
 /* ---- richer word steps: a scene with the characters, a tip from Mochi, pictures, examples and clues ---- */
 function ljTalk(lines,size){
-  const who=[],c=ljCfg();for(const l of lines||[])if(!who.includes(l.who))who.push(l.who);
-  return'<div class="ljtalk">'+(lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljline ${k%2?'r':'l'}"><span class="ljfc" aria-hidden="true">${ljFace(l,size)}</span><div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp"${ljWm(l.jp)}>${ljBold(ljJp(l.jp))}</span></div><div class="ljben">${ljInline(l.en)}</div></div></div>`}).join('')+'</div>';
+  const who=[],c=ljCfg();for(const l of lines||[])if(l.who&&!who.includes(l.who))who.push(l.who);
+  return'<div class="ljtalk">'+(lines||[]).map(l=>{if(!l.who)return`<p class="ljnarr">${ljInline(l.n||'')}</p>`;const k=who.indexOf(l.who);return`<div class="ljline ${k%2?'r':'l'}"><span class="ljfc" aria-hidden="true">${ljFace(l,size)}</span><div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp"${ljWm(l.jp)}>${ljBold(ljJp(l.jp))}</span></div><div class="ljben">${ljInline(l.en)}</div></div></div>`}).join('')+'</div>';
 }
 function ljScene(part){
   const sc=part.scene;if(!sc||!(sc.lines||[]).length)return'';
@@ -10949,15 +10967,24 @@ window.addEventListener('resize',ljWmHide);
 /* ---- exercises: made from the step's own questions, and for words, from the word list ---- */
 const ljClone=x=>JSON.parse(JSON.stringify(x));
 /* a sentence with the word left out: its English is shown, the learner types the missing word */
-function ljClozeQ(w,acc){
+function ljClozeQ(w,acc,ok){
   const e=w.ex;if(!e||!e.jp||!e.en||/^〜/.test(w.jp))return null;
   const i=e.jp.indexOf(w.jp);if(i<0)return null;
-  return{t:'fill',k:'w',wid:ljHash(w.jp),q:'Fill the gap: type the missing word.',jp:e.jp.slice(0,i)+'＿＿＿'+e.jp.slice(i+w.jp.length),en:e.en,a:acc,why:'In full: '+e.jp};
+  return{t:'fill',k:'w',wid:ljHash(w.jp),q:'Fill the gap: type the missing word.',jp:e.jp.slice(0,i)+'＿＿＿'+e.jp.slice(i+w.jp.length),en:e.en,a:acc,ok,near:w.near,hint:w.hint,why:'In full: '+e.jp};/*p143*/
 }
-function ljVocabEx(items,n,withMatch,typed,rank){
+/* the casual form of a polite word is also right when the word is asked for (with a note), and so is anything the word lists under ok */
+function ljOkOf(w,acc){
+  const out=[],seen=new Set(acc.map(a=>ljNorm(ljKana(a))));
+  for(const a of acc)for(const c of ljCasual(ljNorm(ljKana(a))))if(!seen.has(c)){seen.add(c);out.push(c)}
+  const L=out.length?[{a:out,note:'Also right: that is the casual form. The polite form is '+ljKana(acc[0])+'.'}]:[];
+  for(const x of w.ok||[])L.push({a:x.a||[],note:x.note||''});
+  return L.length?L:undefined;
+}
+function ljVocabEx(items,n,withMatch,typed,rank,apart){
   const L=(items||[]).filter(w=>w&&w.jp&&w.en);
   if(!L.length)return[];
-  const others=(w,f)=>{const seen=new Set([f(w)]),out=[];for(const x of shuffle(L.slice())){const v=f(x);if(x===w||seen.has(v))continue;seen.add(v);out.push(v);if(out.length===3)break}return out};
+  const ap=(apart||[]).map(g=>g.map(ljPlain)),sib=(a,b)=>ap.some(g=>g.includes(ljPlain(a.jp))&&g.includes(ljPlain(b.jp)));/*p142: words that mean nearly the same are never shown together as answers*/
+  const others=(w,f)=>{const seen=new Set([f(w)]),out=[];for(const x of shuffle(L.slice())){const v=f(x);if(x===w||seen.has(v)||sib(w,x))continue;seen.add(v);out.push(v);if(out.length===3)break}return out};
   const kinds=typed?['fill','read']:['jp2en','fill','read','fill'],out=[];let k=0;
   const sh=shuffle(L.slice());if(rank)sh.sort((a,b)=>rank(ljHash(b.jp))-rank(ljHash(a.jp)));/* the words asked longest ago first */
   const pool=sh.filter(w=>!typed||!/^〜/.test(w.jp));
@@ -10975,25 +11002,26 @@ function ljVocabEx(items,n,withMatch,typed,rank){
     if(kind==='read'&&(!kanji||tilde))kind=typed?'fill':'jp2en';
     if(kind==='fill'&&tilde)kind='jp2en';
     const kana=ljKana(w.jp).replace(/〜/g,''),acc=[kana,ljPlain(w.jp).replace(/〜/g,'')].concat(w.alt||[],w.old?[ljPlain(w.old).replace(/〜/g,'')]:[]);
-    if(kind==='fill'&&!typed&&w.ex&&!usedEx.has(w.ex.jp)&&Math.random()<.75){const cz=ljClozeQ(w,acc);if(cz){usedEx.add(w.ex.jp);out.push(cz);continue}}
+    const ok=ljOkOf(w,acc);
+    if(kind==='fill'&&w.ex&&!usedEx.has(w.ex.jp)&&(typed||Math.random()<.75)){const cz=ljClozeQ(w,acc,ok);if(cz){usedEx.add(w.ex.jp);out.push(cz);continue}}
     if(kind==='jp2en')out.push({t:'mc',k:'w',wid:ljHash(w.jp),q:'What does this mean?',jp:w.jp,opts:[w.en].concat(others(w,x=>x.en)),a:0});
-    else if(kind==='fill')out.push({t:'fill',k:'w',wid:ljHash(w.jp),q:'Type “'+w.en+'” in Japanese.',a:acc});
+    else if(kind==='fill')out.push({t:'fill',k:'w',wid:ljHash(w.jp),q:w.ask||'Type “'+w.en+'” in Japanese.',a:acc,ok,near:w.near,hint:w.hint});
     else out.push({t:'fill',k:'w',wid:ljHash(w.jp),q:'Type the reading in kana.',jp:w.jp,plain:1,a:acc});
   }
   if(withMatch){
-    const m=shuffle(L.filter(w=>!/^〜/.test(w.jp)).slice()).slice(0,5);
+    const m=[];for(const w of shuffle(L.filter(w=>!/^〜/.test(w.jp)).slice())){if(m.length>=5)break;if(m.some(x=>sib(w,x)||x.en===w.en))continue;m.push(w)}
     if(m.length>=4)out.push({t:'match',q:'Match the words with their meanings.',pairs:m.map(w=>[w.jp,w.en])});
   }
   return out;
 }
 function ljMakeEx(ch,part){
   const own=(part.exercises||[]).map(ljClone);
-  if(part.type==='vocab')return own.concat(ljVocabEx(part.items,14,true));
+  if(part.type==='vocab')return own.concat(ljVocabEx(part.items,14,true,false,null,part.apart));
   if(part.type==='test'){
     /* a test has questions of its own (part.exercises, tagged k) and never reuses the exercises of the steps; the words are asked by typing */
     const items=[];
     for(const p of ch.parts)if(p.type==='vocab')items.push(...p.items);
-    const total=part.count||20,nw=Math.min(part.words!=null?+part.words:Math.round(total*.4),items.length);
+    const total=part.count||20,nw=Math.min(part.words!=null?+part.words:Math.round(total*.4),items.filter(w=>w&&w.jp&&w.en).length);
     const used=new Set();for(const p of ch.parts)if(p.type!=='test')for(const x of p.exercises||[])used.add(ljSig(x));
     const rank=ljRankOf(ch.id,part.id);/* what was asked before comes last, so a new run mostly brings new questions */
     const words=ljVocabEx(items,nw+6,false,true,rank).filter(e=>!used.has(ljSig(e))).slice(0,nw);
@@ -11085,6 +11113,8 @@ function ljUnNudge(v){
 function ljJudgeTyped(it,raw,force){
   const e=it.e,st=it.st,got=ljNorm(raw),list=ljAnsList(e);
   if(list.includes(got)){ljGrade(true,ljScriptNote(e,raw));return}
+  const okx=(e.ok||[]).find(x=>(x.a||[]).some(a=>ljNorm(ljKana(a))===got));/*p142: another right answer, with a note*/
+  if(okx){ljGrade(true,okx.note?{note:okx.note}:undefined);return}
   /* nearly right: a second chance, three times at most, and the same text again counts as handed in */
   if(!force&&st.nudgeFor!==got&&(st.nudges||0)<3){
     const nd=ljNudge(e,got,list);

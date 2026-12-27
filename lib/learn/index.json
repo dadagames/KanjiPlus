@@ -2,7 +2,7 @@
   "v": 2,
   "note": "Part 1 is the first part of the course. More parts will be added here later.",
   "chapters": [
-    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして", "short": "Greet people, say who you are, ask questions, count to 100 and tell the time. You also learn hiragana.", "steps": 23, "words": 60, "kanji": 14, "when": "April", "cast": ["mei", "ken", "tanaka"] },
+    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして", "short": "Greet people, say who you are, ask questions, count to 100 and tell the time. You also learn hiragana.", "steps": 24, "words": 69, "kanji": 14, "when": "April", "cast": ["mei", "ken", "tanaka"] },
     { "id": "2", "file": "ch2.json", "title": "What is this?", "jp": "これは なんですか", "short": "Point at things, say where places are, ask the price and buy things politely. You also learn katakana.", "steps": 23, "words": 85, "kanji": 13, "when": "April and May", "cast": ["lisa", "mei", "ken", "sato"] },
     { "id": "3", "file": "ch3.json", "title": "My day", "jp": "まいにち なにを しますか", "short": "Talk about your day: what you do, when and where. Invite people and say how often you do things.", "steps": 17, "words": 73, "kanji": 11, "when": "June", "cast": ["lisa", "mei", "ken", "john"] },
     { "id": "4", "file": "ch4.json", "title": "Last weekend", "jp": "せんしゅうまつ なにを しましたか", "short": "Talk about the past: yesterday, last weekend, dates, trips and how long things take.", "steps": 15, "words": 88, "kanji": 10, "when": "October", "cast": ["mei", "ken", "anna", "tanaka", "lisa"] },
