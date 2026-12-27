@@ -146,10 +146,24 @@ A word list is more than twelve words to learn by heart. These fields are all op
     { "k": "warn", "x": "Something that often goes wrong." },
     { "k": "note", "x": "A note." },
     { "k": "culture", "x": "Something about daily life in Japan." },
-    { "k": "table", "head": ["", "Polite", "Plain"], "rows": [["is", "です", "だ"]] }
+    { "k": "table", "head": ["", "Polite", "Plain"], "rows": [["is", "です", "だ"]] },
+    { "k": "scene", "title": "At the door", "setting": "Optional line that sets the scene.",
+      "lines": [ { "who": "ケン", "jp": "ただいま。", "en": "I am home." } ] },
+    { "k": "chat", "title": "A message from Ken", "lines": [ { "who": "ケン", "jp": "{今|いま}、{駅|えき}に いる。", "en": "I am at the station now." } ] },
+    { "k": "sign", "jp": "{出口|でぐち}", "en": "Exit.", "where": "In a station", "tone": "green" },
+    { "k": "mochi", "x": "A tip from Mochi the cat." }
   ],
   "exercises": [ ... ] }
 ```
+
+Four blocks make a grammar step livelier, and each one is meant to be useful, not only fun:
+
+- `scene` is a small conversation with the characters' faces, the same bubbles as in a dialogue (tap a line to see the English). Use it to show the pattern in a real situation. `who` works as in a dialogue.
+- `chat` is the same thing in a phone frame, for messages between friends. Use it for short, casual sentences.
+- `sign` is a real sign as you see it in the street. `tone` is `red`, `blue`, `green`, `yellow` or `white`; `where` is an optional small label such as "On a door". Only use signs that exist and are really written that way.
+- `mochi` is a tip from Mochi the cat, the same box that a word list has.
+
+The text of all four follows the kanji rule above, like every other text.
 
 ### `dialogue`
 

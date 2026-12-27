@@ -1563,7 +1563,7 @@ summary.ljrvh::-webkit-details-marker{display:none}
 .ljepb{display:grid;gap:3px;min-width:0}
 .ljepb b{font-size:16.5px}
 .ljepb p{margin:0;line-height:1.45}
-.ljepm{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
+.ljepm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 2px}
 .ljheroh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center}
 .ljheroh>div{display:contents}
 .ljheroh h3{margin:0}
@@ -1593,6 +1593,23 @@ summary.ljrvh::-webkit-details-marker{display:none}
 .ljscene .ljbt{font-size:17px;line-height:1.8}
 .ljscene .ljbt .jp{font-size:18px}
 .ljv.lj-sp .ljtip p,.ljv.lj-sp .ljwcl{word-break:keep-all;overflow-wrap:anywhere}
+.ljchat{border:2px solid var(--line);border-radius:22px;padding:12px 12px 14px}
+.ljchat .ljsct::before{content:"📱"}
+.ljchat .ljbub{border-radius:18px;background:var(--card)}
+.ljchat .ljbub.r{background:var(--card2);background:color-mix(in srgb,var(--good) 16%,var(--card))}
+.ljsign{margin:14px auto;max-width:380px;display:grid;gap:8px;text-align:center}
+.ljsignb{padding:10px 16px;border-radius:10px;border:3px solid #fff;box-shadow:0 0 0 2px #2b2b2b,0 2px 8px rgba(0,0,0,.25);font-weight:700;letter-spacing:.05em}
+.ljsignb .jp{display:block;font-size:26px;line-height:2;color:inherit}
+.ljsignb .jp ruby rt{color:inherit;opacity:.9}
+.ljsignb .ljrr{color:inherit;opacity:.85}
+.ljsign-red .ljsignb{background:#c62828;color:#fff}
+.ljsign-blue .ljsignb{background:#1560b8;color:#fff}
+.ljsign-green .ljsignb{background:#1f7a3f;color:#fff}
+.ljsign-yellow .ljsignb{background:#f6c315;color:#1b1b1b;border-color:#1b1b1b}
+.ljsign-white .ljsignb{background:#fff;color:#1b1b1b;border-color:#1b1b1b;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.25)}
+.ljsign figcaption{font-size:14px;line-height:1.5;color:var(--ink2)}
+.ljsign figcaption b{color:var(--ink)}
+.ljv.lj-sp .ljsign figcaption{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:340px){.ljw .ljwj{font-size:19px}.ljw .ljwp{min-width:0;margin-right:3px;font-size:.8em}}
 .ljgap{white-space:nowrap}
 @media (max-width:340px){.ljscene{padding:10px 8px}.ljscene .ljbub{padding:8px 10px}}
@@ -10218,7 +10235,7 @@ function ljRomMode(){
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
 /* the parts of a test, for the score by part at the end */
-const LJ_V='7';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_V='9';/* raise it when the lesson files change in a way an older page cannot read */
 const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
   ljKjSeal();
@@ -10549,6 +10566,9 @@ function ljBlock(b){
     case'table':if((b.rows||[]).length===1&&(b.head||[]).length>=4){/*p53*/const hd=b.head,r0=b.rows[0];return`<div class="ljstrip" role="list">${hd.map((h,i)=>`<div class="it" role="listitem"><div class="h">${ljAuto(h)}</div><div class="v">${ljAuto(r0[i]==null?'':r0[i])}</div></div>`).join('')}</div>`}
     return`<div class="ljtw"><table class="ljtable"><thead><tr>${(b.head||[]).map(x=>`<th scope="col">${ljAuto(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(x=>`<td>${ljAuto(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case'kana':return ljKanaChart(b);
+    case'scene':case'chat':return ljBlockScene(b);/*p125*/
+    case'mochi':return ljTipBox(b.x);
+    case'sign':return ljSign(b);
     case'words':return`<ul class="ljvoc ljwords">${(b.items||[]).map(w=>`<li class="ljw${[...String(w.jp)].length>6?' ljwide':''}"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul>`;
     case'ex':return`<div class="ljex"><div class="ljexj"><span class="jp">${ljJp(b.jp)}</span></div>${b.gl?`<div class="ljgl">${b.gl.map(g=>`<span class="ljglc"><span class="jp">${ljJp(g[0])}</span><small>${ljInline(g[1])}</small></span>`).join('')}</div>`:''}<div class="ljexe">${ljInline(b.en)}</div>${b.note?`<div class="ljexn">${ljInline(b.note)}</div>`:''}</div>`;
   }
@@ -10568,13 +10588,14 @@ const LJ_CAST={
   lisa:  {n:'Lisa',  jp:'リサ',   sk:'a',hair:'#c8702c',st:'pony',   shirt:'#f0a02e',bg:'#fff0d4'},
   min:   {n:'Min',   jp:'ミン',   sk:'b',hair:'#17161c',st:'side',   shirt:'#7a5cd6',bg:'#e9e2fb'},
   anna:  {n:'Anna',  jp:'アンナ', sk:'a',hair:'#e0b95c',st:'long',   shirt:'#38a8b8',bg:'#d8f1f4'},
-  tanaka:{n:'Tanaka-sensei',jp:'田中先生',sk:'b',hair:'#8d8f98',st:'short',shirt:'#4a5568',bg:'#e6e9ee',acc:'glasses',tie:1},
-  yamada:{n:'Yamada-sensei',jp:'山田先生',sk:'b',hair:'#3b2a22',st:'bun',shirt:'#b65b7a',bg:'#f6e2ea',acc:'glasses'},
+  tanaka:{n:'Tanaka-sensei',jp:'田中先生',sk:'b',hair:'#8d8f98',st:'bun',shirt:'#b65b7a',bg:'#f6e2ea',acc:'glasses'},
+  yamada:{n:'Yamada-sensei',jp:'山田先生',sk:'b',hair:'#3b2a22',st:'short',shirt:'#4a5568',bg:'#e6e9ee',acc:'glasses',tie:1},
   sato:  {n:'Sato-san',jp:'さとうさん',sk:'b',hair:'#6c6a72',st:'bun',shirt:'#6aa84f',bg:'#e5f2dc',apron:1},
   man:   {n:'A man',jp:'男の人',sk:'b',hair:'#2b2625',st:'short',shirt:'#8a6f55',bg:'#efe8df'},
   woman: {n:'A woman',jp:'女の人',sk:'b',hair:'#3a2a26',st:'bob',shirt:'#c26d5c',bg:'#f6e6e1'},
   shop:  {n:'Shop assistant',jp:'店の人',sk:'a',hair:'#4a3328',st:'short',shirt:'#e24b4b',bg:'#fde0e0',apron:1,hat:1},
   doctor:{n:'Doctor',jp:'医者',sk:'b',hair:'#2b2625',st:'side',shirt:'#f4f6f8',bg:'#dff1f5',coat:1},
+  police:{n:'Police officer',jp:'お巡りさん',sk:'a',hair:'#2b2625',st:'short',shirt:'#33486e',bg:'#dde6f5',cap:'police'},
 };
 const LJ_HAIR={
   /* [behind the head, in front of the forehead] drawn in a 64x64 box, head centre (32,29) radius 15 */
@@ -10599,7 +10620,8 @@ function ljAvatar(id,size,opt){
   if(c.acc==='glasses')acc='<g fill="none" stroke="#2c2c34" stroke-width="1.4"><circle cx="26.2" cy="30.6" r="4.4"/><circle cx="37.8" cy="30.6" r="4.4"/><path d="M30.6 30.4h2.8"/></g>';
   const body=c.coat?`<path d="M9 64c0-9.5 7.4-15.5 23-15.5S55 54.5 55 64z" fill="#fff"/><path d="M26 49l6 9 6-9" fill="none" stroke="#9fb3c2" stroke-width="1.6"/><circle cx="32" cy="58.5" r="1.2" fill="#6aa7c9"/>`
     :`<path d="M9 64c0-9.5 7.4-15.5 23-15.5S55 54.5 55 64z" fill="${c.shirt}"/>`+(c.apron?'<path d="M22 64l1.6-13.6h16.8L42 64z" fill="#fff" opacity=".92"/>':'')+(c.tie?'<path d="M30.4 49.2h3.2l1.4 9-3 3-3-3z" fill="#c0392b"/>':'');
-  const hat=c.hat?'<path d="M18 17.5c2-4.6 7.2-6.8 14-6.8s12 2.2 14 6.8z" fill="#fff"/><rect x="17" y="16.4" width="30" height="3.4" rx="1.7" fill="#e24b4b"/>':'';
+  const hat=c.hat?'<path d="M18 17.5c2-4.6 7.2-6.8 14-6.8s12 2.2 14 6.8z" fill="#fff"/><rect x="17" y="16.4" width="30" height="3.4" rx="1.7" fill="#e24b4b"/>'
+    :c.cap==='police'?'<path d="M18 19c.4-7 6.4-11 14-11s13.6 4 14 11z" fill="#22304f"/><rect x="17.2" y="16.4" width="29.6" height="3.6" rx="1.8" fill="#16213a"/><path d="M19 20.2h26c0 2-4.6 3.4-13 3.4S19 22.2 19 20.2z" fill="#16213a"/><circle cx="32" cy="13.6" r="2.2" fill="#e8c24a"/>':'';
   return`<span class="ljav" style="width:${s}px;height:${s}px"><svg viewBox="0 0 64 64" width="${s}" height="${s}" role="img" aria-label="${c.n}" focusable="false"><title>${c.n}</title><rect width="64" height="64" fill="${c.bg}"/><g>${hr[0]?`<path d="${hr[0]}" fill="${c.hair}"/>`:''}${body}<rect x="27.4" y="40" width="9.2" height="10" rx="3" fill="${sk}"/><ellipse cx="32" cy="29" rx="14.4" ry="15.2" fill="${sk}"/><ellipse cx="17.6" cy="30.2" rx="2.3" ry="3.2" fill="${sk}"/><ellipse cx="46.4" cy="30.2" rx="2.3" ry="3.2" fill="${sk}"/>${hr[1]?`<path d="${hr[1]}" fill="${c.hair}"/>`:''}${hat}<ellipse cx="22.4" cy="34.8" rx="2.8" ry="1.8" fill="#f08a8a" opacity=".38"/><ellipse cx="41.6" cy="34.8" rx="2.8" ry="1.8" fill="#f08a8a" opacity=".38"/>${eyes}${mouth}${acc}</g></svg></span>`;
 }
 /* Mochi, a small white cat. moods: smile, happy, wow, sleep */
@@ -10613,7 +10635,7 @@ function ljMochi(size,mood){
   return`<span class="ljav ljmochi" style="width:${s}px;height:${s}px"><svg viewBox="0 0 64 64" width="${s}" height="${s}" role="img" aria-label="Mochi the cat" focusable="false"><title>Mochi</title><rect width="64" height="64" fill="#dff0ff"/><g><path d="M12.5 28.5l-1.4-15.8 12.4 7.6z" fill="#fdfcfa" stroke="#d9d4cc" stroke-width="1.3" stroke-linejoin="round"/><path d="M51.5 28.5l1.4-15.8-12.4 7.6z" fill="#fdfcfa" stroke="#d9d4cc" stroke-width="1.3" stroke-linejoin="round"/><path d="M15.4 24.4l-.6-8 6.2 3.8z" fill="#f6b3bf"/><path d="M48.6 24.4l.6-8-6.2 3.8z" fill="#f6b3bf"/><ellipse cx="32" cy="35" rx="21.5" ry="18.5" fill="#fdfcfa" stroke="#d9d4cc" stroke-width="1.3"/><path d="M40.5 17.6c4.4 1 7.6 4 8.6 8.2-3-.5-6-2.4-8.6-8.2z" fill="#f0b676"/>${eyes}<path d="M30.2 36.4h3.6l-1.8 2.2z" fill="#f08aa0"/>${mouth}<g stroke="#bdb6ac" stroke-width="1.1" stroke-linecap="round"><path d="M17.4 37.2l-8 -1.6M17.6 40.2l-7.6 2.4M46.6 37.2l8-1.6M46.4 40.2l7.6 2.4"/></g><ellipse cx="21.5" cy="38" rx="2.8" ry="1.8" fill="#f6b3bf" opacity=".5"/><ellipse cx="42.5" cy="38" rx="2.8" ry="1.8" fill="#f6b3bf" opacity=".5"/><path d="M24 52.4q8 4.2 16 0" fill="none" stroke="#e24b4b" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="55.2" r="2.7" fill="#f2c94c" stroke="#cf9f1c" stroke-width=".9"/></g></svg></span>`;
 }
 /* who says it: the speaker's name in a dialogue -> a character of the cast */
-const LJ_WHO={'メイ':'mei','ケン':'ken','ジョン':'john','リサ':'lisa','ミン':'min','アンナ':'anna','せんせい':'tanaka','先生':'tanaka','さとう':'sato','男の人':'man','おとこのひと':'man','女の人':'woman','おんなのひと':'woman','みせの人':'shop','店の人':'shop','いしゃ':'doctor','医者':'doctor','やまだせんせい':'yamada','山田先生':'yamada'};
+const LJ_WHO={'メイ':'mei','ケン':'ken','ジョン':'john','リサ':'lisa','ミン':'min','アンナ':'anna','せんせい':'tanaka','先生':'tanaka','さとう':'sato','男の人':'man','おとこのひと':'man','女の人':'woman','おんなのひと':'woman','みせの人':'shop','店の人':'shop','いしゃ':'doctor','医者':'doctor','やまだせんせい':'yamada','山田先生':'yamada','お巡りさん':'police','おまわりさん':'police','警官':'police','けいかん':'police'};
 const ljCastId=w=>{const s=String(w==null?'':w).replace(/\s+/g,'');return LJ_WHO[s]||null};
 const ljMood=l=>/[！!]/.test(l&&l.jp||'')?'happy':'smile';
 function ljFace(l,size){
@@ -10656,6 +10678,17 @@ function ljScene(part){
 }
 const ljTipBox=t=>t?`<aside class="ljtip"><span class="ljtipav" aria-hidden="true">${ljMochi(44,'smile')}</span><div><b class="ljtiph">Mochi’s tip</b><p>${ljInline(t)}</p></div></aside>`:'';
 const ljWordMore=w=>`<div class="ljwx">${w.ex&&w.ex.jp?`<div class="ljwex"><span class="jp">${ljJp(w.ex.jp)}</span><small>${ljInline(w.ex.en||'')}</small></div>`:''}${w.clue?`<p class="ljwcl"><b>Clue</b> ${ljInline(w.clue)}</p>`:''}</div>`;
+
+/* p125: blocks for grammar steps. scene/chat: {k,title,setting?,lines:[{who,jp,en}]}; sign: {k,jp,en,where?,tone?}; mochi: {k,x} */
+function ljBlockScene(b){
+  const c=ljCfg(),chat=b.k==='chat';
+  if(!(b.lines||[]).length)return'';
+  return`<section class="ljscene${chat?' ljchat':''}"><h4 class="ljsct">${esc(b.title||(chat?'On the phone':'A little scene'))}</h4>${b.setting?`<p class="ljset">${ljInline(b.setting)}</p>`:''}${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}${ljTalk(b.lines,chat?32:36)}</section>`;
+}
+function ljSign(b){
+  const tones=['red','blue','green','yellow','white'],tone=tones.includes(b.tone)?b.tone:'white';
+  return`<figure class="ljsign ljsign-${tone}"><div class="ljsignb"><span class="jp">${ljJp(b.jp)}</span></div><figcaption>${b.where?`<b>${esc(b.where)}:</b> `:''}${ljInline(b.en)}</figcaption></figure>`;
+}
 
 function ljDialogue(part){
   const c=ljCfg();

@@ -9,7 +9,9 @@
     { "id": "5", "file": "ch5.json", "title": "Describing things", "jp": "どんな ところですか", "short": "Describe things, places and people, the weather and the seasons, and say what you like.", "steps": 15, "words": 79, "kanji": 8, "when": "Late October", "cast": ["ken", "mei", "anna", "tanaka", "lisa"] },
     { "id": "6", "file": "ch6.json", "title": "Home and family", "jp": "うちに なにが ありますか", "short": "Your home and your family: what there is, where things are, and how to count people and things.", "steps": 15, "words": 83, "kanji": 14, "when": "November", "cast": ["ken", "mei", "lisa", "tanaka", "min"] },
     { "id": "7", "file": "ch7.json", "title": "Please do", "jp": "どうぞ みて ください", "short": "Ask for things, give permission and ask the way, with the て-form and the ない-form.", "steps": 18, "words": 59, "kanji": 8, "when": "December", "cast": ["tanaka", "ken", "john", "mei", "lisa", "anna", "min", "man"] },
-    { "id": "8", "file": "ch8.json", "title": "Wants, reasons, comparisons", "jp": "なにが したいですか", "short": "Say what you want and why, compare things, make a guess and talk about being ill.", "steps": 19, "words": 46, "kanji": 0, "when": "December", "cast": ["anna", "shop", "ken", "doctor", "min"] }
+    { "id": "8", "file": "ch8.json", "title": "Wants, reasons, comparisons", "jp": "なにが したいですか", "short": "Say what you want and why, compare things, make a guess and talk about being ill.", "steps": 19, "words": 46, "kanji": 0, "when": "December", "cast": ["anna", "shop", "ken", "doctor", "min"] },
+    { "id": "9", "file": "ch9.json", "title": "New Year", "jp": "なにを する つもりですか", "short": "Talk to friends in short forms, say what you have done and what you plan, and what you must or need not do.", "steps": 21, "words": 91, "kanji": 1, "when": "Late December and January", "cast": ["sato", "ken", "john", "mei", "anna", "tanaka", "min", "shop"] },
+    { "id": "10", "file": "ch10.json", "title": "Spring", "jp": "さくらが さきました", "short": "Explain and give reasons, say what you like doing and what is too much, ask how to do things, say “only” and join sentences like a writer.", "steps": 21, "words": 87, "kanji": 1, "when": "February to April", "cast": ["anna", "ken", "mei", "police", "lisa", "sato", "yamada", "john", "min", "tanaka"] }
   ],
   "vols": [
     {
@@ -17,7 +19,7 @@
       "name": "Part 1",
       "title": "From zero to JLPT N5",
       "jp": "ゼロから はじめよう",
-      "short": "Your very first hiragana up to the level of the JLPT N5, chapter by chapter.",
+      "short": "Ten chapters, from your very first hiragana to the whole of the JLPT N5.",
       "chapters": [
         "1",
         "2",
@@ -26,18 +28,24 @@
         "5",
         "6",
         "7",
-        "8"
+        "8",
+        "9",
+        "10"
       ],
-      "blurb": "Part 1 is the whole beginner course in one place. You start with no Japanese at all and work through the chapters, in order, up to the level of the JLPT N5, the first level of the Japanese exam. Every chapter builds on the one before it, and every chapter ends with a test that shows how much you really learned.",
+      "blurb": "Part 1 is the whole beginner course in one place. You start with no Japanese at all and work through the ten chapters, in order, until you have covered everything on the JLPT N5, the first level of the Japanese exam: its words, its grammar and its easiest kanji. Every chapter builds on the one before it, and every chapter ends with a test that shows how much you really learned. The chapters are also one long story, about a small class in a Japanese town, a landlady with a white cat called Mochi, and the year they spend together, so the new words always come with a scene you can picture.",
       "know": [
         "Hiragana and katakana: you can read both, and the Writing section teaches you to write them",
-        "More than {words} everyday words, from greetings and food to family, travel, clothes and the body",
+        "More than {words} everyday words, from greetings and food to family, travel, clothes, the body and the weather",
         "Numbers up to 10,000, prices in yen, the time, the date, and how to count people and things",
         "The {kanji} easiest N5 kanji, such as the numbers, 日本人, the months and the family words, with furigana above them until you know them",
         "The polite forms of verbs (now, past and negative) and of both kinds of adjectives",
         "The particles that hold a sentence together: は, が, を, に, へ, で, と, も, の, か, から, まで, より",
         "The て-form and what it is for: requests, permission, “is doing” and joining actions",
-        "How to say what you want, why, and what you prefer: 〜たい, 〜から, 〜より"
+        "How to say what you want, why, and what you prefer: 〜たい, 〜から, 〜より",
+        "The short (plain) forms of verbs and adjectives, which friends use with each other and which writers use in a text",
+        "Experience, plans and advice: 〜たことがある, 〜たり〜たり, 〜つもり, 〜ほうがいい",
+        "What you must and must not do: 〜ないといけない, 〜なくてもいい, 〜てはいけません",
+        "Explaining and joining ideas: 〜んです, 〜ので, 〜すぎます, 〜のが すきです, 〜だけ, しかし, そして, けれども"
       ],
       "can": [
         "Introduce yourself and talk about who you are, what you study and where you come from",
@@ -48,6 +56,8 @@
         "Say what there is in a room, where things are and who is in your family",
         "Ask somebody to do something, ask for permission, and ask for or give directions",
         "Say what you want, give a reason, compare two things and make a guess",
+        "Talk to friends in the short form, and say what you have done, what you plan to do and what you must do",
+        "Explain why something happened, say that something is too much, ask how to do something and join your sentences like a writer",
         "Read short texts at the level of the JLPT N5, such as the stories in the Reading section"
       ],
       "path": [
