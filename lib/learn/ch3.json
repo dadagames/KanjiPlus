@@ -6,13 +6,26 @@
   "can": [
     "Say what you do and what you do not do ({食|た}べます, {食|た}べません)",
     "Say what you eat, drink, read and watch (を)",
-    "Say when you do something and ask “what time?” ({七時|しちじ}に, {何曜日|なんようび}に)",
-    "Say where you go and where you do things ({学校|がっこう}へ, {図書館|としょかん}で)",
+    "Say when you do something and ask “what time?” ({七時|しちじ}に, なんようびに)",
+    "Say where you go and where you do things ({学校|がっこう}へ, としょかんで)",
     "Say “from … to …” ({九時|くじ}から {十二時|じゅうにじ}まで)",
     "Name the days of the week and the parts of the day",
     "Invite someone, accept and say no politely (〜ませんか, 〜ましょう, ちょっと…)",
     "Say how often you do something (いつも, よく, ときどき, あまり, ぜんぜん)",
     "Read a story and solve a scheduling puzzle"
+  ],
+  "kanji": [
+    "月",
+    "火",
+    "木",
+    "金",
+    "土",
+    "時",
+    "半",
+    "毎",
+    "行",
+    "食",
+    "見"
   ],
   "parts": [
     {
@@ -21,7 +34,7 @@
       "title": "Everyday verbs",
       "sub": "Eat, drink, read, watch and more",
       "min": 7,
-      "intro": "In Japanese the verb comes **last** in the sentence. These verbs are in their polite form, which ends in ます, and that is the form you will use all through this chapter. The note on each one also gives the **dictionary form** ({食|た}べる, {飲|の}む…): the plain form that dictionaries list. You will need it again in chapter 7, so just notice it for now.",
+      "intro": "In Japanese the verb comes **last** in the sentence. These verbs are in their polite form, which ends in ます, and that is the form you will use all through this chapter. The note on each one also gives the **dictionary form** ({食|た}べる, のむ…): the plain form that dictionaries list. You will need it again in chapter 7, so just notice it for now.",
       "items": [
         {
           "g": "Eating and drinking"
@@ -35,12 +48,13 @@
           ]
         },
         {
-          "jp": "{飲|の}みます",
+          "jp": "のみます",
           "en": "drink",
-          "note": "Dictionary form: {飲|の}む.",
+          "note": "Dictionary form: のむ.",
           "alt": [
-            "{飲|の}む"
-          ]
+            "のむ"
+          ],
+          "old": "{飲|の}みます"
         },
         {
           "g": "Looking, listening, reading, writing, talking"
@@ -54,28 +68,31 @@
           ]
         },
         {
-          "jp": "{聞|き}きます",
+          "jp": "ききます",
           "en": "listen, hear, ask",
-          "note": "Dictionary form: {聞|き}く. You {聞|き}きます music, and you also {聞|き}きます a question.",
+          "note": "Dictionary form: きく. You ききます music, and you also ききます a question.",
           "alt": [
-            "{聞|き}く"
-          ]
+            "きく"
+          ],
+          "old": "{聞|き}きます"
         },
         {
-          "jp": "{読|よ}みます",
+          "jp": "よみます",
           "en": "read",
-          "note": "Dictionary form: {読|よ}む.",
+          "note": "Dictionary form: よむ.",
           "alt": [
-            "{読|よ}む"
-          ]
+            "よむ"
+          ],
+          "old": "{読|よ}みます"
         },
         {
-          "jp": "{書|か}きます",
+          "jp": "かきます",
           "en": "write",
-          "note": "Dictionary form: {書|か}く.",
+          "note": "Dictionary form: かく.",
           "alt": [
-            "{書|か}く"
-          ]
+            "かく"
+          ],
+          "old": "{書|か}きます"
         },
         {
           "jp": "{話|はな}します",
@@ -97,47 +114,52 @@
           ]
         },
         {
-          "jp": "{勉強|べんきょう}します",
+          "jp": "べんきょうします",
           "en": "study",
-          "note": "{勉強|べんきょう} is “study”, and します turns it into a verb. Dictionary form: {勉強|べんきょう}する.",
+          "note": "べんきょう is “study”, and します turns it into a verb. Dictionary form: べんきょうする.",
           "alt": [
-            "{勉強|べんきょう}する"
-          ]
+            "べんきょうする"
+          ],
+          "old": "{勉強|べんきょう}します"
         },
         {
-          "jp": "{買|か}います",
+          "jp": "かいます",
           "en": "buy",
-          "note": "Dictionary form: {買|か}う.",
+          "note": "Dictionary form: かう.",
           "alt": [
-            "{買|か}う"
-          ]
+            "かう"
+          ],
+          "old": "{買|か}います"
         },
         {
-          "jp": "{会|あ}います",
+          "jp": "あいます",
           "en": "meet",
-          "note": "Dictionary form: {会|あ}う. You meet a person with に: {友達|ともだち}に {会|あ}います.",
+          "note": "Dictionary form: あう. You meet a person with に: ともだちに あいます.",
           "alt": [
-            "{会|あ}う"
-          ]
+            "あう"
+          ],
+          "old": "{会|あ}います"
         },
         {
           "g": "The start and end of the day"
         },
         {
-          "jp": "{起|お}きます",
+          "jp": "おきます",
           "en": "get up, wake up",
-          "note": "Dictionary form: {起|お}きる.",
+          "note": "Dictionary form: おきる.",
           "alt": [
-            "{起|お}きる"
-          ]
+            "おきる"
+          ],
+          "old": "{起|お}きます"
         },
         {
-          "jp": "{寝|ね}ます",
+          "jp": "ねます",
           "en": "go to bed, sleep",
-          "note": "Dictionary form: {寝|ね}る.",
+          "note": "Dictionary form: ねる.",
           "alt": [
-            "{寝|ね}る"
-          ]
+            "ねる"
+          ],
+          "old": "{寝|ね}ます"
         }
       ]
     },
@@ -154,11 +176,11 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {勉強|べんきょう}します。",
+          "jp": "わたしは べんきょうします。",
           "en": "I study. / I will study.",
           "gl": [
             [
-              "{私|わたし}",
+              "わたし",
               "I"
             ],
             [
@@ -166,19 +188,19 @@
               "as for…"
             ],
             [
-              "{勉強|べんきょう}します",
+              "べんきょうします",
               "study"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "ケンさんは {起|お}きます。",
+          "jp": "ケンさんは おきます。",
           "en": "Ken gets up."
         },
         {
           "k": "ex",
-          "jp": "リサさんは {寝|ね}ます。",
+          "jp": "リサさんは ねます。",
           "en": "Lisa goes to bed."
         },
         {
@@ -191,13 +213,13 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {飲|の}みません。",
+          "jp": "わたしは のみません。",
           "en": "I do not drink.",
           "note": "You might say this when someone offers you a beer."
         },
         {
           "k": "ex",
-          "jp": "ケンさんは {勉強|べんきょう}しません。",
+          "jp": "ケンさんは べんきょうしません。",
           "en": "Ken does not study."
         },
         {
@@ -210,17 +232,17 @@
         },
         {
           "k": "ex",
-          "jp": "{勉強|べんきょう}しますか。",
+          "jp": "べんきょうしますか。",
           "en": "Do you study?"
         },
         {
           "k": "ex",
-          "jp": "はい、{勉強|べんきょう}します。",
+          "jp": "はい、べんきょうします。",
           "en": "Yes, I do."
         },
         {
           "k": "ex",
-          "jp": "いいえ、{勉強|べんきょう}しません。",
+          "jp": "いいえ、べんきょうしません。",
           "en": "No, I do not.",
           "note": "You answer by repeating the verb. Japanese has no little word like “do” in “Yes, I do”."
         },
@@ -238,9 +260,9 @@
               "{食|た}べますか"
             ],
             [
-              "{飲|の}みます",
-              "{飲|の}みません",
-              "{飲|の}みますか"
+              "のみます",
+              "のみません",
+              "のみますか"
             ],
             [
               "{見|み}ます",
@@ -248,19 +270,19 @@
               "{見|み}ますか"
             ],
             [
-              "{読|よ}みます",
-              "{読|よ}みません",
-              "{読|よ}みますか"
+              "よみます",
+              "よみません",
+              "よみますか"
             ]
           ]
         },
         {
           "k": "warn",
-          "x": "Verbs end in ます, nouns end in です. You say {学生|がくせい}です, but {勉強|べんきょう}します. Never {学生|がくせい}ます."
+          "x": "Verbs end in ます, nouns end in です. You say {学生|がくせい}です, but べんきょうします. Never {学生|がくせい}ます."
         },
         {
           "k": "tip",
-          "x": "Japanese leaves out “I” and “you” when it is clear who you mean. {勉強|べんきょう}しますか。 is “Do you study?” when you are talking to someone: you do not need a word for “you”."
+          "x": "Japanese leaves out “I” and “you” when it is clear who you mean. べんきょうしますか。 is “Do you study?” when you are talking to someone: you do not need a word for “you”."
         }
       ],
       "exercises": [
@@ -279,9 +301,9 @@
           "t": "mc",
           "q": "Which sentence asks “Do you drink?”",
           "opts": [
-            "{飲|の}みますか。",
-            "{飲|の}みません。",
-            "{飲|の}みです。"
+            "のみますか。",
+            "のみません。",
+            "のみです。"
           ],
           "a": 0,
           "why": "Add か to the verb to make it a question."
@@ -289,7 +311,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{私|わたし}は {寝|ね}＿＿。",
+          "jp": "わたしは ね＿＿。",
           "en": "I go to bed.",
           "a": [
             "ます"
@@ -298,7 +320,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "ケンさんは {勉強|べんきょう}し＿＿＿。",
+          "jp": "ケンさんは べんきょうし＿＿＿。",
           "en": "Ken does not study.",
           "a": [
             "ません"
@@ -311,7 +333,7 @@
           "w": [
             "ケンさん",
             "は",
-            "{起|お}きます",
+            "おきます",
             "か"
           ],
           "x": [
@@ -324,25 +346,28 @@
           "q": "Say it in Japanese.",
           "en": "I do not eat.",
           "a": [
-            "{私|わたし}は {食|た}べません。",
+            "わたしは {食|た}べません。",
             "{食|た}べません。"
           ],
           "why": "ません is the negative of ます.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は {食|た}べません。"
+          ]
         },
         {
           "t": "mc",
-          "q": "How do you say “Yes” to {勉強|べんきょう}しますか。",
+          "q": "How do you say “Yes” to べんきょうしますか。",
           "opts": [
-            "はい、{勉強|べんきょう}します。",
-            "はい、{勉強|べんきょう}です。",
-            "はい、{勉強|べんきょう}しません。"
+            "はい、べんきょうします。",
+            "はい、べんきょうです。",
+            "はい、べんきょうしません。"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "What does {読|よ}みません mean?",
+          "q": "What does よみません mean?",
           "opts": [
             "I do not read.",
             "I read.",
@@ -354,9 +379,9 @@
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{私|わたし}は {学生|がくせい}ます。",
-            "{私|わたし}は {学生|がくせい}です。",
-            "{私|わたし}は {勉強|べんきょう}します。"
+            "わたしは {学生|がくせい}ます。",
+            "わたしは {学生|がくせい}です。",
+            "わたしは べんきょうします。"
           ],
           "a": 0,
           "why": "{学生|がくせい} is a noun, so it takes です. ます only goes on verbs."
@@ -373,7 +398,7 @@
         },
         {
           "t": "mc",
-          "q": "You say {勉強|べんきょう}します about tomorrow. What does it mean?",
+          "q": "You say べんきょうします about tomorrow. What does it mean?",
           "opts": [
             "I will study.",
             "I studied.",
@@ -416,12 +441,12 @@
         },
         {
           "k": "ex",
-          "jp": "コーヒーを {飲|の}みます。",
+          "jp": "コーヒーを のみます。",
           "en": "I drink coffee."
         },
         {
           "k": "ex",
-          "jp": "{新聞|しんぶん}を {読|よ}みます。",
+          "jp": "しんぶんを よみます。",
           "en": "I read the newspaper."
         },
         {
@@ -443,17 +468,17 @@
         },
         {
           "k": "ex",
-          "jp": "ケンさんは {音楽|おんがく}を {聞|き}きます。",
+          "jp": "ケンさんは おんがくを ききます。",
           "en": "Ken listens to music."
         },
         {
           "k": "ex",
-          "jp": "メイさんは {手紙|てがみ}を {書|か}きます。",
+          "jp": "メイさんは てがみを かきます。",
           "en": "Mei writes a letter."
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {日本語|にほんご}を {話|はな}します。",
+          "jp": "わたしは {日本語|にほんご}を {話|はな}します。",
           "en": "I speak Japanese."
         },
         {
@@ -466,12 +491,12 @@
         },
         {
           "k": "ex",
-          "jp": "{何|なに}を {飲|の}みますか。",
+          "jp": "{何|なに}を のみますか。",
           "en": "What do you drink?"
         },
         {
           "k": "ex",
-          "jp": "{紅茶|こうちゃ}を {飲|の}みます。",
+          "jp": "こうちゃを のみます。",
           "en": "I drink black tea."
         },
         {
@@ -484,26 +509,26 @@
         },
         {
           "k": "ex",
-          "jp": "{日本語|にほんご}を {勉強|べんきょう}します。",
+          "jp": "{日本語|にほんご}を べんきょうします。",
           "en": "I study Japanese."
         },
         {
           "k": "ex",
-          "jp": "{買|か}い{物|もの}を します。",
+          "jp": "かいものを します。",
           "en": "I go shopping. (I do the shopping.)"
         },
         {
           "k": "ex",
-          "jp": "{料理|りょうり}を します。",
+          "jp": "りょうりを します。",
           "en": "I cook."
         },
         {
           "k": "warn",
-          "x": "A few verbs take **に**, not を. You **meet a person** with に: {友達|ともだち}に {会|あ}います。 You will meet the other ones later."
+          "x": "A few verbs take **に**, not を. You **meet a person** with に: ともだちに あいます。 You will meet the other ones later."
         },
         {
           "k": "tip",
-          "x": "Do not mix up は and を. は says what you are talking about (“as for me…”), を says what the verb acts on. {私|わたし}は パンを {食|た}べます has both."
+          "x": "Do not mix up は and を. は says what you are talking about (“as for me…”), を says what the verb acts on. わたしは パンを {食|た}べます has both."
         }
       ],
       "exercises": [
@@ -520,7 +545,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{何|なん}＿ {飲|の}みますか。",
+          "jp": "{何|なん}＿ のみますか。",
           "en": "What do you drink?",
           "a": [
             "を"
@@ -536,20 +561,20 @@
               "{食|た}べます"
             ],
             [
-              "お{茶|ちゃ}",
-              "{飲|の}みます"
+              "おちゃ",
+              "のみます"
             ],
             [
-              "{新聞|しんぶん}",
-              "{読|よ}みます"
+              "しんぶん",
+              "よみます"
             ],
             [
-              "{手紙|てがみ}",
-              "{書|か}きます"
+              "てがみ",
+              "かきます"
             ],
             [
-              "{音楽|おんがく}",
-              "{聞|き}きます"
+              "おんがく",
+              "ききます"
             ],
             [
               "テレビ",
@@ -562,11 +587,11 @@
           "q": "Put the words in order.",
           "en": "I read the newspaper.",
           "w": [
-            "{私|わたし}",
+            "わたし",
             "は",
-            "{新聞|しんぶん}",
+            "しんぶん",
             "を",
-            "{読|よ}みます"
+            "よみます"
           ],
           "x": [
             "の",
@@ -578,9 +603,12 @@
           "q": "Say it in Japanese.",
           "en": "Mei writes a letter.",
           "a": [
-            "メイさんは {手紙|てがみ}を {書|か}きます。"
+            "メイさんは てがみを かきます。"
           ],
-          "hint": "Type it as it is written: を is “wo”."
+          "hint": "Type it as it is written: を is “wo”.",
+          "more": [
+            "メイさんは {手紙|てがみ}を {書|か}きます。"
+          ]
         },
         {
           "t": "mc",
@@ -596,9 +624,9 @@
           "t": "mc",
           "q": "Which sentence is correct?",
           "opts": [
-            "{新聞|しんぶん}を {読|よ}みます。",
-            "{新聞|しんぶん}の {読|よ}みます。",
-            "{新聞|しんぶん}と {読|よ}みます。"
+            "しんぶんを よみます。",
+            "しんぶんの よみます。",
+            "しんぶんと よみます。"
           ],
           "a": 0,
           "why": "を marks the thing that is read."
@@ -617,12 +645,12 @@
           "t": "mc",
           "q": "Which verb takes に, not を?",
           "opts": [
-            "{会|あ}います",
+            "あいます",
             "{食|た}べます",
-            "{読|よ}みます"
+            "よみます"
           ],
           "a": 0,
-          "why": "You meet a person with に: {友達|ともだち}に {会|あ}います."
+          "why": "You meet a person with に: ともだちに あいます."
         },
         {
           "t": "order",
@@ -631,7 +659,7 @@
           "w": [
             "{日本語|にほんご}",
             "を",
-            "{勉強|べんきょう}します"
+            "べんきょうします"
           ],
           "x": [
             "は",
@@ -643,14 +671,17 @@
           "q": "Say it in Japanese.",
           "en": "I listen to music.",
           "a": [
-            "{音楽|おんがく}を {聞|き}きます。"
+            "おんがくを ききます。"
           ],
-          "hint": "Type it as it is written: を is “wo”."
+          "hint": "Type it as it is written: を is “wo”.",
+          "more": [
+            "{音楽|おんがく}を {聞|き}きます。"
+          ]
         },
         {
           "t": "mc",
           "q": "What does this sentence mean?",
-          "jp": "ケンさんは {雑誌|ざっし}を {買|か}います。",
+          "jp": "ケンさんは ざっしを かいます。",
           "opts": [
             "Ken buys a magazine.",
             "Ken reads a magazine.",
@@ -666,125 +697,149 @@
       "title": "Days and time words",
       "sub": "Days of the week, today, tomorrow and every day",
       "min": 8,
-      "intro": "These words tell you **when**. The first group names the days of the week. Every one of them ends in {曜日|ようび}, so you only have to learn the first kanji: the moon, fire, water, wood, gold, earth and sun. The others are the words you will use a hundred times: today, tomorrow, every day.",
+      "intro": "These words tell you **when**. The first group names the days of the week. Every one of them ends in ようび, so you only have to learn the first kanji: the moon, fire, water, wood, gold, earth and sun. The others are the words you will use a hundred times: today, tomorrow, every day.",
       "items": [
         {
           "g": "Days of the week"
         },
         {
-          "jp": "{月曜日|げつようび}",
+          "jp": "げつようび",
           "en": "Monday",
-          "note": "The kanji for the days are the moon, fire, water, wood, gold, earth and sun. {曜日|ようび} means “day of the week”."
+          "note": "The kanji for the days are the moon, fire, water, wood, gold, earth and sun. ようび means “day of the week”.",
+          "old": "{月曜日|げつようび}"
         },
         {
-          "jp": "{火曜日|かようび}",
-          "en": "Tuesday"
+          "jp": "かようび",
+          "en": "Tuesday",
+          "old": "{火曜日|かようび}"
         },
         {
-          "jp": "{水曜日|すいようび}",
-          "en": "Wednesday"
+          "jp": "すいようび",
+          "en": "Wednesday",
+          "old": "{水曜日|すいようび}"
         },
         {
-          "jp": "{木曜日|もくようび}",
-          "en": "Thursday"
+          "jp": "もくようび",
+          "en": "Thursday",
+          "old": "{木曜日|もくようび}"
         },
         {
-          "jp": "{金曜日|きんようび}",
+          "jp": "きんようび",
           "en": "Friday",
-          "note": "The {金|きん} is “gold”, the same kanji as in お{金|かね} (money)."
+          "note": "The {金|きん} is “gold”, the same kanji as in お{金|かね} (money).",
+          "old": "{金曜日|きんようび}"
         },
         {
-          "jp": "{土曜日|どようび}",
-          "en": "Saturday"
+          "jp": "どようび",
+          "en": "Saturday",
+          "old": "{土曜日|どようび}"
         },
         {
-          "jp": "{日曜日|にちようび}",
+          "jp": "にちようび",
           "en": "Sunday",
-          "note": "The {日|にち} is the sun, as in {日本|にほん} (the land of the rising sun)."
+          "note": "The {日|にち} is the sun, as in {日本|にほん} (the land of the rising sun).",
+          "old": "{日曜日|にちようび}"
         },
         {
-          "jp": "{何曜日|なんようび}",
-          "en": "what day of the week?"
+          "jp": "なんようび",
+          "en": "what day of the week?",
+          "old": "{何曜日|なんようび}"
         },
         {
           "g": "Today, tomorrow, every day"
         },
         {
-          "jp": "{今日|きょう}",
+          "jp": "きょう",
           "en": "today",
-          "note": "Read きょう. You will also see こんにちは (hello) written {今日|きょう}は, but it is nearly always written in hiragana."
+          "note": "Read きょう. You will also see こんにちは (hello) written きょうは, but it is nearly always written in hiragana.",
+          "old": "{今日|きょう}"
         },
         {
-          "jp": "{明日|あした}",
+          "jp": "あした",
           "en": "tomorrow",
-          "note": "Read あした."
+          "note": "Read あした.",
+          "old": "{明日|あした}"
         },
         {
           "jp": "{毎日|まいにち}",
           "en": "every day"
         },
         {
-          "jp": "{今朝|けさ}",
+          "jp": "けさ",
           "en": "this morning",
-          "note": "Read けさ."
+          "note": "Read けさ.",
+          "old": "{今朝|けさ}"
         },
         {
-          "jp": "{毎朝|まいあさ}",
-          "en": "every morning"
+          "jp": "まいあさ",
+          "en": "every morning",
+          "old": "{毎朝|まいあさ}"
         },
         {
-          "jp": "{今晩|こんばん}",
-          "en": "this evening, tonight"
+          "jp": "こんばん",
+          "en": "this evening, tonight",
+          "old": "{今晩|こんばん}"
         },
         {
-          "jp": "{毎晩|まいばん}",
-          "en": "every evening, every night"
+          "jp": "まいばん",
+          "en": "every evening, every night",
+          "old": "{毎晩|まいばん}"
         },
         {
-          "jp": "{今週|こんしゅう}",
-          "en": "this week"
+          "jp": "こんしゅう",
+          "en": "this week",
+          "old": "{今週|こんしゅう}"
         },
         {
-          "jp": "{来週|らいしゅう}",
-          "en": "next week"
+          "jp": "らいしゅう",
+          "en": "next week",
+          "old": "{来週|らいしゅう}"
         },
         {
-          "jp": "{毎週|まいしゅう}",
-          "en": "every week"
+          "jp": "まいしゅう",
+          "en": "every week",
+          "old": "{毎週|まいしゅう}"
         },
         {
-          "jp": "{週末|しゅうまつ}",
-          "en": "weekend"
+          "jp": "しゅうまつ",
+          "en": "weekend",
+          "old": "{週末|しゅうまつ}"
         },
         {
-          "jp": "{休|やす}み",
+          "jp": "やすみ",
           "en": "holiday, day off, break",
-          "note": "The noun. The verb is {休|やす}みます."
+          "note": "The noun. The verb is やすみます.",
+          "old": "{休|やす}み"
         },
         {
           "g": "Parts of the day"
         },
         {
-          "jp": "{朝|あさ}",
-          "en": "morning"
+          "jp": "あさ",
+          "en": "morning",
+          "old": "{朝|あさ}"
         },
         {
-          "jp": "{昼|ひる}",
+          "jp": "ひる",
           "en": "daytime, noon",
-          "note": "Also the middle of the day, when you eat {昼|ひる}ご{飯|はん} (lunch)."
+          "note": "Also the middle of the day, when you eat ひるごはん (lunch).",
+          "old": "{昼|ひる}"
         },
         {
-          "jp": "{夕方|ゆうがた}",
-          "en": "early evening, late afternoon"
+          "jp": "ゆうがた",
+          "en": "early evening, late afternoon",
+          "old": "{夕方|ゆうがた}"
         },
         {
-          "jp": "{晩|ばん}",
+          "jp": "ばん",
           "en": "evening",
-          "note": "You see it in {今晩|こんばん}, {毎晩|まいばん} and {晩|ばん}ご{飯|はん}. For “at night”, say {夜|よる}."
+          "note": "You see it in こんばん, まいばん and ばんごはん. For “at night”, say よる.",
+          "old": "{晩|ばん}"
         },
         {
-          "jp": "{夜|よる}",
-          "en": "night"
+          "jp": "よる",
+          "en": "night",
+          "old": "{夜|よる}"
         }
       ]
     },
@@ -801,7 +856,7 @@
         },
         {
           "k": "ex",
-          "jp": "{七時|しちじ}に {起|お}きます。",
+          "jp": "{七時|しちじ}に おきます。",
           "en": "I get up at seven.",
           "gl": [
             [
@@ -813,19 +868,19 @@
               "at"
             ],
             [
-              "{起|お}きます",
+              "おきます",
               "get up"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "{十一時|じゅういちじ}{半|はん}に {寝|ね}ます。",
+          "jp": "{十一時|じゅういちじ}{半|はん}に ねます。",
           "en": "I go to bed at half past eleven."
         },
         {
           "k": "ex",
-          "jp": "{日曜日|にちようび}に {勉強|べんきょう}します。",
+          "jp": "にちようびに べんきょうします。",
           "en": "I study on Sunday."
         },
         {
@@ -834,26 +889,26 @@
         },
         {
           "k": "p",
-          "x": "Ask the clock time with **{何時|なんじ}に** and the day with **{何曜日|なんようび}に**."
+          "x": "Ask the clock time with **{何時|なんじ}に** and the day with **なんようびに**."
         },
         {
           "k": "ex",
-          "jp": "{何時|なんじ}に {起|お}きますか。",
+          "jp": "{何時|なんじ}に おきますか。",
           "en": "What time do you get up?"
         },
         {
           "k": "ex",
-          "jp": "{六時|ろくじ}{半|はん}に {起|お}きます。",
+          "jp": "{六時|ろくじ}{半|はん}に おきます。",
           "en": "I get up at half past six."
         },
         {
           "k": "ex",
-          "jp": "{何曜日|なんようび}に {買|か}い{物|もの}を しますか。",
+          "jp": "なんようびに かいものを しますか。",
           "en": "On which day do you go shopping?"
         },
         {
           "k": "ex",
-          "jp": "{土曜日|どようび}に します。",
+          "jp": "どようびに します。",
           "en": "I do it on Saturday."
         },
         {
@@ -862,7 +917,7 @@
         },
         {
           "k": "p",
-          "x": "Words such as {今日|きょう}, {明日|あした}, {毎日|まいにち}, {毎朝|まいあさ}, {今朝|けさ}, {今晩|こんばん} and {来週|らいしゅう} do not point at one fixed spot on the clock or the calendar. They **take no に**."
+          "x": "Words such as きょう, あした, {毎日|まいにち}, まいあさ, けさ, こんばん and らいしゅう do not point at one fixed spot on the clock or the calendar. They **take no に**."
         },
         {
           "k": "table",
@@ -873,41 +928,41 @@
           "rows": [
             [
               "{七時|しちじ}に",
-              "{今日|きょう}"
+              "きょう"
             ],
             [
-              "{日曜日|にちようび}に",
+              "にちようびに",
               "{毎日|まいにち}"
             ],
             [
               "{十時|じゅうじ}{半|はん}に",
-              "{明日|あした}"
+              "あした"
             ],
             [
-              "{午後|ごご} {三時|さんじ}に",
-              "{毎朝|まいあさ}"
+              "ごご {三時|さんじ}に",
+              "まいあさ"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "{毎朝|まいあさ} {七時|しちじ}に {起|お}きます。",
+          "jp": "まいあさ {七時|しちじ}に おきます。",
           "en": "I get up at seven every morning.",
-          "note": "{毎朝|まいあさ} has no に, but {七時|しちじ} does."
+          "note": "まいあさ has no に, but {七時|しちじ} does."
         },
         {
           "k": "ex",
-          "jp": "{今晩|こんばん} テレビを {見|み}ます。",
+          "jp": "こんばん テレビを {見|み}ます。",
           "en": "I will watch television tonight."
         },
         {
           "k": "ex",
-          "jp": "{明日|あした} {勉強|べんきょう}します。",
+          "jp": "あした べんきょうします。",
           "en": "I will study tomorrow."
         },
         {
           "k": "tip",
-          "x": "With {朝|あさ}, {昼|ひる} and {夜|よる} (morning, noon and night) you may use に or leave it out: {夜|よる} {勉強|べんきょう}します and {夜|よる}に {勉強|べんきょう}します are both fine."
+          "x": "With あさ, ひる and よる (morning, noon and night) you may use に or leave it out: よる べんきょうします and よるに べんきょうします are both fine."
         },
         {
           "k": "h",
@@ -919,19 +974,19 @@
         },
         {
           "k": "ex",
-          "jp": "{七時|しちじ}に {起|お}きます。それから ご{飯|はん}を {食|た}べます。",
+          "jp": "{七時|しちじ}に おきます。それから ごはんを {食|た}べます。",
           "en": "I get up at seven. Then I eat."
         },
         {
           "k": "warn",
-          "x": "Do not put に after {毎日|まいにち}, {今日|きょう} or {明日|あした}: not {毎日|まいにち}に {勉強|べんきょう}します."
+          "x": "Do not put に after {毎日|まいにち}, きょう or あした: not {毎日|まいにち}に べんきょうします."
         }
       ],
       "exercises": [
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{七時|しちじ}＿ {起|お}きます。",
+          "jp": "{七時|しちじ}＿ おきます。",
           "en": "I get up at seven.",
           "a": [
             "に"
@@ -941,9 +996,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{毎日|まいにち} {勉強|べんきょう}します。",
-            "{毎日|まいにち}に {勉強|べんきょう}します。",
-            "{毎日|まいにち}で {勉強|べんきょう}します。"
+            "{毎日|まいにち} べんきょうします。",
+            "{毎日|まいにち}に べんきょうします。",
+            "{毎日|まいにち}で べんきょうします。"
           ],
           "a": 0,
           "why": "{毎日|まいにち} means “every day”. It needs no particle."
@@ -951,7 +1006,7 @@
         {
           "t": "fill",
           "q": "Type the question word.",
-          "jp": "＿＿＿に {寝|ね}ますか。",
+          "jp": "＿＿＿に ねますか。",
           "en": "What time do you go to bed?",
           "a": [
             "{何時|なんじ}"
@@ -965,7 +1020,7 @@
           "w": [
             "{十一時|じゅういちじ}",
             "に",
-            "{寝|ね}ます"
+            "ねます"
           ],
           "x": [
             "を",
@@ -977,9 +1032,9 @@
           "q": "Put the words in order.",
           "en": "On which day do you study?",
           "w": [
-            "{何曜日|なんようび}",
+            "なんようび",
             "に",
-            "{勉強|べんきょう}します",
+            "べんきょうします",
             "か"
           ],
           "x": [
@@ -992,33 +1047,39 @@
           "q": "Say it in Japanese.",
           "en": "I get up at half past six every morning.",
           "a": [
-            "{毎朝|まいあさ} {六時|ろくじ}{半|はん}に {起|お}きます。"
+            "まいあさ {六時|ろくじ}{半|はん}に おきます。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{毎朝|まいあさ} {六時|ろくじ}{半|はん}に {起|お}きます。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I will watch television tonight.",
           "a": [
-            "{今晩|こんばん} テレビを {見|み}ます。"
+            "こんばん テレビを {見|み}ます。"
           ],
-          "hint": "Type it as it is written: を is “wo”."
+          "hint": "Type it as it is written: を is “wo”.",
+          "more": [
+            "{今晩|こんばん} テレビを {見|み}ます。"
+          ]
         },
         {
           "t": "mc",
           "q": "Which of these takes に?",
           "opts": [
-            "{日曜日|にちようび}",
-            "{今日|きょう}",
-            "{毎朝|まいあさ}"
+            "にちようび",
+            "きょう",
+            "まいあさ"
           ],
           "a": 0
         },
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{水曜日|すいようび}＿ {友達|ともだち}に {会|あ}います。",
+          "jp": "すいようび＿ ともだちに あいます。",
           "en": "I meet a friend on Wednesday.",
           "a": [
             "に"
@@ -1037,20 +1098,23 @@
         {
           "t": "fill",
           "q": "You get up at half past six. Type your answer.",
-          "jp": "{何時|なんじ}に {起|お}きますか。",
+          "jp": "{何時|なんじ}に おきますか。",
           "a": [
-            "{六時|ろくじ}{半|はん}に {起|お}きます。"
+            "{六時|ろくじ}{半|はん}に おきます。"
           ],
           "why": "Time + に + verb.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{六時|ろくじ}{半|はん}に {起|お}きます。"
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence means “I get up at seven every morning”?",
           "opts": [
-            "{毎朝|まいあさ} {七時|しちじ}に {起|お}きます。",
-            "{毎朝|まいあさ}に {七時|しちじ} {起|お}きます。",
-            "{毎朝|まいあさ} {七時|しちじ}で {起|お}きます。"
+            "まいあさ {七時|しちじ}に おきます。",
+            "まいあさに {七時|しちじ} おきます。",
+            "まいあさ {七時|しちじ}で おきます。"
           ],
           "a": 0
         }
@@ -1062,7 +1126,7 @@
       "title": "Going, coming and working",
       "sub": "Verbs for moving about and for the working day",
       "min": 7,
-      "intro": "Now the verbs of the day: going out, coming home, working and resting. Some of them, like {始|はじ}まります and {終|お}わります, happen by themselves (a class starts and ends). Learn them as they are written here: the ます form is the one you will meet in sentences.",
+      "intro": "Now the verbs of the day: going out, coming home, working and resting. Some of them, like はじまります and おわります, happen by themselves (a class starts and ends). Learn them as they are written here: the ます form is the one you will meet in sentences.",
       "items": [
         {
           "g": "Going and coming"
@@ -1076,98 +1140,109 @@
           ]
         },
         {
-          "jp": "{来|き}ます",
+          "jp": "きます",
           "en": "come",
-          "note": "Dictionary form: {来|き}る, read くる. It is irregular, like します.",
+          "note": "Dictionary form: きる, read くる. It is irregular, like します.",
           "alt": [
-            "{来|く}る"
-          ]
+            "くる"
+          ],
+          "old": "{来|き}ます"
         },
         {
-          "jp": "{帰|かえ}ります",
+          "jp": "かえります",
           "en": "go home, go back",
-          "note": "Dictionary form: {帰|かえ}る. You {帰|かえ}ります to the place where you live.",
+          "note": "Dictionary form: かえる. You かえります to the place where you live.",
           "alt": [
-            "{帰|かえ}る"
-          ]
+            "かえる"
+          ],
+          "old": "{帰|かえ}ります"
         },
         {
-          "jp": "{出|で}かけます",
+          "jp": "でかけます",
           "en": "go out, leave home",
-          "note": "Dictionary form: {出|で}かける.",
+          "note": "Dictionary form: でかける.",
           "alt": [
-            "{出|で}かける"
-          ]
+            "でかける"
+          ],
+          "old": "{出|で}かけます"
         },
         {
-          "jp": "{歩|ある}きます",
+          "jp": "あるきます",
           "en": "walk",
-          "note": "Dictionary form: {歩|ある}く.",
+          "note": "Dictionary form: あるく.",
           "alt": [
-            "{歩|ある}く"
-          ]
+            "あるく"
+          ],
+          "old": "{歩|ある}きます"
         },
         {
           "g": "Work and rest"
         },
         {
-          "jp": "{働|はたら}きます",
+          "jp": "はたらきます",
           "en": "work",
-          "note": "Dictionary form: {働|はたら}く. {勉強|べんきょう}します is for study, {働|はたら}きます for a job.",
+          "note": "Dictionary form: はたらく. べんきょうします is for study, はたらきます for a job.",
           "alt": [
-            "{働|はたら}く"
-          ]
+            "はたらく"
+          ],
+          "old": "{働|はたら}きます"
         },
         {
-          "jp": "{休|やす}みます",
+          "jp": "やすみます",
           "en": "rest, take a day off, be absent",
-          "note": "Dictionary form: {休|やす}む. You can {休|やす}みます from school, from work, or just rest.",
+          "note": "Dictionary form: やすむ. You can やすみます from school, from work, or just rest.",
           "alt": [
-            "{休|やす}む"
-          ]
+            "やすむ"
+          ],
+          "old": "{休|やす}みます"
         },
         {
-          "jp": "{始|はじ}まります",
+          "jp": "はじまります",
           "en": "start, begin",
-          "note": "Dictionary form: {始|はじ}まる. Something starts by itself: a class, a film, a party.",
+          "note": "Dictionary form: はじまる. Something starts by itself: a class, a film, a party.",
           "alt": [
-            "{始|はじ}まる"
-          ]
+            "はじまる"
+          ],
+          "old": "{始|はじ}まります"
         },
         {
-          "jp": "{終|お}わります",
+          "jp": "おわります",
           "en": "end, finish",
-          "note": "Dictionary form: {終|お}わる. The opposite of {始|はじ}まります.",
+          "note": "Dictionary form: おわる. The opposite of はじまります.",
           "alt": [
-            "{終|お}わる"
-          ]
+            "おわる"
+          ],
+          "old": "{終|お}わります"
         },
         {
           "g": "Free time and the bath"
         },
         {
-          "jp": "{遊|あそ}びます",
+          "jp": "あそびます",
           "en": "play, have fun, hang out",
-          "note": "Dictionary form: {遊|あそ}ぶ. You {遊|あそ}びます with friends. For sports, say します.",
+          "note": "Dictionary form: あそぶ. You あそびます with friends. For sports, say します.",
           "alt": [
-            "{遊|あそ}ぶ"
-          ]
+            "あそぶ"
+          ],
+          "old": "{遊|あそ}びます"
         },
         {
-          "jp": "{泳|およ}ぎます",
+          "jp": "およぎます",
           "en": "swim",
-          "note": "Dictionary form: {泳|およ}ぐ.",
+          "note": "Dictionary form: およぐ.",
           "alt": [
-            "{泳|およ}ぐ"
-          ]
+            "およぐ"
+          ],
+          "old": "{泳|およ}ぎます"
         },
         {
-          "jp": "{入|はい}ります",
+          "jp": "はいります",
           "en": "enter, get into",
-          "note": "Dictionary form: {入|はい}る. お{風呂|ふろ}に {入|はい}ります means “take a bath”.",
+          "note": "Dictionary form: はいる. おふろに はいります means “take a bath”.",
           "alt": [
-            "{入|はい}る"
-          ]
+            "はいる"
+          ],
+          "old": "{入|はい}ります"
         },
         {
           "jp": "あびます",
@@ -1188,7 +1263,7 @@
       "blocks": [
         {
           "k": "p",
-          "x": "With **{行|い}きます** (go), **{来|き}ます** (come) and **{帰|かえ}ります** (go home), the place you are heading for takes **へ** or **に**."
+          "x": "With **{行|い}きます** (go), **きます** (come) and **かえります** (go home), the place you are heading for takes **へ** or **に**."
         },
         {
           "k": "ex",
@@ -1211,16 +1286,16 @@
         },
         {
           "k": "ex",
-          "jp": "{日本|にほん}へ {来|き}ます。",
+          "jp": "{日本|にほん}へ きます。",
           "en": "I come to Japan."
         },
         {
           "k": "note",
-          "x": "{家|うち} means “home”. It comes up again in the next word list."
+          "x": "うち means “home”. It comes up again in the next word list."
         },
         {
           "k": "ex",
-          "jp": "{家|うち}へ {帰|かえ}ります。",
+          "jp": "うちへ かえります。",
           "en": "I go home."
         },
         {
@@ -1242,7 +1317,7 @@
         },
         {
           "k": "ex",
-          "jp": "{図書館|としょかん}へ {行|い}きます。",
+          "jp": "としょかんへ {行|い}きます。",
           "en": "I go to the library."
         },
         {
@@ -1255,30 +1330,30 @@
         },
         {
           "k": "ex",
-          "jp": "{毎朝|まいあさ} {八時|はちじ}に {学校|がっこう}へ {行|い}きます。",
+          "jp": "まいあさ {八時|はちじ}に {学校|がっこう}へ {行|い}きます。",
           "en": "Every morning I go to school at eight."
         },
         {
           "k": "ex",
-          "jp": "{日曜日|にちようび}に {友達|ともだち}に {会|あ}います。",
+          "jp": "にちようびに ともだちに あいます。",
           "en": "On Sunday I meet a friend.",
-          "note": "Remember that {会|あ}います takes に for the person you meet."
+          "note": "Remember that あいます takes に for the person you meet."
         },
         {
           "k": "ex",
-          "jp": "{明日|あした} {家|うち}へ {帰|かえ}ります。",
+          "jp": "あした うちへ かえります。",
           "en": "I will go home tomorrow."
         },
         {
           "k": "h",
-          "x": "{行|い}きます, {来|き}ます, {帰|かえ}ります"
+          "x": "{行|い}きます, きます, かえります"
         },
         {
           "k": "list",
           "items": [
             "**{行|い}きます**: go (away from where you are now).",
-            "**{来|き}ます**: come (towards where the speaker is or will be).",
-            "**{帰|かえ}ります**: go back to the place where you live, or where you belong."
+            "**きます**: come (towards where the speaker is or will be).",
+            "**かえります**: go back to the place where you live, or where you belong."
           ]
         },
         {
@@ -1301,9 +1376,9 @@
           "t": "mc",
           "q": "Which verb means “come”?",
           "opts": [
-            "{来|き}ます",
+            "きます",
             "{行|い}きます",
-            "{帰|かえ}ります"
+            "かえります"
           ],
           "a": 0
         },
@@ -1329,9 +1404,9 @@
           "w": [
             "{六時|ろくじ}",
             "に",
-            "{家|うち}",
+            "うち",
             "へ",
-            "{帰|かえ}ります"
+            "かえります"
           ],
           "x": [
             "で",
@@ -1343,10 +1418,14 @@
           "q": "Say it in Japanese.",
           "en": "I go to the library every day.",
           "a": [
+            "{毎日|まいにち} としょかんへ {行|い}きます。",
+            "{毎日|まいにち} としょかんに {行|い}きます。"
+          ],
+          "hint": "Type it as it is written: へ is “he”.",
+          "more": [
             "{毎日|まいにち} {図書館|としょかん}へ {行|い}きます。",
             "{毎日|まいにち} {図書館|としょかん}に {行|い}きます。"
-          ],
-          "hint": "Type it as it is written: へ is “he”."
+          ]
         },
         {
           "t": "mc",
@@ -1362,20 +1441,23 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{家|うち}へ ＿＿＿＿＿。",
+          "jp": "うちへ ＿＿＿＿＿。",
           "en": "I go home.",
           "a": [
-            "{帰|かえ}ります"
+            "かえります"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{帰|かえ}ります"
+          ]
         },
         {
           "t": "mc",
           "q": "Ken is going back to America. Which verb fits?",
           "jp": "アメリカへ ＿＿＿＿＿。",
           "opts": [
-            "{帰|かえ}ります",
-            "{来|き}ます",
+            "かえります",
+            "きます",
             "{行|い}きます"
           ],
           "a": 0
@@ -1395,9 +1477,12 @@
           "q": "Say it in Japanese.",
           "en": "On Sunday I meet a friend.",
           "a": [
-            "{日曜日|にちようび}に {友達|ともだち}に {会|あ}います。"
+            "にちようびに ともだちに あいます。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{日曜日|にちようび}に {友達|ともだち}に {会|あ}います。"
+          ]
         },
         {
           "t": "mc",
@@ -1412,7 +1497,7 @@
         },
         {
           "t": "mc",
-          "q": "What does {日本|にほん}へ {来|き}ます mean?",
+          "q": "What does {日本|にほん}へ きます mean?",
           "opts": [
             "I come to Japan.",
             "I speak Japanese.",
@@ -1434,34 +1519,39 @@
           "g": "Meals and home"
         },
         {
-          "jp": "{朝|あさ}ご{飯|はん}",
+          "jp": "あさごはん",
           "en": "breakfast",
-          "note": "{朝|あさ} (morning) + ご{飯|はん} (cooked rice, a meal)."
+          "note": "あさ (morning) + ごはん (cooked rice, a meal).",
+          "old": "{朝|あさ}ご{飯|はん}"
         },
         {
-          "jp": "{昼|ひる}ご{飯|はん}",
-          "en": "lunch"
+          "jp": "ひるごはん",
+          "en": "lunch",
+          "old": "{昼|ひる}ご{飯|はん}"
         },
         {
-          "jp": "{晩|ばん}ご{飯|はん}",
-          "en": "dinner, supper"
+          "jp": "ばんごはん",
+          "en": "dinner, supper",
+          "old": "{晩|ばん}ご{飯|はん}"
         },
         {
-          "jp": "お{風呂|ふろ}",
+          "jp": "おふろ",
           "en": "bath",
-          "note": "You soak in a Japanese bath to relax, after washing outside it."
+          "note": "You soak in a Japanese bath to relax, after washing outside it.",
+          "old": "お{風呂|ふろ}"
         },
         {
           "jp": "シャワー",
           "en": "shower"
         },
         {
-          "jp": "{家|うち}",
+          "jp": "うち",
           "en": "home, house",
           "note": "Read うち for your own home and いえ for the house as a building. In this course it is うち.",
           "alt": [
-            "{家|いえ}"
-          ]
+            "いえ"
+          ],
+          "old": "{家|うち}"
         },
         {
           "g": "Study, work and free time"
@@ -1471,25 +1561,29 @@
           "en": "class"
         },
         {
-          "jp": "{宿題|しゅくだい}",
-          "en": "homework"
+          "jp": "しゅくだい",
+          "en": "homework",
+          "old": "{宿題|しゅくだい}"
         },
         {
-          "jp": "{仕事|しごと}",
-          "en": "work, job"
+          "jp": "しごと",
+          "en": "work, job",
+          "old": "{仕事|しごと}"
         },
         {
           "jp": "アルバイト",
           "en": "part-time job"
         },
         {
-          "jp": "{映画|えいが}",
-          "en": "film, movie"
+          "jp": "えいが",
+          "en": "film, movie",
+          "old": "{映画|えいが}"
         },
         {
-          "jp": "{散歩|さんぽ}",
+          "jp": "さんぽ",
           "en": "a walk, a stroll",
-          "note": "{散歩|さんぽ}します means “take a walk”."
+          "note": "さんぽします means “take a walk”.",
+          "old": "{散歩|さんぽ}"
         },
         {
           "jp": "スポーツ",
@@ -1553,11 +1647,11 @@
         },
         {
           "k": "ex",
-          "jp": "{図書館|としょかん}で {勉強|べんきょう}します。",
+          "jp": "としょかんで べんきょうします。",
           "en": "I study at the library.",
           "gl": [
             [
-              "{図書館|としょかん}",
+              "としょかん",
               "library"
             ],
             [
@@ -1565,19 +1659,19 @@
               "at, in"
             ],
             [
-              "{勉強|べんきょう}します",
+              "べんきょうします",
               "study"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "{食堂|しょくどう}で {昼|ひる}ご{飯|はん}を {食|た}べます。",
+          "jp": "しょくどうで ひるごはんを {食|た}べます。",
           "en": "I eat lunch at the canteen."
         },
         {
           "k": "ex",
-          "jp": "{家|うち}で {音楽|おんがく}を {聞|き}きます。",
+          "jp": "うちで おんがくを ききます。",
           "en": "I listen to music at home."
         },
         {
@@ -1586,12 +1680,12 @@
         },
         {
           "k": "ex",
-          "jp": "どこで {勉強|べんきょう}しますか。",
+          "jp": "どこで べんきょうしますか。",
           "en": "Where do you study?"
         },
         {
           "k": "ex",
-          "jp": "{公園|こうえん}で {散歩|さんぽ}します。",
+          "jp": "こうえんで さんぽします。",
           "en": "I take a walk in the park."
         },
         {
@@ -1611,38 +1705,38 @@
           "rows": [
             [
               "{学校|がっこう}へ {行|い}きます",
-              "{学校|がっこう}で {勉強|べんきょう}します"
+              "{学校|がっこう}で べんきょうします"
             ],
             [
-              "{家|うち}へ {帰|かえ}ります",
-              "{家|うち}で {寝|ね}ます"
+              "うちへ かえります",
+              "うちで ねます"
             ],
             [
-              "{公園|こうえん}へ {行|い}きます",
-              "{公園|こうえん}で {散歩|さんぽ}します"
+              "こうえんへ {行|い}きます",
+              "こうえんで さんぽします"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "{毎日|まいにち} {図書館|としょかん}で {日本語|にほんご}を {勉強|べんきょう}します。",
+          "jp": "{毎日|まいにち} としょかんで {日本語|にほんご}を べんきょうします。",
           "en": "Every day I study Japanese at the library.",
           "note": "Time, place, object, verb. The verb is last."
         },
         {
           "k": "warn",
-          "x": "Never use で with {行|い}きます, {来|き}ます or {帰|かえ}ります. {学校|がっこう}で {行|い}きます is wrong: say {学校|がっこう}へ {行|い}きます."
+          "x": "Never use で with {行|い}きます, きます or かえります. {学校|がっこう}で {行|い}きます is wrong: say {学校|がっこう}へ {行|い}きます."
         },
         {
           "k": "tip",
-          "x": "One sentence can hold them all: {七時|しちじ}に {家|うち}で {朝|あさ}ご{飯|はん}を {食|た}べます。 (“At seven I eat breakfast at home.”)"
+          "x": "One sentence can hold them all: {七時|しちじ}に うちで あさごはんを {食|た}べます。 (“At seven I eat breakfast at home.”)"
         }
       ],
       "exercises": [
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{図書館|としょかん}＿ {勉強|べんきょう}します。",
+          "jp": "としょかん＿ べんきょうします。",
           "en": "I study at the library.",
           "a": [
             "で"
@@ -1652,16 +1746,16 @@
           "t": "mc",
           "q": "You eat lunch at the canteen. Which sentence is right?",
           "opts": [
-            "{食堂|しょくどう}で {昼|ひる}ご{飯|はん}を {食|た}べます。",
-            "{食堂|しょくどう}へ {昼|ひる}ご{飯|はん}を {食|た}べます。",
-            "{食堂|しょくどう}を {昼|ひる}ご{飯|はん}で {食|た}べます。"
+            "しょくどうで ひるごはんを {食|た}べます。",
+            "しょくどうへ ひるごはんを {食|た}べます。",
+            "しょくどうを ひるごはんで {食|た}べます。"
           ],
           "a": 0
         },
         {
           "t": "fill",
           "q": "Type the question word.",
-          "jp": "＿＿＿で {勉強|べんきょう}しますか。",
+          "jp": "＿＿＿で べんきょうしますか。",
           "en": "Where do you study?",
           "a": [
             "どこ"
@@ -1673,7 +1767,7 @@
           "q": "Put the words in order.",
           "en": "I watch television at home.",
           "w": [
-            "{家|うち}",
+            "うち",
             "で",
             "テレビ",
             "を",
@@ -1693,7 +1787,7 @@
             "で",
             "{日本語|にほんご}",
             "を",
-            "{勉強|べんきょう}します"
+            "べんきょうします"
           ],
           "x": [
             "へ",
@@ -1705,17 +1799,20 @@
           "q": "Say it in Japanese.",
           "en": "I read the newspaper at the café.",
           "a": [
-            "{喫茶店|きっさてん}で {新聞|しんぶん}を {読|よ}みます。"
+            "きっさてんで しんぶんを よみます。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{喫茶店|きっさてん}で {新聞|しんぶん}を {読|よ}みます。"
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{公園|こうえん}で {行|い}きます。",
-            "{公園|こうえん}へ {行|い}きます。",
-            "{公園|こうえん}で {歩|ある}きます。"
+            "こうえんで {行|い}きます。",
+            "こうえんへ {行|い}きます。",
+            "こうえんで あるきます。"
           ],
           "a": 0,
           "why": "で marks where you do something. With {行|い}きます use へ or に."
@@ -1723,7 +1820,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{駅|えき}＿ {行|い}きます。",
+          "jp": "えき＿ {行|い}きます。",
           "en": "I go to the station.",
           "a": [
             "へ",
@@ -1736,14 +1833,17 @@
           "q": "Say it in Japanese.",
           "en": "I swim at the pool.",
           "a": [
-            "プールで {泳|およ}ぎます。"
+            "プールで およぎます。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "プールで {泳|およ}ぎます。"
+          ]
         },
         {
           "t": "mc",
           "q": "What does this sentence tell you?",
-          "jp": "メイさんは {食堂|しょくどう}で {食|た}べます。",
+          "jp": "メイさんは しょくどうで {食|た}べます。",
           "opts": [
             "Where Mei eats.",
             "Where Mei is going.",
@@ -1757,19 +1857,19 @@
           "pairs": [
             [
               "プール",
-              "{泳|およ}ぎます"
+              "およぎます"
             ],
             [
-              "{図書館|としょかん}",
-              "{本|ほん}を {読|よ}みます"
+              "としょかん",
+              "{本|ほん}を よみます"
             ],
             [
-              "{公園|こうえん}",
-              "{散歩|さんぽ}します"
+              "こうえん",
+              "さんぽします"
             ],
             [
-              "{食堂|しょくどう}",
-              "{昼|ひる}ご{飯|はん}を {食|た}べます"
+              "しょくどう",
+              "ひるごはんを {食|た}べます"
             ]
           ]
         }
@@ -1788,7 +1888,7 @@
         },
         {
           "k": "ex",
-          "jp": "{九時|くじ}から {十二時|じゅうにじ}まで {勉強|べんきょう}します。",
+          "jp": "{九時|くじ}から {十二時|じゅうにじ}まで べんきょうします。",
           "en": "I study from nine to twelve.",
           "gl": [
             [
@@ -1808,19 +1908,19 @@
               "until"
             ],
             [
-              "{勉強|べんきょう}します",
+              "べんきょうします",
               "study"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "{月曜日|げつようび}から {金曜日|きんようび}まで {働|はたら}きます。",
+          "jp": "げつようびから きんようびまで はたらきます。",
           "en": "I work from Monday to Friday."
         },
         {
           "k": "ex",
-          "jp": "{家|うち}から {学校|がっこう}まで {歩|ある}きます。",
+          "jp": "うちから {学校|がっこう}まで あるきます。",
           "en": "I walk from home to school.",
           "note": "から and まで work with places in the same way."
         },
@@ -1830,7 +1930,7 @@
         },
         {
           "k": "ex",
-          "jp": "{何時|なんじ}から {何時|なんじ}まで {働|はたら}きますか。",
+          "jp": "{何時|なんじ}から {何時|なんじ}まで はたらきますか。",
           "en": "From what time to what time do you work?"
         },
         {
@@ -1844,12 +1944,12 @@
         },
         {
           "k": "ex",
-          "jp": "{九時|くじ}から {勉強|べんきょう}します。",
+          "jp": "{九時|くじ}から べんきょうします。",
           "en": "I study from nine on."
         },
         {
           "k": "ex",
-          "jp": "{十時|じゅうじ}まで {寝|ね}ます。",
+          "jp": "{十時|じゅうじ}まで ねます。",
           "en": "I sleep until ten."
         },
         {
@@ -1863,14 +1963,14 @@
         },
         {
           "k": "warn",
-          "x": "から and まで are not the same as に. To say that something happens **at** one moment, use に: {九時|くじ}に {始|はじ}まります。 To say **from** and **until**, use から and まで."
+          "x": "から and まで are not the same as に. To say that something happens **at** one moment, use に: {九時|くじ}に はじまります。 To say **from** and **until**, use から and まで."
         }
       ],
       "exercises": [
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{九時|くじ}＿＿ {勉強|べんきょう}します。",
+          "jp": "{九時|くじ}＿＿ べんきょうします。",
           "en": "I study from nine.",
           "a": [
             "から"
@@ -1879,7 +1979,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{十二時|じゅうにじ}＿＿ {寝|ね}ます。",
+          "jp": "{十二時|じゅうにじ}＿＿ ねます。",
           "en": "I sleep until twelve.",
           "a": [
             "まで"
@@ -1890,11 +1990,11 @@
           "q": "Put the words in order.",
           "en": "I work from Monday to Friday.",
           "w": [
-            "{月曜日|げつようび}",
+            "げつようび",
             "から",
-            "{金曜日|きんようび}",
+            "きんようび",
             "まで",
-            "{働|はたら}きます"
+            "はたらきます"
           ],
           "x": [
             "に",
@@ -1924,9 +2024,12 @@
           "q": "Say it in Japanese.",
           "en": "I study from two to four.",
           "a": [
-            "{二時|にじ}から {四時|よじ}まで {勉強|べんきょう}します。"
+            "{二時|にじ}から {四時|よじ}まで べんきょうします。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{二時|にじ}から {四時|よじ}まで {勉強|べんきょう}します。"
+          ]
         },
         {
           "t": "mc",
@@ -1941,7 +2044,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{何時|なんじ}から {何時|なんじ}＿＿ {働|はたら}きますか。",
+          "jp": "{何時|なんじ}から {何時|なんじ}＿＿ はたらきますか。",
           "en": "From what time to what time do you work?",
           "a": [
             "まで"
@@ -1951,9 +2054,9 @@
           "t": "mc",
           "q": "How do you say “from home to school”?",
           "opts": [
-            "{家|うち}から {学校|がっこう}まで",
-            "{家|うち}まで {学校|がっこう}から",
-            "{家|うち}へ {学校|がっこう}で"
+            "うちから {学校|がっこう}まで",
+            "うちまで {学校|がっこう}から",
+            "うちへ {学校|がっこう}で"
           ],
           "a": 0
         },
@@ -1970,16 +2073,16 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{月曜日|げつようび}から {金曜日|きんようび}まで {働|はたら}きます。",
-            "{月曜日|げつようび}まで {金曜日|きんようび}から {働|はたら}きます。",
-            "{月曜日|げつようび}に {金曜日|きんようび}に {働|はたら}きます。"
+            "げつようびから きんようびまで はたらきます。",
+            "げつようびまで きんようびから はたらきます。",
+            "げつようびに きんようびに はたらきます。"
           ],
           "a": 0
         },
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{家|うち}＿＿ {学校|がっこう}まで {歩|ある}きます。",
+          "jp": "うち＿＿ {学校|がっこう}まで あるきます。",
           "en": "I walk from home to school.",
           "a": [
             "から"
@@ -1997,27 +2100,27 @@
       "lines": [
         {
           "who": "リサ",
-          "jp": "メイさん、{毎朝|まいあさ} {何時|なんじ}に {起|お}きますか。",
+          "jp": "メイさん、まいあさ {何時|なんじ}に おきますか。",
           "en": "Mei, what time do you get up every morning?"
         },
         {
           "who": "メイ",
-          "jp": "{六時|ろくじ}{半|はん}に {起|お}きます。リサさんは？",
+          "jp": "{六時|ろくじ}{半|はん}に おきます。リサさんは？",
           "en": "At half past six. And you, Lisa?"
         },
         {
           "who": "リサ",
-          "jp": "{私|わたし}は {七時|しちじ}に {起|お}きます。それから {朝|あさ}ご{飯|はん}を {食|た}べます。",
+          "jp": "わたしは {七時|しちじ}に おきます。それから あさごはんを {食|た}べます。",
           "en": "I get up at seven. Then I eat breakfast."
         },
         {
           "who": "メイ",
-          "jp": "{朝|あさ}ご{飯|はん}は {何|なに}を {食|た}べますか。",
+          "jp": "あさごはんは {何|なに}を {食|た}べますか。",
           "en": "What do you eat for breakfast?"
         },
         {
           "who": "リサ",
-          "jp": "パンを {食|た}べます。コーヒーも {飲|の}みます。",
+          "jp": "パンを {食|た}べます。コーヒーも のみます。",
           "en": "I eat bread. I drink coffee too."
         },
         {
@@ -2027,17 +2130,17 @@
         },
         {
           "who": "リサ",
-          "jp": "{九時|くじ}から {十二時|じゅうにじ}までです。{午後|ごご}は {図書館|としょかん}で {勉強|べんきょう}します。",
+          "jp": "{九時|くじ}から {十二時|じゅうにじ}までです。ごごは としょかんで べんきょうします。",
           "en": "From nine to twelve. In the afternoon I study at the library."
         },
         {
           "who": "リサ",
-          "jp": "メイさんは {午後|ごご} {何|なに}を しますか。",
+          "jp": "メイさんは ごご {何|なに}を しますか。",
           "en": "What do you do in the afternoon, Mei?"
         },
         {
           "who": "メイ",
-          "jp": "{私|わたし}は {友達|ともだち}と テニスを します。",
+          "jp": "わたしは ともだちと テニスを します。",
           "en": "I play tennis with friends."
         },
         {
@@ -2047,22 +2150,22 @@
         },
         {
           "who": "メイ",
-          "jp": "それから {晩|ばん}ご{飯|はん}を {家|うち}で {食|た}べます。",
+          "jp": "それから ばんごはんを うちで {食|た}べます。",
           "en": "Then I eat dinner at home."
         },
         {
           "who": "リサ",
-          "jp": "{何時|なんじ}に {寝|ね}ますか。",
+          "jp": "{何時|なんじ}に ねますか。",
           "en": "What time do you go to bed?"
         },
         {
           "who": "メイ",
-          "jp": "{十一時|じゅういちじ}に {寝|ね}ます。リサさんも {十一時|じゅういちじ}ですか。",
+          "jp": "{十一時|じゅういちじ}に ねます。リサさんも {十一時|じゅういちじ}ですか。",
           "en": "At eleven. Is it eleven for you too, Lisa?"
         },
         {
           "who": "リサ",
-          "jp": "はい、{私|わたし}も {十一時|じゅういちじ}に {寝|ね}ます。",
+          "jp": "はい、わたしも {十一時|じゅういちじ}に ねます。",
           "en": "Yes, I also go to bed at eleven."
         }
       ],
@@ -2129,7 +2232,7 @@
           "q": "Put the words in order.",
           "en": "I play tennis with friends.",
           "w": [
-            "{友達|ともだち}",
+            "ともだち",
             "と",
             "テニス",
             "を",
@@ -2186,7 +2289,7 @@
         },
         {
           "k": "ex",
-          "jp": "{日曜日|にちようび}に {映画|えいが}を {見|み}ませんか。",
+          "jp": "にちようびに えいがを {見|み}ませんか。",
           "en": "Won’t you see a film on Sunday?"
         },
         {
@@ -2209,12 +2312,12 @@
         },
         {
           "k": "ex",
-          "jp": "{土曜日|どようび}は ちょっと…。{日曜日|にちようび}は どうですか。",
+          "jp": "どようびは ちょっと…。にちようびは どうですか。",
           "en": "Saturday is a bit difficult… How about Sunday?"
         },
         {
           "k": "note",
-          "x": "**どうですか** means “how about…?”. Put what you suggest in front of it: {日曜日|にちようび}は どうですか。"
+          "x": "**どうですか** means “how about…?”. Put what you suggest in front of it: にちようびは どうですか。"
         },
         {
           "k": "h",
@@ -2226,7 +2329,7 @@
         },
         {
           "k": "ex",
-          "jp": "メイさんと {勉強|べんきょう}します。",
+          "jp": "メイさんと べんきょうします。",
           "en": "I study with Mei."
         },
         {
@@ -2245,7 +2348,7 @@
         },
         {
           "k": "tip",
-          "x": "To suggest something yourself, use ましょう without a question: いっしょに {勉強|べんきょう}しましょう。 (“Let’s study together.”)"
+          "x": "To suggest something yourself, use ましょう without a question: いっしょに べんきょうしましょう。 (“Let’s study together.”)"
         }
       ],
       "exercises": [
@@ -2261,7 +2364,7 @@
         },
         {
           "t": "mc",
-          "q": "A friend asks いっしょに {映画|えいが}を {見|み}ませんか。 You would like to. What do you say?",
+          "q": "A friend asks いっしょに えいがを {見|み}ませんか。 You would like to. What do you say?",
           "opts": [
             "はい、{見|み}ましょう。",
             "はい、{見|み}ません。",
@@ -2281,7 +2384,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "いっしょに {勉強|べんきょう}し＿＿＿＿＿。",
+          "jp": "いっしょに べんきょうし＿＿＿＿＿。",
           "en": "Won’t you study with me?",
           "a": [
             "ませんか"
@@ -2293,7 +2396,7 @@
           "en": "Shall we go to the park together?",
           "w": [
             "いっしょに",
-            "{公園|こうえん}",
+            "こうえん",
             "へ",
             "{行|い}きませんか"
           ],
@@ -2307,9 +2410,9 @@
           "q": "Put the words in order.",
           "en": "I watch a film with a friend.",
           "w": [
-            "{友達|ともだち}",
+            "ともだち",
             "と",
-            "{映画|えいが}",
+            "えいが",
             "を",
             "{見|み}ます"
           ],
@@ -2323,9 +2426,12 @@
           "q": "Say it in Japanese.",
           "en": "Let’s have lunch together.",
           "a": [
-            "いっしょに {昼|ひる}ご{飯|はん}を {食|た}べましょう。"
+            "いっしょに ひるごはんを {食|た}べましょう。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "いっしょに {昼|ひる}ご{飯|はん}を {食|た}べましょう。"
+          ]
         },
         {
           "t": "mc",
@@ -2340,7 +2446,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "リサさん＿ {映画|えいが}を {見|み}ます。",
+          "jp": "リサさん＿ えいがを {見|み}ます。",
           "en": "I watch a film with Lisa.",
           "a": [
             "と"
@@ -2371,9 +2477,12 @@
           "q": "Say it in Japanese.",
           "en": "How about Sunday?",
           "a": [
-            "{日曜日|にちようび}は どうですか。"
+            "にちようびは どうですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{日曜日|にちようび}は どうですか。"
+          ]
         }
       ]
     },
@@ -2425,7 +2534,7 @@
         },
         {
           "k": "ex",
-          "jp": "いつも {朝|あさ}ご{飯|はん}を {食|た}べます。",
+          "jp": "いつも あさごはんを {食|た}べます。",
           "en": "I always eat breakfast.",
           "gl": [
             [
@@ -2433,7 +2542,7 @@
               "always"
             ],
             [
-              "{朝|あさ}ご{飯|はん}",
+              "あさごはん",
               "breakfast"
             ],
             [
@@ -2448,12 +2557,12 @@
         },
         {
           "k": "ex",
-          "jp": "よく {映画|えいが}を {見|み}ます。",
+          "jp": "よく えいがを {見|み}ます。",
           "en": "I often watch films."
         },
         {
           "k": "ex",
-          "jp": "ときどき {友達|ともだち}と {散歩|さんぽ}します。",
+          "jp": "ときどき ともだちと さんぽします。",
           "en": "I sometimes take a walk with friends."
         },
         {
@@ -2462,7 +2571,7 @@
         },
         {
           "k": "ex",
-          "jp": "あまり お{酒|さけ}を {飲|の}みません。",
+          "jp": "あまり おさけを のみません。",
           "en": "I do not drink alcohol very often."
         },
         {
@@ -2480,7 +2589,7 @@
         },
         {
           "k": "ex",
-          "jp": "よく {映画|えいが}を {見|み}ますか。",
+          "jp": "よく えいがを {見|み}ますか。",
           "en": "Do you often watch films?"
         },
         {
@@ -2495,7 +2604,7 @@
         },
         {
           "k": "tip",
-          "x": "These words usually sit right before the verb: {毎日|まいにち} {図書館|としょかん}で よく {勉強|べんきょう}します。 They can also come first in the sentence: よく {映画|えいが}を {見|み}ます and {映画|えいが}を よく {見|み}ます are both fine."
+          "x": "These words usually sit right before the verb: {毎日|まいにち} としょかんで よく べんきょうします。 They can also come first in the sentence: よく えいがを {見|み}ます and えいがを よく {見|み}ます are both fine."
         }
       ],
       "exercises": [
@@ -2514,7 +2623,7 @@
           "q": "Put the words in order.",
           "en": "I often watch films.",
           "w": [
-            "{映画|えいが}",
+            "えいが",
             "を",
             "よく",
             "{見|み}ます"
@@ -2525,7 +2634,7 @@
           "alt": [
             [
               "よく",
-              "{映画|えいが}",
+              "えいが",
               "を",
               "{見|み}ます"
             ]
@@ -2534,7 +2643,7 @@
         {
           "t": "fill",
           "q": "Type the missing word. It goes with a negative verb.",
-          "jp": "＿＿＿＿ お{酒|さけ}を {飲|の}みません。",
+          "jp": "＿＿＿＿ おさけを のみません。",
           "en": "I do not drink alcohol very often.",
           "a": [
             "あまり"
@@ -2577,18 +2686,24 @@
           "q": "Say it in Japanese.",
           "en": "I always eat breakfast at home.",
           "a": [
-            "いつも {家|うち}で {朝|あさ}ご{飯|はん}を {食|た}べます。"
+            "いつも うちで あさごはんを {食|た}べます。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "いつも {家|うち}で {朝|あさ}ご{飯|はん}を {食|た}べます。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I never study at home.",
           "a": [
-            "ぜんぜん {家|うち}で {勉強|べんきょう}しません。"
+            "ぜんぜん うちで べんきょうしません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ぜんぜん {家|うち}で {勉強|べんきょう}しません。"
+          ]
         },
         {
           "t": "match",
@@ -2619,7 +2734,7 @@
         {
           "t": "mc",
           "q": "What does this question ask?",
-          "jp": "よく {映画|えいが}を {見|み}ますか。",
+          "jp": "よく えいがを {見|み}ますか。",
           "opts": [
             "Whether you often watch films.",
             "Whether you watch a film today.",
@@ -2630,7 +2745,7 @@
         {
           "t": "fill",
           "q": "You do not watch films often. Type your answer.",
-          "jp": "よく {映画|えいが}を {見|み}ますか。",
+          "jp": "よく えいがを {見|み}ますか。",
           "a": [
             "いいえ、あまり {見|み}ません。"
           ],
@@ -2648,27 +2763,27 @@
       "lines": [
         {
           "who": "ケン",
-          "jp": "ジョンさん、{土曜日|どようび}に テニスを しませんか。",
+          "jp": "ジョンさん、どようびに テニスを しませんか。",
           "en": "John, shall we play tennis on Saturday?"
         },
         {
           "who": "ジョン",
-          "jp": "{土曜日|どようび}ですか。すみません、ちょっと…。{土曜日|どようび}は アルバイトです。",
+          "jp": "どようびですか。すみません、ちょっと…。どようびは アルバイトです。",
           "en": "Saturday? Sorry, it is a bit difficult. On Saturday I have my part-time job."
         },
         {
           "who": "ケン",
-          "jp": "そうですか。じゃあ、{日曜日|にちようび}は どうですか。",
+          "jp": "そうですか。じゃあ、にちようびは どうですか。",
           "en": "I see. Then how about Sunday?"
         },
         {
           "who": "ジョン",
-          "jp": "{日曜日|にちようび}は いいですよ。{何時|なんじ}に しますか。",
+          "jp": "にちようびは いいですよ。{何時|なんじ}に しますか。",
           "en": "Sunday is fine. What time shall we do it?"
         },
         {
           "who": "ケン",
-          "jp": "{午前|ごぜん} {十時|じゅうじ}から {十二時|じゅうにじ}までは どうですか。",
+          "jp": "ごぜん {十時|じゅうじ}から {十二時|じゅうにじ}までは どうですか。",
           "en": "How about from ten to twelve in the morning?"
         },
         {
@@ -2678,12 +2793,12 @@
         },
         {
           "who": "ケン",
-          "jp": "{公園|こうえん}で します。",
+          "jp": "こうえんで します。",
           "en": "At the park."
         },
         {
           "who": "ジョン",
-          "jp": "わかりました。それから いっしょに {昼|ひる}ご{飯|はん}も {食|た}べませんか。",
+          "jp": "わかりました。それから いっしょに ひるごはんも {食|た}べませんか。",
           "en": "Understood. And afterwards, shall we eat lunch together too?"
         },
         {
@@ -2698,17 +2813,17 @@
         },
         {
           "who": "ケン",
-          "jp": "{私|わたし}も ときどきです。",
+          "jp": "わたしも ときどきです。",
           "en": "I also play sometimes."
         },
         {
           "who": "ジョン",
-          "jp": "じゃあ、{日曜日|にちようび}に {会|あ}いましょう。",
+          "jp": "じゃあ、にちようびに あいましょう。",
           "en": "Then let’s meet on Sunday."
         },
         {
           "who": "ケン",
-          "jp": "はい、お{願|ねが}いします。",
+          "jp": "はい、おねがいします。",
           "en": "Yes, see you then. (Yes, please.)"
         }
       ],
@@ -2734,10 +2849,13 @@
           "t": "fill",
           "q": "Which day do they choose? Type it in Japanese.",
           "a": [
-            "{日曜日|にちようび}"
+            "にちようび"
           ],
-          "why": "Ken suggests {日曜日|にちようび}は どうですか and John answers {日曜日|にちようび}は いいですよ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Ken suggests にちようびは どうですか and John answers にちようびは いいですよ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{日曜日|にちようび}"
+          ]
         },
         {
           "t": "mc",
@@ -2792,9 +2910,12 @@
           "q": "Say it in Japanese.",
           "en": "Let’s meet on Sunday.",
           "a": [
-            "{日曜日|にちようび}に {会|あ}いましょう。"
+            "にちようびに あいましょう。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{日曜日|にちようび}に {会|あ}いましょう。"
+          ]
         }
       ]
     },
@@ -2815,15 +2936,15 @@
           "en": "everyone (polite)"
         },
         {
-          "jp": "{何曜日|なんようび}でしょう",
+          "jp": "なんようびでしょう",
           "en": "I wonder which day it is?"
         },
         {
-          "jp": "{考|かんが}えます",
+          "jp": "かんがえます",
           "en": "think"
         },
         {
-          "jp": "{言|い}います",
+          "jp": "いいます",
           "en": "say, tell"
         },
         {
@@ -2840,15 +2961,15 @@
           "h": "Me",
           "s": [
             {
-              "jp": "{私|わたし}は メイです。",
+              "jp": "わたしは メイです。",
               "en": "I am Mei."
             },
             {
-              "jp": "{日本|にほん}の {大学|だいがく}の {学生|がくせい}です。",
+              "jp": "{日本|にほん}の だいがくの {学生|がくせい}です。",
               "en": "I am a student at a Japanese university."
             },
             {
-              "jp": "{毎日|まいにち} {日本語|にほんご}を {勉強|べんきょう}します。",
+              "jp": "{毎日|まいにち} {日本語|にほんご}を べんきょうします。",
               "en": "Every day I study Japanese."
             }
           ]
@@ -2857,19 +2978,19 @@
           "h": "My weekdays",
           "s": [
             {
-              "jp": "{毎朝|まいあさ} {六時|ろくじ}{半|はん}に {起|お}きます。",
+              "jp": "まいあさ {六時|ろくじ}{半|はん}に おきます。",
               "en": "I get up at half past six every morning."
             },
             {
-              "jp": "{七時|しちじ}に {朝|あさ}ご{飯|はん}を {食|た}べます。",
+              "jp": "{七時|しちじ}に あさごはんを {食|た}べます。",
               "en": "At seven I eat breakfast."
             },
             {
-              "jp": "{朝|あさ}ご{飯|はん}は いつも ご{飯|はん}と お{茶|ちゃ}です。",
+              "jp": "あさごはんは いつも ごはんと おちゃです。",
               "en": "For breakfast it is always rice and tea."
             },
             {
-              "jp": "{八時|はちじ}に {出|で}かけます。{学校|がっこう}まで {歩|ある}きます。",
+              "jp": "{八時|はちじ}に でかけます。{学校|がっこう}まで あるきます。",
               "en": "At eight I go out. I walk to school."
             },
             {
@@ -2877,23 +2998,23 @@
               "en": "Class is from nine to twelve."
             },
             {
-              "jp": "{昼|ひる}ご{飯|はん}は {食堂|しょくどう}で {食|た}べます。",
+              "jp": "ひるごはんは しょくどうで {食|た}べます。",
               "en": "I eat lunch at the canteen."
             },
             {
-              "jp": "{午後|ごご}は {図書館|としょかん}で {勉強|べんきょう}します。",
+              "jp": "ごごは としょかんで べんきょうします。",
               "en": "In the afternoon I study at the library."
             },
             {
-              "jp": "{晩|ばん}ご{飯|はん}は {家|うち}で {食|た}べます。",
+              "jp": "ばんごはんは うちで {食|た}べます。",
               "en": "I eat dinner at home."
             },
             {
-              "jp": "{夜|よる}は {宿題|しゅくだい}を します。",
+              "jp": "よるは しゅくだいを します。",
               "en": "In the evening I do my homework."
             },
             {
-              "jp": "{十一時|じゅういちじ}に {寝|ね}ます。",
+              "jp": "{十一時|じゅういちじ}に ねます。",
               "en": "I go to bed at eleven."
             }
           ]
@@ -2902,27 +3023,27 @@
           "h": "The weekend",
           "s": [
             {
-              "jp": "{土曜日|どようび}と {日曜日|にちようび}は {休|やす}みです。",
+              "jp": "どようびと にちようびは やすみです。",
               "en": "Saturday and Sunday are my days off."
             },
             {
-              "jp": "{土曜日|どようび}は ときどき {友達|ともだち}と {映画|えいが}を {見|み}ます。",
+              "jp": "どようびは ときどき ともだちと えいがを {見|み}ます。",
               "en": "On Saturdays I sometimes see a film with friends."
             },
             {
-              "jp": "{日曜日|にちようび}は {十時|じゅうじ}に {起|お}きます。",
+              "jp": "にちようびは {十時|じゅうじ}に おきます。",
               "en": "On Sundays I get up at ten."
             },
             {
-              "jp": "{日曜日|にちようび}は {家|うち}で {手紙|てがみ}を {書|か}きます。",
+              "jp": "にちようびは うちで てがみを かきます。",
               "en": "On Sundays I write letters at home."
             },
             {
-              "jp": "それから {音楽|おんがく}を {聞|き}きます。",
+              "jp": "それから おんがくを ききます。",
               "en": "Then I listen to music."
             },
             {
-              "jp": "{日曜日|にちようび}は あまり {出|で}かけません。",
+              "jp": "にちようびは あまり でかけません。",
               "en": "On Sundays I do not go out much."
             }
           ]
@@ -2931,19 +3052,19 @@
           "h": "An idea",
           "s": [
             {
-              "jp": "{来週|らいしゅう}の {日本語|にほんご}の クラスは {休|やす}みです。",
+              "jp": "らいしゅうの {日本語|にほんご}の クラスは やすみです。",
               "en": "Next week’s Japanese class is off."
             },
             {
-              "jp": "メイ「{来週|らいしゅう}の {夜|よる}に いっしょに {映画|えいが}を {見|み}ませんか。」",
+              "jp": "メイ「らいしゅうの よるに いっしょに えいがを {見|み}ませんか。」",
               "en": "Mei: “Shall we see a film together one evening next week?”"
             },
             {
-              "jp": "{月曜日|げつようび}から {金曜日|きんようび}までの {夜|よる}です。",
+              "jp": "げつようびから きんようびまでの よるです。",
               "en": "It is for the evenings from Monday to Friday."
             },
             {
-              "jp": "みなさんに {聞|き}きます。",
+              "jp": "みなさんに ききます。",
               "en": "I ask everyone."
             }
           ]
@@ -2952,7 +3073,7 @@
           "h": "Ken",
           "s": [
             {
-              "jp": "ケン「いいですね。{月曜日|げつようび}と {木曜日|もくようび}の {夜|よる}は アルバイトです。」",
+              "jp": "ケン「いいですね。げつようびと もくようびの よるは アルバイトです。」",
               "en": "Ken: “Good idea. On Monday and Thursday evenings I have my part-time job.”"
             }
           ]
@@ -2961,11 +3082,11 @@
           "h": "Lisa",
           "s": [
             {
-              "jp": "リサ「いいですね。{火曜日|かようび}の {夜|よる}は {図書館|としょかん}で {勉強|べんきょう}します。」",
+              "jp": "リサ「いいですね。かようびの よるは としょかんで べんきょうします。」",
               "en": "Lisa: “Good idea. On Tuesday evenings I study at the library.”"
             },
             {
-              "jp": "リサ「{金曜日|きんようび}の {夜|よる}は {友達|ともだち}に {会|あ}います。」",
+              "jp": "リサ「きんようびの よるは ともだちに あいます。」",
               "en": "Lisa: “On Friday evenings I meet a friend.”"
             }
           ]
@@ -2974,11 +3095,11 @@
           "h": "John",
           "s": [
             {
-              "jp": "ジョン「いいですね。{月曜日|げつようび}の {夜|よる}は テニスを します。」",
+              "jp": "ジョン「いいですね。げつようびの よるは テニスを します。」",
               "en": "John: “Good idea. On Monday evenings I play tennis.”"
             },
             {
-              "jp": "ジョン「{金曜日|きんようび}の {夜|よる}は プールで {泳|およ}ぎます。」",
+              "jp": "ジョン「きんようびの よるは プールで およぎます。」",
               "en": "John: “On Friday evenings I swim at the pool.”"
             }
           ]
@@ -2987,19 +3108,19 @@
           "h": "Me again",
           "s": [
             {
-              "jp": "{私|わたし}は {火曜日|かようび}と {木曜日|もくようび}の {夜|よる}に {家|うち}で {宿題|しゅくだい}を します。",
+              "jp": "わたしは かようびと もくようびの よるに うちで しゅくだいを します。",
               "en": "On Tuesday and Thursday evenings I do homework at home."
             },
             {
-              "jp": "ケンさんと リサさんと ジョンさんと {私|わたし}です。",
+              "jp": "ケンさんと リサさんと ジョンさんと わたしです。",
               "en": "It is Ken, Lisa, John and me."
             },
             {
-              "jp": "ケンさんも リサさんも ジョンさんも {私|わたし}も {休|やす}みの {夜|よる}は {何曜日|なんようび}でしょう。",
+              "jp": "ケンさんも リサさんも ジョンさんも わたしも やすみの よるは なんようびでしょう。",
               "en": "On which evening are Ken, Lisa, John and I all free?"
             },
             {
-              "jp": "ちょっと {考|かんが}えます。",
+              "jp": "ちょっと かんがえます。",
               "en": "I think for a moment."
             }
           ]
@@ -3008,19 +3129,19 @@
           "h": "The answer",
           "s": [
             {
-              "jp": "{答|こた}えは…",
+              "jp": "こたえは…",
               "en": "The answer is…"
             },
             {
-              "jp": "{水曜日|すいようび}の {夜|よる}です。",
+              "jp": "すいようびの よるです。",
               "en": "It is Wednesday evening."
             },
             {
-              "jp": "{水曜日|すいようび}は ケンさんも リサさんも ジョンさんも {私|わたし}も {休|やす}みです。",
+              "jp": "すいようびは ケンさんも リサさんも ジョンさんも わたしも やすみです。",
               "en": "On Wednesday Ken, Lisa, John and I are all free."
             },
             {
-              "jp": "みなさんに {言|い}います。「{水曜日|すいようび}は どうですか。」",
+              "jp": "みなさんに いいます。「すいようびは どうですか。」",
               "en": "I tell everyone: “How about Wednesday?”"
             },
             {
@@ -3033,11 +3154,11 @@
           "h": "On Wednesday",
           "s": [
             {
-              "jp": "{五時|ごじ}{半|はん}に {駅|えき}で {会|あ}います。",
+              "jp": "{五時|ごじ}{半|はん}に えきで あいます。",
               "en": "We meet at the station at half past five."
             },
             {
-              "jp": "{駅|えき}の レストランで いっしょに {晩|ばん}ご{飯|はん}を {食|た}べます。",
+              "jp": "えきの レストランで いっしょに ばんごはんを {食|た}べます。",
               "en": "We eat dinner together at the restaurant in the station."
             },
             {
@@ -3053,15 +3174,15 @@
               "en": "“Thank you for the meal.” (after eating)"
             },
             {
-              "jp": "{映画|えいが}は {七時|しちじ}に {始|はじ}まります。{九時|くじ}に {終|お}わります。",
+              "jp": "えいがは {七時|しちじ}に はじまります。{九時|くじ}に おわります。",
               "en": "The film starts at seven. It ends at nine."
             },
             {
-              "jp": "{十時|じゅうじ}に {家|うち}へ {帰|かえ}ります。「ただいま。」",
+              "jp": "{十時|じゅうじ}に うちへ かえります。「ただいま。」",
               "en": "At ten I go home. “I’m home.”"
             },
             {
-              "jp": "いい {夜|よる}です。",
+              "jp": "いい よるです。",
               "en": "It is a good evening."
             }
           ]
@@ -3155,18 +3276,24 @@
           "t": "fill",
           "q": "On which evening can all four of them go? Type the day in Japanese.",
           "a": [
-            "{水曜日|すいようび}"
+            "すいようび"
           ],
           "why": "Monday: Ken and John are busy. Tuesday: Lisa and Mei. Thursday: Ken and Mei. Friday: Lisa and John. Only Wednesday is free.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{水曜日|すいようび}"
+          ]
         },
         {
           "t": "fill",
           "q": "Where do they meet? Type the place in Japanese.",
           "a": [
-            "{駅|えき}"
+            "えき"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{駅|えき}"
+          ]
         },
         {
           "t": "mc",
@@ -3211,7 +3338,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{六時|ろくじ}{半|はん}＿ {起|お}きます。",
+          "jp": "{六時|ろくじ}{半|はん}＿ おきます。",
           "en": "I get up at half past six.",
           "a": [
             "に"
@@ -3220,7 +3347,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{新聞|しんぶん}＿ {読|よ}みます。",
+          "jp": "しんぶん＿ よみます。",
           "en": "I read the newspaper.",
           "a": [
             "を"
@@ -3230,7 +3357,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "プール＿ {泳|およ}ぎます。",
+          "jp": "プール＿ およぎます。",
           "en": "I swim at the pool.",
           "a": [
             "で"
@@ -3250,7 +3377,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{九時|くじ}＿＿ {十二時|じゅうにじ}まで {勉強|べんきょう}します。",
+          "jp": "{九時|くじ}＿＿ {十二時|じゅうにじ}まで べんきょうします。",
           "en": "I study from nine to twelve.",
           "a": [
             "から"
@@ -3263,7 +3390,7 @@
           "w": [
             "コーヒー",
             "を",
-            "{飲|の}みません"
+            "のみません"
           ],
           "x": [
             "は",
@@ -3277,7 +3404,7 @@
           "w": [
             "{何時|なんじ}",
             "に",
-            "{寝|ね}ます",
+            "ねます",
             "か"
           ],
           "x": [
@@ -3299,32 +3426,41 @@
           "q": "Say it in Japanese.",
           "en": "Shall we go to the library together?",
           "a": [
-            "いっしょに {図書館|としょかん}へ {行|い}きませんか。"
+            "いっしょに としょかんへ {行|い}きませんか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "いっしょに {図書館|としょかん}へ {行|い}きませんか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Type “Thursday” in Japanese.",
           "a": [
-            "{木曜日|もくようび}"
+            "もくようび"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{木曜日|もくようび}"
+          ]
         },
         {
           "t": "fill",
           "q": "Type “every morning” in Japanese.",
           "a": [
-            "{毎朝|まいあさ}"
+            "まいあさ"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{毎朝|まいあさ}"
+          ]
         },
         {
           "t": "mc",
           "q": "Which of these words does not take に?",
           "opts": [
             "{毎日|まいにち}",
-            "{月曜日|げつようび}",
+            "げつようび",
             "{七時|しちじ}"
           ],
           "a": 0
@@ -3353,9 +3489,9 @@
           "t": "mc",
           "q": "Which sentence is correct?",
           "opts": [
-            "{友達|ともだち}と {公園|こうえん}で {散歩|さんぽ}します。",
-            "{友達|ともだち}を {公園|こうえん}へ {散歩|さんぽ}します。",
-            "{友達|ともだち}で {公園|こうえん}と {散歩|さんぽ}します。"
+            "ともだちと こうえんで さんぽします。",
+            "ともだちを こうえんへ さんぽします。",
+            "ともだちで こうえんと さんぽします。"
           ],
           "a": 0
         }
@@ -3462,16 +3598,16 @@
           "k": "ph",
           "q": "You want to suggest another day. Which question do you ask?",
           "opts": [
-            "{日曜日|にちようび}は どうですか。",
-            "{日曜日|にちようび}は いくらですか。",
-            "{日曜日|にちようび}は だれですか。"
+            "にちようびは どうですか。",
+            "にちようびは いくらですか。",
+            "にちようびは だれですか。"
           ],
           "a": 0
         },
         {
           "t": "mc",
           "k": "ph",
-          "q": "A friend asks {土曜日|どようび}に {映画|えいが}を {見|み}ませんか。 You cannot come. What do you say?",
+          "q": "A friend asks どようびに えいがを {見|み}ませんか。 You cannot come. What do you say?",
           "opts": [
             "すみません、ちょっと…。",
             "はい、{見|み}ましょう。",
@@ -3493,7 +3629,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "ジュース＿ {飲|の}みます。",
+          "jp": "ジュース＿ のみます。",
           "en": "I drink juice.",
           "a": [
             "を"
@@ -3504,7 +3640,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{土曜日|どようび}＿ {買|か}い{物|もの}を します。",
+          "jp": "どようび＿ かいものを します。",
           "en": "I go shopping on Saturday.",
           "a": [
             "に"
@@ -3514,7 +3650,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{喫茶店|きっさてん}＿ {紅茶|こうちゃ}を {飲|の}みます。",
+          "jp": "きっさてん＿ こうちゃを のみます。",
           "en": "I drink black tea at the café.",
           "a": [
             "で"
@@ -3524,7 +3660,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{日本|にほん}＿ {来|き}ます。",
+          "jp": "{日本|にほん}＿ きます。",
           "en": "I come to Japan.",
           "a": [
             "へ",
@@ -3536,7 +3672,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "{一時|いちじ}＿＿ {三時|さんじ}まで {寝|ね}ます。",
+          "jp": "{一時|いちじ}＿＿ {三時|さんじ}まで ねます。",
           "en": "I sleep from one to three.",
           "a": [
             "から"
@@ -3546,7 +3682,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "{午後|ごご} {五時|ごじ}＿＿ {勉強|べんきょう}します。",
+          "jp": "ごご {五時|ごじ}＿＿ べんきょうします。",
           "en": "I study until five in the afternoon.",
           "a": [
             "まで"
@@ -3566,7 +3702,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "{私|わたし}は お{酒|さけ}を {飲|の}み＿＿＿。",
+          "jp": "わたしは おさけを のみ＿＿＿。",
           "en": "I do not drink alcohol.",
           "a": [
             "ません"
@@ -3576,7 +3712,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "いっしょに {昼|ひる}ご{飯|はん}を {食|た}べ＿＿＿＿＿。",
+          "jp": "いっしょに ひるごはんを {食|た}べ＿＿＿＿＿。",
           "en": "Shall we have lunch together?",
           "a": [
             "ませんか"
@@ -3586,7 +3722,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "いっしょに {散歩|さんぽ}し＿＿＿＿。",
+          "jp": "いっしょに さんぽし＿＿＿＿。",
           "en": "Let’s take a walk together.",
           "a": [
             "ましょう"
@@ -3596,7 +3732,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word. It goes with a negative verb.",
-          "jp": "＿＿＿＿ {勉強|べんきょう}しません。",
+          "jp": "＿＿＿＿ べんきょうしません。",
           "en": "I do not study very much.",
           "a": [
             "あまり"
@@ -3606,11 +3742,11 @@
         {
           "t": "mc",
           "k": "gr",
-          "q": "Which sentence uses {毎朝|まいあさ} correctly?",
+          "q": "Which sentence uses まいあさ correctly?",
           "opts": [
-            "{毎朝|まいあさ} {七時|しちじ}に {起|お}きます。",
-            "{毎朝|まいあさ}に {七時|しちじ}に {起|お}きます。",
-            "{毎朝|まいあさ} {七時|しちじ}を {起|お}きます。"
+            "まいあさ {七時|しちじ}に おきます。",
+            "まいあさに {七時|しちじ}に おきます。",
+            "まいあさ {七時|しちじ}を おきます。"
           ],
           "a": 0
         },
@@ -3619,9 +3755,9 @@
           "k": "gr",
           "q": "Which sentence puts the particles right?",
           "opts": [
-            "{図書館|としょかん}で {本|ほん}を {読|よ}みます。",
-            "{図書館|としょかん}へ {本|ほん}を {読|よ}みます。",
-            "{図書館|としょかん}を {本|ほん}で {読|よ}みます。"
+            "としょかんで {本|ほん}を よみます。",
+            "としょかんへ {本|ほん}を よみます。",
+            "としょかんを {本|ほん}で よみます。"
           ],
           "a": 0
         },
@@ -3630,9 +3766,9 @@
           "k": "gr",
           "q": "Which verb takes に for the person you do it with?",
           "opts": [
-            "{会|あ}います",
+            "あいます",
             "{食|た}べます",
-            "{飲|の}みます"
+            "のみます"
           ],
           "a": 0
         },
@@ -3642,13 +3778,13 @@
           "q": "Put the words in order.",
           "en": "On Sunday I study Japanese at home.",
           "w": [
-            "{日曜日|にちようび}",
+            "にちようび",
             "に",
-            "{家|うち}",
+            "うち",
             "で",
             "{日本語|にほんご}",
             "を",
-            "{勉強|べんきょう}します"
+            "べんきょうします"
           ],
           "x": [
             "へ",
@@ -3662,7 +3798,7 @@
           "en": "Shall we eat dinner together?",
           "w": [
             "いっしょに",
-            "{晩|ばん}ご{飯|はん}",
+            "ばんごはん",
             "を",
             "{食|た}べませんか"
           ],
@@ -3677,10 +3813,10 @@
           "q": "Put the words in order.",
           "en": "I sometimes watch films with friends.",
           "w": [
-            "{友達|ともだち}",
+            "ともだち",
             "と",
             "ときどき",
-            "{映画|えいが}",
+            "えいが",
             "を",
             "{見|み}ます"
           ],
@@ -3691,9 +3827,9 @@
           "alt": [
             [
               "ときどき",
-              "{友達|ともだち}",
+              "ともだち",
               "と",
-              "{映画|えいが}",
+              "えいが",
               "を",
               "{見|み}ます"
             ]
@@ -3716,9 +3852,12 @@
           "q": "Say it in Japanese.",
           "en": "What time do you get up?",
           "a": [
-            "{何時|なんじ}に {起|お}きますか。"
+            "{何時|なんじ}に おきますか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{何時|なんじ}に {起|お}きますか。"
+          ]
         },
         {
           "t": "fill",
@@ -3726,10 +3865,14 @@
           "q": "Say it in Japanese.",
           "en": "I eat breakfast at home every day.",
           "a": [
+            "{毎日|まいにち} うちで あさごはんを {食|た}べます。",
+            "うちで {毎日|まいにち} あさごはんを {食|た}べます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{毎日|まいにち} {家|うち}で {朝|あさ}ご{飯|はん}を {食|た}べます。",
             "{家|うち}で {毎日|まいにち} {朝|あさ}ご{飯|はん}を {食|た}べます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -3737,12 +3880,18 @@
           "q": "Say it in Japanese.",
           "en": "On Sunday I go to the park with my friend.",
           "a": [
+            "にちようびに ともだちと こうえんへ {行|い}きます。",
+            "にちようびに ともだちと こうえんに {行|い}きます。",
+            "ともだちと にちようびに こうえんへ {行|い}きます。",
+            "ともだちと にちようびに こうえんに {行|い}きます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{日曜日|にちようび}に {友達|ともだち}と {公園|こうえん}へ {行|い}きます。",
             "{日曜日|にちようび}に {友達|ともだち}と {公園|こうえん}に {行|い}きます。",
             "{友達|ともだち}と {日曜日|にちようび}に {公園|こうえん}へ {行|い}きます。",
             "{友達|ともだち}と {日曜日|にちようび}に {公園|こうえん}に {行|い}きます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -3760,10 +3909,14 @@
           "q": "Say it in Japanese.",
           "en": "I do not eat meat.",
           "a": [
+            "わたしは にくを {食|た}べません。",
+            "にくを {食|た}べません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {肉|にく}を {食|た}べません。",
             "{肉|にく}を {食|た}べません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -3771,9 +3924,12 @@
           "q": "Say it in Japanese.",
           "en": "I work from nine to five.",
           "a": [
-            "{九時|くじ}から {五時|ごじ}まで {働|はたら}きます。"
+            "{九時|くじ}から {五時|ごじ}まで はたらきます。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{九時|くじ}から {五時|ごじ}まで {働|はたら}きます。"
+          ]
         },
         {
           "t": "fill",
@@ -3781,10 +3937,14 @@
           "q": "Say it in Japanese.",
           "en": "I will go to the library tomorrow.",
           "a": [
+            "あした としょかんへ {行|い}きます。",
+            "あした としょかんに {行|い}きます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{明日|あした} {図書館|としょかん}へ {行|い}きます。",
             "{明日|あした} {図書館|としょかん}に {行|い}きます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -3792,9 +3952,12 @@
           "q": "Say it in Japanese.",
           "en": "Shall we see a film on Saturday?",
           "a": [
-            "{土曜日|どようび}に {映画|えいが}を {見|み}ませんか。"
+            "どようびに えいがを {見|み}ませんか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{土曜日|どようび}に {映画|えいが}を {見|み}ませんか。"
+          ]
         },
         {
           "t": "fill",
@@ -3802,10 +3965,14 @@
           "q": "Say it in Japanese.",
           "en": "I play football in the park with my friends.",
           "a": [
+            "ともだちと こうえんで サッカーを します。",
+            "こうえんで ともだちと サッカーを します。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{友達|ともだち}と {公園|こうえん}で サッカーを します。",
             "{公園|こうえん}で {友達|ともだち}と サッカーを します。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -3813,9 +3980,12 @@
           "q": "Say it in Japanese.",
           "en": "I never drink coffee.",
           "a": [
-            "ぜんぜん コーヒーを {飲|の}みません。"
+            "ぜんぜん コーヒーを のみません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ぜんぜん コーヒーを {飲|の}みません。"
+          ]
         },
         {
           "t": "fill",
@@ -3823,10 +3993,14 @@
           "q": "Say it in Japanese.",
           "en": "Tonight I read a letter at home.",
           "a": [
+            "こんばん うちで てがみを よみます。",
+            "うちで こんばん てがみを よみます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{今晩|こんばん} {家|うち}で {手紙|てがみ}を {読|よ}みます。",
             "{家|うち}で {今晩|こんばん} {手紙|てがみ}を {読|よ}みます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -3834,64 +4008,77 @@
           "q": "Say it in Japanese.",
           "en": "Let’s go home together.",
           "a": [
+            "いっしょに うちへ かえりましょう。",
+            "いっしょに うちに かえりましょう。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "いっしょに {家|うち}へ {帰|かえ}りましょう。",
             "いっしょに {家|うち}に {帰|かえ}りましょう。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “Saturday” in Japanese.",
           "a": [
-            "{土曜日|どようび}"
+            "どようび"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{土曜日|どようび}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “tomorrow” in Japanese.",
           "a": [
-            "{明日|あした}"
+            "あした"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{明日|あした}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “this week” in Japanese.",
           "a": [
+            "こんしゅう"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{今週|こんしゅう}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "k": "nt",
-          "q": "Which day comes after {水曜日|すいようび}?",
+          "q": "Which day comes after すいようび?",
           "opts": [
-            "{木曜日|もくようび}",
-            "{火曜日|かようび}",
-            "{金曜日|きんようび}"
+            "もくようび",
+            "かようび",
+            "きんようび"
           ],
           "a": 0
         },
         {
           "t": "mc",
           "k": "nt",
-          "q": "Which day comes before {日曜日|にちようび}?",
+          "q": "Which day comes before にちようび?",
           "opts": [
-            "{土曜日|どようび}",
-            "{月曜日|げつようび}",
-            "{金曜日|きんようび}"
+            "どようび",
+            "げつようび",
+            "きんようび"
           ],
           "a": 0
         },
         {
           "t": "mc",
           "k": "nt",
-          "q": "What does {毎晩|まいばん} mean?",
+          "q": "What does まいばん mean?",
           "opts": [
             "every evening",
             "this evening",
@@ -3911,7 +4098,7 @@
         {
           "t": "mc",
           "k": "nt",
-          "q": "What does {来週|らいしゅう} mean?",
+          "q": "What does らいしゅう mean?",
           "opts": [
             "next week",
             "this week",
@@ -3933,9 +4120,9 @@
           "k": "nt",
           "q": "Which word means “weekend”?",
           "opts": [
-            "{週末|しゅうまつ}",
-            "{毎週|まいしゅう}",
-            "{今週|こんしゅう}"
+            "しゅうまつ",
+            "まいしゅう",
+            "こんしゅう"
           ],
           "a": 0
         },
@@ -3944,18 +4131,21 @@
           "k": "nt",
           "q": "Type “Friday” in Japanese.",
           "a": [
-            "{金曜日|きんようび}"
+            "きんようび"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{金曜日|きんようび}"
+          ]
         },
         {
           "t": "mc",
           "k": "nt",
           "q": "Which word means “tonight”?",
           "opts": [
-            "{今晩|こんばん}",
-            "{今朝|けさ}",
-            "{毎晩|まいばん}"
+            "こんばん",
+            "けさ",
+            "まいばん"
           ],
           "a": 0
         },
@@ -3964,7 +4154,7 @@
           "k": "rd",
           "q": "What time does this person go to school?",
           "ctx": [
-            "{私|わたし}は {毎朝|まいあさ} {七時|しちじ}に {起|お}きます。",
+            "わたしは まいあさ {七時|しちじ}に おきます。",
             "{八時|はちじ}に {学校|がっこう}へ {行|い}きます。"
           ],
           "opts": [
@@ -3979,7 +4169,7 @@
           "k": "rd",
           "q": "What does Lisa mean?",
           "ctx": [
-            "ケン「{土曜日|どようび}に テニスを しませんか。」",
+            "ケン「どようびに テニスを しませんか。」",
             "リサ「すみません、ちょっと…。」"
           ],
           "opts": [
@@ -3994,9 +4184,9 @@
           "k": "rd",
           "q": "When does this person swim?",
           "ctx": [
-            "{月曜日|げつようび}： {図書館|としょかん}で {勉強|べんきょう}します。",
-            "{火曜日|かようび}： プールで {泳|およ}ぎます。",
-            "{水曜日|すいようび}： {休|やす}みです。"
+            "げつようび： としょかんで べんきょうします。",
+            "かようび： プールで およぎます。",
+            "すいようび： やすみです。"
           ],
           "opts": [
             "On Tuesday",
@@ -4010,7 +4200,7 @@
           "k": "rd",
           "q": "What does this person drink every day?",
           "ctx": [
-            "{私|わたし}は お{酒|さけ}を {飲|の}みません。お{茶|ちゃ}を {毎日|まいにち} {飲|の}みます。"
+            "わたしは おさけを のみません。おちゃを {毎日|まいにち} のみます。"
           ],
           "opts": [
             "Tea",
@@ -4025,7 +4215,7 @@
           "q": "Where does this person have lunch?",
           "ctx": [
             "クラスは {九時|くじ}から {十二時|じゅうにじ}までです。",
-            "それから {食堂|しょくどう}で {昼|ひる}ご{飯|はん}を {食|た}べます。"
+            "それから しょくどうで ひるごはんを {食|た}べます。"
           ],
           "opts": [
             "At the canteen",
@@ -4039,9 +4229,9 @@
           "k": "rd",
           "q": "What time does the film start?",
           "ctx": [
-            "ジョン「{日曜日|にちようび}に {映画|えいが}を {見|み}ませんか。」",
+            "ジョン「にちようびに えいがを {見|み}ませんか。」",
             "メイ「はい、{見|み}ましょう。{何時|なんじ}からですか。」",
-            "ジョン「{午後|ごご} {三時|さんじ}からです。」"
+            "ジョン「ごご {三時|さんじ}からです。」"
           ],
           "opts": [
             "At three in the afternoon",
@@ -4055,8 +4245,8 @@
           "k": "rd",
           "q": "Where does this person study more often?",
           "ctx": [
-            "{私|わたし}は ときどき {図書館|としょかん}で {勉強|べんきょう}します。",
-            "{家|うち}では あまり {勉強|べんきょう}しません。"
+            "わたしは ときどき としょかんで べんきょうします。",
+            "うちでは あまり べんきょうしません。"
           ],
           "opts": [
             "At the library",
@@ -4070,8 +4260,8 @@
           "k": "rd",
           "q": "Which days does this person not work?",
           "ctx": [
-            "{毎日|まいにち} {九時|くじ}から {五時|ごじ}まで {働|はたら}きます。",
-            "{土曜日|どようび}と {日曜日|にちようび}は {休|やす}みです。"
+            "{毎日|まいにち} {九時|くじ}から {五時|ごじ}まで はたらきます。",
+            "どようびと にちようびは やすみです。"
           ],
           "opts": [
             "Saturday and Sunday",
@@ -4086,7 +4276,7 @@
           "q": "Who is Ken going to meet?",
           "ctx": [
             "リサ「どこへ {行|い}きますか。」",
-            "ケン「{駅|えき}へ {行|い}きます。{友達|ともだち}に {会|あ}います。」"
+            "ケン「えきへ {行|い}きます。ともだちに あいます。」"
           ],
           "opts": [
             "A friend",
@@ -4100,9 +4290,9 @@
           "k": "rd",
           "q": "What does this person do right after dinner?",
           "ctx": [
-            "{今晩|こんばん} {家|うち}で {晩|ばん}ご{飯|はん}を {食|た}べます。",
+            "こんばん うちで ばんごはんを {食|た}べます。",
             "それから テレビを {見|み}ます。",
-            "{十一時|じゅういちじ}に {寝|ね}ます。"
+            "{十一時|じゅういちじ}に ねます。"
           ],
           "opts": [
             "Watches television",
@@ -4116,8 +4306,8 @@
           "k": "rd",
           "q": "What will this person do tomorrow?",
           "ctx": [
-            "{明日|あした} {学校|がっこう}は {休|やす}みです。",
-            "{私|わたし}は {友達|ともだち}と {公園|こうえん}で サッカーを します。"
+            "あした {学校|がっこう}は やすみです。",
+            "わたしは ともだちと こうえんで サッカーを します。"
           ],
           "opts": [
             "Play football in the park with friends",
@@ -4155,7 +4345,7 @@
         {
           "t": "mc",
           "k": "ph",
-          "q": "A friend asks 「{金曜日|きんようび}に {映画|えいが}を {見|み}ませんか。」 You want to say yes. What do you say?",
+          "q": "A friend asks 「きんようびに えいがを {見|み}ませんか。」 You want to say yes. What do you say?",
           "opts": [
             "いいですね。{見|み}ましょう。",
             "すみません、ちょっと…。",
@@ -4189,7 +4379,7 @@
             "ちょっと"
           ],
           "a": 0,
-          "why": "それから links what you do next: {七時|しちじ}に {起|お}きます。それから ご{飯|はん}を {食|た}べます。"
+          "why": "それから links what you do next: {七時|しちじ}に おきます。それから ごはんを {食|た}べます。"
         },
         {
           "t": "mc",
@@ -4208,7 +4398,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{手紙|てがみ}＿ {書|か}きます。",
+          "jp": "てがみ＿ かきます。",
           "en": "I write a letter.",
           "a": [
             "を"
@@ -4220,7 +4410,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}は {毎朝|まいあさ} {六時|ろくじ}＿ {起|お}きます。",
+          "jp": "わたしは まいあさ {六時|ろくじ}＿ おきます。",
           "en": "I get up at six every morning.",
           "a": [
             "に"
@@ -4231,7 +4421,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{日曜日|にちようび}＿ {友達|ともだち}に {会|あ}います。",
+          "jp": "にちようび＿ ともだちに あいます。",
           "en": "On Sunday I meet a friend.",
           "a": [
             "に"
@@ -4242,7 +4432,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{家|うち}＿ {朝|あさ}ご{飯|はん}を {食|た}べます。",
+          "jp": "うち＿ あさごはんを {食|た}べます。",
           "en": "I eat breakfast at home.",
           "a": [
             "で"
@@ -4253,7 +4443,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{毎週|まいしゅう} {公園|こうえん}＿ {行|い}きます。",
+          "jp": "まいしゅう こうえん＿ {行|い}きます。",
           "en": "I go to the park every week.",
           "a": [
             "へ",
@@ -4266,7 +4456,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "{月曜日|げつようび}＿＿ {金曜日|きんようび}まで {働|はたら}きます。",
+          "jp": "げつようび＿＿ きんようびまで はたらきます。",
           "en": "I work from Monday to Friday.",
           "a": [
             "から"
@@ -4288,7 +4478,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "ケンさんは あまり {勉強|べんきょう}し＿＿＿＿。",
+          "jp": "ケンさんは あまり べんきょうし＿＿＿＿。",
           "en": "Ken does not study very much.",
           "a": [
             "ません"
@@ -4299,7 +4489,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "いっしょに {泳|およ}ぎ＿＿＿＿＿。",
+          "jp": "いっしょに およぎ＿＿＿＿＿。",
           "en": "Shall we swim together?",
           "a": [
             "ませんか"
@@ -4310,7 +4500,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "＿＿＿＿ {映画|えいが}を {見|み}ます。",
+          "jp": "＿＿＿＿ えいがを {見|み}ます。",
           "en": "I often watch films.",
           "a": [
             "よく"
@@ -4321,7 +4511,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "{私|わたし}は ＿＿＿＿＿＿ お{酒|さけ}を {飲|の}みません。",
+          "jp": "わたしは ＿＿＿＿＿＿ おさけを のみません。",
           "en": "I never drink alcohol.",
           "a": [
             "ぜんぜん"
@@ -4333,8 +4523,8 @@
           "k": "gr",
           "q": "Pick the correct sentence.",
           "opts": [
-            "{毎日|まいにち} {家|うち}で {勉強|べんきょう}します。",
-            "{毎日|まいにち}に {勉強|べんきょう}します。",
+            "{毎日|まいにち} うちで べんきょうします。",
+            "{毎日|まいにち}に べんきょうします。",
             "{学校|がっこう}で {行|い}きます。",
             "パンに {食|た}べます。"
           ],
@@ -4346,10 +4536,10 @@
           "k": "gr",
           "q": "Which of these sentences breaks a rule?",
           "opts": [
-            "ぜんぜん {映画|えいが}を {見|み}ます。",
-            "あまり {映画|えいが}を {見|み}ません。",
-            "よく {映画|えいが}を {見|み}ます。",
-            "ときどき {映画|えいが}を {見|み}ます。"
+            "ぜんぜん えいがを {見|み}ます。",
+            "あまり えいがを {見|み}ません。",
+            "よく えいがを {見|み}ます。",
+            "ときどき えいがを {見|み}ます。"
           ],
           "a": 0,
           "why": "ぜんぜん needs a negative verb: ぜんぜん {見|み}ません."
@@ -4357,12 +4547,12 @@
         {
           "t": "mc",
           "k": "gr",
-          "q": "A friend says 「いっしょに {散歩|さんぽ}しませんか。」 How do you say yes?",
+          "q": "A friend says 「いっしょに さんぽしませんか。」 How do you say yes?",
           "opts": [
-            "はい、{散歩|さんぽ}しましょう。",
-            "いいえ、{散歩|さんぽ}しましょう。",
-            "はい、{散歩|さんぽ}しません。",
-            "{散歩|さんぽ}しませんか。"
+            "はい、さんぽしましょう。",
+            "いいえ、さんぽしましょう。",
+            "はい、さんぽしません。",
+            "さんぽしませんか。"
           ],
           "a": 0,
           "why": "The answer to ませんか is ましょう: “let’s”."
@@ -4373,11 +4563,11 @@
           "q": "Put the words in order.",
           "en": "On Saturday I go to the library with Ken.",
           "w": [
-            "{土曜日|どようび}",
+            "どようび",
             "に",
             "ケンさん",
             "と",
-            "{図書館|としょかん}",
+            "としょかん",
             "へ",
             "{行|い}きます"
           ],
@@ -4386,9 +4576,9 @@
           ],
           "alt": [
             [
-              "{土曜日|どようび}",
+              "どようび",
               "に",
-              "{図書館|としょかん}",
+              "としょかん",
               "へ",
               "ケンさん",
               "と",
@@ -4397,36 +4587,36 @@
             [
               "ケンさん",
               "と",
-              "{土曜日|どようび}",
+              "どようび",
               "に",
-              "{図書館|としょかん}",
+              "としょかん",
               "へ",
               "{行|い}きます"
             ],
             [
               "ケンさん",
               "と",
-              "{図書館|としょかん}",
+              "としょかん",
               "へ",
-              "{土曜日|どようび}",
+              "どようび",
               "に",
               "{行|い}きます"
             ],
             [
-              "{図書館|としょかん}",
+              "としょかん",
               "へ",
-              "{土曜日|どようび}",
+              "どようび",
               "に",
               "ケンさん",
               "と",
               "{行|い}きます"
             ],
             [
-              "{図書館|としょかん}",
+              "としょかん",
               "へ",
               "ケンさん",
               "と",
-              "{土曜日|どようび}",
+              "どようび",
               "に",
               "{行|い}きます"
             ]
@@ -4441,7 +4631,7 @@
           "w": [
             "どこ",
             "で",
-            "{勉強|べんきょう}",
+            "べんきょう",
             "します",
             "か"
           ],
@@ -4456,12 +4646,18 @@
           "q": "Say it in Japanese.",
           "en": "I read a newspaper every day.",
           "a": [
+            "わたしは {毎日|まいにち} しんぶんを よみます。",
+            "{毎日|まいにち} しんぶんを よみます。",
+            "わたしは しんぶんを {毎日|まいにち} よみます。",
+            "しんぶんを {毎日|まいにち} よみます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {毎日|まいにち} {新聞|しんぶん}を {読|よ}みます。",
             "{毎日|まいにち} {新聞|しんぶん}を {読|よ}みます。",
             "{私|わたし}は {新聞|しんぶん}を {毎日|まいにち} {読|よ}みます。",
             "{新聞|しんぶん}を {毎日|まいにち} {読|よ}みます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4469,10 +4665,14 @@
           "q": "Say it in Japanese.",
           "en": "I get up at six.",
           "a": [
+            "わたしは {六時|ろくじ}に おきます。",
+            "{六時|ろくじ}に おきます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {六時|ろくじ}に {起|お}きます。",
             "{六時|ろくじ}に {起|お}きます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4480,10 +4680,13 @@
           "q": "Say it in Japanese.",
           "en": "I do not watch television.",
           "a": [
-            "{私|わたし}は テレビを {見|み}ません。",
+            "わたしは テレビを {見|み}ません。",
             "テレビを {見|み}ません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は テレビを {見|み}ません。"
+          ]
         },
         {
           "t": "fill",
@@ -4501,12 +4704,18 @@
           "q": "Say it in Japanese.",
           "en": "Where do you go on Sunday?",
           "a": [
+            "にちようびに どこへ {行|い}きますか。",
+            "にちようびに どこに {行|い}きますか。",
+            "どこへ にちようびに {行|い}きますか。",
+            "どこに にちようびに {行|い}きますか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{日曜日|にちようび}に どこへ {行|い}きますか。",
             "{日曜日|にちようび}に どこに {行|い}きますか。",
             "どこへ {日曜日|にちようび}に {行|い}きますか。",
             "どこに {日曜日|にちようび}に {行|い}きますか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4514,10 +4723,14 @@
           "q": "Say it in Japanese.",
           "en": "I study at the library.",
           "a": [
+            "わたしは としょかんで べんきょうします。",
+            "としょかんで べんきょうします。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {図書館|としょかん}で {勉強|べんきょう}します。",
             "{図書館|としょかん}で {勉強|べんきょう}します。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4525,6 +4738,17 @@
           "q": "Say it in Japanese.",
           "en": "I go home at five.",
           "a": [
+            "わたしは {五時|ごじ}に うちへ かえります。",
+            "{五時|ごじ}に うちへ かえります。",
+            "わたしは {五時|ごじ}に うちに かえります。",
+            "{五時|ごじ}に うちに かえります。",
+            "わたしは うちへ {五時|ごじ}に かえります。",
+            "うちへ {五時|ごじ}に かえります。",
+            "わたしは うちに {五時|ごじ}に かえります。",
+            "うちに {五時|ごじ}に かえります。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {五時|ごじ}に {家|うち}へ {帰|かえ}ります。",
             "{五時|ごじ}に {家|うち}へ {帰|かえ}ります。",
             "{私|わたし}は {五時|ごじ}に {家|うち}に {帰|かえ}ります。",
@@ -4533,8 +4757,7 @@
             "{家|うち}へ {五時|ごじ}に {帰|かえ}ります。",
             "{私|わたし}は {家|うち}に {五時|ごじ}に {帰|かえ}ります。",
             "{家|うち}に {五時|ごじ}に {帰|かえ}ります。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4542,9 +4765,12 @@
           "q": "Say it in Japanese.",
           "en": "Do you drink tea?",
           "a": [
-            "お{茶|ちゃ}を {飲|の}みますか。"
+            "おちゃを のみますか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "お{茶|ちゃ}を {飲|の}みますか。"
+          ]
         },
         {
           "t": "fill",
@@ -4552,12 +4778,18 @@
           "q": "Say it in Japanese.",
           "en": "I sometimes swim in the pool.",
           "a": [
+            "わたしは ときどき プールで およぎます。",
+            "ときどき プールで およぎます。",
+            "わたしは プールで ときどき およぎます。",
+            "プールで ときどき およぎます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は ときどき プールで {泳|およ}ぎます。",
             "ときどき プールで {泳|およ}ぎます。",
             "{私|わたし}は プールで ときどき {泳|およ}ぎます。",
             "プールで ときどき {泳|およ}ぎます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4565,9 +4797,12 @@
           "q": "Say it in Japanese.",
           "en": "Shall we study together?",
           "a": [
-            "いっしょに {勉強|べんきょう}しませんか。"
+            "いっしょに べんきょうしませんか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "いっしょに {勉強|べんきょう}しませんか。"
+          ]
         },
         {
           "t": "fill",
@@ -4575,10 +4810,14 @@
           "q": "Say it in Japanese.",
           "en": "Let’s go to the park.",
           "a": [
+            "こうえんへ {行|い}きましょう。",
+            "こうえんに {行|い}きましょう。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{公園|こうえん}へ {行|い}きましょう。",
             "{公園|こうえん}に {行|い}きましょう。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4586,12 +4825,18 @@
           "q": "Say it in Japanese.",
           "en": "I do not drink coffee very often.",
           "a": [
+            "わたしは あまり コーヒーを のみません。",
+            "あまり コーヒーを のみません。",
+            "わたしは コーヒーを あまり のみません。",
+            "コーヒーを あまり のみません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は あまり コーヒーを {飲|の}みません。",
             "あまり コーヒーを {飲|の}みません。",
             "{私|わたし}は コーヒーを あまり {飲|の}みません。",
             "コーヒーを あまり {飲|の}みません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4599,12 +4844,18 @@
           "q": "Say it in Japanese.",
           "en": "I always go to bed at eleven.",
           "a": [
+            "わたしは いつも {十一時|じゅういちじ}に ねます。",
+            "いつも {十一時|じゅういちじ}に ねます。",
+            "わたしは {十一時|じゅういちじ}に いつも ねます。",
+            "{十一時|じゅういちじ}に いつも ねます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は いつも {十一時|じゅういちじ}に {寝|ね}ます。",
             "いつも {十一時|じゅういちじ}に {寝|ね}ます。",
             "{私|わたし}は {十一時|じゅういちじ}に いつも {寝|ね}ます。",
             "{十一時|じゅういちじ}に いつも {寝|ね}ます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4612,12 +4863,18 @@
           "q": "Say it in Japanese.",
           "en": "I play tennis on Saturday.",
           "a": [
+            "わたしは どようびに テニスを します。",
+            "どようびに テニスを します。",
+            "わたしは テニスを どようびに します。",
+            "テニスを どようびに します。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {土曜日|どようび}に テニスを します。",
             "{土曜日|どようび}に テニスを します。",
             "{私|わたし}は テニスを {土曜日|どようび}に します。",
             "テニスを {土曜日|どようび}に します。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4625,12 +4882,18 @@
           "q": "Say it in Japanese.",
           "en": "I will work until six tomorrow.",
           "a": [
+            "わたしは あした {六時|ろくじ}まで はたらきます。",
+            "あした {六時|ろくじ}まで はたらきます。",
+            "わたしは {六時|ろくじ}まで あした はたらきます。",
+            "{六時|ろくじ}まで あした はたらきます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {明日|あした} {六時|ろくじ}まで {働|はたら}きます。",
             "{明日|あした} {六時|ろくじ}まで {働|はたら}きます。",
             "{私|わたし}は {六時|ろくじ}まで {明日|あした} {働|はたら}きます。",
             "{六時|ろくじ}まで {明日|あした} {働|はたら}きます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4638,75 +4901,102 @@
           "q": "Say it in Japanese.",
           "en": "I meet my friend at the station.",
           "a": [
+            "わたしは えきで ともだちに あいます。",
+            "えきで ともだちに あいます。",
+            "わたしは ともだちに えきで あいます。",
+            "ともだちに えきで あいます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {駅|えき}で {友達|ともだち}に {会|あ}います。",
             "{駅|えき}で {友達|ともだち}に {会|あ}います。",
             "{私|わたし}は {友達|ともだち}に {駅|えき}で {会|あ}います。",
             "{友達|ともだち}に {駅|えき}で {会|あ}います。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “Monday” in Japanese.",
           "a": [
-            "{月曜日|げつようび}"
+            "げつようび"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{月曜日|げつようび}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “Wednesday” in Japanese.",
           "a": [
-            "{水曜日|すいようび}"
+            "すいようび"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{水曜日|すいようび}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “Sunday” in Japanese.",
           "a": [
-            "{日曜日|にちようび}"
+            "にちようび"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{日曜日|にちようび}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “today” in Japanese.",
           "a": [
-            "{今日|きょう}"
+            "きょう"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{今日|きょう}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “every evening” in Japanese.",
           "a": [
-            "{毎晩|まいばん}"
+            "まいばん"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{毎晩|まいばん}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “next week” in Japanese.",
           "a": [
-            "{来週|らいしゅう}"
+            "らいしゅう"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{来週|らいしゅう}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “tonight” in Japanese.",
           "a": [
-            "{今晩|こんばん}"
+            "こんばん"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{今晩|こんばん}"
+          ]
         },
         {
           "t": "fill",
@@ -4721,33 +5011,33 @@
         {
           "t": "mc",
           "k": "nt",
-          "q": "Which day comes after {金曜日|きんようび}?",
+          "q": "Which day comes after きんようび?",
           "opts": [
-            "{土曜日|どようび}",
-            "{木曜日|もくようび}",
-            "{日曜日|にちようび}",
-            "{月曜日|げつようび}"
+            "どようび",
+            "もくようび",
+            "にちようび",
+            "げつようび"
           ],
           "a": 0,
-          "why": "The week runs {月曜日|げつようび}, {火曜日|かようび}, {水曜日|すいようび}, {木曜日|もくようび}, {金曜日|きんようび}, {土曜日|どようび}, {日曜日|にちようび}."
+          "why": "The week runs げつようび, かようび, すいようび, もくようび, きんようび, どようび, にちようび."
         },
         {
           "t": "mc",
           "k": "nt",
-          "q": "Which day comes before {火曜日|かようび}?",
+          "q": "Which day comes before かようび?",
           "opts": [
-            "{月曜日|げつようび}",
-            "{水曜日|すいようび}",
-            "{日曜日|にちようび}",
-            "{金曜日|きんようび}"
+            "げつようび",
+            "すいようび",
+            "にちようび",
+            "きんようび"
           ],
           "a": 0,
-          "why": "{月曜日|げつようび} is Monday and {火曜日|かようび} is Tuesday."
+          "why": "げつようび is Monday and かようび is Tuesday."
         },
         {
           "t": "mc",
           "k": "nt",
-          "q": "What does {毎週|まいしゅう} mean?",
+          "q": "What does まいしゅう mean?",
           "opts": [
             "every week",
             "next week",
@@ -4755,12 +5045,12 @@
             "every weekend"
           ],
           "a": 0,
-          "why": "{毎|まい} is “every” and {週|しゅう} is “week”."
+          "why": "{毎|まい} is “every” and しゅう is “week”."
         },
         {
           "t": "mc",
           "k": "nt",
-          "q": "What does {今朝|けさ} mean?",
+          "q": "What does けさ mean?",
           "opts": [
             "this morning",
             "every morning",
@@ -4768,14 +5058,14 @@
             "this evening"
           ],
           "a": 0,
-          "why": "{今朝|けさ} means “this morning”. Compare {毎朝|まいあさ}, “every morning”."
+          "why": "けさ means “this morning”. Compare まいあさ, “every morning”."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What time does this person have breakfast?",
           "ctx": [
-            "{私|わたし}は {毎朝|まいあさ} {六時|ろくじ}に {起|お}きます。{七時|しちじ}に {朝|あさ}ご{飯|はん}を {食|た}べます。{八時|はちじ}に {学校|がっこう}へ {行|い}きます。"
+            "わたしは まいあさ {六時|ろくじ}に おきます。{七時|しちじ}に あさごはんを {食|た}べます。{八時|はちじ}に {学校|がっこう}へ {行|い}きます。"
           ],
           "opts": [
             "At seven",
@@ -4784,14 +5074,14 @@
             "At nine"
           ],
           "a": 0,
-          "why": "{七時|しちじ}に {朝|あさ}ご{飯|はん}を {食|た}べます: at seven."
+          "why": "{七時|しちじ}に あさごはんを {食|た}べます: at seven."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Which of these days does Ken work?",
           "ctx": [
-            "ケンさんは {月曜日|げつようび}から {金曜日|きんようび}まで {働|はたら}きます。"
+            "ケンさんは げつようびから きんようびまで はたらきます。"
           ],
           "opts": [
             "Wednesday",
@@ -4807,9 +5097,9 @@
           "k": "rd",
           "q": "When will they see the film?",
           "ctx": [
-            "メイ：{明日|あした} いっしょに {映画|えいが}を {見|み}ませんか。",
-            "ケン：すみません、{明日|あした}は ちょっと…。{土曜日|どようび}は どうですか。",
-            "メイ：いいですね。{土曜日|どようび}に {見|み}ましょう。"
+            "メイ：あした いっしょに えいがを {見|み}ませんか。",
+            "ケン：すみません、あしたは ちょっと…。どようびは どうですか。",
+            "メイ：いいですね。どようびに {見|み}ましょう。"
           ],
           "opts": [
             "On Saturday",
@@ -4825,7 +5115,7 @@
           "k": "rd",
           "q": "What does Lisa do at home?",
           "ctx": [
-            "リサさんは {図書館|としょかん}で {日本語|にほんご}を {勉強|べんきょう}します。{家|うち}で {音楽|おんがく}を {聞|き}きます。"
+            "リサさんは としょかんで {日本語|にほんご}を べんきょうします。うちで おんがくを ききます。"
           ],
           "opts": [
             "She listens to music",
@@ -4834,14 +5124,14 @@
             "She reads letters"
           ],
           "a": 0,
-          "why": "{家|うち}で marks the place: at home she listens to music."
+          "why": "うちで marks the place: at home she listens to music."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "When does the class end?",
           "ctx": [
-            "{朝|あさ}は {九時|くじ}から {十二時|じゅうにじ}まで クラスです。{昼|ひる}ご{飯|はん}は {食堂|しょくどう}で {食|た}べます。{午後|ごご}は {家|うち}へ {帰|かえ}ります。"
+            "あさは {九時|くじ}から {十二時|じゅうにじ}まで クラスです。ひるごはんは しょくどうで {食|た}べます。ごごは うちへ かえります。"
           ],
           "opts": [
             "At twelve",
@@ -4857,7 +5147,7 @@
           "k": "rd",
           "q": "What does Han do often?",
           "ctx": [
-            "ハンさんは あまり テレビを {見|み}ません。ぜんぜん {映画|えいが}を {見|み}ません。{音楽|おんがく}を よく {聞|き}きます。"
+            "ハンさんは あまり テレビを {見|み}ません。ぜんぜん えいがを {見|み}ません。おんがくを よく ききます。"
           ],
           "opts": [
             "Listens to music",
@@ -4866,14 +5156,14 @@
             "Reads letters"
           ],
           "a": 0,
-          "why": "よく {聞|き}きます means he often listens, and the other two have negatives."
+          "why": "よく ききます means he often listens, and the other two have negatives."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What day is it today?",
           "ctx": [
-            "{今日|きょう}は {水曜日|すいようび}です。{明日|あした}は {木曜日|もくようび}です。{私|わたし}は {木曜日|もくようび}に {友達|ともだち}に {会|あ}います。"
+            "きょうは すいようびです。あしたは もくようびです。わたしは もくようびに ともだちに あいます。"
           ],
           "opts": [
             "Wednesday",
@@ -4882,7 +5172,7 @@
             "Friday"
           ],
           "a": 0,
-          "why": "{今日|きょう}は {水曜日|すいようび}です: today is Wednesday."
+          "why": "きょうは すいようびです: today is Wednesday."
         }
       ],
       "pass": 80

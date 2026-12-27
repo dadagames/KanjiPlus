@@ -2,14 +2,14 @@
   "v": 2,
   "note": "Part 1 is the first part of the course. More parts will be added here later.",
   "chapters": [
-    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして", "short": "Greet people, say who you are, ask questions, count to 100 and tell the time. You also learn hiragana.", "steps": 23, "words": 60 },
-    { "id": "2", "file": "ch2.json", "title": "What is this?", "jp": "これは なんですか", "short": "Point at things, say where places are, ask the price and buy things politely. You also learn katakana.", "steps": 23, "words": 85 },
-    { "id": "3", "file": "ch3.json", "title": "My day", "jp": "まいにち なにを しますか", "short": "Talk about your day: what you do, when and where. Invite people and say how often you do things.", "steps": 17, "words": 73 },
-    { "id": "4", "file": "ch4.json", "title": "Last weekend", "jp": "せんしゅうまつ なにを しましたか", "short": "Talk about the past: yesterday, last weekend, dates, trips and how long things take.", "steps": 15, "words": 88 },
-    { "id": "5", "file": "ch5.json", "title": "Describing things", "jp": "どんな ところですか", "short": "Describe things, places and people, the weather and the seasons, and say what you like.", "steps": 15, "words": 79 },
-    { "id": "6", "file": "ch6.json", "title": "Home and family", "jp": "うちに なにが ありますか", "short": "Your home and your family: what there is, where things are, and how to count people and things.", "steps": 15, "words": 83 },
-    { "id": "7", "file": "ch7.json", "title": "Please do", "jp": "どうぞ みて ください", "short": "Ask for things, give permission and ask the way, with the て-form and the ない-form.", "steps": 18, "words": 59 },
-    { "id": "8", "file": "ch8.json", "title": "Wants, reasons, comparisons", "jp": "なにが したいですか", "short": "Say what you want and why, compare things, make a guess and talk about being ill.", "steps": 19, "words": 46 }
+    { "id": "1", "file": "ch1.json", "title": "Meeting people", "jp": "はじめまして", "short": "Greet people, say who you are, ask questions, count to 100 and tell the time. You also learn hiragana.", "steps": 23, "words": 60, "kanji": 14 },
+    { "id": "2", "file": "ch2.json", "title": "What is this?", "jp": "これは なんですか", "short": "Point at things, say where places are, ask the price and buy things politely. You also learn katakana.", "steps": 23, "words": 85, "kanji": 13 },
+    { "id": "3", "file": "ch3.json", "title": "My day", "jp": "まいにち なにを しますか", "short": "Talk about your day: what you do, when and where. Invite people and say how often you do things.", "steps": 17, "words": 73, "kanji": 11 },
+    { "id": "4", "file": "ch4.json", "title": "Last weekend", "jp": "せんしゅうまつ なにを しましたか", "short": "Talk about the past: yesterday, last weekend, dates, trips and how long things take.", "steps": 15, "words": 88, "kanji": 10 },
+    { "id": "5", "file": "ch5.json", "title": "Describing things", "jp": "どんな ところですか", "short": "Describe things, places and people, the weather and the seasons, and say what you like.", "steps": 15, "words": 79, "kanji": 8 },
+    { "id": "6", "file": "ch6.json", "title": "Home and family", "jp": "うちに なにが ありますか", "short": "Your home and your family: what there is, where things are, and how to count people and things.", "steps": 15, "words": 83, "kanji": 14 },
+    { "id": "7", "file": "ch7.json", "title": "Please do", "jp": "どうぞ みて ください", "short": "Ask for things, give permission and ask the way, with the て-form and the ない-form.", "steps": 18, "words": 59, "kanji": 8 },
+    { "id": "8", "file": "ch8.json", "title": "Wants, reasons, comparisons", "jp": "なにが したいですか", "short": "Say what you want and why, compare things, make a guess and talk about being ill.", "steps": 19, "words": 46, "kanji": 0 }
   ],
   "vols": [
     {
@@ -33,6 +33,7 @@
         "Hiragana and katakana: you can read both, and the Writing section teaches you to write them",
         "More than {words} everyday words, from greetings and food to family, travel, clothes and the body",
         "Numbers up to 10,000, prices in yen, the time, the date, and how to count people and things",
+        "The {kanji} easiest N5 kanji, such as the numbers, 日本人, the months and the family words, with furigana above them until you know them",
         "The polite forms of verbs (now, past and negative) and of both kinds of adjectives",
         "The particles that hold a sentence together: は, が, を, に, へ, で, と, も, の, か, から, まで, より",
         "The て-form and what it is for: requests, permission, “is doing” and joining actions",
@@ -81,7 +82,7 @@
           "No help, so you can see how much you really learned."
         ]
       ],
-      "pathNote": "Chapters 1 and 2 also teach hiragana and katakana, with romaji above the kana at first. Use the Review tab to practise the words, kanji and kana from the steps you have finished.",
+      "pathNote": "Chapters 1 and 2 also teach hiragana and katakana, with romaji above the kana at first. Kanji come in slowly, like in a first Japanese textbook: each chapter adds a few of the easiest N5 kanji, and every other word is written in hiragana until you need it. Use the Review tab to practise the words, kanji and kana from the steps you have finished.",
       "reading": {
         "level": 5,
         "style": "beginner",
@@ -119,15 +120,15 @@
               },
               {
                 "t": "夏休みの日記",
-                "bg": "Japanese schoolchildren traditionally keep a diary during the summer holidays, which start in late July. A short date, the weather and what happened is all it takes. The 夏祭り in it is a summer festival."
+                "bg": "Japanese schoolchildren traditionally keep a diary during the summer holidays, which start in late July. A short date, the weather and what happened is all it takes. The なつまつり in it is a summer festival."
               },
               {
                 "t": "桜の下で",
-                "bg": "お花見 (hanami) means “flower viewing”: in spring, families and friends picnic under the cherry trees with a お弁当, a packed lunch."
+                "bg": "おはなみ (hanami) means “flower viewing”: in spring, families and friends picnic under the cherry trees with an おべんとう, a packed lunch."
               },
               {
                 "t": "学校の遠足",
-                "bg": "A 遠足 is a school outing, usually a day trip to a mountain, a park or a zoo. Everybody brings a お弁当 and eats it together outside."
+                "bg": "An えんそく (ensoku) is a school outing, usually a day trip to a mountain, a park or a zoo. Everybody brings an おべんとう and eats it together outside."
               },
               {
                 "t": "日曜日のカレー",
@@ -143,7 +144,7 @@
               },
               {
                 "t": "友だちの家",
-                "bg": "In a Japanese home you take your shoes off in the entrance hall. Guests say お邪魔します (“sorry to intrude”) when they come in, and いただきます before eating."
+                "bg": "In a Japanese home you take your shoes off in the entrance hall. Guests say おじゃまします (“sorry to intrude”) when they come in, and いただきます before eating."
               },
               {
                 "t": "夜のコンビニ",
@@ -151,7 +152,7 @@
               },
               {
                 "t": "雪の日",
-                "bg": "Heavy snow can close schools in Japan. A 雪だるま (snowman) is a winter classic, and the snowman’s name here, ユキオ, contains ゆき, “snow”."
+                "bg": "Heavy snow can close schools in Japan. A ゆきだるま (snowman) is a winter classic, and the snowman’s name here, ユキオ, contains ゆき, “snow”."
               }
             ]
           },
@@ -161,7 +162,7 @@
             "picks": [
               {
                 "t": "コンビニで昼ごはん",
-                "bg": "Many office workers buy their lunch at a コンビニ: rice balls (おにぎり), boxed lunches (お弁当) and sandwiches. The clerk asks whether to heat the lunch and whether you want chopsticks."
+                "bg": "Many office workers buy their lunch at a コンビニ: rice balls (おにぎり), boxed lunches (おべんとう) and sandwiches. The clerk asks whether to heat the lunch and whether you want chopsticks."
               },
               {
                 "t": "はじめての電車",
@@ -183,7 +184,7 @@
               },
               {
                 "t": "十円玉の旅",
-                "bg": "Coins in Japan are stamped with the year of the current era, such as 令和 (Reiwa) or 昭和 (Showa), and that is how the coins in the story compare their ages. The six coins are 1, 5, 10, 50, 100 and 500 yen."
+                "bg": "Coins in Japan are stamped with the year of the current era, such as れいわ (Reiwa) or しょうわ (Showa), and that is how the coins in the story compare their ages. The six coins are 1, 5, 10, 50, 100 and 500 yen."
               }
             ]
           }

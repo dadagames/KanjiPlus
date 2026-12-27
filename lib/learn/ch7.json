@@ -4,15 +4,25 @@
   "jp": "どうぞ みて ください",
   "blurb": "Ask for things, give permission and ask the way. You learn the three groups of Japanese verbs, the て-form and the ない-form, and what you can do with them: “please do …”, “please do not …”, “may I …?”, “you must not …”, “is doing …”, “and then …” and “shall I …?”. You also learn the verbs and words for clothes and for directions. At the end you read a small mystery in which a birthday cake disappears, and you work out who ate it from the clues.",
   "can": [
-    "Tell the three verb groups apart and make the dictionary form ({食|た}べる, {飲|の}む, {来|く}る)",
-    "Make the て-form of any verb ({買|か}って, {飲|の}んで, {書|か}いて, {話|はな}して, {食|た}べて, {行|い}って)",
+    "Tell the three verb groups apart and make the dictionary form ({食|た}べる, のむ, {来|く}る)",
+    "Make the て-form of any verb (かって, のんで, {書|か}いて, {話|はな}して, {食|た}べて, {行|い}って)",
     "Ask somebody to do something: 〜て ください (ゆっくり {話|はな}して ください)",
-    "Ask somebody not to do something: 〜ないで ください ({写真|しゃしん}を {撮|と}らないで ください)",
+    "Ask somebody not to do something: 〜ないで ください (しゃしんを とらないで ください)",
     "Say what is happening, what somebody is wearing and where they live: 〜て います",
     "Ask for permission and say what is not allowed: 〜ても いいですか, 〜ては いけません",
-    "Join actions and descriptions: 〜て、〜て, 〜てから, {広|ひろ}くて、{明|あか}るいです",
-    "Offer to help (〜ましょうか), and ask for and give directions (まっすぐ {行|い}って、{信号|しんごう}を {右|みぎ}に {曲|ま}がって)",
+    "Join actions and descriptions: 〜て、〜て, 〜てから, ひろくて、あかるいです",
+    "Offer to help (〜ましょうか), and ask for and give directions (まっすぐ {行|い}って、しんごうを {右|みぎ}に まがって)",
     "Read a short mystery and work out who did it from the clues"
+  ],
+  "kanji": [
+    "入",
+    "東",
+    "西",
+    "南",
+    "北",
+    "聞",
+    "読",
+    "名"
   ],
   "parts": [
     {
@@ -27,14 +37,16 @@
           "g": "Open, close and switch"
         },
         {
-          "jp": "{開|あ}けます",
+          "jp": "あけます",
           "en": "open",
-          "note": "Read あけます. You open a door, a window or a box."
+          "note": "Read あけます. You open a door, a window or a box.",
+          "old": "{開|あ}けます"
         },
         {
-          "jp": "{閉|し}めます",
+          "jp": "しめます",
           "en": "close, shut",
-          "note": "Read しめます."
+          "note": "Read しめます.",
+          "old": "{閉|し}めます"
         },
         {
           "jp": "つけます",
@@ -42,37 +54,42 @@
           "note": "Written in kana. You turn on a light, a television or an air conditioner."
         },
         {
-          "jp": "{消|け}します",
+          "jp": "けします",
           "en": "turn off; erase",
-          "note": "Read けします."
+          "note": "Read けします.",
+          "old": "{消|け}します"
         },
         {
-          "jp": "{押|お}します",
+          "jp": "おします",
           "en": "push, press",
-          "note": "Read おします."
+          "note": "Read おします.",
+          "old": "{押|お}します"
         },
         {
           "g": "Hold, take and put"
         },
         {
-          "jp": "{持|も}ちます",
+          "jp": "もちます",
           "en": "hold, carry, have with you",
-          "note": "Read もちます."
+          "note": "Read もちます.",
+          "old": "{持|も}ちます"
         },
         {
-          "jp": "{取|と}ります",
+          "jp": "とります",
           "en": "take, pick up",
-          "note": "Read とります. It is not {撮|と}ります, “take a photo”. Both are read とります."
+          "note": "Read とります. It is not とります, “take a photo”. Both are read とります.",
+          "old": "{取|と}ります"
         },
         {
-          "jp": "{置|お}きます",
+          "jp": "おきます",
           "en": "put, place",
-          "note": "Read おきます. It is not {起|お}きます, “get up”. Both are read おきます."
+          "note": "Read おきます. It is not おきます, “get up”. Both are read おきます.",
+          "old": "{置|お}きます"
         },
         {
           "jp": "{出|だ}します",
           "en": "take out; hand in; send",
-          "note": "Read だします. {手紙|てがみ}を {出|だ}します means “post a letter”."
+          "note": "Read だします. てがみを {出|だ}します means “post a letter”."
         },
         {
           "jp": "{入|い}れます",
@@ -83,24 +100,28 @@
           "g": "Use, lend and borrow"
         },
         {
-          "jp": "{使|つか}います",
+          "jp": "つかいます",
           "en": "use",
-          "note": "Read つかいます."
+          "note": "Read つかいます.",
+          "old": "{使|つか}います"
         },
         {
-          "jp": "{貸|か}します",
+          "jp": "かします",
           "en": "lend",
-          "note": "Read かします."
+          "note": "Read かします.",
+          "old": "{貸|か}します"
         },
         {
-          "jp": "{借|か}ります",
+          "jp": "かります",
           "en": "borrow",
-          "note": "Read かります."
+          "note": "Read かります.",
+          "old": "{借|か}ります"
         },
         {
-          "jp": "{返|かえ}します",
+          "jp": "かえします",
           "en": "give back, return",
-          "note": "Read かえします. It is not {帰|かえ}ります, “go home”."
+          "note": "Read かえします. It is not かえります, “go home”.",
+          "old": "{返|かえ}します"
         },
         {
           "jp": "{見|み}せます",
@@ -111,14 +132,16 @@
           "g": "Wash and cut"
         },
         {
-          "jp": "{洗|あら}います",
+          "jp": "あらいます",
           "en": "wash",
-          "note": "Read あらいます."
+          "note": "Read あらいます.",
+          "old": "{洗|あら}います"
         },
         {
-          "jp": "{切|き}ります",
+          "jp": "きります",
           "en": "cut",
-          "note": "Read きります."
+          "note": "Read きります.",
+          "old": "{切|き}ります"
         }
       ]
     },
@@ -153,7 +176,7 @@
               "き"
             ],
             [
-              "{飲|の}みます",
+              "のみます",
               "み"
             ],
             [
@@ -161,23 +184,23 @@
               "し"
             ],
             [
-              "{待|ま}ちます",
+              "まちます",
               "ち"
             ],
             [
-              "{買|か}います",
+              "かいます",
               "い"
             ],
             [
-              "{帰|かえ}ります",
+              "かえります",
               "り"
             ],
             [
-              "{遊|あそ}びます",
+              "あそびます",
               "び"
             ],
             [
-              "{泳|およ}ぎます",
+              "およぎます",
               "ぎ"
             ]
           ]
@@ -202,15 +225,15 @@
               "べ"
             ],
             [
-              "{寝|ね}ます",
+              "ねます",
               "ね"
             ],
             [
-              "{開|あ}けます",
+              "あけます",
               "け"
             ],
             [
-              "{教|おし}えます",
+              "おしえます",
               "え"
             ],
             [
@@ -221,7 +244,7 @@
         },
         {
           "k": "p",
-          "x": "A few group 2 verbs have an **い-sound** before ます. You already know seven of them, so learn these by heart: **{見|み}ます, {起|お}きます, {借|か}ります, {降|お}ります, あびます, {着|き}ます, います.**"
+          "x": "A few group 2 verbs have an **い-sound** before ます. You already know seven of them, so learn these by heart: **{見|み}ます, おきます, かります, おります, あびます, きます, います.**"
         },
         {
           "k": "h",
@@ -229,11 +252,11 @@
         },
         {
           "k": "p",
-          "x": "**します** and **{来|き}ます** follow their own rules. Every verb that ends in します, such as {勉強|べんきょう}します and {旅行|りょこう}します, is in group 3 too."
+          "x": "**します** and **{来|き}ます** follow their own rules. Every verb that ends in します, such as べんきょうします and りょこうします, is in group 3 too."
         },
         {
           "k": "note",
-          "x": "{帰|かえ}ります, {入|はい}ります, {切|き}ります and {知|し}ります are group 1. Their dictionary forms ({帰|かえ}る, {入|はい}る, {切|き}る, {知|し}る) look like group 2, but they are not."
+          "x": "かえります, {入|はい}ります, きります and しります are group 1. Their dictionary forms (かえる, {入|はい}る, きる, しる) look like group 2, but they are not."
         },
         {
           "k": "h",
@@ -241,11 +264,11 @@
         },
         {
           "k": "ex",
-          "jp": "{朝|あさ} コーヒーを {飲|の}みます。",
+          "jp": "あさ コーヒーを のみます。",
           "en": "I drink coffee in the morning.",
           "gl": [
             [
-              "{朝|あさ}",
+              "あさ",
               "in the morning"
             ],
             [
@@ -253,11 +276,11 @@
               "coffee"
             ],
             [
-              "{飲|の}みます",
+              "のみます",
               "drink"
             ]
           ],
-          "note": "{飲|の}みます is group 1: the kana before ます is み."
+          "note": "のみます is group 1: the kana before ます is み."
         },
         {
           "k": "ex",
@@ -297,7 +320,7 @@
         },
         {
           "k": "ex",
-          "jp": "{毎日|まいにち} {日本語|にほんご}を {勉強|べんきょう}します。",
+          "jp": "{毎日|まいにち} {日本語|にほんご}を べんきょうします。",
           "en": "I study Japanese every day.",
           "gl": [
             [
@@ -309,11 +332,11 @@
               "Japanese"
             ],
             [
-              "{勉強|べんきょう}します",
+              "べんきょうします",
               "study"
             ]
           ],
-          "note": "{勉強|べんきょう}します is group 3, because it ends in します."
+          "note": "べんきょうします is group 3, because it ends in します."
         },
         {
           "k": "h",
@@ -335,20 +358,20 @@
               "{書|か}く"
             ],
             [
-              "{飲|の}みます",
-              "{飲|の}む"
+              "のみます",
+              "のむ"
             ],
             [
               "{話|はな}します",
               "{話|はな}す"
             ],
             [
-              "{待|ま}ちます",
-              "{待|ま}つ"
+              "まちます",
+              "まつ"
             ],
             [
-              "{買|か}います",
-              "{買|か}う"
+              "かいます",
+              "かう"
             ],
             [
               "{食|た}べます",
@@ -378,7 +401,7 @@
         },
         {
           "k": "tip",
-          "x": "Learn each new verb together with its group: {食|た}べます is group 2, {飲|の}みます is group 1."
+          "x": "Learn each new verb together with its group: {食|た}べます is group 2, のみます is group 1."
         }
       ],
       "exercises": [
@@ -404,7 +427,7 @@
         },
         {
           "t": "mc",
-          "q": "Which group is {勉強|べんきょう}します in?",
+          "q": "Which group is べんきょうします in?",
           "opts": [
             "Group 3",
             "Group 1",
@@ -425,32 +448,32 @@
         },
         {
           "t": "mc",
-          "q": "Which group is {帰|かえ}ります in?",
+          "q": "Which group is かえります in?",
           "opts": [
             "Group 1",
             "Group 2",
             "Group 3"
           ],
           "a": 0,
-          "why": "The kana before ます is り, an い-sound, and {帰|かえ}ります is not on the group 2 list."
+          "why": "The kana before ます is り, an い-sound, and かえります is not on the group 2 list."
         },
         {
           "t": "mc",
           "q": "Which verb is in group 2?",
           "opts": [
-            "{起|お}きます",
+            "おきます",
             "{書|か}きます",
-            "{飲|の}みます"
+            "のみます"
           ],
           "a": 0,
-          "why": "{起|お}きます is on the list of group 2 verbs with an い-sound."
+          "why": "おきます is on the list of group 2 verbs with an い-sound."
         },
         {
           "t": "mc",
           "q": "Which verb is in group 1?",
           "opts": [
-            "{遊|あそ}びます",
-            "{寝|ね}ます",
+            "あそびます",
+            "ねます",
             "{見|み}ます"
           ],
           "a": 0
@@ -459,21 +482,24 @@
           "t": "mc",
           "q": "Which verb is irregular?",
           "opts": [
-            "{旅行|りょこう}します",
-            "{歩|ある}きます",
-            "{教|おし}えます"
+            "りょこうします",
+            "あるきます",
+            "おしえます"
           ],
           "a": 0
         },
         {
           "t": "fill",
           "q": "Type the dictionary form of this verb.",
-          "jp": "{飲|の}みます",
+          "jp": "のみます",
           "en": "drink",
           "a": [
-            "{飲|の}む"
+            "のむ"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{飲|の}む"
+          ]
         },
         {
           "t": "fill",
@@ -488,12 +514,15 @@
         {
           "t": "fill",
           "q": "Type the dictionary form of this verb.",
-          "jp": "{待|ま}ちます",
+          "jp": "まちます",
           "en": "wait",
           "a": [
-            "{待|ま}つ"
+            "まつ"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{待|ま}つ"
+          ]
         },
         {
           "t": "fill",
@@ -530,20 +559,20 @@
           "q": "Match each polite form to its dictionary form.",
           "pairs": [
             [
-              "{買|か}います",
-              "{買|か}う"
+              "かいます",
+              "かう"
             ],
             [
               "{見|み}ます",
               "{見|み}る"
             ],
             [
-              "{泳|およ}ぎます",
-              "{泳|およ}ぐ"
+              "およぎます",
+              "およぐ"
             ],
             [
-              "{遊|あそ}びます",
-              "{遊|あそ}ぶ"
+              "あそびます",
+              "あそぶ"
             ]
           ]
         }
@@ -580,16 +609,16 @@
               "{見|み}て"
             ],
             [
-              "{起|お}きます",
-              "{起|お}きて"
+              "おきます",
+              "おきて"
             ],
             [
-              "{開|あ}けます",
-              "{開|あ}けて"
+              "あけます",
+              "あけて"
             ],
             [
-              "{教|おし}えます",
-              "{教|おし}えて"
+              "おしえます",
+              "おしえて"
             ]
           ]
         },
@@ -609,8 +638,8 @@
               "して"
             ],
             [
-              "{勉強|べんきょう}します",
-              "{勉強|べんきょう}して"
+              "べんきょうします",
+              "べんきょうして"
             ],
             [
               "{来|き}ます",
@@ -638,38 +667,38 @@
           ],
           "rows": [
             [
-              "{買|か}います",
-              "{買|か}って"
+              "かいます",
+              "かって"
             ],
             [
-              "{会|あ}います",
-              "{会|あ}って"
+              "あいます",
+              "あって"
             ],
             [
-              "{待|ま}ちます",
-              "{待|ま}って"
+              "まちます",
+              "まって"
             ],
             [
-              "{持|も}ちます",
-              "{持|も}って"
+              "もちます",
+              "もって"
             ],
             [
-              "{帰|かえ}ります",
-              "{帰|かえ}って"
+              "かえります",
+              "かえって"
             ],
             [
               "{入|はい}ります",
               "{入|はい}って"
             ],
             [
-              "{作|つく}ります",
-              "{作|つく}って"
+              "つくります",
+              "つくって"
             ]
           ]
         },
         {
           "k": "warn",
-          "x": "Do not say {買|か}いて or {待|ま}ちて. The kana い, ち and り always change to the small っ."
+          "x": "Do not say かいて or まちて. The kana い, ち and り always change to the small っ."
         },
         {
           "k": "note",
@@ -689,7 +718,7 @@
         },
         {
           "k": "ex",
-          "jp": "ドアを {開|あ}けて ください。",
+          "jp": "ドアを あけて ください。",
           "en": "Please open the door.",
           "gl": [
             [
@@ -697,7 +726,7 @@
               "the door"
             ],
             [
-              "{開|あ}けて",
+              "あけて",
               "open"
             ],
             [
@@ -708,7 +737,7 @@
         },
         {
           "k": "ex",
-          "jp": "ちょっと {待|ま}って ください。",
+          "jp": "ちょっと まって ください。",
           "en": "Please wait a moment.",
           "gl": [
             [
@@ -716,7 +745,7 @@
               "a little"
             ],
             [
-              "{待|ま}って",
+              "まって",
               "wait"
             ],
             [
@@ -788,22 +817,28 @@
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{起|お}きます",
+          "jp": "おきます",
           "en": "get up",
           "a": [
-            "{起|お}きて"
+            "おきて"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{起|お}きて"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{開|あ}けます",
+          "jp": "あけます",
           "en": "open",
           "a": [
-            "{開|あ}けて"
+            "あけて"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{開|あ}けて"
+          ]
         },
         {
           "t": "fill",
@@ -828,32 +863,41 @@
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{買|か}います",
+          "jp": "かいます",
           "en": "buy",
           "a": [
-            "{買|か}って"
+            "かって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{買|か}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{待|ま}ちます",
+          "jp": "まちます",
           "en": "wait",
           "a": [
-            "{待|ま}って"
+            "まって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{待|ま}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{帰|かえ}ります",
+          "jp": "かえります",
           "en": "go home",
           "a": [
-            "{帰|かえ}って"
+            "かえって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{帰|かえ}って"
+          ]
         },
         {
           "t": "fill",
@@ -868,60 +912,72 @@
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{持|も}ちます",
+          "jp": "もちます",
           "en": "hold, carry",
           "a": [
-            "{持|も}って"
+            "もって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{持|も}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{使|つか}います",
+          "jp": "つかいます",
           "en": "use",
           "a": [
-            "{使|つか}って"
+            "つかって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{使|つか}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{洗|あら}います",
+          "jp": "あらいます",
           "en": "wash",
           "a": [
-            "{洗|あら}って"
+            "あらって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{洗|あら}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{取|と}ります",
+          "jp": "とります",
           "en": "take",
           "a": [
-            "{取|と}って"
+            "とって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{取|と}って"
+          ]
         },
         {
           "t": "mc",
-          "q": "Which is the て-form of {会|あ}います?",
+          "q": "Which is the て-form of あいます?",
           "opts": [
-            "{会|あ}って",
-            "{会|あ}いて",
-            "{会|あ}んで"
+            "あって",
+            "あいて",
+            "あんで"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "Which is the て-form of {閉|し}めます?",
+          "q": "Which is the て-form of しめます?",
           "opts": [
-            "{閉|し}めて",
-            "{閉|し}めって",
-            "{閉|し}いて"
+            "しめて",
+            "しめって",
+            "しいて"
           ],
           "a": 0
         },
@@ -930,16 +986,16 @@
           "q": "Match each verb to its て-form.",
           "pairs": [
             [
-              "{洗|あら}います",
-              "{洗|あら}って"
+              "あらいます",
+              "あらって"
             ],
             [
-              "{閉|し}めます",
-              "{閉|し}めて"
+              "しめます",
+              "しめて"
             ],
             [
-              "{作|つく}ります",
-              "{作|つく}って"
+              "つくります",
+              "つくって"
             ],
             [
               "{来|き}ます",
@@ -972,8 +1028,8 @@
           ],
           "rows": [
             [
-              "{飲|の}みます",
-              "{飲|の}んで"
+              "のみます",
+              "のんで"
             ],
             [
               "{読|よ}みます",
@@ -984,8 +1040,8 @@
               "{休|やす}んで"
             ],
             [
-              "{遊|あそ}びます",
-              "{遊|あそ}んで"
+              "あそびます",
+              "あそんで"
             ]
           ]
         },
@@ -1009,20 +1065,20 @@
               "{聞|き}いて"
             ],
             [
-              "{歩|ある}きます",
-              "{歩|ある}いて"
+              "あるきます",
+              "あるいて"
             ],
             [
-              "{働|はたら}きます",
-              "{働|はたら}いて"
+              "はたらきます",
+              "はたらいて"
             ],
             [
-              "{置|お}きます",
-              "{置|お}いて"
+              "おきます",
+              "おいて"
             ],
             [
-              "{泳|およ}ぎます",
-              "{泳|およ}いで"
+              "およぎます",
+              "およいで"
             ]
           ]
         },
@@ -1042,24 +1098,24 @@
               "{話|はな}して"
             ],
             [
-              "{貸|か}します",
-              "{貸|か}して"
+              "かします",
+              "かして"
             ],
             [
-              "{返|かえ}します",
-              "{返|かえ}して"
+              "かえします",
+              "かえして"
             ],
             [
-              "{消|け}します",
-              "{消|け}して"
+              "けします",
+              "けして"
             ],
             [
               "{出|だ}します",
               "{出|だ}して"
             ],
             [
-              "{押|お}します",
-              "{押|お}して"
+              "おします",
+              "おして"
             ]
           ]
         },
@@ -1119,7 +1175,7 @@
         },
         {
           "k": "note",
-          "x": "After んで and いで the sound is **で**, and everywhere else it is **て**. You already know {歩|ある}いて, as in {歩|ある}いて {五分|ごふん}です."
+          "x": "After んで and いで the sound is **で**, and everywhere else it is **て**. You already know あるいて, as in あるいて {五分|ごふん}です."
         },
         {
           "k": "tip",
@@ -1173,7 +1229,7 @@
         },
         {
           "k": "ex",
-          "jp": "ペンを {貸|か}して ください。",
+          "jp": "ペンを かして ください。",
           "en": "Please lend me the pen.",
           "gl": [
             [
@@ -1181,7 +1237,7 @@
               "the pen"
             ],
             [
-              "{貸|か}して",
+              "かして",
               "lend"
             ],
             [
@@ -1192,7 +1248,7 @@
         },
         {
           "k": "ex",
-          "jp": "ここで {遊|あそ}んで ください。",
+          "jp": "ここで あそんで ください。",
           "en": "Please play here.",
           "gl": [
             [
@@ -1200,7 +1256,7 @@
               "here"
             ],
             [
-              "{遊|あそ}んで",
+              "あそんで",
               "play"
             ],
             [
@@ -1214,12 +1270,15 @@
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{飲|の}みます",
+          "jp": "のみます",
           "en": "drink",
           "a": [
-            "{飲|の}んで"
+            "のんで"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{飲|の}んで"
+          ]
         },
         {
           "t": "fill",
@@ -1244,12 +1303,15 @@
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{遊|あそ}びます",
+          "jp": "あそびます",
           "en": "play",
           "a": [
-            "{遊|あそ}んで"
+            "あそんで"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{遊|あそ}んで"
+          ]
         },
         {
           "t": "fill",
@@ -1274,22 +1336,28 @@
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{置|お}きます",
+          "jp": "おきます",
           "en": "put",
           "a": [
-            "{置|お}いて"
+            "おいて"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{置|お}いて"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{泳|およ}ぎます",
+          "jp": "およぎます",
           "en": "swim",
           "a": [
-            "{泳|およ}いで"
+            "およいで"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{泳|およ}いで"
+          ]
         },
         {
           "t": "fill",
@@ -1304,22 +1372,28 @@
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{貸|か}します",
+          "jp": "かします",
           "en": "lend",
           "a": [
-            "{貸|か}して"
+            "かして"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{貸|か}して"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{消|け}します",
+          "jp": "けします",
           "en": "turn off",
           "a": [
-            "{消|け}して"
+            "けして"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{消|け}して"
+          ]
         },
         {
           "t": "fill",
@@ -1343,21 +1417,21 @@
         },
         {
           "t": "mc",
-          "q": "Which is the て-form of {飲|の}みます?",
+          "q": "Which is the て-form of のみます?",
           "opts": [
-            "{飲|の}んで",
-            "{飲|の}いて",
-            "{飲|の}って"
+            "のんで",
+            "のいて",
+            "のって"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "Which is the て-form of {泳|およ}ぎます?",
+          "q": "Which is the て-form of およぎます?",
           "opts": [
-            "{泳|およ}いで",
-            "{泳|およ}いて",
-            "{泳|およ}んで"
+            "およいで",
+            "およいて",
+            "およんで"
           ],
           "a": 0
         },
@@ -1376,7 +1450,7 @@
           "t": "mc",
           "q": "Which verb has the て-form 〜んで?",
           "opts": [
-            "{遊|あそ}びます",
+            "あそびます",
             "{書|か}きます",
             "{話|はな}します"
           ],
@@ -1395,12 +1469,12 @@
               "{聞|き}いて"
             ],
             [
-              "{返|かえ}します",
-              "{返|かえ}して"
+              "かえします",
+              "かえして"
             ],
             [
-              "{待|ま}ちます",
-              "{待|ま}って"
+              "まちます",
+              "まって"
             ]
           ]
         }
@@ -1418,49 +1492,58 @@
           "g": "People and life"
         },
         {
-          "jp": "{座|すわ}ります",
+          "jp": "すわります",
           "en": "sit down",
-          "note": "Read すわります."
+          "note": "Read すわります.",
+          "old": "{座|すわ}ります"
         },
         {
-          "jp": "{立|た}ちます",
+          "jp": "たちます",
           "en": "stand up",
-          "note": "Read たちます."
+          "note": "Read たちます.",
+          "old": "{立|た}ちます"
         },
         {
-          "jp": "{呼|よ}びます",
+          "jp": "よびます",
           "en": "call, invite",
-          "note": "Read よびます. You call a taxi, or call a friend to come."
+          "note": "Read よびます. You call a taxi, or call a friend to come.",
+          "old": "{呼|よ}びます"
         },
         {
-          "jp": "{忘|わす}れます",
+          "jp": "わすれます",
           "en": "forget; leave behind",
-          "note": "Read わすれます. かばんを {忘|わす}れます means that you leave your bag behind."
+          "note": "Read わすれます. かばんを わすれます means that you leave your bag behind.",
+          "old": "{忘|わす}れます"
         },
         {
-          "jp": "{言|い}います",
+          "jp": "いいます",
           "en": "say, tell",
-          "note": "Read いいます."
+          "note": "Read いいます.",
+          "old": "{言|い}います"
         },
         {
-          "jp": "{住|す}みます",
+          "jp": "すみます",
           "en": "live (in a place)",
-          "note": "Read すみます."
+          "note": "Read すみます.",
+          "old": "{住|す}みます"
         },
         {
-          "jp": "{知|し}ります",
+          "jp": "しります",
           "en": "get to know",
-          "note": "Read しります. In everyday talk you say {知|し}って います, “I know”, and {知|し}りません, “I do not know”."
+          "note": "Read しります. In everyday talk you say しって います, “I know”, and しりません, “I do not know”.",
+          "old": "{知|し}ります"
         },
         {
-          "jp": "{結婚|けっこん}します",
+          "jp": "けっこんします",
           "en": "get married",
-          "note": "Read けっこんします."
+          "note": "Read けっこんします.",
+          "old": "{結婚|けっこん}します"
         },
         {
-          "jp": "{吸|す}います",
+          "jp": "すいます",
           "en": "smoke; breathe in",
-          "note": "Read すいます. たばこを {吸|す}います means “smoke a cigarette”."
+          "note": "Read すいます. たばこを すいます means “smoke a cigarette”.",
+          "old": "{吸|す}います"
         },
         {
           "jp": "たばこ",
@@ -1468,9 +1551,10 @@
           "note": "Written in kana."
         },
         {
-          "jp": "{顔|かお}",
+          "jp": "かお",
           "en": "face",
-          "note": "Read かお. {顔|かお}を {洗|あら}います means “wash your face”."
+          "note": "Read かお. かおを あらいます means “wash your face”.",
+          "old": "{顔|かお}"
         },
         {
           "g": "How to do it"
@@ -1480,23 +1564,26 @@
           "en": "slowly, without hurry"
         },
         {
-          "jp": "{早|はや}く",
+          "jp": "はやく",
           "en": "quickly; early",
-          "note": "Read はやく. It comes from {早|はや}い."
+          "note": "Read はやく. It comes from はやい.",
+          "old": "{早|はや}く"
         },
         {
           "jp": "すぐ",
           "en": "at once, soon"
         },
         {
-          "jp": "{少|すこ}し",
+          "jp": "すこし",
           "en": "a little, a bit",
-          "note": "Read すこし."
+          "note": "Read すこし.",
+          "old": "{少|すこ}し"
         },
         {
-          "jp": "もう {一度|いちど}",
+          "jp": "もう いちど",
           "en": "once more",
-          "note": "Read もう いちど."
+          "note": "Read もう いちど.",
+          "old": "もう {一度|いちど}"
         },
         {
           "jp": "あとで",
@@ -1542,17 +1629,17 @@
         },
         {
           "k": "ex",
-          "jp": "ちょっと {待|ま}って ください。",
+          "jp": "ちょっと まって ください。",
           "en": "Please wait a moment."
         },
         {
           "k": "ex",
-          "jp": "ドアを {閉|し}めて ください。",
+          "jp": "ドアを しめて ください。",
           "en": "Please close the door."
         },
         {
           "k": "ex",
-          "jp": "{座|すわ}って ください。",
+          "jp": "すわって ください。",
           "en": "Please sit down."
         },
         {
@@ -1562,12 +1649,12 @@
         },
         {
           "k": "ex",
-          "jp": "ペンを {貸|か}して ください。",
+          "jp": "ペンを かして ください。",
           "en": "Please lend me a pen."
         },
         {
           "k": "ex",
-          "jp": "{写真|しゃしん}を {見|み}せて ください。",
+          "jp": "しゃしんを {見|み}せて ください。",
           "en": "Please show me the photo."
         },
         {
@@ -1576,7 +1663,7 @@
         },
         {
           "k": "p",
-          "x": "The words you learned for **how** go in front of the verb: **ゆっくり, {早|はや}く, {少|すこ}し, すぐ, もう {一度|いちど}**."
+          "x": "The words you learned for **how** go in front of the verb: **ゆっくり, はやく, すこし, すぐ, もう いちど**."
         },
         {
           "k": "ex",
@@ -1585,12 +1672,12 @@
         },
         {
           "k": "ex",
-          "jp": "もう {一度|いちど} {言|い}って ください。",
+          "jp": "もう いちど いって ください。",
           "en": "Please say it once more."
         },
         {
           "k": "ex",
-          "jp": "{少|すこ}し {待|ま}って ください。",
+          "jp": "すこし まって ください。",
           "en": "Please wait a little."
         },
         {
@@ -1610,16 +1697,16 @@
           ],
           "rows": [
             [
-              "{早|はや}い",
-              "{早|はや}く"
+              "はやい",
+              "はやく"
             ],
             [
               "{大|おお}きい",
               "{大|おお}きく"
             ],
             [
-              "{静|しず}か",
-              "{静|しず}かに"
+              "しずか",
+              "しずかに"
             ],
             [
               "きれい",
@@ -1629,7 +1716,7 @@
         },
         {
           "k": "ex",
-          "jp": "{早|はや}く {来|き}て ください。",
+          "jp": "はやく {来|き}て ください。",
           "en": "Please come early."
         },
         {
@@ -1639,7 +1726,7 @@
         },
         {
           "k": "ex",
-          "jp": "{静|しず}かに して ください。",
+          "jp": "しずかに して ください。",
           "en": "Please be quiet."
         },
         {
@@ -1657,7 +1744,7 @@
         },
         {
           "k": "ex",
-          "jp": "{水|みず}を {飲|の}んで ください。",
+          "jp": "{水|みず}を のんで ください。",
           "en": "Please drink some water."
         },
         {
@@ -1676,11 +1763,11 @@
         },
         {
           "k": "warn",
-          "x": "Always say **ください**. {閉|し}めて on its own is a casual way of speaking to a friend."
+          "x": "Always say **ください**. しめて on its own is a casual way of speaking to a friend."
         },
         {
           "k": "tip",
-          "x": "You can put すみません in front of a request to make it softer: すみません、ちょっと {待|ま}って ください。"
+          "x": "You can put すみません in front of a request to make it softer: すみません、ちょっと まって ください。"
         }
       ],
       "exercises": [
@@ -1691,7 +1778,7 @@
           "w": [
             "ドア",
             "を",
-            "{閉|し}めて",
+            "しめて",
             "ください"
           ],
           "x": [
@@ -1733,7 +1820,7 @@
           "q": "Put the words in order.",
           "en": "Please show me the photo.",
           "w": [
-            "{写真|しゃしん}",
+            "しゃしん",
             "を",
             "{見|み}せて",
             "ください"
@@ -1748,7 +1835,7 @@
           "q": "Put the words in order.",
           "en": "Please come early.",
           "w": [
-            "{早|はや}く",
+            "はやく",
             "{来|き}て",
             "ください"
           ],
@@ -1773,9 +1860,12 @@
           "jp": "ちょっと ＿＿＿ ください。",
           "en": "Please wait a moment.",
           "a": [
-            "{待|ま}って"
+            "まって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{待|ま}って"
+          ]
         },
         {
           "t": "fill",
@@ -1783,9 +1873,12 @@
           "jp": "ペンを ＿＿＿ ください。",
           "en": "Please lend me a pen.",
           "a": [
-            "{貸|か}して"
+            "かして"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{貸|か}して"
+          ]
         },
         {
           "t": "fill",
@@ -1793,27 +1886,36 @@
           "jp": "{電気|でんき}を ＿＿＿ ください。",
           "en": "Please turn off the light.",
           "a": [
-            "{消|け}して"
+            "けして"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{消|け}して"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Please sit down.",
           "a": [
-            "{座|すわ}って ください。"
+            "すわって ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{座|すわ}って ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Please say it once more.",
           "a": [
-            "もう {一度|いちど} {言|い}って ください。"
+            "もう いちど いって ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "もう {一度|いちど} {言|い}って ください。"
+          ]
         },
         {
           "t": "fill",
@@ -1829,26 +1931,32 @@
           "q": "Say it in Japanese.",
           "en": "Please open the window.",
           "a": [
-            "{窓|まど}を {開|あ}けて ください。"
+            "まどを あけて ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{窓|まど}を {開|あ}けて ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Please be quiet.",
           "a": [
-            "{静|しず}かに して ください。"
+            "しずかに して ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{静|しず}かに して ください。"
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence means “Please give me some water”?",
           "opts": [
             "{水|みず}を ください。",
-            "{水|みず}を {飲|の}んで ください。",
-            "{水|みず}を {飲|の}みます。"
+            "{水|みず}を のんで ください。",
+            "{水|みず}を のみます。"
           ],
           "a": 0
         },
@@ -1856,9 +1964,9 @@
           "t": "mc",
           "q": "Which sentence is a polite request?",
           "opts": [
-            "ちょっと {待|ま}って ください。",
-            "ちょっと {待|ま}ちます ください。",
-            "ちょっと {待|ま}つ ください。"
+            "ちょっと まって ください。",
+            "ちょっと まちます ください。",
+            "ちょっと まつ ください。"
           ],
           "a": 0
         },
@@ -1867,12 +1975,12 @@
           "q": "Match each adjective to the form you use before a verb.",
           "pairs": [
             [
-              "{早|はや}い",
-              "{早|はや}く"
+              "はやい",
+              "はやく"
             ],
             [
-              "{静|しず}か",
-              "{静|しず}かに"
+              "しずか",
+              "しずかに"
             ],
             [
               "{大|おお}きい",
@@ -1892,20 +2000,22 @@
       "title": "Clothes",
       "sub": "What you wear, and the verbs for putting it on",
       "min": 9,
-      "intro": "Japanese uses a different verb for putting something on, depending on the part of the body: **{着|き}ます** for the body, **はきます** for the legs and feet, **かぶります** for the head and **かけます** for glasses. You know the words {帽子|ぼうし}, {靴|くつ} and {時計|とけい} already.",
+      "intro": "Japanese uses a different verb for putting something on, depending on the part of the body: **きます** for the body, **はきます** for the legs and feet, **かぶります** for the head and **かけます** for glasses. You know the words ぼうし, くつ and とけい already.",
       "items": [
         {
           "g": "Verbs for wearing"
         },
         {
-          "jp": "{着|き}ます",
+          "jp": "きます",
           "en": "wear, put on (on the body)",
-          "note": "Read きます. It sounds like {来|き}ます, “come”. The sentence shows which one it is."
+          "note": "Read きます. It sounds like {来|き}ます, “come”. The sentence shows which one it is.",
+          "old": "{着|き}ます"
         },
         {
-          "jp": "{脱|ぬ}ぎます",
+          "jp": "ぬぎます",
           "en": "take off (clothes, shoes)",
-          "note": "Read ぬぎます."
+          "note": "Read ぬぎます.",
+          "old": "{脱|ぬ}ぎます"
         },
         {
           "jp": "はきます",
@@ -1946,9 +2056,10 @@
           "en": "skirt"
         },
         {
-          "jp": "{靴下|くつした}",
+          "jp": "くつした",
           "en": "socks",
-          "note": "Read くつした."
+          "note": "Read くつした.",
+          "old": "{靴下|くつした}"
         },
         {
           "jp": "めがね",
@@ -1988,38 +2099,38 @@
               "{書|か}かない"
             ],
             [
-              "{飲|の}みます",
-              "{飲|の}まない"
+              "のみます",
+              "のまない"
             ],
             [
               "{話|はな}します",
               "{話|はな}さない"
             ],
             [
-              "{待|ま}ちます",
-              "{待|ま}たない"
+              "まちます",
+              "またない"
             ],
             [
-              "{帰|かえ}ります",
-              "{帰|かえ}らない"
+              "かえります",
+              "かえらない"
             ],
             [
-              "{泳|およ}ぎます",
-              "{泳|およ}がない"
+              "およぎます",
+              "およがない"
             ],
             [
-              "{遊|あそ}びます",
-              "{遊|あそ}ばない"
+              "あそびます",
+              "あそばない"
             ],
             [
-              "{買|か}います",
-              "{買|か}わない"
+              "かいます",
+              "かわない"
             ]
           ]
         },
         {
           "k": "note",
-          "x": "After **い** the sound is **わ**, not あ: {買|か}わない, {会|あ}わない, {使|つか}わない, {洗|あら}わない, {言|い}わない, {吸|す}わない."
+          "x": "After **い** the sound is **わ**, not あ: かわない, あわない, つかわない, あらわない, いわない, すわない."
         },
         {
           "k": "h",
@@ -2041,12 +2152,12 @@
               "{見|み}ない"
             ],
             [
-              "{寝|ね}ます",
-              "{寝|ね}ない"
+              "ねます",
+              "ねない"
             ],
             [
-              "{開|あ}けます",
-              "{開|あ}けない"
+              "あけます",
+              "あけない"
             ]
           ]
         },
@@ -2081,7 +2192,7 @@
         },
         {
           "k": "ex",
-          "jp": "ここで {写真|しゃしん}を {撮|と}らないで ください。",
+          "jp": "ここで しゃしんを とらないで ください。",
           "en": "Please do not take photos here.",
           "gl": [
             [
@@ -2089,11 +2200,11 @@
               "here"
             ],
             [
-              "{写真|しゃしん}を",
+              "しゃしんを",
               "photos"
             ],
             [
-              "{撮|と}らないで",
+              "とらないで",
               "do not take"
             ],
             [
@@ -2104,32 +2215,32 @@
         },
         {
           "k": "ex",
-          "jp": "{窓|まど}を {開|あ}けないで ください。",
+          "jp": "まどを あけないで ください。",
           "en": "Please do not open the window."
         },
         {
           "k": "ex",
-          "jp": "{宿題|しゅくだい}を {忘|わす}れないで ください。",
+          "jp": "しゅくだいを わすれないで ください。",
           "en": "Please do not forget your homework."
         },
         {
           "k": "ex",
-          "jp": "ここで たばこを {吸|す}わないで ください。",
+          "jp": "ここで たばこを すわないで ください。",
           "en": "Please do not smoke here."
         },
         {
           "k": "ex",
-          "jp": "{電気|でんき}を {消|け}さないで ください。",
+          "jp": "{電気|でんき}を けさないで ください。",
           "en": "Please do not turn off the light."
         },
         {
           "k": "ex",
-          "jp": "ここに かばんを {置|お}かないで ください。",
+          "jp": "ここに かばんを おかないで ください。",
           "en": "Please do not put your bag here."
         },
         {
           "k": "ex",
-          "jp": "この {辞書|じしょ}を {使|つか}わないで ください。",
+          "jp": "この じしょを つかわないで ください。",
           "en": "Please do not use this dictionary."
         },
         {
@@ -2155,12 +2266,15 @@
         {
           "t": "fill",
           "q": "Type the ない-form of this verb.",
-          "jp": "{飲|の}みます",
+          "jp": "のみます",
           "en": "drink",
           "a": [
-            "{飲|の}まない"
+            "のまない"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{飲|の}まない"
+          ]
         },
         {
           "t": "fill",
@@ -2175,32 +2289,41 @@
         {
           "t": "fill",
           "q": "Type the ない-form of this verb.",
-          "jp": "{待|ま}ちます",
+          "jp": "まちます",
           "en": "wait",
           "a": [
-            "{待|ま}たない"
+            "またない"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{待|ま}たない"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the ない-form of this verb.",
-          "jp": "{買|か}います",
+          "jp": "かいます",
           "en": "buy",
           "a": [
-            "{買|か}わない"
+            "かわない"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{買|か}わない"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the ない-form of this verb.",
-          "jp": "{帰|かえ}ります",
+          "jp": "かえります",
           "en": "go home",
           "a": [
-            "{帰|かえ}らない"
+            "かえらない"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{帰|かえ}らない"
+          ]
         },
         {
           "t": "fill",
@@ -2244,11 +2367,11 @@
         },
         {
           "t": "mc",
-          "q": "What is the ない-form of {買|か}います?",
+          "q": "What is the ない-form of かいます?",
           "opts": [
-            "{買|か}わない",
-            "{買|か}あない",
-            "{買|か}かない"
+            "かわない",
+            "かあない",
+            "かかない"
           ],
           "a": 0
         },
@@ -2266,9 +2389,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{窓|まど}を {開|あ}けないで ください。",
-            "{窓|まど}を {開|あ}けない ください。",
-            "{窓|まど}を {開|あ}けません ください。"
+            "まどを あけないで ください。",
+            "まどを あけない ください。",
+            "まどを あけません ください。"
           ],
           "a": 0
         },
@@ -2277,27 +2400,36 @@
           "q": "Say it in Japanese.",
           "en": "Please do not forget.",
           "a": [
-            "{忘|わす}れないで ください。"
+            "わすれないで ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{忘|わす}れないで ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Please do not take photos here.",
           "a": [
-            "ここで {写真|しゃしん}を {撮|と}らないで ください。"
+            "ここで しゃしんを とらないで ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ここで {写真|しゃしん}を {撮|と}らないで ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Please do not use this pen.",
           "a": [
-            "この ペンを {使|つか}わないで ください。"
+            "この ペンを つかわないで ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "この ペンを {使|つか}わないで ください。"
+          ]
         },
         {
           "t": "order",
@@ -2306,7 +2438,7 @@
           "w": [
             "ドア",
             "を",
-            "{閉|し}めないで",
+            "しめないで",
             "ください"
           ],
           "x": [
@@ -2323,7 +2455,7 @@
             "で",
             "たばこ",
             "を",
-            "{吸|す}わないで",
+            "すわないで",
             "ください"
           ],
           "x": [
@@ -2336,20 +2468,20 @@
           "q": "Match each verb to its ない-form.",
           "pairs": [
             [
-              "{持|も}ちます",
-              "{持|も}たない"
+              "もちます",
+              "もたない"
             ],
             [
-              "{洗|あら}います",
-              "{洗|あら}わない"
+              "あらいます",
+              "あらわない"
             ],
             [
-              "{消|け}します",
-              "{消|け}さない"
+              "けします",
+              "けさない"
             ],
             [
-              "{寝|ね}ます",
-              "{寝|ね}ない"
+              "ねます",
+              "ねない"
             ]
           ]
         }
@@ -2387,7 +2519,7 @@
         },
         {
           "k": "ex",
-          "jp": "メイさんは {今|いま} ご{飯|はん}を {食|た}べて います。",
+          "jp": "メイさんは {今|いま} ごはんを {食|た}べて います。",
           "en": "Mei is eating now."
         },
         {
@@ -2402,12 +2534,12 @@
         },
         {
           "k": "ex",
-          "jp": "いいえ、{勉強|べんきょう}して いません。",
+          "jp": "いいえ、べんきょうして いません。",
           "en": "No, I am not studying."
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}の {九時|くじ}に {何|なに}を して いましたか。",
+          "jp": "きのうの {九時|くじ}に {何|なに}を して いましたか。",
           "en": "What were you doing at nine o’clock yesterday?"
         },
         {
@@ -2417,7 +2549,7 @@
         },
         {
           "k": "ex",
-          "jp": "{雨|あめ}が {降|ふ}って います。",
+          "jp": "{雨|あめ}が ふって います。",
           "en": "It is raining."
         },
         {
@@ -2426,11 +2558,11 @@
         },
         {
           "k": "p",
-          "x": "For clothes, **〜て います** means that you **are wearing** them. {着|き}ます is the action of putting on, and {着|き}て います is the state of wearing."
+          "x": "For clothes, **〜て います** means that you **are wearing** them. きます is the action of putting on, and きて います is the state of wearing."
         },
         {
           "k": "ex",
-          "jp": "メイさんは {赤|あか}い セーターを {着|き}て います。",
+          "jp": "メイさんは あかい セーターを きて います。",
           "en": "Mei is wearing a red sweater."
         },
         {
@@ -2440,12 +2572,12 @@
         },
         {
           "k": "ex",
-          "jp": "ケンさんは {黒|くろ}い {靴|くつ}を はいて います。",
+          "jp": "ケンさんは くろい くつを はいて います。",
           "en": "Ken is wearing black shoes."
         },
         {
           "k": "ex",
-          "jp": "リサさんは {帽子|ぼうし}を かぶって います。",
+          "jp": "リサさんは ぼうしを かぶって います。",
           "en": "Lisa is wearing a hat."
         },
         {
@@ -2458,46 +2590,46 @@
         },
         {
           "k": "ex",
-          "jp": "{東京|とうきょう}に {住|す}んで います。",
+          "jp": "とうきょうに すんで います。",
           "en": "I live in Tokyo."
         },
         {
           "k": "ex",
-          "jp": "{結婚|けっこん}して います。",
+          "jp": "けっこんして います。",
           "en": "I am married."
         },
         {
           "k": "ex",
-          "jp": "{銀行|ぎんこう}で {働|はたら}いて います。",
+          "jp": "ぎんこうで はたらいて います。",
           "en": "I work at a bank."
         },
         {
           "k": "ex",
-          "jp": "かばんを {持|も}って います。",
+          "jp": "かばんを もって います。",
           "en": "I have a bag with me."
         },
         {
           "k": "ex",
-          "jp": "{田中|たなか}{先生|せんせい}を {知|し}って いますか。",
+          "jp": "たなか{先生|せんせい}を しって いますか。",
           "en": "Do you know Tanaka-sensei?"
         },
         {
           "k": "ex",
-          "jp": "はい、{知|し}って います。",
+          "jp": "はい、しって います。",
           "en": "Yes, I know her."
         },
         {
           "k": "ex",
-          "jp": "いいえ、{知|し}りません。",
+          "jp": "いいえ、しりません。",
           "en": "No, I do not know her."
         },
         {
           "k": "warn",
-          "x": "The negative of {知|し}って います is **{知|し}りません**, not {知|し}って いません."
+          "x": "The negative of しって います is **しりません**, not しって いません."
         },
         {
           "k": "note",
-          "x": "The verb and the sentence tell you the meaning. {食|た}べて います is an action: “is eating”. {住|す}んで います is a state: “lives”."
+          "x": "The verb and the sentence tell you the meaning. {食|た}べて います is an action: “is eating”. すんで います is a state: “lives”."
         },
         {
           "k": "tip",
@@ -2519,26 +2651,26 @@
           "t": "mc",
           "q": "How do you say “I live in Osaka”?",
           "opts": [
-            "{大阪|おおさか}に {住|す}んで います。",
-            "{大阪|おおさか}で {住|す}んで います。",
-            "{大阪|おおさか}を {住|す}んで います。"
+            "おおさかに すんで います。",
+            "おおさかで すんで います。",
+            "おおさかを すんで います。"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "A friend asks {山田|やまだ}さんを {知|し}って いますか。 You do not know him. What do you say?",
+          "q": "A friend asks やまださんを しって いますか。 You do not know him. What do you say?",
           "opts": [
-            "いいえ、{知|し}りません。",
-            "いいえ、{知|し}って いません。",
-            "いいえ、{知|し}りません います。"
+            "いいえ、しりません。",
+            "いいえ、しって いません。",
+            "いいえ、しりません います。"
           ],
           "a": 0
         },
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{今|いま} ご{飯|はん}を ＿＿＿ います。",
+          "jp": "{今|いま} ごはんを ＿＿＿ います。",
           "en": "I am eating now.",
           "a": [
             "{食|た}べて"
@@ -2568,7 +2700,7 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "ケンさんは {黒|くろ}い {靴|くつ}を ＿＿＿ います。",
+          "jp": "ケンさんは くろい くつを ＿＿＿ います。",
           "en": "Ken is wearing black shoes.",
           "a": [
             "はいて"
@@ -2578,7 +2710,7 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "リサさんは {帽子|ぼうし}を ＿＿＿ います。",
+          "jp": "リサさんは ぼうしを ＿＿＿ います。",
           "en": "Lisa is wearing a hat.",
           "a": [
             "かぶって"
@@ -2588,22 +2720,28 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{山田|やまだ}さんは {銀行|ぎんこう}で ＿＿＿ います。",
+          "jp": "やまださんは ぎんこうで ＿＿＿ います。",
           "en": "Mr Yamada works at a bank.",
           "a": [
-            "{働|はたら}いて"
+            "はたらいて"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{働|はたら}いて"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{私|わたし}は {東京|とうきょう}に ＿＿＿ います。",
+          "jp": "わたしは とうきょうに ＿＿＿ います。",
           "en": "I live in Tokyo.",
           "a": [
-            "{住|す}んで"
+            "すんで"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{住|す}んで"
+          ]
         },
         {
           "t": "fill",
@@ -2611,18 +2749,24 @@
           "jp": "{雨|あめ}が ＿＿＿ います。",
           "en": "It is raining.",
           "a": [
-            "{降|ふ}って"
+            "ふって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{降|ふ}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I am studying Japanese now.",
           "a": [
-            "{今|いま} {日本語|にほんご}を {勉強|べんきょう}して います。"
+            "{今|いま} {日本語|にほんご}を べんきょうして います。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{今|いま} {日本語|にほんご}を {勉強|べんきょう}して います。"
+          ]
         },
         {
           "t": "fill",
@@ -2638,27 +2782,36 @@
           "q": "Say it in Japanese.",
           "en": "Mei is wearing a red sweater.",
           "a": [
-            "メイさんは {赤|あか}い セーターを {着|き}て います。"
+            "メイさんは あかい セーターを きて います。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "メイさんは {赤|あか}い セーターを {着|き}て います。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I am not married.",
           "a": [
-            "{結婚|けっこん}して いません。"
+            "けっこんして いません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{結婚|けっこん}して いません。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Do you know Mei?",
           "a": [
-            "メイさんを {知|し}って いますか。"
+            "メイさんを しって いますか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "メイさんを {知|し}って いますか。"
+          ]
         },
         {
           "t": "order",
@@ -2670,7 +2823,7 @@
             "{白|しろ}い",
             "シャツ",
             "を",
-            "{着|き}て",
+            "きて",
             "います"
           ],
           "x": [
@@ -2710,7 +2863,7 @@
         },
         {
           "k": "ex",
-          "jp": "ここで {写真|しゃしん}を {撮|と}っても いいですか。",
+          "jp": "ここで しゃしんを とっても いいですか。",
           "en": "May I take a photo here?",
           "gl": [
             [
@@ -2718,11 +2871,11 @@
               "here"
             ],
             [
-              "{写真|しゃしん}を",
+              "しゃしんを",
               "a photo"
             ],
             [
-              "{撮|と}っても",
+              "とっても",
               "even if I take"
             ],
             [
@@ -2738,27 +2891,27 @@
         },
         {
           "k": "ex",
-          "jp": "{窓|まど}を {開|あ}けても いいですか。",
+          "jp": "まどを あけても いいですか。",
           "en": "May I open the window?"
         },
         {
           "k": "ex",
-          "jp": "ここに {座|すわ}っても いいですか。",
+          "jp": "ここに すわっても いいですか。",
           "en": "May I sit here?"
         },
         {
           "k": "ex",
-          "jp": "{辞書|じしょ}を {使|つか}っても いいですか。",
+          "jp": "じしょを つかっても いいですか。",
           "en": "May I use a dictionary?"
         },
         {
           "k": "ex",
-          "jp": "ペンを {借|か}りても いいですか。",
+          "jp": "ペンを かりても いいですか。",
           "en": "May I borrow your pen?"
         },
         {
           "k": "ex",
-          "jp": "ここで たばこを {吸|す}っても いいですか。",
+          "jp": "ここで たばこを すっても いいですか。",
           "en": "May I smoke here?"
         },
         {
@@ -2781,22 +2934,22 @@
         },
         {
           "k": "ex",
-          "jp": "ここで {写真|しゃしん}を {撮|と}っては いけません。",
+          "jp": "ここで しゃしんを とっては いけません。",
           "en": "You must not take photos here."
         },
         {
           "k": "ex",
-          "jp": "{教室|きょうしつ}で {食|た}べては いけません。",
+          "jp": "きょうしつで {食|た}べては いけません。",
           "en": "You must not eat in the classroom."
         },
         {
           "k": "ex",
-          "jp": "この {部屋|へや}に {入|はい}っては いけません。",
+          "jp": "この へやに {入|はい}っては いけません。",
           "en": "You must not go into this room."
         },
         {
           "k": "ex",
-          "jp": "ここで たばこを {吸|す}っては いけません。",
+          "jp": "ここで たばこを すっては いけません。",
           "en": "You must not smoke here."
         },
         {
@@ -2816,22 +2969,28 @@
         {
           "t": "fill",
           "q": "Type the missing form.",
-          "jp": "ここで {写真|しゃしん}を ＿＿＿ いいですか。",
+          "jp": "ここで しゃしんを ＿＿＿ いいですか。",
           "en": "May I take a photo here?",
           "a": [
-            "{撮|と}っても"
+            "とっても"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{撮|と}っても"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the missing form.",
-          "jp": "{窓|まど}を ＿＿＿ いいですか。",
+          "jp": "まどを ＿＿＿ いいですか。",
           "en": "May I open the window?",
           "a": [
-            "{開|あ}けても"
+            "あけても"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{開|あ}けても"
+          ]
         },
         {
           "t": "fill",
@@ -2839,9 +2998,12 @@
           "jp": "ここに ＿＿＿ いいですか。",
           "en": "May I sit here?",
           "a": [
-            "{座|すわ}っても"
+            "すわっても"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{座|すわ}っても"
+          ]
         },
         {
           "t": "fill",
@@ -2858,54 +3020,72 @@
           "q": "Say it in Japanese.",
           "en": "May I use a dictionary?",
           "a": [
-            "{辞書|じしょ}を {使|つか}っても いいですか。"
+            "じしょを つかっても いいですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{辞書|じしょ}を {使|つか}っても いいですか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "May I borrow your pen?",
           "a": [
-            "ペンを {借|か}りても いいですか。"
+            "ペンを かりても いいですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ペンを {借|か}りても いいですか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "May I open the door?",
           "a": [
-            "ドアを {開|あ}けても いいですか。"
+            "ドアを あけても いいですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ドアを {開|あ}けても いいですか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "You must not take photos here.",
           "a": [
-            "ここで {写真|しゃしん}を {撮|と}っては いけません。"
+            "ここで しゃしんを とっては いけません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ここで {写真|しゃしん}を {撮|と}っては いけません。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "You must not smoke here.",
           "a": [
-            "ここで たばこを {吸|す}っては いけません。"
+            "ここで たばこを すっては いけません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ここで たばこを {吸|す}っては いけません。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "You must not go into this room.",
           "a": [
-            "この {部屋|へや}に {入|はい}っては いけません。"
+            "この へやに {入|はい}っては いけません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "この {部屋|へや}に {入|はい}っては いけません。"
+          ]
         },
         {
           "t": "mc",
@@ -2919,11 +3099,11 @@
         },
         {
           "t": "mc",
-          "q": "A friend asks {窓|まど}を {開|あ}けても いいですか。 You would rather keep it closed. What is a soft answer?",
+          "q": "A friend asks まどを あけても いいですか。 You would rather keep it closed. What is a soft answer?",
           "opts": [
             "すみません、ちょっと…",
             "はい、いいですよ。",
-            "はい、{開|あ}けて ください。"
+            "はい、あけて ください。"
           ],
           "a": 0
         },
@@ -2941,9 +3121,9 @@
           "t": "mc",
           "q": "Which one asks for permission?",
           "opts": [
-            "{写真|しゃしん}を {撮|と}っても いいですか。",
-            "{写真|しゃしん}を {撮|と}って ください。",
-            "{写真|しゃしん}を {撮|と}らないで ください。"
+            "しゃしんを とっても いいですか。",
+            "しゃしんを とって ください。",
+            "しゃしんを とらないで ください。"
           ],
           "a": 0
         },
@@ -2954,9 +3134,9 @@
           "w": [
             "ここ",
             "で",
-            "{写真|しゃしん}",
+            "しゃしん",
             "を",
-            "{撮|と}っても",
+            "とっても",
             "いいです",
             "か"
           ],
@@ -2985,19 +3165,19 @@
           "q": "Match each sentence to what it means.",
           "pairs": [
             [
-              "{写真|しゃしん}を {撮|と}っても いいですか。",
+              "しゃしんを とっても いいですか。",
               "May I take a photo?"
             ],
             [
-              "{写真|しゃしん}を {撮|と}って ください。",
+              "しゃしんを とって ください。",
               "Please take a photo."
             ],
             [
-              "{写真|しゃしん}を {撮|と}らないで ください。",
+              "しゃしんを とらないで ください。",
               "Please do not take a photo."
             ],
             [
-              "{写真|しゃしん}を {撮|と}っては いけません。",
+              "しゃしんを とっては いけません。",
               "You must not take photos."
             ]
           ]
@@ -3017,15 +3197,15 @@
         },
         {
           "k": "ex",
-          "jp": "{朝|あさ} {起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べます。",
+          "jp": "あさ おきて、かおを あらって、あさごはんを {食|た}べます。",
           "en": "In the morning I get up, wash my face and eat breakfast.",
           "gl": [
             [
-              "{起|お}きて",
+              "おきて",
               "get up and"
             ],
             [
-              "{洗|あら}って",
+              "あらって",
               "wash and"
             ],
             [
@@ -3036,17 +3216,17 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {図書館|としょかん}へ {行|い}って、{本|ほん}を {借|か}りて、{家|うち}へ {帰|かえ}りました。",
+          "jp": "きのうは としょかんへ {行|い}って、{本|ほん}を かりて、うちへ かえりました。",
           "en": "Yesterday I went to the library, borrowed a book and went home."
         },
         {
           "k": "ex",
-          "jp": "{新幹線|しんかんせん}に {乗|の}って、{京都|きょうと}へ {行|い}きました。",
+          "jp": "しんかんせんに のって、きょうとへ {行|い}きました。",
           "en": "I took the shinkansen and went to Kyoto."
         },
         {
           "k": "ex",
-          "jp": "お{風呂|ふろ}に {入|はい}って、{寝|ね}ます。",
+          "jp": "おふろに {入|はい}って、ねます。",
           "en": "I take a bath and go to bed."
         },
         {
@@ -3059,17 +3239,17 @@
         },
         {
           "k": "ex",
-          "jp": "{晩|ばん}ご{飯|はん}を {食|た}べてから、{勉強|べんきょう}します。",
+          "jp": "ばんごはんを {食|た}べてから、べんきょうします。",
           "en": "After dinner I study."
         },
         {
           "k": "ex",
-          "jp": "{宿題|しゅくだい}を してから、テレビを {見|み}ます。",
+          "jp": "しゅくだいを してから、テレビを {見|み}ます。",
           "en": "After my homework I watch television."
         },
         {
           "k": "ex",
-          "jp": "シャワーを あびてから、{寝|ね}ます。",
+          "jp": "シャワーを あびてから、ねます。",
           "en": "After a shower I go to bed."
         },
         {
@@ -3088,16 +3268,16 @@
           ],
           "rows": [
             [
-              "{広|ひろ}い",
-              "{広|ひろ}くて"
+              "ひろい",
+              "ひろくて"
             ],
             [
-              "{安|やす}い",
-              "{安|やす}くて"
+              "やすい",
+              "やすくて"
             ],
             [
-              "{静|しず}か",
-              "{静|しず}かで"
+              "しずか",
+              "しずかで"
             ],
             [
               "{学生|がくせい}",
@@ -3107,12 +3287,12 @@
         },
         {
           "k": "ex",
-          "jp": "この {部屋|へや}は {広|ひろ}くて、{明|あか}るいです。",
+          "jp": "この へやは ひろくて、あかるいです。",
           "en": "This room is large and bright."
         },
         {
           "k": "ex",
-          "jp": "{京都|きょうと}は {静|しず}かで、きれいです。",
+          "jp": "きょうとは しずかで、きれいです。",
           "en": "Kyoto is quiet and pretty."
         },
         {
@@ -3122,47 +3302,53 @@
         },
         {
           "k": "ex",
-          "jp": "この ホテルは {安|やす}くて、{静|しず}かです。",
+          "jp": "この ホテルは やすくて、しずかです。",
           "en": "This hotel is cheap and quiet."
         },
         {
           "k": "warn",
-          "x": "An い-adjective does not take で. Say {広|ひろ}くて, not {広|ひろ}いで."
+          "x": "An い-adjective does not take で. Say ひろくて, not ひろいで."
         },
         {
           "k": "tip",
-          "x": "いい changes to **よくて**: {天気|てんき}が よくて、{暖|あたた}かいです. The weather is good and warm."
+          "x": "いい changes to **よくて**: {天気|てんき}が よくて、あたたかいです. The weather is good and warm."
         },
         {
           "k": "note",
-          "x": "You can end the whole sentence in the past: {昨日|きのう}は {起|お}きて、{顔|かお}を {洗|あら}って、{学校|がっこう}へ {行|い}きました. Only the last verb changes."
+          "x": "You can end the whole sentence in the past: きのうは おきて、かおを あらって、{学校|がっこう}へ {行|い}きました. Only the last verb changes."
         }
       ],
       "exercises": [
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{朝|あさ} ＿＿＿、{顔|かお}を {洗|あら}います。",
+          "jp": "あさ ＿＿＿、かおを あらいます。",
           "en": "In the morning I get up and wash my face.",
           "a": [
-            "{起|お}きて"
+            "おきて"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{起|お}きて"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{家|うち}へ ＿＿＿、{晩|ばん}ご{飯|はん}を {食|た}べます。",
+          "jp": "うちへ ＿＿＿、ばんごはんを {食|た}べます。",
           "en": "I go home and eat dinner.",
           "a": [
-            "{帰|かえ}って"
+            "かえって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{帰|かえ}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{図書館|としょかん}へ ＿＿＿、{本|ほん}を {借|か}りました。",
+          "jp": "としょかんへ ＿＿＿、{本|ほん}を かりました。",
           "en": "I went to the library and borrowed a book.",
           "a": [
             "{行|い}って"
@@ -3172,7 +3358,7 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "テレビを ＿＿＿、{寝|ね}ます。",
+          "jp": "テレビを ＿＿＿、ねます。",
           "en": "I watch television and go to bed.",
           "a": [
             "{見|み}て"
@@ -3182,7 +3368,7 @@
         {
           "t": "fill",
           "q": "Type the missing form.",
-          "jp": "お{風呂|ふろ}に ＿＿＿＿＿、{寝|ね}ます。",
+          "jp": "おふろに ＿＿＿＿＿、ねます。",
           "en": "After my bath I go to bed.",
           "a": [
             "{入|はい}ってから"
@@ -3192,7 +3378,7 @@
         {
           "t": "fill",
           "q": "Type the missing form.",
-          "jp": "{宿題|しゅくだい}を ＿＿＿＿＿、テレビを {見|み}ます。",
+          "jp": "しゅくだいを ＿＿＿＿＿、テレビを {見|み}ます。",
           "en": "After my homework I watch television.",
           "a": [
             "してから"
@@ -3202,7 +3388,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "この {部屋|へや}は {広|ひろ}＿＿、{明|あか}るいです。",
+          "jp": "この へやは ひろ＿＿、あかるいです。",
           "en": "This room is large and bright.",
           "a": [
             "くて"
@@ -3212,7 +3398,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{京都|きょうと}は {静|しず}か＿、きれいです。",
+          "jp": "きょうとは しずか＿、きれいです。",
           "en": "Kyoto is quiet and pretty.",
           "a": [
             "で"
@@ -3224,55 +3410,70 @@
           "q": "Say it in Japanese.",
           "en": "In the morning I get up, wash my face and eat breakfast.",
           "a": [
-            "{朝|あさ} {起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べます。"
+            "あさ おきて、かおを あらって、あさごはんを {食|た}べます。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{朝|あさ} {起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べます。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "After dinner I study.",
           "a": [
-            "{晩|ばん}ご{飯|はん}を {食|た}べてから、{勉強|べんきょう}します。"
+            "ばんごはんを {食|た}べてから、べんきょうします。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{晩|ばん}ご{飯|はん}を {食|た}べてから、{勉強|べんきょう}します。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I take a bath and go to bed.",
           "a": [
-            "お{風呂|ふろ}に {入|はい}って、{寝|ね}ます。"
+            "おふろに {入|はい}って、ねます。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "お{風呂|ふろ}に {入|はい}って、{寝|ね}ます。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "This room is big and bright.",
           "a": [
-            "この {部屋|へや}は {大|おお}きくて、{明|あか}るいです。"
+            "この へやは {大|おお}きくて、あかるいです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "この {部屋|へや}は {大|おお}きくて、{明|あか}るいです。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Kyoto is quiet and pretty.",
           "a": [
-            "{京都|きょうと}は {静|しず}かで、きれいです。"
+            "きょうとは しずかで、きれいです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{京都|きょうと}は {静|しず}かで、きれいです。"
+          ]
         },
         {
           "t": "order",
           "q": "Put the words in order.",
           "en": "After dinner I take a bath.",
           "w": [
-            "{晩|ばん}ご{飯|はん}",
+            "ばんごはん",
             "を",
             "{食|た}べてから",
-            "お{風呂|ふろ}",
+            "おふろ",
             "に",
             "{入|はい}ります"
           ],
@@ -3286,12 +3487,12 @@
           "q": "Put the words in order.",
           "en": "I went to the library and borrowed a book.",
           "w": [
-            "{図書館|としょかん}",
+            "としょかん",
             "へ",
             "{行|い}って",
             "{本|ほん}",
             "を",
-            "{借|か}りました"
+            "かりました"
           ],
           "x": [
             "に",
@@ -3300,11 +3501,11 @@
         },
         {
           "t": "mc",
-          "q": "What is the joining form of {広|ひろ}い?",
+          "q": "What is the joining form of ひろい?",
           "opts": [
-            "{広|ひろ}くて",
-            "{広|ひろ}いで",
-            "{広|ひろ}って"
+            "ひろくて",
+            "ひろいで",
+            "ひろって"
           ],
           "a": 0
         },
@@ -3312,9 +3513,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{天気|てんき}が よくて、{暖|あたた}かいです。",
-            "{天気|てんき}が いくて、{暖|あたた}かいです。",
-            "{天気|てんき}が いいで、{暖|あたた}かいです。"
+            "{天気|てんき}が よくて、あたたかいです。",
+            "{天気|てんき}が いくて、あたたかいです。",
+            "{天気|てんき}が いいで、あたたかいです。"
           ],
           "a": 0
         }
@@ -3326,30 +3527,34 @@
       "title": "Directions",
       "sub": "Words for finding your way",
       "min": 9,
-      "intro": "When you ask the way, people answer with a few short sentences: go straight on, turn right at the traffic light. You already know {右|みぎ}, {左|ひだり}, {前|まえ}, {隣|となり} and {歩|ある}いて. These words are the rest, and you also learn the four points of the compass.",
+      "intro": "When you ask the way, people answer with a few short sentences: go straight on, turn right at the traffic light. You already know {右|みぎ}, {左|ひだり}, {前|まえ}, となり and あるいて. These words are the rest, and you also learn the four points of the compass.",
       "items": [
         {
           "g": "The way"
         },
         {
-          "jp": "{道|みち}",
+          "jp": "みち",
           "en": "road, street, way",
-          "note": "Read みち."
+          "note": "Read みち.",
+          "old": "{道|みち}"
         },
         {
-          "jp": "{角|かど}",
+          "jp": "かど",
           "en": "corner",
-          "note": "Read かど."
+          "note": "Read かど.",
+          "old": "{角|かど}"
         },
         {
-          "jp": "{信号|しんごう}",
+          "jp": "しんごう",
           "en": "traffic light",
-          "note": "Read しんごう."
+          "note": "Read しんごう.",
+          "old": "{信号|しんごう}"
         },
         {
-          "jp": "{橋|はし}",
+          "jp": "はし",
           "en": "bridge",
-          "note": "Read はし."
+          "note": "Read はし.",
+          "old": "{橋|はし}"
         },
         {
           "jp": "コンビニ",
@@ -3364,14 +3569,16 @@
           "note": "Written in kana."
         },
         {
-          "jp": "{曲|ま}がります",
+          "jp": "まがります",
           "en": "turn",
-          "note": "Read まがります. You turn at a corner: {角|かど}を {曲|ま}がります."
+          "note": "Read まがります. You turn at a corner: かどを まがります.",
+          "old": "{曲|ま}がります"
         },
         {
-          "jp": "{次|つぎ}の",
+          "jp": "つぎの",
           "en": "next",
-          "note": "Read つぎの."
+          "note": "Read つぎの.",
+          "old": "{次|つぎ}の"
         },
         {
           "g": "Compass points"
@@ -3389,7 +3596,7 @@
         {
           "jp": "{東|ひがし}",
           "en": "east",
-          "note": "Read ひがし. In {東京|とうきょう} (Tokyo) it is read とう."
+          "note": "Read ひがし. In とうきょう (Tokyo) it is read とう."
         },
         {
           "jp": "{西|にし}",
@@ -3411,15 +3618,15 @@
         },
         {
           "k": "ex",
-          "jp": "{窓|まど}を {開|あ}けましょうか。",
+          "jp": "まどを あけましょうか。",
           "en": "Shall I open the window?",
           "gl": [
             [
-              "{窓|まど}を",
+              "まどを",
               "the window"
             ],
             [
-              "{開|あ}けましょうか",
+              "あけましょうか",
               "shall I open?"
             ]
           ]
@@ -3431,32 +3638,32 @@
         },
         {
           "k": "ex",
-          "jp": "タクシーを {呼|よ}びましょうか。",
+          "jp": "タクシーを よびましょうか。",
           "en": "Shall I call a taxi?"
         },
         {
           "k": "ex",
-          "jp": "{写真|しゃしん}を {撮|と}りましょうか。",
+          "jp": "しゃしんを とりましょうか。",
           "en": "Shall I take a photo of you?"
         },
         {
           "k": "ex",
-          "jp": "かばんを {持|も}ちましょうか。",
+          "jp": "かばんを もちましょうか。",
           "en": "Shall I carry your bag?"
         },
         {
           "k": "ex",
-          "jp": "いっしょに {昼|ひる}ご{飯|はん}を {食|た}べましょうか。",
+          "jp": "いっしょに ひるごはんを {食|た}べましょうか。",
           "en": "Shall we have lunch together?"
         },
         {
           "k": "ex",
-          "jp": "はい、お{願|ねが}いします。",
+          "jp": "はい、おねがいします。",
           "en": "Yes, please."
         },
         {
           "k": "ex",
-          "jp": "いいえ、{大丈夫|だいじょうぶ}です。",
+          "jp": "いいえ、だいじょうぶです。",
           "en": "No, thank you. I am fine."
         },
         {
@@ -3465,12 +3672,12 @@
         },
         {
           "k": "ex",
-          "jp": "すみません、{駅|えき}は どこですか。",
+          "jp": "すみません、えきは どこですか。",
           "en": "Excuse me, where is the station?"
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}までの {道|みち}を {教|おし}えて ください。",
+          "jp": "えきまでの みちを おしえて ください。",
           "en": "Please tell me the way to the station."
         },
         {
@@ -3479,32 +3686,32 @@
         },
         {
           "k": "ex",
-          "jp": "この {道|みち}を まっすぐ {行|い}って ください。",
+          "jp": "この みちを まっすぐ {行|い}って ください。",
           "en": "Go straight along this road."
         },
         {
           "k": "ex",
-          "jp": "{次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください。",
+          "jp": "つぎの かどを {右|みぎ}に まがって ください。",
           "en": "Turn right at the next corner."
         },
         {
           "k": "ex",
-          "jp": "{信号|しんごう}を {左|ひだり}に {曲|ま}がって ください。",
+          "jp": "しんごうを {左|ひだり}に まがって ください。",
           "en": "Turn left at the traffic light."
         },
         {
           "k": "ex",
-          "jp": "{橋|はし}の {前|まえ}に コンビニが あります。",
+          "jp": "はしの {前|まえ}に コンビニが あります。",
           "en": "There is a convenience store in front of the bridge."
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}は コンビニの {隣|となり}です。",
+          "jp": "えきは コンビニの となりです。",
           "en": "The station is next to the convenience store."
         },
         {
           "k": "ex",
-          "jp": "{歩|ある}いて {五分|ごふん}です。",
+          "jp": "あるいて {五分|ごふん}です。",
           "en": "It is five minutes on foot."
         },
         {
@@ -3513,16 +3720,16 @@
         },
         {
           "k": "ex",
-          "jp": "まっすぐ {行|い}って、{信号|しんごう}を {右|みぎ}に {曲|ま}がって ください。",
+          "jp": "まっすぐ {行|い}って、しんごうを {右|みぎ}に まがって ください。",
           "en": "Go straight on and turn right at the traffic light."
         },
         {
           "k": "note",
-          "x": "You turn **at** a corner or a traffic light with **を**, and **to** the right or the left with **に**: {角|かど}を {右|みぎ}に {曲|ま}がります."
+          "x": "You turn **at** a corner or a traffic light with **を**, and **to** the right or the left with **に**: かどを {右|みぎ}に まがります."
         },
         {
           "k": "tip",
-          "x": "Repeat the directions to be sure: {信号|しんごう}を {右|みぎ}ですね。 This is polite and very common."
+          "x": "Repeat the directions to be sure: しんごうを {右|みぎ}ですね。 This is polite and very common."
         }
       ],
       "exercises": [
@@ -3531,63 +3738,84 @@
           "q": "Say it in Japanese.",
           "en": "Shall I open the window?",
           "a": [
-            "{窓|まど}を {開|あ}けましょうか。"
+            "まどを あけましょうか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{窓|まど}を {開|あ}けましょうか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Shall I call a taxi?",
           "a": [
-            "タクシーを {呼|よ}びましょうか。"
+            "タクシーを よびましょうか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "タクシーを {呼|よ}びましょうか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Shall we have lunch together?",
           "a": [
-            "いっしょに {昼|ひる}ご{飯|はん}を {食|た}べましょうか。"
+            "いっしょに ひるごはんを {食|た}べましょうか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "いっしょに {昼|ひる}ご{飯|はん}を {食|た}べましょうか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Please tell me the way to the station.",
           "a": [
-            "{駅|えき}までの {道|みち}を {教|おし}えて ください。"
+            "えきまでの みちを おしえて ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{駅|えき}までの {道|みち}を {教|おし}えて ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Go straight along this road.",
           "a": [
-            "この {道|みち}を まっすぐ {行|い}って ください。"
+            "この みちを まっすぐ {行|い}って ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "この {道|みち}を まっすぐ {行|い}って ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Turn right at the next corner.",
           "a": [
-            "{次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください。"
+            "つぎの かどを {右|みぎ}に まがって ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Turn left at the traffic light.",
           "a": [
-            "{信号|しんごう}を {左|ひだり}に {曲|ま}がって ください。"
+            "しんごうを {左|ひだり}に まがって ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{信号|しんごう}を {左|ひだり}に {曲|ま}がって ください。"
+          ]
         },
         {
           "t": "fill",
@@ -3602,7 +3830,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{角|かど}＿ {右|みぎ}に {曲|ま}がって ください。",
+          "jp": "かど＿ {右|みぎ}に まがって ください。",
           "en": "Turn right at the corner.",
           "a": [
             "を"
@@ -3612,7 +3840,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "この {道|みち}を ＿＿＿＿＿ {行|い}って ください。",
+          "jp": "この みちを ＿＿＿＿＿ {行|い}って ください。",
           "en": "Go straight along this road.",
           "a": [
             "まっすぐ"
@@ -3621,17 +3849,17 @@
         },
         {
           "t": "mc",
-          "q": "Somebody offers {窓|まど}を {開|あ}けましょうか。 You would like that. What do you say?",
+          "q": "Somebody offers まどを あけましょうか。 You would like that. What do you say?",
           "opts": [
-            "はい、お{願|ねが}いします。",
-            "いいえ、お{願|ねが}いします。",
-            "はい、{開|あ}けませんか。"
+            "はい、おねがいします。",
+            "いいえ、おねがいします。",
+            "はい、あけませんか。"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "What does {次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください mean?",
+          "q": "What does つぎの かどを {右|みぎ}に まがって ください mean?",
           "opts": [
             "Turn right at the next corner.",
             "Turn left at the next corner.",
@@ -3641,7 +3869,7 @@
         },
         {
           "t": "mc",
-          "q": "Which particle fits? {信号|しんごう}＿ {左|ひだり}に {曲|ま}がって ください。",
+          "q": "Which particle fits? しんごう＿ {左|ひだり}に まがって ください。",
           "opts": [
             "を",
             "で",
@@ -3668,11 +3896,11 @@
           "q": "Put the words in order.",
           "en": "Turn right at the traffic light.",
           "w": [
-            "{信号|しんごう}",
+            "しんごう",
             "を",
             "{右|みぎ}",
             "に",
-            "{曲|ま}がって",
+            "まがって",
             "ください"
           ],
           "x": [
@@ -3689,15 +3917,15 @@
               "straight on"
             ],
             [
-              "{曲|ま}がります",
+              "まがります",
               "turn"
             ],
             [
-              "{次|つぎ}の",
+              "つぎの",
               "next"
             ],
             [
-              "{信号|しんごう}",
+              "しんごう",
               "traffic light"
             ]
           ]
@@ -3719,17 +3947,17 @@
         },
         {
           "who": "先生",
-          "jp": "かばんを {机|つくえ}の {下|した}に {置|お}いて ください。",
+          "jp": "かばんを つくえの {下|した}に おいて ください。",
           "en": "Please put your bags under your desks."
         },
         {
           "who": "ケン",
-          "jp": "{先生|せんせい}、すみません。ペンを {忘|わす}れました。",
+          "jp": "{先生|せんせい}、すみません。ペンを わすれました。",
           "en": "Excuse me, Sensei. I forgot my pen."
         },
         {
           "who": "先生",
-          "jp": "そうですか。ジョンさん、ペンを {貸|か}して ください。",
+          "jp": "そうですか。ジョンさん、ペンを かして ください。",
           "en": "Is that so. John, please lend him a pen."
         },
         {
@@ -3744,22 +3972,22 @@
         },
         {
           "who": "先生",
-          "jp": "では、{名前|なまえ}を {書|か}いて ください。それから、{静|しず}かに して ください。",
+          "jp": "では、{名前|なまえ}を {書|か}いて ください。それから、しずかに して ください。",
           "en": "Now, please write your name. Then please be quiet."
         },
         {
           "who": "メイ",
-          "jp": "{先生|せんせい}、{辞書|じしょ}を {使|つか}っても いいですか。",
+          "jp": "{先生|せんせい}、じしょを つかっても いいですか。",
           "en": "Sensei, may I use a dictionary?"
         },
         {
           "who": "先生",
-          "jp": "いいえ、{使|つか}っては いけません。{電話|でんわ}も {使|つか}わないで ください。",
+          "jp": "いいえ、つかっては いけません。{電話|でんわ}も つかわないで ください。",
           "en": "No, you must not use one. Please do not use your telephone either."
         },
         {
           "who": "ジョン",
-          "jp": "{先生|せんせい}、{窓|まど}を {開|あ}けても いいですか。{暑|あつ}いです。",
+          "jp": "{先生|せんせい}、まどを あけても いいですか。あついです。",
           "en": "Sensei, may I open the window? It is hot."
         },
         {
@@ -3769,12 +3997,12 @@
         },
         {
           "who": "リサ",
-          "jp": "すみません、{先生|せんせい}。もう {一度|いちど} {言|い}って ください。",
+          "jp": "すみません、{先生|せんせい}。もう いちど いって ください。",
           "en": "Excuse me, Sensei. Please say it once more."
         },
         {
           "who": "先生",
-          "jp": "はい。ゆっくり {言|い}いますね。テストが {終|お}わってから、{静|しず}かに {待|ま}って ください。",
+          "jp": "はい。ゆっくり いいますね。テストが おわってから、しずかに まって ください。",
           "en": "Yes. I will say it slowly. After you finish the test, please wait quietly."
         },
         {
@@ -3839,7 +4067,7 @@
           "a": [
             "{電話|でんわ}"
           ],
-          "why": "{電話|でんわ}も {使|つか}わないで ください.",
+          "why": "{電話|でんわ}も つかわないで ください.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
@@ -3882,11 +4110,11 @@
           "w": [
             "かばん",
             "を",
-            "{机|つくえ}",
+            "つくえ",
             "の",
             "{下|した}",
             "に",
-            "{置|お}いて",
+            "おいて",
             "ください"
           ],
           "x": [
@@ -3906,12 +4134,12 @@
       "lines": [
         {
           "who": "アンナ",
-          "jp": "すみません、{駅|えき}は どこですか。",
+          "jp": "すみません、えきは どこですか。",
           "en": "Excuse me, where is the station?"
         },
         {
           "who": "男の人",
-          "jp": "{駅|えき}ですか。この {道|みち}を まっすぐ {行|い}って ください。",
+          "jp": "えきですか。この みちを まっすぐ {行|い}って ください。",
           "en": "The station? Please go straight along this road."
         },
         {
@@ -3921,32 +4149,32 @@
         },
         {
           "who": "男の人",
-          "jp": "はい。{信号|しんごう}が あります。{信号|しんごう}を {右|みぎ}に {曲|ま}がって ください。",
+          "jp": "はい。しんごうが あります。しんごうを {右|みぎ}に まがって ください。",
           "en": "Yes. There is a traffic light. Please turn right at the traffic light."
         },
         {
           "who": "アンナ",
-          "jp": "{信号|しんごう}を {右|みぎ}ですね。",
+          "jp": "しんごうを {右|みぎ}ですね。",
           "en": "Right at the traffic light, is that right?"
         },
         {
           "who": "男の人",
-          "jp": "はい。それから、まっすぐ {行|い}って ください。{橋|はし}の {前|まえ}に コンビニが あります。",
+          "jp": "はい。それから、まっすぐ {行|い}って ください。はしの {前|まえ}に コンビニが あります。",
           "en": "Yes. Then please go straight on. There is a convenience store in front of the bridge."
         },
         {
           "who": "男の人",
-          "jp": "{駅|えき}は コンビニの {隣|となり}です。",
+          "jp": "えきは コンビニの となりです。",
           "en": "The station is next to the convenience store."
         },
         {
           "who": "アンナ",
-          "jp": "{遠|とお}いですか。",
+          "jp": "とおいですか。",
           "en": "Is it far?"
         },
         {
           "who": "男の人",
-          "jp": "いいえ、{歩|ある}いて {五分|ごふん}です。",
+          "jp": "いいえ、あるいて {五分|ごふん}です。",
           "en": "No, it is five minutes on foot."
         },
         {
@@ -3956,12 +4184,12 @@
         },
         {
           "who": "男の人",
-          "jp": "{重|おも}い かばんですね。{持|も}ちましょうか。",
+          "jp": "おもい かばんですね。もちましょうか。",
           "en": "That is a heavy bag. Shall I carry it?"
         },
         {
           "who": "アンナ",
-          "jp": "いいえ、{大丈夫|だいじょうぶ}です。ありがとうございます。",
+          "jp": "いいえ、だいじょうぶです。ありがとうございます。",
           "en": "No, thank you, I am fine. Thank you very much."
         },
         {
@@ -4037,7 +4265,7 @@
           "a": [
             "{五分|ごふん}"
           ],
-          "why": "{歩|ある}いて {五分|ごふん}です.",
+          "why": "あるいて {五分|ごふん}です.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
@@ -4069,11 +4297,11 @@
           "w": [
             "まっすぐ",
             "{行|い}って",
-            "{信号|しんごう}",
+            "しんごう",
             "を",
             "{右|みぎ}",
             "に",
-            "{曲|ま}がって",
+            "まがって",
             "ください"
           ],
           "x": [
@@ -4092,8 +4320,8 @@
       "setting": "It is Tanaka-sensei’s birthday and the class has bought her a cake. Then the cake disappears. Min tells the story, and the clues are all in the text: what a witness saw, what everybody wore and where everybody was. Tap a sentence to see what it means. Can you find out who ate the cake?",
       "extra": [
         {
-          "jp": "{山田|やまだ}{先生|せんせい}",
-          "en": "Yamada-sensei is the other teacher at the school, a man in his forties. {山田|やまだ} is his family name."
+          "jp": "やまだ{先生|せんせい}",
+          "en": "Yamada-sensei is the other teacher at the school, a man in his forties. やまだ is his family name."
         }
       ],
       "paras": [
@@ -4101,31 +4329,31 @@
           "h": "The cake",
           "s": [
             {
-              "jp": "{今日|きょう}は {先生|せんせい}の {誕生日|たんじょうび}です。",
+              "jp": "{今日|きょう}は {先生|せんせい}の たんじょうびです。",
               "en": "Today is the teacher’s birthday."
             },
             {
-              "jp": "{先生|せんせい}は {四十五歳|よんじゅうごさい}に なりました。",
+              "jp": "{先生|せんせい}は よんじゅうごさいに なりました。",
               "en": "The teacher has turned forty-five."
             },
             {
-              "jp": "クラスの みんなで ケーキを {買|か}いました。",
+              "jp": "クラスの みんなで ケーキを かいました。",
               "en": "The whole class bought a cake."
             },
             {
-              "jp": "{駅|えき}の {近|ちか}くの {店|みせ}で {買|か}いました。",
+              "jp": "えきの ちかくの みせで かいました。",
               "en": "We bought it at a shop near the station."
             },
             {
-              "jp": "{二時|にじ}に ケーキを {教室|きょうしつ}へ {持|も}って {来|き}ました。",
+              "jp": "{二時|にじ}に ケーキを きょうしつへ もって {来|き}ました。",
               "en": "At two o’clock we brought the cake to the classroom."
             },
             {
-              "jp": "ケーキを {先生|せんせい}の {机|つくえ}の {上|うえ}に {置|お}きました。",
+              "jp": "ケーキを {先生|せんせい}の つくえの {上|うえ}に おきました。",
               "en": "We put the cake on the teacher’s desk."
             },
             {
-              "jp": "{先生|せんせい}は {言|い}いました。",
+              "jp": "{先生|せんせい}は いいました。",
               "en": "The teacher said:"
             },
             {
@@ -4142,23 +4370,23 @@
           "h": "Half past three",
           "s": [
             {
-              "jp": "{先生|せんせい}は {二時|にじ}{半|はん}に {図書館|としょかん}へ {行|い}きました。",
+              "jp": "{先生|せんせい}は {二時|にじ}{半|はん}に としょかんへ {行|い}きました。",
               "en": "The teacher went to the library at half past two."
             },
             {
-              "jp": "{三時|さんじ}{半|はん}に {先生|せんせい}は {教室|きょうしつ}へ {帰|かえ}りました。",
+              "jp": "{三時|さんじ}{半|はん}に {先生|せんせい}は きょうしつへ かえりました。",
               "en": "At half past three the teacher came back to the classroom."
             },
             {
-              "jp": "{机|つくえ}の {上|うえ}に ケーキは ありませんでした。",
+              "jp": "つくえの {上|うえ}に ケーキは ありませんでした。",
               "en": "The cake was not on the desk."
             },
             {
-              "jp": "{教室|きょうしつ}に だれも いませんでした。",
+              "jp": "きょうしつに だれも いませんでした。",
               "en": "There was nobody in the classroom."
             },
             {
-              "jp": "{先生|せんせい}は {学生|がくせい}を みんな {呼|よ}びました。",
+              "jp": "{先生|せんせい}は {学生|がくせい}を みんな よびました。",
               "en": "The teacher called all the students."
             },
             {
@@ -4166,7 +4394,7 @@
               "en": "There are six students."
             },
             {
-              "jp": "メイさん、ケンさん、ジョンさん、リサさん、アンナさんと {私|わたし}です。",
+              "jp": "メイさん、ケンさん、ジョンさん、リサさん、アンナさんと わたしです。",
               "en": "They are Mei, Ken, John, Lisa, Anna and me."
             }
           ]
@@ -4175,19 +4403,19 @@
           "h": "What Yamada-sensei saw",
           "s": [
             {
-              "jp": "{山田|やまだ}{先生|せんせい}は {教室|きょうしつ}の {前|まえ}に いました。",
+              "jp": "やまだ{先生|せんせい}は きょうしつの {前|まえ}に いました。",
               "en": "Yamada-sensei was in front of the classroom."
             },
             {
-              "jp": "{三時|さんじ}{二十分|にじゅっぷん}に {一人|ひとり}の {人|ひと}が {教室|きょうしつ}から {出|で}て {来|き}ました。",
+              "jp": "{三時|さんじ}{二十分|にじゅっぷん}に {一人|ひとり}の {人|ひと}が きょうしつから {出|で}て {来|き}ました。",
               "en": "At twenty past three a person came out of the classroom."
             },
             {
-              "jp": "{山田|やまだ}{先生|せんせい}は その {人|ひと}を {見|み}ました。",
+              "jp": "やまだ{先生|せんせい}は その {人|ひと}を {見|み}ました。",
               "en": "Yamada-sensei saw that person."
             },
             {
-              "jp": "その {人|ひと}は {青|あお}い セーターを {着|き}て いました。",
+              "jp": "その {人|ひと}は あおい セーターを きて いました。",
               "en": "The person was wearing a blue sweater."
             },
             {
@@ -4195,11 +4423,11 @@
               "en": "The person was wearing glasses."
             },
             {
-              "jp": "それから {傘|かさ}を {持|も}って いました。",
+              "jp": "それから かさを もって いました。",
               "en": "And the person was carrying an umbrella."
             },
             {
-              "jp": "でも、{山田|やまだ}{先生|せんせい}は {顔|かお}を {見|み}ませんでした。",
+              "jp": "でも、やまだ{先生|せんせい}は かおを {見|み}ませんでした。",
               "en": "But Yamada-sensei did not see the face."
             }
           ]
@@ -4208,11 +4436,11 @@
           "h": "What everybody wore",
           "s": [
             {
-              "jp": "{今日|きょう} みんなは {何|なに}を {着|き}て いましたか。",
+              "jp": "{今日|きょう} みんなは {何|なに}を きて いましたか。",
               "en": "What was everybody wearing today?"
             },
             {
-              "jp": "メイさんは {青|あお}い セーターを {着|き}て いました。",
+              "jp": "メイさんは あおい セーターを きて いました。",
               "en": "Mei was wearing a blue sweater."
             },
             {
@@ -4220,43 +4448,43 @@
               "en": "She was not wearing glasses."
             },
             {
-              "jp": "{傘|かさ}を {持|も}って いました。",
+              "jp": "かさを もって いました。",
               "en": "She was carrying an umbrella."
             },
             {
-              "jp": "ケンさんは {赤|あか}い セーターを {着|き}て いました。",
+              "jp": "ケンさんは あかい セーターを きて いました。",
               "en": "Ken was wearing a red sweater."
             },
             {
-              "jp": "めがねを かけて いました。{傘|かさ}も {持|も}って いました。",
+              "jp": "めがねを かけて いました。かさも もって いました。",
               "en": "He was wearing glasses. He was carrying an umbrella too."
             },
             {
-              "jp": "ジョンさんは {青|あお}い セーターを {着|き}て いました。",
+              "jp": "ジョンさんは あおい セーターを きて いました。",
               "en": "John was wearing a blue sweater."
             },
             {
-              "jp": "めがねを かけて いました。でも、{傘|かさ}は {持|も}って いませんでした。",
+              "jp": "めがねを かけて いました。でも、かさは もって いませんでした。",
               "en": "He was wearing glasses. But he was not carrying an umbrella."
             },
             {
-              "jp": "リサさんは {黒|くろ}い コートを {着|き}て いました。",
+              "jp": "リサさんは くろい コートを きて いました。",
               "en": "Lisa was wearing a black coat."
             },
             {
-              "jp": "めがねは かけて いませんでした。{傘|かさ}を {持|も}って いました。",
+              "jp": "めがねは かけて いませんでした。かさを もって いました。",
               "en": "She was not wearing glasses. She was carrying an umbrella."
             },
             {
-              "jp": "アンナさんは {青|あお}い セーターを {着|き}て いました。",
+              "jp": "アンナさんは あおい セーターを きて いました。",
               "en": "Anna was wearing a blue sweater."
             },
             {
-              "jp": "めがねを かけて いました。{傘|かさ}も {持|も}って いました。",
+              "jp": "めがねを かけて いました。かさも もって いました。",
               "en": "She was wearing glasses. She was carrying an umbrella too."
             },
             {
-              "jp": "{私|わたし}は {白|しろ}い シャツを {着|き}て いました。",
+              "jp": "わたしは {白|しろ}い シャツを きて いました。",
               "en": "I was wearing a white shirt."
             }
           ]
@@ -4273,39 +4501,39 @@
               "en": "“Where were you from three o’clock to half past three?”"
             },
             {
-              "jp": "メイさんは {図書館|としょかん}で {勉強|べんきょう}して いました。",
+              "jp": "メイさんは としょかんで べんきょうして いました。",
               "en": "Mei was studying in the library."
             },
             {
-              "jp": "ケンさんは {食堂|しょくどう}で コーヒーを {飲|の}んで いました。",
+              "jp": "ケンさんは しょくどうで コーヒーを のんで いました。",
               "en": "Ken was drinking coffee in the canteen."
             },
             {
-              "jp": "ジョンさんは {家|うち}で {寝|ね}て いました。",
+              "jp": "ジョンさんは うちで ねて いました。",
               "en": "John was sleeping at home."
             },
             {
-              "jp": "リサさんは {公園|こうえん}で {写真|しゃしん}を {撮|と}って いました。",
+              "jp": "リサさんは こうえんで しゃしんを とって いました。",
               "en": "Lisa was taking photos in the park."
             },
             {
-              "jp": "アンナさんは {食堂|しょくどう}で ケンさんと コーヒーを {飲|の}んで いました。",
+              "jp": "アンナさんは しょくどうで ケンさんと コーヒーを のんで いました。",
               "en": "Anna was drinking coffee with Ken in the canteen."
             },
             {
-              "jp": "{私|わたし}は {先生|せんせい}と {図書館|としょかん}に いました。",
+              "jp": "わたしは {先生|せんせい}と としょかんに いました。",
               "en": "I was in the library with the teacher."
             },
             {
-              "jp": "ケンさんは {言|い}いました。",
+              "jp": "ケンさんは いいました。",
               "en": "Ken said:"
             },
             {
-              "jp": "「{食堂|しょくどう}に アンナさんは いませんでした。」",
+              "jp": "「しょくどうに アンナさんは いませんでした。」",
               "en": "“Anna was not in the canteen.”"
             },
             {
-              "jp": "アンナさんは {何|なに}も {言|い}いませんでした。",
+              "jp": "アンナさんは {何|なに}も いいませんでした。",
               "en": "Anna did not say anything."
             }
           ]
@@ -4314,11 +4542,11 @@
           "h": "Four o’clock",
           "s": [
             {
-              "jp": "{先生|せんせい}は アンナさんの {顔|かお}を {見|み}ました。",
+              "jp": "{先生|せんせい}は アンナさんの かおを {見|み}ました。",
               "en": "The teacher looked at Anna’s face."
             },
             {
-              "jp": "それから {先生|せんせい}は {静|しず}かに {言|い}いました。",
+              "jp": "それから {先生|せんせい}は しずかに いいました。",
               "en": "Then the teacher said quietly:"
             },
             {
@@ -4326,15 +4554,15 @@
               "en": "“There is no cake. But that is all right.”"
             },
             {
-              "jp": "「{今日|きょう}は {私|わたし}の {誕生日|たんじょうび}です。みんなで コーヒーを {飲|の}みましょう。」",
+              "jp": "「{今日|きょう}は わたしの たんじょうびです。みんなで コーヒーを のみましょう。」",
               "en": "“Today is my birthday. Let us all drink coffee together.”"
             },
             {
-              "jp": "みんなで {喫茶店|きっさてん}へ {行|い}って、コーヒーを {飲|の}みました。",
+              "jp": "みんなで きっさてんへ {行|い}って、コーヒーを のみました。",
               "en": "We all went to a café and drank coffee."
             },
             {
-              "jp": "アンナさんは {新|あたら}しい ケーキを {買|か}いました。",
+              "jp": "アンナさんは あたらしい ケーキを かいました。",
               "en": "Anna bought a new cake."
             },
             {
@@ -4349,10 +4577,13 @@
           "t": "fill",
           "q": "How old did the teacher become? Type the age in Japanese.",
           "a": [
-            "{四十五歳|よんじゅうごさい}"
+            "よんじゅうごさい"
           ],
-          "why": "{先生|せんせい}は {四十五歳|よんじゅうごさい}に なりました.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "{先生|せんせい}は よんじゅうごさいに なりました.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{四十五歳|よんじゅうごさい}"
+          ]
         },
         {
           "t": "mc",
@@ -4364,7 +4595,7 @@
             "In the canteen"
           ],
           "a": 0,
-          "why": "ケーキを {先生|せんせい}の {机|つくえ}の {上|うえ}に {置|お}きました."
+          "why": "ケーキを {先生|せんせい}の つくえの {上|うえ}に おきました."
         },
         {
           "t": "mc",
@@ -4388,7 +4619,7 @@
             "Home"
           ],
           "a": 0,
-          "why": "{先生|せんせい}は {二時|にじ}{半|はん}に {図書館|としょかん}へ {行|い}きました."
+          "why": "{先生|せんせい}は {二時|にじ}{半|はん}に としょかんへ {行|い}きました."
         },
         {
           "t": "mc",
@@ -4400,7 +4631,7 @@
             "An umbrella"
           ],
           "a": 0,
-          "why": "{机|つくえ}の {上|うえ}に ケーキは ありませんでした."
+          "why": "つくえの {上|うえ}に ケーキは ありませんでした."
         },
         {
           "t": "mc",
@@ -4412,7 +4643,7 @@
             "Min"
           ],
           "a": 0,
-          "why": "{山田|やまだ}{先生|せんせい}は その {人|ひと}を {見|み}ました."
+          "why": "やまだ{先生|せんせい}は その {人|ひと}を {見|み}ました."
         },
         {
           "t": "fill",
@@ -4420,7 +4651,7 @@
           "a": [
             "{三時|さんじ}{二十分|にじゅっぷん}"
           ],
-          "why": "{三時|さんじ}{二十分|にじゅっぷん}に {一人|ひとり}の {人|ひと}が {教室|きょうしつ}から {出|で}て {来|き}ました.",
+          "why": "{三時|さんじ}{二十分|にじゅっぷん}に {一人|ひとり}の {人|ひと}が きょうしつから {出|で}て {来|き}ました.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
@@ -4433,7 +4664,7 @@
             "He does not say."
           ],
           "a": 0,
-          "why": "{山田|やまだ}{先生|せんせい}は {顔|かお}を {見|み}ませんでした."
+          "why": "やまだ{先生|せんせい}は かおを {見|み}ませんでした."
         },
         {
           "t": "mc",
@@ -4445,7 +4676,7 @@
             "A book"
           ],
           "a": 0,
-          "why": "{傘|かさ}を {持|も}って いました."
+          "why": "かさを もって いました."
         },
         {
           "t": "mc",
@@ -4469,7 +4700,7 @@
             "Lisa and Anna"
           ],
           "a": 0,
-          "why": "メイさん、ジョンさん、アンナさんは {青|あお}い セーターを {着|き}て いました."
+          "why": "メイさん、ジョンさん、アンナさんは あおい セーターを きて いました."
         },
         {
           "t": "mc",
@@ -4493,7 +4724,7 @@
             "Anna"
           ],
           "a": 0,
-          "why": "ジョンさんは {傘|かさ}は {持|も}って いませんでした."
+          "why": "ジョンさんは かさは もって いませんでした."
         },
         {
           "t": "mc",
@@ -4505,7 +4736,7 @@
             "In the park"
           ],
           "a": 0,
-          "why": "ケンさんは {食堂|しょくどう}で コーヒーを {飲|の}んで いました."
+          "why": "ケンさんは しょくどうで コーヒーを のんで いました."
         },
         {
           "t": "mc",
@@ -4517,7 +4748,7 @@
             "She was asleep."
           ],
           "a": 0,
-          "why": "{食堂|しょくどう}に アンナさんは いませんでした."
+          "why": "しょくどうに アンナさんは いませんでした."
         },
         {
           "t": "mc",
@@ -4541,16 +4772,16 @@
             "They studied."
           ],
           "a": 0,
-          "why": "みんなで {喫茶店|きっさてん}へ {行|い}って、コーヒーを {飲|の}みました."
+          "why": "みんなで きっさてんへ {行|い}って、コーヒーを のみました."
         },
         {
           "t": "order",
           "q": "Put the words in order.",
           "en": "Yamada-sensei was in front of the classroom.",
           "w": [
-            "{山田|やまだ}{先生|せんせい}",
+            "やまだ{先生|せんせい}",
             "は",
-            "{教室|きょうしつ}",
+            "きょうしつ",
             "の",
             "{前|まえ}",
             "に",
@@ -4573,72 +4804,93 @@
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{作|つく}ります",
+          "jp": "つくります",
           "en": "make",
           "a": [
-            "{作|つく}って"
+            "つくって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{作|つく}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{歌|うた}います",
+          "jp": "うたいます",
           "en": "sing",
           "a": [
-            "{歌|うた}って"
+            "うたって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{歌|うた}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{呼|よ}びます",
+          "jp": "よびます",
           "en": "call",
           "a": [
-            "{呼|よ}んで"
+            "よんで"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{呼|よ}んで"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{住|す}みます",
+          "jp": "すみます",
           "en": "live",
           "a": [
-            "{住|す}んで"
+            "すんで"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{住|す}んで"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{立|た}ちます",
+          "jp": "たちます",
           "en": "stand up",
           "a": [
-            "{立|た}って"
+            "たって"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{立|た}って"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{脱|ぬ}ぎます",
+          "jp": "ぬぎます",
           "en": "take off",
           "a": [
-            "{脱|ぬ}いで"
+            "ぬいで"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{脱|ぬ}いで"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the て-form of this verb.",
-          "jp": "{忘|わす}れます",
+          "jp": "わすれます",
           "en": "forget",
           "a": [
-            "{忘|わす}れて"
+            "わすれて"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{忘|わす}れて"
+          ]
         },
         {
           "t": "fill",
@@ -4653,140 +4905,183 @@
         {
           "t": "fill",
           "q": "Type the ない-form of this verb.",
-          "jp": "{使|つか}います",
+          "jp": "つかいます",
           "en": "use",
           "a": [
-            "{使|つか}わない"
+            "つかわない"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{使|つか}わない"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the ない-form of this verb.",
-          "jp": "{置|お}きます",
+          "jp": "おきます",
           "en": "put",
           "a": [
-            "{置|お}かない"
+            "おかない"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{置|お}かない"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the ない-form of this verb.",
-          "jp": "{借|か}ります",
+          "jp": "かります",
           "en": "borrow",
           "a": [
-            "{借|か}りない"
+            "かりない"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{借|か}りない"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Please wait a moment.",
           "a": [
-            "ちょっと {待|ま}って ください。"
+            "ちょっと まって ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ちょっと {待|ま}って ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Please do not open the window.",
           "a": [
-            "{窓|まど}を {開|あ}けないで ください。"
+            "まどを あけないで ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{窓|まど}を {開|あ}けないで ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Please lend me your dictionary.",
           "a": [
-            "{辞書|じしょ}を {貸|か}して ください。"
+            "じしょを かして ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{辞書|じしょ}を {貸|か}して ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Ken is wearing a blue shirt.",
           "a": [
-            "ケンさんは {青|あお}い シャツを {着|き}て います。"
+            "ケンさんは あおい シャツを きて います。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ケンさんは {青|あお}い シャツを {着|き}て います。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I live in Kyoto.",
           "a": [
+            "わたしは きょうとに すんで います。",
+            "きょうとに すんで います。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {京都|きょうと}に {住|す}んで います。",
             "{京都|きょうと}に {住|す}んで います。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "May I sit here?",
           "a": [
-            "ここに {座|すわ}っても いいですか。"
+            "ここに すわっても いいですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ここに {座|すわ}っても いいですか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "You must not eat in the classroom.",
           "a": [
-            "{教室|きょうしつ}で {食|た}べては いけません。"
+            "きょうしつで {食|た}べては いけません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{教室|きょうしつ}で {食|た}べては いけません。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "This morning I got up, washed my face and ate breakfast.",
           "a": [
+            "けさ わたしは おきて、かおを あらって、あさごはんを {食|た}べました。",
+            "けさ おきて、かおを あらって、あさごはんを {食|た}べました。",
+            "わたしは おきて、かおを あらって、あさごはんを {食|た}べました。",
+            "おきて、かおを あらって、あさごはんを {食|た}べました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{今朝|けさ} {私|わたし}は {起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べました。",
             "{今朝|けさ} {起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べました。",
             "{私|わたし}は {起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べました。",
             "{起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べました。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Turn left at the next corner.",
           "a": [
-            "{次|つぎ}の {角|かど}を {左|ひだり}に {曲|ま}がって ください。"
+            "つぎの かどを {左|ひだり}に まがって ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{次|つぎ}の {角|かど}を {左|ひだり}に {曲|ま}がって ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Shall I carry your bag?",
           "a": [
-            "かばんを {持|も}ちましょうか。"
+            "かばんを もちましょうか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "かばんを {持|も}ちましょうか。"
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence means “Please do not take photos”?",
           "opts": [
-            "{写真|しゃしん}を {撮|と}らないで ください。",
-            "{写真|しゃしん}を {撮|と}って ください。",
-            "{写真|しゃしん}を {撮|と}っても いいです。"
+            "しゃしんを とらないで ください。",
+            "しゃしんを とって ください。",
+            "しゃしんを とっても いいです。"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "What does {日本語|にほんご}を {勉強|べんきょう}して います mean?",
+          "q": "What does {日本語|にほんご}を べんきょうして います mean?",
           "opts": [
             "I am studying Japanese.",
             "I studied Japanese.",
@@ -4802,7 +5097,7 @@
             "シャワー",
             "を",
             "あびてから",
-            "{寝|ね}ます"
+            "ねます"
           ],
           "x": [
             "が",
@@ -4854,10 +5149,10 @@
           "k": "ph",
           "q": "You did not hear what your teacher said. What do you ask?",
           "opts": [
-            "もう {一度|いちど} {言|い}って ください。",
-            "もう {一度|いちど} {言|い}わないで ください。",
-            "もう {一度|いちど} {言|い}っても いいです。",
-            "もう {一度|いちど} {言|い}いましょうか。"
+            "もう いちど いって ください。",
+            "もう いちど いわないで ください。",
+            "もう いちど いっても いいです。",
+            "もう いちど いいましょうか。"
           ],
           "a": 0,
           "why": "〜て ください asks somebody to do something."
@@ -4880,10 +5175,10 @@
           "k": "ph",
           "q": "You are in a friend’s room and it is hot. You want permission to open the window. What do you ask?",
           "opts": [
-            "{窓|まど}を {開|あ}けても いいですか。",
-            "{窓|まど}を {開|あ}けて ください。",
-            "{窓|まど}を {開|あ}けないで ください。",
-            "{窓|まど}を {開|あ}けましょうか。"
+            "まどを あけても いいですか。",
+            "まどを あけて ください。",
+            "まどを あけないで ください。",
+            "まどを あけましょうか。"
           ],
           "a": 0,
           "why": "〜ても いいですか asks for permission."
@@ -4891,7 +5186,7 @@
         {
           "t": "mc",
           "k": "ph",
-          "q": "A stranger asks {写真|しゃしん}を {撮|と}っても いいですか。 You do not want that. What is the soft way to say no?",
+          "q": "A stranger asks しゃしんを とっても いいですか。 You do not want that. What is the soft way to say no?",
           "opts": [
             "すみません、ちょっと…。",
             "はい、どうぞ。",
@@ -4906,10 +5201,10 @@
           "k": "ph",
           "q": "A sign in the museum says that you must not take photos. Which sign is it?",
           "opts": [
-            "{写真|しゃしん}を {撮|と}っては いけません。",
-            "{写真|しゃしん}を {撮|と}っても いいです。",
-            "{写真|しゃしん}を {撮|と}って ください。",
-            "{写真|しゃしん}を {撮|と}りましょうか。"
+            "しゃしんを とっては いけません。",
+            "しゃしんを とっても いいです。",
+            "しゃしんを とって ください。",
+            "しゃしんを とりましょうか。"
           ],
           "a": 0,
           "why": "〜ては いけません is a rule: “you must not”."
@@ -4919,10 +5214,10 @@
           "k": "ph",
           "q": "A friend is carrying a heavy bag. You want to offer your help. What do you say?",
           "opts": [
-            "かばんを {持|も}ちましょうか。",
-            "かばんを {持|も}って ください。",
-            "かばんを {持|も}って います。",
-            "かばんを {持|も}たないで ください。"
+            "かばんを もちましょうか。",
+            "かばんを もって ください。",
+            "かばんを もって います。",
+            "かばんを もたないで ください。"
           ],
           "a": 0,
           "why": "〜ましょうか offers to do something: “shall I …?”"
@@ -4945,22 +5240,30 @@
           "k": "ph",
           "q": "Tell a visitor: “Please turn right at the traffic light.”",
           "a": [
-            "{信号|しんごう}を {右|みぎ}に {曲|ま}がって ください。",
-            "{信号|しんごう}を {右|みぎ}に {曲|ま}がって ください"
+            "しんごうを {右|みぎ}に まがって ください。",
+            "しんごうを {右|みぎ}に まがって ください"
           ],
           "why": "You turn at a traffic light with を, and to the right with に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{信号|しんごう}を {右|みぎ}に {曲|ま}がって ください。",
+            "{信号|しんごう}を {右|みぎ}に {曲|ま}がって ください"
+          ]
         },
         {
           "t": "fill",
           "k": "ph",
           "q": "Ask a friend: “Please wait a moment.”",
           "a": [
+            "ちょっと まって ください。",
+            "ちょっと まって ください"
+          ],
+          "why": "まちます becomes まって.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ちょっと {待|ま}って ください。",
             "ちょっと {待|ま}って ください"
-          ],
-          "why": "{待|ま}ちます becomes {待|ま}って.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
@@ -4980,23 +5283,23 @@
           "k": "ph",
           "q": "You want permission to borrow your friend’s pen. What do you ask?",
           "opts": [
-            "ペンを {借|か}りても いいですか。",
-            "ペンを {貸|か}しても いいですか。",
-            "ペンを {借|か}りて ください。",
-            "ペンを {借|か}りましょうか。"
+            "ペンを かりても いいですか。",
+            "ペンを かしても いいですか。",
+            "ペンを かりて ください。",
+            "ペンを かりましょうか。"
           ],
           "a": 0,
-          "why": "{借|か}ります is “borrow” and {貸|か}します is “lend”."
+          "why": "かります is “borrow” and かします is “lend”."
         },
         {
           "t": "mc",
           "k": "ph",
-          "q": "Somebody asks {何|なに}を {着|き}て いますか。 What is a good answer?",
+          "q": "Somebody asks {何|なに}を きて いますか。 What is a good answer?",
           "opts": [
-            "{赤|あか}い セーターを {着|き}て います。",
-            "{赤|あか}い セーターを {着|き}て ください。",
-            "{赤|あか}い セーターを {着|き}ても いいです。",
-            "{赤|あか}い セーターが {着|き}て います。"
+            "あかい セーターを きて います。",
+            "あかい セーターを きて ください。",
+            "あかい セーターを きても いいです。",
+            "あかい セーターが きて います。"
           ],
           "a": 0,
           "why": "〜て います says what you are wearing now, and the thing you wear takes を."
@@ -5006,23 +5309,23 @@
           "k": "ph",
           "q": "Which sentence says “I live in Osaka”?",
           "opts": [
-            "{大阪|おおさか}に {住|す}んで います。",
-            "{大阪|おおさか}を {住|す}んで います。",
-            "{大阪|おおさか}に {住|す}みましょうか。",
-            "{大阪|おおさか}に {住|す}んで ください。"
+            "おおさかに すんで います。",
+            "おおさかを すんで います。",
+            "おおさかに すみましょうか。",
+            "おおさかに すんで ください。"
           ],
           "a": 0,
-          "why": "{住|す}んで います is a state: where you live. The place takes に."
+          "why": "すんで います is a state: where you live. The place takes に."
         },
         {
           "t": "mc",
           "k": "ph",
-          "q": "A friend asks {結婚|けっこん}して いますか。 You are not married. What do you say?",
+          "q": "A friend asks けっこんして いますか。 You are not married. What do you say?",
           "opts": [
-            "いいえ、{結婚|けっこん}して いません。",
-            "いいえ、{結婚|けっこん}しません。",
-            "はい、{結婚|けっこん}して いません。",
-            "いいえ、{結婚|けっこん}して ください。"
+            "いいえ、けっこんして いません。",
+            "いいえ、けっこんしません。",
+            "はい、けっこんして いません。",
+            "いいえ、けっこんして ください。"
           ],
           "a": 0,
           "why": "The negative of 〜て います is 〜て いません."
@@ -5030,15 +5333,15 @@
         {
           "t": "mc",
           "k": "ph",
-          "q": "Somebody asks ケンさんを {知|し}って いますか。 You do not know him. What do you say?",
+          "q": "Somebody asks ケンさんを しって いますか。 You do not know him. What do you say?",
           "opts": [
-            "いいえ、{知|し}りません。",
-            "いいえ、{知|し}って いません。",
-            "はい、{知|し}りません。",
-            "いいえ、{知|し}って います。"
+            "いいえ、しりません。",
+            "いいえ、しって いません。",
+            "はい、しりません。",
+            "いいえ、しって います。"
           ],
           "a": 0,
-          "why": "The negative of {知|し}って います is {知|し}りません."
+          "why": "The negative of しって います is しりません."
         },
         {
           "t": "fill",
@@ -5056,10 +5359,10 @@
           "k": "ph",
           "q": "Your friend sits next to the window and it is cold. What do you offer?",
           "opts": [
-            "{窓|まど}を {閉|し}めましょうか。",
-            "{窓|まど}を {閉|し}めて います。",
-            "{窓|まど}を {閉|し}めても いいです。",
-            "{窓|まど}を {閉|し}めないで ください。"
+            "まどを しめましょうか。",
+            "まどを しめて います。",
+            "まどを しめても いいです。",
+            "まどを しめないで ください。"
           ],
           "a": 0,
           "why": "〜ましょうか offers to do something for somebody."
@@ -5069,10 +5372,10 @@
           "k": "ph",
           "q": "You want to look at your friend’s photo. What do you say?",
           "opts": [
-            "{写真|しゃしん}を {見|み}せて ください。",
-            "{写真|しゃしん}を {見|み}せましょうか。",
-            "{写真|しゃしん}を {見|み}せないで ください。",
-            "{写真|しゃしん}を {見|み}せて います。"
+            "しゃしんを {見|み}せて ください。",
+            "しゃしんを {見|み}せましょうか。",
+            "しゃしんを {見|み}せないで ください。",
+            "しゃしんを {見|み}せて います。"
           ],
           "a": 0,
           "why": "{見|み}せます is “show”. {見|み}せて ください is “please show me”."
@@ -5082,11 +5385,15 @@
           "k": "ph",
           "q": "Ask: “May I sit here?” Type the question.",
           "a": [
+            "ここに すわっても いいですか。",
+            "ここに すわっても いいですか"
+          ],
+          "why": "すわります becomes すわって, and then も いいですか asks for permission.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ここに {座|すわ}っても いいですか。",
             "ここに {座|すわ}っても いいですか"
-          ],
-          "why": "{座|すわ}ります becomes {座|すわ}って, and then も いいですか asks for permission.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -5107,10 +5414,13 @@
           "jp": "ドアを ＿＿＿ ください。",
           "en": "Please open the door.",
           "a": [
-            "{開|あ}けて"
+            "あけて"
           ],
-          "why": "{開|あ}けます is group 2: drop ます and add て.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "あけます is group 2: drop ます and add て.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{開|あ}けて"
+          ]
         },
         {
           "t": "fill",
@@ -5128,19 +5438,22 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing verb.",
-          "jp": "{辞書|じしょ}を ＿＿＿＿も いいですか。",
+          "jp": "じしょを ＿＿＿＿も いいですか。",
           "en": "May I use a dictionary?",
           "a": [
-            "{使|つか}って"
+            "つかって"
           ],
-          "why": "{使|つか}います is group 1: い becomes って.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "つかいます is group 1: い becomes って.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{使|つか}って"
+          ]
         },
         {
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{窓|まど}＿ {開|あ}けて ください。",
+          "jp": "まど＿ あけて ください。",
           "en": "Please open the window.",
           "a": [
             "を"
@@ -5151,7 +5464,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{信号|しんごう}を {右|みぎ}＿ {曲|ま}がって ください。",
+          "jp": "しんごうを {右|みぎ}＿ まがって ください。",
           "en": "Please turn right at the traffic light.",
           "a": [
             "に"
@@ -5162,7 +5475,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "ここで {写真|しゃしん}を {撮|と}って＿ いいですか。",
+          "jp": "ここで しゃしんを とって＿ いいですか。",
           "en": "May I take photos here?",
           "a": [
             "も"
@@ -5184,7 +5497,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "ケンさんは {青|あお}い セーター＿ {着|き}て います。",
+          "jp": "ケンさんは あおい セーター＿ きて います。",
           "en": "Ken is wearing a blue sweater.",
           "a": [
             "を"
@@ -5195,7 +5508,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{図書館|としょかん}＿ {勉強|べんきょう}して います。",
+          "jp": "としょかん＿ べんきょうして います。",
           "en": "I am studying in the library.",
           "a": [
             "で"
@@ -5206,7 +5519,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{京都|きょうと}＿ {住|す}んで います。",
+          "jp": "きょうと＿ すんで います。",
           "en": "I live in Kyoto.",
           "a": [
             "に"
@@ -5217,19 +5530,22 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing verb in the て-form.",
-          "jp": "{朝|あさ} ＿＿＿、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べました。",
+          "jp": "あさ ＿＿＿、かおを あらって、あさごはんを {食|た}べました。",
           "en": "In the morning I got up, washed my face and ate breakfast.",
           "a": [
-            "{起|お}きて"
+            "おきて"
           ],
-          "why": "Only the last verb shows the tense. {起|お}きます is group 2.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Only the last verb shows the tense. おきます is group 2.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{起|お}きて"
+          ]
         },
         {
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "シャワーを あびて＿ {寝|ね}ます。",
+          "jp": "シャワーを あびて＿ ねます。",
           "en": "I go to bed after taking a shower.",
           "a": [
             "から"
@@ -5240,7 +5556,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "この {部屋|へや}は {広|ひろ}＿、{明|あか}るいです。",
+          "jp": "この へやは ひろ＿、あかるいです。",
           "en": "This room is wide and bright.",
           "a": [
             "くて"
@@ -5251,7 +5567,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "この {町|まち}は {静|しず}か＿、きれいです。",
+          "jp": "この まちは しずか＿、きれいです。",
           "en": "This town is quiet and pretty.",
           "a": [
             "で"
@@ -5262,7 +5578,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "かばんを {持|も}ち＿＿＿＿＿。",
+          "jp": "かばんを もち＿＿＿＿＿。",
           "en": "Shall I carry your bag?",
           "a": [
             "ましょうか"
@@ -5286,7 +5602,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{静|しず}か＿ して ください。",
+          "jp": "しずか＿ して ください。",
           "en": "Please be quiet.",
           "a": [
             "に"
@@ -5311,21 +5627,21 @@
           "t": "mc",
           "k": "gr",
           "q": "Which group does this verb belong to?",
-          "jp": "{帰|かえ}ります",
+          "jp": "かえります",
           "opts": [
             "Group 1",
             "Group 2",
             "Group 3"
           ],
           "a": 0,
-          "why": "{帰|かえ}ります has an い-sound before ます, so it is group 1. Do not let {帰|かえ}る fool you.",
+          "why": "かえります has an い-sound before ます, so it is group 1. Do not let かえる fool you.",
           "plain": 1
         },
         {
           "t": "mc",
           "k": "gr",
           "q": "Which group does this verb belong to?",
-          "jp": "{勉強|べんきょう}します",
+          "jp": "べんきょうします",
           "opts": [
             "Group 3",
             "Group 1",
@@ -5339,7 +5655,7 @@
           "t": "mc",
           "k": "gr",
           "q": "Which group does this verb belong to?",
-          "jp": "{開|あ}けます",
+          "jp": "あけます",
           "opts": [
             "Group 2",
             "Group 1",
@@ -5353,25 +5669,25 @@
           "t": "mc",
           "k": "gr",
           "q": "Which group does this verb belong to?",
-          "jp": "{飲|の}みます",
+          "jp": "のみます",
           "opts": [
             "Group 1",
             "Group 2",
             "Group 3"
           ],
           "a": 0,
-          "why": "There is an い-sound (み) before ます, and {飲|の}みます is not one of the seven exceptions.",
+          "why": "There is an い-sound (み) before ます, and のみます is not one of the seven exceptions.",
           "plain": 1
         },
         {
           "t": "mc",
           "k": "gr",
-          "q": "Which is the て-form of {住|す}みます?",
+          "q": "Which is the て-form of すみます?",
           "opts": [
-            "{住|す}んで",
-            "{住|す}って",
-            "{住|す}いて",
-            "{住|す}して"
+            "すんで",
+            "すって",
+            "すいて",
+            "すして"
           ],
           "a": 0,
           "why": "み becomes んで."
@@ -5379,12 +5695,12 @@
         {
           "t": "mc",
           "k": "gr",
-          "q": "Which is the て-form of {泳|およ}ぎます?",
+          "q": "Which is the て-form of およぎます?",
           "opts": [
-            "{泳|およ}いで",
-            "{泳|およ}んで",
-            "{泳|およ}って",
-            "{泳|およ}して"
+            "およいで",
+            "およんで",
+            "およって",
+            "およして"
           ],
           "a": 0,
           "why": "ぎ becomes いで."
@@ -5405,15 +5721,15 @@
         {
           "t": "mc",
           "k": "gr",
-          "q": "Which is the ない-form of {買|か}います?",
+          "q": "Which is the ない-form of かいます?",
           "opts": [
-            "{買|か}わない",
-            "{買|か}いない",
-            "{買|か}らない",
-            "{買|か}まない"
+            "かわない",
+            "かいない",
+            "からない",
+            "かまない"
           ],
           "a": 0,
-          "why": "After い the sound is わ: {買|か}わない."
+          "why": "After い the sound is わ: かわない."
         },
         {
           "t": "mc",
@@ -5462,7 +5778,7 @@
           "t": "mc",
           "k": "gr",
           "q": "What does this sentence mean?",
-          "jp": "{辞書|じしょ}を {使|つか}わないで ください。",
+          "jp": "じしょを つかわないで ください。",
           "opts": [
             "Please do not use a dictionary.",
             "You must not use a dictionary.",
@@ -5476,7 +5792,7 @@
           "t": "mc",
           "k": "gr",
           "q": "What does this sentence mean?",
-          "jp": "{教室|きょうしつ}で {食|た}べては いけません。",
+          "jp": "きょうしつで {食|た}べては いけません。",
           "opts": [
             "You must not eat in the classroom.",
             "Please do not eat in the classroom.",
@@ -5503,8 +5819,8 @@
         {
           "t": "mc",
           "k": "gr",
-          "q": "What does {結婚|けっこん}して います mean?",
-          "jp": "{結婚|けっこん}して います",
+          "q": "What does けっこんして います mean?",
+          "jp": "けっこんして います",
           "opts": [
             "is married",
             "will get married",
@@ -5523,7 +5839,7 @@
             "めがねを かけて います。",
             "めがねを かぶって います。",
             "めがねを はいて います。",
-            "めがねを {着|き}て います。"
+            "めがねを きて います。"
           ],
           "a": 0,
           "why": "Glasses go with かけます."
@@ -5533,10 +5849,10 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "{帽子|ぼうし}を かぶって います。",
-            "{帽子|ぼうし}を はいて います。",
-            "{帽子|ぼうし}を {着|き}て います。",
-            "{帽子|ぼうし}を かけて います。"
+            "ぼうしを かぶって います。",
+            "ぼうしを はいて います。",
+            "ぼうしを きて います。",
+            "ぼうしを かけて います。"
           ],
           "a": 0,
           "why": "A hat goes on the head: かぶります."
@@ -5546,10 +5862,10 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "{靴下|くつした}を はいて います。",
-            "{靴下|くつした}を かぶって います。",
-            "{靴下|くつした}を かけて います。",
-            "{靴下|くつした}を {着|き}て います。"
+            "くつしたを はいて います。",
+            "くつしたを かぶって います。",
+            "くつしたを かけて います。",
+            "くつしたを きて います。"
           ],
           "a": 0,
           "why": "Socks go on the feet: はきます."
@@ -5559,10 +5875,10 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "この {部屋|へや}は {広|ひろ}くて、{明|あか}るいです。",
-            "この {部屋|へや}は {広|ひろ}いで、{明|あか}るいです。",
-            "この {部屋|へや}は {広|ひろ}いて、{明|あか}るいです。",
-            "この {部屋|へや}は {広|ひろ}くで、{明|あか}るいです。"
+            "この へやは ひろくて、あかるいです。",
+            "この へやは ひろいで、あかるいです。",
+            "この へやは ひろいて、あかるいです。",
+            "この へやは ひろくで、あかるいです。"
           ],
           "a": 0,
           "why": "An い-adjective changes い to くて."
@@ -5573,18 +5889,18 @@
           "q": "Put the words in order.",
           "en": "Please do not use the telephone in the classroom.",
           "w": [
-            "{教室|きょうしつ}",
+            "きょうしつ",
             "で",
             "{電話|でんわ}",
             "を",
-            "{使|つか}わないで",
+            "つかわないで",
             "ください"
           ],
           "x": [
             "に",
             "が"
           ],
-          "why": "The ない-form of {使|つか}います is {使|つか}わない. Then add で ください."
+          "why": "The ない-form of つかいます is つかわない. Then add で ください."
         },
         {
           "t": "order",
@@ -5594,14 +5910,14 @@
           "w": [
             "ペン",
             "を",
-            "{貸|か}して",
+            "かして",
             "ください"
           ],
           "x": [
             "が",
             "で"
           ],
-          "why": "What you ask for takes を, and {貸|か}します becomes {貸|か}して."
+          "why": "What you ask for takes を, and かします becomes かして."
         },
         {
           "t": "order",
@@ -5609,9 +5925,9 @@
           "q": "Put the words in order.",
           "en": "May I open the window?",
           "w": [
-            "{窓|まど}",
+            "まど",
             "を",
-            "{開|あ}けても",
+            "あけても",
             "いいですか"
           ],
           "x": [
@@ -5626,17 +5942,17 @@
           "q": "Put the words in order.",
           "en": "I am wearing a black coat.",
           "w": [
-            "{黒|くろ}い",
+            "くろい",
             "コート",
             "を",
-            "{着|き}て",
+            "きて",
             "います"
           ],
           "x": [
             "が",
             "に"
           ],
-          "why": "{着|き}て います says that you are wearing it now."
+          "why": "きて います says that you are wearing it now."
         },
         {
           "t": "order",
@@ -5648,7 +5964,7 @@
             "{行|い}って",
             "{左|ひだり}",
             "に",
-            "{曲|ま}がって",
+            "まがって",
             "ください"
           ],
           "x": [
@@ -5665,7 +5981,7 @@
           "w": [
             "ドア",
             "を",
-            "{開|あ}けましょうか"
+            "あけましょうか"
           ],
           "x": [
             "が",
@@ -5679,10 +5995,13 @@
           "q": "Say it in Japanese.",
           "en": "Please open the door.",
           "a": [
-            "ドアを {開|あ}けて ください。"
+            "ドアを あけて ください。"
           ],
           "why": "〜て ください asks somebody to do something.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ドアを {開|あ}けて ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5690,10 +6009,13 @@
           "q": "Say it in Japanese.",
           "en": "Please close the window.",
           "a": [
-            "{窓|まど}を {閉|し}めて ください。"
+            "まどを しめて ください。"
           ],
-          "why": "{閉|し}めます is group 2: {閉|し}めて.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "しめます is group 2: しめて.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{窓|まど}を {閉|し}めて ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5712,10 +6034,13 @@
           "q": "Say it in Japanese.",
           "en": "Please turn off the television.",
           "a": [
-            "テレビを {消|け}して ください。"
+            "テレビを けして ください。"
           ],
-          "why": "{消|け}します becomes {消|け}して.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "けします becomes けして.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "テレビを {消|け}して ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5723,10 +6048,13 @@
           "q": "Say it in Japanese.",
           "en": "Please stand up.",
           "a": [
-            "{立|た}って ください。"
+            "たって ください。"
           ],
-          "why": "{立|た}ちます becomes {立|た}って.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "たちます becomes たって.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{立|た}って ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5745,10 +6073,13 @@
           "q": "Say it in Japanese.",
           "en": "Please read it once more.",
           "a": [
-            "もう {一度|いちど} {読|よ}んで ください。"
+            "もう いちど {読|よ}んで ください。"
           ],
           "why": "{読|よ}みます becomes {読|よ}んで.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "もう {一度|いちど} {読|よ}んで ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5756,10 +6087,13 @@
           "q": "Say it in Japanese.",
           "en": "Please show me your dictionary.",
           "a": [
-            "{辞書|じしょ}を {見|み}せて ください。"
+            "じしょを {見|み}せて ください。"
           ],
           "why": "{見|み}せます is group 2: {見|み}せて.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{辞書|じしょ}を {見|み}せて ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5767,10 +6101,13 @@
           "q": "Say it in Japanese.",
           "en": "Please call a taxi.",
           "a": [
-            "タクシーを {呼|よ}んで ください。"
+            "タクシーを よんで ください。"
           ],
-          "why": "{呼|よ}びます becomes {呼|よ}んで.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "よびます becomes よんで.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "タクシーを {呼|よ}んで ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5778,10 +6115,13 @@
           "q": "Say it in Japanese.",
           "en": "Please wait quietly.",
           "a": [
-            "{静|しず}かに {待|ま}って ください。"
+            "しずかに まって ください。"
           ],
           "why": "A な-adjective takes に when it says how.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{静|しず}かに {待|ま}って ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5789,10 +6129,13 @@
           "q": "Say it in Japanese.",
           "en": "Please come early tomorrow.",
           "a": [
-            "{明日|あした} {早|はや}く {来|き}て ください。"
+            "あした はやく {来|き}て ください。"
           ],
-          "why": "{早|はや}い becomes {早|はや}く. {来|き}ます becomes {来|き}て.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "はやい becomes はやく. {来|き}ます becomes {来|き}て.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{明日|あした} {早|はや}く {来|き}て ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5800,10 +6143,13 @@
           "q": "Say it in Japanese.",
           "en": "Please do not use the telephone.",
           "a": [
-            "{電話|でんわ}を {使|つか}わないで ください。"
+            "{電話|でんわ}を つかわないで ください。"
           ],
-          "why": "After い the sound is わ: {使|つか}わない.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "After い the sound is わ: つかわない.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{電話|でんわ}を {使|つか}わないで ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5811,10 +6157,13 @@
           "q": "Say it in Japanese.",
           "en": "Please do not forget your bag.",
           "a": [
-            "かばんを {忘|わす}れないで ください。"
+            "かばんを わすれないで ください。"
           ],
-          "why": "{忘|わす}れます is group 2: {忘|わす}れない.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "わすれます is group 2: わすれない.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "かばんを {忘|わす}れないで ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5822,10 +6171,13 @@
           "q": "Say it in Japanese.",
           "en": "Please do not wait here.",
           "a": [
-            "ここで {待|ま}たないで ください。"
+            "ここで またないで ください。"
           ],
-          "why": "{待|ま}ちます becomes {待|ま}たない.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "まちます becomes またない.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ここで {待|ま}たないで ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5833,10 +6185,13 @@
           "q": "Say it in Japanese.",
           "en": "May I use the telephone?",
           "a": [
-            "{電話|でんわ}を {使|つか}っても いいですか。"
+            "{電話|でんわ}を つかっても いいですか。"
           ],
           "why": "〜ても いいですか asks for permission.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{電話|でんわ}を {使|つか}っても いいですか。"
+          ]
         },
         {
           "t": "fill",
@@ -5855,10 +6210,13 @@
           "q": "Say it in Japanese.",
           "en": "You must not eat in the library.",
           "a": [
-            "{図書館|としょかん}で {食|た}べては いけません。"
+            "としょかんで {食|た}べては いけません。"
           ],
           "why": "〜ては いけません is “you must not”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{図書館|としょかん}で {食|た}べては いけません。"
+          ]
         },
         {
           "t": "fill",
@@ -5866,10 +6224,13 @@
           "q": "Say it in Japanese.",
           "en": "You must not take photos in the library.",
           "a": [
-            "{図書館|としょかん}で {写真|しゃしん}を {撮|と}っては いけません。"
+            "としょかんで しゃしんを とっては いけません。"
           ],
           "why": "〜ては いけません is a rule.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{図書館|としょかん}で {写真|しゃしん}を {撮|と}っては いけません。"
+          ]
         },
         {
           "t": "fill",
@@ -5877,10 +6238,13 @@
           "q": "Say it in Japanese.",
           "en": "Ken is wearing a white shirt.",
           "a": [
-            "ケンさんは {白|しろ}い シャツを {着|き}て います。"
+            "ケンさんは {白|しろ}い シャツを きて います。"
           ],
-          "why": "{着|き}て います says what you are wearing.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "きて います says what you are wearing.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ケンさんは {白|しろ}い シャツを {着|き}て います。"
+          ]
         },
         {
           "t": "fill",
@@ -5899,11 +6263,15 @@
           "q": "Say it in Japanese.",
           "en": "My older brother lives in Osaka.",
           "a": [
+            "わたしの あには おおさかに すんで います。",
+            "あには おおさかに すんで います。"
+          ],
+          "why": "すんで います is a state: where you live.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}の {兄|あに}は {大阪|おおさか}に {住|す}んで います。",
             "{兄|あに}は {大阪|おおさか}に {住|す}んで います。"
-          ],
-          "why": "{住|す}んで います is a state: where you live.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -5911,11 +6279,15 @@
           "q": "Say it in Japanese.",
           "en": "I do not know Ken.",
           "a": [
+            "わたしは ケンさんを しりません。",
+            "ケンさんを しりません。"
+          ],
+          "why": "The negative of しって います is しりません.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は ケンさんを {知|し}りません。",
             "ケンさんを {知|し}りません。"
-          ],
-          "why": "The negative of {知|し}って います is {知|し}りません.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -5923,13 +6295,19 @@
           "q": "Say it in Japanese.",
           "en": "Yesterday I got up, took a shower and went to school.",
           "a": [
+            "きのうは わたしは おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
+            "きのうは おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
+            "わたしは おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
+            "おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。"
+          ],
+          "why": "Only the last verb shows the tense.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{昨日|きのう}は {私|わたし}は {起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
             "{昨日|きのう}は {起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
             "{私|わたし}は {起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
             "{起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。"
-          ],
-          "why": "Only the last verb shows the tense.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -5937,11 +6315,15 @@
           "q": "Say it in Japanese.",
           "en": "After I eat lunch I study.",
           "a": [
-            "{私|わたし}は {昼|ひる}ご{飯|はん}を {食|た}べてから、{勉強|べんきょう}します。",
-            "{昼|ひる}ご{飯|はん}を {食|た}べてから、{勉強|べんきょう}します。"
+            "わたしは ひるごはんを {食|た}べてから、べんきょうします。",
+            "ひるごはんを {食|た}べてから、べんきょうします。"
           ],
           "why": "〜てから means “after …”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は {昼|ひる}ご{飯|はん}を {食|た}べてから、{勉強|べんきょう}します。",
+            "{昼|ひる}ご{飯|はん}を {食|た}べてから、{勉強|べんきょう}します。"
+          ]
         },
         {
           "t": "fill",
@@ -5949,10 +6331,13 @@
           "q": "Say it in Japanese.",
           "en": "This room is wide and bright.",
           "a": [
-            "この {部屋|へや}は {広|ひろ}くて、{明|あか}るいです。"
+            "この へやは ひろくて、あかるいです。"
           ],
           "why": "An い-adjective changes い to くて.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "この {部屋|へや}は {広|ひろ}くて、{明|あか}るいです。"
+          ]
         },
         {
           "t": "fill",
@@ -5960,10 +6345,13 @@
           "q": "Say it in Japanese.",
           "en": "This town is quiet and pretty.",
           "a": [
-            "この {町|まち}は {静|しず}かで、きれいです。"
+            "この まちは しずかで、きれいです。"
           ],
           "why": "A な-adjective takes で.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "この {町|まち}は {静|しず}かで、きれいです。"
+          ]
         },
         {
           "t": "fill",
@@ -5971,10 +6359,13 @@
           "q": "Say it in Japanese.",
           "en": "Shall I wait here?",
           "a": [
-            "ここで {待|ま}ちましょうか。"
+            "ここで まちましょうか。"
           ],
           "why": "〜ましょうか offers to do something.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ここで {待|ま}ちましょうか。"
+          ]
         },
         {
           "t": "fill",
@@ -5982,10 +6373,13 @@
           "q": "Say it in Japanese.",
           "en": "Please turn right at the next corner.",
           "a": [
-            "{次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください。"
+            "つぎの かどを {右|みぎ}に まがって ください。"
           ],
           "why": "You turn at a corner with を, and to the right with に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください。"
+          ]
         },
         {
           "t": "fill",
@@ -5993,11 +6387,15 @@
           "q": "Say it in Japanese.",
           "en": "Please put the cake on the desk.",
           "a": [
-            "ケーキを {机|つくえ}の {上|うえ}に {置|お}いて ください。",
-            "{机|つくえ}の {上|うえ}に ケーキを {置|お}いて ください。"
+            "ケーキを つくえの {上|うえ}に おいて ください。",
+            "つくえの {上|うえ}に ケーキを おいて ください。"
           ],
           "why": "The place where you put something takes に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ケーキを {机|つくえ}の {上|うえ}に {置|お}いて ください。",
+            "{机|つくえ}の {上|うえ}に ケーキを {置|お}いて ください。"
+          ]
         },
         {
           "t": "fill",
@@ -6017,6 +6415,34 @@
           "q": "Say it in Japanese.",
           "en": "Yesterday I bought a coat at the department store.",
           "a": [
+            "わたしは きのう デパートで コートを かいました。",
+            "きのう デパートで コートを かいました。",
+            "わたしは きのうは デパートで コートを かいました。",
+            "きのうは デパートで コートを かいました。",
+            "わたしは きのう コートを デパートで かいました。",
+            "きのう コートを デパートで かいました。",
+            "わたしは きのうは コートを デパートで かいました。",
+            "きのうは コートを デパートで かいました。",
+            "わたしは デパートで きのう コートを かいました。",
+            "デパートで きのう コートを かいました。",
+            "わたしは デパートで きのうは コートを かいました。",
+            "デパートで きのうは コートを かいました。",
+            "わたしは デパートで コートを きのう かいました。",
+            "デパートで コートを きのう かいました。",
+            "わたしは デパートで コートを きのうは かいました。",
+            "デパートで コートを きのうは かいました。",
+            "わたしは コートを きのう デパートで かいました。",
+            "コートを きのう デパートで かいました。",
+            "わたしは コートを きのうは デパートで かいました。",
+            "コートを きのうは デパートで かいました。",
+            "わたしは コートを デパートで きのう かいました。",
+            "コートを デパートで きのう かいました。",
+            "わたしは コートを デパートで きのうは かいました。",
+            "コートを デパートで きのうは かいました。"
+          ],
+          "why": "The place where you do something takes で.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {昨日|きのう} デパートで コートを {買|か}いました。",
             "{昨日|きのう} デパートで コートを {買|か}いました。",
             "{私|わたし}は {昨日|きのう}は デパートで コートを {買|か}いました。",
@@ -6041,129 +6467,157 @@
             "コートを デパートで {昨日|きのう} {買|か}いました。",
             "{私|わたし}は コートを デパートで {昨日|きのう}は {買|か}いました。",
             "コートを デパートで {昨日|きのう}は {買|か}いました。"
-          ],
-          "why": "The place where you do something takes で.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{押|お}します",
+          "jp": "おします",
           "en": "push",
           "a": [
-            "{押|お}して"
+            "おして"
           ],
           "why": "し becomes して.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{押|お}して"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{切|き}ります",
+          "jp": "きります",
           "en": "cut",
           "a": [
-            "{切|き}って"
+            "きって"
           ],
-          "why": "{切|き}ります is group 1: り becomes って.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "きります is group 1: り becomes って.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{切|き}って"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{返|かえ}します",
+          "jp": "かえします",
           "en": "give back",
           "a": [
-            "{返|かえ}して"
+            "かえして"
           ],
           "why": "し becomes して.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{返|かえ}して"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{習|なら}います",
+          "jp": "ならいます",
           "en": "learn",
           "a": [
-            "{習|なら}って"
+            "ならって"
           ],
           "why": "い becomes って.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{習|なら}って"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{乗|の}ります",
+          "jp": "のります",
           "en": "get on",
           "a": [
-            "{乗|の}って"
+            "のって"
           ],
           "why": "り becomes って.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{乗|の}って"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{歩|ある}きます",
+          "jp": "あるきます",
           "en": "walk",
           "a": [
-            "{歩|ある}いて"
+            "あるいて"
           ],
           "why": "き becomes いて.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{歩|ある}いて"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{働|はたら}きます",
+          "jp": "はたらきます",
           "en": "work",
           "a": [
-            "{働|はたら}いて"
+            "はたらいて"
           ],
           "why": "き becomes いて.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{働|はたら}いて"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{吸|す}います",
+          "jp": "すいます",
           "en": "smoke",
           "a": [
-            "{吸|す}って"
+            "すって"
           ],
           "why": "い becomes って.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{吸|す}って"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{言|い}います",
+          "jp": "いいます",
           "en": "say",
           "a": [
-            "{言|い}って"
+            "いって"
           ],
           "why": "い becomes って.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{言|い}って"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{曲|ま}がります",
+          "jp": "まがります",
           "en": "turn",
           "a": [
-            "{曲|ま}がって"
+            "まがって"
           ],
           "why": "り becomes って.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{曲|ま}がって"
+          ]
         },
         {
           "t": "fill",
@@ -6181,49 +6635,61 @@
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{寝|ね}ます",
+          "jp": "ねます",
           "en": "go to bed",
           "a": [
-            "{寝|ね}て"
+            "ねて"
           ],
           "why": "Group 2: drop ます and add て.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{寝|ね}て"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the て-form of this verb.",
-          "jp": "{勉強|べんきょう}します",
+          "jp": "べんきょうします",
           "en": "study",
           "a": [
-            "{勉強|べんきょう}して"
+            "べんきょうして"
           ],
           "why": "Group 3: します becomes して.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{勉強|べんきょう}して"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the ない-form of this verb.",
-          "jp": "{押|お}します",
+          "jp": "おします",
           "en": "push",
           "a": [
-            "{押|お}さない"
+            "おさない"
           ],
           "why": "し becomes さ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{押|お}さない"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the ない-form of this verb.",
-          "jp": "{返|かえ}します",
+          "jp": "かえします",
           "en": "give back",
           "a": [
-            "{返|かえ}さない"
+            "かえさない"
           ],
           "why": "し becomes さ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{返|かえ}さない"
+          ]
         },
         {
           "t": "fill",
@@ -6241,13 +6707,16 @@
           "t": "fill",
           "k": "nt",
           "q": "Type the ない-form of this verb.",
-          "jp": "{閉|し}めます",
+          "jp": "しめます",
           "en": "close",
           "a": [
-            "{閉|し}めない"
+            "しめない"
           ],
-          "why": "{閉|し}めます is group 2: drop ます and add ない.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "しめます is group 2: drop ます and add ない.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{閉|し}めない"
+          ]
         },
         {
           "t": "fill",
@@ -6265,81 +6734,99 @@
           "t": "fill",
           "k": "nt",
           "q": "Type the ない-form of this verb.",
-          "jp": "{勉強|べんきょう}します",
+          "jp": "べんきょうします",
           "en": "study",
           "a": [
-            "{勉強|べんきょう}しない"
+            "べんきょうしない"
           ],
           "why": "Group 3: します becomes しない.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{勉強|べんきょう}しない"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the ない-form of this verb.",
-          "jp": "{乗|の}ります",
+          "jp": "のります",
           "en": "get on",
           "a": [
-            "{乗|の}らない"
+            "のらない"
           ],
           "why": "り becomes ら.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{乗|の}らない"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the dictionary form of this verb.",
-          "jp": "{切|き}ります",
+          "jp": "きります",
           "en": "cut",
           "a": [
-            "{切|き}る"
+            "きる"
           ],
-          "why": "り becomes る. {切|き}る is group 1, even though it looks like group 2.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "り becomes る. きる is group 1, even though it looks like group 2.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{切|き}る"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the dictionary form of this verb.",
-          "jp": "{歩|ある}きます",
+          "jp": "あるきます",
           "en": "walk",
           "a": [
-            "{歩|ある}く"
+            "あるく"
           ],
           "why": "き becomes く.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{歩|ある}く"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the dictionary form of this verb.",
-          "jp": "{習|なら}います",
+          "jp": "ならいます",
           "en": "learn",
           "a": [
-            "{習|なら}う"
+            "ならう"
           ],
           "why": "い becomes う.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{習|なら}う"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type the dictionary form of this verb.",
-          "jp": "{寝|ね}ます",
+          "jp": "ねます",
           "en": "go to bed",
           "a": [
-            "{寝|ね}る"
+            "ねる"
           ],
           "why": "Group 2: drop ます and add る.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{寝|ね}る"
+          ]
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Where may you take photos?",
           "ctx": [
-            "ここで {写真|しゃしん}を {撮|と}っては いけません。",
-            "でも、{庭|にわ}では {撮|と}っても いいです。"
+            "ここで しゃしんを とっては いけません。",
+            "でも、にわでは とっても いいです。"
           ],
           "opts": [
             "In the garden",
@@ -6348,17 +6835,17 @@
             "Inside the building"
           ],
           "a": 0,
-          "why": "{庭|にわ}では {撮|と}っても いいです means you may take photos in the garden."
+          "why": "にわでは とっても いいです means you may take photos in the garden."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What must A do at the traffic light?",
           "ctx": [
-            "A「すみません、{駅|えき}は どこですか。」",
-            "B「この {道|みち}を まっすぐ {行|い}って ください。」",
-            "B「{信号|しんごう}を {左|ひだり}に {曲|ま}がって ください。」",
-            "B「{駅|えき}は {銀行|ぎんこう}の {隣|となり}です。」"
+            "A「すみません、えきは どこですか。」",
+            "B「この みちを まっすぐ {行|い}って ください。」",
+            "B「しんごうを {左|ひだり}に まがって ください。」",
+            "B「えきは ぎんこうの となりです。」"
           ],
           "opts": [
             "Turn left",
@@ -6367,14 +6854,14 @@
             "Stop"
           ],
           "a": 0,
-          "why": "{信号|しんごう}を {左|ひだり}に {曲|ま}がって ください."
+          "why": "しんごうを {左|ひだり}に まがって ください."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What does the writer do after breakfast?",
           "ctx": [
-            "{私|わたし}は {毎朝|まいあさ} {六時|ろくじ}に {起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べます。",
+            "わたしは まいあさ {六時|ろくじ}に おきて、かおを あらって、あさごはんを {食|た}べます。",
             "それから {学校|がっこう}へ {行|い}きます。"
           ],
           "opts": [
@@ -6391,8 +6878,8 @@
           "k": "rd",
           "q": "What is Mei wearing on her legs?",
           "ctx": [
-            "メイさんは {白|しろ}い シャツを {着|き}て います。",
-            "{黒|くろ}い ズボンを はいて います。",
+            "メイさんは {白|しろ}い シャツを きて います。",
+            "くろい ズボンを はいて います。",
             "めがねも かけて います。"
           ],
           "opts": [
@@ -6402,7 +6889,7 @@
             "A black skirt"
           ],
           "a": 0,
-          "why": "{黒|くろ}い ズボンを はいて います."
+          "why": "くろい ズボンを はいて います."
         },
         {
           "t": "mc",
@@ -6410,8 +6897,8 @@
           "q": "Why can the student not write at first?",
           "ctx": [
             "{先生|せんせい}「ここに {名前|なまえ}を {書|か}いて ください。」",
-            "{学生|がくせい}「ペンを {忘|わす}れました。」",
-            "{先生|せんせい}「では、この ペンを {使|つか}って ください。」"
+            "{学生|がくせい}「ペンを わすれました。」",
+            "{先生|せんせい}「では、この ペンを つかって ください。」"
           ],
           "opts": [
             "He forgot his pen",
@@ -6420,14 +6907,14 @@
             "He is tired"
           ],
           "a": 0,
-          "why": "ペンを {忘|わす}れました."
+          "why": "ペンを わすれました."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Why does B say no?",
           "ctx": [
-            "A「{窓|まど}を {開|あ}けても いいですか。」",
+            "A「まどを あけても いいですか。」",
             "B「すみません、{今|いま} エアコンを つけて います。」",
             "A「そうですか。{分|わ}かりました。」"
           ],
@@ -6445,9 +6932,9 @@
           "k": "rd",
           "q": "How many children does the older brother have?",
           "ctx": [
-            "{私|わたし}の {兄|あに}は {東京|とうきょう}に {住|す}んで います。",
-            "{結婚|けっこん}して います。",
-            "{子供|こども}が {二人|ふたり} います。"
+            "わたしの あには とうきょうに すんで います。",
+            "けっこんして います。",
+            "こどもが {二人|ふたり} います。"
           ],
           "opts": [
             "Two",
@@ -6456,15 +6943,15 @@
             "Three"
           ],
           "a": 0,
-          "why": "{子供|こども}が {二人|ふたり} います."
+          "why": "こどもが {二人|ふたり} います."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Where may you smoke?",
           "ctx": [
-            "この {部屋|へや}で たばこを {吸|す}わないで ください。",
-            "たばこは {外|そと}で {吸|す}って ください。"
+            "この へやで たばこを すわないで ください。",
+            "たばこは {外|そと}で すって ください。"
           ],
           "opts": [
             "Outside",
@@ -6473,15 +6960,15 @@
             "In the library"
           ],
           "a": 0,
-          "why": "{外|そと}で {吸|す}って ください."
+          "why": "{外|そと}で すって ください."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Does B accept the offer?",
           "ctx": [
-            "A「かばんを {持|も}ちましょうか。」",
-            "B「ありがとうございます。でも、{大丈夫|だいじょうぶ}です。{軽|かる}いです。」"
+            "A「かばんを もちましょうか。」",
+            "B「ありがとうございます。でも、だいじょうぶです。かるいです。」"
           ],
           "opts": [
             "No, because the bag is light",
@@ -6490,15 +6977,15 @@
             "Yes, because the bag is light"
           ],
           "a": 0,
-          "why": "B says {大丈夫|だいじょうぶ}です and {軽|かる}いです."
+          "why": "B says だいじょうぶです and かるいです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What did the writer do before lunch?",
           "ctx": [
-            "{昨日|きのう}は {朝|あさ} {起|お}きて、{公園|こうえん}を {散歩|さんぽ}して、{昼|ひる}ご{飯|はん}を {食|た}べました。",
-            "{午後|ごご}は {図書館|としょかん}で {勉強|べんきょう}しました。"
+            "きのうは あさ おきて、こうえんを さんぽして、ひるごはんを {食|た}べました。",
+            "{午後|ごご}は としょかんで べんきょうしました。"
           ],
           "opts": [
             "Went for a walk in the park",
@@ -6507,17 +6994,17 @@
             "Went shopping"
           ],
           "a": 0,
-          "why": "{公園|こうえん}を {散歩|さんぽ}して、{昼|ひる}ご{飯|はん}を {食|た}べました."
+          "why": "こうえんを さんぽして、ひるごはんを {食|た}べました."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Who is sleeping?",
           "ctx": [
-            "{教室|きょうしつ}に {学生|がくせい}が {三人|さんにん} います。",
+            "きょうしつに {学生|がくせい}が {三人|さんにん} います。",
             "ケンさんは {本|ほん}を {読|よ}んで います。",
-            "メイさんは {手紙|てがみ}を {書|か}いて います。",
-            "ジョンさんは {寝|ね}て います。"
+            "メイさんは てがみを {書|か}いて います。",
+            "ジョンさんは ねて います。"
           ],
           "opts": [
             "John",
@@ -6526,15 +7013,15 @@
             "The teacher"
           ],
           "a": 0,
-          "why": "ジョンさんは {寝|ね}て います."
+          "why": "ジョンさんは ねて います."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What must A do tomorrow?",
           "ctx": [
-            "A「その {傘|かさ}を {貸|か}して ください。」",
-            "B「はい、どうぞ。でも、{明日|あした} {返|かえ}して ください。」"
+            "A「その かさを かして ください。」",
+            "B「はい、どうぞ。でも、あした かえして ください。」"
           ],
           "opts": [
             "Give the umbrella back",
@@ -6543,15 +7030,15 @@
             "Call B"
           ],
           "a": 0,
-          "why": "{明日|あした} {返|かえ}して ください."
+          "why": "あした かえして ください."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How does the writer get to the university?",
           "ctx": [
-            "{私|わたし}は {大学|だいがく}の {近|ちか}くの {部屋|へや}に {住|す}んで います。",
-            "{毎日|まいにち} {歩|ある}いて {五分|ごふん}です。"
+            "わたしは {大学|だいがく}の ちかくの へやに すんで います。",
+            "{毎日|まいにち} あるいて {五分|ごふん}です。"
           ],
           "opts": [
             "On foot",
@@ -6560,16 +7047,16 @@
             "By train"
           ],
           "a": 0,
-          "why": "{歩|ある}いて {五分|ごふん}です."
+          "why": "あるいて {五分|ごふん}です."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What is next to the convenience store?",
           "ctx": [
-            "{橋|はし}の {前|まえ}で {右|みぎ}に {曲|ま}がって ください。",
-            "{次|つぎ}の {角|かど}に コンビニが あります。",
-            "{銀行|ぎんこう}は その {隣|となり}です。"
+            "はしの {前|まえ}で {右|みぎ}に まがって ください。",
+            "つぎの かどに コンビニが あります。",
+            "ぎんこうは その となりです。"
           ],
           "opts": [
             "The bank",
@@ -6578,14 +7065,14 @@
             "The post office"
           ],
           "a": 0,
-          "why": "{銀行|ぎんこう}は その {隣|となり}です."
+          "why": "ぎんこうは その となりです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What do people do with their shoes at the entrance?",
           "ctx": [
-            "{日本|にほん}の {家|いえ}では {玄関|げんかん}で {靴|くつ}を {脱|ぬ}いで、{中|なか}に {入|はい}ります。"
+            "{日本|にほん}の いえでは げんかんで くつを ぬいで、{中|なか}に {入|はい}ります。"
           ],
           "opts": [
             "Take them off",
@@ -6594,15 +7081,15 @@
             "Lend them"
           ],
           "a": 0,
-          "why": "{靴|くつ}を {脱|ぬ}いで means that you take them off."
+          "why": "くつを ぬいで means that you take them off."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Where must A use the dictionary?",
           "ctx": [
-            "A「すみません、この {辞書|じしょ}を {借|か}りても いいですか。」",
-            "B「はい、いいですよ。でも、ここで {使|つか}って ください。」"
+            "A「すみません、この じしょを かりても いいですか。」",
+            "B「はい、いいですよ。でも、ここで つかって ください。」"
           ],
           "opts": [
             "Here",
@@ -6611,16 +7098,16 @@
             "In the canteen"
           ],
           "a": 0,
-          "why": "ここで {使|つか}って ください."
+          "why": "ここで つかって ください."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Who is wearing a red coat?",
           "ctx": [
-            "ケンさんは {青|あお}い セーターを {着|き}て います。",
-            "リサさんは {赤|あか}い コートを {着|き}て います。",
-            "アンナさんは {白|しろ}い シャツを {着|き}て います。"
+            "ケンさんは あおい セーターを きて います。",
+            "リサさんは あかい コートを きて います。",
+            "アンナさんは {白|しろ}い シャツを きて います。"
           ],
           "opts": [
             "Lisa",
@@ -6629,14 +7116,14 @@
             "Mei"
           ],
           "a": 0,
-          "why": "リサさんは {赤|あか}い コートを {着|き}て います."
+          "why": "リサさんは あかい コートを きて います."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What does the writer do after the shower?",
           "ctx": [
-            "{私|わたし}は {毎晩|まいばん} シャワーを あびてから、{本|ほん}を {読|よ}んで、{寝|ね}ます。"
+            "わたしは まいばん シャワーを あびてから、{本|ほん}を {読|よ}んで、ねます。"
           ],
           "opts": [
             "Reads a book, then goes to bed",
@@ -6645,7 +7132,7 @@
             "Reads a book, then takes a shower"
           ],
           "a": 0,
-          "why": "シャワーを あびてから、{本|ほん}を {読|よ}んで、{寝|ね}ます."
+          "why": "シャワーを あびてから、{本|ほん}を {読|よ}んで、ねます."
         }
       ],
       "pass": 80

@@ -4,14 +4,24 @@
   "jp": "どんな ところですか",
   "blurb": "Describe things, places and people: big and small, new and old, cheap and expensive, quiet and busy. You learn the two kinds of adjectives, how to put them in the past and make them negative, how to say what you like and what you are good at, and how to talk about the weather, the seasons and colours. At the end you read a message about three hotels and work out which one suits three friends best.",
   "can": [
-    "Describe things and people with い-adjectives ({高|たか}いです, {新|あたら}しい {本|ほん})",
+    "Describe things and people with い-adjectives ({高|たか}いです, あたらしい {本|ほん})",
     "Say what something is not and what it was ({高|たか}くないです, {高|たか}かったです)",
-    "Describe places and people with な-adjectives ({静|しず}かです, {有名|ゆうめい}な {町|まち})",
+    "Describe places and people with な-adjectives (しずかです, ゆうめいな まち)",
     "Say “very”, “not very” and “but” (とても, あまり, が, けど)",
-    "Say what you like, dislike and are good at (〜が {好|す}きです, 〜が {上手|じょうず}です)",
+    "Say what you like, dislike and are good at (〜が すきです, 〜が じょうずです)",
     "Ask what something is like with どんな and どう",
-    "Talk about the weather, the seasons and colours, and say that things become different ({寒|さむ}く なります)",
+    "Talk about the weather, the seasons and colours, and say that things become different (さむく なります)",
     "Read a message about three hotels and choose the best one"
+  ],
+  "kanji": [
+    "高",
+    "雨",
+    "小",
+    "大",
+    "長",
+    "白",
+    "気",
+    "天"
   ],
   "parts": [
     {
@@ -20,7 +30,7 @@
       "title": "Size, age and price",
       "sub": "The first group of adjectives: big and small, new and old, near and far",
       "min": 9,
-      "intro": "An **adjective** describes a thing: big, new, cheap. Most Japanese adjectives end in **い**, and you meet them first. You use them in front of a noun ({新|あたら}しい {本|ほん}, “a new book”) and at the end of a sentence with です (この {本|ほん}は {新|あたら}しいです, “this book is new”). The next step shows how. First learn the words, and learn them in pairs, because most of them have an opposite.",
+      "intro": "An **adjective** describes a thing: big, new, cheap. Most Japanese adjectives end in **い**, and you meet them first. You use them in front of a noun (あたらしい {本|ほん}, “a new book”) and at the end of a sentence with です (この {本|ほん}は あたらしいです, “this book is new”). The next step shows how. First learn the words, and learn them in pairs, because most of them have an opposite.",
       "items": [
         {
           "g": "Big and small"
@@ -39,14 +49,16 @@
           "g": "New and old"
         },
         {
-          "jp": "{新|あたら}しい",
+          "jp": "あたらしい",
           "en": "new",
-          "note": "Read あたらしい."
+          "note": "Read あたらしい.",
+          "old": "{新|あたら}しい"
         },
         {
-          "jp": "{古|ふる}い",
+          "jp": "ふるい",
           "en": "old (not for a person)",
-          "note": "Use {古|ふる}い for things and places, never for a person’s age."
+          "note": "Use ふるい for things and places, never for a person’s age.",
+          "old": "{古|ふる}い"
         },
         {
           "g": "Price and height"
@@ -57,13 +69,15 @@
           "note": "One word, two meanings. The sentence tells you which one is meant."
         },
         {
-          "jp": "{安|やす}い",
-          "en": "cheap"
+          "jp": "やすい",
+          "en": "cheap",
+          "old": "{安|やす}い"
         },
         {
-          "jp": "{低|ひく}い",
+          "jp": "ひくい",
           "en": "low",
-          "note": "The opposite of {高|たか}い when it means “high”."
+          "note": "The opposite of {高|たか}い when it means “high”.",
+          "old": "{低|ひく}い"
         },
         {
           "g": "Length and width"
@@ -73,59 +87,69 @@
           "en": "long"
         },
         {
-          "jp": "{短|みじか}い",
+          "jp": "みじかい",
           "en": "short",
-          "note": "Read みじかい. The opposite of {長|なが}い."
+          "note": "Read みじかい. The opposite of {長|なが}い.",
+          "old": "{短|みじか}い"
         },
         {
-          "jp": "{広|ひろ}い",
+          "jp": "ひろい",
           "en": "wide, spacious",
-          "note": "For rooms, parks and roads."
+          "note": "For rooms, parks and roads.",
+          "old": "{広|ひろ}い"
         },
         {
-          "jp": "{狭|せま}い",
+          "jp": "せまい",
           "en": "narrow, cramped",
-          "note": "Read せまい. The opposite of {広|ひろ}い."
+          "note": "Read せまい. The opposite of ひろい.",
+          "old": "{狭|せま}い"
         },
         {
           "g": "Near and far"
         },
         {
-          "jp": "{近|ちか}い",
-          "en": "near, close"
+          "jp": "ちかい",
+          "en": "near, close",
+          "old": "{近|ちか}い"
         },
         {
-          "jp": "{遠|とお}い",
+          "jp": "とおい",
           "en": "far",
-          "note": "Read とおい."
+          "note": "Read とおい.",
+          "old": "{遠|とお}い"
         },
         {
           "g": "Heavy, light, fast and slow"
         },
         {
-          "jp": "{重|おも}い",
+          "jp": "おもい",
           "en": "heavy",
-          "note": "Read おもい."
+          "note": "Read おもい.",
+          "old": "{重|おも}い"
         },
         {
-          "jp": "{軽|かる}い",
+          "jp": "かるい",
           "en": "light, not heavy",
-          "note": "Read かるい."
+          "note": "Read かるい.",
+          "old": "{軽|かる}い"
         },
         {
-          "jp": "{速|はや}い",
+          "jp": "はやい",
           "en": "fast",
-          "note": "Read はやい. It is about speed: {速|はや}い {電車|でんしゃ} is “a fast train”."
+          "note": "Read はやい. It is about speed: はやい {電車|でんしゃ} is “a fast train”.",
+          "old": "{速|はや}い"
         },
         {
-          "jp": "{早|はや}い",
+          "jp": "はやい",
           "en": "early",
-          "note": "Also read はやい. It is about time: {早|はや}い {電車|でんしゃ} is “an early train”."
+          "note": "Also read はやい. It is about time: はやい {電車|でんしゃ} is “an early train”.",
+          "old": "{早|はや}い"
         },
         {
-          "jp": "{遅|おそ}い",
+          "jp": "おそい",
           "en": "late; slow",
-          "note": "Read おそい. The opposite of both {早|はや}い and {速|はや}い."
+          "note": "Read おそい. The opposite of both はやい and はやい.",
+          "old": "{遅|おそ}い"
         },
         {
           "g": "Good and bad"
@@ -136,9 +160,10 @@
           "note": "Also said よい. Its other forms are different: you meet them in the next step."
         },
         {
-          "jp": "{悪|わる}い",
+          "jp": "わるい",
           "en": "bad",
-          "note": "Read わるい."
+          "note": "Read わるい.",
+          "old": "{悪|わる}い"
         }
       ]
     },
@@ -155,7 +180,7 @@
         },
         {
           "k": "ex",
-          "jp": "この {本|ほん}は {新|あたら}しいです。",
+          "jp": "この {本|ほん}は あたらしいです。",
           "en": "This book is new.",
           "gl": [
             [
@@ -163,19 +188,19 @@
               "this book"
             ],
             [
-              "{新|あたら}しいです",
+              "あたらしいです",
               "is new"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "あの {家|いえ}は {大|おお}きいです。",
+          "jp": "あの いえは {大|おお}きいです。",
           "en": "That house is big."
         },
         {
           "k": "ex",
-          "jp": "{京都|きょうと}の お{寺|てら}は {古|ふる}いです。",
+          "jp": "きょうとの おてらは ふるいです。",
           "en": "The temples of Kyoto are old."
         },
         {
@@ -193,22 +218,22 @@
         },
         {
           "k": "ex",
-          "jp": "これは {新|あたら}しい {本|ほん}です。",
+          "jp": "これは あたらしい {本|ほん}です。",
           "en": "This is a new book."
         },
         {
           "k": "ex",
-          "jp": "{大|おお}きい {部屋|へや}ですね。",
+          "jp": "{大|おお}きい へやですね。",
           "en": "It is a big room, is it not?"
         },
         {
           "k": "ex",
-          "jp": "{小|ちい}さい かばんを {買|か}いました。",
+          "jp": "{小|ちい}さい かばんを かいました。",
           "en": "I bought a small bag."
         },
         {
           "k": "ex",
-          "jp": "{安|やす}い {店|みせ}で {靴|くつ}を {買|か}いました。",
+          "jp": "やすい みせで くつを かいました。",
           "en": "I bought shoes at a cheap shop."
         },
         {
@@ -231,16 +256,16 @@
               "{高|たか}くないです"
             ],
             [
-              "{新|あたら}しいです",
-              "{新|あたら}しくないです"
+              "あたらしいです",
+              "あたらしくないです"
             ],
             [
-              "{広|ひろ}いです",
-              "{広|ひろ}くないです"
+              "ひろいです",
+              "ひろくないです"
             ],
             [
-              "{近|ちか}いです",
-              "{近|ちか}くないです"
+              "ちかいです",
+              "ちかくないです"
             ]
           ]
         },
@@ -251,12 +276,12 @@
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}は {近|ちか}くありません。",
+          "jp": "えきは ちかくありません。",
           "en": "The station is not near."
         },
         {
           "k": "ex",
-          "jp": "あの {部屋|へや}は {広|ひろ}くないです。",
+          "jp": "あの へやは ひろくないです。",
           "en": "That room is not spacious."
         },
         {
@@ -269,12 +294,12 @@
         },
         {
           "k": "ex",
-          "jp": "この {辞書|じしょ}は いいです。",
+          "jp": "この じしょは いいです。",
           "en": "This dictionary is good."
         },
         {
           "k": "ex",
-          "jp": "この {辞書|じしょ}は よくないです。",
+          "jp": "この じしょは よくないです。",
           "en": "This dictionary is not good."
         },
         {
@@ -291,7 +316,7 @@
         },
         {
           "k": "ex",
-          "jp": "その {傘|かさ}は {長|なが}いですか。",
+          "jp": "その かさは {長|なが}いですか。",
           "en": "Is that umbrella long?"
         },
         {
@@ -318,7 +343,7 @@
           "t": "mc",
           "q": "Which of these words is an adjective?",
           "opts": [
-            "{新|あたら}しい",
+            "あたらしい",
             "{本|ほん}",
             "{学校|がっこう}",
             "{行|い}きます"
@@ -328,7 +353,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "この かばんは {安|やす}い＿＿。",
+          "jp": "この かばんは やすい＿＿。",
           "en": "This bag is cheap.",
           "a": [
             "です"
@@ -336,7 +361,7 @@
         },
         {
           "t": "mc",
-          "q": "What does {広|ひろ}くないです mean?",
+          "q": "What does ひろくないです mean?",
           "opts": [
             "It is not spacious.",
             "It is spacious.",
@@ -356,7 +381,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "この {傘|かさ}は {長|なが}＿＿＿です。",
+          "jp": "この かさは {長|なが}＿＿＿です。",
           "en": "This umbrella is not long.",
           "a": [
             "くない"
@@ -367,34 +392,41 @@
           "q": "Say it in Japanese.",
           "en": "This is a new book.",
           "a": [
-            "これは {新|あたら}しい {本|ほん}です。"
+            "これは あたらしい {本|ほん}です。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "これは {新|あたら}しい {本|ほん}です。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "That room is small.",
           "a": [
+            "あの へやは {小|ちい}さいです。",
+            "へやは {小|ちい}さいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "あの {部屋|へや}は {小|ちい}さいです。",
             "{部屋|へや}は {小|ちい}さいです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "この {店|みせ}は {安|やす}いです。",
-            "この {店|みせ}は {安|やす}です。",
-            "この {店|みせ}は {安|やす}いくないです。"
+            "この みせは やすいです。",
+            "この みせは やすです。",
+            "この みせは やすいくないです。"
           ],
           "a": 0
         },
         {
           "t": "fill",
           "q": "Say no. Type your answer.",
-          "jp": "この {靴|くつ}は {高|たか}いですか。",
+          "jp": "この くつは {高|たか}いですか。",
           "a": [
             "いいえ、{高|たか}くないです。",
             "いいえ、{高|たか}くありません。"
@@ -419,8 +451,8 @@
           "w": [
             "これ",
             "は",
-            "{古|ふる}い",
-            "{店|みせ}です"
+            "ふるい",
+            "みせです"
           ],
           "x": [
             "を",
@@ -431,9 +463,9 @@
           "t": "mc",
           "q": "Which sentence means “Is the station far?”",
           "opts": [
-            "{駅|えき}は {遠|とお}いですか。",
-            "{駅|えき}は {遠|とお}いです。",
-            "{駅|えき}は {近|ちか}いですか。"
+            "えきは とおいですか。",
+            "えきは とおいです。",
+            "えきは ちかいですか。"
           ],
           "a": 0
         },
@@ -446,16 +478,16 @@
               "{小|ちい}さい"
             ],
             [
-              "{新|あたら}しい",
-              "{古|ふる}い"
+              "あたらしい",
+              "ふるい"
             ],
             [
               "{高|たか}い",
-              "{安|やす}い"
+              "やすい"
             ],
             [
               "{長|なが}い",
-              "{短|みじか}い"
+              "みじかい"
             ]
           ]
         }
@@ -467,43 +499,47 @@
       "title": "Fun, taste and temperature",
       "sub": "More adjectives that end in い: how things feel, taste and sound",
       "min": 9,
-      "intro": "Here are more adjectives that end in い. They tell you how things taste, feel and sound. Pay special attention to the three words for “hot”: {暑|あつ}い is for the weather, {熱|あつ}い is for things you touch, and {辛|から}い is for spicy food. Two of them sound the same (あつい), and only the kanji tells them apart.",
+      "intro": "Here are more adjectives that end in い. They tell you how things taste, feel and sound. Pay special attention to the three words for “hot”: あつい is for the weather, あつい is for things you touch, and からい is for spicy food. Two of them sound the same (あつい), and only the kanji tells them apart.",
       "items": [
         {
           "g": "Fun and dull"
         },
         {
-          "jp": "{楽|たの}しい",
+          "jp": "たのしい",
           "en": "fun, enjoyable",
-          "note": "You met {楽|たの}しかったです in chapter 4. This is the word it comes from."
+          "note": "You met たのしかったです in chapter 4. This is the word it comes from.",
+          "old": "{楽|たの}しい"
         },
         {
-          "jp": "{面白|おもしろ}い",
+          "jp": "おもしろい",
           "en": "interesting, funny",
-          "note": "Read おもしろい. For a good film, a funny story or an interesting lesson."
+          "note": "Read おもしろい. For a good film, a funny story or an interesting lesson.",
+          "old": "{面白|おもしろ}い"
         },
         {
           "jp": "つまらない",
           "en": "boring",
-          "note": "Written in kana. The opposite of {面白|おもしろ}い."
+          "note": "Written in kana. The opposite of おもしろい."
         },
         {
           "g": "Easy and difficult, busy"
         },
         {
-          "jp": "{難|むずか}しい",
+          "jp": "むずかしい",
           "en": "difficult",
-          "note": "Read むずかしい."
+          "note": "Read むずかしい.",
+          "old": "{難|むずか}しい"
         },
         {
           "jp": "やさしい",
           "en": "easy",
-          "note": "Often written in kana, and sometimes {易|やさ}しい. The same sound also means “kind” in another word, and the context tells you which."
+          "note": "Often written in kana, and sometimes やさしい. The same sound also means “kind” in another word, and the context tells you which."
         },
         {
-          "jp": "{忙|いそが}しい",
+          "jp": "いそがしい",
           "en": "busy",
-          "note": "Read いそがしい."
+          "note": "Read いそがしい.",
+          "old": "{忙|いそが}しい"
         },
         {
           "g": "Taste"
@@ -514,37 +550,43 @@
           "note": "You met おいしかったです in chapter 4. This is the word it comes from."
         },
         {
-          "jp": "{甘|あま}い",
+          "jp": "あまい",
           "en": "sweet",
-          "note": "Read あまい."
+          "note": "Read あまい.",
+          "old": "{甘|あま}い"
         },
         {
-          "jp": "{辛|から}い",
+          "jp": "からい",
           "en": "spicy; salty",
-          "note": "Read からい. It covers hot, spicy food and also very salty food."
+          "note": "Read からい. It covers hot, spicy food and also very salty food.",
+          "old": "{辛|から}い"
         },
         {
           "g": "Hot and cold"
         },
         {
-          "jp": "{暑|あつ}い",
+          "jp": "あつい",
           "en": "hot (weather)",
-          "note": "Read あつい. Only for the weather and the air: {今日|きょう}は {暑|あつ}いです."
+          "note": "Read あつい. Only for the weather and the air: {今日|きょう}は あついです.",
+          "old": "{暑|あつ}い"
         },
         {
-          "jp": "{寒|さむ}い",
+          "jp": "さむい",
           "en": "cold (weather)",
-          "note": "Read さむい."
+          "note": "Read さむい.",
+          "old": "{寒|さむ}い"
         },
         {
-          "jp": "{熱|あつ}い",
+          "jp": "あつい",
           "en": "hot (to the touch)",
-          "note": "Read あつい, the same sound. It is for things you touch or drink: {熱|あつ}い お{茶|ちゃ}."
+          "note": "Read あつい, the same sound. It is for things you touch or drink: あつい おちゃ.",
+          "old": "{熱|あつ}い"
         },
         {
-          "jp": "{冷|つめ}たい",
+          "jp": "つめたい",
           "en": "cold (to the touch)",
-          "note": "Read つめたい. {冷|つめ}たい {水|みず} is “cold water”."
+          "note": "Read つめたい. つめたい {水|みず} is “cold water”.",
+          "old": "{冷|つめ}たい"
         },
         {
           "g": "Looks and sounds"
@@ -560,22 +602,25 @@
           "note": "Written in kana."
         },
         {
-          "jp": "{明|あか}るい",
+          "jp": "あかるい",
           "en": "bright, light",
-          "note": "Read あかるい."
+          "note": "Read あかるい.",
+          "old": "{明|あか}るい"
         },
         {
-          "jp": "{暗|くら}い",
+          "jp": "くらい",
           "en": "dark",
-          "note": "Read くらい."
+          "note": "Read くらい.",
+          "old": "{暗|くら}い"
         },
         {
           "g": "Young"
         },
         {
-          "jp": "{若|わか}い",
+          "jp": "わかい",
           "en": "young",
-          "note": "Read わかい. For people: {若|わか}い {先生|せんせい} is “a young teacher”."
+          "note": "Read わかい. For people: わかい {先生|せんせい} is “a young teacher”.",
+          "old": "{若|わか}い"
         }
       ]
     },
@@ -602,12 +647,12 @@
               "{高|たか}かったです"
             ],
             [
-              "{新|あたら}しいです",
-              "{新|あたら}しかったです"
+              "あたらしいです",
+              "あたらしかったです"
             ],
             [
-              "{楽|たの}しいです",
-              "{楽|たの}しかったです"
+              "たのしいです",
+              "たのしかったです"
             ],
             [
               "いいです",
@@ -627,12 +672,12 @@
               "{高|たか}くなかったです"
             ],
             [
-              "{新|あたら}しくないです",
-              "{新|あたら}しくなかったです"
+              "あたらしくないです",
+              "あたらしくなかったです"
             ],
             [
-              "{楽|たの}しくないです",
-              "{楽|たの}しくなかったです"
+              "たのしくないです",
+              "たのしくなかったです"
             ],
             [
               "よくないです",
@@ -642,32 +687,32 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {暑|あつ}かったです。",
+          "jp": "きのうは あつかったです。",
           "en": "Yesterday was hot."
         },
         {
           "k": "ex",
-          "jp": "{先週|せんしゅう}は {忙|いそが}しかったです。",
+          "jp": "せんしゅうは いそがしかったです。",
           "en": "Last week I was busy."
         },
         {
           "k": "ex",
-          "jp": "その {映画|えいが}は {面白|おもしろ}かったです。",
+          "jp": "その えいがは おもしろかったです。",
           "en": "That film was interesting."
         },
         {
           "k": "ex",
-          "jp": "パーティーは {楽|たの}しかったです。",
+          "jp": "パーティーは たのしかったです。",
           "en": "The party was fun."
         },
         {
           "k": "ex",
-          "jp": "この {本|ほん}は {難|むずか}しくなかったです。",
+          "jp": "この {本|ほん}は むずかしくなかったです。",
           "en": "This book was not difficult."
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {寒|さむ}くなかったです。",
+          "jp": "きのうは さむくなかったです。",
           "en": "Yesterday was not cold."
         },
         {
@@ -676,7 +721,7 @@
         },
         {
           "k": "p",
-          "x": "In chapter 4 you learnt {楽|たの}しかったです, おいしかったです and よかったです as whole phrases. Now you can see how they are built: {楽|たの}しい → {楽|たの}しかった, おいしい → おいしかった and いい → よかった."
+          "x": "In chapter 4 you learnt たのしかったです, おいしかったです and よかったです as whole phrases. Now you can see how they are built: たのしい → たのしかった, おいしい → おいしかった and いい → よかった."
         },
         {
           "k": "h",
@@ -688,17 +733,17 @@
         },
         {
           "k": "ex",
-          "jp": "{旅行|りょこう}は {楽|たの}しかったですか。",
+          "jp": "りょこうは たのしかったですか。",
           "en": "Was the trip fun?"
         },
         {
           "k": "ex",
-          "jp": "はい、{楽|たの}しかったです。",
+          "jp": "はい、たのしかったです。",
           "en": "Yes, it was fun."
         },
         {
           "k": "ex",
-          "jp": "いいえ、{楽|たの}しくなかったです。",
+          "jp": "いいえ、たのしくなかったです。",
           "en": "No, it was not fun."
         },
         {
@@ -707,25 +752,25 @@
         },
         {
           "k": "p",
-          "x": "Do not mix them up. **でした** (chapter 4) follows a noun: {昨日|きのう}は {休|やす}みでした. **かったです** follows an い-adjective: {昨日|きのう}は {暑|あつ}かったです."
+          "x": "Do not mix them up. **でした** (chapter 4) follows a noun: きのうは {休|やす}みでした. **かったです** follows an い-adjective: きのうは あつかったです."
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {休|やす}みでした。",
+          "jp": "きのうは {休|やす}みでした。",
           "en": "Yesterday was a day off."
         },
         {
           "k": "ex",
-          "jp": "その {先生|せんせい}は {若|わか}かったです。",
+          "jp": "その {先生|せんせい}は わかかったです。",
           "en": "That teacher was young."
         },
         {
           "k": "warn",
-          "x": "The past of {暑|あつ}いです is **not** {暑|あつ}いでした. Say {暑|あつ}かったです."
+          "x": "The past of あついです is **not** あついでした. Say あつかったです."
         },
         {
           "k": "tip",
-          "x": "Words like {昨日|きのう}, {先週|せんしゅう} and {去年|きょねん} usually go with the past: {先週|せんしゅう}は {忙|いそが}しかったです. Words like {今日|きょう} and {今週|こんしゅう} go with the present: {今週|こんしゅう}は {忙|いそが}しいです."
+          "x": "Words like きのう, せんしゅう and きょねん usually go with the past: せんしゅうは いそがしかったです. Words like {今日|きょう} and こんしゅう go with the present: こんしゅうは いそがしいです."
         }
       ],
       "exercises": [
@@ -733,9 +778,9 @@
           "t": "mc",
           "q": "Which sentence says “It was cheap”?",
           "opts": [
-            "{安|やす}かったです",
-            "{安|やす}いでした",
-            "{安|やす}くなかったです"
+            "やすかったです",
+            "やすいでした",
+            "やすくなかったです"
           ],
           "a": 0
         },
@@ -749,17 +794,21 @@
         },
         {
           "t": "fill",
-          "q": "Type the negative past of {楽|たの}しいです.",
+          "q": "Type the negative past of たのしいです.",
           "a": [
+            "たのしくなかったです",
+            "たのしくありませんでした"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{楽|たの}しくなかったです",
             "{楽|たの}しくありませんでした"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{先週|せんしゅう}は {忙|いそが}し＿＿＿＿＿。",
+          "jp": "せんしゅうは いそがし＿＿＿＿＿。",
           "en": "Last week I was busy.",
           "a": [
             "かったです"
@@ -768,7 +817,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{昨日|きのう}は {寒|さむ}＿＿＿＿＿＿＿。",
+          "jp": "きのうは さむ＿＿＿＿＿＿＿。",
           "en": "Yesterday was not cold.",
           "a": [
             "くなかったです"
@@ -779,20 +828,28 @@
           "q": "Say it in Japanese.",
           "en": "The film was interesting.",
           "a": [
+            "その えいがは おもしろかったです。",
+            "えいがは おもしろかったです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "その {映画|えいが}は {面白|おもしろ}かったです。",
             "{映画|えいが}は {面白|おもしろ}かったです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "The party was not fun.",
           "a": [
+            "パーティーは たのしくなかったです。",
+            "パーティーは たのしくありませんでした。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "パーティーは {楽|たの}しくなかったです。",
             "パーティーは {楽|たの}しくありませんでした。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
@@ -809,9 +866,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{昨日|きのう}は {暑|あつ}かったです。",
-            "{昨日|きのう}は {暑|あつ}いでした。",
-            "{昨日|きのう}は {暑|あつ}でした。"
+            "きのうは あつかったです。",
+            "きのうは あついでした。",
+            "きのうは あつでした。"
           ],
           "a": 0,
           "why": "An い-adjective takes かったです, not でした."
@@ -820,9 +877,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{昨日|きのう}は {休|やす}みでした。",
-            "{昨日|きのう}は {休|やす}みかったです。",
-            "{昨日|きのう}は {休|やす}みくないです。"
+            "きのうは {休|やす}みでした。",
+            "きのうは {休|やす}みかったです。",
+            "きのうは {休|やす}みくないです。"
           ],
           "a": 0,
           "why": "{休|やす}み is a noun, so it takes でした."
@@ -832,9 +889,9 @@
           "q": "Put the words in order.",
           "en": "Last week was busy.",
           "w": [
-            "{先週|せんしゅう}",
+            "せんしゅう",
             "は",
-            "{忙|いそが}しかったです"
+            "いそがしかったです"
           ],
           "x": [
             "でした",
@@ -844,12 +901,16 @@
         {
           "t": "fill",
           "q": "Say no. Type your answer.",
-          "jp": "{宿題|しゅくだい}は {難|むずか}しかったですか。",
+          "jp": "しゅくだいは むずかしかったですか。",
           "a": [
+            "いいえ、むずかしくなかったです。",
+            "いいえ、むずかしくありませんでした。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "いいえ、{難|むずか}しくなかったです。",
             "いいえ、{難|むずか}しくありませんでした。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "match",
@@ -860,16 +921,16 @@
               "{高|たか}かったです"
             ],
             [
-              "{安|やす}いです",
-              "{安|やす}かったです"
+              "やすいです",
+              "やすかったです"
             ],
             [
               "いいです",
               "よかったです"
             ],
             [
-              "{楽|たの}しいです",
-              "{楽|たの}しかったです"
+              "たのしいです",
+              "たのしかったです"
             ]
           ]
         }
@@ -892,9 +953,10 @@
           "note": "Written in kana. It ends in い, but it belongs to the second group, as you see in the next step."
         },
         {
-          "jp": "{静|しず}か",
+          "jp": "しずか",
           "en": "quiet, peaceful",
-          "note": "Read しずか."
+          "note": "Read しずか.",
+          "old": "{静|しず}か"
         },
         {
           "jp": "にぎやか",
@@ -902,40 +964,46 @@
           "note": "Written in kana. A shopping street at the weekend is にぎやか."
         },
         {
-          "jp": "{便利|べんり}",
+          "jp": "べんり",
           "en": "convenient",
-          "note": "Read べんり."
+          "note": "Read べんり.",
+          "old": "{便利|べんり}"
         },
         {
-          "jp": "{有名|ゆうめい}",
+          "jp": "ゆうめい",
           "en": "famous",
-          "note": "Read ゆうめい."
+          "note": "Read ゆうめい.",
+          "old": "{有名|ゆうめい}"
         },
         {
           "g": "People"
         },
         {
-          "jp": "{元気|げんき}",
+          "jp": "げんき",
           "en": "well, healthy, full of energy",
-          "note": "Read げんき. {元気|げんき}ですか? means “how are you?”."
+          "note": "Read げんき. げんきですか? means “how are you?”.",
+          "old": "{元気|げんき}"
         },
         {
-          "jp": "{親切|しんせつ}",
+          "jp": "しんせつ",
           "en": "kind, helpful",
-          "note": "Read しんせつ."
+          "note": "Read しんせつ.",
+          "old": "{親切|しんせつ}"
         },
         {
-          "jp": "{暇|ひま}",
+          "jp": "ひま",
           "en": "free, with nothing to do",
-          "note": "Read ひま."
+          "note": "Read ひま.",
+          "old": "{暇|ひま}"
         },
         {
           "g": "Likes and skills"
         },
         {
-          "jp": "{好|す}き",
+          "jp": "すき",
           "en": "liked",
-          "note": "Read すき. This is what you say about the thing you like."
+          "note": "Read すき. This is what you say about the thing you like.",
+          "old": "{好|す}き"
         },
         {
           "jp": "きらい",
@@ -943,45 +1011,52 @@
           "note": "Written in kana. Like きれい, it ends in い but belongs to the second group."
         },
         {
-          "jp": "{大好|だいす}き",
+          "jp": "だいすき",
           "en": "loved, liked very much",
-          "note": "Read だいすき."
+          "note": "Read だいすき.",
+          "old": "{大好|だいす}き"
         },
         {
-          "jp": "{上手|じょうず}",
+          "jp": "じょうず",
           "en": "good at, skilful",
-          "note": "Read じょうず."
+          "note": "Read じょうず.",
+          "old": "{上手|じょうず}"
         },
         {
-          "jp": "{下手|へた}",
+          "jp": "へた",
           "en": "not good at, unskilled",
-          "note": "Read へた."
+          "note": "Read へた.",
+          "old": "{下手|へた}"
         },
         {
           "g": "Fine"
         },
         {
-          "jp": "{大丈夫|だいじょうぶ}",
+          "jp": "だいじょうぶ",
           "en": "all right, fine",
-          "note": "Read だいじょうぶ. {大丈夫|だいじょうぶ}ですか? is “are you all right?”."
+          "note": "Read だいじょうぶ. だいじょうぶですか? is “are you all right?”.",
+          "old": "{大丈夫|だいじょうぶ}"
         },
         {
           "g": "Words to go with them"
         },
         {
-          "jp": "{所|ところ}",
+          "jp": "ところ",
           "en": "place",
-          "note": "Read ところ."
+          "note": "Read ところ.",
+          "old": "{所|ところ}"
         },
         {
-          "jp": "{食|た}べ{物|もの}",
+          "jp": "{食|た}べもの",
           "en": "food",
-          "note": "Read たべもの."
+          "note": "Read たべもの.",
+          "old": "{食|た}べ{物|もの}"
         },
         {
-          "jp": "{飲|の}み{物|もの}",
+          "jp": "のみもの",
           "en": "drink",
-          "note": "Read のみもの."
+          "note": "Read のみもの.",
+          "old": "{飲|の}み{物|もの}"
         },
         {
           "g": "What kind of …?"
@@ -989,7 +1064,7 @@
         {
           "jp": "どんな",
           "en": "what kind of …?",
-          "note": "It always stands in front of a noun: どんな {町|まち}ですか is “what kind of town is it?”."
+          "note": "It always stands in front of a noun: どんな まちですか is “what kind of town is it?”."
         }
       ]
     },
@@ -1002,7 +1077,7 @@
       "blocks": [
         {
           "k": "p",
-          "x": "The adjectives of the last vocabulary step ({静|しず}か, きれい, {有名|ゆうめい} …) do not end in い. They are the **second group**, called **な-adjectives**. They behave like nouns: after them you use **です**, **じゃありません**, **でした** and **じゃありませんでした**, just as after {学生|がくせい} or {休|やす}み."
+          "x": "The adjectives of the last vocabulary step (しずか, きれい, ゆうめい …) do not end in い. They are the **second group**, called **な-adjectives**. They behave like nouns: after them you use **です**, **じゃありません**, **でした** and **じゃありませんでした**, just as after {学生|がくせい} or {休|やす}み."
         },
         {
           "k": "table",
@@ -1012,16 +1087,16 @@
           ],
           "rows": [
             [
-              "{静|しず}かです",
-              "{静|しず}かじゃありません"
+              "しずかです",
+              "しずかじゃありません"
             ],
             [
-              "{親切|しんせつ}です",
-              "{親切|しんせつ}じゃありません"
+              "しんせつです",
+              "しんせつじゃありません"
             ],
             [
-              "{有名|ゆうめい}です",
-              "{有名|ゆうめい}じゃありません"
+              "ゆうめいです",
+              "ゆうめいじゃありません"
             ]
           ]
         },
@@ -1033,42 +1108,42 @@
           ],
           "rows": [
             [
-              "{静|しず}かでした",
-              "{静|しず}かじゃありませんでした"
+              "しずかでした",
+              "しずかじゃありませんでした"
             ],
             [
-              "{親切|しんせつ}でした",
-              "{親切|しんせつ}じゃありませんでした"
+              "しんせつでした",
+              "しんせつじゃありませんでした"
             ],
             [
-              "{有名|ゆうめい}でした",
-              "{有名|ゆうめい}じゃありませんでした"
+              "ゆうめいでした",
+              "ゆうめいじゃありませんでした"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "この {町|まち}は {静|しず}かです。",
+          "jp": "この まちは しずかです。",
           "en": "This town is quiet."
         },
         {
           "k": "ex",
-          "jp": "あの {人|ひと}は {親切|しんせつ}です。",
+          "jp": "あの {人|ひと}は しんせつです。",
           "en": "That person is kind."
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}の {部屋|へや}は きれいじゃありません。",
+          "jp": "わたしの へやは きれいじゃありません。",
           "en": "My room is not tidy."
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {暇|ひま}でした。",
+          "jp": "きのうは ひまでした。",
           "en": "I was free yesterday."
         },
         {
           "k": "ex",
-          "jp": "{先週|せんしゅう}は {暇|ひま}じゃありませんでした。",
+          "jp": "せんしゅうは ひまじゃありませんでした。",
           "en": "I was not free last week."
         },
         {
@@ -1081,22 +1156,22 @@
         },
         {
           "k": "ex",
-          "jp": "{静|しず}かな {町|まち}です。",
+          "jp": "しずかな まちです。",
           "en": "It is a quiet town."
         },
         {
           "k": "ex",
-          "jp": "きれいな {公園|こうえん}ですね。",
+          "jp": "きれいな こうえんですね。",
           "en": "It is a pretty park, is it not?"
         },
         {
           "k": "ex",
-          "jp": "{京都|きょうと}は {有名|ゆうめい}な {町|まち}です。",
+          "jp": "きょうとは ゆうめいな まちです。",
           "en": "Kyoto is a famous town."
         },
         {
           "k": "ex",
-          "jp": "{元気|げんき}な {先生|せんせい}ですね。",
+          "jp": "げんきな {先生|せんせい}ですね。",
           "en": "She is a lively teacher, is she not?"
         },
         {
@@ -1111,34 +1186,34 @@
           ],
           "rows": [
             [
-              "{新|あたら}しい {本|ほん}",
-              "{静|しず}かな {町|まち}"
+              "あたらしい {本|ほん}",
+              "しずかな まち"
             ],
             [
-              "{新|あたら}しいです",
-              "{静|しず}かです"
+              "あたらしいです",
+              "しずかです"
             ],
             [
-              "{新|あたら}しくないです",
-              "{静|しず}かじゃありません"
+              "あたらしくないです",
+              "しずかじゃありません"
             ],
             [
-              "{新|あたら}しかったです",
-              "{静|しず}かでした"
+              "あたらしかったです",
+              "しずかでした"
             ]
           ]
         },
         {
           "k": "warn",
-          "x": "**きれい** and **きらい** end in い, but they are な-adjectives: きれいな {部屋|へや}, きれいじゃありません. When an adjective ends in い and the forms do not fit, check whether it is one of these two."
+          "x": "**きれい** and **きらい** end in い, but they are な-adjectives: きれいな へや, きれいじゃありません. When an adjective ends in い and the forms do not fit, check whether it is one of these two."
         },
         {
           "k": "note",
-          "x": "{好|す}き, きらい, {上手|じょうず} and {下手|へた} are な-adjectives too. They have a pattern of their own with が, which you learn soon."
+          "x": "すき, きらい, じょうず and へた are な-adjectives too. They have a pattern of their own with が, which you learn soon."
         },
         {
           "k": "tip",
-          "x": "Most words for a place or a person ({静|しず}か, {有名|ゆうめい}, {親切|しんせつ}) are な-adjectives, and most words for how something feels ({暑|あつ}い, {甘|あま}い, {重|おも}い) are い-adjectives. This is only a tendency, so learn each word together with its group."
+          "x": "Most words for a place or a person (しずか, ゆうめい, しんせつ) are な-adjectives, and most words for how something feels (あつい, あまい, おもい) are い-adjectives. This is only a tendency, so learn each word together with its group."
         }
       ],
       "exercises": [
@@ -1146,8 +1221,8 @@
           "t": "mc",
           "q": "Which word is a な-adjective?",
           "opts": [
-            "{静|しず}か",
-            "{新|あたら}しい",
+            "しずか",
+            "あたらしい",
             "{高|たか}い"
           ],
           "a": 0
@@ -1155,7 +1230,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "きれい＿ {部屋|へや}です。",
+          "jp": "きれい＿ へやです。",
           "en": "It is a tidy room.",
           "a": [
             "な"
@@ -1164,7 +1239,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "この {町|まち}は {静|しず}か＿＿＿＿＿＿＿。",
+          "jp": "この まちは しずか＿＿＿＿＿＿＿。",
           "en": "This town is not quiet.",
           "a": [
             "じゃありません",
@@ -1174,7 +1249,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{昨日|きのう}は {暇|ひま}＿＿＿。",
+          "jp": "きのうは ひま＿＿＿。",
           "en": "I was free yesterday.",
           "a": [
             "でした"
@@ -1185,39 +1260,52 @@
           "q": "Say it in Japanese.",
           "en": "This is a quiet town.",
           "a": [
-            "これは {静|しず}かな {町|まち}です。"
+            "これは しずかな まちです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "これは {静|しず}かな {町|まち}です。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "That person is kind.",
           "a": [
+            "あの {人|ひと}は しんせつです。",
+            "{人|ひと}は しんせつです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "あの {人|ひと}は {親切|しんせつ}です。",
             "{人|ひと}は {親切|しんせつ}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "My room is not tidy.",
           "a": [
+            "わたしの へやは きれいじゃありません。",
+            "わたしの へやは きれいではありません。",
+            "へやは きれいじゃありません。",
+            "へやは きれいではありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}の {部屋|へや}は きれいじゃありません。",
             "{私|わたし}の {部屋|へや}は きれいではありません。",
             "{部屋|へや}は きれいじゃありません。",
             "{部屋|へや}は きれいではありません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{静|しず}かな {町|まち}です。",
-            "{静|しず}かい {町|まち}です。",
-            "{静|しず}かの {町|まち}です。"
+            "しずかな まちです。",
+            "しずかい まちです。",
+            "しずかの まちです。"
           ],
           "a": 0
         },
@@ -1225,33 +1313,33 @@
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{新|あたら}しいな {本|ほん}です。",
-            "{新|あたら}しい {本|ほん}です。",
+            "あたらしいな {本|ほん}です。",
+            "あたらしい {本|ほん}です。",
             "きれいな {本|ほん}です。"
           ],
           "a": 0,
-          "why": "Only a な-adjective takes な. {新|あたら}しい is an い-adjective."
+          "why": "Only a な-adjective takes な. あたらしい is an い-adjective."
         },
         {
           "t": "mc",
           "q": "Which word ends in い but is a な-adjective?",
           "opts": [
             "きれい",
-            "{新|あたら}しい",
+            "あたらしい",
             "{高|たか}い"
           ],
           "a": 0,
-          "why": "きれい belongs to the second group: きれいな {部屋|へや}."
+          "why": "きれい belongs to the second group: きれいな へや."
         },
         {
           "t": "order",
           "q": "Put the words in order.",
           "en": "Kyoto is a famous town.",
           "w": [
-            "{京都|きょうと}",
+            "きょうと",
             "は",
-            "{有名|ゆうめい}な",
-            "{町|まち}",
+            "ゆうめいな",
+            "まち",
             "です"
           ],
           "x": [
@@ -1262,32 +1350,36 @@
         {
           "t": "fill",
           "q": "Say no. Type your answer.",
-          "jp": "この {町|まち}は {静|しず}かですか。",
+          "jp": "この まちは しずかですか。",
           "a": [
+            "いいえ、しずかじゃありません。",
+            "いいえ、しずかではありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "いいえ、{静|しず}かじゃありません。",
             "いいえ、{静|しず}かではありません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "match",
           "q": "Match the opposites.",
           "pairs": [
             [
-              "{静|しず}か",
+              "しずか",
               "にぎやか"
             ],
             [
-              "{好|す}き",
+              "すき",
               "きらい"
             ],
             [
-              "{上手|じょうず}",
-              "{下手|へた}"
+              "じょうず",
+              "へた"
             ],
             [
-              "{忙|いそが}しい",
-              "{暇|ひま}"
+              "いそがしい",
+              "ひま"
             ]
           ]
         }
@@ -1331,27 +1423,27 @@
         },
         {
           "k": "ex",
-          "jp": "この {町|まち}は とても {静|しず}かです。",
+          "jp": "この まちは とても しずかです。",
           "en": "This town is very quiet."
         },
         {
           "k": "ex",
-          "jp": "{今日|きょう}は ちょっと {寒|さむ}いです。",
+          "jp": "{今日|きょう}は ちょっと さむいです。",
           "en": "It is a bit cold today."
         },
         {
           "k": "ex",
-          "jp": "この {部屋|へや}は あまり {広|ひろ}くないです。",
+          "jp": "この へやは あまり ひろくないです。",
           "en": "This room is not very spacious."
         },
         {
           "k": "ex",
-          "jp": "あの {先生|せんせい}は あまり {親切|しんせつ}じゃありません。",
+          "jp": "あの {先生|せんせい}は あまり しんせつじゃありません。",
           "en": "That teacher is not very kind."
         },
         {
           "k": "ex",
-          "jp": "この {辞書|じしょ}は ぜんぜん よくないです。",
+          "jp": "この じしょは ぜんぜん よくないです。",
           "en": "This dictionary is not good at all."
         },
         {
@@ -1368,22 +1460,22 @@
         },
         {
           "k": "ex",
-          "jp": "この {店|みせ}は {安|やす}いですが、おいしくないです。",
+          "jp": "この みせは やすいですが、おいしくないです。",
           "en": "This shop is cheap, but the food is not good."
         },
         {
           "k": "ex",
-          "jp": "{部屋|へや}は {小|ちい}さいですが、きれいです。",
+          "jp": "へやは {小|ちい}さいですが、きれいです。",
           "en": "The room is small, but it is tidy."
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}から {遠|とお}いけど、{静|しず}かです。",
+          "jp": "えきから とおいけど、しずかです。",
           "en": "It is far from the station, but it is quiet."
         },
         {
           "k": "ex",
-          "jp": "この {本|ほん}は {面白|おもしろ}いです。でも、ちょっと {難|むずか}しいです。",
+          "jp": "この {本|ほん}は おもしろいです。でも、ちょっと むずかしいです。",
           "en": "This book is interesting. But it is a bit difficult."
         },
         {
@@ -1400,27 +1492,27 @@
         },
         {
           "k": "ex",
-          "jp": "{京都|きょうと}は どんな {町|まち}ですか。",
+          "jp": "きょうとは どんな まちですか。",
           "en": "What kind of town is Kyoto?"
         },
         {
           "k": "ex",
-          "jp": "とても {有名|ゆうめい}な {町|まち}です。",
+          "jp": "とても ゆうめいな まちです。",
           "en": "It is a very famous town."
         },
         {
           "k": "ex",
-          "jp": "どんな {部屋|へや}ですか。",
+          "jp": "どんな へやですか。",
           "en": "What kind of room is it?"
         },
         {
           "k": "ex",
-          "jp": "{新|あたら}しい {部屋|へや}は どうですか。",
+          "jp": "あたらしい へやは どうですか。",
           "en": "How is your new room?"
         },
         {
           "k": "tip",
-          "x": "どんな always has a noun after it and どう never does. どんな {町|まち}ですか and {町|まち}は どうですか ask almost the same thing."
+          "x": "どんな always has a noun after it and どう never does. どんな まちですか and まちは どうですか ask almost the same thing."
         }
       ],
       "exercises": [
@@ -1447,7 +1539,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "この {町|まち}は ＿＿＿ {静|しず}かです。",
+          "jp": "この まちは ＿＿＿ しずかです。",
           "en": "This town is very quiet.",
           "a": [
             "とても"
@@ -1456,7 +1548,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "この {部屋|へや}は ＿＿＿ {広|ひろ}くないです。",
+          "jp": "この へやは ＿＿＿ ひろくないです。",
           "en": "This room is not very spacious.",
           "a": [
             "あまり"
@@ -1465,7 +1557,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{安|やす}いです＿、おいしくないです。",
+          "jp": "やすいです＿、おいしくないです。",
           "en": "It is cheap, but it is not good.",
           "a": [
             "が"
@@ -1477,41 +1569,56 @@
           "q": "Say it in Japanese.",
           "en": "This room is not very spacious.",
           "a": [
+            "この へやは あまり ひろくないです。",
+            "へやは あまり ひろくないです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "この {部屋|へや}は あまり {広|ひろ}くないです。",
             "{部屋|へや}は あまり {広|ひろ}くないです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "It is a bit cold today.",
           "a": [
-            "{今日|きょう}は ちょっと {寒|さむ}いです。"
+            "{今日|きょう}は ちょっと さむいです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{今日|きょう}は ちょっと {寒|さむ}いです。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "The room is small, but it is tidy.",
           "a": [
+            "その へやは {小|ちい}さいですが、きれいです。",
+            "その へやは {小|ちい}さいですけど、きれいです。",
+            "その へやは {小|ちい}さいけど、きれいです。",
+            "へやは {小|ちい}さいですが、きれいです。",
+            "へやは {小|ちい}さいですけど、きれいです。",
+            "へやは {小|ちい}さいけど、きれいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "その {部屋|へや}は {小|ちい}さいですが、きれいです。",
             "その {部屋|へや}は {小|ちい}さいですけど、きれいです。",
             "その {部屋|へや}は {小|ちい}さいけど、きれいです。",
             "{部屋|へや}は {小|ちい}さいですが、きれいです。",
             "{部屋|へや}は {小|ちい}さいですけど、きれいです。",
             "{部屋|へや}は {小|ちい}さいけど、きれいです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "この {店|みせ}は あまり {安|やす}くないです。",
-            "この {店|みせ}は あまり {安|やす}いです。",
-            "この {店|みせ}は あまり {安|やす}いでした。"
+            "この みせは あまり やすくないです。",
+            "この みせは あまり やすいです。",
+            "この みせは あまり やすいでした。"
           ],
           "a": 0,
           "why": "あまり needs a negative ending."
@@ -1531,8 +1638,8 @@
           "t": "mc",
           "q": "How do you ask “What kind of town is it?”",
           "opts": [
-            "どんな {町|まち}ですか。",
-            "どう {町|まち}ですか。",
+            "どんな まちですか。",
+            "どう まちですか。",
             "どんな ですか。"
           ],
           "a": 0
@@ -1542,8 +1649,8 @@
           "q": "Put the words in order.",
           "en": "How is the new room?",
           "w": [
-            "{新|あたら}しい",
-            "{部屋|へや}",
+            "あたらしい",
+            "へや",
             "は",
             "どうですか"
           ],
@@ -1556,9 +1663,12 @@
           "t": "fill",
           "q": "Ask what kind of room it is.",
           "a": [
-            "どんな {部屋|へや}ですか。"
+            "どんな へやですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "どんな {部屋|へや}ですか。"
+          ]
         }
       ]
     },
@@ -1571,40 +1681,40 @@
       "blocks": [
         {
           "k": "p",
-          "x": "Four な-adjectives tell what you like and what you can do: **{好|す}き** (like), **きらい** (dislike), **{上手|じょうず}** (good at) and **{下手|へた}** (not good at). The thing you like, or are good at, is marked by **が**, not by を."
+          "x": "Four な-adjectives tell what you like and what you can do: **すき** (like), **きらい** (dislike), **じょうず** (good at) and **へた** (not good at). The thing you like, or are good at, is marked by **が**, not by を."
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {音楽|おんがく}が {好|す}きです。",
+          "jp": "わたしは おんがくが すきです。",
           "en": "I like music.",
           "gl": [
             [
-              "{私|わたし}は",
+              "わたしは",
               "I (the topic)"
             ],
             [
-              "{音楽|おんがく}が",
+              "おんがくが",
               "music (the thing I like)"
             ],
             [
-              "{好|す}きです",
+              "すきです",
               "like"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "ケンさんは ピアノが {上手|じょうず}です。",
+          "jp": "ケンさんは ピアノが じょうずです。",
           "en": "Ken is good at the piano."
         },
         {
           "k": "ex",
-          "jp": "メイさんは {野菜|やさい}が きらいです。",
+          "jp": "メイさんは やさいが きらいです。",
           "en": "Mei dislikes vegetables."
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {料理|りょうり}が {下手|へた}です。",
+          "jp": "わたしは りょうりが へたです。",
           "en": "I am not good at cooking."
         },
         {
@@ -1613,22 +1723,22 @@
         },
         {
           "k": "ex",
-          "jp": "{何|なに}が {好|す}きですか。",
+          "jp": "{何|なに}が すきですか。",
           "en": "What do you like?"
         },
         {
           "k": "ex",
-          "jp": "どんな {音楽|おんがく}が {好|す}きですか。",
+          "jp": "どんな おんがくが すきですか。",
           "en": "What kind of music do you like?"
         },
         {
           "k": "ex",
-          "jp": "{静|しず}かな {音楽|おんがく}が {好|す}きです。",
+          "jp": "しずかな おんがくが すきです。",
           "en": "I like quiet music."
         },
         {
           "k": "ex",
-          "jp": "ジョンさんは {何|なに}が {上手|じょうず}ですか。",
+          "jp": "ジョンさんは {何|なに}が じょうずですか。",
           "en": "What is John good at?"
         },
         {
@@ -1637,21 +1747,21 @@
         },
         {
           "k": "p",
-          "x": "Use the small words of the last step: とても {好|す}きです, あまり {好|す}きじゃありません. For “love” there is the word **{大好|だいす}き**."
+          "x": "Use the small words of the last step: とても すきです, あまり すきじゃありません. For “love” there is the word **だいすき**."
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {日本|にほん}の {料理|りょうり}が {大好|だいす}きです。",
+          "jp": "わたしは {日本|にほん}の りょうりが だいすきです。",
           "en": "I love Japanese food."
         },
         {
           "k": "ex",
-          "jp": "{魚|さかな}は あまり {好|す}きじゃありません。",
+          "jp": "さかなは あまり すきじゃありません。",
           "en": "I do not like fish very much."
         },
         {
           "k": "ex",
-          "jp": "メイさんは {英語|えいご}が とても {上手|じょうず}です。",
+          "jp": "メイさんは えいごが とても じょうずです。",
           "en": "Mei is very good at English."
         },
         {
@@ -1660,16 +1770,16 @@
         },
         {
           "k": "p",
-          "x": "The **は** marks the topic and the **が** marks the thing you like. When you compare two things, は can also mark them: {魚|さかな}は {好|す}きですが、{肉|にく}は きらいです."
+          "x": "The **は** marks the topic and the **が** marks the thing you like. When you compare two things, は can also mark them: さかなは すきですが、にくは きらいです."
         },
         {
           "k": "ex",
-          "jp": "{魚|さかな}は {好|す}きですが、{肉|にく}は きらいです。",
+          "jp": "さかなは すきですが、にくは きらいです。",
           "en": "I like fish, but I do not like meat."
         },
         {
           "k": "warn",
-          "x": "{好|す}き, きらい, {上手|じょうず} and {下手|へた} take **が**. {日本語|にほんご}を {好|す}きです is wrong: say {日本語|にほんご}が {好|す}きです. With ordinary verbs you still use を: {日本語|にほんご}を {勉強|べんきょう}します."
+          "x": "すき, きらい, じょうず and へた take **が**. {日本語|にほんご}を すきです is wrong: say {日本語|にほんご}が すきです. With ordinary verbs you still use を: {日本語|にほんご}を べんきょうします."
         },
         {
           "k": "h",
@@ -1686,7 +1796,7 @@
         },
         {
           "k": "ex",
-          "jp": "{先生|せんせい}の {英語|えいご}が よく {分|わ}かりません。",
+          "jp": "{先生|せんせい}の えいごが よく {分|わ}かりません。",
           "en": "I do not understand the teacher’s English very well."
         },
         {
@@ -1724,7 +1834,7 @@
       "exercises": [
         {
           "t": "mc",
-          "q": "Which particle goes with {好|す}きです?",
+          "q": "Which particle goes with すきです?",
           "opts": [
             "が",
             "を",
@@ -1735,7 +1845,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}は {音楽|おんがく}＿ {好|す}きです。",
+          "jp": "わたしは おんがく＿ すきです。",
           "en": "I like music.",
           "a": [
             "が"
@@ -1745,7 +1855,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "ケンさんは ピアノ＿ {上手|じょうず}です。",
+          "jp": "ケンさんは ピアノ＿ じょうずです。",
           "en": "Ken is good at the piano.",
           "a": [
             "が"
@@ -1757,45 +1867,71 @@
           "q": "Say it in Japanese.",
           "en": "I like music.",
           "a": [
+            "わたしは おんがくが すきです。",
+            "おんがくが すきです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {音楽|おんがく}が {好|す}きです。",
             "{音楽|おんがく}が {好|す}きです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Mei is good at English.",
           "a": [
+            "メイさんは えいごが とても じょうずです。",
+            "メイさんは えいごが じょうずです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "メイさんは {英語|えいご}が とても {上手|じょうず}です。",
             "メイさんは {英語|えいご}が {上手|じょうず}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I am not good at cooking.",
           "a": [
+            "わたしは りょうりが へたです。",
+            "りょうりが へたです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {料理|りょうり}が {下手|へた}です。",
             "{料理|りょうり}が {下手|へた}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "What do you like?",
           "a": [
-            "{何|なに}が {好|す}きですか。"
+            "{何|なに}が すきですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{何|なに}が {好|す}きですか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I do not like fish very much.",
           "a": [
+            "わたしは さかなが あまり すきじゃありません。",
+            "わたしは さかなが あまり すきではありません。",
+            "わたしは さかなは あまり すきじゃありません。",
+            "わたしは さかなは あまり すきではありません。",
+            "さかなが あまり すきじゃありません。",
+            "さかなが あまり すきではありません。",
+            "さかなは あまり すきじゃありません。",
+            "さかなは あまり すきではありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {魚|さかな}が あまり {好|す}きじゃありません。",
             "{私|わたし}は {魚|さかな}が あまり {好|す}きではありません。",
             "{私|わたし}は {魚|さかな}は あまり {好|す}きじゃありません。",
@@ -1804,16 +1940,15 @@
             "{魚|さかな}が あまり {好|す}きではありません。",
             "{魚|さかな}は あまり {好|す}きじゃありません。",
             "{魚|さかな}は あまり {好|す}きではありません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{日本語|にほんご}が {好|す}きです。",
-            "{日本語|にほんご}を {好|す}きです。",
-            "{日本語|にほんご}に {好|す}きです。"
+            "{日本語|にほんご}が すきです。",
+            "{日本語|にほんご}を すきです。",
+            "{日本語|にほんご}に すきです。"
           ],
           "a": 0
         },
@@ -1821,22 +1956,25 @@
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{日本語|にほんご}が {勉強|べんきょう}します。",
-            "{日本語|にほんご}を {勉強|べんきょう}します。",
+            "{日本語|にほんご}が べんきょうします。",
+            "{日本語|にほんご}を べんきょうします。",
             "{日本語|にほんご}が {分|わ}かります。"
           ],
           "a": 0,
-          "why": "{勉強|べんきょう}します takes を. {分|わ}かります takes が."
+          "why": "べんきょうします takes を. {分|わ}かります takes が."
         },
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{私|わたし}は ラーメンが ＿＿＿です。",
+          "jp": "わたしは ラーメンが ＿＿＿です。",
           "en": "I love ramen.",
           "a": [
-            "{大好|だいす}き"
+            "だいすき"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{大好|だいす}き"
+          ]
         },
         {
           "t": "order",
@@ -1857,9 +1995,12 @@
           "t": "fill",
           "q": "Ask: “What kind of music do you like?”",
           "a": [
-            "どんな {音楽|おんがく}が {好|す}きですか。"
+            "どんな おんがくが すきですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "どんな {音楽|おんがく}が {好|す}きですか。"
+          ]
         },
         {
           "t": "mc",
@@ -1879,7 +2020,7 @@
       "title": "Weather, seasons and colours",
       "sub": "Talk about the weather and the four seasons, and name the colours",
       "min": 9,
-      "intro": "Weather and seasons are the first things people talk about, in Japan as everywhere. This step also gives you the colour words. Most colours are adjectives that end in い ({赤|あか}い, {青|あお}い), and a few, like {緑|みどり}, are nouns.",
+      "intro": "Weather and seasons are the first things people talk about, in Japan as everywhere. This step also gives you the colour words. Most colours are adjectives that end in い (あかい, あおい), and a few, like みどり, are nouns.",
       "items": [
         {
           "g": "Weather"
@@ -1890,14 +2031,16 @@
           "note": "Also means “fine weather”: いい {天気|てんき}ですね is “nice weather, is it not?”."
         },
         {
-          "jp": "{晴|は}れ",
+          "jp": "はれ",
           "en": "fine weather, sunshine",
-          "note": "Read はれ."
+          "note": "Read はれ.",
+          "old": "{晴|は}れ"
         },
         {
-          "jp": "{曇|くも}り",
+          "jp": "くもり",
           "en": "cloudy weather",
-          "note": "Read くもり."
+          "note": "Read くもり.",
+          "old": "{曇|くも}り"
         },
         {
           "jp": "{雨|あめ}",
@@ -1905,85 +2048,99 @@
           "note": "Read あめ."
         },
         {
-          "jp": "{雪|ゆき}",
+          "jp": "ゆき",
           "en": "snow",
-          "note": "Read ゆき."
+          "note": "Read ゆき.",
+          "old": "{雪|ゆき}"
         },
         {
-          "jp": "{風|かぜ}",
+          "jp": "かぜ",
           "en": "wind",
-          "note": "Read かぜ."
+          "note": "Read かぜ.",
+          "old": "{風|かぜ}"
         },
         {
           "g": "The four seasons"
         },
         {
-          "jp": "{春|はる}",
+          "jp": "はる",
           "en": "spring",
-          "note": "Read はる."
+          "note": "Read はる.",
+          "old": "{春|はる}"
         },
         {
-          "jp": "{夏|なつ}",
+          "jp": "なつ",
           "en": "summer",
-          "note": "Read なつ. You know it from {夏休|なつやす}み."
+          "note": "Read なつ. You know it from なつやすみ.",
+          "old": "{夏|なつ}"
         },
         {
-          "jp": "{秋|あき}",
+          "jp": "あき",
           "en": "autumn",
-          "note": "Read あき."
+          "note": "Read あき.",
+          "old": "{秋|あき}"
         },
         {
-          "jp": "{冬|ふゆ}",
+          "jp": "ふゆ",
           "en": "winter",
-          "note": "Read ふゆ. You know it from {冬休|ふゆやす}み."
+          "note": "Read ふゆ. You know it from ふゆやすみ.",
+          "old": "{冬|ふゆ}"
         },
         {
           "g": "Warm and cool"
         },
         {
-          "jp": "{暖|あたた}かい",
+          "jp": "あたたかい",
           "en": "warm",
-          "note": "Read あたたかい. For the weather and for rooms."
+          "note": "Read あたたかい. For the weather and for rooms.",
+          "old": "{暖|あたた}かい"
         },
         {
-          "jp": "{涼|すず}しい",
+          "jp": "すずしい",
           "en": "cool, pleasantly cool",
-          "note": "Read すずしい. A cool that feels good, not a cold one."
+          "note": "Read すずしい. A cool that feels good, not a cold one.",
+          "old": "{涼|すず}しい"
         },
         {
           "g": "A lot and a little"
         },
         {
-          "jp": "{多|おお}い",
+          "jp": "おおい",
           "en": "many, much, a lot",
-          "note": "This adjective stays at the end of the sentence, and it is not used in front of a noun. The next step shows the pattern."
+          "note": "This adjective stays at the end of the sentence, and it is not used in front of a noun. The next step shows the pattern.",
+          "old": "{多|おお}い"
         },
         {
-          "jp": "{少|すく}ない",
+          "jp": "すくない",
           "en": "few, little",
-          "note": "Read すくない. The opposite of {多|おお}い."
+          "note": "Read すくない. The opposite of おおい.",
+          "old": "{少|すく}ない"
         },
         {
           "g": "Colours"
         },
         {
-          "jp": "{色|いろ}",
+          "jp": "いろ",
           "en": "colour",
-          "note": "Read いろ."
+          "note": "Read いろ.",
+          "old": "{色|いろ}"
         },
         {
-          "jp": "{何色|なにいろ}",
-          "en": "what colour?"
+          "jp": "なにいろ",
+          "en": "what colour?",
+          "old": "{何色|なにいろ}"
         },
         {
-          "jp": "{赤|あか}い",
+          "jp": "あかい",
           "en": "red",
-          "note": "Read あかい."
+          "note": "Read あかい.",
+          "old": "{赤|あか}い"
         },
         {
-          "jp": "{青|あお}い",
+          "jp": "あおい",
           "en": "blue",
-          "note": "Read あおい."
+          "note": "Read あおい.",
+          "old": "{青|あお}い"
         },
         {
           "jp": "{白|しろ}い",
@@ -1991,24 +2148,28 @@
           "note": "Read しろい."
         },
         {
-          "jp": "{黒|くろ}い",
+          "jp": "くろい",
           "en": "black",
-          "note": "Read くろい."
+          "note": "Read くろい.",
+          "old": "{黒|くろ}い"
         },
         {
-          "jp": "{黄色|きいろ}い",
+          "jp": "きいろい",
           "en": "yellow",
-          "note": "Read きいろい. {黄色|きいろ} on its own is the noun."
+          "note": "Read きいろい. きいろ on its own is the noun.",
+          "old": "{黄色|きいろ}い"
         },
         {
-          "jp": "{茶色|ちゃいろ}い",
+          "jp": "ちゃいろい",
           "en": "brown",
-          "note": "Read ちゃいろい. {茶色|ちゃいろ} on its own is the noun."
+          "note": "Read ちゃいろい. ちゃいろ on its own is the noun.",
+          "old": "{茶色|ちゃいろ}い"
         },
         {
-          "jp": "{緑|みどり}",
+          "jp": "みどり",
           "en": "green",
-          "note": "Read みどり. It is a noun, so you say {緑|みどり}の かばん, not {緑|みどり}い."
+          "note": "Read みどり. It is a noun, so you say みどりの かばん, not みどりい.",
+          "old": "{緑|みどり}"
         }
       ]
     },
@@ -2021,7 +2182,7 @@
       "blocks": [
         {
           "k": "p",
-          "x": "Ask about the weather with **{天気|てんき}**. The answer can be a noun ({晴|は}れ, {雨|あめ}, {雪|ゆき}, {曇|くも}り) or an adjective ({暑|あつ}い, {寒|さむ}い, {暖|あたた}かい)."
+          "x": "Ask about the weather with **{天気|てんき}**. The answer can be a noun (はれ, {雨|あめ}, ゆき, くもり) or an adjective (あつい, さむい, あたたかい)."
         },
         {
           "k": "ex",
@@ -2030,7 +2191,7 @@
         },
         {
           "k": "ex",
-          "jp": "{晴|は}れです。とても {暖|あたた}かいです。",
+          "jp": "はれです。とても あたたかいです。",
           "en": "It is fine. It is very warm."
         },
         {
@@ -2040,7 +2201,7 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {雨|あめ}でした。",
+          "jp": "きのうは {雨|あめ}でした。",
           "en": "Yesterday it rained."
         },
         {
@@ -2049,53 +2210,53 @@
         },
         {
           "k": "p",
-          "x": "Rain and snow are said to **fall**: the verb is {降|お}ります, and the weather word takes **が**: {雨|あめ}が {降|お}ります."
+          "x": "Rain and snow are said to **fall**: the verb is おります, and the weather word takes **が**: {雨|あめ}が おります."
         },
         {
           "k": "ex",
-          "jp": "{明日|あした}は {雨|あめ}が {降|ふ}ります。",
+          "jp": "あしたは {雨|あめ}が ふります。",
           "en": "It will rain tomorrow."
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {雪|ゆき}が {降|ふ}りました。",
+          "jp": "きのうは ゆきが ふりました。",
           "en": "It snowed yesterday."
         },
         {
           "k": "ex",
-          "jp": "{今朝|けさ}は {雨|あめ}が {降|ふ}りませんでした。",
+          "jp": "けさは {雨|あめ}が ふりませんでした。",
           "en": "It did not rain this morning."
         },
         {
           "k": "note",
-          "x": "You know {降|お}ります from chapter 4, where it means “get off” and is read おります. The kanji is the same, but for rain and snow it is read **ふります**."
+          "x": "You know おります from chapter 4, where it means “get off” and is read おります. The kanji is the same, but for rain and snow it is read **ふります**."
         },
         {
           "k": "h",
-          "x": "A lot and a little: {多|おお}い・{少|すく}ない"
+          "x": "A lot and a little: おおい・すくない"
         },
         {
           "k": "p",
-          "x": "**{多|おお}い** and **{少|すく}ない** stay at the end of the sentence. What there is a lot of, or a little of, takes **が**."
+          "x": "**おおい** and **すくない** stay at the end of the sentence. What there is a lot of, or a little of, takes **が**."
         },
         {
           "k": "ex",
-          "jp": "{冬|ふゆ}は {雪|ゆき}が {多|おお}いです。",
+          "jp": "ふゆは ゆきが おおいです。",
           "en": "There is a lot of snow in winter."
         },
         {
           "k": "ex",
-          "jp": "{夏|なつ}は {雨|あめ}が {少|すく}ないです。",
+          "jp": "なつは {雨|あめ}が すくないです。",
           "en": "There is little rain in summer."
         },
         {
           "k": "ex",
-          "jp": "この {町|まち}は {公園|こうえん}が {多|おお}いです。",
+          "jp": "この まちは こうえんが おおいです。",
           "en": "This town has many parks."
         },
         {
           "k": "note",
-          "x": "You do not put {多|おお}い in front of a noun. Say {雪|ゆき}が {多|おお}いです, and never {多|おお}い {雪|ゆき}."
+          "x": "You do not put おおい in front of a noun. Say ゆきが おおいです, and never おおい ゆき."
         },
         {
           "k": "h",
@@ -2103,17 +2264,17 @@
         },
         {
           "k": "ex",
-          "jp": "{日本|にほん}の {春|はる}は {暖|あたた}かいです。",
+          "jp": "{日本|にほん}の はるは あたたかいです。",
           "en": "Spring in Japan is warm."
         },
         {
           "k": "ex",
-          "jp": "{夏|なつ}は とても {暑|あつ}いですが、{秋|あき}は {涼|すず}しいです。",
+          "jp": "なつは とても あついですが、あきは すずしいです。",
           "en": "Summer is very hot, but autumn is cool."
         },
         {
           "k": "ex",
-          "jp": "{冬|ふゆ}は {寒|さむ}いですが、{雪|ゆき}が きれいです。",
+          "jp": "ふゆは さむいですが、ゆきが きれいです。",
           "en": "Winter is cold, but the snow is pretty."
         },
         {
@@ -2132,36 +2293,36 @@
           ],
           "rows": [
             [
-              "{暑|あつ}い",
-              "{暑|あつ}く なります"
+              "あつい",
+              "あつく なります"
             ],
             [
-              "{寒|さむ}い",
-              "{寒|さむ}く なります"
+              "さむい",
+              "さむく なります"
             ],
             [
               "きれい",
               "きれいに なります"
             ],
             [
-              "{春|はる}",
-              "{春|はる}に なります"
+              "はる",
+              "はるに なります"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "{明日|あした}は {寒|さむ}く なります。",
+          "jp": "あしたは さむく なります。",
           "en": "Tomorrow it will get cold."
         },
         {
           "k": "ex",
-          "jp": "{春|はる}に なりました。{暖|あたた}かく なりました。",
+          "jp": "はるに なりました。あたたかく なりました。",
           "en": "Spring has come. It has become warm."
         },
         {
           "k": "ex",
-          "jp": "この {町|まち}は きれいに なりました。",
+          "jp": "この まちは きれいに なりました。",
           "en": "This town has become pretty."
         },
         {
@@ -2170,36 +2331,36 @@
         },
         {
           "k": "p",
-          "x": "Most colour words are い-adjectives: {赤|あか}い, {青|あお}い, {白|しろ}い, {黒|くろ}い, {黄色|きいろ}い and {茶色|ちゃいろ}い. {緑|みどり} is a noun, so it takes **の**: {緑|みどり}の かばん. Ask with **{何色|なにいろ}**."
+          "x": "Most colour words are い-adjectives: あかい, あおい, {白|しろ}い, くろい, きいろい and ちゃいろい. みどり is a noun, so it takes **の**: みどりの かばん. Ask with **なにいろ**."
         },
         {
           "k": "ex",
-          "jp": "これは {何色|なにいろ}ですか。",
+          "jp": "これは なにいろですか。",
           "en": "What colour is this?"
         },
         {
           "k": "ex",
-          "jp": "{赤|あか}いです。",
+          "jp": "あかいです。",
           "en": "It is red."
         },
         {
           "k": "ex",
-          "jp": "{黒|くろ}い {靴|くつ}を {買|か}いました。",
+          "jp": "くろい くつを かいました。",
           "en": "I bought black shoes."
         },
         {
           "k": "ex",
-          "jp": "あの {白|しろ}い {傘|かさ}は {私|わたし}のです。",
+          "jp": "あの {白|しろ}い かさは わたしのです。",
           "en": "That white umbrella is mine."
         },
         {
           "k": "ex",
-          "jp": "{緑|みどり}の かばんが いいです。",
+          "jp": "みどりの かばんが いいです。",
           "en": "I would like the green bag."
         },
         {
           "k": "tip",
-          "x": "The words {赤|あか}, {青|あお}, {白|しろ} and {黒|くろ} also exist as nouns without い: {赤|あか}が {好|す}きです is “I like red”."
+          "x": "The words あか, あお, {白|しろ} and くろ also exist as nouns without い: あかが すきです is “I like red”."
         }
       ],
       "exercises": [
@@ -2216,7 +2377,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{明日|あした}は {雨|あめ}＿ {降|ふ}ります。",
+          "jp": "あしたは {雨|あめ}＿ ふります。",
           "en": "It will rain tomorrow.",
           "a": [
             "が"
@@ -2226,7 +2387,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{明日|あした}は {寒|さむ}く＿＿＿＿。",
+          "jp": "あしたは さむく＿＿＿＿。",
           "en": "Tomorrow it will get cold.",
           "a": [
             "なります"
@@ -2236,7 +2397,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "この {町|まち}は きれい＿ なりました。",
+          "jp": "この まちは きれい＿ なりました。",
           "en": "This town has become pretty.",
           "a": [
             "に"
@@ -2247,9 +2408,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{暑|あつ}く なります。",
-            "{暑|あつ}い なります。",
-            "{暑|あつ}に なります。"
+            "あつく なります。",
+            "あつい なります。",
+            "あつに なります。"
           ],
           "a": 0
         },
@@ -2258,39 +2419,49 @@
           "q": "Say it in Japanese.",
           "en": "It snowed yesterday.",
           "a": [
+            "きのうは ゆきが ふりました。",
+            "きのう ゆきが ふりました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{昨日|きのう}は {雪|ゆき}が {降|ふ}りました。",
             "{昨日|きのう} {雪|ゆき}が {降|ふ}りました。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "There is a lot of snow in winter.",
           "a": [
-            "{冬|ふゆ}は {雪|ゆき}が {多|おお}いです。"
+            "ふゆは ゆきが おおいです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{冬|ふゆ}は {雪|ゆき}が {多|おお}いです。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Spring has come.",
           "a": [
-            "{春|はる}に なりました。"
+            "はるに なりました。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{春|はる}に なりました。"
+          ]
         },
         {
           "t": "mc",
           "q": "Which colour word is a noun?",
           "opts": [
-            "{緑|みどり}",
-            "{赤|あか}い",
-            "{青|あお}い"
+            "みどり",
+            "あかい",
+            "あおい"
           ],
           "a": 0,
-          "why": "{緑|みどり} has no い. You say {緑|みどり}の かばん."
+          "why": "みどり has no い. You say みどりの かばん."
         },
         {
           "t": "order",
@@ -2299,7 +2470,7 @@
           "w": [
             "これ",
             "は",
-            "{何色|なにいろ}",
+            "なにいろ",
             "です",
             "か"
           ],
@@ -2312,54 +2483,57 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{冬|ふゆ}は {雪|ゆき}が {多|おお}いです。",
-            "{冬|ふゆ}は {雪|ゆき}を {多|おお}いです。",
-            "{冬|ふゆ}は {多|おお}い {雪|ゆき}です。"
+            "ふゆは ゆきが おおいです。",
+            "ふゆは ゆきを おおいです。",
+            "ふゆは おおい ゆきです。"
           ],
           "a": 0
         },
         {
           "t": "fill",
           "q": "It is red. Type your answer.",
-          "jp": "{何色|なにいろ}ですか。",
+          "jp": "なにいろですか。",
           "a": [
-            "{赤|あか}いです。"
+            "あかいです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{赤|あか}いです。"
+          ]
         },
         {
           "t": "match",
           "q": "Match the seasons.",
           "pairs": [
             [
-              "{春|はる}",
-              "{暖|あたた}かい"
+              "はる",
+              "あたたかい"
             ],
             [
-              "{夏|なつ}",
-              "{暑|あつ}い"
+              "なつ",
+              "あつい"
             ],
             [
-              "{秋|あき}",
-              "{涼|すず}しい"
+              "あき",
+              "すずしい"
             ],
             [
-              "{冬|ふゆ}",
-              "{寒|さむ}い"
+              "ふゆ",
+              "さむい"
             ]
           ]
         },
         {
           "t": "mc",
           "q": "How is this read?",
-          "jp": "{雨|あめ}が {降|ふ}ります。",
+          "jp": "{雨|あめ}が ふります。",
           "opts": [
             "あめが ふります",
             "あめが おります",
             "あめが くだります"
           ],
           "a": 0,
-          "why": "For rain and snow, {降|お}ります is read ふります.",
+          "why": "For rain and snow, おります is read ふります.",
           "plain": 1
         }
       ]
@@ -2374,7 +2548,7 @@
       "lines": [
         {
           "who": "ケン",
-          "jp": "メイさん、{新|あたら}しい {部屋|へや}は どうですか。",
+          "jp": "メイさん、あたらしい へやは どうですか。",
           "en": "Mei, how is your new room?"
         },
         {
@@ -2384,22 +2558,22 @@
         },
         {
           "who": "ケン",
-          "jp": "{駅|えき}から {近|ちか}いですか。",
+          "jp": "えきから ちかいですか。",
           "en": "Is it near the station?"
         },
         {
           "who": "メイ",
-          "jp": "いいえ、あまり {近|ちか}くないです。{歩|ある}いて {二十分|にじゅっぷん} かかります。",
+          "jp": "いいえ、あまり ちかくないです。あるいて {二十分|にじゅっぷん} かかります。",
           "en": "No, it is not very near. It takes twenty minutes on foot."
         },
         {
           "who": "ケン",
-          "jp": "{遠|とお}いですね。{静|しず}かですか。",
+          "jp": "とおいですね。しずかですか。",
           "en": "That is far. Is it quiet?"
         },
         {
           "who": "メイ",
-          "jp": "はい、とても {静|しず}かです。でも、ちょっと {古|ふる}いです。",
+          "jp": "はい、とても しずかです。でも、ちょっと ふるいです。",
           "en": "Yes, very quiet. But it is a bit old."
         },
         {
@@ -2409,22 +2583,22 @@
         },
         {
           "who": "メイ",
-          "jp": "いいえ、{安|やす}いです。{一か月|いっかげつ} {四万円|よんまんえん}です。",
+          "jp": "いいえ、やすいです。{一か月|いっかげつ} {四万円|よんまんえん}です。",
           "en": "No, it is cheap. It is 40,000 yen a month."
         },
         {
           "who": "ケン",
-          "jp": "{安|やす}いですね。{私|わたし}の {部屋|へや}は {駅|えき}に {近|ちか}いですが、うるさいです。",
+          "jp": "やすいですね。わたしの へやは えきに ちかいですが、うるさいです。",
           "en": "That is cheap. My room is near the station, but it is noisy."
         },
         {
           "who": "メイ",
-          "jp": "{便利|べんり}ですね。でも、{私|わたし}は うるさい {所|ところ}が きらいです。",
+          "jp": "べんりですね。でも、わたしは うるさい ところが きらいです。",
           "en": "That is convenient. But I dislike noisy places."
         },
         {
           "who": "ケン",
-          "jp": "{私|わたし}も {静|しず}かな {所|ところ}が {好|す}きです。{毎晩|まいばん} うるさいです。",
+          "jp": "わたしも しずかな ところが すきです。まいばん うるさいです。",
           "en": "I like quiet places too. It is noisy every night."
         },
         {
@@ -2434,12 +2608,12 @@
         },
         {
           "who": "ケン",
-          "jp": "はい、{暖|あたた}かいですね。メイさんの {部屋|へや}へ {行|い}きます。いつが いいですか。",
+          "jp": "はい、あたたかいですね。メイさんの へやへ {行|い}きます。いつが いいですか。",
           "en": "Yes, it is warm. I will come to your room. When would suit you?"
         },
         {
           "who": "メイ",
-          "jp": "{土曜日|どようび}が いいです。{小|ちい}さい {部屋|へや}ですが、どうぞ。",
+          "jp": "どようびが いいです。{小|ちい}さい へやですが、どうぞ。",
           "en": "Saturday suits me. It is a small room, but please come."
         },
         {
@@ -2476,7 +2650,7 @@
           "a": [
             "{二十分|にじゅっぷん}"
           ],
-          "why": "{歩|ある}いて {二十分|にじゅっぷん} かかります.",
+          "why": "あるいて {二十分|にじゅっぷん} かかります.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
@@ -2524,10 +2698,13 @@
           "t": "fill",
           "q": "When will Ken visit Mei? Type the day in Japanese.",
           "a": [
-            "{土曜日|どようび}"
+            "どようび"
           ],
-          "why": "メイ says {土曜日|どようび}が いいです.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "メイ says どようびが いいです.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{土曜日|どようび}"
+          ]
         },
         {
           "t": "order",
@@ -2536,9 +2713,9 @@
           "w": [
             "メイさん",
             "の",
-            "{部屋|へや}",
+            "へや",
             "は",
-            "{静|しず}かです"
+            "しずかです"
           ],
           "x": [
             "に",
@@ -2557,57 +2734,57 @@
       "lines": [
         {
           "who": "先生",
-          "jp": "アンナさん、ドイツの {冬|ふゆ}は どうですか。",
+          "jp": "アンナさん、ドイツの ふゆは どうですか。",
           "en": "Anna, how is winter in Germany?"
         },
         {
           "who": "アンナ",
-          "jp": "とても {寒|さむ}いです。{雪|ゆき}が たくさん {降|ふ}ります。",
+          "jp": "とても さむいです。ゆきが たくさん ふります。",
           "en": "Very cold. A lot of snow falls."
         },
         {
           "who": "先生",
-          "jp": "{日本|にほん}の {冬|ふゆ}は どうですか。",
+          "jp": "{日本|にほん}の ふゆは どうですか。",
           "en": "And winter in Japan?"
         },
         {
           "who": "アンナ",
-          "jp": "{東京|とうきょう}は あまり {寒|さむ}くないですが、{北海道|ほっかいどう}は とても {寒|さむ}いです。",
+          "jp": "とうきょうは あまり さむくないですが、ほっかいどうは とても さむいです。",
           "en": "Tokyo is not very cold, but Hokkaido is very cold."
         },
         {
           "who": "先生",
-          "jp": "そうですね。{春|はる}と {秋|あき}と、どちらが {好|す}きですか。",
+          "jp": "そうですね。はると あきと、どちらが すきですか。",
           "en": "That is right. Which do you like better, spring or autumn?"
         },
         {
           "who": "アンナ",
-          "jp": "{秋|あき}が {好|す}きです。{山|やま}が {赤|あか}く なりますね。",
+          "jp": "あきが すきです。{山|やま}が あかく なりますね。",
           "en": "I like autumn. The mountains turn red, do they not?"
         },
         {
           "who": "先生",
-          "jp": "{日本|にほん}の {秋|あき}は {有名|ゆうめい}ですね。{夏|なつ}は どうでしたか。",
+          "jp": "{日本|にほん}の あきは ゆうめいですね。なつは どうでしたか。",
           "en": "Autumn in Japan is famous. How was the summer?"
         },
         {
           "who": "アンナ",
-          "jp": "とても {暑|あつ}かったです。ドイツの {夏|なつ}は あまり {暑|あつ}くないです。",
+          "jp": "とても あつかったです。ドイツの なつは あまり あつくないです。",
           "en": "It was very hot. Summer in Germany is not very hot."
         },
         {
           "who": "先生",
-          "jp": "{大丈夫|だいじょうぶ}でしたか。",
+          "jp": "だいじょうぶでしたか。",
           "en": "Were you all right?"
         },
         {
           "who": "アンナ",
-          "jp": "はい、{大丈夫|だいじょうぶ}でした。{毎日|まいにち} {冷|つめ}たい ジュースを {飲|の}みました。",
+          "jp": "はい、だいじょうぶでした。{毎日|まいにち} つめたい ジュースを のみました。",
           "en": "Yes, I was all right. I drank cold juice every day."
         },
         {
           "who": "先生",
-          "jp": "{今日|きょう}は {涼|すず}しいですね。",
+          "jp": "{今日|きょう}は すずしいですね。",
           "en": "It is cool today, is it not?"
         },
         {
@@ -2618,7 +2795,7 @@
       ],
       "notes": [
         {
-          "jp": "どちらが {好|す}きですか",
+          "jp": "どちらが すきですか",
           "en": "“Which do you like better?” You ask this when there are two choices."
         }
       ],
@@ -2660,12 +2837,17 @@
           "t": "fill",
           "q": "What colour do the mountains turn in autumn? Type it in Japanese.",
           "a": [
+            "あか",
+            "あかい",
+            "あかく"
+          ],
+          "why": "{山|やま}が あかく なります.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{赤|あか}",
             "{赤|あか}い",
             "{赤|あか}く"
-          ],
-          "why": "{山|やま}が {赤|あか}く なります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
@@ -2696,9 +2878,9 @@
           "w": [
             "{日本|にほん}",
             "の",
-            "{秋|あき}",
+            "あき",
             "は",
-            "{有名|ゆうめい}です"
+            "ゆうめいです"
           ],
           "x": [
             "な",
@@ -2728,7 +2910,7 @@
       "extra": [
         {
           "jp": "{三日|みっか}で",
-          "en": "“for three days (in all)”. で adds up the total, as in {全部|ぜんぶ}で: {三日|みっか}で {一人|ひとり} {二万円|にまんえん} is “three days cost 20,000 yen per person”."
+          "en": "“for three days (in all)”. で adds up the total, as in ぜんぶで: {三日|みっか}で {一人|ひとり} {二万円|にまんえん} is “three days cost 20,000 yen per person”."
         },
         {
           "jp": "{三人|さんにん}で",
@@ -2744,19 +2926,19 @@
               "en": "Hello everyone. This is Mei."
             },
             {
-              "jp": "{元気|げんき}ですか。",
+              "jp": "げんきですか。",
               "en": "How are you?"
             },
             {
-              "jp": "{私|わたし}は {元気|げんき}です。",
+              "jp": "わたしは げんきです。",
               "en": "I am well."
             },
             {
-              "jp": "{九月|くがつ}の {旅行|りょこう}の ホテルを {三つ|みっつ} {見|み}ました。",
+              "jp": "{九月|くがつ}の りょこうの ホテルを {三つ|みっつ} {見|み}ました。",
               "en": "I looked at three hotels for our trip in September."
             },
             {
-              "jp": "{旅行|りょこう}は {九月|くがつ} {十日|とおか}から {十二日|じゅうににち}までです。",
+              "jp": "りょこうは {九月|くがつ} {十日|とおか}から {十二日|じゅうににち}までです。",
               "en": "The trip is from the 10th to the 12th of September."
             },
             {
@@ -2764,11 +2946,11 @@
               "en": "That is three days."
             },
             {
-              "jp": "{九月|くがつ}は ちょっと {暑|あつ}いですが、{夜|よる}は {涼|すず}しいです。",
+              "jp": "{九月|くがつ}は ちょっと あついですが、よるは すずしいです。",
               "en": "In September it is a bit hot, but the nights are cool."
             },
             {
-              "jp": "でも、{雨|あめ}が {多|おお}いです。",
+              "jp": "でも、{雨|あめ}が おおいです。",
               "en": "But there is a lot of rain."
             }
           ]
@@ -2777,7 +2959,7 @@
           "h": "Hotel Sakura",
           "s": [
             {
-              "jp": "ホテル さくらは {新|あたら}しいです。",
+              "jp": "ホテル さくらは あたらしいです。",
               "en": "Hotel Sakura is new."
             },
             {
@@ -2785,7 +2967,7 @@
               "en": "It is very big."
             },
             {
-              "jp": "{駅|えき}から {近|ちか}いです。",
+              "jp": "えきから ちかいです。",
               "en": "It is near the station."
             },
             {
@@ -2793,19 +2975,19 @@
               "en": "But it is noisy."
             },
             {
-              "jp": "ご{飯|はん}は あまり おいしくないです。",
+              "jp": "ごはんは あまり おいしくないです。",
               "en": "The food is not very good."
             },
             {
-              "jp": "{部屋|へや}は {広|ひろ}いです。",
+              "jp": "へやは ひろいです。",
               "en": "The rooms are spacious."
             },
             {
-              "jp": "{夜|よる}も にぎやかです。",
+              "jp": "よるも にぎやかです。",
               "en": "It is lively at night too."
             },
             {
-              "jp": "{赤|あか}い ホテルです。",
+              "jp": "あかい ホテルです。",
               "en": "It is a red hotel."
             },
             {
@@ -2818,15 +3000,15 @@
           "h": "Hotel Yama",
           "s": [
             {
-              "jp": "ホテル やまは {古|ふる}いです。",
+              "jp": "ホテル やまは ふるいです。",
               "en": "Hotel Yama is old."
             },
             {
-              "jp": "{小|ちい}さいですが、とても {静|しず}かです。",
+              "jp": "{小|ちい}さいですが、とても しずかです。",
               "en": "It is small, but very quiet."
             },
             {
-              "jp": "{駅|えき}から {遠|とお}いです。",
+              "jp": "えきから とおいです。",
               "en": "It is far from the station."
             },
             {
@@ -2834,19 +3016,19 @@
               "en": "It takes thirty minutes by bus."
             },
             {
-              "jp": "ご{飯|はん}は とても おいしいです。",
+              "jp": "ごはんは とても おいしいです。",
               "en": "The food is very good."
             },
             {
-              "jp": "{夜|よる}は とても {暗|くら}いです。",
+              "jp": "よるは とても くらいです。",
               "en": "It is very dark at night."
             },
             {
-              "jp": "ホテルの {人|ひと}は {親切|しんせつ}です。",
+              "jp": "ホテルの {人|ひと}は しんせつです。",
               "en": "The people at the hotel are kind."
             },
             {
-              "jp": "{茶色|ちゃいろ}い ホテルです。",
+              "jp": "ちゃいろい ホテルです。",
               "en": "It is a brown hotel."
             },
             {
@@ -2859,7 +3041,7 @@
           "h": "Hotel Umi",
           "s": [
             {
-              "jp": "ホテル うみは {新|あたら}しいです。",
+              "jp": "ホテル うみは あたらしいです。",
               "en": "Hotel Umi is new."
             },
             {
@@ -2867,27 +3049,27 @@
               "en": "It is big."
             },
             {
-              "jp": "{駅|えき}から {近|ちか}いです。",
+              "jp": "えきから ちかいです。",
               "en": "It is near the station."
             },
             {
-              "jp": "とても {静|しず}かです。",
+              "jp": "とても しずかです。",
               "en": "It is very quiet."
             },
             {
-              "jp": "ご{飯|はん}は おいしいです。",
+              "jp": "ごはんは おいしいです。",
               "en": "The food is good."
             },
             {
-              "jp": "{海|うみ}も きれいです。",
+              "jp": "うみも きれいです。",
               "en": "The sea is beautiful too."
             },
             {
-              "jp": "{部屋|へや}は {明|あか}るいです。",
+              "jp": "へやは あかるいです。",
               "en": "The rooms are bright."
             },
             {
-              "jp": "ホテルの {人|ひと}も {親切|しんせつ}です。",
+              "jp": "ホテルの {人|ひと}も しんせつです。",
               "en": "The people at the hotel are kind too."
             },
             {
@@ -2908,15 +3090,15 @@
           "h": "What we want",
           "s": [
             {
-              "jp": "リサさんは {静|しず}かな ホテルが {好|す}きです。",
+              "jp": "リサさんは しずかな ホテルが すきです。",
               "en": "Lisa likes quiet hotels."
             },
             {
-              "jp": "それから、{新|あたら}しい ホテルが いいです。",
+              "jp": "それから、あたらしい ホテルが いいです。",
               "en": "And she would like a new hotel."
             },
             {
-              "jp": "ケンさんは {駅|えき}から {近|ちか}い ホテルが いいです。",
+              "jp": "ケンさんは えきから ちかい ホテルが いいです。",
               "en": "Ken would like a hotel near the station."
             },
             {
@@ -2924,7 +3106,7 @@
               "en": "And he would like it to be about 50,000 yen for the three of us."
             },
             {
-              "jp": "{私|わたし}は ご{飯|はん}が おいしい ホテルが {好|す}きです。",
+              "jp": "わたしは ごはんが おいしい ホテルが すきです。",
               "en": "I like hotels with good food."
             },
             {
@@ -2941,7 +3123,7 @@
               "en": "Which hotel is the best one for the three of us?"
             },
             {
-              "jp": "よろしく お{願|ねが}いします。",
+              "jp": "よろしく おねがいします。",
               "en": "Thank you in advance."
             }
           ]
@@ -2967,7 +3149,7 @@
             "Very hot and fine"
           ],
           "a": 0,
-          "why": "{九月|くがつ}は ちょっと {暑|あつ}いですが、{夜|よる}は {涼|すず}しいです。でも、{雨|あめ}が {多|おお}いです。"
+          "why": "{九月|くがつ}は ちょっと あついですが、よるは すずしいです。でも、{雨|あめ}が おおいです。"
         },
         {
           "t": "mc",
@@ -2978,7 +3160,7 @@
             "Hotel Umi"
           ],
           "a": 0,
-          "why": "ホテル やまは {古|ふる}いです."
+          "why": "ホテル やまは ふるいです."
         },
         {
           "t": "mc",
@@ -3000,7 +3182,7 @@
             "Hotel Umi"
           ],
           "a": 0,
-          "why": "ホテル やまは {駅|えき}から {遠|とお}いです."
+          "why": "ホテル やまは えきから とおいです."
         },
         {
           "t": "fill",
@@ -3021,7 +3203,7 @@
             "Green"
           ],
           "a": 0,
-          "why": "{茶色|ちゃいろ}い ホテルです."
+          "why": "ちゃいろい ホテルです."
         },
         {
           "t": "mc",
@@ -3032,7 +3214,7 @@
             "Hotel Umi"
           ],
           "a": 0,
-          "why": "Hotel Sakura: ご{飯|はん}は あまり おいしくないです."
+          "why": "Hotel Sakura: ごはんは あまり おいしくないです."
         },
         {
           "t": "fill",
@@ -3130,7 +3312,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "この {部屋|へや}は {広|ひろ}＿＿＿＿＿。",
+          "jp": "この へやは ひろ＿＿＿＿＿。",
           "en": "This room is not spacious.",
           "a": [
             "くないです",
@@ -3140,7 +3322,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{昨日|きのう}の パーティーは {楽|たの}し＿＿＿＿＿。",
+          "jp": "きのうの パーティーは たのし＿＿＿＿＿。",
           "en": "Yesterday’s party was fun.",
           "a": [
             "かったです"
@@ -3149,7 +3331,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{先週|せんしゅう}は {忙|いそが}し＿＿＿＿＿＿＿。",
+          "jp": "せんしゅうは いそがし＿＿＿＿＿＿＿。",
           "en": "I was not busy last week.",
           "a": [
             "くなかったです",
@@ -3159,7 +3341,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "この {町|まち}は {静|しず}か＿＿＿＿＿＿＿。",
+          "jp": "この まちは しずか＿＿＿＿＿＿＿。",
           "en": "This town is not quiet.",
           "a": [
             "じゃありません",
@@ -3169,7 +3351,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{静|しず}か＿ {町|まち}が {好|す}きです。",
+          "jp": "しずか＿ まちが すきです。",
           "en": "I like quiet towns.",
           "a": [
             "な"
@@ -3178,7 +3360,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}は {料理|りょうり}＿ {好|す}きです。",
+          "jp": "わたしは りょうり＿ すきです。",
           "en": "I like cooking.",
           "a": [
             "が"
@@ -3187,7 +3369,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "この {店|みせ}は ＿＿＿＿ {安|やす}くないです。",
+          "jp": "この みせは ＿＿＿＿ やすくないです。",
           "en": "This shop is not very cheap.",
           "a": [
             "あまり"
@@ -3196,7 +3378,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{暖|あたた}か＿ なりました。",
+          "jp": "あたたか＿ なりました。",
           "en": "It has become warm.",
           "a": [
             "く"
@@ -3205,7 +3387,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "この {町|まち}は きれい＿ なりました。",
+          "jp": "この まちは きれい＿ なりました。",
           "en": "This town has become pretty.",
           "a": [
             "に"
@@ -3216,14 +3398,22 @@
           "q": "Say it in Japanese.",
           "en": "This room is old, but it is clean.",
           "a": [
+            "この へやは ふるいですが、きれいです。",
+            "この へやは ふるいですけど、きれいです。",
+            "この へやは ふるいけど、きれいです。",
+            "へやは ふるいですが、きれいです。",
+            "へやは ふるいですけど、きれいです。",
+            "へやは ふるいけど、きれいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "この {部屋|へや}は {古|ふる}いですが、きれいです。",
             "この {部屋|へや}は {古|ふる}いですけど、きれいです。",
             "この {部屋|へや}は {古|ふる}いけど、きれいです。",
             "{部屋|へや}は {古|ふる}いですが、きれいです。",
             "{部屋|へや}は {古|ふる}いですけど、きれいです。",
             "{部屋|へや}は {古|ふる}いけど、きれいです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -3239,17 +3429,37 @@
           "q": "Say it in Japanese.",
           "en": "It rained yesterday.",
           "a": [
+            "きのうは {雨|あめ}が ふりました。",
+            "きのう {雨|あめ}が ふりました。",
+            "きのうは {雨|あめ}でした。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{昨日|きのう}は {雨|あめ}が {降|ふ}りました。",
             "{昨日|きのう} {雨|あめ}が {降|ふ}りました。",
             "{昨日|きのう}は {雨|あめ}でした。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I like music, but I am not good at the piano.",
           "a": [
+            "わたしは おんがくが すきですが、ピアノは へたです。",
+            "わたしは おんがくが すきですが、ピアノは じょうずじゃありません。",
+            "わたしは おんがくが すきですが、ピアノは じょうずではありません。",
+            "わたしは おんがくが すきですけど、ピアノは へたです。",
+            "わたしは おんがくが すきですけど、ピアノは じょうずじゃありません。",
+            "わたしは おんがくが すきですけど、ピアノは じょうずではありません。",
+            "おんがくが すきですが、ピアノは へたです。",
+            "おんがくが すきですが、ピアノは じょうずじゃありません。",
+            "おんがくが すきですが、ピアノは じょうずではありません。",
+            "おんがくが すきですけど、ピアノは へたです。",
+            "おんがくが すきですけど、ピアノは じょうずじゃありません。",
+            "おんがくが すきですけど、ピアノは じょうずではありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {音楽|おんがく}が {好|す}きですが、ピアノは {下手|へた}です。",
             "{私|わたし}は {音楽|おんがく}が {好|す}きですが、ピアノは {上手|じょうず}じゃありません。",
             "{私|わたし}は {音楽|おんがく}が {好|す}きですが、ピアノは {上手|じょうず}ではありません。",
@@ -3262,8 +3472,7 @@
             "{音楽|おんがく}が {好|す}きですけど、ピアノは {下手|へた}です。",
             "{音楽|おんがく}が {好|す}きですけど、ピアノは {上手|じょうず}じゃありません。",
             "{音楽|おんがく}が {好|す}きですけど、ピアノは {上手|じょうず}ではありません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -3281,17 +3490,20 @@
           "t": "fill",
           "q": "Ask: “What colour is this?” Type the question.",
           "a": [
-            "これは {何色|なにいろ}ですか。"
+            "これは なにいろですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "これは {何色|なにいろ}ですか。"
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "きれいな {部屋|へや}です。",
-            "きれい {部屋|へや}です。",
-            "きれいい {部屋|へや}です。"
+            "きれいな へやです。",
+            "きれい へやです。",
+            "きれいい へやです。"
           ],
           "a": 0
         },
@@ -3299,9 +3511,9 @@
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{静|しず}かい {町|まち}です。",
-            "{静|しず}かな {町|まち}です。",
-            "この {町|まち}は {静|しず}かです。"
+            "しずかい まちです。",
+            "しずかな まちです。",
+            "この まちは しずかです。"
           ],
           "a": 0
         },
@@ -3318,7 +3530,7 @@
         {
           "t": "mc",
           "q": "What does this sentence mean?",
-          "jp": "{昨日|きのう}は {寒|さむ}かったですが、{今日|きょう}は {暖|あたた}かいです。",
+          "jp": "きのうは さむかったですが、{今日|きょう}は あたたかいです。",
           "opts": [
             "It was cold yesterday, but it is warm today.",
             "It was warm yesterday, but it is cold today.",
@@ -3330,8 +3542,8 @@
           "t": "mc",
           "q": "How do you say “I love ramen”?",
           "opts": [
-            "ラーメンが {大好|だいす}きです。",
-            "ラーメンを {大好|だいす}きです。",
+            "ラーメンが だいすきです。",
+            "ラーメンを だいすきです。",
             "ラーメンが {大|おお}きいです。"
           ],
           "a": 0
@@ -3358,9 +3570,9 @@
           "en": "What kind of music do you like?",
           "w": [
             "どんな",
-            "{音楽|おんがく}",
+            "おんがく",
             "が",
-            "{好|す}きですか"
+            "すきですか"
           ],
           "x": [
             "を",
@@ -3372,11 +3584,11 @@
           "q": "Match the colours.",
           "pairs": [
             [
-              "{赤|あか}い",
+              "あかい",
               "red"
             ],
             [
-              "{青|あお}い",
+              "あおい",
               "blue"
             ],
             [
@@ -3384,7 +3596,7 @@
               "white"
             ],
             [
-              "{黒|くろ}い",
+              "くろい",
               "black"
             ]
           ]
@@ -3393,9 +3605,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{雪|ゆき}が {多|おお}いです。",
-            "{雪|ゆき}を {多|おお}いです。",
-            "{多|おお}い {雪|ゆき}です。"
+            "ゆきが おおいです。",
+            "ゆきを おおいです。",
+            "おおい ゆきです。"
           ],
           "a": 0
         }
@@ -3422,13 +3634,13 @@
           "k": "ph",
           "q": "It is a very hot day. What do you say to your friend?",
           "opts": [
-            "{今日|きょう}は とても {暑|あつ}いですね。",
-            "{今日|きょう}は とても {寒|さむ}いですね。",
-            "{今日|きょう}は {雨|あめ}が {多|おお}いですね。",
-            "{昨日|きのう}は {暑|あつ}かったですか。"
+            "{今日|きょう}は とても あついですね。",
+            "{今日|きょう}は とても さむいですね。",
+            "{今日|きょう}は {雨|あめ}が おおいですね。",
+            "きのうは あつかったですか。"
           ],
           "a": 0,
-          "why": "{暑|あつ}い is “hot”, and ですね asks your friend to agree."
+          "why": "あつい is “hot”, and ですね asks your friend to agree."
         },
         {
           "t": "mc",
@@ -3437,7 +3649,7 @@
           "opts": [
             "いい かばんですね。",
             "いい かばんでした。",
-            "かばんが {好|す}きじゃありません。",
+            "かばんが すきじゃありません。",
             "その かばんは {高|たか}いですか。"
           ],
           "a": 0,
@@ -3448,10 +3660,10 @@
           "k": "ph",
           "q": "A friend asks {日本語|にほんご}は どうですか。 You find it a bit hard but interesting. What do you answer?",
           "opts": [
-            "ちょっと {難|むずか}しいですが、{面白|おもしろ}いです。",
-            "ちょっと {難|むずか}しくないですが、つまらないです。",
+            "ちょっと むずかしいですが、おもしろいです。",
+            "ちょっと むずかしくないですが、つまらないです。",
             "とても やさしいですが、きらいです。",
-            "ちょっと {難|むずか}しいですが、{面白|おもしろ}くないです。"
+            "ちょっと むずかしいですが、おもしろくないです。"
           ],
           "a": 0,
           "why": "が joins “a bit hard” and “interesting”."
@@ -3461,10 +3673,10 @@
           "k": "ph",
           "q": "You want to know what your friend’s town is like. What do you ask?",
           "opts": [
-            "どんな {町|まち}ですか。",
-            "どこの {町|まち}ですか。",
-            "だれの {町|まち}ですか。",
-            "いつの {町|まち}ですか。"
+            "どんな まちですか。",
+            "どこの まちですか。",
+            "だれの まちですか。",
+            "いつの まちですか。"
           ],
           "a": 0,
           "why": "どんな asks what something is like."
@@ -3475,7 +3687,7 @@
           "q": "You want to know what the weather is like today. What do you ask?",
           "opts": [
             "{今日|きょう}の {天気|てんき}は どうですか。",
-            "{今日|きょう}は {何曜日|なんようび}ですか。",
+            "{今日|きょう}は なんようびですか。",
             "{今日|きょう}は {何月|なんがつ}ですか。",
             "{今日|きょう}は どこですか。"
           ],
@@ -3487,21 +3699,21 @@
           "k": "ph",
           "q": "You look out of the window and see snow. What do you say?",
           "opts": [
-            "{雪|ゆき}ですね。",
-            "{晴|は}れですね。",
-            "{曇|くも}りですね。",
-            "{暑|あつ}いですね。"
+            "ゆきですね。",
+            "はれですね。",
+            "くもりですね。",
+            "あついですね。"
           ],
           "a": 0,
-          "why": "{雪|ゆき} is “snow”."
+          "why": "ゆき is “snow”."
         },
         {
           "t": "mc",
           "k": "ph",
-          "q": "A friend asks コーヒーと お{茶|ちゃ}と、どちらが {好|す}きですか。 You like coffee better. What do you answer?",
+          "q": "A friend asks コーヒーと おちゃと、どちらが すきですか。 You like coffee better. What do you answer?",
           "opts": [
-            "コーヒーが {好|す}きです。",
-            "はい、お{茶|ちゃ}です。",
+            "コーヒーが すきです。",
+            "はい、おちゃです。",
             "いいえ、コーヒーです。",
             "{一つ|ひとつ} ください。"
           ],
@@ -3513,10 +3725,10 @@
           "k": "ph",
           "q": "A shop assistant shows you a red bag and a blue bag and asks どれが いいですか。 You want the blue one. What do you say?",
           "opts": [
-            "{青|あお}い かばんが いいです。",
-            "はい、{青|あお}いです。",
-            "{青|あお}い かばんじゃありません。",
-            "{青|あお}い かばんが きらいです。"
+            "あおい かばんが いいです。",
+            "はい、あおいです。",
+            "あおい かばんじゃありません。",
+            "あおい かばんが きらいです。"
           ],
           "a": 0,
           "why": "〜が いいです says which one you would like."
@@ -3537,28 +3749,28 @@
         {
           "t": "mc",
           "k": "ph",
-          "q": "A friend asks {大丈夫|だいじょうぶ}ですか。 You are fine. What do you answer?",
+          "q": "A friend asks だいじょうぶですか。 You are fine. What do you answer?",
           "opts": [
-            "はい、{大丈夫|だいじょうぶ}です。",
-            "はい、{大丈夫|だいじょうぶ}じゃありません。",
-            "いいえ、{大丈夫|だいじょうぶ}でした。",
-            "はい、{元気|げんき}じゃありませんでした。"
+            "はい、だいじょうぶです。",
+            "はい、だいじょうぶじゃありません。",
+            "いいえ、だいじょうぶでした。",
+            "はい、げんきじゃありませんでした。"
           ],
           "a": 0,
-          "why": "{大丈夫|だいじょうぶ}です is “I am fine”."
+          "why": "だいじょうぶです is “I am fine”."
         },
         {
           "t": "mc",
           "k": "ph",
           "q": "You taste a very spicy curry. What do you say?",
           "opts": [
-            "この カレーは とても {辛|から}いです。",
-            "この カレーは とても {甘|あま}いです。",
-            "この カレーは とても {冷|つめ}たいです。",
-            "この カレーは とても {暗|くら}いです。"
+            "この カレーは とても からいです。",
+            "この カレーは とても あまいです。",
+            "この カレーは とても つめたいです。",
+            "この カレーは とても くらいです。"
           ],
           "a": 0,
-          "why": "{辛|から}い is “spicy”."
+          "why": "からい is “spicy”."
         },
         {
           "t": "mc",
@@ -3567,8 +3779,8 @@
           "opts": [
             "すみません、{分|わ}かりません。",
             "すみません、{分|わ}かりました。",
-            "すみません、{好|す}きです。",
-            "すみません、{大丈夫|だいじょうぶ}でした。"
+            "すみません、すきです。",
+            "すみません、だいじょうぶでした。"
           ],
           "a": 0,
           "why": "{分|わ}かりません is “I do not understand”."
@@ -3578,82 +3790,92 @@
           "k": "ph",
           "q": "Your friend plays tennis very well. What do you say?",
           "opts": [
-            "テニスが {上手|じょうず}ですね。",
-            "テニスが {下手|へた}ですね。",
+            "テニスが じょうずですね。",
+            "テニスが へたですね。",
             "テニスが きらいですね。",
             "テニスを しませんね。"
           ],
           "a": 0,
-          "why": "{上手|じょうず} is “good at”, and the thing takes が."
+          "why": "じょうず is “good at”, and the thing takes が."
         },
         {
           "t": "fill",
           "k": "ph",
           "q": "Ask: “What kind of place is Kyoto?” Type the question.",
           "a": [
+            "きょうとは どんな ところですか。",
+            "きょうとは どんな ところですか",
+            "きょうとは どんな まちですか。",
+            "きょうとは どんな まちですか"
+          ],
+          "why": "どんな asks what something is like, and it stands in front of a noun.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{京都|きょうと}は どんな {所|ところ}ですか。",
             "{京都|きょうと}は どんな {所|ところ}ですか",
             "{京都|きょうと}は どんな {町|まち}ですか。",
             "{京都|きょうと}は どんな {町|まち}ですか"
-          ],
-          "why": "どんな asks what something is like, and it stands in front of a noun.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "k": "ph",
           "q": "You listen to the weather forecast. Which sentence tells you that tomorrow will be fine?",
           "opts": [
-            "{明日|あした}は {晴|は}れです。",
-            "{明日|あした}は {雨|あめ}です。",
-            "{昨日|きのう}は {晴|は}れでした。",
-            "{明日|あした}は {雪|ゆき}が {降|お}ります。"
+            "あしたは はれです。",
+            "あしたは {雨|あめ}です。",
+            "きのうは はれでした。",
+            "あしたは ゆきが おります。"
           ],
           "a": 0,
-          "why": "{晴|は}れ is “fine weather”."
+          "why": "はれ is “fine weather”."
         },
         {
           "t": "mc",
           "k": "ph",
           "q": "You visit a friend’s new room. It is bright and tidy. Which comment fits?",
           "opts": [
-            "{明|あか}るいですね。きれいな {部屋|へや}ですね。",
-            "{暗|くら}いですね。うるさい {部屋|へや}ですね。",
-            "{狭|せま}いですね。{古|ふる}い {部屋|へや}ですね。",
-            "{寒|さむ}いですね。{遠|とお}い {部屋|へや}ですね。"
+            "あかるいですね。きれいな へやですね。",
+            "くらいですね。うるさい へやですね。",
+            "せまいですね。ふるい へやですね。",
+            "さむいですね。とおい へやですね。"
           ],
           "a": 0,
-          "why": "{明|あか}るい is “bright” and きれい is “tidy”."
+          "why": "あかるい is “bright” and きれい is “tidy”."
         },
         {
           "t": "fill",
           "k": "ph",
           "q": "Ask: “What colour is that umbrella?” Type the question.",
           "a": [
+            "その かさは なにいろですか。",
+            "その かさは なにいろですか"
+          ],
+          "why": "なにいろ is “what colour?”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "その {傘|かさ}は {何色|なにいろ}ですか。",
             "その {傘|かさ}は {何色|なにいろ}ですか"
-          ],
-          "why": "{何色|なにいろ} is “what colour?”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "k": "ph",
-          "q": "A friend asks {週末|しゅうまつ}は {暇|ひま}ですか。 You are busy. What do you answer?",
+          "q": "A friend asks しゅうまつは ひまですか。 You are busy. What do you answer?",
           "opts": [
-            "いいえ、{忙|いそが}しいです。",
-            "はい、{忙|いそが}しいです。",
-            "いいえ、{暇|ひま}です。",
-            "はい、{暇|ひま}でした。"
+            "いいえ、いそがしいです。",
+            "はい、いそがしいです。",
+            "いいえ、ひまです。",
+            "はい、ひまでした。"
           ],
           "a": 0,
-          "why": "{暇|ひま} is “free”. If you are busy, you say いいえ."
+          "why": "ひま is “free”. If you are busy, you say いいえ."
         },
         {
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "この {部屋|へや}は {狭|せま}＿＿＿です。",
+          "jp": "この へやは せま＿＿＿です。",
           "en": "This room is not cramped.",
           "a": [
             "くない"
@@ -3664,7 +3886,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "{昨日|きのう}の テストは {難|むずか}し＿＿＿です。",
+          "jp": "きのうの テストは むずかし＿＿＿です。",
           "en": "Yesterday’s test was difficult.",
           "a": [
             "かった"
@@ -3686,7 +3908,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "{先週|せんしゅう}は {暇|ひま}＿＿＿＿＿＿＿＿＿＿。",
+          "jp": "せんしゅうは ひま＿＿＿＿＿＿＿＿＿＿。",
           "en": "I was not free last week.",
           "a": [
             "じゃありませんでした",
@@ -3698,7 +3920,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{有名|ゆうめい}＿ {町|まち}です。",
+          "jp": "ゆうめい＿ まちです。",
           "en": "It is a famous town.",
           "a": [
             "な"
@@ -3709,18 +3931,18 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "ケンさんは サッカー＿ {上手|じょうず}です。",
+          "jp": "ケンさんは サッカー＿ じょうずです。",
           "en": "Ken is good at football.",
           "a": [
             "が"
           ],
-          "why": "{上手|じょうず} takes が."
+          "why": "じょうず takes が."
         },
         {
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{夏|なつ}＿ なりました。",
+          "jp": "なつ＿ なりました。",
           "en": "Summer has come.",
           "a": [
             "に"
@@ -3731,7 +3953,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "{寒|さむ}＿ なりました。",
+          "jp": "さむ＿ なりました。",
           "en": "It has become cold.",
           "a": [
             "く"
@@ -3742,7 +3964,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "この {本|ほん}は {面白|おもしろ}いです。＿＿、{難|むずか}しいです。",
+          "jp": "この {本|ほん}は おもしろいです。＿＿、むずかしいです。",
           "en": "This book is interesting. But it is difficult.",
           "a": [
             "でも"
@@ -3753,7 +3975,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "＿＿＿ {食|た}べ{物|もの}が {好|す}きですか。",
+          "jp": "＿＿＿ {食|た}べものが すきですか。",
           "en": "What kind of food do you like?",
           "a": [
             "どんな"
@@ -3764,7 +3986,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "{今日|きょう}は ＿＿＿＿ {寒|さむ}くないです。",
+          "jp": "{今日|きょう}は ＿＿＿＿ さむくないです。",
           "en": "It is not cold at all today.",
           "a": [
             "ぜんぜん"
@@ -3775,7 +3997,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "{安|やす}い＿＿、おいしくないです。",
+          "jp": "やすい＿＿、おいしくないです。",
           "en": "It is cheap, but it is not good.",
           "a": [
             "けど"
@@ -3786,24 +4008,27 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "{夏|なつ}は {雨|あめ}が ＿＿＿＿です。",
+          "jp": "なつは {雨|あめ}が ＿＿＿＿です。",
           "en": "There is little rain in summer.",
           "a": [
-            "{少|すく}ない"
+            "すくない"
           ],
-          "why": "{少|すく}ない is “few, little”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "すくない is “few, little”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{少|すく}ない"
+          ]
         },
         {
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}は {日本語|にほんご}＿ {勉強|べんきょう}します。",
+          "jp": "わたしは {日本語|にほんご}＿ べんきょうします。",
           "en": "I study Japanese.",
           "a": [
             "を"
           ],
-          "why": "A verb like {勉強|べんきょう}します takes を.",
+          "why": "A verb like べんきょうします takes を.",
           "hint": "Type it as it is written: を is “wo”."
         },
         {
@@ -3811,10 +4036,10 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "この {本|ほん}は {面白|おもしろ}くないです。",
-            "この {本|ほん}は {面白|おもしろ}いくないです。",
-            "この {本|ほん}は {面白|おもしろ}くです。",
-            "この {本|ほん}は {面白|おもしろ}いないです。"
+            "この {本|ほん}は おもしろくないです。",
+            "この {本|ほん}は おもしろいくないです。",
+            "この {本|ほん}は おもしろくです。",
+            "この {本|ほん}は おもしろいないです。"
           ],
           "a": 0,
           "why": "Take off い, then add くないです."
@@ -3822,12 +4047,12 @@
         {
           "t": "mc",
           "k": "gr",
-          "q": "What is the past of {寒|さむ}いです?",
+          "q": "What is the past of さむいです?",
           "opts": [
-            "{寒|さむ}かったです",
-            "{寒|さむ}いでした",
-            "{寒|さむ}くでした",
-            "{寒|さむ}かったでした"
+            "さむかったです",
+            "さむいでした",
+            "さむくでした",
+            "さむかったでした"
           ],
           "a": 0,
           "why": "The い changes to かった, and you add です."
@@ -3850,26 +4075,26 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "この {町|まち}は {静|しず}かでした。",
-            "この {町|まち}は {静|しず}かかったです。",
-            "この {町|まち}は {静|しず}くでした。",
-            "この {町|まち}は {静|しず}かいでした。"
+            "この まちは しずかでした。",
+            "この まちは しずかかったです。",
+            "この まちは しずくでした。",
+            "この まちは しずかいでした。"
           ],
           "a": 0,
-          "why": "{静|しず}か is a な-adjective, so the past is {静|しず}かでした."
+          "why": "しずか is a な-adjective, so the past is しずかでした."
         },
         {
           "t": "mc",
           "k": "gr",
           "q": "Which of these is a な-adjective?",
           "opts": [
-            "{便利|べんり}",
-            "{新|あたら}しい",
-            "{暑|あつ}い",
+            "べんり",
+            "あたらしい",
+            "あつい",
             "{小|ちい}さい"
           ],
           "a": 0,
-          "why": "{便利|べんり} does not end in い."
+          "why": "べんり does not end in い."
         },
         {
           "t": "mc",
@@ -3877,22 +4102,22 @@
           "q": "Which word ends in い but is a な-adjective?",
           "opts": [
             "きれい",
-            "{新|あたら}しい",
+            "あたらしい",
             "かわいい",
             "おいしい"
           ],
           "a": 0,
-          "why": "きれい is a な-adjective: きれいな {部屋|へや}."
+          "why": "きれい is a な-adjective: きれいな へや."
         },
         {
           "t": "mc",
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "{便利|べんり}な {所|ところ}です。",
-            "{便利|べんり}い {所|ところ}です。",
-            "{便利|べんり}の {所|ところ}です。",
-            "{便利|べんり}く {所|ところ}です。"
+            "べんりな ところです。",
+            "べんりい ところです。",
+            "べんりの ところです。",
+            "べんりく ところです。"
           ],
           "a": 0,
           "why": "A な-adjective takes な in front of a noun."
@@ -3902,18 +4127,18 @@
           "k": "gr",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{私|わたし}は テニスを {上手|じょうず}です。",
-            "{私|わたし}は テニスが {上手|じょうず}です。",
-            "{私|わたし}は テニスを します。",
-            "{私|わたし}は テニスが {好|す}きです。"
+            "わたしは テニスを じょうずです。",
+            "わたしは テニスが じょうずです。",
+            "わたしは テニスを します。",
+            "わたしは テニスが すきです。"
           ],
           "a": 0,
-          "why": "{上手|じょうず} takes が. A verb like します takes を."
+          "why": "じょうず takes が. A verb like します takes を."
         },
         {
           "t": "mc",
           "k": "gr",
-          "q": "Which word fits? {安|やす}いです＿、おいしくないです。",
+          "q": "Which word fits? やすいです＿、おいしくないです。",
           "opts": [
             "が",
             "でも",
@@ -3928,10 +4153,10 @@
           "k": "gr",
           "q": "Which sentence means “It is not very warm”?",
           "opts": [
-            "あまり {暖|あたた}かくないです。",
-            "とても {暖|あたた}かくないです。",
-            "あまり {暖|あたた}かいです。",
-            "ぜんぜん {暖|あたた}かいです。"
+            "あまり あたたかくないです。",
+            "とても あたたかくないです。",
+            "あまり あたたかいです。",
+            "ぜんぜん あたたかいです。"
           ],
           "a": 0,
           "why": "あまり goes with a negative."
@@ -3941,10 +4166,10 @@
           "k": "gr",
           "q": "How do you say “It will get cold tomorrow”?",
           "opts": [
-            "{明日|あした}は {寒|さむ}く なります。",
-            "{明日|あした}は {寒|さむ}い なります。",
-            "{明日|あした}は {寒|さむ}に なります。",
-            "{明日|あした}は {寒|さむ}く です。"
+            "あしたは さむく なります。",
+            "あしたは さむい なります。",
+            "あしたは さむに なります。",
+            "あしたは さむく です。"
           ],
           "a": 0,
           "why": "い changes to く before なります."
@@ -3954,10 +4179,10 @@
           "k": "gr",
           "q": "Which sentence means “I would like the red bag”?",
           "opts": [
-            "{赤|あか}い かばんが いいです。",
-            "{赤|あか}い かばんを いいです。",
-            "{赤|あか}い かばんに いいです。",
-            "{赤|あか}い かばんが {好|す}きじゃありません。"
+            "あかい かばんが いいです。",
+            "あかい かばんを いいです。",
+            "あかい かばんに いいです。",
+            "あかい かばんが すきじゃありません。"
           ],
           "a": 0,
           "why": "〜が いいです is “I would like …”."
@@ -3966,7 +4191,7 @@
           "t": "mc",
           "k": "gr",
           "q": "How is this read?",
-          "jp": "{今日|きょう}は {雨|あめ}が {降|ふ}りませんでした。",
+          "jp": "{今日|きょう}は {雨|あめ}が ふりませんでした。",
           "opts": [
             "きょうは あめが ふりませんでした",
             "きょうは あめが おりませんでした",
@@ -3974,7 +4199,7 @@
             "きょうは あまが ふりませんでした"
           ],
           "a": 0,
-          "why": "{雨|あめ} is あめ, and {降|お}ります is read ふります for rain.",
+          "why": "{雨|あめ} is あめ, and おります is read ふります for rain.",
           "plain": 1
         },
         {
@@ -3982,13 +4207,13 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "{緑|みどり}の {靴|くつ}を {買|か}いました。",
-            "{緑|みどり}い {靴|くつ}を {買|か}いました。",
-            "{緑|みどり}な {靴|くつ}を {買|か}いました。",
-            "{緑|みどり}に {靴|くつ}を {買|か}いました。"
+            "みどりの くつを かいました。",
+            "みどりい くつを かいました。",
+            "みどりな くつを かいました。",
+            "みどりに くつを かいました。"
           ],
           "a": 0,
-          "why": "{緑|みどり} is a noun, so it takes の."
+          "why": "みどり is a noun, so it takes の."
         },
         {
           "t": "order",
@@ -3999,7 +4224,7 @@
             "{今日|きょう}",
             "は",
             "あまり",
-            "{寒|さむ}くないです"
+            "さむくないです"
           ],
           "x": [
             "が",
@@ -4013,16 +4238,16 @@
           "q": "Put the words in order.",
           "en": "I like quiet places.",
           "w": [
-            "{静|しず}かな",
-            "{所|ところ}",
+            "しずかな",
+            "ところ",
             "が",
-            "{好|す}きです"
+            "すきです"
           ],
           "x": [
             "を",
             "は"
           ],
-          "why": "{好|す}き takes が."
+          "why": "すき takes が."
         },
         {
           "t": "order",
@@ -4034,13 +4259,13 @@
             "は",
             "サッカー",
             "が",
-            "{上手|じょうず}です"
+            "じょうずです"
           ],
           "x": [
             "を",
             "に"
           ],
-          "why": "{上手|じょうず} takes が."
+          "why": "じょうず takes が."
         },
         {
           "t": "order",
@@ -4048,9 +4273,9 @@
           "q": "Put the words in order.",
           "en": "The film was not fun.",
           "w": [
-            "{映画|えいが}",
+            "えいが",
             "は",
-            "{楽|たの}しくなかったです"
+            "たのしくなかったです"
           ],
           "x": [
             "が",
@@ -4064,11 +4289,11 @@
           "q": "Put the words in order.",
           "en": "There is a lot of rain in summer.",
           "w": [
-            "{夏|なつ}",
+            "なつ",
             "は",
             "{雨|あめ}",
             "が",
-            "{多|おお}いです"
+            "おおいです"
           ],
           "x": [
             "を",
@@ -4099,11 +4324,15 @@
           "q": "Say it in Japanese.",
           "en": "This room is very bright.",
           "a": [
-            "この {部屋|へや}は とても {明|あか}るいです。",
-            "{部屋|へや}は とても {明|あか}るいです。"
+            "この へやは とても あかるいです。",
+            "へやは とても あかるいです。"
           ],
           "why": "い-adjectives end in です in polite speech.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "この {部屋|へや}は とても {明|あか}るいです。",
+            "{部屋|へや}は とても {明|あか}るいです。"
+          ]
         },
         {
           "t": "fill",
@@ -4111,13 +4340,19 @@
           "q": "Say it in Japanese.",
           "en": "This bag is not very heavy.",
           "a": [
+            "この かばんは あまり おもくないです。",
+            "この かばんは あまり おもくありません。",
+            "かばんは あまり おもくないです。",
+            "かばんは あまり おもくありません。"
+          ],
+          "why": "あまり goes with a negative.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "この かばんは あまり {重|おも}くないです。",
             "この かばんは あまり {重|おも}くありません。",
             "かばんは あまり {重|おも}くないです。",
             "かばんは あまり {重|おも}くありません。"
-          ],
-          "why": "あまり goes with a negative.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4125,11 +4360,15 @@
           "q": "Say it in Japanese.",
           "en": "The new teacher is very kind.",
           "a": [
+            "あたらしい {先生|せんせい}は とても しんせつです。",
+            "{先生|せんせい}は とても しんせつです。"
+          ],
+          "why": "しんせつ is a な-adjective.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{新|あたら}しい {先生|せんせい}は とても {親切|しんせつ}です。",
             "{先生|せんせい}は とても {親切|しんせつ}です。"
-          ],
-          "why": "{親切|しんせつ} is a な-adjective.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4137,11 +4376,15 @@
           "q": "Say it in Japanese.",
           "en": "Yesterday was very hot.",
           "a": [
+            "きのうは とても あつかったです。",
+            "きのうは あつかったです。"
+          ],
+          "why": "The past of あついです is あつかったです.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{昨日|きのう}は とても {暑|あつ}かったです。",
             "{昨日|きのう}は {暑|あつ}かったです。"
-          ],
-          "why": "The past of {暑|あつ}いです is {暑|あつ}かったです.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4149,13 +4392,19 @@
           "q": "Say it in Japanese.",
           "en": "The shinkansen was not slow.",
           "a": [
+            "その しんかんせんは おそくなかったです。",
+            "その しんかんせんは おそくありませんでした。",
+            "しんかんせんは おそくなかったです。",
+            "しんかんせんは おそくありませんでした。"
+          ],
+          "why": "くなかったです is the negative past.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "その {新幹線|しんかんせん}は {遅|おそ}くなかったです。",
             "その {新幹線|しんかんせん}は {遅|おそ}くありませんでした。",
             "{新幹線|しんかんせん}は {遅|おそ}くなかったです。",
             "{新幹線|しんかんせん}は {遅|おそ}くありませんでした。"
-          ],
-          "why": "くなかったです is the negative past.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4163,10 +4412,13 @@
           "q": "Say it in Japanese.",
           "en": "Osaka is a lively town.",
           "a": [
-            "{大阪|おおさか}は にぎやかな {町|まち}です。"
+            "おおさかは にぎやかな まちです。"
           ],
           "why": "A な-adjective takes な in front of a noun.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{大阪|おおさか}は にぎやかな {町|まち}です。"
+          ]
         },
         {
           "t": "fill",
@@ -4174,13 +4426,19 @@
           "q": "Say it in Japanese.",
           "en": "I like quiet towns.",
           "a": [
+            "わたしは しずかな まちが すきです。",
+            "わたしは しずかな まちが だいすきです。",
+            "しずかな まちが すきです。",
+            "しずかな まちが だいすきです。"
+          ],
+          "why": "すき takes が.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {静|しず}かな {町|まち}が {好|す}きです。",
             "{私|わたし}は {静|しず}かな {町|まち}が {大好|だいす}きです。",
             "{静|しず}かな {町|まち}が {好|す}きです。",
             "{静|しず}かな {町|まち}が {大好|だいす}きです。"
-          ],
-          "why": "{好|す}き takes が.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4188,10 +4446,13 @@
           "q": "Say it in Japanese.",
           "en": "Mei is good at cooking.",
           "a": [
-            "メイさんは {料理|りょうり}が {上手|じょうず}です。"
+            "メイさんは りょうりが じょうずです。"
           ],
-          "why": "{上手|じょうず} takes が.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "じょうず takes が.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "メイさんは {料理|りょうり}が {上手|じょうず}です。"
+          ]
         },
         {
           "t": "fill",
@@ -4199,11 +4460,15 @@
           "q": "Say it in Japanese.",
           "en": "I am not good at English.",
           "a": [
+            "わたしは えいごが へたです。",
+            "えいごが へたです。"
+          ],
+          "why": "へた is “not good at”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {英語|えいご}が {下手|へた}です。",
             "{英語|えいご}が {下手|へた}です。"
-          ],
-          "why": "{下手|へた} is “not good at”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4211,6 +4476,22 @@
           "q": "Say it in Japanese.",
           "en": "I do not like vegetables.",
           "a": [
+            "わたしは やさいが すきじゃありません。",
+            "わたしは やさいは すきじゃありません。",
+            "やさいが すきじゃありません。",
+            "やさいは すきじゃありません。",
+            "わたしは やさいが すきでは ありません。",
+            "わたしは やさいは すきでは ありません。",
+            "やさいが すきでは ありません。",
+            "やさいは すきでは ありません。",
+            "わたしは やさいが きらいです。",
+            "わたしは やさいは きらいです。",
+            "やさいが きらいです。",
+            "やさいは きらいです。"
+          ],
+          "why": "すきじゃありません is “do not like” and きらい is “dislike”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {野菜|やさい}が {好|す}きじゃありません。",
             "{私|わたし}は {野菜|やさい}は {好|す}きじゃありません。",
             "{野菜|やさい}が {好|す}きじゃありません。",
@@ -4223,9 +4504,7 @@
             "{私|わたし}は {野菜|やさい}は きらいです。",
             "{野菜|やさい}が きらいです。",
             "{野菜|やさい}は きらいです。"
-          ],
-          "why": "{好|す}きじゃありません is “do not like” and きらい is “dislike”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4233,10 +4512,13 @@
           "q": "Say it in Japanese.",
           "en": "Today is very cold.",
           "a": [
-            "{今日|きょう}は とても {寒|さむ}いです。"
+            "{今日|きょう}は とても さむいです。"
           ],
-          "why": "{寒|さむ}い is “cold”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "さむい is “cold”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{今日|きょう}は とても {寒|さむ}いです。"
+          ]
         },
         {
           "t": "fill",
@@ -4244,11 +4526,15 @@
           "q": "Say it in Japanese.",
           "en": "It snowed last night.",
           "a": [
+            "ゆうべは ゆきが ふりました。",
+            "ゆうべ ゆきが ふりました。"
+          ],
+          "why": "Snow falls: ゆきが おります.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ゆうべは {雪|ゆき}が {降|ふ}りました。",
             "ゆうべ {雪|ゆき}が {降|ふ}りました。"
-          ],
-          "why": "Snow falls: {雪|ゆき}が {降|お}ります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4256,10 +4542,13 @@
           "q": "Say it in Japanese.",
           "en": "Tomorrow it will be fine.",
           "a": [
-            "{明日|あした}は {晴|は}れです。"
+            "あしたは はれです。"
           ],
-          "why": "{晴|は}れ is “fine weather”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "はれ is “fine weather”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{明日|あした}は {晴|は}れです。"
+          ]
         },
         {
           "t": "fill",
@@ -4267,10 +4556,13 @@
           "q": "Say it in Japanese.",
           "en": "It will not rain tomorrow.",
           "a": [
-            "{明日|あした}は {雨|あめ}が {降|ふ}りません。"
+            "あしたは {雨|あめ}が ふりません。"
           ],
-          "why": "Rain falls: {雨|あめ}が {降|お}ります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Rain falls: {雨|あめ}が おります.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{明日|あした}は {雨|あめ}が {降|ふ}りません。"
+          ]
         },
         {
           "t": "fill",
@@ -4278,11 +4570,15 @@
           "q": "Say it in Japanese.",
           "en": "The winter was not very cold.",
           "a": [
-            "{冬|ふゆ}は あまり {寒|さむ}くなかったです。",
-            "{冬|ふゆ}は あまり {寒|さむ}くありませんでした。"
+            "ふゆは あまり さむくなかったです。",
+            "ふゆは あまり さむくありませんでした。"
           ],
           "why": "あまり goes with a negative.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{冬|ふゆ}は あまり {寒|さむ}くなかったです。",
+            "{冬|ふゆ}は あまり {寒|さむ}くありませんでした。"
+          ]
         },
         {
           "t": "fill",
@@ -4290,10 +4586,13 @@
           "q": "Say it in Japanese.",
           "en": "It has become warm.",
           "a": [
-            "{暖|あたた}かく なりました。"
+            "あたたかく なりました。"
           ],
           "why": "い changes to く before なります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{暖|あたた}かく なりました。"
+          ]
         },
         {
           "t": "fill",
@@ -4301,10 +4600,13 @@
           "q": "Say it in Japanese.",
           "en": "This town has become quiet.",
           "a": [
-            "この {町|まち}は {静|しず}かに なりました。"
+            "この まちは しずかに なりました。"
           ],
           "why": "After a な-adjective, add に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "この {町|まち}は {静|しず}かに なりました。"
+          ]
         },
         {
           "t": "fill",
@@ -4312,10 +4614,13 @@
           "q": "Say it in Japanese.",
           "en": "What colour is that bag?",
           "a": [
-            "その かばんは {何色|なにいろ}ですか。"
+            "その かばんは なにいろですか。"
           ],
-          "why": "{何色|なにいろ} is “what colour?”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "なにいろ is “what colour?”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "その かばんは {何色|なにいろ}ですか。"
+          ]
         },
         {
           "t": "fill",
@@ -4323,11 +4628,15 @@
           "q": "Say it in Japanese.",
           "en": "My shoes are black.",
           "a": [
+            "わたしの くつは くろいです。",
+            "くつは くろいです。"
+          ],
+          "why": "くろい is an い-adjective.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}の {靴|くつ}は {黒|くろ}いです。",
             "{靴|くつ}は {黒|くろ}いです。"
-          ],
-          "why": "{黒|くろ}い is an い-adjective.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4335,10 +4644,13 @@
           "q": "Say it in Japanese.",
           "en": "I would like the green umbrella.",
           "a": [
-            "{緑|みどり}の {傘|かさ}が いいです。"
+            "みどりの かさが いいです。"
           ],
-          "why": "{緑|みどり} is a noun, so it takes の.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "みどり is a noun, so it takes の.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{緑|みどり}の {傘|かさ}が いいです。"
+          ]
         },
         {
           "t": "fill",
@@ -4346,11 +4658,15 @@
           "q": "Say it in Japanese.",
           "en": "How is the new room?",
           "a": [
-            "{新|あたら}しい {部屋|へや}は どうですか。",
-            "{部屋|へや}は どうですか。"
+            "あたらしい へやは どうですか。",
+            "へやは どうですか。"
           ],
           "why": "どうですか asks how it is.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{新|あたら}しい {部屋|へや}は どうですか。",
+            "{部屋|へや}は どうですか。"
+          ]
         },
         {
           "t": "fill",
@@ -4358,15 +4674,23 @@
           "q": "Say it in Japanese.",
           "en": "The room is small, but it is cheap.",
           "a": [
+            "その へやは {小|ちい}さいですが、やすいです。",
+            "その へやは {小|ちい}さいですけど、やすいです。",
+            "その へやは {小|ちい}さいけど、やすいです。",
+            "へやは {小|ちい}さいですが、やすいです。",
+            "へやは {小|ちい}さいですけど、やすいです。",
+            "へやは {小|ちい}さいけど、やすいです。"
+          ],
+          "why": "が joins two parts of the sentence.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "その {部屋|へや}は {小|ちい}さいですが、{安|やす}いです。",
             "その {部屋|へや}は {小|ちい}さいですけど、{安|やす}いです。",
             "その {部屋|へや}は {小|ちい}さいけど、{安|やす}いです。",
             "{部屋|へや}は {小|ちい}さいですが、{安|やす}いです。",
             "{部屋|へや}は {小|ちい}さいですけど、{安|やす}いです。",
             "{部屋|へや}は {小|ちい}さいけど、{安|やす}いです。"
-          ],
-          "why": "が joins two parts of the sentence.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4374,12 +4698,17 @@
           "q": "Say it in Japanese.",
           "en": "The food was good, but the shop was noisy.",
           "a": [
+            "ごはんは おいしかったですが、みせは うるさかったです。",
+            "ごはんは おいしかったですけど、みせは うるさかったです。",
+            "ごはんは おいしかったけど、みせは うるさかったです。"
+          ],
+          "why": "Each part of the sentence has its own past ending.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ご{飯|はん}は おいしかったですが、{店|みせ}は うるさかったです。",
             "ご{飯|はん}は おいしかったですけど、{店|みせ}は うるさかったです。",
             "ご{飯|はん}は おいしかったけど、{店|みせ}は うるさかったです。"
-          ],
-          "why": "Each part of the sentence has its own past ending.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4387,11 +4716,15 @@
           "q": "Say it in Japanese.",
           "en": "I love music.",
           "a": [
+            "わたしは おんがくが だいすきです。",
+            "おんがくが だいすきです。"
+          ],
+          "why": "だいすき is “love”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {音楽|おんがく}が {大好|だいす}きです。",
             "{音楽|おんがく}が {大好|だいす}きです。"
-          ],
-          "why": "{大好|だいす}き is “love”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4399,11 +4732,14 @@
           "q": "Say it in Japanese.",
           "en": "I understand Japanese a little.",
           "a": [
-            "{私|わたし}は {日本語|にほんご}が ちょっと {分|わ}かります。",
+            "わたしは {日本語|にほんご}が ちょっと {分|わ}かります。",
             "{日本語|にほんご}が ちょっと {分|わ}かります。"
           ],
           "why": "{分|わ}かります takes が.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は {日本語|にほんご}が ちょっと {分|わ}かります。"
+          ]
         },
         {
           "t": "fill",
@@ -4413,11 +4749,15 @@
           "a": [
             "よく {分|わ}かりません。",
             "あまり {分|わ}かりません。",
-            "{私|わたし}は よく {分|わ}かりません。",
-            "{私|わたし}は あまり {分|わ}かりません。"
+            "わたしは よく {分|わ}かりません。",
+            "わたしは あまり {分|わ}かりません。"
           ],
           "why": "{分|わ}かりません is “I do not understand”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は よく {分|わ}かりません。",
+            "{私|わたし}は あまり {分|わ}かりません。"
+          ]
         },
         {
           "t": "fill",
@@ -4425,10 +4765,13 @@
           "q": "Say it in Japanese.",
           "en": "This is an interesting book.",
           "a": [
-            "これは {面白|おもしろ}い {本|ほん}です。"
+            "これは おもしろい {本|ほん}です。"
           ],
           "why": "The adjective stands in front of the noun.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "これは {面白|おもしろ}い {本|ほん}です。"
+          ]
         },
         {
           "t": "fill",
@@ -4682,25 +5025,28 @@
         {
           "t": "fill",
           "k": "nt",
-          "q": "Which season comes after {夏|なつ}? Type it in Japanese.",
+          "q": "Which season comes after なつ? Type it in Japanese.",
           "a": [
-            "{秋|あき}"
+            "あき"
           ],
-          "why": "The seasons go {春|はる}, {夏|なつ}, {秋|あき}, {冬|ふゆ}.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "The seasons go はる, なつ, あき, ふゆ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{秋|あき}"
+          ]
         },
         {
           "t": "mc",
           "k": "nt",
-          "q": "Which season comes before {冬|ふゆ}?",
+          "q": "Which season comes before ふゆ?",
           "opts": [
-            "{秋|あき}",
-            "{春|はる}",
-            "{夏|なつ}",
-            "{雪|ゆき}"
+            "あき",
+            "はる",
+            "なつ",
+            "ゆき"
           ],
           "a": 0,
-          "why": "The seasons go {春|はる}, {夏|なつ}, {秋|あき}, {冬|ふゆ}."
+          "why": "The seasons go はる, なつ, あき, ふゆ."
         },
         {
           "t": "fill",
@@ -4743,9 +5089,9 @@
           "k": "rd",
           "q": "What is the writer’s town like?",
           "ctx": [
-            "{私|わたし}の {町|まち}は {小|ちい}さいです。",
-            "でも、とても {静|しず}かです。",
-            "{公園|こうえん}が {多|おお}いです。"
+            "わたしの まちは {小|ちい}さいです。",
+            "でも、とても しずかです。",
+            "こうえんが おおいです。"
           ],
           "opts": [
             "Small and quiet, with many parks",
@@ -4754,16 +5100,16 @@
             "Big and quiet, with a lot of snow"
           ],
           "a": 0,
-          "why": "{小|ちい}さいです。{静|しず}かです。{公園|こうえん}が {多|おお}いです。"
+          "why": "{小|ちい}さいです。しずかです。こうえんが おおいです。"
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What is the weather like today?",
           "ctx": [
-            "{昨日|きのう}は {雨|あめ}でした。",
-            "{今日|きょう}は {晴|は}れです。",
-            "{暖|あたた}かいです。"
+            "きのうは {雨|あめ}でした。",
+            "{今日|きょう}は はれです。",
+            "あたたかいです。"
           ],
           "opts": [
             "Fine and warm",
@@ -4772,14 +5118,14 @@
             "Cloudy and cool"
           ],
           "a": 0,
-          "why": "{今日|きょう}は {晴|は}れです。{暖|あたた}かいです。"
+          "why": "{今日|きょう}は はれです。あたたかいです。"
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What does the writer say about the ramen?",
           "ctx": [
-            "この ラーメンは {安|やす}いですが、あまり おいしくないです。"
+            "この ラーメンは やすいですが、あまり おいしくないです。"
           ],
           "opts": [
             "It is cheap, but not very good.",
@@ -4788,7 +5134,7 @@
             "It is expensive and not good."
           ],
           "a": 0,
-          "why": "{安|やす}い means “cheap”, and あまり おいしくない means “not very good”."
+          "why": "やすい means “cheap”, and あまり おいしくない means “not very good”."
         },
         {
           "t": "mc",
@@ -4796,9 +5142,9 @@
           "q": "Which bag does B choose in the end?",
           "ctx": [
             "A「どの かばんが いいですか。」",
-            "B「{赤|あか}い かばんが {好|す}きです。」",
-            "A「でも、{赤|あか}い かばんは ちょっと {高|たか}いです。」",
-            "B「じゃあ、{黒|くろ}い かばんが いいです。」"
+            "B「あかい かばんが すきです。」",
+            "A「でも、あかい かばんは ちょっと {高|たか}いです。」",
+            "B「じゃあ、くろい かばんが いいです。」"
           ],
           "opts": [
             "The black one",
@@ -4807,16 +5153,16 @@
             "B does not buy a bag"
           ],
           "a": 0,
-          "why": "B ends with {黒|くろ}い かばんが いいです."
+          "why": "B ends with くろい かばんが いいです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Who is good at the piano?",
           "ctx": [
-            "メイさんは {料理|りょうり}が {上手|じょうず}です。",
-            "ケンさんは ピアノが {上手|じょうず}です。",
-            "{私|わたし}は {料理|りょうり}も ピアノも {下手|へた}です。"
+            "メイさんは りょうりが じょうずです。",
+            "ケンさんは ピアノが じょうずです。",
+            "わたしは りょうりも ピアノも へたです。"
           ],
           "opts": [
             "Ken",
@@ -4825,16 +5171,16 @@
             "Nobody"
           ],
           "a": 0,
-          "why": "ケンさんは ピアノが {上手|じょうず}です."
+          "why": "ケンさんは ピアノが じょうずです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Which season does the writer like?",
           "ctx": [
-            "{私|わたし}は {夏|なつ}が {好|す}きです。",
-            "{暑|あつ}いですが、{海|うみ}へ {行|い}きます。",
-            "{冬|ふゆ}は あまり {好|す}きじゃありません。{寒|さむ}いです。"
+            "わたしは なつが すきです。",
+            "あついですが、うみへ {行|い}きます。",
+            "ふゆは あまり すきじゃありません。さむいです。"
           ],
           "opts": [
             "Summer",
@@ -4843,16 +5189,16 @@
             "Autumn"
           ],
           "a": 0,
-          "why": "{私|わたし}は {夏|なつ}が {好|す}きです."
+          "why": "わたしは なつが すきです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What was the weather like last Sunday?",
           "ctx": [
-            "{先週|せんしゅう}の {日曜日|にちようび}は {天気|てんき}が よくなかったです。",
-            "{雨|あめ}が {降|ふ}りました。",
-            "{家|うち}で {本|ほん}を {読|よ}みました。"
+            "せんしゅうの にちようびは {天気|てんき}が よくなかったです。",
+            "{雨|あめ}が ふりました。",
+            "うちで {本|ほん}を よみました。"
           ],
           "opts": [
             "Rainy",
@@ -4861,15 +5207,15 @@
             "Hot"
           ],
           "a": 0,
-          "why": "{雨|あめ}が {降|お}りました."
+          "why": "{雨|あめ}が おりました."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What is the problem with this room?",
           "ctx": [
-            "この {部屋|へや}は {広|ひろ}いです。",
-            "でも、{駅|えき}から {遠|とお}いです。",
+            "この へやは ひろいです。",
+            "でも、えきから とおいです。",
             "バスで {二十分|にじゅっぷん} かかります。"
           ],
           "opts": [
@@ -4879,16 +5225,16 @@
             "It is too expensive."
           ],
           "a": 0,
-          "why": "{駅|えき}から {遠|とお}いです."
+          "why": "えきから とおいです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What does Lisa do for the writer?",
           "ctx": [
-            "{私|わたし}の {友達|ともだち}の リサさんは とても {親切|しんせつ}です。",
-            "いつも {私|わたし}に {日本語|にほんご}を {教|おし}えます。",
-            "{私|わたし}は リサさんが {大好|だいす}きです。"
+            "わたしの ともだちの リサさんは とても しんせつです。",
+            "いつも わたしに {日本語|にほんご}を おしえます。",
+            "わたしは リサさんが だいすきです。"
           ],
           "opts": [
             "She teaches Japanese.",
@@ -4897,15 +5243,15 @@
             "She plays the piano."
           ],
           "a": 0,
-          "why": "{私|わたし}に {日本語|にほんご}を {教|おし}えます."
+          "why": "わたしに {日本語|にほんご}を おしえます."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How much do two cakes cost?",
           "ctx": [
-            "この {店|みせ}の ケーキは {一つ|ひとつ} {三百円|さんびゃくえん}です。",
-            "{安|やす}いですね。",
+            "この みせの ケーキは {一つ|ひとつ} {三百円|さんびゃくえん}です。",
+            "やすいですね。",
             "{二つ|ふたつ} ください。"
           ],
           "opts": [
@@ -4922,9 +5268,9 @@
           "k": "rd",
           "q": "Which town does the writer like?",
           "ctx": [
-            "{東京|とうきょう}は にぎやかです。",
-            "{京都|きょうと}は {静|しず}かです。",
-            "{私|わたし}は {静|しず}かな {町|まち}が {好|す}きです。"
+            "とうきょうは にぎやかです。",
+            "きょうとは しずかです。",
+            "わたしは しずかな まちが すきです。"
           ],
           "opts": [
             "Kyoto",
@@ -4933,15 +5279,15 @@
             "Both"
           ],
           "a": 0,
-          "why": "The writer likes quiet towns, and {京都|きょうと}は {静|しず}かです."
+          "why": "The writer likes quiet towns, and きょうとは しずかです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What happens to the mountains in autumn?",
           "ctx": [
-            "{秋|あき}は {涼|すず}しいです。",
-            "{山|やま}が {赤|あか}く なります。",
+            "あきは すずしいです。",
+            "{山|やま}が あかく なります。",
             "とても きれいです。"
           ],
           "opts": [
@@ -4951,14 +5297,14 @@
             "They turn black."
           ],
           "a": 0,
-          "why": "{山|やま}が {赤|あか}く なります."
+          "why": "{山|やま}が あかく なります."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What was bad about the film?",
           "ctx": [
-            "{今日|きょう}の {映画|えいが}は {面白|おもしろ}かったです。",
+            "{今日|きょう}の えいがは おもしろかったです。",
             "でも、ちょっと {長|なが}かったです。",
             "{三時間|さんじかん}でした。"
           ],
@@ -4976,9 +5322,9 @@
           "k": "rd",
           "q": "Whose room is small?",
           "ctx": [
-            "{私|わたし}の {部屋|へや}は {狭|せま}いです。",
-            "ケンさんの {部屋|へや}は {広|ひろ}いです。",
-            "メイさんの {部屋|へや}も {広|ひろ}いです。"
+            "わたしの へやは せまいです。",
+            "ケンさんの へやは ひろいです。",
+            "メイさんの へやも ひろいです。"
           ],
           "opts": [
             "The writer’s",
@@ -4987,16 +5333,16 @@
             "Everyone’s"
           ],
           "a": 0,
-          "why": "{私|わたし}の {部屋|へや}は {狭|せま}いです."
+          "why": "わたしの へやは せまいです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What did the writer drink yesterday?",
           "ctx": [
-            "{昨日|きのう}は とても {暑|あつ}かったです。",
-            "{冷|つめ}たい ジュースを たくさん {飲|の}みました。",
-            "{今日|きょう}は {涼|すず}しいです。"
+            "きのうは とても あつかったです。",
+            "つめたい ジュースを たくさん のみました。",
+            "{今日|きょう}は すずしいです。"
           ],
           "opts": [
             "A lot of cold juice",
@@ -5005,17 +5351,17 @@
             "Beer"
           ],
           "a": 0,
-          "why": "{冷|つめ}たい ジュースを たくさん {飲|の}みました."
+          "why": "つめたい ジュースを たくさん のみました."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How much are the shoes?",
           "ctx": [
-            "A「この {靴|くつ}は いくらですか。」",
+            "A「この くつは いくらですか。」",
             "B「{一万二千円|いちまんにせんえん}です。」",
             "A「{高|たか}いですね。」",
-            "B「いいえ、いい {靴|くつ}です。」"
+            "B「いいえ、いい くつです。」"
           ],
           "opts": [
             "12,000 yen",
@@ -5031,9 +5377,9 @@
           "k": "rd",
           "q": "What is summer in Hokkaido like?",
           "ctx": [
-            "{日本|にほん}の {夏|なつ}は {暑|あつ}いです。",
-            "でも、{北海道|ほっかいどう}は あまり {暑|あつ}くないです。",
-            "{夏休|なつやす}みに {北海道|ほっかいどう}へ {行|い}きます。"
+            "{日本|にほん}の なつは あついです。",
+            "でも、ほっかいどうは あまり あつくないです。",
+            "なつやすみに ほっかいどうへ {行|い}きます。"
           ],
           "opts": [
             "Not very hot",
@@ -5042,16 +5388,16 @@
             "Very rainy"
           ],
           "a": 0,
-          "why": "{北海道|ほっかいどう}は あまり {暑|あつ}くないです."
+          "why": "ほっかいどうは あまり あつくないです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What colour are the things the writer bought?",
           "ctx": [
-            "{私|わたし}は {青|あお}が {大好|だいす}きです。",
-            "{青|あお}い {靴|くつ}を {買|か}いました。",
-            "{青|あお}い かばんも {買|か}いました。"
+            "わたしは あおが だいすきです。",
+            "あおい くつを かいました。",
+            "あおい かばんも かいました。"
           ],
           "opts": [
             "Blue",
@@ -5060,7 +5406,7 @@
             "Black"
           ],
           "a": 0,
-          "why": "{青|あお}い {靴|くつ} and {青|あお}い かばん."
+          "why": "あおい くつ and あおい かばん."
         }
       ],
       "pass": 80

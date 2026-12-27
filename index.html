@@ -1323,7 +1323,7 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljtable th{background:var(--card2);font-weight:600;font-size:13.5px}
 .ljtable tr:last-child td{border-bottom:0}
 .ljtable .jp{font-size:17px}
-@media (max-width:560px){/*p52*/.ljtable th,.ljtable td{padding:6px 8px;white-space:normal}.ljtable .jp{white-space:nowrap;font-size:16px}}
+@media (max-width:560px){/*p52*/.ljtable th,.ljtable td{padding:6px 8px;white-space:normal}.ljtable .jp{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:16px}}
 .ljstrip{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:100%}
 .ljstrip .it{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
 .ljstrip .h{background:var(--card2);font-size:13.5px;font-weight:600;padding:5px 11px}
@@ -1517,6 +1517,32 @@ summary.ljrvh::-webkit-details-marker{display:none}
 .ljpkg b{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-right:4px}
 .ljpkf{display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:auto;padding-top:2px;font-size:13px}
 .ljgoals li,.ljsrow small,.ljpkg,.ljpkb,.ljchb p,.ljhow.k small{word-break:keep-all;overflow-wrap:anywhere}
+/* p108: new kanji and kana choices */
+.ljkj,.ljka{margin-top:14px;scroll-margin-top:96px}
+.ljnote{margin:2px 0 0;color:var(--ink2);line-height:1.5}
+.ljlinkb{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--link);text-decoration:underline;cursor:pointer}
+.ljkj header,.ljka header{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:6px}
+.ljkj header h3,.ljka header h3{margin:0}
+.ljkts{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;margin:12px 0}
+.ljkt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;min-height:76px;padding:8px 4px 6px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.ljkt .ljktg{font-size:26px;line-height:1.2}
+.ljkt small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--ink2)}
+.ljkt i{position:absolute;top:2px;right:6px;font-style:normal;font-size:12px;font-weight:700;color:var(--good)}
+.ljkt.in,.ljkt.moved{border-color:var(--kan);background:var(--card2)}
+.ljkt.removed{border-style:dashed;opacity:.65}
+.ljkt:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.ljkopt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.ljkopt>div{min-width:0}
+.ljkopt b{display:block}
+.ljkopt small{display:block;margin-top:2px;color:var(--ink2);font-size:13px;line-height:1.45}
+.ljkopt .btn{flex:none}
+.ljkopt3{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}
+.ljkopt3 small{grid-column:1/-1;margin:0}
+.ljkopt3 .btn{margin:0}
+.ljkopts{margin:6px 0 4px}
+.ljwrite .ljkopt{margin-top:2px}
+@media (max-width:420px){.ljkts{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}}
+
 /* ==/FEAT:learn== */
 </style>
 </head>
@@ -4930,6 +4956,7 @@ function ljKanaWrite(ch,part){
   return`<section class="ljwrite"><h3>Write these ${name}</h3>
     <p class="ljp">Learn to write ${what} on the Writing page: first you copy each stroke, then you write ${list.length===1?'it':'them'} from memory, and ${list.length===1?'it joins':'they join'} your Writing reviews.</p>
     <div class="ljwtiles jp" lang="ja">${list.map(c=>`<span class="ljwt">${esc(c)}<small>${esc(hwLab(c))}</small></span>`).join('')}</div>
+    <div class="ljkopt ljkopt3"><b>Symbol and sound</b><button type="button" class="btn sm${ljKaOn(ljScript(list[0]))?' primary':''}" data-lj="kaon" data-sc="${ljScript(list[0])}" aria-pressed="${ljKaOn(ljScript(list[0]))}">${ljKaOn(ljScript(list[0]))?'On':'Off'}</button><small>Ask for the sounds of these ${name} in the Review tab: you see a kana and type its sound.</small></div>
     <div class="tools">${n?`<button type="button" class="btn primary" data-act="hwKanaStep" data-ch="${esc(ch.id)}" data-p="${esc(part.id)}" data-m="learn">Learn to write ${n} new</button>`:''}<button type="button" class="btn${n?'':' primary'}" data-act="hwKanaStep" data-ch="${esc(ch.id)}" data-p="${esc(part.id)}" data-m="free">Practise ${list.length>20?'20 of them':'all '+list.length}</button></div></section>`;
 }
 /* ---------- sessions ---------- */
@@ -9991,7 +10018,7 @@ function ljBold(h){
 }
 const ljInline=s=>ljBold(ljRuby(s,undefined,0));
 const ljAuto=s=>ljIsJp(s)?'<span class="jp">'+ljJp(s)+'</span>':ljInline(s);
-const ljAnsList=e=>{const out=[];for(const a of e.a||[]){out.push(ljNorm(ljKana(a)));const p=ljPlain(a);if(p!==ljKana(a))out.push(ljNorm(p))}return out};
+const ljAnsList=e=>{const out=[];for(const a of (e.a||[]).concat(e.more||[])){out.push(ljNorm(ljKana(a)));const p=ljPlain(a);if(p!==ljKana(a))out.push(ljNorm(p))}return out};
 const ljCtxHtml=c=>`<div class="ljctx" lang="ja">${[].concat(c).map(l=>`<div class="jp">${ljJp(l)}</div>`).join('')}</div>`;
 const ljNorm=s=>kata2hira(toKana(String(s==null?'':s),true)).replace(/[\s\u3000。、．，.,！!？?〜～]/g,'');
 
@@ -10112,9 +10139,10 @@ function ljRomMode(){
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
 /* the parts of a test, for the score by part at the end */
-const LJ_V='4';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_V='5';/* raise it when the lesson files change in a way an older page cannot read */
 const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
+  ljKjSeal();
   const k=ljKey(c,p),o=S.srs[k]||{};
   S.srs[k]=Object.assign({},o,{s:0,u:nowS(),c:(o.c||0)+1,w:o.w||0,b:Math.max(o.b||0,pct),l:pct,d:(o.d||ok)?1:0});
   persistLater('srs',()=>S.srs);
@@ -10174,8 +10202,8 @@ function ljTabOf(r){
 }
 function ljChStat(m){
   const ch=LJ.ch[m.id];
-  if(!ch)return{steps:m.steps|0,words:m.words|0};
-  return{steps:ch.parts.length,words:ch.parts.reduce((a,p)=>a+(p.type==='vocab'?(p.items||[]).filter(w=>!w.g).length:0),0)};
+  if(!ch)return{steps:m.steps|0,words:m.words|0,kanji:m.kanji|0};
+  return{steps:ch.parts.length,words:ch.parts.reduce((a,p)=>a+(p.type==='vocab'?(p.items||[]).filter(w=>!w.g).length:0),0),kanji:(ch.kanji||[]).length};
 }
 const ljCrumbTop=chId=>{const v=ljVolOf(chId);return'<a href="#learn">Learn Japanese</a>'+(v?` › <a href="#learn-${esc(v.id)}">${esc(v.name)}</a>`:'')};
 
@@ -10282,8 +10310,8 @@ function ljVolCard(v){
 function ljVolPage(v){
   for(const id of v.chapters)ljLoadCh(id);
   const metas=v.chapters.map(id=>LJ.idx.find(c=>c.id===id)).filter(Boolean),sts=metas.map(ljChStat);
-  const steps=sts.reduce((a,x)=>a+x.steps,0),words=sts.reduce((a,x)=>a+x.words,0),nCh=metas.length;
-  const fill=t=>String(t).replace(/\{words\}/g,String(Math.floor(words/10)*10)).replace(/\{chapters\}/g,String(nCh)).replace(/\{steps\}/g,String(steps));
+  const steps=sts.reduce((a,x)=>a+x.steps,0),words=sts.reduce((a,x)=>a+x.words,0),kanji=sts.reduce((a,x)=>a+x.kanji,0),nCh=metas.length;
+  const fill=t=>String(t).replace(/\{words\}/g,String(Math.floor(words/10)*10)).replace(/\{chapters\}/g,String(nCh)).replace(/\{steps\}/g,String(steps)).replace(/\{kanji\}/g,String(kanji));
   const pr=ljVolProg(v),failed=v.chapters.some(id=>LJ.err[id]);
   let prog,cta;
   if(pr){
@@ -10364,6 +10392,13 @@ function ljRdSet(vid){
   rdoApply(RD2_PRE[R.style]?R.style:'beginner');
   render();
 }
+function ljChapterNotes(ch){
+  const kj=ljKjList(ch),ka=ch.parts.some(p=>p.type==='kana');
+  let h='';
+  if(kj.length)h+=`<p class="ljnote">${kj.length===1?'1 new kanji':kj.length+' new kanji'} in this chapter. <button type="button" class="ljlinkb" data-lj="jump" data-to=".ljkj">Choose which ones go in your review</button></p>`;
+  if(ka)h+=`<p class="ljnote">Hiragana: take up the sounds, the writing, both or neither. <button type="button" class="ljlinkb" data-lj="jump" data-to=".ljka">Choose</button></p>`;
+  return h;
+}
 function ljChapterPage(ch){
   const P=ljProg(ch),pct=Math.round(100*P.done/P.total),nxc=ljNextCh(ch.id);
   const rows=ch.parts.map((p,i)=>{
@@ -10376,10 +10411,12 @@ function ljChapterPage(ch){
   <div class="sectionhead"><h2>${esc(ch.title)}</h2><span class="muted jp">${esc(ch.jp||'')}</span></div>
   <section class="card ljintro"><p>${ljInline(ch.blurb||'')}</p>
     ${(ch.can||[]).length?`<div><h4 style="margin-bottom:6px">In this chapter you will learn to</h4><ul class="ljcan">${ch.can.map(x=>`<li>${ljInline(x)}</li>`).join('')}</ul></div>`:''}
+    ${ljChapterNotes(ch)}
     <div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps${P.done===P.total?' · chapter complete':''}</small></div>
     <div class="tools"><a class="btn${P.done===P.total&&nxc?'':' primary'}" href="${ctaHref}">${cta}</a>${P.done===P.total&&nxc?`<a class="btn primary" href="#learn-${esc(nxc.id)}">Next: Chapter ${esc(nxc.id)}, ${esc(nxc.title)} →</a>`:''}</div></section>
   ${ljBar()}
-  <section class="card ljintro"><h3>Your path</h3><ol class="ljsteps">${rows}</ol></section>`;
+  <section class="card ljintro"><h3>Your path</h3><ol class="ljsteps">${rows}</ol></section>
+  ${ljKjChapterCard(ch)}${ljKaChapterCard(ch)}`;
 }
 
 /* ---- a step: words, grammar, dialogue, story, practice or test ---- */
@@ -10403,10 +10440,11 @@ function ljPartPage(ch,part){
   else if(part.type==='reading')body=ljReading(part);
   else if(part.type==='test')body=`<p class="ljp">This test has ${n} questions about the whole chapter: words you type, grammar, translating into Japanese, numbers and time, and short texts to read. They are not the questions from the steps, and a new run brings questions you have not seen lately.</p><p class="ljp"><b>No help.</b> There are no hints: no English on tap and no romaji.${ljRomMode()==='kata'?' Only katakana keeps its romaji, because you learn katakana in chapter 2.':''}</p><p class="ljp"><b>One go each.</b> Every question is asked once. The bar fills green for every answer you get right and red for every one you get wrong.</p><p class="ljp"><b>Then revision.</b> When the bar is full, your score is final. After that you can go over the questions you missed, or skip that.</p><p class="ljp"><b>Close answers.</b> If you are only a letter or two off, or you use the casual form, you get a chance to fix it before it counts. You can type katakana with capital letters or the ア button.</p><p class="ljp">You need ${part.pass||80}% to pass, and you can take the test as often as you like.</p>`;
   else if(part.type==='practice')body=`<p class="ljp">${n} questions that mix everything from this chapter. A wrong answer comes back later until you get it right.</p>`;
+  const kjc=part.type==='vocab'?ljKjStepCard(ch,part):'';
   const tried=!!(r&&r.c&&!r.d);
   const act=n?`<div class="card ljact">${r&&r.d?`<span class="ljdone">✓ Done <span class="muted">best ${r.b}%</span></span>`:tried?`<span class="muted">${n} questions · best so far ${r.b}%, pass mark ${part.pass||80}%</span>`:`<span class="muted">${n} questions</span>`}<span class="grow"></span><button type="button" class="btn primary" data-lj="start">${r&&r.d?'Practise again':part.type==='test'?(tried?'Try the test again':'Start the test'):'Practise'}</button></div>`:'';
   const nav=`<div class="ljnav">${pv?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(pv.id)}">← ${esc(pv.title)}</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">← Chapter ${esc(ch.id)}</a>`}${nx?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(nx.id)}">${esc(nx.title)} →</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">Back to the chapter</a>${nxc?`<a class="btn" href="#learn-${esc(nxc.id)}">Chapter ${esc(nxc.id)} →</a>`:''}`}</div>`;
-  return head+ljBar()+`<div class="ljbody">${body?`<section class="card ljtext">${body}</section>`:''}${act}</div>`+nav;
+  return head+ljBar()+`<div class="ljbody">${body?`<section class="card ljtext">${body}</section>`:''}${kjc}${act}</div>`+nav;
 }
 function ljVocab(part){
   let h=part.intro?`<p class="ljp">${ljInline(part.intro)}</p>`:'';
@@ -10488,7 +10526,7 @@ function ljVocabEx(items,n,withMatch,typed,rank){
     let kind=kinds[k++%kinds.length];
     if(kind==='read'&&(!kanji||tilde))kind=typed?'fill':'jp2en';
     if(kind==='fill'&&tilde)kind='jp2en';
-    const kana=ljKana(w.jp).replace(/〜/g,''),acc=[kana,ljPlain(w.jp).replace(/〜/g,'')].concat(w.alt||[]);
+    const kana=ljKana(w.jp).replace(/〜/g,''),acc=[kana,ljPlain(w.jp).replace(/〜/g,'')].concat(w.alt||[],w.old?[ljPlain(w.old).replace(/〜/g,'')]:[]);
     if(kind==='jp2en')out.push({t:'mc',k:'w',wid:ljHash(w.jp),q:'What does this mean?',jp:w.jp,opts:[w.en].concat(others(w,x=>x.en)),a:0});
     else if(kind==='fill')out.push({t:'fill',k:'w',wid:ljHash(w.jp),q:'Type “'+w.en+'” in Japanese.',a:acc});
     else out.push({t:'fill',k:'w',wid:ljHash(w.jp),q:'Type the reading in kana.',jp:w.jp,plain:1,a:acc});
@@ -10707,7 +10745,7 @@ function ljRunInner(){
       +`<div id="ljnudge" class="ljnudge" role="status" aria-live="polite"${s.nudge&&!fb?'':' hidden'}>${s.nudge&&!fb?ljNudgeHtml(s.nudge):''}</div>`
       +`<div class="ljhr"><div class="ljkb" role="group" aria-label="Type hiragana or katakana"><button type="button" class="${LJ.kata?'':'on'}" data-lj="kmode" data-v="0" aria-pressed="${LJ.kata?'false':'true'}" aria-label="Hiragana"${fb?' disabled':''}>あ</button><button type="button" class="${LJ.kata?'on':''}" data-lj="kmode" data-v="1" aria-pressed="${LJ.kata?'true':'false'}" aria-label="Katakana"${fb?' disabled':''}>ア</button></div><p class="hint">${e.hint?ljNoRo(()=>ljInline(e.hint)):'Type in romaji. It turns into kana as you type.'} Capital letters or the ア button type katakana.</p></div>`;
   }else if(e.t==='en'){
-    h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field" data-en="1" type="text" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer in English" placeholder="Type the meaning" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">${s.warn?esc(s.warn):'Type the meaning in English.'}</p>`;
+    h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field" data-en="1" type="text" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(e.al||'Your answer in English')}" placeholder="${esc(e.ph||'Type the meaning')}" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">${s.warn?esc(s.warn):'Type the meaning in English.'}</p>`;
   }else if(e.t==='order'){
     const chip=(c,w)=>`<button type="button" class="ljchip jp" data-lj="chip" data-id="${c.id}" data-w="${w}"${fb?' disabled':''}>${ljJp(c.t)}</button>`;
     const put=s.put.map(id=>s.chips.find(c=>c.id===id));
@@ -10772,6 +10810,12 @@ document.addEventListener('click',e=>{
     case'rdall':ljRdGo('stories',d.v);break;
     case'rdsent':ljRdGo('sentences',d.v);break;
     case'rdgrp':ljGrpToggle(d.v,+d.g);break;
+    case'jump':{const t=document.querySelector(d.to);if(t)t.scrollIntoView({block:'start',behavior:'smooth'});break}
+    case'kjtog':ljKjToggle(d.c);break;
+    case'kjall':ljKjAll(d.cs);break;
+    case'kjwrite':ljKjWrite(d.cs);break;
+    case'kaon':ljKaSet(d.sc,!ljKaOn(d.sc));break;
+    case'kawrite':ljKaWriteAll(d.ch);break;
     case'rvdeck':LJ.rvDeck=d.d;render();break;
     case'rvstart':ljRvStart(String(d.d||'w,k,a').split(','));break;
     case'rvmove':ljRvMove(d.key);break;
@@ -10807,7 +10851,7 @@ document.addEventListener('submit',e=>{
   const R=LJ.run,inp=$('#ljin');if(!R||R.fb||!R.cur||!/^(fill|en)$/.test(R.cur.e.t)||!inp||!inp.value.trim())return;
   const it=R.cur;it.st.val=inp.value;
   if(it.e.t==='en'){
-    if(/[\u3040-\u30ff\u3400-\u9fff]/.test(inp.value)){it.st.warn='Type the meaning in English, not in Japanese.';ljPaintRun();return}
+    if(/[\u3040-\u30ff\u3400-\u9fff]/.test(inp.value)){it.st.warn=it.e.nojp||'Type the meaning in English, not in Japanese.';ljPaintRun();return}
     it.st.warn='';
     const r=checkMeaning(inp.value,it.e.a);ljGrade(r>0,{close:r===1});return;
   }
@@ -10853,6 +10897,16 @@ function ljRvSplit(en){
   return[...out];
 }
 /* every word, kanji and kana of the chapters, and whether the step it comes from is finished (open) */
+/* a word that used to be written with a kanji that is not shown any more keeps the review schedule it had */
+function ljRvMig(it,w){
+  const p=ljPlain(w.old),k=ljKana(w.old),ok=LJ_RV.w+p+(p!==k?'|'+k:'');
+  if(ok===it.key)return;
+  let dirty=false;
+  if(S.srs[ok]&&!S.srs[it.key]){S.srs[it.key]=Object.assign({},S.srs[ok]);dirty=true}
+  const o2=rwKey(p,k),n2=rwKey(it.plain,it.kana);
+  if(o2!==n2&&S.srs[o2]&&!S.srs[n2]&&S.srs[it.key]&&S.srs[it.key].m){S.srs[n2]=Object.assign({},S.srs[o2]);dirty=true}
+  if(dirty)persistLater('srs',()=>S.srs);
+}
 function ljRvData(){
   const wm=new Map(),am=new Map(),cnt={hira:{},kata:{}};
   for(const m of LJ.idx){
@@ -10874,26 +10928,21 @@ function ljRvData(){
         if(!w||!w.jp||!w.en||/^〜/.test(w.jp))continue;
         const plain=ljPlain(w.jp),kana=ljKana(w.jp),key=LJ_RV.w+plain+(plain!==kana?'|'+kana:'');
         let it=wm.get(key);
-        if(!it){it={key,deck:'w',jp:w.jp,plain,kana,en:ljTxt(w.en),ans:ljRvSplit(w.en),alt:w.alt||[],kj:plain!==kana,open:false};wm.set(key,it)}
+        if(!it){it={key,deck:'w',jp:w.jp,plain,kana,en:ljTxt(w.en),ans:ljRvSplit(w.en),alt:(w.alt||[]).concat(w.old?[ljPlain(w.old)]:[]),kj:plain!==kana,open:false};wm.set(key,it);if(w.old)ljRvMig(it,w)}
         if(open)it.open=true;
       }
     }
   }
   for(const a of am.values())cnt[a.script][a.rom]=(cnt[a.script][a.rom]||0)+1;
   for(const a of am.values())a.dup=cnt[a.script][a.rom]>1;
-  const D={decks:{w:[],k:[],a:[]},locked:{w:0,k:0,a:0}},allK=new Set(),km=new Map();
+  const D={decks:{w:[],k:[],a:[]},locked:{w:0,k:0,a:0}};
   for(const it of wm.values()){
-    for(const c of it.plain)if(isKanjiCh(c)&&KWd[c])allK.add(c);
     if(!it.open){D.locked.w++;continue}
     D.decks.w.push(it);
-    for(const c of it.plain)if(isKanjiCh(c)&&KWd[c]&&!km.has(c)){
-      const means=hwMean(c).split(/,\s*/).map(x=>x.trim()).filter(Boolean),kr=kanjiReadings(c);
-      const acc=[...readingSet(kr.on.concat(kr.kunAll))];
-      km.set(c,{key:LJ_RV.k+c,deck:'k',ch:c,from:it.plain,means,acc,show:(kr.on.slice(0,3).concat(kr.kun.slice(0,3))).join('、')});
-    }
   }
-  D.decks.k=[...km.values()];D.locked.k=allK.size-km.size;
-  for(const a of am.values()){if(a.open)D.decks.a.push(a);else D.locked.a++}
+  ljKjMigrate(wm);
+  D.decks.k=ljKjDeck();
+  for(const a of am.values()){if(!a.open)D.locked.a++;else if(ljKaOn(a.script))D.decks.a.push(a)}
   return D;
 }
 function ljRvState(it){
@@ -10946,7 +10995,8 @@ function ljRvExercises(it,D){
   const same=D.decks.a.filter(x=>x.script===it.script&&x.key!==it.key),pool=same.length>=3?same:D.decks.a.filter(x=>x.key!==it.key);
   const pick=f=>{const seen=new Set([f(it)]),o=[];for(const x of shuffle(pool.slice())){const v=f(x);if(seen.has(v))continue;seen.add(v);o.push(v);if(o.length===3)break}return o};
   const out=[],so=pick(x=>x.rom);
-  if(so.length)out.push({t:'mc',key,k:'rv',q:'Which sound is this?',jp:it.glyph,big:1,opts:[it.rom].concat(so),a:0,why});
+  if(/^[a-z]{1,3}$/.test(it.rom))out.push({t:'en',key,k:'rv',q:'Type the sound of this kana.',jp:it.glyph,plain:1,big:1,a:ljKaAnswers(it),show:it.rom,ph:'Type the sound, like “ka”',al:'Your answer: the sound in romaji',nojp:'Type the sound in letters (romaji), like “ka”.',why});
+  else if(so.length)out.push({t:'mc',key,k:'rv',q:'Which sound is this?',jp:it.glyph,big:1,opts:[it.rom].concat(so),a:0,why});
   const go=it.dup?[]:pick(x=>x.glyph).filter((g,i,a)=>{const x=pool.find(y=>y.glyph===g);return x&&x.rom!==it.rom});
   if(!it.dup&&go.length)out.push({t:'mc',key,k:'rv',q:'Which kana is “'+it.rom+'”?',big:1,opts:[it.glyph].concat(go),a:0,why});
   if(!out.length)out.push({t:'mc',key,k:'rv',q:'Which sound is this?',jp:it.glyph,big:1,opts:[it.rom,'?'],a:0,why});
@@ -11032,6 +11082,136 @@ function ljRvRemove(key,on){
   render();
 }
 
+/* p108 */
+/* ---- kanji and kana in your reviews: you choose what comes back ---- */
+const ljKjKey=c=>LJ_RV.k+c;
+const ljKjList=ch=>Array.isArray(ch&&ch.kanji)?ch.kanji.filter(c=>KWd[c]):[];
+/* none: not added; in: asked in Review; removed: added once and taken out; moved: handed to the Writing section */
+function ljKjState(c){const r=S.srs[ljKjKey(c)];return!r||!r.a?'none':r.x?'removed':r.m?'moved':'in'}
+function ljKjAdd(chars){
+  const t=nowS();let n=0;
+  for(const c of chars){
+    if(!KWd[c])continue;
+    const k=ljKjKey(c),r=S.srs[k];
+    if(r&&r.a&&!r.x)continue;
+    const nr=Object.assign({s:0,c:0,w:0},r||{},{a:1,u:t});delete nr.x;S.srs[k]=nr;n++;
+  }
+  if(n)persistLater('srs',()=>S.srs);
+  return n;
+}
+/* the kanji deck is what the learner added. Someone who already had kanji in Review keeps them: once, the kanji of finished steps count as added.
+   Someone who has not finished a step yet starts with an empty deck, and the choice stays theirs. */
+const ljAnyDone=()=>Object.keys(S.srs||{}).some(k=>k.startsWith('Lj')&&S.srs[k]&&S.srs[k].d);
+function ljKjSeal(){
+  if(S.cfg.ljKjMig||ljAnyDone())return;
+  S.cfg.ljKjMig=1;persistLater('cfg',()=>S.cfg);
+}
+function ljKjMigrate(wm){
+  if(S.cfg.ljKjMig)return;
+  if(!ljAnyDone()){ljKjSeal();return}
+  if(!LJ.idx||!LJ.idx.every(m=>LJ.ch[m.id]))return;
+  const t=nowS();let n=0;
+  for(const it of wm.values()){
+    if(!it.open)continue;
+    for(const c of it.plain)if(isKanjiCh(c)&&KWd[c]){
+      const k=ljKjKey(c),r=S.srs[k];
+      if(!(r&&r.a)){S.srs[k]=Object.assign({s:0,c:0,w:0},r||{},{a:1,u:t});n++}
+    }
+  }
+  S.cfg.ljKjMig=1;persistLater('cfg',()=>S.cfg);
+  if(n)persistLater('srs',()=>S.srs);
+}
+function ljKjDeck(){
+  const out=[],seen=new Set();
+  for(const m of LJ.idx){
+    const ch=LJ.ch[m.id];if(!ch)continue;
+    for(const c of ljKjList(ch)){
+      if(seen.has(c))continue;seen.add(c);
+      const r=S.srs[ljKjKey(c)];if(!(r&&r.a))continue;
+      const means=hwMean(c).split(/,\s*/).map(x=>x.trim()).filter(Boolean),kr=kanjiReadings(c);
+      out.push({key:ljKjKey(c),deck:'k',ch:c,from:'',means,acc:[...readingSet(kr.on.concat(kr.kunAll))],show:(kr.on.slice(0,3).concat(kr.kun.slice(0,3))).join('、')});
+    }
+  }
+  return out;
+}
+/* kana: the sound review of a script can be switched off. Writing is its own choice: the Learn to write buttons. */
+const ljKaOn=sc=>!(S.cfg.ljKaOff&&S.cfg.ljKaOff[sc]);
+function ljKaSet(sc,on){
+  const o=Object.assign({},S.cfg.ljKaOff||{});
+  if(on)delete o[sc];else o[sc]=1;
+  S.cfg.ljKaOff=o;persistLater('cfg',()=>S.cfg);render();
+}
+const LJ_KA_ALT={'ぢ':['di','zi'],'づ':['du'],'を':['wo'],'ヂ':['di','zi'],'ヅ':['du'],'ヲ':['wo'],'ん':['nn'],'ン':['nn']};
+const LJ_ROM_ALT={shi:['si'],chi:['ti','cyi'],tsu:['tu'],fu:['hu'],ji:['zi'],sha:['sya'],shu:['syu'],sho:['syo'],cha:['tya','cya'],chu:['tyu','cyu'],cho:['tyo','cyo'],ja:['zya','jya'],ju:['zyu','jyu'],jo:['zyo','jyo'],she:['sye'],che:['tye','cye'],je:['zye','jye']};
+/* every way a learner may type the sound of a kana */
+const ljKaAnswers=it=>[it.rom].concat(LJ_ROM_ALT[it.rom]||[],LJ_KA_ALT[it.glyph]||[]);
+/* the kanji a vocabulary step brings: the new kanji of the chapter that are in its words and not in an earlier word step */
+function ljKjStepList(ch,part){
+  const own=new Set(ljKjList(ch));if(!own.size)return[];
+  const cs=p=>{const o=[];for(const w of p.items||[])for(const c of ljPlain(w.jp||''))if(own.has(c)&&!o.includes(c))o.push(c);return o};
+  const before=new Set();
+  for(const p of ch.parts){if(p===part)break;if(p.type==='vocab')for(const c of cs(p))before.add(c)}
+  return cs(part).filter(c=>!before.has(c));
+}
+function ljKjTile(c){
+  const st=ljKjState(c),on=st==='in'||st==='moved',m=hwMean(c).split(/,\s*/)[0]||'';
+  const lab={none:'Tap to add to your review',in:'In your review. Tap to remove it',moved:'In Writing on the main site',removed:'Removed. Tap to add it again'}[st];
+  return`<button type="button" class="ljkt ${st}" data-lj="kjtog" data-c="${esc(c)}" aria-pressed="${on}" title="${esc(c+' · '+hwMean(c)+' · '+lab)}" aria-label="${esc(c+', '+hwMean(c)+'. '+lab)}"><span class="jp ljktg" lang="ja">${esc(c)}</span><small>${esc(m)}</small>${on?'<i aria-hidden="true">✓</i>':''}</button>`;
+}
+function ljKjCard(list,title,intro){
+  list=list.filter(c=>KWd[c]);if(!list.length)return'';
+  const nIn=list.filter(c=>{const s=ljKjState(c);return s==='in'||s==='moved'}).length,rest=list.length-nIn,todo=list.filter(c=>!hwStarted(c)),chars=list.join('');
+  return`<section class="card ljkj"><header><h3>${esc(title)}</h3><span class="muted">${nIn} of ${list.length} in your review</span></header>
+    <p class="ljp">${intro}</p>
+    <div class="ljkts">${list.map(ljKjTile).join('')}</div>
+    <div class="tools"><button type="button" class="btn primary" data-lj="kjall" data-cs="${esc(chars)}"${rest?'':' disabled'}>${rest?(nIn?'Add the other '+rest:'Add all '+rest)+' to review':'All in your review'}</button><button type="button" class="btn" data-lj="kjwrite" data-cs="${esc(chars)}"${todo.length?'':' disabled'}>${todo.length?'Learn to write '+(todo.length===list.length?'them':todo.length+' new'):'All started in Writing'}</button></div>
+    <p class="hint">In Review you type the meaning and a reading. On the Writing page you copy each stroke, then write the kanji from memory, and the ones you write well join your Writing reviews.</p></section>`;
+}
+function ljKjStepCard(ch,part){
+  const l=ljKjStepList(ch,part);
+  return l.length?ljKjCard(l,l.length===1?'A new kanji in these words':'New kanji in these words','Tap a kanji to add it to your review, or add them all. You can also do this later from the chapter page.'):'';
+}
+function ljKjChapterCard(ch){
+  const l=ljKjList(ch);
+  return l.length?ljKjCard(l,'New kanji in this chapter','These '+l.length+' kanji come in this chapter. They are written with furigana above them in the lessons. Add the ones you want to your review and to Writing.'):'';
+}
+function ljKjToggle(c){
+  const s=ljKjState(c);
+  if(s==='in'||s==='moved')ljRvRemove(ljKjKey(c),1);
+  else if(s==='removed')ljRvRemove(ljKjKey(c),0);
+  else{ljKjAdd([c]);render()}
+}
+function ljKjAll(chars){
+  const n=ljKjAdd([...String(chars||'')]);
+  toast(n?'Added to your review: '+n+(n===1?' kanji':' kanji')+'. Look for them under Review › Kanji.':'They are all in your review already.');
+  render();
+}
+function ljKjWrite(chars){
+  const l=[...String(chars||'')].filter(c=>KWd[c]&&!hwStarted(c));
+  if(!l.length){toast('They are all started in Writing already.');return}
+  hwStartLessons(l.slice(0,hwBatch()));
+}
+/* the kana of a chapter: the sound review of its script, and how far the writing is */
+function ljKaChapterCard(ch){
+  const steps=ch.parts.filter(p=>p.type==='kana');if(!steps.length)return'';
+  const all=[],seen=new Set();
+  for(const p of steps)for(const c of ljKanaOf(p))if(!seen.has(c)){seen.add(c);all.push(c)}
+  if(!all.length)return'';
+  const sc=ljScript(all[0]),name=sc==='kata'?'katakana':'hiragana',on=ljKaOn(sc),todo=all.filter(c=>!hwStarted(c)),n=Math.min(hwKanaBatch(),todo.length);
+  return`<section class="card ljka"><header><h3>${name==='katakana'?'Katakana':'Hiragana'} in your reviews</h3><span class="muted">${all.length-todo.length} of ${all.length} written</span></header>
+    <p class="ljp">Take up the ${name} the way you like: ask for the sounds, practise the writing, both or neither.</p>
+    <div class="ljkopt ljkopt3"><b>Symbol and sound</b><button type="button" class="btn sm${on?' primary':''}" data-lj="kaon" data-sc="${sc}" aria-pressed="${on}">${on?'On':'Off'}</button><small>You see a kana and type its sound, and you choose the kana for a sound. The kana of the steps you finish come back in the Review tab.</small></div>
+    <div class="ljkopt ljkopt3"><b>Writing</b><button type="button" class="btn sm" data-lj="kawrite" data-ch="${esc(ch.id)}"${n?'':' disabled'}>${n?'Learn to write '+n+' new':'All started'}</button><small>Copy each stroke on the Writing page, then write the kana from memory. The ones you write well join your Writing reviews.</small></div></section>`;
+}
+function ljKaWriteAll(chId){
+  const ch=LJ.ch[chId];if(!ch)return;
+  const all=[],seen=new Set();
+  for(const p of ch.parts)if(p.type==='kana')for(const c of ljKanaOf(p))if(!seen.has(c)){seen.add(c);all.push(c)}
+  const todo=all.filter(c=>!hwStarted(c)).slice(0,hwKanaBatch());
+  if(!todo.length){toast('They are all started in Writing already.');return}
+  hwStartLessons(todo);
+}
+
 /* ---- the page ---- */
 function ljRvMainText(it){
   const mk=ljRvMainKey(it),m=mk&&S.srs[mk],where=ljRvWhere(it);
@@ -11061,6 +11241,9 @@ function ljRvRow(it,flat){
   return flat?`<li class="ljrvr flat ${it.deck} ${st}"><div class="ljrvh">${head}</div><div class="ljrva">${act}</div></li>`
     :`<li class="ljrvr ${it.deck} ${st}"><details><summary class="ljrvh">${head}</summary><div class="ljrva">${act}</div></details></li>`;
 }
+function ljKaSwitches(){
+  return`<div class="ljkopts">${[['hira','Hiragana'],['kata','Katakana']].map(x=>`<div class="ljkopt ljkopt3"><b>${x[1]} sounds</b><button type="button" class="btn sm${ljKaOn(x[0])?' primary':''}" data-lj="kaon" data-sc="${x[0]}" aria-pressed="${ljKaOn(x[0])}">${ljKaOn(x[0])?'On':'Off'}</button><small>${ljKaOn(x[0])?'Asked in Review once you finish a '+x[1].toLowerCase()+' step.':'Not asked. Switch it on to bring them back.'}</small></div>`).join('')}</div>`;
+}
 function ljRvCard(){
   if(!LJ.idx||!LJ.idx.every(m=>LJ.ch[m.id]))return'';
   const D=ljRvData(),o=ljRvStats(D);
@@ -11085,8 +11268,8 @@ function ljReviewPage(){
   const seg=[['w','Words',o.by.w.n],['k','Kanji',o.by.k.n],['a','Kana',o.by.a.n],['e','Elsewhere',els.length]].map(x=>`<button type="button" data-lj="rvdeck" data-d="${x[0]}" aria-pressed="${deck===x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('');
   const hints={
     w:'Tap a word to move it to the main site, where it joins your Saved words under Reviews, or to remove it. It keeps its stage when you move it, and you can move it back.',
-    k:'Tap a kanji to move it to the main site, where you practise writing it under Writing, or to remove it. It keeps its stage when you move it, and you can move it back.',
-    a:'Kana stay here: you see a kana and choose its sound, and the other way round. Tap one to remove it.'
+    k:'These are the kanji you added. Tap one to move it to the main site, where you practise writing it under Writing, or to remove it. It keeps its stage when you move it, and you can move it back. Add kanji from the new-kanji card on a chapter page or under a word step.',
+    a:'Kana stay here: you see a kana and type its sound, and you choose the kana for a sound. Tap one to remove it, or switch a script off here.'
   };
   let body;
   if(deck==='e'){
@@ -11095,7 +11278,8 @@ function ljReviewPage(){
     const b=o.by[deck],list=rows(deck),lk=D.locked[deck];
     body=`<div class="tools"><button type="button" class="btn sm primary" data-lj="rvstart" data-d="${deck}"${b.due+b.fresh?'':' disabled'}>Review these (${b.due+b.fresh})</button><span class="muted">${b.due?plural(b.due,'item is','items are')+' due, ':''}${plural(b.fresh,'new item','new items')}</span></div>
       <p class="hint">${hints[deck]}</p>
-      ${list.length?`<ul class="ljrvl">${list.map(it=>ljRvRow(it)).join('')}</ul>`:`<p class="muted">Nothing in this deck yet.</p>`}
+      ${deck==='a'?ljKaSwitches():''}
+      ${list.length?`<ul class="ljrvl">${list.map(it=>ljRvRow(it)).join('')}</ul>`:`<p class="muted">${deck==='k'?'No kanji here yet. Add the new kanji of a chapter from its page: open <a href="#learn-1">Chapter 1</a> and look for the new-kanji card.':'Nothing in this deck yet.'}</p>`}
       ${lk?`<p class="hint">${plural(lk,'more item unlocks','more items unlock')} as you finish more steps.</p>`:''}`;
   }
   const facts=`<div class="facts"><div class="fact"><b>${o.due}</b><span>due now</span></div><div class="fact"><b>${o.fresh}</b><span>new, not started</span></div><div class="fact"><b>${o.due?'now':o.next?esc(waitWords(Math.max(60,o.next-nowS()))):'–'}</b><span>next review</span></div><div class="fact"><b>${open}</b><span>unlocked so far</span></div></div>`;

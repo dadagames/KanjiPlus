@@ -5,13 +5,25 @@
   "blurb": "Talk about the past: what you did yesterday, last weekend and in the holidays. You learn the polite past, the months and the dates, how to say how you travelled and for how long, and how to say “about”. At the end you read the story of a trip to Kyoto, with times and dates to work out.",
   "can": [
     "Say what you did and what you did not do ({食|た}べました, {食|た}べませんでした)",
-    "Say what something was ({日曜日|にちようび}でした, {学生|がくせい}じゃありませんでした)",
+    "Say what something was (にちようびでした, {学生|がくせい}じゃありませんでした)",
     "Talk about yesterday, last week, last month and last year",
     "Say the month and the date, and ask {何月|なんがつ} {何日|なんにち} and いつ",
-    "Say how you travel ({電車|でんしゃ}で, バスで, {歩|ある}いて) and how to get on and off",
-    "Say how long something takes ({二時間|にじかん}, {三日|みっか}, {一週間|いっしゅうかん}) and say “about” (ぐらい, ごろ)",
-    "Say how a trip was ({楽|たの}しかったです) and answer もう and まだ",
+    "Say how you travel ({電車|でんしゃ}で, バスで, あるいて) and how to get on and off",
+    "Say how long something takes ({二時間|にじかん}, {三日|みっか}, いっしゅうかん) and say “about” (ぐらい, ごろ)",
+    "Say how a trip was (たのしかったです) and answer もう and まだ",
     "Read the story of a trip and work out the times and the dates"
+  ],
+  "kanji": [
+    "今",
+    "年",
+    "車",
+    "間",
+    "来",
+    "休",
+    "出",
+    "山",
+    "書",
+    "分"
   ],
   "parts": [
     {
@@ -20,43 +32,47 @@
       "title": "Past time words",
       "sub": "Yesterday, last week, last year and other days to talk about",
       "min": 7,
-      "intro": "Today you learn to talk about the **past**, so you first need the words that say **when**. Most of them follow a pattern: {先|せん} means “previous” ({先週|せんしゅう}, {先月|せんげつ}), {今|こん} means “this” ({今月|こんげつ}), {来|らい} means “next” ({来月|らいげつ}, {来年|らいねん}) and {毎|まい} means “every” ({毎月|まいつき}, {毎年|まいとし}). Two words are special: {去年|きょねん} (“last year”) has a kanji of its own, and {今年|ことし} is read ことし, not こんねん.",
+      "intro": "Today you learn to talk about the **past**, so you first need the words that say **when**. Most of them follow a pattern: {先|せん} means “previous” (せんしゅう, {先月|せんげつ}), {今|こん} means “this” ({今月|こんげつ}), {来|らい} means “next” ({来月|らいげつ}, {来年|らいねん}) and {毎|まい} means “every” ({毎月|まいつき}, {毎年|まいとし}). Two words are special: きょねん (“last year”) has a kanji of its own, and {今年|ことし} is read ことし, not こんねん.",
       "items": [
         {
           "g": "Yesterday and before"
         },
         {
-          "jp": "{昨日|きのう}",
+          "jp": "きのう",
           "en": "yesterday",
-          "note": "Read きのう."
+          "note": "Read きのう.",
+          "old": "{昨日|きのう}"
         },
         {
           "jp": "おととい",
           "en": "the day before yesterday",
-          "note": "Also written {一昨日|おととい}, but you mostly see it in kana."
+          "note": "Also written おととい, but you mostly see it in kana."
         },
         {
           "jp": "ゆうべ",
           "en": "last night, yesterday evening",
-          "note": "Also written {昨夜|ゆうべ}, but you mostly see it in kana. For “tonight” say {今晩|こんばん}."
+          "note": "Also written ゆうべ, but you mostly see it in kana. For “tonight” say こんばん."
         },
         {
-          "jp": "{先週|せんしゅう}",
-          "en": "last week"
+          "jp": "せんしゅう",
+          "en": "last week",
+          "old": "{先週|せんしゅう}"
         },
         {
-          "jp": "{先週末|せんしゅうまつ}",
+          "jp": "せんしゅうまつ",
           "en": "last weekend",
-          "note": "{週末|しゅうまつ} is “weekend”. Put {先|せん} (“previous”) in front of it."
+          "note": "しゅうまつ is “weekend”. Put {先|せん} (“previous”) in front of it.",
+          "old": "{先週末|せんしゅうまつ}"
         },
         {
           "jp": "{先月|せんげつ}",
           "en": "last month"
         },
         {
-          "jp": "{去年|きょねん}",
+          "jp": "きょねん",
           "en": "last year",
-          "note": "Read きょねん. It uses {去|きょ} instead of {先|せん}."
+          "note": "Read きょねん. It uses きょ instead of {先|せん}.",
+          "old": "{去年|きょねん}"
         },
         {
           "g": "This month, this year and next"
@@ -95,23 +111,26 @@
           "g": "Special days"
         },
         {
-          "jp": "{誕生日|たんじょうび}",
-          "en": "birthday"
+          "jp": "たんじょうび",
+          "en": "birthday",
+          "old": "{誕生日|たんじょうび}"
         },
         {
-          "jp": "{夏休|なつやす}み",
+          "jp": "なつやすみ",
           "en": "summer holiday",
-          "note": "{休|やす}み is a day off or a holiday, and {夏|なつ} means “summer”. University holidays in Japan are long: the summer one lasts about two months."
+          "note": "{休|やす}み is a day off or a holiday, and なつ means “summer”. University holidays in Japan are long: the summer one lasts about two months.",
+          "old": "{夏休|なつやす}み"
         },
         {
-          "jp": "{冬休|ふゆやす}み",
+          "jp": "ふゆやすみ",
           "en": "winter holiday",
-          "note": "The same with {冬|ふゆ}, “winter”."
+          "note": "The same with ふゆ, “winter”.",
+          "old": "{冬休|ふゆやす}み"
         },
         {
           "jp": "おめでとうございます",
           "en": "Congratulations!",
-          "note": "Say お{誕生日|たんじょうび} おめでとうございます (“happy birthday”) to a friend on the day."
+          "note": "Say おたんじょうび おめでとうございます (“happy birthday”) to a friend on the day."
         }
       ]
     },
@@ -128,15 +147,15 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう} {映画|えいが}を {見|み}ました。",
+          "jp": "きのう えいがを {見|み}ました。",
           "en": "I watched a film yesterday.",
           "gl": [
             [
-              "{昨日|きのう}",
+              "きのう",
               "yesterday"
             ],
             [
-              "{映画|えいが}を",
+              "えいがを",
               "a film (the thing watched)"
             ],
             [
@@ -147,12 +166,12 @@
         },
         {
           "k": "ex",
-          "jp": "{今朝|けさ} {六時|ろくじ}に {起|お}きました。",
+          "jp": "けさ {六時|ろくじ}に おきました。",
           "en": "I got up at six this morning."
         },
         {
           "k": "ex",
-          "jp": "{日曜日|にちようび}に {友達|ともだち}に {会|あ}いました。",
+          "jp": "にちようびに ともだちに あいました。",
           "en": "I met a friend on Sunday."
         },
         {
@@ -165,12 +184,12 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {勉強|べんきょう}しませんでした。",
+          "jp": "きのうは べんきょうしませんでした。",
           "en": "I did not study yesterday."
         },
         {
           "k": "ex",
-          "jp": "ケンさんは {朝|あさ}ご{飯|はん}を {食|た}べませんでした。",
+          "jp": "ケンさんは あさごはんを {食|た}べませんでした。",
           "en": "Ken did not eat breakfast."
         },
         {
@@ -229,18 +248,18 @@
         },
         {
           "k": "p",
-          "x": "Words that say when **in relation to now** take **no に**: {昨日|きのう}, おととい, ゆうべ, {先週|せんしゅう}, {先月|せんげつ}, {去年|きょねん}, {今朝|けさ} and {毎日|まいにち}. Fixed points in time do take に: a clock time, a day of the week or a date."
+          "x": "Words that say when **in relation to now** take **no に**: きのう, おととい, ゆうべ, せんしゅう, {先月|せんげつ}, きょねん, けさ and {毎日|まいにち}. Fixed points in time do take に: a clock time, a day of the week or a date."
         },
         {
           "k": "ex",
-          "jp": "{先週|せんしゅう} {公園|こうえん}で {友達|ともだち}に {会|あ}いました。",
+          "jp": "せんしゅう こうえんで ともだちに あいました。",
           "en": "Last week I met a friend in the park."
         },
         {
           "k": "ex",
-          "jp": "{先週|せんしゅう}の {日曜日|にちようび}に テニスを しました。",
+          "jp": "せんしゅうの にちようびに テニスを しました。",
           "en": "Last Sunday I played tennis.",
-          "note": "{日曜日|にちようび} is a day of the week, so it takes に, even with {先週|せんしゅう}の in front of it."
+          "note": "にちようび is a day of the week, so it takes に, even with せんしゅうの in front of it."
         },
         {
           "k": "h",
@@ -252,17 +271,17 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {何|なに}を しましたか。",
+          "jp": "きのうは {何|なに}を しましたか。",
           "en": "What did you do yesterday?"
         },
         {
           "k": "ex",
-          "jp": "{友達|ともだち}と {買|か}い{物|もの}を しました。",
+          "jp": "ともだちと かいものを しました。",
           "en": "I went shopping with a friend."
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう} {映画|えいが}を {見|み}ましたか。",
+          "jp": "きのう えいがを {見|み}ましたか。",
           "en": "Did you watch a film yesterday?"
         },
         {
@@ -285,7 +304,7 @@
         },
         {
           "k": "ex",
-          "jp": "もう {昼|ひる}ご{飯|はん}を {食|た}べましたか。",
+          "jp": "もう ひるごはんを {食|た}べましたか。",
           "en": "Have you eaten lunch already?"
         },
         {
@@ -333,7 +352,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{昨日|きのう} {手紙|てがみ}を {書|か}き＿＿＿。",
+          "jp": "きのう てがみを {書|か}き＿＿＿。",
           "en": "I wrote a letter yesterday.",
           "a": [
             "ました"
@@ -353,30 +372,38 @@
           "q": "Say it in Japanese.",
           "en": "I did not watch television yesterday.",
           "a": [
+            "きのうは テレビを {見|み}ませんでした。",
+            "きのう テレビを {見|み}ませんでした。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{昨日|きのう}は テレビを {見|み}ませんでした。",
             "{昨日|きのう} テレビを {見|み}ませんでした。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "What did you do last week?",
           "a": [
+            "せんしゅうは {何|なに}を しましたか。",
+            "せんしゅう {何|なに}を しましたか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{先週|せんしゅう}は {何|なに}を しましたか。",
             "{先週|せんしゅう} {何|なに}を しましたか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "order",
           "q": "Put the words in order.",
           "en": "I met a friend yesterday.",
           "w": [
-            "{昨日|きのう}",
-            "{友達|ともだち}",
+            "きのう",
+            "ともだち",
             "に",
-            "{会|あ}いました"
+            "あいました"
           ],
           "x": [
             "を",
@@ -384,17 +411,17 @@
           ],
           "alt": [
             [
-              "{友達|ともだち}",
+              "ともだち",
               "に",
-              "{昨日|きのう}",
-              "{会|あ}いました"
+              "きのう",
+              "あいました"
             ]
           ]
         },
         {
           "t": "fill",
           "q": "Say no. Type your answer.",
-          "jp": "{映画|えいが}を {見|み}ましたか。",
+          "jp": "えいがを {見|み}ましたか。",
           "a": [
             "いいえ、{見|み}ませんでした。"
           ],
@@ -405,17 +432,17 @@
           "t": "mc",
           "q": "Which of these words does not take に?",
           "opts": [
-            "{昨日|きのう}",
-            "{日曜日|にちようび}",
+            "きのう",
+            "にちようび",
             "{七時|しちじ}"
           ],
           "a": 0,
-          "why": "{昨日|きのう} says when in relation to now, so there is no に."
+          "why": "きのう says when in relation to now, so there is no に."
         },
         {
           "t": "fill",
           "q": "You have not eaten yet. Type your answer.",
-          "jp": "もう {昼|ひる}ご{飯|はん}を {食|た}べましたか。",
+          "jp": "もう ひるごはんを {食|た}べましたか。",
           "a": [
             "いいえ、まだです。"
           ],
@@ -425,19 +452,22 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{先週|せんしゅう} {友達|ともだち}に {会|あ}いました。",
-            "{先週|せんしゅう}に {友達|ともだち}に {会|あ}いました。",
-            "{先週|せんしゅう} {友達|ともだち}に {会|あ}いません。"
+            "せんしゅう ともだちに あいました。",
+            "せんしゅうに ともだちに あいました。",
+            "せんしゅう ともだちに あいません。"
           ],
           "a": 0
         },
         {
           "t": "fill",
-          "q": "Type the past form of {買|か}います.",
+          "q": "Type the past form of かいます.",
           "a": [
-            "{買|か}いました"
+            "かいました"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{買|か}いました"
+          ]
         },
         {
           "t": "order",
@@ -445,7 +475,7 @@
           "en": "Have you already eaten dinner?",
           "w": [
             "もう",
-            "{晩|ばん}ご{飯|はん}",
+            "ばんごはん",
             "を",
             "{食|た}べました",
             "か"
@@ -456,7 +486,7 @@
           ],
           "alt": [
             [
-              "{晩|ばん}ご{飯|はん}",
+              "ばんごはん",
               "を",
               "もう",
               "{食|た}べました",
@@ -479,17 +509,17 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {日曜日|にちようび}でした。",
+          "jp": "きのうは にちようびでした。",
           "en": "Yesterday was Sunday."
         },
         {
           "k": "ex",
-          "jp": "おとといは {私|わたし}の {誕生日|たんじょうび}でした。",
+          "jp": "おとといは わたしの たんじょうびでした。",
           "en": "The day before yesterday was my birthday."
         },
         {
           "k": "ex",
-          "jp": "ケンさんは {去年|きょねん} {高校生|こうこうせい}でした。",
+          "jp": "ケンさんは きょねん こうこうせいでした。",
           "en": "Last year Ken was a high-school student."
         },
         {
@@ -502,7 +532,7 @@
         },
         {
           "k": "ex",
-          "jp": "{先週|せんしゅう}は {休|やす}みじゃありませんでした。",
+          "jp": "せんしゅうは {休|やす}みじゃありませんでした。",
           "en": "Last week was not a holiday."
         },
         {
@@ -541,7 +571,7 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {休|やす}みでしたか。",
+          "jp": "きのうは {休|やす}みでしたか。",
           "en": "Was yesterday a day off?"
         },
         {
@@ -564,17 +594,17 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {休|やす}みでした。",
+          "jp": "きのうは {休|やす}みでした。",
           "en": "Yesterday was a day off. (It was a holiday.)"
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {休|やす}みました。",
+          "jp": "きのうは {休|やす}みました。",
           "en": "Yesterday I took the day off. (I rested.)"
         },
         {
           "k": "tip",
-          "x": "Ask “what was it?” with {何|なん}でしたか. {先週|せんしゅう}の {日曜日|にちようび}は {何|なん}でしたか。 is “What was last Sunday?”"
+          "x": "Ask “what was it?” with {何|なん}でしたか. せんしゅうの にちようびは {何|なん}でしたか。 is “What was last Sunday?”"
         }
       ],
       "exercises": [
@@ -592,7 +622,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{昨日|きのう}は {日曜日|にちようび}＿＿＿。",
+          "jp": "きのうは にちようび＿＿＿。",
           "en": "Yesterday was Sunday.",
           "a": [
             "でした"
@@ -613,28 +643,36 @@
           "q": "Say it in Japanese.",
           "en": "Yesterday was my birthday.",
           "a": [
+            "きのうは わたしの たんじょうびでした。",
+            "わたしの たんじょうびは きのうでした。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{昨日|きのう}は {私|わたし}の {誕生日|たんじょうび}でした。",
             "{私|わたし}の {誕生日|たんじょうび}は {昨日|きのう}でした。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Last week was not a holiday.",
           "a": [
+            "せんしゅうは {休|やす}みじゃありませんでした。",
+            "せんしゅうは {休|やす}みではありませんでした。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{先週|せんしゅう}は {休|やす}みじゃありませんでした。",
             "{先週|せんしゅう}は {休|やす}みではありませんでした。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence says that yesterday WAS a holiday?",
           "opts": [
-            "{昨日|きのう}は {休|やす}みでした。",
-            "{昨日|きのう}は {休|やす}みました。",
-            "{昨日|きのう}は {休|やす}みません。"
+            "きのうは {休|やす}みでした。",
+            "きのうは {休|やす}みました。",
+            "きのうは {休|やす}みません。"
           ],
           "a": 0,
           "why": "{休|やす}みでした describes the day. {休|やす}みました is something you did: you took the day off."
@@ -654,7 +692,7 @@
           "q": "Put the words in order.",
           "en": "Was yesterday a day off?",
           "w": [
-            "{昨日|きのう}",
+            "きのう",
             "は",
             "{休|やす}み",
             "でした",
@@ -672,8 +710,8 @@
           "w": [
             "ケンさん",
             "は",
-            "{去年|きょねん}",
-            "{高校生|こうこうせい}",
+            "きょねん",
+            "こうこうせい",
             "でした"
           ],
           "x": [
@@ -682,10 +720,10 @@
           ],
           "alt": [
             [
-              "{去年|きょねん}",
+              "きょねん",
               "ケンさん",
               "は",
-              "{高校生|こうこうせい}",
+              "こうこうせい",
               "でした"
             ]
           ]
@@ -693,7 +731,7 @@
         {
           "t": "fill",
           "q": "Say no. Type your answer.",
-          "jp": "{昨日|きのう}は {休|やす}みでしたか。",
+          "jp": "きのうは {休|やす}みでしたか。",
           "a": [
             "いいえ、{休|やす}みじゃありませんでした。",
             "いいえ、{休|やす}みではありませんでした。"
@@ -704,12 +742,12 @@
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{昨日|きのう}は {日曜日|にちようび}ました。",
-            "{昨日|きのう}は {日曜日|にちようび}でした。",
-            "{昨日|きのう}は {勉強|べんきょう}しました。"
+            "きのうは にちようびました。",
+            "きのうは にちようびでした。",
+            "きのうは べんきょうしました。"
           ],
           "a": 0,
-          "why": "{日曜日|にちようび} is a noun, so it needs でした. ました only goes on verbs."
+          "why": "にちようび is a noun, so it needs でした. ました only goes on verbs."
         }
       ]
     },
@@ -860,15 +898,15 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}の {誕生日|たんじょうび}は {十月|じゅうがつ} {三日|みっか}です。",
+          "jp": "わたしの たんじょうびは {十月|じゅうがつ} {三日|みっか}です。",
           "en": "My birthday is on the 3rd of October.",
           "gl": [
             [
-              "{私|わたし}の",
+              "わたしの",
               "my"
             ],
             [
-              "{誕生日|たんじょうび}は",
+              "たんじょうびは",
               "birthday"
             ],
             [
@@ -888,7 +926,7 @@
         },
         {
           "k": "ex",
-          "jp": "ケンさんの {誕生日|たんじょうび}は {三月|さんがつ} {二十日|はつか}です。",
+          "jp": "ケンさんの たんじょうびは {三月|さんがつ} {二十日|はつか}です。",
           "en": "Ken’s birthday is on the 20th of March."
         },
         {
@@ -901,7 +939,7 @@
         },
         {
           "k": "ex",
-          "jp": "{今日|きょう}は {二〇二六年|にせんにじゅうろくねん} {十二月|じゅうにがつ} {二十六日|にじゅうろくにち} {土曜日|どようび}です。",
+          "jp": "{今日|きょう}は {二〇二六年|にせんにじゅうろくねん} {十二月|じゅうにがつ} {二十六日|にじゅうろくにち} どようびです。",
           "en": "Today is Saturday, 26 December 2026."
         },
         {
@@ -910,11 +948,11 @@
         },
         {
           "k": "p",
-          "x": "Ask the month with **{何月|なんがつ}**, the day of the month with **{何日|なんにち}** and the day of the week with **{何曜日|なんようび}**. For a general “when?” say **いつ**. Like {昨日|きのう} and {今日|きょう}, いつ takes no に."
+          "x": "Ask the month with **{何月|なんがつ}**, the day of the month with **{何日|なんにち}** and the day of the week with **なんようび**. For a general “when?” say **いつ**. Like きのう and {今日|きょう}, いつ takes no に."
         },
         {
           "k": "ex",
-          "jp": "お{誕生日|たんじょうび}は {何月|なんがつ} {何日|なんにち}ですか。",
+          "jp": "おたんじょうびは {何月|なんがつ} {何日|なんにち}ですか。",
           "en": "What is your birthday? (Which month, which day?)"
         },
         {
@@ -929,7 +967,7 @@
         },
         {
           "k": "ex",
-          "jp": "{月曜日|げつようび}と {水曜日|すいようび}です。",
+          "jp": "げつようびと すいようびです。",
           "en": "On Mondays and Wednesdays."
         },
         {
@@ -938,11 +976,11 @@
         },
         {
           "k": "p",
-          "x": "A month, a date or a year takes **に** when it says when something happens. Words like {来月|らいげつ}, {今年|ことし} and {去年|きょねん} take no に, as before."
+          "x": "A month, a date or a year takes **に** when it says when something happens. Words like {来月|らいげつ}, {今年|ことし} and きょねん take no に, as before."
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {四月|しがつ}に {日本|にほん}へ {来|き}ました。",
+          "jp": "わたしは {四月|しがつ}に {日本|にほん}へ {来|き}ました。",
           "en": "I came to Japan in April."
         },
         {
@@ -952,7 +990,7 @@
         },
         {
           "k": "ex",
-          "jp": "リサさんは {去年|きょねん} {日本|にほん}へ {来|き}ました。",
+          "jp": "リサさんは きょねん {日本|にほん}へ {来|き}ました。",
           "en": "Lisa came to Japan last year."
         },
         {
@@ -1001,7 +1039,7 @@
         {
           "t": "fill",
           "q": "Type the question word.",
-          "jp": "{誕生日|たんじょうび}は {五月|ごがつ} ＿＿ですか。",
+          "jp": "たんじょうびは {五月|ごがつ} ＿＿ですか。",
           "en": "Which day in May is your birthday?",
           "a": [
             "{何日|なんにち}"
@@ -1030,7 +1068,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}は {四月|しがつ}＿ {日本|にほん}へ {来|き}ました。",
+          "jp": "わたしは {四月|しがつ}＿ {日本|にほん}へ {来|き}ました。",
           "en": "I came to Japan in April.",
           "a": [
             "に"
@@ -1050,22 +1088,32 @@
           "q": "Say it in Japanese.",
           "en": "My birthday is on the 3rd of October.",
           "a": [
+            "わたしの たんじょうびは {十月|じゅうがつ} {三日|みっか}です。",
+            "たんじょうびは {十月|じゅうがつ} {三日|みっか}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}の {誕生日|たんじょうび}は {十月|じゅうがつ} {三日|みっか}です。",
             "{誕生日|たんじょうび}は {十月|じゅうがつ} {三日|みっか}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "When is your birthday?",
           "a": [
+            "おたんじょうびは いつですか。",
+            "たんじょうびは いつですか。",
+            "おたんじょうびは {何月|なんがつ} {何日|なんにち}ですか。",
+            "たんじょうびは {何月|なんがつ} {何日|なんにち}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "お{誕生日|たんじょうび}は いつですか。",
             "{誕生日|たんじょうび}は いつですか。",
             "お{誕生日|たんじょうび}は {何月|なんがつ} {何日|なんにち}ですか。",
             "{誕生日|たんじょうび}は {何月|なんがつ} {何日|なんにち}ですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "order",
@@ -1118,9 +1166,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{去年|きょねん} {日本|にほん}へ {来|き}ました。",
-            "{去年|きょねん}に {日本|にほん}へ {来|き}ました。",
-            "{去年|きょねん}を {日本|にほん}へ {来|き}ました。"
+            "きょねん {日本|にほん}へ {来|き}ました。",
+            "きょねんに {日本|にほん}へ {来|き}ました。",
+            "きょねんを {日本|にほん}へ {来|き}ました。"
           ],
           "a": 0
         },
@@ -1168,13 +1216,15 @@
           "note": "The ordinary trains in a city and between towns."
         },
         {
-          "jp": "{地下鉄|ちかてつ}",
-          "en": "subway, underground"
+          "jp": "ちかてつ",
+          "en": "subway, underground",
+          "old": "{地下鉄|ちかてつ}"
         },
         {
-          "jp": "{新幹線|しんかんせん}",
+          "jp": "しんかんせん",
           "en": "shinkansen, the bullet train",
-          "note": "The fast train that joins the big cities, such as Tokyo and Kyoto."
+          "note": "The fast train that joins the big cities, such as Tokyo and Kyoto.",
+          "old": "{新幹線|しんかんせん}"
         },
         {
           "jp": "バス",
@@ -1185,111 +1235,127 @@
           "en": "car"
         },
         {
-          "jp": "{自転車|じてんしゃ}",
-          "en": "bicycle"
+          "jp": "じてんしゃ",
+          "en": "bicycle",
+          "old": "{自転車|じてんしゃ}"
         },
         {
-          "jp": "{飛行機|ひこうき}",
-          "en": "aeroplane"
+          "jp": "ひこうき",
+          "en": "aeroplane",
+          "old": "{飛行機|ひこうき}"
         },
         {
           "jp": "タクシー",
           "en": "taxi"
         },
         {
-          "jp": "{歩|ある}いて",
+          "jp": "あるいて",
           "en": "on foot",
-          "note": "This comes from {歩|ある}きます (walk). The form {歩|ある}いて is the て-form, which you will learn in chapter 7. For now just learn it as one word: {歩|ある}いて {行|い}きます, “go on foot”."
+          "note": "This comes from あるきます (walk). The form あるいて is the て-form, which you will learn in chapter 7. For now just learn it as one word: あるいて {行|い}きます, “go on foot”.",
+          "old": "{歩|ある}いて"
         },
         {
           "g": "Places and things"
         },
         {
-          "jp": "{空港|くうこう}",
-          "en": "airport"
+          "jp": "くうこう",
+          "en": "airport",
+          "old": "{空港|くうこう}"
         },
         {
-          "jp": "{切符|きっぷ}",
+          "jp": "きっぷ",
           "en": "ticket",
-          "note": "For a train, a bus or a film."
+          "note": "For a train, a bus or a film.",
+          "old": "{切符|きっぷ}"
         },
         {
-          "jp": "{東京|とうきょう}",
-          "en": "Tokyo"
+          "jp": "とうきょう",
+          "en": "Tokyo",
+          "old": "{東京|とうきょう}"
         },
         {
-          "jp": "{京都|きょうと}",
+          "jp": "きょうと",
           "en": "Kyoto",
-          "note": "Japan’s capital for over a thousand years, and full of temples."
+          "note": "Japan’s capital for over a thousand years, and full of temples.",
+          "old": "{京都|きょうと}"
         },
         {
-          "jp": "{大阪|おおさか}",
-          "en": "Osaka"
+          "jp": "おおさか",
+          "en": "Osaka",
+          "old": "{大阪|おおさか}"
         },
         {
-          "jp": "{北海道|ほっかいどう}",
+          "jp": "ほっかいどう",
           "en": "Hokkaido",
-          "note": "The large island in the north."
+          "note": "The large island in the north.",
+          "old": "{北海道|ほっかいどう}"
         },
         {
-          "jp": "{町|まち}",
-          "en": "town"
+          "jp": "まち",
+          "en": "town",
+          "old": "{町|まち}"
         },
         {
           "jp": "{山|やま}",
           "en": "mountain"
         },
         {
-          "jp": "{海|うみ}",
-          "en": "sea, the seaside"
+          "jp": "うみ",
+          "en": "sea, the seaside",
+          "old": "{海|うみ}"
         },
         {
-          "jp": "お{寺|てら}",
+          "jp": "おてら",
           "en": "temple",
-          "note": "A Buddhist temple. A Shinto shrine is a different word."
+          "note": "A Buddhist temple. A Shinto shrine is a different word.",
+          "old": "お{寺|てら}"
         },
         {
           "g": "Verbs for a journey"
         },
         {
-          "jp": "{乗|の}ります",
+          "jp": "のります",
           "en": "get on, ride",
-          "note": "Dictionary form: {乗|の}る. You get on a vehicle with に: {電車|でんしゃ}に {乗|の}ります.",
+          "note": "Dictionary form: のる. You get on a vehicle with に: {電車|でんしゃ}に のります.",
           "alt": [
-            "{乗|の}る"
-          ]
+            "のる"
+          ],
+          "old": "{乗|の}ります"
         },
         {
-          "jp": "{降|お}ります",
+          "jp": "おります",
           "en": "get off",
-          "note": "Dictionary form: {降|お}りる. You get off with を: {電車|でんしゃ}を {降|お}ります.",
+          "note": "Dictionary form: おりる. You get off with を: {電車|でんしゃ}を おります.",
           "alt": [
-            "{降|お}りる"
-          ]
+            "おりる"
+          ],
+          "old": "{降|お}ります"
         },
         {
-          "jp": "{着|つ}きます",
+          "jp": "つきます",
           "en": "arrive",
-          "note": "Dictionary form: {着|つ}く. You arrive at a place with に: {駅|えき}に {着|つ}きます.",
+          "note": "Dictionary form: つく. You arrive at a place with に: えきに つきます.",
           "alt": [
-            "{着|つ}く"
-          ]
+            "つく"
+          ],
+          "old": "{着|つ}きます"
         },
         {
           "jp": "{出|で}ます",
           "en": "leave, go out of",
-          "note": "Dictionary form: {出|で}る. You leave a place with を: {家|うち}を {出|で}ます.",
+          "note": "Dictionary form: {出|で}る. You leave a place with を: うちを {出|で}ます.",
           "alt": [
             "{出|で}る"
           ]
         },
         {
-          "jp": "{旅行|りょこう}します",
+          "jp": "りょこうします",
           "en": "travel, take a trip",
-          "note": "{旅行|りょこう} is “a trip”, and します makes it a verb. {旅行|りょこう}に {行|い}きます also means “go on a trip”.",
+          "note": "りょこう is “a trip”, and します makes it a verb. りょこうに {行|い}きます also means “go on a trip”.",
           "alt": [
-            "{旅行|りょこう}する"
-          ]
+            "りょこうする"
+          ],
+          "old": "{旅行|りょこう}します"
         }
       ]
     },
@@ -1302,7 +1368,7 @@
       "blocks": [
         {
           "k": "p",
-          "x": "In chapter 3 you used **で** for the place where you do something ({図書館|としょかん}で {勉強|べんきょう}します). It has a second job: it shows the **means**, the thing you use or the way you do something. In English it is “by” or “with”."
+          "x": "In chapter 3 you used **で** for the place where you do something (としょかんで べんきょうします). It has a second job: it shows the **means**, the thing you use or the way you do something. In English it is “by” or “with”."
         },
         {
           "k": "ex",
@@ -1330,7 +1396,7 @@
         },
         {
           "k": "ex",
-          "jp": "{新幹線|しんかんせん}で {京都|きょうと}へ {行|い}きました。",
+          "jp": "しんかんせんで きょうとへ {行|い}きました。",
           "en": "I went to Kyoto by shinkansen."
         },
         {
@@ -1340,7 +1406,7 @@
         },
         {
           "k": "ex",
-          "jp": "{鉛筆|えんぴつ}で {書|か}きます。",
+          "jp": "えんぴつで {書|か}きます。",
           "en": "I write with a pencil."
         },
         {
@@ -1349,11 +1415,11 @@
         },
         {
           "k": "p",
-          "x": "“On foot” is **{歩|ある}いて**, and it takes no で."
+          "x": "“On foot” is **あるいて**, and it takes no で."
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}まで {歩|ある}いて {行|い}きます。",
+          "jp": "えきまで あるいて {行|い}きます。",
           "en": "I walk to the station."
         },
         {
@@ -1366,12 +1432,12 @@
         },
         {
           "k": "ex",
-          "jp": "{何|なん}で {大阪|おおさか}へ {行|い}きますか。",
+          "jp": "{何|なん}で おおさかへ {行|い}きますか。",
           "en": "How are you going to Osaka? (By what?)"
         },
         {
           "k": "ex",
-          "jp": "{飛行機|ひこうき}で {行|い}きます。",
+          "jp": "ひこうきで {行|い}きます。",
           "en": "By plane."
         },
         {
@@ -1384,7 +1450,7 @@
         },
         {
           "k": "ex",
-          "jp": "{先週|せんしゅう} {友達|ともだち}と {電車|でんしゃ}で {京都|きょうと}へ {行|い}きました。",
+          "jp": "せんしゅう ともだちと {電車|でんしゃ}で きょうとへ {行|い}きました。",
           "en": "Last week I went to Kyoto with a friend by train."
         },
         {
@@ -1393,35 +1459,35 @@
         },
         {
           "k": "p",
-          "x": "The verbs of a journey each have their own particle. **{乗|の}ります** and **{着|つ}きます** take **に**. **{降|お}ります** and **{出|で}ます** take **を**."
+          "x": "The verbs of a journey each have their own particle. **のります** and **つきます** take **に**. **おります** and **{出|で}ます** take **を**."
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}で {電車|でんしゃ}に {乗|の}ります。",
+          "jp": "えきで {電車|でんしゃ}に のります。",
           "en": "I get on the train at the station."
         },
         {
           "k": "ex",
-          "jp": "{京都|きょうと}{駅|えき}で {電車|でんしゃ}を {降|お}りました。",
+          "jp": "きょうとえきで {電車|でんしゃ}を おりました。",
           "en": "I got off the train at Kyoto Station."
         },
         {
           "k": "ex",
-          "jp": "{九時|くじ}に {京都|きょうと}に {着|つ}きました。",
+          "jp": "{九時|くじ}に きょうとに つきました。",
           "en": "I arrived in Kyoto at nine."
         },
         {
           "k": "ex",
-          "jp": "{七時|しちじ}に {家|うち}を {出|で}ました。",
+          "jp": "{七時|しちじ}に うちを {出|で}ました。",
           "en": "I left home at seven."
         },
         {
           "k": "warn",
-          "x": "Do not mix up the two で. In {学校|がっこう}で {勉強|べんきょう}します it is the **place**; in {電車|でんしゃ}で {行|い}きます it is the **means**. If you can ask “where?”, it is a place. If you ask “how?”, it is the means."
+          "x": "Do not mix up the two で. In {学校|がっこう}で べんきょうします it is the **place**; in {電車|でんしゃ}で {行|い}きます it is the **means**. If you can ask “where?”, it is a place. If you ask “how?”, it is the means."
         },
         {
           "k": "tip",
-          "x": "The question {何|なん}で {行|い}きますか is the one you will hear most when you talk about a trip. The answer is the vehicle plus で, or {歩|ある}いて."
+          "x": "The question {何|なん}で {行|い}きますか is the one you will hear most when you talk about a trip. The answer is the vehicle plus で, or あるいて."
         }
       ],
       "exercises": [
@@ -1437,7 +1503,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{電車|でんしゃ}＿ {乗|の}ります。",
+          "jp": "{電車|でんしゃ}＿ のります。",
           "en": "I get on the train.",
           "a": [
             "に"
@@ -1446,7 +1512,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{電車|でんしゃ}＿ {降|お}ります。",
+          "jp": "{電車|でんしゃ}＿ おります。",
           "en": "I get off the train.",
           "a": [
             "を"
@@ -1456,7 +1522,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{京都|きょうと}＿ {着|つ}きました。",
+          "jp": "きょうと＿ つきました。",
           "en": "I arrived in Kyoto.",
           "a": [
             "に"
@@ -1467,10 +1533,14 @@
           "q": "Say it in Japanese.",
           "en": "I go to Osaka by shinkansen.",
           "a": [
+            "しんかんせんで おおさかへ {行|い}きます。",
+            "しんかんせんで おおさかに {行|い}きます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{新幹線|しんかんせん}で {大阪|おおさか}へ {行|い}きます。",
             "{新幹線|しんかんせん}で {大阪|おおさか}に {行|い}きます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -1487,23 +1557,29 @@
           "q": "Say it in Japanese.",
           "en": "I walk to the station.",
           "a": [
+            "えきまで あるいて {行|い}きます。",
+            "あるいて えきまで {行|い}きます。",
+            "あるいて えきへ {行|い}きます。",
+            "あるいて えきに {行|い}きます。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{駅|えき}まで {歩|ある}いて {行|い}きます。",
             "{歩|ある}いて {駅|えき}まで {行|い}きます。",
             "{歩|ある}いて {駅|えき}へ {行|い}きます。",
             "{歩|ある}いて {駅|えき}に {行|い}きます。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "order",
           "q": "Put the words in order.",
           "en": "I went to Tokyo with a friend by train.",
           "w": [
-            "{友達|ともだち}",
+            "ともだち",
             "と",
             "{電車|でんしゃ}",
             "で",
-            "{東京|とうきょう}",
+            "とうきょう",
             "へ",
             "{行|い}きました"
           ],
@@ -1513,9 +1589,9 @@
           ],
           "alt": [
             [
-              "{友達|ともだち}",
+              "ともだち",
               "と",
-              "{東京|とうきょう}",
+              "とうきょう",
               "へ",
               "{電車|でんしゃ}",
               "で",
@@ -1524,36 +1600,36 @@
             [
               "{電車|でんしゃ}",
               "で",
-              "{友達|ともだち}",
+              "ともだち",
               "と",
-              "{東京|とうきょう}",
+              "とうきょう",
               "へ",
               "{行|い}きました"
             ],
             [
               "{電車|でんしゃ}",
               "で",
-              "{東京|とうきょう}",
+              "とうきょう",
               "へ",
-              "{友達|ともだち}",
+              "ともだち",
               "と",
               "{行|い}きました"
             ],
             [
-              "{東京|とうきょう}",
+              "とうきょう",
               "へ",
-              "{友達|ともだち}",
+              "ともだち",
               "と",
               "{電車|でんしゃ}",
               "で",
               "{行|い}きました"
             ],
             [
-              "{東京|とうきょう}",
+              "とうきょう",
               "へ",
               "{電車|でんしゃ}",
               "で",
-              "{友達|ともだち}",
+              "ともだち",
               "と",
               "{行|い}きました"
             ]
@@ -1563,9 +1639,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{電車|でんしゃ}に {乗|の}ります。",
-            "{電車|でんしゃ}を {乗|の}ります。",
-            "{電車|でんしゃ}で {乗|の}ります。"
+            "{電車|でんしゃ}に のります。",
+            "{電車|でんしゃ}を のります。",
+            "{電車|でんしゃ}で のります。"
           ],
           "a": 0
         },
@@ -1573,9 +1649,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{電車|でんしゃ}を {降|お}りました。",
-            "{電車|でんしゃ}に {降|お}りました。",
-            "{電車|でんしゃ}で {降|お}りました。"
+            "{電車|でんしゃ}を おりました。",
+            "{電車|でんしゃ}に おりました。",
+            "{電車|でんしゃ}で おりました。"
           ],
           "a": 0
         },
@@ -1583,20 +1659,20 @@
           "t": "mc",
           "q": "In which sentence does で mean “by”?",
           "opts": [
-            "{飛行機|ひこうき}で {行|い}きます。",
-            "{図書館|としょかん}で {勉強|べんきょう}します。",
-            "{駅|えき}で {会|あ}います。"
+            "ひこうきで {行|い}きます。",
+            "としょかんで べんきょうします。",
+            "えきで あいます。"
           ],
           "a": 0,
-          "why": "You can ask “how?” about {飛行機|ひこうき}で. The other two tell you where."
+          "why": "You can ask “how?” about ひこうきで. The other two tell you where."
         },
         {
           "t": "mc",
           "q": "Which word means “on foot”?",
           "opts": [
-            "{歩|ある}いて",
+            "あるいて",
             "{電車|でんしゃ}で",
-            "{自転車|じてんしゃ}で"
+            "じてんしゃで"
           ],
           "a": 0
         }
@@ -1608,81 +1684,89 @@
       "title": "A weekend away",
       "sub": "Things to do, things to bring home and how to say it was good",
       "min": 8,
-      "intro": "The last group is the one you need most after a weekend or a trip. Someone asks どうでしたか, “how was it?”, and you answer {楽|たの}しかったです. The answers are a form of adjective that you learn in chapter 5. Until then, just learn them as phrases, each in one piece. The verbs of the first group all work like the ones in chapter 3: the **ます** form is the one you will meet in sentences.",
+      "intro": "The last group is the one you need most after a weekend or a trip. Someone asks どうでしたか, “how was it?”, and you answer たのしかったです. The answers are a form of adjective that you learn in chapter 5. Until then, just learn them as phrases, each in one piece. The verbs of the first group all work like the ones in chapter 3: the **ます** form is the one you will meet in sentences.",
       "items": [
         {
           "g": "Things to do"
         },
         {
-          "jp": "{撮|と}ります",
+          "jp": "とります",
           "en": "take (a photo)",
-          "note": "Dictionary form: {撮|と}る. {写真|しゃしん}を {撮|と}ります: take a photo.",
+          "note": "Dictionary form: とる. しゃしんを とります: take a photo.",
           "alt": [
-            "{撮|と}る"
-          ]
+            "とる"
+          ],
+          "old": "{撮|と}ります"
         },
         {
-          "jp": "{作|つく}ります",
+          "jp": "つくります",
           "en": "make, cook",
-          "note": "Dictionary form: {作|つく}る. You {作|つく}ります meals, cakes and plans.",
+          "note": "Dictionary form: つくる. You つくります meals, cakes and plans.",
           "alt": [
-            "{作|つく}る"
-          ]
+            "つくる"
+          ],
+          "old": "{作|つく}ります"
         },
         {
-          "jp": "{歌|うた}います",
+          "jp": "うたいます",
           "en": "sing",
-          "note": "Dictionary form: {歌|うた}う.",
+          "note": "Dictionary form: うたう.",
           "alt": [
-            "{歌|うた}う"
-          ]
+            "うたう"
+          ],
+          "old": "{歌|うた}います"
         },
         {
-          "jp": "{待|ま}ちます",
+          "jp": "まちます",
           "en": "wait",
-          "note": "Dictionary form: {待|ま}つ. You wait for a person with を: {友達|ともだち}を {待|ま}ちます.",
+          "note": "Dictionary form: まつ. You wait for a person with を: ともだちを まちます.",
           "alt": [
-            "{待|ま}つ"
-          ]
+            "まつ"
+          ],
+          "old": "{待|ま}ちます"
         },
         {
-          "jp": "{掃除|そうじ}します",
+          "jp": "そうじします",
           "en": "clean",
-          "note": "{部屋|へや}を {掃除|そうじ}します: clean the room.",
+          "note": "へやを そうじします: clean the room.",
           "alt": [
-            "{掃除|そうじ}する"
-          ]
+            "そうじする"
+          ],
+          "old": "{掃除|そうじ}します"
         },
         {
-          "jp": "{洗濯|せんたく}します",
+          "jp": "せんたくします",
           "en": "do the laundry",
           "alt": [
-            "{洗濯|せんたく}する"
-          ]
+            "せんたくする"
+          ],
+          "old": "{洗濯|せんたく}します"
         },
         {
           "jp": "{電話|でんわ}を かけます",
           "en": "make a phone call",
-          "note": "Dictionary form: かける. You phone a person with に: {友達|ともだち}に {電話|でんわ}を かけます.",
+          "note": "Dictionary form: かける. You phone a person with に: ともだちに {電話|でんわ}を かけます.",
           "alt": [
             "{電話|でんわ}を かける"
           ]
         },
         {
-          "jp": "{教|おし}えます",
+          "jp": "おしえます",
           "en": "teach, tell",
-          "note": "Dictionary form: {教|おし}える. {先生|せんせい}は {日本語|にほんご}を {教|おし}えます.",
+          "note": "Dictionary form: おしえる. {先生|せんせい}は {日本語|にほんご}を おしえます.",
           "alt": [
-            "{教|おし}える"
-          ]
+            "おしえる"
+          ],
+          "old": "{教|おし}えます"
         },
         {
-          "jp": "{習|なら}います",
+          "jp": "ならいます",
           "en": "learn, take lessons in",
-          "note": "Dictionary form: {習|なら}う. ピアノを {習|なら}います: take piano lessons.",
+          "note": "Dictionary form: ならう. ピアノを ならいます: take piano lessons.",
           "alt": [
-            "{習|なら}う"
-          ]
+            "ならう"
+          ],
+          "old": "{習|なら}います"
         },
         {
           "g": "Events and things"
@@ -1712,9 +1796,10 @@
           "en": "present, gift"
         },
         {
-          "jp": "お{土産|みやげ}",
+          "jp": "おみやげ",
           "en": "souvenir",
-          "note": "The present you bring home for family, friends and colleagues after a trip. It is a Japanese custom, and nearly everyone does it."
+          "note": "The present you bring home for family, friends and colleagues after a trip. It is a Japanese custom, and nearly everyone does it.",
+          "old": "お{土産|みやげ}"
         },
         {
           "g": "A few more words"
@@ -1737,9 +1822,10 @@
           "note": "The past of どうですか."
         },
         {
-          "jp": "{楽|たの}しかったです",
+          "jp": "たのしかったです",
           "en": "It was fun.",
-          "note": "This is the past of an adjective, which you learn in chapter 5. For now learn it as one phrase."
+          "note": "This is the past of an adjective, which you learn in chapter 5. For now learn it as one phrase.",
+          "old": "{楽|たの}しかったです"
         },
         {
           "jp": "おいしかったです",
@@ -1784,8 +1870,8 @@
             ],
             [
               "weeks",
-              "〜{週間|しゅうかん}",
-              "{一週間|いっしゅうかん}"
+              "〜しゅうかん",
+              "いっしゅうかん"
             ],
             [
               "months",
@@ -1813,11 +1899,11 @@
         },
         {
           "k": "p",
-          "x": "Use **かかります** (“it takes”) for the time a trip or a job takes. Ask with **どのくらい** (“how long?”) or with {何時間|なんじかん}, {何日|なんにち} or {何週間|なんしゅうかん}."
+          "x": "Use **かかります** (“it takes”) for the time a trip or a job takes. Ask with **どのくらい** (“how long?”) or with {何時間|なんじかん}, {何日|なんにち} or なんしゅうかん."
         },
         {
           "k": "ex",
-          "jp": "{東京|とうきょう}から {京都|きょうと}まで {新幹線|しんかんせん}で {二時間|にじかん} {十五分|じゅうごふん} かかります。",
+          "jp": "とうきょうから きょうとまで しんかんせんで {二時間|にじかん} {十五分|じゅうごふん} かかります。",
           "en": "It takes two hours and fifteen minutes from Tokyo to Kyoto by shinkansen."
         },
         {
@@ -1827,12 +1913,12 @@
         },
         {
           "k": "ex",
-          "jp": "{歩|ある}いて {二十分|にじゅっぷん} かかります。",
+          "jp": "あるいて {二十分|にじゅっぷん} かかります。",
           "en": "It takes twenty minutes on foot."
         },
         {
           "k": "ex",
-          "jp": "{飛行機|ひこうき}で {北海道|ほっかいどう}まで {何時間|なんじかん} かかりますか。",
+          "jp": "ひこうきで ほっかいどうまで {何時間|なんじかん} かかりますか。",
           "en": "How many hours does it take to Hokkaido by plane?"
         },
         {
@@ -1845,27 +1931,27 @@
         },
         {
           "k": "ex",
-          "jp": "{毎日|まいにち} {二時間|にじかん} {勉強|べんきょう}します。",
+          "jp": "{毎日|まいにち} {二時間|にじかん} べんきょうします。",
           "en": "I study for two hours every day."
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {三時間|さんじかん} テレビを {見|み}ました。",
+          "jp": "きのうは {三時間|さんじかん} テレビを {見|み}ました。",
           "en": "Yesterday I watched television for three hours."
         },
         {
           "k": "ex",
-          "jp": "{京都|きょうと}で {三日|みっか} {遊|あそ}びました。",
+          "jp": "きょうとで {三日|みっか} あそびました。",
           "en": "I spent three days in Kyoto, having fun."
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}で {十五分|じゅうごふん} {友達|ともだち}を {待|ま}ちました。",
+          "jp": "えきで {十五分|じゅうごふん} ともだちを まちました。",
           "en": "I waited for my friend at the station for fifteen minutes."
         },
         {
           "k": "tip",
-          "x": "“How many weeks?” is {何週間|なんしゅうかん}, “how many months?” is {何か月|なんかげつ} and “how many years?” is {何年|なんねん} (なんねん). “How many hours?” is {何時間|なんじかん}."
+          "x": "“How many weeks?” is なんしゅうかん, “how many months?” is {何か月|なんかげつ} and “how many years?” is {何年|なんねん} (なんねん). “How many hours?” is {何時間|なんじかん}."
         }
       ],
       "exercises": [
@@ -1883,7 +1969,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{学校|がっこう}まで {歩|ある}いて {十分|じゅっぷん} ＿＿＿＿＿。",
+          "jp": "{学校|がっこう}まで あるいて {十分|じゅっぷん} ＿＿＿＿＿。",
           "en": "It takes ten minutes to school on foot.",
           "a": [
             "かかります"
@@ -1912,10 +1998,14 @@
           "q": "Say it in Japanese.",
           "en": "I studied for three hours yesterday.",
           "a": [
+            "きのうは {三時間|さんじかん} べんきょうしました。",
+            "きのう {三時間|さんじかん} べんきょうしました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{昨日|きのう}は {三時間|さんじかん} {勉強|べんきょう}しました。",
             "{昨日|きのう} {三時間|さんじかん} {勉強|べんきょう}しました。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "order",
@@ -1946,30 +2036,37 @@
           "t": "mc",
           "q": "“I slept for eight hours.” Which sentence is right?",
           "opts": [
-            "{八時間|はちじかん} {寝|ね}ました。",
-            "{八時|はちじ}に {寝|ね}ました。",
-            "{八分|はっぷん} {寝|ね}ました。"
+            "{八時間|はちじかん} ねました。",
+            "{八時|はちじ}に ねました。",
+            "{八分|はっぷん} ねました。"
           ],
           "a": 0,
-          "why": "{八時|はちじ}に {寝|ね}ました would mean “I went to bed at eight”."
+          "why": "{八時|はちじ}に ねました would mean “I went to bed at eight”."
         },
         {
           "t": "fill",
           "q": "Type “one week” in Japanese.",
           "a": [
-            "{一週間|いっしゅうかん}"
+            "いっしゅうかん"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{一週間|いっしゅうかん}"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I waited for a friend for twenty minutes.",
           "a": [
+            "ともだちを {二十分|にじゅっぷん} まちました。",
+            "{二十分|にじゅっぷん} ともだちを まちました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{友達|ともだち}を {二十分|にじゅっぷん} {待|ま}ちました。",
             "{二十分|にじゅっぷん} {友達|ともだち}を {待|ま}ちました。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
@@ -2005,17 +2102,17 @@
         },
         {
           "k": "ex",
-          "jp": "{京都|きょうと}まで {新幹線|しんかんせん}で {二時間|にじかん}ぐらいです。",
+          "jp": "きょうとまで しんかんせんで {二時間|にじかん}ぐらいです。",
           "en": "It is about two hours to Kyoto by shinkansen."
         },
         {
           "k": "ex",
-          "jp": "{毎日|まいにち} {一時間|いちじかん}ぐらい {勉強|べんきょう}します。",
+          "jp": "{毎日|まいにち} {一時間|いちじかん}ぐらい べんきょうします。",
           "en": "I study for about an hour every day."
         },
         {
           "k": "ex",
-          "jp": "{七時|しちじ}ごろ {起|お}きます。",
+          "jp": "{七時|しちじ}ごろ おきます。",
           "en": "I get up at about seven."
         },
         {
@@ -2054,21 +2151,21 @@
         },
         {
           "k": "p",
-          "x": "After **ごろ** you may add **に**, or leave it out. {七時|しちじ}ごろに {起|お}きます and {七時|しちじ}ごろ {起|お}きます mean the same."
+          "x": "After **ごろ** you may add **に**, or leave it out. {七時|しちじ}ごろに おきます and {七時|しちじ}ごろ おきます mean the same."
         },
         {
           "k": "ex",
-          "jp": "{何時|なんじ}ごろ {家|うち}を {出|で}ましたか。",
+          "jp": "{何時|なんじ}ごろ うちを {出|で}ましたか。",
           "en": "About what time did you leave home?"
         },
         {
           "k": "ex",
-          "jp": "{十一時|じゅういちじ}ごろ {寝|ね}ました。",
+          "jp": "{十一時|じゅういちじ}ごろ ねました。",
           "en": "I went to bed at about eleven."
         },
         {
           "k": "ex",
-          "jp": "{二十分|にじゅっぷん}ぐらい {友達|ともだち}を {待|ま}ちました。",
+          "jp": "{二十分|にじゅっぷん}ぐらい ともだちを まちました。",
           "en": "I waited for my friend for about twenty minutes."
         },
         {
@@ -2090,7 +2187,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{九時|くじ}＿＿ {家|うち}を {出|で}ました。",
+          "jp": "{九時|くじ}＿＿ うちを {出|で}ました。",
           "en": "I left home at about nine.",
           "a": [
             "ごろ"
@@ -2099,7 +2196,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{歩|ある}いて {二十分|にじゅっぷん}＿＿＿＿ かかります。",
+          "jp": "あるいて {二十分|にじゅっぷん}＿＿＿＿ かかります。",
           "en": "It takes about twenty minutes on foot.",
           "a": [
             "ぐらい"
@@ -2110,20 +2207,28 @@
           "q": "Say it in Japanese.",
           "en": "I study for about two hours every day.",
           "a": [
+            "{毎日|まいにち} {二時間|にじかん}ぐらい べんきょうします。",
+            "{二時間|にじかん}ぐらい {毎日|まいにち} べんきょうします。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{毎日|まいにち} {二時間|にじかん}ぐらい {勉強|べんきょう}します。",
             "{二時間|にじかん}ぐらい {毎日|まいにち} {勉強|べんきょう}します。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I got up at about six.",
           "a": [
+            "{六時|ろくじ}ごろに おきました。",
+            "{六時|ろくじ}ごろ おきました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{六時|ろくじ}ごろに {起|お}きました。",
             "{六時|ろくじ}ごろ {起|お}きました。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "order",
@@ -2143,9 +2248,9 @@
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{三時間|さんじかん}ごろ {勉強|べんきょう}しました。",
-            "{三時間|さんじかん}ぐらい {勉強|べんきょう}しました。",
-            "{三時|さんじ}ごろ {勉強|べんきょう}しました。"
+            "{三時間|さんじかん}ごろ べんきょうしました。",
+            "{三時間|さんじかん}ぐらい べんきょうしました。",
+            "{三時|さんじ}ごろ べんきょうしました。"
           ],
           "a": 0,
           "why": "ごろ is for a point in time. A length of time takes ぐらい."
@@ -2154,9 +2259,12 @@
           "t": "fill",
           "q": "Ask: “About what time did you go to bed?”",
           "a": [
-            "{何時|なんじ}ごろ {寝|ね}ましたか。"
+            "{何時|なんじ}ごろ ねましたか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{何時|なんじ}ごろ {寝|ね}ましたか。"
+          ]
         },
         {
           "t": "mc",
@@ -2180,37 +2288,37 @@
       "lines": [
         {
           "who": "メイ",
-          "jp": "ケンさん、おはよう。{週末|しゅうまつ}は {何|なに}を しましたか。",
+          "jp": "ケンさん、おはよう。しゅうまつは {何|なに}を しましたか。",
           "en": "Good morning, Ken. What did you do at the weekend?"
         },
         {
           "who": "ケン",
-          "jp": "おはよう。{土曜日|どようび}は {友達|ともだち}と {買|か}い{物|もの}を しました。",
+          "jp": "おはよう。どようびは ともだちと かいものを しました。",
           "en": "Good morning. On Saturday I went shopping with a friend."
         },
         {
           "who": "メイ",
-          "jp": "{何|なに}を {買|か}いましたか。",
+          "jp": "{何|なに}を かいましたか。",
           "en": "What did you buy?"
         },
         {
           "who": "ケン",
-          "jp": "ギターを {買|か}いました。",
+          "jp": "ギターを かいました。",
           "en": "I bought a guitar."
         },
         {
           "who": "メイ",
-          "jp": "いいですね。{日曜日|にちようび}も {買|か}い{物|もの}でしたか。",
+          "jp": "いいですね。にちようびも かいものでしたか。",
           "en": "Nice. Was Sunday shopping too?"
         },
         {
           "who": "ケン",
-          "jp": "いいえ。{日曜日|にちようび}は {家|うち}で {音楽|おんがく}を {聞|き}きました。それから {宿題|しゅくだい}を しました。",
+          "jp": "いいえ。にちようびは うちで おんがくを ききました。それから しゅくだいを しました。",
           "en": "No. On Sunday I listened to music at home. Then I did my homework."
         },
         {
           "who": "メイ",
-          "jp": "{宿題|しゅくだい}は もう {終|お}わりましたか。",
+          "jp": "しゅくだいは もう おわりましたか。",
           "en": "Have you finished your homework already?"
         },
         {
@@ -2220,17 +2328,17 @@
         },
         {
           "who": "メイ",
-          "jp": "{私|わたし}は {土曜日|どようび}に {京都|きょうと}へ {行|い}きました。",
+          "jp": "わたしは どようびに きょうとへ {行|い}きました。",
           "en": "I went to Kyoto on Saturday."
         },
         {
           "who": "ケン",
-          "jp": "{京都|きょうと}ですか。{何|なん}で {行|い}きましたか。",
+          "jp": "きょうとですか。{何|なん}で {行|い}きましたか。",
           "en": "Kyoto! How did you go?"
         },
         {
           "who": "メイ",
-          "jp": "{新幹線|しんかんせん}で {行|い}きました。{二時間|にじかん}ぐらい かかりました。",
+          "jp": "しんかんせんで {行|い}きました。{二時間|にじかん}ぐらい かかりました。",
           "en": "By shinkansen. It took about two hours."
         },
         {
@@ -2240,17 +2348,17 @@
         },
         {
           "who": "メイ",
-          "jp": "いいえ、リサさんと {行|い}きました。お{寺|てら}で {写真|しゃしん}を たくさん {撮|と}りました。",
+          "jp": "いいえ、リサさんと {行|い}きました。おてらで しゃしんを たくさん とりました。",
           "en": "No, I went with Lisa. We took a lot of photos at the temples."
         },
         {
           "who": "ケン",
-          "jp": "{京都|きょうと}は どうでしたか。",
+          "jp": "きょうとは どうでしたか。",
           "en": "How was Kyoto?"
         },
         {
           "who": "メイ",
-          "jp": "{楽|たの}しかったです。",
+          "jp": "たのしかったです。",
           "en": "It was fun."
         },
         {
@@ -2341,7 +2449,7 @@
           "w": [
             "ギター",
             "を",
-            "{買|か}いました"
+            "かいました"
           ],
           "x": [
             "に",
@@ -2370,22 +2478,22 @@
       "lines": [
         {
           "who": "先生",
-          "jp": "アンナさん、{夏休|なつやす}みは どこへ {行|い}きましたか。",
+          "jp": "アンナさん、なつやすみは どこへ {行|い}きましたか。",
           "en": "Anna, where did you go in the summer holiday?"
         },
         {
           "who": "アンナ",
-          "jp": "{北海道|ほっかいどう}へ {行|い}きました。",
+          "jp": "ほっかいどうへ {行|い}きました。",
           "en": "I went to Hokkaido."
         },
         {
           "who": "先生",
-          "jp": "{北海道|ほっかいどう}ですか。いつ {行|い}きましたか。",
+          "jp": "ほっかいどうですか。いつ {行|い}きましたか。",
           "en": "Hokkaido! When did you go?"
         },
         {
           "who": "アンナ",
-          "jp": "{八月|はちがつ} {十日|とおか}から {十五日|じゅうごにち}まで {旅行|りょこう}しました。",
+          "jp": "{八月|はちがつ} {十日|とおか}から {十五日|じゅうごにち}まで りょこうしました。",
           "en": "I travelled from the 10th to the 15th of August."
         },
         {
@@ -2395,7 +2503,7 @@
         },
         {
           "who": "アンナ",
-          "jp": "{東京|とうきょう}から {飛行機|ひこうき}で {行|い}きました。{一時間|いちじかん} {四十五分|よんじゅうごふん}ぐらい かかりました。",
+          "jp": "とうきょうから ひこうきで {行|い}きました。{一時間|いちじかん} {四十五分|よんじゅうごふん}ぐらい かかりました。",
           "en": "By plane from Tokyo. It took about an hour and forty-five minutes."
         },
         {
@@ -2405,27 +2513,27 @@
         },
         {
           "who": "アンナ",
-          "jp": "いいえ、{友達|ともだち}と {二人|ふたり}で {行|い}きました。",
+          "jp": "いいえ、ともだちと {二人|ふたり}で {行|い}きました。",
           "en": "No, two of us went, with a friend."
         },
         {
           "who": "先生",
-          "jp": "{北海道|ほっかいどう}は どうでしたか。",
+          "jp": "ほっかいどうは どうでしたか。",
           "en": "How was Hokkaido?"
         },
         {
           "who": "アンナ",
-          "jp": "{山|やま}も {海|うみ}も よかったです。ご{飯|はん}も おいしかったです。",
+          "jp": "{山|やま}も うみも よかったです。ごはんも おいしかったです。",
           "en": "The mountains and the sea were wonderful. The food was delicious too."
         },
         {
           "who": "先生",
-          "jp": "いいですね。{写真|しゃしん}を {撮|と}りましたか。",
+          "jp": "いいですね。しゃしんを とりましたか。",
           "en": "Lovely. Did you take photos?"
         },
         {
           "who": "アンナ",
-          "jp": "はい、たくさん {撮|と}りました。これは お{土産|みやげ}です。どうぞ。",
+          "jp": "はい、たくさん とりました。これは おみやげです。どうぞ。",
           "en": "Yes, a lot. This is a souvenir. Please have it."
         },
         {
@@ -2523,10 +2631,10 @@
           "q": "Put the words in order.",
           "en": "I took a lot of photos.",
           "w": [
-            "{写真|しゃしん}",
+            "しゃしん",
             "を",
             "たくさん",
-            "{撮|と}りました"
+            "とりました"
           ],
           "x": [
             "に",
@@ -2535,9 +2643,9 @@
           "alt": [
             [
               "たくさん",
-              "{写真|しゃしん}",
+              "しゃしん",
               "を",
-              "{撮|と}りました"
+              "とりました"
             ]
           ]
         }
@@ -2561,7 +2669,7 @@
           "h": "Lisa",
           "s": [
             {
-              "jp": "{私|わたし}は リサです。",
+              "jp": "わたしは リサです。",
               "en": "I am Lisa."
             },
             {
@@ -2569,11 +2677,11 @@
               "en": "I am English."
             },
             {
-              "jp": "{日本|にほん}の {大学|だいがく}で {歴史|れきし}を {勉強|べんきょう}します。",
+              "jp": "{日本|にほん}の だいがくで れきしを べんきょうします。",
               "en": "I study history at a Japanese university."
             },
             {
-              "jp": "{先月|せんげつ} {友達|ともだち}と {京都|きょうと}へ {旅行|りょこう}しました。",
+              "jp": "{先月|せんげつ} ともだちと きょうとへ りょこうしました。",
               "en": "Last month I took a trip to Kyoto with friends."
             }
           ]
@@ -2582,7 +2690,7 @@
           "h": "Before the trip",
           "s": [
             {
-              "jp": "ケンさんと メイさんと {私|わたし}の {三人|さんにん}で {行|い}きました。",
+              "jp": "ケンさんと メイさんと わたしの {三人|さんにん}で {行|い}きました。",
               "en": "Three of us went: Ken, Mei and me."
             },
             {
@@ -2590,11 +2698,11 @@
               "en": "John did not come. He had his part-time job."
             },
             {
-              "jp": "{十月|じゅうがつ} {十二日|じゅうににち}から {十四日|じゅうよっか}まで {旅行|りょこう}しました。",
+              "jp": "{十月|じゅうがつ} {十二日|じゅうににち}から {十四日|じゅうよっか}まで りょこうしました。",
               "en": "We travelled from the 12th to the 14th of October."
             },
             {
-              "jp": "{十二日|じゅうににち}は {土曜日|どようび}でした。",
+              "jp": "{十二日|じゅうににち}は どようびでした。",
               "en": "The 12th was a Saturday."
             },
             {
@@ -2602,7 +2710,7 @@
               "en": "The 14th was a holiday."
             },
             {
-              "jp": "{東京|とうきょう}から {京都|きょうと}まで {新幹線|しんかんせん}で {二時間|にじかん} {十五分|じゅうごふん} かかります。",
+              "jp": "とうきょうから きょうとまで しんかんせんで {二時間|にじかん} {十五分|じゅうごふん} かかります。",
               "en": "From Tokyo to Kyoto it takes two hours and fifteen minutes by shinkansen."
             }
           ]
@@ -2611,59 +2719,59 @@
           "h": "Saturday morning",
           "s": [
             {
-              "jp": "{土曜日|どようび}は {六時|ろくじ}{半|はん}に {起|お}きました。",
+              "jp": "どようびは {六時|ろくじ}{半|はん}に おきました。",
               "en": "On Saturday I got up at half past six."
             },
             {
-              "jp": "{朝|あさ}ご{飯|はん}は {食|た}べませんでした。",
+              "jp": "あさごはんは {食|た}べませんでした。",
               "en": "I did not eat breakfast."
             },
             {
-              "jp": "{七時|しちじ}に {家|うち}を {出|で}ました。",
+              "jp": "{七時|しちじ}に うちを {出|で}ました。",
               "en": "I left home at seven."
             },
             {
-              "jp": "{駅|えき}まで {歩|ある}いて {二十分|にじゅっぷん} かかりました。",
+              "jp": "えきまで あるいて {二十分|にじゅっぷん} かかりました。",
               "en": "It took twenty minutes to walk to the station."
             },
             {
-              "jp": "{駅|えき}で ケンさんと メイさんに {会|あ}いました。",
+              "jp": "えきで ケンさんと メイさんに あいました。",
               "en": "At the station I met Ken and Mei."
             },
             {
-              "jp": "{三人|さんにん}で {電車|でんしゃ}に {乗|の}りました。",
+              "jp": "{三人|さんにん}で {電車|でんしゃ}に のりました。",
               "en": "The three of us got on the train."
             },
             {
-              "jp": "{東京|とうきょう}{駅|えき}まで {電車|でんしゃ}で {三十分|さんじゅっぷん} かかりました。",
+              "jp": "とうきょうえきまで {電車|でんしゃ}で {三十分|さんじゅっぷん} かかりました。",
               "en": "It took thirty minutes by train to Tokyo Station."
             },
             {
-              "jp": "{東京|とうきょう}{駅|えき}で {切符|きっぷ}を {買|か}いました。",
+              "jp": "とうきょうえきで きっぷを かいました。",
               "en": "At Tokyo Station we bought our tickets."
             },
             {
-              "jp": "それから パンと コーヒーを {買|か}いました。",
+              "jp": "それから パンと コーヒーを かいました。",
               "en": "Then we bought bread and coffee."
             },
             {
-              "jp": "{八時|はちじ} {十五分|じゅうごふん}の {新幹線|しんかんせん}に {乗|の}りました。",
+              "jp": "{八時|はちじ} {十五分|じゅうごふん}の しんかんせんに のりました。",
               "en": "We got on the 8:15 shinkansen."
             },
             {
-              "jp": "{朝|あさ}ご{飯|はん}は {新幹線|しんかんせん}で {食|た}べました。",
+              "jp": "あさごはんは しんかんせんで {食|た}べました。",
               "en": "We ate breakfast on the shinkansen."
             },
             {
-              "jp": "ケンさんは {京都|きょうと}まで {寝|ね}ました。",
+              "jp": "ケンさんは きょうとまで ねました。",
               "en": "Ken slept all the way to Kyoto."
             },
             {
-              "jp": "メイさんは {山|やま}の {写真|しゃしん}を {撮|と}りました。",
+              "jp": "メイさんは {山|やま}の しゃしんを とりました。",
               "en": "Mei took photos of the mountains."
             },
             {
-              "jp": "{私|わたし}は {本|ほん}を {読|よ}みました。",
+              "jp": "わたしは {本|ほん}を よみました。",
               "en": "I read a book."
             }
           ]
@@ -2672,35 +2780,35 @@
           "h": "Kyoto",
           "s": [
             {
-              "jp": "{京都|きょうと}{駅|えき}で {新幹線|しんかんせん}を {降|お}りました。",
+              "jp": "きょうとえきで しんかんせんを おりました。",
               "en": "We got off the shinkansen at Kyoto Station."
             },
             {
-              "jp": "{十時|じゅうじ} {四十分|よんじゅっぷん}の バスに {乗|の}りました。",
+              "jp": "{十時|じゅうじ} {四十分|よんじゅっぷん}の バスに のりました。",
               "en": "We took the 10:40 bus."
             },
             {
-              "jp": "バスで お{寺|てら}へ {行|い}きました。{二十五分|にじゅうごふん} かかりました。",
+              "jp": "バスで おてらへ {行|い}きました。{二十五分|にじゅうごふん} かかりました。",
               "en": "We went to the temple by bus. It took twenty-five minutes."
             },
             {
-              "jp": "お{寺|てら}で {写真|しゃしん}を たくさん {撮|と}りました。",
+              "jp": "おてらで しゃしんを たくさん とりました。",
               "en": "We took a lot of photos at the temple."
             },
             {
-              "jp": "{昼|ひる}ご{飯|はん}は {町|まち}で {食|た}べました。",
+              "jp": "ひるごはんは まちで {食|た}べました。",
               "en": "We had lunch in the town."
             },
             {
-              "jp": "{午後|ごご}は {歩|ある}いて お{寺|てら}を {見|み}ました。",
+              "jp": "ごごは あるいて おてらを {見|み}ました。",
               "en": "In the afternoon we walked and looked at temples."
             },
             {
-              "jp": "{四時|よじ}に ホテルに {着|つ}きました。",
+              "jp": "{四時|よじ}に ホテルに つきました。",
               "en": "At four we arrived at the hotel."
             },
             {
-              "jp": "{晩|ばん}ご{飯|はん}は ホテルで {食|た}べました。",
+              "jp": "ばんごはんは ホテルで {食|た}べました。",
               "en": "We ate dinner at the hotel."
             },
             {
@@ -2708,7 +2816,7 @@
               "en": "It was delicious."
             },
             {
-              "jp": "{九時|くじ}に {寝|ね}ました。",
+              "jp": "{九時|くじ}に ねました。",
               "en": "I went to bed at nine."
             }
           ]
@@ -2717,19 +2825,19 @@
           "h": "Sunday",
           "s": [
             {
-              "jp": "{日曜日|にちようび}は {七時|しちじ}に {起|お}きました。",
+              "jp": "にちようびは {七時|しちじ}に おきました。",
               "en": "On Sunday I got up at seven."
             },
             {
-              "jp": "{私|わたし}と メイさんは {朝|あさ}ご{飯|はん}を {食|た}べました。",
+              "jp": "わたしと メイさんは あさごはんを {食|た}べました。",
               "en": "Mei and I ate breakfast."
             },
             {
-              "jp": "ケンさんは {十時|じゅうじ}まで {寝|ね}ました。",
+              "jp": "ケンさんは {十時|じゅうじ}まで ねました。",
               "en": "Ken slept until ten."
             },
             {
-              "jp": "ケンさんは {朝|あさ}ご{飯|はん}を {食|た}べませんでした。",
+              "jp": "ケンさんは あさごはんを {食|た}べませんでした。",
               "en": "Ken did not eat breakfast."
             },
             {
@@ -2741,11 +2849,11 @@
               "en": "We went to the mountain by bus."
             },
             {
-              "jp": "{山|やま}で たくさん {歩|ある}きました。",
+              "jp": "{山|やま}で たくさん あるきました。",
               "en": "We walked a lot on the mountain."
             },
             {
-              "jp": "{夜|よる}は {町|まち}で {晩|ばん}ご{飯|はん}を {食|た}べました。",
+              "jp": "よるは まちで ばんごはんを {食|た}べました。",
               "en": "In the evening we ate dinner in the town."
             },
             {
@@ -2753,11 +2861,11 @@
               "en": "At the hotel I phoned John."
             },
             {
-              "jp": "ジョン「{京都|きょうと}は どうでしたか。」",
+              "jp": "ジョン「きょうとは どうでしたか。」",
               "en": "John: “How was Kyoto?”"
             },
             {
-              "jp": "リサ「{楽|たの}しかったです。{来月|らいげつ} いっしょに {大阪|おおさか}へ {行|い}きませんか。」",
+              "jp": "リサ「たのしかったです。{来月|らいげつ} いっしょに おおさかへ {行|い}きませんか。」",
               "en": "Lisa: “It was fun. Shall we go to Osaka together next month?”"
             },
             {
@@ -2770,31 +2878,31 @@
           "h": "The last day",
           "s": [
             {
-              "jp": "{十四日|じゅうよっか}は {九時|くじ}に {起|お}きました。",
+              "jp": "{十四日|じゅうよっか}は {九時|くじ}に おきました。",
               "en": "On the 14th I got up at nine."
             },
             {
-              "jp": "{町|まち}で みんなで お{土産|みやげ}を {買|か}いました。",
+              "jp": "まちで みんなで おみやげを かいました。",
               "en": "In the town we all bought souvenirs."
             },
             {
-              "jp": "ジョンさんに プレゼントも {買|か}いました。",
+              "jp": "ジョンさんに プレゼントも かいました。",
               "en": "I bought a present for John too."
             },
             {
-              "jp": "{五時|ごじ}の {新幹線|しんかんせん}で {東京|とうきょう}へ {帰|かえ}りました。",
+              "jp": "{五時|ごじ}の しんかんせんで とうきょうへ かえりました。",
               "en": "We went back to Tokyo on the five o’clock shinkansen."
             },
             {
-              "jp": "{東京|とうきょう}{駅|えき}から {電車|でんしゃ}で {家|うち}へ {帰|かえ}りました。",
+              "jp": "とうきょうえきから {電車|でんしゃ}で うちへ かえりました。",
               "en": "From Tokyo Station I went home by train."
             },
             {
-              "jp": "{九時|くじ}ごろ {家|うち}に {着|つ}きました。",
+              "jp": "{九時|くじ}ごろ うちに つきました。",
               "en": "I got home at about nine."
             },
             {
-              "jp": "{京都|きょうと}の {旅行|りょこう}は {楽|たの}しかったです。",
+              "jp": "きょうとの りょこうは たのしかったです。",
               "en": "The trip to Kyoto was fun."
             }
           ]
@@ -2959,7 +3067,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{昨日|きのう} {友達|ともだち}に {会|あ}い＿＿＿。",
+          "jp": "きのう ともだちに あい＿＿＿。",
           "en": "I met a friend yesterday.",
           "a": [
             "ました"
@@ -2968,7 +3076,7 @@
         {
           "t": "fill",
           "q": "Type the missing ending.",
-          "jp": "{先週|せんしゅう}は {映画|えいが}を {見|み}＿＿＿＿＿＿＿。",
+          "jp": "せんしゅうは えいがを {見|み}＿＿＿＿＿＿＿。",
           "en": "I did not watch a film last week.",
           "a": [
             "ませんでした"
@@ -3004,7 +3112,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{毎日|まいにち} {三時間|さんじかん}＿＿＿＿ {勉強|べんきょう}します。",
+          "jp": "{毎日|まいにち} {三時間|さんじかん}＿＿＿＿ べんきょうします。",
           "en": "I study for about three hours every day.",
           "a": [
             "ぐらい"
@@ -3013,7 +3121,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{七時|しちじ}＿＿ {起|お}きました。",
+          "jp": "{七時|しちじ}＿＿ おきました。",
           "en": "I got up at about seven.",
           "a": [
             "ごろ"
@@ -3024,39 +3132,53 @@
           "q": "Say it in Japanese.",
           "en": "Last year I went to Kyoto by shinkansen.",
           "a": [
+            "きょねん しんかんせんで きょうとへ {行|い}きました。",
+            "きょねん しんかんせんで きょうとに {行|い}きました。",
+            "しんかんせんで きょねん きょうとへ {行|い}きました。",
+            "しんかんせんで きょねん きょうとに {行|い}きました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{去年|きょねん} {新幹線|しんかんせん}で {京都|きょうと}へ {行|い}きました。",
             "{去年|きょねん} {新幹線|しんかんせん}で {京都|きょうと}に {行|い}きました。",
             "{新幹線|しんかんせん}で {去年|きょねん} {京都|きょうと}へ {行|い}きました。",
             "{新幹線|しんかんせん}で {去年|きょねん} {京都|きょうと}に {行|い}きました。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "What did you do yesterday?",
           "a": [
+            "きのうは {何|なに}を しましたか。",
+            "きのう {何|なに}を しましたか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{昨日|きのう}は {何|なに}を しましたか。",
             "{昨日|きのう} {何|なに}を しましたか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Yesterday was not a holiday.",
           "a": [
+            "きのうは {休|やす}みじゃありませんでした。",
+            "きのうは {休|やす}みではありませんでした。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{昨日|きのう}は {休|やす}みじゃありませんでした。",
             "{昨日|きのう}は {休|やす}みではありませんでした。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "order",
           "q": "Put the words in order.",
           "en": "How long does it take on foot?",
           "w": [
-            "{歩|ある}いて",
+            "あるいて",
             "どのくらい",
             "かかります",
             "か"
@@ -3071,7 +3193,7 @@
           "q": "Put the words in order.",
           "en": "When is your birthday?",
           "w": [
-            "{誕生日|たんじょうび}",
+            "たんじょうび",
             "は",
             "いつ",
             "です",
@@ -3102,15 +3224,15 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{電車|でんしゃ}に {乗|の}りました。",
-            "{電車|でんしゃ}を {乗|の}りました。",
-            "{電車|でんしゃ}で {乗|の}りました。"
+            "{電車|でんしゃ}に のりました。",
+            "{電車|でんしゃ}を のりました。",
+            "{電車|でんしゃ}で のりました。"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "A friend asks {昼|ひる}ご{飯|はん}は もう {食|た}べましたか。 You have not eaten yet. What do you say?",
+          "q": "A friend asks ひるごはんは もう {食|た}べましたか。 You have not eaten yet. What do you say?",
           "opts": [
             "いいえ、まだです。",
             "いいえ、もう {食|た}べました。",
@@ -3122,9 +3244,9 @@
           "t": "mc",
           "q": "Which of these words does not take に?",
           "opts": [
-            "{先週|せんしゅう}",
+            "せんしゅう",
             "{十二月|じゅうにがつ}",
-            "{日曜日|にちようび}"
+            "にちようび"
           ],
           "a": 0
         },
@@ -3142,17 +3264,17 @@
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{三時間|さんじかん}ごろ {寝|ね}ました。",
-            "{三時間|さんじかん}ぐらい {寝|ね}ました。",
-            "{三時|さんじ}ごろ {寝|ね}ました。"
+            "{三時間|さんじかん}ごろ ねました。",
+            "{三時間|さんじかん}ぐらい ねました。",
+            "{三時|さんじ}ごろ ねました。"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "A friend says {旅行|りょこう}は どうでしたか。 What do you answer?",
+          "q": "A friend says りょこうは どうでしたか。 What do you answer?",
           "opts": [
-            "{楽|たの}しかったです。",
+            "たのしかったです。",
             "いただきます。",
             "いってきます。"
           ],
@@ -3181,35 +3303,41 @@
           "k": "ph",
           "q": "It is your friend’s birthday today. What do you say to her?",
           "opts": [
-            "お{誕生日|たんじょうび} おめでとうございます。",
+            "おたんじょうび おめでとうございます。",
             "いただきます。",
             "いってきます。",
             "ごちそうさまでした。"
           ],
           "a": 0,
-          "why": "おめでとうございます means “congratulations”. For a birthday you add お{誕生日|たんじょうび}."
+          "why": "おめでとうございます means “congratulations”. For a birthday you add おたんじょうび."
         },
         {
           "t": "fill",
           "k": "ph",
           "q": "Type what you say to a friend on her birthday.",
           "a": [
+            "おたんじょうび おめでとうございます。",
+            "おたんじょうび おめでとうございます",
+            "たんじょうび おめでとうございます。",
+            "たんじょうび おめでとうございます"
+          ],
+          "why": "おたんじょうび おめでとうございます is “happy birthday”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "お{誕生日|たんじょうび} おめでとうございます。",
             "お{誕生日|たんじょうび} おめでとうございます",
             "{誕生日|たんじょうび} おめでとうございます。",
             "{誕生日|たんじょうび} おめでとうございます"
-          ],
-          "why": "お{誕生日|たんじょうび} おめでとうございます is “happy birthday”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "k": "ph",
           "q": "You bring a souvenir for your teacher. What do you say as you give it?",
           "opts": [
-            "これは お{土産|みやげ}です。どうぞ。",
-            "これは お{土産|みやげ}でした。いただきます。",
-            "お{土産|みやげ}を {買|か}いませんでした。",
+            "これは おみやげです。どうぞ。",
+            "これは おみやげでした。いただきます。",
+            "おみやげを かいませんでした。",
             "いってらっしゃい。"
           ],
           "a": 0,
@@ -3218,20 +3346,20 @@
         {
           "t": "mc",
           "k": "ph",
-          "q": "A friend asks {旅行|りょこう}は どうでしたか。 Which answer is right?",
+          "q": "A friend asks りょこうは どうでしたか。 Which answer is right?",
           "opts": [
-            "{楽|たの}しかったです。",
+            "たのしかったです。",
             "もう {食|た}べました。",
             "ただいま。",
             "{三時間|さんじかん} かかりました。"
           ],
           "a": 0,
-          "why": "どうでしたか asks how it was, and {楽|たの}しかったです says it was fun."
+          "why": "どうでしたか asks how it was, and たのしかったです says it was fun."
         },
         {
           "t": "mc",
           "k": "ph",
-          "q": "A friend says {北海道|ほっかいどう}へ {行|い}きました。 You want to know when. What do you ask?",
+          "q": "A friend says ほっかいどうへ {行|い}きました。 You want to know when. What do you ask?",
           "opts": [
             "いつ {行|い}きましたか。",
             "{何|なん}で {行|い}きましたか。",
@@ -3272,10 +3400,10 @@
           "k": "ph",
           "q": "Which answer fits {何|なん}で {行|い}きましたか。?",
           "opts": [
-            "{新幹線|しんかんせん}で {行|い}きました。",
-            "{友達|ともだち}と {行|い}きました。",
+            "しんかんせんで {行|い}きました。",
+            "ともだちと {行|い}きました。",
             "{二時間|にじかん} かかりました。",
-            "{先週|せんしゅう} {行|い}きました。"
+            "せんしゅう {行|い}きました。"
           ],
           "a": 0,
           "why": "{何|なん}で asks for the means of travel, and で marks the vehicle."
@@ -3311,13 +3439,17 @@
           "k": "ph",
           "q": "Type the question you ask to find out how a trip was.",
           "a": [
-            "{旅行|りょこう}は どうでしたか。",
-            "{旅行|りょこう}は どうでしたか",
+            "りょこうは どうでしたか。",
+            "りょこうは どうでしたか",
             "どうでしたか。",
             "どうでしたか"
           ],
           "why": "どうでしたか is the past of どうですか: “how was it?”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{旅行|りょこう}は どうでしたか。",
+            "{旅行|りょこう}は どうでしたか"
+          ]
         },
         {
           "t": "fill",
@@ -3325,10 +3457,13 @@
           "q": "Say no and say who you went with. Type your answer.",
           "jp": "{一人|ひとり}で {行|い}きましたか。",
           "a": [
-            "いいえ、{友達|ともだち}と {行|い}きました。"
+            "いいえ、ともだちと {行|い}きました。"
           ],
           "why": "と marks the person you go with.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "いいえ、{友達|ともだち}と {行|い}きました。"
+          ]
         },
         {
           "t": "fill",
@@ -3336,20 +3471,23 @@
           "q": "You walked there. Type your answer.",
           "jp": "{何|なん}で {行|い}きましたか。",
           "a": [
-            "{歩|ある}いて {行|い}きました。"
+            "あるいて {行|い}きました。"
           ],
-          "why": "“On foot” is {歩|ある}いて, with no で.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“On foot” is あるいて, with no で.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{歩|ある}いて {行|い}きました。"
+          ]
         },
         {
           "t": "mc",
           "k": "ph",
           "q": "Which sentence says that the food was delicious?",
           "opts": [
-            "ご{飯|はん}も おいしかったです。",
-            "ご{飯|はん}を {作|つく}りました。",
-            "ご{飯|はん}は {九時|くじ}でした。",
-            "ご{飯|はん}を {食|た}べませんでした。"
+            "ごはんも おいしかったです。",
+            "ごはんを つくりました。",
+            "ごはんは {九時|くじ}でした。",
+            "ごはんを {食|た}べませんでした。"
           ],
           "a": 0,
           "why": "おいしかったです is “it was delicious”."
@@ -3357,11 +3495,11 @@
         {
           "t": "mc",
           "k": "ph",
-          "q": "Your teacher asks ゆうべは {何時|なんじ}に {寝|ね}ましたか。 Which answer is polite and correct?",
+          "q": "Your teacher asks ゆうべは {何時|なんじ}に ねましたか。 Which answer is polite and correct?",
           "opts": [
-            "{十一時|じゅういちじ}に {寝|ね}ました。",
-            "{十一時|じゅういちじ}に {寝|ね}た。",
-            "{十一時|じゅういちじ}に {寝|ね}る。",
+            "{十一時|じゅういちじ}に ねました。",
+            "{十一時|じゅういちじ}に ねた。",
+            "{十一時|じゅういちじ}に ねる。",
             "{十一時|じゅういちじ}です。"
           ],
           "a": 0,
@@ -3370,12 +3508,12 @@
         {
           "t": "mc",
           "k": "ph",
-          "q": "A classmate asks {週末|しゅうまつ}は {何|なに}を しましたか。 Which answer is right?",
+          "q": "A classmate asks しゅうまつは {何|なに}を しましたか。 Which answer is right?",
           "opts": [
-            "{友達|ともだち}と {買|か}い{物|もの}を しました。",
-            "{友達|ともだち}と {買|か}い{物|もの}を します。",
-            "{友達|ともだち}と {買|か}い{物|もの}でした。",
-            "{友達|ともだち}と {買|か}い{物|もの}を しませんか。"
+            "ともだちと かいものを しました。",
+            "ともだちと かいものを します。",
+            "ともだちと かいものでした。",
+            "ともだちと かいものを しませんか。"
           ],
           "a": 0,
           "why": "You are asked about the past, so the verb ends in ました."
@@ -3384,7 +3522,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "{先週|せんしゅう} ケーキを {作|つく}り＿＿＿。",
+          "jp": "せんしゅう ケーキを つくり＿＿＿。",
           "en": "I made a cake last week.",
           "a": [
             "ました"
@@ -3395,7 +3533,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "{今朝|けさ}は コーヒーを {飲|の}み＿＿＿＿＿＿＿。",
+          "jp": "けさは コーヒーを のみ＿＿＿＿＿＿＿。",
           "en": "I did not drink coffee this morning.",
           "a": [
             "ませんでした"
@@ -3406,7 +3544,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "{去年|きょねん}の {誕生日|たんじょうび}は {日曜日|にちようび}＿＿＿。",
+          "jp": "きょねんの たんじょうびは にちようび＿＿＿。",
           "en": "Last year my birthday was on a Sunday.",
           "a": [
             "でした"
@@ -3417,7 +3555,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "おとといは {日曜日|にちようび}＿＿＿＿＿＿＿＿＿＿。",
+          "jp": "おとといは にちようび＿＿＿＿＿＿＿＿＿＿。",
           "en": "The day before yesterday was not Sunday.",
           "a": [
             "じゃありませんでした",
@@ -3440,7 +3578,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{鉛筆|えんぴつ}＿ {手紙|てがみ}を {書|か}きました。",
+          "jp": "えんぴつ＿ てがみを {書|か}きました。",
           "en": "I wrote a letter with a pencil.",
           "a": [
             "で"
@@ -3451,7 +3589,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{飛行機|ひこうき}＿ {北海道|ほっかいどう}へ {行|い}きました。",
+          "jp": "ひこうき＿ ほっかいどうへ {行|い}きました。",
           "en": "I went to Hokkaido by plane.",
           "a": [
             "で"
@@ -3462,7 +3600,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "タクシー＿ {乗|の}りました。",
+          "jp": "タクシー＿ のりました。",
           "en": "I got into a taxi.",
           "a": [
             "に"
@@ -3473,7 +3611,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{地下鉄|ちかてつ}＿ {降|お}りました。",
+          "jp": "ちかてつ＿ おりました。",
           "en": "I got off the subway.",
           "a": [
             "を"
@@ -3485,7 +3623,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{八時|はちじ}に {家|うち}＿ {出|で}ました。",
+          "jp": "{八時|はちじ}に うち＿ {出|で}ました。",
           "en": "I left home at eight.",
           "a": [
             "を"
@@ -3497,7 +3635,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{十二時|じゅうにじ}に {空港|くうこう}＿ {着|つ}きました。",
+          "jp": "{十二時|じゅうにじ}に くうこう＿ つきました。",
           "en": "I arrived at the airport at twelve.",
           "a": [
             "に"
@@ -3508,7 +3646,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "＿＿ {宿題|しゅくだい}を しましたか。",
+          "jp": "＿＿ しゅくだいを しましたか。",
           "en": "Have you already done your homework?",
           "a": [
             "もう"
@@ -3542,10 +3680,10 @@
           "k": "gr",
           "q": "Which sentence is correct?",
           "opts": [
-            "{先月|せんげつ} {友達|ともだち}に {会|あ}いました。",
-            "{先月|せんげつ}に {友達|ともだち}に {会|あ}いました。",
-            "{先月|せんげつ} {友達|ともだち}に {会|あ}いません。",
-            "{先月|せんげつ} {友達|ともだち}を {会|あ}いました。"
+            "{先月|せんげつ} ともだちに あいました。",
+            "{先月|せんげつ}に ともだちに あいました。",
+            "{先月|せんげつ} ともだちに あいません。",
+            "{先月|せんげつ} ともだちを あいました。"
           ],
           "a": 0,
           "why": "{先月|せんげつ} says when in relation to now, so it takes no に. You meet a person with に."
@@ -3566,7 +3704,7 @@
         {
           "t": "mc",
           "k": "gr",
-          "q": "What does {昨日|きのう}は {休|やす}みました。 mean?",
+          "q": "What does きのうは {休|やす}みました。 mean?",
           "opts": [
             "I took the day off yesterday.",
             "Yesterday was a holiday.",
@@ -3594,9 +3732,9 @@
           "k": "gr",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{電車|でんしゃ}を {乗|の}りました。",
-            "{電車|でんしゃ}に {乗|の}りました。",
-            "{電車|でんしゃ}を {降|お}りました。",
+            "{電車|でんしゃ}を のりました。",
+            "{電車|でんしゃ}に のりました。",
+            "{電車|でんしゃ}を おりました。",
             "{電車|でんしゃ}で {行|い}きました。"
           ],
           "a": 0,
@@ -3607,10 +3745,10 @@
           "k": "gr",
           "q": "Which sentence says that you did NOT go to school yesterday?",
           "opts": [
-            "{昨日|きのう}は {学校|がっこう}へ {行|い}きませんでした。",
-            "{昨日|きのう}は {学校|がっこう}へ {行|い}きました。",
-            "{昨日|きのう}は {学校|がっこう}へ {行|い}きません。",
-            "{昨日|きのう}は {学校|がっこう}へ {行|い}きますか。"
+            "きのうは {学校|がっこう}へ {行|い}きませんでした。",
+            "きのうは {学校|がっこう}へ {行|い}きました。",
+            "きのうは {学校|がっこう}へ {行|い}きません。",
+            "きのうは {学校|がっこう}へ {行|い}きますか。"
           ],
           "a": 0,
           "why": "ませんでした is the negative past."
@@ -3646,13 +3784,13 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "{先週|せんしゅう} バスで {行|い}きました。",
-            "{先週|せんしゅう}に バスで {行|い}きました。",
-            "{先週|せんしゅう}を バスで {行|い}きました。",
-            "{先週|せんしゅう}で バスで {行|い}きました。"
+            "せんしゅう バスで {行|い}きました。",
+            "せんしゅうに バスで {行|い}きました。",
+            "せんしゅうを バスで {行|い}きました。",
+            "せんしゅうで バスで {行|い}きました。"
           ],
           "a": 0,
-          "why": "{先週|せんしゅう} takes no に."
+          "why": "せんしゅう takes no に."
         },
         {
           "t": "mc",
@@ -3673,8 +3811,8 @@
           "q": "Which verb means “it takes (time)”?",
           "opts": [
             "かかります",
-            "{乗|の}ります",
-            "{着|つ}きます",
+            "のります",
+            "つきます",
             "{出|で}ます"
           ],
           "a": 0,
@@ -3685,10 +3823,10 @@
           "k": "gr",
           "q": "Which sentence means “I waited for twenty minutes”?",
           "opts": [
-            "{二十分|にじゅっぷん} {待|ま}ちました。",
-            "{二十分|にじゅっぷん}に {待|ま}ちました。",
-            "{二十分|にじゅっぷん}で {待|ま}ちました。",
-            "{二十分|にじゅっぷん}を {待|ま}ちました。"
+            "{二十分|にじゅっぷん} まちました。",
+            "{二十分|にじゅっぷん}に まちました。",
+            "{二十分|にじゅっぷん}で まちました。",
+            "{二十分|にじゅっぷん}を まちました。"
           ],
           "a": 0,
           "why": "A length of time stands before the verb with no particle."
@@ -3699,9 +3837,9 @@
           "q": "Put the words in order.",
           "en": "I did not eat breakfast this morning.",
           "w": [
-            "{今朝|けさ}",
+            "けさ",
             "は",
-            "{朝|あさ}ご{飯|はん}",
+            "あさごはん",
             "を",
             "{食|た}べませんでした"
           ],
@@ -3711,14 +3849,14 @@
           ],
           "alt": [
             [
-              "{朝|あさ}ご{飯|はん}",
+              "あさごはん",
               "を",
-              "{今朝|けさ}",
+              "けさ",
               "は",
               "{食|た}べませんでした"
             ]
           ],
-          "why": "The verb stays last, and {今朝|けさ} takes no に."
+          "why": "The verb stays last, and けさ takes no に."
         },
         {
           "t": "order",
@@ -3753,11 +3891,11 @@
           "q": "Put the words in order.",
           "en": "I got off the train at Kyoto Station.",
           "w": [
-            "{京都|きょうと}{駅|えき}",
+            "きょうとえき",
             "で",
             "{電車|でんしゃ}",
             "を",
-            "{降|お}りました"
+            "おりました"
           ],
           "x": [
             "に",
@@ -3767,9 +3905,9 @@
             [
               "{電車|でんしゃ}",
               "を",
-              "{京都|きょうと}{駅|えき}",
+              "きょうとえき",
               "で",
-              "{降|お}りました"
+              "おりました"
             ]
           ],
           "why": "で marks the place and を marks what you get off."
@@ -3782,7 +3920,7 @@
           "w": [
             "{七時|しちじ}",
             "に",
-            "{家|うち}",
+            "うち",
             "を",
             "{出|で}ました"
           ],
@@ -3792,7 +3930,7 @@
           ],
           "alt": [
             [
-              "{家|うち}",
+              "うち",
               "を",
               "{七時|しちじ}",
               "に",
@@ -3807,10 +3945,10 @@
           "q": "Put the words in order.",
           "en": "Have you already finished your homework?",
           "w": [
-            "{宿題|しゅくだい}",
+            "しゅくだい",
             "は",
             "もう",
-            "{終|お}わりました",
+            "おわりました",
             "か"
           ],
           "x": [
@@ -3820,9 +3958,9 @@
           "alt": [
             [
               "もう",
-              "{宿題|しゅくだい}",
+              "しゅくだい",
               "は",
-              "{終|お}わりました",
+              "おわりました",
               "か"
             ]
           ],
@@ -3834,12 +3972,12 @@
           "q": "Put the words in order.",
           "en": "Last Sunday I went to the park with Lisa.",
           "w": [
-            "{先週|せんしゅう}の",
-            "{日曜日|にちようび}",
+            "せんしゅうの",
+            "にちようび",
             "に",
             "リサさん",
             "と",
-            "{公園|こうえん}",
+            "こうえん",
             "へ",
             "{行|い}きました"
           ],
@@ -3849,10 +3987,10 @@
           ],
           "alt": [
             [
-              "{先週|せんしゅう}の",
-              "{日曜日|にちようび}",
+              "せんしゅうの",
+              "にちようび",
               "に",
-              "{公園|こうえん}",
+              "こうえん",
               "へ",
               "リサさん",
               "と",
@@ -3861,45 +3999,45 @@
             [
               "リサさん",
               "と",
-              "{先週|せんしゅう}の",
-              "{日曜日|にちようび}",
+              "せんしゅうの",
+              "にちようび",
               "に",
-              "{公園|こうえん}",
+              "こうえん",
               "へ",
               "{行|い}きました"
             ],
             [
               "リサさん",
               "と",
-              "{公園|こうえん}",
+              "こうえん",
               "へ",
-              "{先週|せんしゅう}の",
-              "{日曜日|にちようび}",
+              "せんしゅうの",
+              "にちようび",
               "に",
               "{行|い}きました"
             ],
             [
-              "{公園|こうえん}",
+              "こうえん",
               "へ",
-              "{先週|せんしゅう}の",
-              "{日曜日|にちようび}",
+              "せんしゅうの",
+              "にちようび",
               "に",
               "リサさん",
               "と",
               "{行|い}きました"
             ],
             [
-              "{公園|こうえん}",
+              "こうえん",
               "へ",
               "リサさん",
               "と",
-              "{先週|せんしゅう}の",
-              "{日曜日|にちようび}",
+              "せんしゅうの",
+              "にちようび",
               "に",
               "{行|い}きました"
             ]
           ],
-          "why": "{日曜日|にちようび} takes に, and と marks who you went with."
+          "why": "にちようび takes に, and と marks who you went with."
         },
         {
           "t": "order",
@@ -3907,8 +4045,8 @@
           "q": "Put the words in order.",
           "en": "My birthday was on the 15th of August.",
           "w": [
-            "{私|わたし}の",
-            "{誕生日|たんじょうび}",
+            "わたしの",
+            "たんじょうび",
             "は",
             "{八月|はちがつ}",
             "{十五日|じゅうごにち}",
@@ -3927,7 +4065,7 @@
           "en": "How long did you study?",
           "w": [
             "どのくらい",
-            "{勉強|べんきょう}しました",
+            "べんきょうしました",
             "か"
           ],
           "x": [
@@ -3942,6 +4080,34 @@
           "q": "Say it in Japanese.",
           "en": "I ate lunch at the canteen yesterday.",
           "a": [
+            "わたしは きのう しょくどうで ひるごはんを {食|た}べました。",
+            "きのう しょくどうで ひるごはんを {食|た}べました。",
+            "わたしは きのうは しょくどうで ひるごはんを {食|た}べました。",
+            "きのうは しょくどうで ひるごはんを {食|た}べました。",
+            "わたしは きのう ひるごはんを しょくどうで {食|た}べました。",
+            "きのう ひるごはんを しょくどうで {食|た}べました。",
+            "わたしは きのうは ひるごはんを しょくどうで {食|た}べました。",
+            "きのうは ひるごはんを しょくどうで {食|た}べました。",
+            "わたしは しょくどうで きのう ひるごはんを {食|た}べました。",
+            "しょくどうで きのう ひるごはんを {食|た}べました。",
+            "わたしは しょくどうで きのうは ひるごはんを {食|た}べました。",
+            "しょくどうで きのうは ひるごはんを {食|た}べました。",
+            "わたしは しょくどうで ひるごはんを きのう {食|た}べました。",
+            "しょくどうで ひるごはんを きのう {食|た}べました。",
+            "わたしは しょくどうで ひるごはんを きのうは {食|た}べました。",
+            "しょくどうで ひるごはんを きのうは {食|た}べました。",
+            "わたしは ひるごはんを きのう しょくどうで {食|た}べました。",
+            "ひるごはんを きのう しょくどうで {食|た}べました。",
+            "わたしは ひるごはんを きのうは しょくどうで {食|た}べました。",
+            "ひるごはんを きのうは しょくどうで {食|た}べました。",
+            "わたしは ひるごはんを しょくどうで きのう {食|た}べました。",
+            "ひるごはんを しょくどうで きのう {食|た}べました。",
+            "わたしは ひるごはんを しょくどうで きのうは {食|た}べました。",
+            "ひるごはんを しょくどうで きのうは {食|た}べました。"
+          ],
+          "why": "The pieces can change places, but the verb comes last. きのう takes no に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {昨日|きのう} {食堂|しょくどう}で {昼|ひる}ご{飯|はん}を {食|た}べました。",
             "{昨日|きのう} {食堂|しょくどう}で {昼|ひる}ご{飯|はん}を {食|た}べました。",
             "{私|わたし}は {昨日|きのう}は {食堂|しょくどう}で {昼|ひる}ご{飯|はん}を {食|た}べました。",
@@ -3966,9 +4132,7 @@
             "{昼|ひる}ご{飯|はん}を {食堂|しょくどう}で {昨日|きのう} {食|た}べました。",
             "{私|わたし}は {昼|ひる}ご{飯|はん}を {食堂|しょくどう}で {昨日|きのう}は {食|た}べました。",
             "{昼|ひる}ご{飯|はん}を {食堂|しょくどう}で {昨日|きのう}は {食|た}べました。"
-          ],
-          "why": "The pieces can change places, but the verb comes last. {昨日|きのう} takes no に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -3976,6 +4140,26 @@
           "q": "Say it in Japanese.",
           "en": "I did not go to school last week.",
           "a": [
+            "わたしは せんしゅう {学校|がっこう}へ {行|い}きませんでした。",
+            "わたしは せんしゅう {学校|がっこう}に {行|い}きませんでした。",
+            "せんしゅう {学校|がっこう}へ {行|い}きませんでした。",
+            "せんしゅう {学校|がっこう}に {行|い}きませんでした。",
+            "わたしは せんしゅうは {学校|がっこう}へ {行|い}きませんでした。",
+            "わたしは せんしゅうは {学校|がっこう}に {行|い}きませんでした。",
+            "せんしゅうは {学校|がっこう}へ {行|い}きませんでした。",
+            "せんしゅうは {学校|がっこう}に {行|い}きませんでした。",
+            "わたしは {学校|がっこう}へ せんしゅう {行|い}きませんでした。",
+            "わたしは {学校|がっこう}に せんしゅう {行|い}きませんでした。",
+            "{学校|がっこう}へ せんしゅう {行|い}きませんでした。",
+            "{学校|がっこう}に せんしゅう {行|い}きませんでした。",
+            "わたしは {学校|がっこう}へ せんしゅうは {行|い}きませんでした。",
+            "わたしは {学校|がっこう}に せんしゅうは {行|い}きませんでした。",
+            "{学校|がっこう}へ せんしゅうは {行|い}きませんでした。",
+            "{学校|がっこう}に せんしゅうは {行|い}きませんでした。"
+          ],
+          "why": "ませんでした is the negative past.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {先週|せんしゅう} {学校|がっこう}へ {行|い}きませんでした。",
             "{私|わたし}は {先週|せんしゅう} {学校|がっこう}に {行|い}きませんでした。",
             "{先週|せんしゅう} {学校|がっこう}へ {行|い}きませんでした。",
@@ -3992,9 +4176,7 @@
             "{私|わたし}は {学校|がっこう}に {先週|せんしゅう}は {行|い}きませんでした。",
             "{学校|がっこう}へ {先週|せんしゅう}は {行|い}きませんでした。",
             "{学校|がっこう}に {先週|せんしゅう}は {行|い}きませんでした。"
-          ],
-          "why": "ませんでした is the negative past.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4002,6 +4184,18 @@
           "q": "Say it in Japanese.",
           "en": "Last night I went to bed at eleven.",
           "a": [
+            "わたしは ゆうべ {十一時|じゅういちじ}に ねました。",
+            "ゆうべ {十一時|じゅういちじ}に ねました。",
+            "わたしは ゆうべは {十一時|じゅういちじ}に ねました。",
+            "ゆうべは {十一時|じゅういちじ}に ねました。",
+            "わたしは {十一時|じゅういちじ}に ゆうべ ねました。",
+            "{十一時|じゅういちじ}に ゆうべ ねました。",
+            "わたしは {十一時|じゅういちじ}に ゆうべは ねました。",
+            "{十一時|じゅういちじ}に ゆうべは ねました。"
+          ],
+          "why": "ゆうべ takes no に, but a clock time does.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は ゆうべ {十一時|じゅういちじ}に {寝|ね}ました。",
             "ゆうべ {十一時|じゅういちじ}に {寝|ね}ました。",
             "{私|わたし}は ゆうべは {十一時|じゅういちじ}に {寝|ね}ました。",
@@ -4010,9 +4204,7 @@
             "{十一時|じゅういちじ}に ゆうべ {寝|ね}ました。",
             "{私|わたし}は {十一時|じゅういちじ}に ゆうべは {寝|ね}ました。",
             "{十一時|じゅういちじ}に ゆうべは {寝|ね}ました。"
-          ],
-          "why": "ゆうべ takes no に, but a clock time does.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4020,6 +4212,22 @@
           "q": "Say it in Japanese.",
           "en": "I bought a present for my friend at the shop.",
           "a": [
+            "わたしは みせで ともだちに プレゼントを かいました。",
+            "みせで ともだちに プレゼントを かいました。",
+            "わたしは みせで プレゼントを ともだちに かいました。",
+            "みせで プレゼントを ともだちに かいました。",
+            "わたしは ともだちに みせで プレゼントを かいました。",
+            "ともだちに みせで プレゼントを かいました。",
+            "わたしは ともだちに プレゼントを みせで かいました。",
+            "ともだちに プレゼントを みせで かいました。",
+            "わたしは プレゼントを みせで ともだちに かいました。",
+            "プレゼントを みせで ともだちに かいました。",
+            "わたしは プレゼントを ともだちに みせで かいました。",
+            "プレゼントを ともだちに みせで かいました。"
+          ],
+          "why": "で marks the place, に marks the person and を marks the thing.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {店|みせ}で {友達|ともだち}に プレゼントを {買|か}いました。",
             "{店|みせ}で {友達|ともだち}に プレゼントを {買|か}いました。",
             "{私|わたし}は {店|みせ}で プレゼントを {友達|ともだち}に {買|か}いました。",
@@ -4032,9 +4240,7 @@
             "プレゼントを {店|みせ}で {友達|ともだち}に {買|か}いました。",
             "{私|わたし}は プレゼントを {友達|ともだち}に {店|みせ}で {買|か}いました。",
             "プレゼントを {友達|ともだち}に {店|みせ}で {買|か}いました。"
-          ],
-          "why": "で marks the place, に marks the person and を marks the thing.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4042,11 +4248,15 @@
           "q": "Say it in Japanese.",
           "en": "My birthday was on Sunday.",
           "a": [
-            "{私|わたし}の {誕生日|たんじょうび}は {日曜日|にちようび}でした。",
-            "{誕生日|たんじょうび}は {日曜日|にちようび}でした。"
+            "わたしの たんじょうびは にちようびでした。",
+            "たんじょうびは にちようびでした。"
           ],
           "why": "でした is the past of です.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}の {誕生日|たんじょうび}は {日曜日|にちようび}でした。",
+            "{誕生日|たんじょうび}は {日曜日|にちようび}でした。"
+          ]
         },
         {
           "t": "fill",
@@ -4054,10 +4264,13 @@
           "q": "Say it in Japanese.",
           "en": "The party was last Saturday.",
           "a": [
-            "パーティーは {先週|せんしゅう}の {土曜日|どようび}でした。"
+            "パーティーは せんしゅうの どようびでした。"
           ],
           "why": "でした is the past of です.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "パーティーは {先週|せんしゅう}の {土曜日|どようび}でした。"
+          ]
         },
         {
           "t": "fill",
@@ -4065,6 +4278,18 @@
           "q": "Say it in Japanese.",
           "en": "I went to Osaka by bus.",
           "a": [
+            "わたしは バスで おおさかへ {行|い}きました。",
+            "わたしは バスで おおさかに {行|い}きました。",
+            "バスで おおさかへ {行|い}きました。",
+            "バスで おおさかに {行|い}きました。",
+            "わたしは おおさかへ バスで {行|い}きました。",
+            "わたしは おおさかに バスで {行|い}きました。",
+            "おおさかへ バスで {行|い}きました。",
+            "おおさかに バスで {行|い}きました。"
+          ],
+          "why": "で marks the vehicle.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は バスで {大阪|おおさか}へ {行|い}きました。",
             "{私|わたし}は バスで {大阪|おおさか}に {行|い}きました。",
             "バスで {大阪|おおさか}へ {行|い}きました。",
@@ -4073,9 +4298,7 @@
             "{私|わたし}は {大阪|おおさか}に バスで {行|い}きました。",
             "{大阪|おおさか}へ バスで {行|い}きました。",
             "{大阪|おおさか}に バスで {行|い}きました。"
-          ],
-          "why": "で marks the vehicle.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4083,6 +4306,18 @@
           "q": "Say it in Japanese.",
           "en": "We went to Hokkaido by plane.",
           "a": [
+            "わたしは ひこうきで ほっかいどうへ {行|い}きました。",
+            "わたしは ひこうきで ほっかいどうに {行|い}きました。",
+            "ひこうきで ほっかいどうへ {行|い}きました。",
+            "ひこうきで ほっかいどうに {行|い}きました。",
+            "わたしは ほっかいどうへ ひこうきで {行|い}きました。",
+            "わたしは ほっかいどうに ひこうきで {行|い}きました。",
+            "ほっかいどうへ ひこうきで {行|い}きました。",
+            "ほっかいどうに ひこうきで {行|い}きました。"
+          ],
+          "why": "で marks the vehicle.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {飛行機|ひこうき}で {北海道|ほっかいどう}へ {行|い}きました。",
             "{私|わたし}は {飛行機|ひこうき}で {北海道|ほっかいどう}に {行|い}きました。",
             "{飛行機|ひこうき}で {北海道|ほっかいどう}へ {行|い}きました。",
@@ -4091,9 +4326,7 @@
             "{私|わたし}は {北海道|ほっかいどう}に {飛行機|ひこうき}で {行|い}きました。",
             "{北海道|ほっかいどう}へ {飛行機|ひこうき}で {行|い}きました。",
             "{北海道|ほっかいどう}に {飛行機|ひこうき}で {行|い}きました。"
-          ],
-          "why": "で marks the vehicle.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4101,6 +4334,18 @@
           "q": "Say it in Japanese.",
           "en": "I come to school by bicycle.",
           "a": [
+            "わたしは じてんしゃで {学校|がっこう}へ {来|き}ます。",
+            "わたしは じてんしゃで {学校|がっこう}に {来|き}ます。",
+            "じてんしゃで {学校|がっこう}へ {来|き}ます。",
+            "じてんしゃで {学校|がっこう}に {来|き}ます。",
+            "わたしは {学校|がっこう}へ じてんしゃで {来|き}ます。",
+            "わたしは {学校|がっこう}に じてんしゃで {来|き}ます。",
+            "{学校|がっこう}へ じてんしゃで {来|き}ます。",
+            "{学校|がっこう}に じてんしゃで {来|き}ます。"
+          ],
+          "why": "で marks the vehicle.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {自転車|じてんしゃ}で {学校|がっこう}へ {来|き}ます。",
             "{私|わたし}は {自転車|じてんしゃ}で {学校|がっこう}に {来|き}ます。",
             "{自転車|じてんしゃ}で {学校|がっこう}へ {来|き}ます。",
@@ -4109,9 +4354,7 @@
             "{私|わたし}は {学校|がっこう}に {自転車|じてんしゃ}で {来|き}ます。",
             "{学校|がっこう}へ {自転車|じてんしゃ}で {来|き}ます。",
             "{学校|がっこう}に {自転車|じてんしゃ}で {来|き}ます。"
-          ],
-          "why": "で marks the vehicle.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4119,13 +4362,19 @@
           "q": "Say it in Japanese.",
           "en": "How did you go to Kyoto?",
           "a": [
+            "{何|なん}で きょうとへ {行|い}きましたか。",
+            "{何|なん}で きょうとに {行|い}きましたか。",
+            "きょうとへ {何|なん}で {行|い}きましたか。",
+            "きょうとに {何|なん}で {行|い}きましたか。"
+          ],
+          "why": "{何|なん}で asks “by what means?”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{何|なん}で {京都|きょうと}へ {行|い}きましたか。",
             "{何|なん}で {京都|きょうと}に {行|い}きましたか。",
             "{京都|きょうと}へ {何|なん}で {行|い}きましたか。",
             "{京都|きょうと}に {何|なん}で {行|い}きましたか。"
-          ],
-          "why": "{何|なん}で asks “by what means?”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4145,11 +4394,15 @@
           "q": "Say it in Japanese.",
           "en": "How long does it take on foot?",
           "a": [
-            "{歩|ある}いて どのくらい かかりますか。",
-            "どのくらい {歩|ある}いて かかりますか。"
+            "あるいて どのくらい かかりますか。",
+            "どのくらい あるいて かかりますか。"
           ],
           "why": "どのくらい asks how long.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{歩|ある}いて どのくらい かかりますか。",
+            "どのくらい {歩|ある}いて かかりますか。"
+          ]
         },
         {
           "t": "fill",
@@ -4157,13 +4410,19 @@
           "q": "Say it in Japanese.",
           "en": "I studied for two hours at the library.",
           "a": [
+            "わたしは としょかんで {二時間|にじかん} べんきょうしました。",
+            "としょかんで {二時間|にじかん} べんきょうしました。",
+            "わたしは {二時間|にじかん} としょかんで べんきょうしました。",
+            "{二時間|にじかん} としょかんで べんきょうしました。"
+          ],
+          "why": "A length of time stands before the verb with no particle.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {図書館|としょかん}で {二時間|にじかん} {勉強|べんきょう}しました。",
             "{図書館|としょかん}で {二時間|にじかん} {勉強|べんきょう}しました。",
             "{私|わたし}は {二時間|にじかん} {図書館|としょかん}で {勉強|べんきょう}しました。",
             "{二時間|にじかん} {図書館|としょかん}で {勉強|べんきょう}しました。"
-          ],
-          "why": "A length of time stands before the verb with no particle.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4171,13 +4430,19 @@
           "q": "Say it in Japanese.",
           "en": "I waited for Mei for thirty minutes.",
           "a": [
+            "わたしは メイさんを {三十分|さんじゅっぷん} まちました。",
+            "メイさんを {三十分|さんじゅっぷん} まちました。",
+            "わたしは {三十分|さんじゅっぷん} メイさんを まちました。",
+            "{三十分|さんじゅっぷん} メイさんを まちました。"
+          ],
+          "why": "You wait for a person with を.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は メイさんを {三十分|さんじゅっぷん} {待|ま}ちました。",
             "メイさんを {三十分|さんじゅっぷん} {待|ま}ちました。",
             "{私|わたし}は {三十分|さんじゅっぷん} メイさんを {待|ま}ちました。",
             "{三十分|さんじゅっぷん} メイさんを {待|ま}ちました。"
-          ],
-          "why": "You wait for a person with を.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4185,6 +4450,26 @@
           "q": "Say it in Japanese.",
           "en": "I got up at about seven this morning.",
           "a": [
+            "わたしは けさ {七時|しちじ}ごろ おきました。",
+            "けさ {七時|しちじ}ごろ おきました。",
+            "わたしは けさ {七時|しちじ}ごろに おきました。",
+            "けさ {七時|しちじ}ごろに おきました。",
+            "わたしは けさは {七時|しちじ}ごろ おきました。",
+            "けさは {七時|しちじ}ごろ おきました。",
+            "わたしは けさは {七時|しちじ}ごろに おきました。",
+            "けさは {七時|しちじ}ごろに おきました。",
+            "わたしは {七時|しちじ}ごろ けさ おきました。",
+            "{七時|しちじ}ごろ けさ おきました。",
+            "わたしは {七時|しちじ}ごろ けさは おきました。",
+            "{七時|しちじ}ごろ けさは おきました。",
+            "わたしは {七時|しちじ}ごろに けさ おきました。",
+            "{七時|しちじ}ごろに けさ おきました。",
+            "わたしは {七時|しちじ}ごろに けさは おきました。",
+            "{七時|しちじ}ごろに けさは おきました。"
+          ],
+          "why": "ごろ goes after a point in time.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {今朝|けさ} {七時|しちじ}ごろ {起|お}きました。",
             "{今朝|けさ} {七時|しちじ}ごろ {起|お}きました。",
             "{私|わたし}は {今朝|けさ} {七時|しちじ}ごろに {起|お}きました。",
@@ -4201,9 +4486,7 @@
             "{七時|しちじ}ごろに {今朝|けさ} {起|お}きました。",
             "{私|わたし}は {七時|しちじ}ごろに {今朝|けさ}は {起|お}きました。",
             "{七時|しちじ}ごろに {今朝|けさ}は {起|お}きました。"
-          ],
-          "why": "ごろ goes after a point in time.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4222,13 +4505,19 @@
           "q": "Say it in Japanese.",
           "en": "When did you go to Kyoto?",
           "a": [
+            "いつ きょうとへ {行|い}きましたか。",
+            "いつ きょうとに {行|い}きましたか。",
+            "きょうとへ いつ {行|い}きましたか。",
+            "きょうとに いつ {行|い}きましたか。"
+          ],
+          "why": "いつ is “when?” and takes no に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "いつ {京都|きょうと}へ {行|い}きましたか。",
             "いつ {京都|きょうと}に {行|い}きましたか。",
             "{京都|きょうと}へ いつ {行|い}きましたか。",
             "{京都|きょうと}に いつ {行|い}きましたか。"
-          ],
-          "why": "いつ is “when?” and takes no に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4236,6 +4525,18 @@
           "q": "Say it in Japanese.",
           "en": "I went to Kyoto in March.",
           "a": [
+            "わたしは {三月|さんがつ}に きょうとへ {行|い}きました。",
+            "わたしは {三月|さんがつ}に きょうとに {行|い}きました。",
+            "{三月|さんがつ}に きょうとへ {行|い}きました。",
+            "{三月|さんがつ}に きょうとに {行|い}きました。",
+            "わたしは きょうとへ {三月|さんがつ}に {行|い}きました。",
+            "わたしは きょうとに {三月|さんがつ}に {行|い}きました。",
+            "きょうとへ {三月|さんがつ}に {行|い}きました。",
+            "きょうとに {三月|さんがつ}に {行|い}きました。"
+          ],
+          "why": "A month takes に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {三月|さんがつ}に {京都|きょうと}へ {行|い}きました。",
             "{私|わたし}は {三月|さんがつ}に {京都|きょうと}に {行|い}きました。",
             "{三月|さんがつ}に {京都|きょうと}へ {行|い}きました。",
@@ -4244,9 +4545,7 @@
             "{私|わたし}は {京都|きょうと}に {三月|さんがつ}に {行|い}きました。",
             "{京都|きょうと}へ {三月|さんがつ}に {行|い}きました。",
             "{京都|きょうと}に {三月|さんがつ}に {行|い}きました。"
-          ],
-          "why": "A month takes に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4254,6 +4553,22 @@
           "q": "Say it in Japanese.",
           "en": "I took a lot of photos at the temple.",
           "a": [
+            "わたしは おてらで しゃしんを たくさん とりました。",
+            "おてらで しゃしんを たくさん とりました。",
+            "わたしは おてらで たくさん しゃしんを とりました。",
+            "おてらで たくさん しゃしんを とりました。",
+            "わたしは しゃしんを おてらで たくさん とりました。",
+            "しゃしんを おてらで たくさん とりました。",
+            "わたしは しゃしんを たくさん おてらで とりました。",
+            "しゃしんを たくさん おてらで とりました。",
+            "わたしは たくさん おてらで しゃしんを とりました。",
+            "たくさん おてらで しゃしんを とりました。",
+            "わたしは たくさん しゃしんを おてらで とりました。",
+            "たくさん しゃしんを おてらで とりました。"
+          ],
+          "why": "しゃしんを とります is “take a photo”.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は お{寺|てら}で {写真|しゃしん}を たくさん {撮|と}りました。",
             "お{寺|てら}で {写真|しゃしん}を たくさん {撮|と}りました。",
             "{私|わたし}は お{寺|てら}で たくさん {写真|しゃしん}を {撮|と}りました。",
@@ -4266,9 +4581,7 @@
             "たくさん お{寺|てら}で {写真|しゃしん}を {撮|と}りました。",
             "{私|わたし}は たくさん {写真|しゃしん}を お{寺|てら}で {撮|と}りました。",
             "たくさん {写真|しゃしん}を お{寺|てら}で {撮|と}りました。"
-          ],
-          "why": "{写真|しゃしん}を {撮|と}ります is “take a photo”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4287,10 +4600,13 @@
           "q": "Say it in Japanese.",
           "en": "No, I went with a friend.",
           "a": [
-            "いいえ、{友達|ともだち}と {行|い}きました。"
+            "いいえ、ともだちと {行|い}きました。"
           ],
           "why": "と marks the person you go with.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "いいえ、{友達|ともだち}と {行|い}きました。"
+          ]
         },
         {
           "t": "fill",
@@ -4298,13 +4614,19 @@
           "q": "Say it in Japanese.",
           "en": "I cleaned my room on Saturday.",
           "a": [
+            "わたしは どようびに へやを そうじしました。",
+            "どようびに へやを そうじしました。",
+            "わたしは へやを どようびに そうじしました。",
+            "へやを どようびに そうじしました。"
+          ],
+          "why": "A day of the week takes に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {土曜日|どようび}に {部屋|へや}を {掃除|そうじ}しました。",
             "{土曜日|どようび}に {部屋|へや}を {掃除|そうじ}しました。",
             "{私|わたし}は {部屋|へや}を {土曜日|どようび}に {掃除|そうじ}しました。",
             "{部屋|へや}を {土曜日|どようび}に {掃除|そうじ}しました。"
-          ],
-          "why": "A day of the week takes に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4312,6 +4634,22 @@
           "q": "Say it in Japanese.",
           "en": "Ken did not cook yesterday.",
           "a": [
+            "ケンさんは きのう りょうりを しませんでした。",
+            "ケンさんは きのうは りょうりを しませんでした。",
+            "ケンさんは りょうりを きのう しませんでした。",
+            "ケンさんは りょうりを きのうは しませんでした。",
+            "きのう ケンさんは りょうりを しませんでした。",
+            "きのうは ケンさんは りょうりを しませんでした。",
+            "きのう りょうりを ケンさんは しませんでした。",
+            "きのうは りょうりを ケンさんは しませんでした。",
+            "りょうりを ケンさんは きのう しませんでした。",
+            "りょうりを ケンさんは きのうは しませんでした。",
+            "りょうりを きのう ケンさんは しませんでした。",
+            "りょうりを きのうは ケンさんは しませんでした。"
+          ],
+          "why": "ませんでした is the negative past.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ケンさんは {昨日|きのう} {料理|りょうり}を しませんでした。",
             "ケンさんは {昨日|きのう}は {料理|りょうり}を しませんでした。",
             "ケンさんは {料理|りょうり}を {昨日|きのう} しませんでした。",
@@ -4324,9 +4662,7 @@
             "{料理|りょうり}を ケンさんは {昨日|きのう}は しませんでした。",
             "{料理|りょうり}を {昨日|きのう} ケンさんは しませんでした。",
             "{料理|りょうり}を {昨日|きのう}は ケンさんは しませんでした。"
-          ],
-          "why": "ませんでした is the negative past.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4334,13 +4670,19 @@
           "q": "Say it in Japanese.",
           "en": "I got off the bus at the station.",
           "a": [
+            "わたしは えきで バスを おりました。",
+            "えきで バスを おりました。",
+            "わたしは バスを えきで おりました。",
+            "バスを えきで おりました。"
+          ],
+          "why": "You get off with を.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {駅|えき}で バスを {降|お}りました。",
             "{駅|えき}で バスを {降|お}りました。",
             "{私|わたし}は バスを {駅|えき}で {降|お}りました。",
             "バスを {駅|えき}で {降|お}りました。"
-          ],
-          "why": "You get off with を.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4348,13 +4690,19 @@
           "q": "Say it in Japanese.",
           "en": "I got on the shinkansen at eight.",
           "a": [
+            "わたしは {八時|はちじ}に しんかんせんに のりました。",
+            "{八時|はちじ}に しんかんせんに のりました。",
+            "わたしは しんかんせんに {八時|はちじ}に のりました。",
+            "しんかんせんに {八時|はちじ}に のりました。"
+          ],
+          "why": "You get on with に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {八時|はちじ}に {新幹線|しんかんせん}に {乗|の}りました。",
             "{八時|はちじ}に {新幹線|しんかんせん}に {乗|の}りました。",
             "{私|わたし}は {新幹線|しんかんせん}に {八時|はちじ}に {乗|の}りました。",
             "{新幹線|しんかんせん}に {八時|はちじ}に {乗|の}りました。"
-          ],
-          "why": "You get on with に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4362,17 +4710,23 @@
           "q": "Say it in Japanese.",
           "en": "Next year I will go to Japan.",
           "a": [
-            "{私|わたし}は {来年|らいねん} {日本|にほん}へ {行|い}きます。",
-            "{私|わたし}は {来年|らいねん} {日本|にほん}に {行|い}きます。",
+            "わたしは {来年|らいねん} {日本|にほん}へ {行|い}きます。",
+            "わたしは {来年|らいねん} {日本|にほん}に {行|い}きます。",
             "{来年|らいねん} {日本|にほん}へ {行|い}きます。",
             "{来年|らいねん} {日本|にほん}に {行|い}きます。",
-            "{私|わたし}は {日本|にほん}へ {来年|らいねん} {行|い}きます。",
-            "{私|わたし}は {日本|にほん}に {来年|らいねん} {行|い}きます。",
+            "わたしは {日本|にほん}へ {来年|らいねん} {行|い}きます。",
+            "わたしは {日本|にほん}に {来年|らいねん} {行|い}きます。",
             "{日本|にほん}へ {来年|らいねん} {行|い}きます。",
             "{日本|にほん}に {来年|らいねん} {行|い}きます。"
           ],
           "why": "ます also covers the future.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は {来年|らいねん} {日本|にほん}へ {行|い}きます。",
+            "{私|わたし}は {来年|らいねん} {日本|にほん}に {行|い}きます。",
+            "{私|わたし}は {日本|にほん}へ {来年|らいねん} {行|い}きます。",
+            "{私|わたし}は {日本|にほん}に {来年|らいねん} {行|い}きます。"
+          ]
         },
         {
           "t": "fill",
@@ -4380,6 +4734,34 @@
           "q": "Say it in Japanese.",
           "en": "I phoned my friend last night.",
           "a": [
+            "わたしは ゆうべ ともだちに {電話|でんわ}を かけました。",
+            "ゆうべ ともだちに {電話|でんわ}を かけました。",
+            "わたしは ゆうべは ともだちに {電話|でんわ}を かけました。",
+            "ゆうべは ともだちに {電話|でんわ}を かけました。",
+            "わたしは ゆうべ {電話|でんわ}を ともだちに かけました。",
+            "ゆうべ {電話|でんわ}を ともだちに かけました。",
+            "わたしは ゆうべは {電話|でんわ}を ともだちに かけました。",
+            "ゆうべは {電話|でんわ}を ともだちに かけました。",
+            "わたしは ともだちに ゆうべ {電話|でんわ}を かけました。",
+            "ともだちに ゆうべ {電話|でんわ}を かけました。",
+            "わたしは ともだちに ゆうべは {電話|でんわ}を かけました。",
+            "ともだちに ゆうべは {電話|でんわ}を かけました。",
+            "わたしは ともだちに {電話|でんわ}を ゆうべ かけました。",
+            "ともだちに {電話|でんわ}を ゆうべ かけました。",
+            "わたしは ともだちに {電話|でんわ}を ゆうべは かけました。",
+            "ともだちに {電話|でんわ}を ゆうべは かけました。",
+            "わたしは {電話|でんわ}を ゆうべ ともだちに かけました。",
+            "{電話|でんわ}を ゆうべ ともだちに かけました。",
+            "わたしは {電話|でんわ}を ゆうべは ともだちに かけました。",
+            "{電話|でんわ}を ゆうべは ともだちに かけました。",
+            "わたしは {電話|でんわ}を ともだちに ゆうべ かけました。",
+            "{電話|でんわ}を ともだちに ゆうべ かけました。",
+            "わたしは {電話|でんわ}を ともだちに ゆうべは かけました。",
+            "{電話|でんわ}を ともだちに ゆうべは かけました。"
+          ],
+          "why": "You phone a person with に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は ゆうべ {友達|ともだち}に {電話|でんわ}を かけました。",
             "ゆうべ {友達|ともだち}に {電話|でんわ}を かけました。",
             "{私|わたし}は ゆうべは {友達|ともだち}に {電話|でんわ}を かけました。",
@@ -4404,9 +4786,7 @@
             "{電話|でんわ}を {友達|ともだち}に ゆうべ かけました。",
             "{私|わたし}は {電話|でんわ}を {友達|ともだち}に ゆうべは かけました。",
             "{電話|でんわ}を {友達|ともだち}に ゆうべは かけました。"
-          ],
-          "why": "You phone a person with に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4414,15 +4794,23 @@
           "q": "Say it in Japanese.",
           "en": "Anna took piano lessons last year.",
           "a": [
+            "アンナさんは きょねん ピアノを ならいました。",
+            "アンナさんは ピアノを きょねん ならいました。",
+            "きょねん アンナさんは ピアノを ならいました。",
+            "きょねん ピアノを アンナさんは ならいました。",
+            "ピアノを アンナさんは きょねん ならいました。",
+            "ピアノを きょねん アンナさんは ならいました。"
+          ],
+          "why": "きょねん takes no に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "アンナさんは {去年|きょねん} ピアノを {習|なら}いました。",
             "アンナさんは ピアノを {去年|きょねん} {習|なら}いました。",
             "{去年|きょねん} アンナさんは ピアノを {習|なら}いました。",
             "{去年|きょねん} ピアノを アンナさんは {習|なら}いました。",
             "ピアノを アンナさんは {去年|きょねん} {習|なら}いました。",
             "ピアノを {去年|きょねん} アンナさんは {習|なら}いました。"
-          ],
-          "why": "{去年|きょねん} takes no に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4509,10 +4897,13 @@
           "k": "nt",
           "q": "Type “two weeks” in Japanese.",
           "a": [
-            "{二週間|にしゅうかん}"
+            "にしゅうかん"
           ],
-          "why": "Weeks are counted with {週間|しゅうかん}.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Weeks are counted with しゅうかん.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{二週間|にしゅうかん}"
+          ]
         },
         {
           "t": "fill",
@@ -4569,10 +4960,13 @@
           "k": "nt",
           "q": "The 12th is a Friday. What day of the week is the 15th? Type it in Japanese.",
           "a": [
-            "{月曜日|げつようび}"
+            "げつようび"
           ],
           "why": "The 13th is Saturday, the 14th is Sunday and the 15th is Monday.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{月曜日|げつようび}"
+          ]
         },
         {
           "t": "fill",
@@ -4622,7 +5016,7 @@
             "{五時間|ごじかん}",
             "{五時|ごじ}",
             "{五月|ごがつ}",
-            "{五歳|ごさい}"
+            "ごさい"
           ],
           "a": 0,
           "why": "{時間|じかん} counts hours. {時|じ} is a time on the clock."
@@ -4632,10 +5026,10 @@
           "k": "nt",
           "q": "Today is Monday. What day of the week is it in three days?",
           "opts": [
-            "{木曜日|もくようび}",
-            "{水曜日|すいようび}",
-            "{金曜日|きんようび}",
-            "{火曜日|かようび}"
+            "もくようび",
+            "すいようび",
+            "きんようび",
+            "かようび"
           ],
           "a": 0,
           "why": "Monday plus three days is Thursday."
@@ -4701,10 +5095,10 @@
           "k": "rd",
           "q": "What did the writer do in the afternoon?",
           "ctx": [
-            "{昨日|きのう}は {日曜日|にちようび}でした。",
-            "{十時|じゅうじ}に {起|お}きました。",
-            "それから {家|うち}で {掃除|そうじ}を しました。",
-            "{午後|ごご}は {友達|ともだち}に {電話|でんわ}を かけました。"
+            "きのうは にちようびでした。",
+            "{十時|じゅうじ}に おきました。",
+            "それから うちで そうじを しました。",
+            "ごごは ともだちに {電話|でんわ}を かけました。"
           ],
           "opts": [
             "Phoned a friend",
@@ -4713,16 +5107,16 @@
             "Watched a film"
           ],
           "a": 0,
-          "why": "{午後|ごご}は {友達|ともだち}に {電話|でんわ}を かけました。"
+          "why": "ごごは ともだちに {電話|でんわ}を かけました。"
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What did the writer buy?",
           "ctx": [
-            "{先週|せんしゅう}の {土曜日|どようび}は {友達|ともだち}の {誕生日|たんじょうび}でした。",
+            "せんしゅうの どようびは ともだちの たんじょうびでした。",
             "みんなで パーティーを しました。",
-            "{私|わたし}は プレゼントを {買|か}いました。ギターです。"
+            "わたしは プレゼントを かいました。ギターです。"
           ],
           "opts": [
             "A guitar",
@@ -4738,8 +5132,8 @@
           "k": "rd",
           "q": "What time did the shinkansen arrive in Kyoto?",
           "ctx": [
-            "{新幹線|しんかんせん}は {九時|くじ}に {東京|とうきょう}を {出|で}ました。",
-            "{京都|きょうと}まで {二時間|にじかん} かかりました。"
+            "しんかんせんは {九時|くじ}に とうきょうを {出|で}ました。",
+            "きょうとまで {二時間|にじかん} かかりました。"
           ],
           "opts": [
             "At eleven",
@@ -4756,7 +5150,7 @@
           "q": "Who came to Japan first?",
           "ctx": [
             "リサさんは {今年|ことし}の {十月|じゅうがつ}に {日本|にほん}へ {来|き}ました。",
-            "ケンさんは {去年|きょねん}の {九月|くがつ}に {来|き}ました。",
+            "ケンさんは きょねんの {九月|くがつ}に {来|き}ました。",
             "メイさんは {今年|ことし}の {四月|しがつ}に {来|き}ました。"
           ],
           "opts": [
@@ -4773,8 +5167,8 @@
           "k": "rd",
           "q": "How did the writer go to school this morning?",
           "ctx": [
-            "{私|わたし}は {毎日|まいにち} {自転車|じてんしゃ}で {学校|がっこう}へ {行|い}きます。",
-            "{今朝|けさ}は {自転車|じてんしゃ}で {行|い}きませんでした。",
+            "わたしは {毎日|まいにち} じてんしゃで {学校|がっこう}へ {行|い}きます。",
+            "けさは じてんしゃで {行|い}きませんでした。",
             "バスで {行|い}きました。"
           ],
           "opts": [
@@ -4784,15 +5178,15 @@
             "By train"
           ],
           "a": 0,
-          "why": "{今朝|けさ}は {自転車|じてんしゃ}で {行|い}きませんでした。バスで {行|い}きました。"
+          "why": "けさは じてんしゃで {行|い}きませんでした。バスで {行|い}きました。"
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "About how long did the whole journey take?",
           "ctx": [
-            "{私|わたし}は {七時|しちじ}ごろ {家|うち}を {出|で}ました。",
-            "{駅|えき}まで {歩|ある}いて {十分|じゅっぷん} かかりました。",
+            "わたしは {七時|しちじ}ごろ うちを {出|で}ました。",
+            "えきまで あるいて {十分|じゅっぷん} かかりました。",
             "{電車|でんしゃ}は {三十分|さんじゅっぷん}でした。"
           ],
           "opts": [
@@ -4809,8 +5203,8 @@
           "k": "rd",
           "q": "When is the writer’s birthday?",
           "ctx": [
-            "{十一月|じゅういちがつ} {一日|ついたち}は {私|わたし}の {誕生日|たんじょうび}です。",
-            "{今年|ことし}は {日曜日|にちようび}でした。"
+            "{十一月|じゅういちがつ} {一日|ついたち}は わたしの たんじょうびです。",
+            "{今年|ことし}は にちようびでした。"
           ],
           "opts": [
             "On 1 November",
@@ -4826,9 +5220,9 @@
           "k": "rd",
           "q": "When does the summer holiday begin?",
           "ctx": [
-            "{夏休|なつやす}みは {七月|しちがつ} {二十日|はつか}から {八月|はちがつ} {三十一日|さんじゅういちにち}までです。",
-            "{私|わたし}は {八月|はちがつ}に {北海道|ほっかいどう}へ {行|い}きます。",
-            "{飛行機|ひこうき}で {行|い}きます。"
+            "なつやすみは {七月|しちがつ} {二十日|はつか}から {八月|はちがつ} {三十一日|さんじゅういちにち}までです。",
+            "わたしは {八月|はちがつ}に ほっかいどうへ {行|い}きます。",
+            "ひこうきで {行|い}きます。"
           ],
           "opts": [
             "On 20 July",
@@ -4844,9 +5238,9 @@
           "k": "rd",
           "q": "How many days did the trip last?",
           "ctx": [
-            "{私|わたし}は {五月|ごがつ} {三日|みっか}から {七日|なのか}まで {旅行|りょこう}しました。",
-            "{京都|きょうと}で {二日|ふつか} {遊|あそ}びました。",
-            "{大阪|おおさか}で {三日|みっか} {遊|あそ}びました。"
+            "わたしは {五月|ごがつ} {三日|みっか}から {七日|なのか}まで りょこうしました。",
+            "きょうとで {二日|ふつか} あそびました。",
+            "おおさかで {三日|みっか} あそびました。"
           ],
           "opts": [
             "Five days",
@@ -4862,9 +5256,9 @@
           "k": "rd",
           "q": "Was yesterday a day off for the writer?",
           "ctx": [
-            "{昨日|きのう}は {休|やす}みじゃありませんでした。",
-            "{朝|あさ}から {夜|よる}まで {働|はたら}きました。",
-            "{晩|ばん}ご{飯|はん}は {十時|じゅうじ}に {食|た}べました。"
+            "きのうは {休|やす}みじゃありませんでした。",
+            "あさから よるまで はたらきました。",
+            "ばんごはんは {十時|じゅうじ}に {食|た}べました。"
           ],
           "opts": [
             "No, the writer worked.",
@@ -4880,10 +5274,10 @@
           "k": "rd",
           "q": "What did B do last Sunday?",
           "ctx": [
-            "A「{先週|せんしゅう}の {日曜日|にちようび}は {何|なに}を しましたか。」",
-            "B「{友達|ともだち}と {映画|えいが}を {見|み}ました。」",
+            "A「せんしゅうの にちようびは {何|なに}を しましたか。」",
+            "B「ともだちと えいがを {見|み}ました。」",
             "A「{何|なに}を {見|み}ましたか。」",
-            "B「{日本|にほん}の {映画|えいが}です。」"
+            "B「{日本|にほん}の えいがです。」"
           ],
           "opts": [
             "Watched a film with a friend",
@@ -4892,16 +5286,16 @@
             "Stayed at home"
           ],
           "a": 0,
-          "why": "B says {友達|ともだち}と {映画|えいが}を {見|み}ました."
+          "why": "B says ともだちと えいがを {見|み}ました."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What time did the writer start going home?",
           "ctx": [
-            "{私|わたし}は {三時|さんじ}に {学校|がっこう}を {出|で}ました。",
-            "{二時間|にじかん} {友達|ともだち}と {公園|こうえん}で {遊|あそ}びました。",
-            "それから {家|うち}へ {帰|かえ}りました。"
+            "わたしは {三時|さんじ}に {学校|がっこう}を {出|で}ました。",
+            "{二時間|にじかん} ともだちと こうえんで あそびました。",
+            "それから うちへ かえりました。"
           ],
           "opts": [
             "At five",
@@ -4917,8 +5311,8 @@
           "k": "rd",
           "q": "When is the shop closed?",
           "ctx": [
-            "この {店|みせ}は {九時|くじ}から {六時|ろくじ}までです。",
-            "{日曜日|にちようび}は {休|やす}みです。"
+            "この みせは {九時|くじ}から {六時|ろくじ}までです。",
+            "にちようびは {休|やす}みです。"
           ],
           "opts": [
             "On Sundays",
@@ -4927,16 +5321,16 @@
             "Before six in the evening"
           ],
           "a": 0,
-          "why": "{日曜日|にちようび}は {休|やす}みです."
+          "why": "にちようびは {休|やす}みです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What did John do this summer?",
           "ctx": [
-            "ジョンさんは {毎年|まいとし} {夏休|なつやす}みに {国|くに}へ {帰|かえ}ります。",
-            "{去年|きょねん}は {八月|はちがつ}に {帰|かえ}りました。",
-            "{今年|ことし}は {帰|かえ}りませんでした。"
+            "ジョンさんは {毎年|まいとし} なつやすみに {国|くに}へ かえります。",
+            "きょねんは {八月|はちがつ}に かえりました。",
+            "{今年|ことし}は かえりませんでした。"
           ],
           "opts": [
             "He did not go home.",
@@ -4945,15 +5339,15 @@
             "He went home in July."
           ],
           "a": 0,
-          "why": "{今年|ことし}は {帰|かえ}りませんでした."
+          "why": "{今年|ことし}は かえりませんでした."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How did Min go to school last week?",
           "ctx": [
-            "ミンさんは {毎日|まいにち} {学校|がっこう}まで {歩|ある}いて {十分|じゅっぷん}です。",
-            "{先週|せんしゅう}は バスで {行|い}きました。",
+            "ミンさんは {毎日|まいにち} {学校|がっこう}まで あるいて {十分|じゅっぷん}です。",
+            "せんしゅうは バスで {行|い}きました。",
             "バスは {五分|ごふん}でした。"
           ],
           "opts": [
@@ -4963,16 +5357,16 @@
             "By car"
           ],
           "a": 0,
-          "why": "{先週|せんしゅう}は バスで {行|い}きました."
+          "why": "せんしゅうは バスで {行|い}きました."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What did Anna do in the mountains?",
           "ctx": [
-            "{先月|せんげつ} アンナさんは {友達|ともだち}と {北海道|ほっかいどう}へ {行|い}きました。",
-            "{飛行機|ひこうき}で {一時間|いちじかん} {四十五分|よんじゅうごふん} かかりました。",
-            "{山|やま}で {写真|しゃしん}を たくさん {撮|と}りました。"
+            "{先月|せんげつ} アンナさんは ともだちと ほっかいどうへ {行|い}きました。",
+            "ひこうきで {一時間|いちじかん} {四十五分|よんじゅうごふん} かかりました。",
+            "{山|やま}で しゃしんを たくさん とりました。"
           ],
           "opts": [
             "Took a lot of photos",
@@ -4981,16 +5375,16 @@
             "Played the guitar"
           ],
           "a": 0,
-          "why": "{山|やま}で {写真|しゃしん}を たくさん {撮|と}りました."
+          "why": "{山|やま}で しゃしんを たくさん とりました."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Did the writer eat breakfast this morning?",
           "ctx": [
-            "ゆうべは {十一時|じゅういちじ}に {寝|ね}ました。",
-            "{今朝|けさ}は {六時|ろくじ}ごろ {起|お}きました。",
-            "{朝|あさ}ご{飯|はん}は {食|た}べませんでした。"
+            "ゆうべは {十一時|じゅういちじ}に ねました。",
+            "けさは {六時|ろくじ}ごろ おきました。",
+            "あさごはんは {食|た}べませんでした。"
           ],
           "opts": [
             "No",
@@ -4999,15 +5393,15 @@
             "Yes, after class"
           ],
           "a": 0,
-          "why": "{朝|あさ}ご{飯|はん}は {食|た}べませんでした."
+          "why": "あさごはんは {食|た}べませんでした."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What did the writer do on last year’s birthday?",
           "ctx": [
-            "{私|わたし}の {誕生日|たんじょうび}は {十二月|じゅうにがつ} {二十日|はつか}です。",
-            "{去年|きょねん}は {友達|ともだち}と {晩|ばん}ご{飯|はん}を {食|た}べました。",
+            "わたしの たんじょうびは {十二月|じゅうにがつ} {二十日|はつか}です。",
+            "きょねんは ともだちと ばんごはんを {食|た}べました。",
             "{今年|ことし}は {一人|ひとり}でした。"
           ],
           "opts": [
@@ -5017,7 +5411,7 @@
             "Went to Kyoto"
           ],
           "a": 0,
-          "why": "{去年|きょねん}は {友達|ともだち}と {晩|ばん}ご{飯|はん}を {食|た}べました."
+          "why": "きょねんは ともだちと ばんごはんを {食|た}べました."
         }
       ],
       "pass": 80

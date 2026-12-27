@@ -13,6 +13,22 @@
     "Read a long story in Japanese",
     "Read the hiragana, with romaji to help you at first"
   ],
+  "kanji": [
+    "一",
+    "二",
+    "三",
+    "四",
+    "五",
+    "六",
+    "七",
+    "八",
+    "九",
+    "十",
+    "日",
+    "本",
+    "人",
+    "何"
+  ],
   "parts": [
     {
       "id": "v1",
@@ -89,8 +105,9 @@
           "en": "That’s right"
         },
         {
-          "jp": "{違|ちが}います",
-          "en": "That’s wrong, no it isn’t"
+          "jp": "ちがいます",
+          "en": "That’s wrong, no it isn’t",
+          "old": "{違|ちが}います"
         },
         {
           "jp": "そうですか",
@@ -108,41 +125,50 @@
       "items": [
         {
           "g": "People",
-          "jp": "{私|わたし}",
-          "en": "I, me"
+          "jp": "わたし",
+          "en": "I, me",
+          "old": "{私|わたし}"
         },
         {
-          "jp": "{友達|ともだち}",
-          "en": "friend"
+          "jp": "ともだち",
+          "en": "friend",
+          "old": "{友達|ともだち}"
         },
         {
-          "jp": "{先生|せんせい}",
+          "jp": "せんせい",
           "en": "teacher",
-          "note": "You also call a teacher by it: {田中|たなか}先生. Never use it about yourself."
+          "note": "You also call a teacher by it: たなかせんせい. Never use it about yourself.",
+          "old": "{先生|せんせい}"
         },
         {
-          "jp": "{学生|がくせい}",
-          "en": "student"
+          "jp": "がくせい",
+          "en": "student",
+          "old": "{学生|がくせい}"
         },
         {
-          "jp": "{大学生|だいがくせい}",
-          "en": "university student"
+          "jp": "だいがくせい",
+          "en": "university student",
+          "old": "{大学生|だいがくせい}"
         },
         {
-          "jp": "{高校生|こうこうせい}",
-          "en": "high-school student"
+          "jp": "こうこうせい",
+          "en": "high-school student",
+          "old": "{高校生|こうこうせい}"
         },
         {
-          "jp": "{留学生|りゅうがくせい}",
-          "en": "international student"
+          "jp": "りゅうがくせい",
+          "en": "international student",
+          "old": "{留学生|りゅうがくせい}"
         },
         {
-          "jp": "{会社員|かいしゃいん}",
-          "en": "office worker"
+          "jp": "かいしゃいん",
+          "en": "office worker",
+          "old": "{会社員|かいしゃいん}"
         },
         {
-          "jp": "{医者|いしゃ}",
-          "en": "doctor"
+          "jp": "いしゃ",
+          "en": "doctor",
+          "old": "{医者|いしゃ}"
         },
         {
           "jp": "さん",
@@ -151,29 +177,35 @@
         },
         {
           "g": "School",
-          "jp": "{大学|だいがく}",
-          "en": "university"
+          "jp": "だいがく",
+          "en": "university",
+          "old": "{大学|だいがく}"
         },
         {
-          "jp": "{専攻|せんこう}",
-          "en": "major, field of study"
+          "jp": "せんこう",
+          "en": "major, field of study",
+          "old": "{専攻|せんこう}"
         },
         {
-          "jp": "{音楽|おんがく}",
-          "en": "music"
+          "jp": "おんがく",
+          "en": "music",
+          "old": "{音楽|おんがく}"
         },
         {
-          "jp": "{歴史|れきし}",
-          "en": "history"
+          "jp": "れきし",
+          "en": "history",
+          "old": "{歴史|れきし}"
         },
         {
-          "jp": "{経済|けいざい}",
-          "en": "economics"
+          "jp": "けいざい",
+          "en": "economics",
+          "old": "{経済|けいざい}"
         },
         {
-          "jp": "{名前|なまえ}",
+          "jp": "なまえ",
           "en": "name",
-          "note": "Said politely about someone else’s name: お{名前|なまえ}."
+          "note": "Said politely about someone else’s name: おなまえ.",
+          "old": "{名前|なまえ}"
         }
       ]
     },
@@ -183,7 +215,7 @@
       "title": "Countries and languages",
       "sub": "Where people are from and what they speak",
       "min": 6,
-      "intro": "Add {人|じん} to a country to say where someone is from, and {語|ご} to say which language it is. アメリカ is America, so アメリカ{人|じん} is an American. {日本|にほん} is Japan, so {日本語|にほんご} is Japanese.",
+      "intro": "Add {人|じん} to a country to say where someone is from, and ご to say which language it is. アメリカ is America, so アメリカ{人|じん} is an American. {日本|にほん} is Japan, so にほんご is Japanese.",
       "items": [
         {
           "g": "Countries",
@@ -211,12 +243,14 @@
           "en": "Germany"
         },
         {
-          "jp": "{中国|ちゅうごく}",
-          "en": "China"
+          "jp": "ちゅうごく",
+          "en": "China",
+          "old": "{中国|ちゅうごく}"
         },
         {
-          "jp": "{韓国|かんこく}",
-          "en": "South Korea"
+          "jp": "かんこく",
+          "en": "South Korea",
+          "old": "{韓国|かんこく}"
         },
         {
           "g": "People and languages",
@@ -225,25 +259,30 @@
           "note": "アメリカ{人|じん} is an American, {日本人|にほんじん} a Japanese person."
         },
         {
-          "jp": "〜{語|ご}",
+          "jp": "〜ご",
           "en": "language",
-          "note": "Add it to a country name: {日本|にほん} → {日本語|にほんご}."
+          "note": "Add it to a country name: {日本|にほん} → にほんご.",
+          "old": "〜{語|ご}"
         },
         {
-          "jp": "{日本語|にほんご}",
-          "en": "Japanese (language)"
+          "jp": "にほんご",
+          "en": "Japanese (language)",
+          "old": "{日本語|にほんご}"
         },
         {
-          "jp": "{英語|えいご}",
-          "en": "English (language)"
+          "jp": "えいご",
+          "en": "English (language)",
+          "old": "{英語|えいご}"
         },
         {
-          "jp": "{中国語|ちゅうごくご}",
-          "en": "Chinese (language)"
+          "jp": "ちゅうごくご",
+          "en": "Chinese (language)",
+          "old": "{中国語|ちゅうごくご}"
         },
         {
-          "jp": "{韓国語|かんこくご}",
-          "en": "Korean (language)"
+          "jp": "かんこくご",
+          "en": "Korean (language)",
+          "old": "{韓国語|かんこくご}"
         }
       ]
     },
@@ -260,11 +299,11 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {学生|がくせい}です。",
+          "jp": "わたしは がくせいです。",
           "en": "I am a student.",
           "gl": [
             [
-              "{私|わたし}",
+              "わたし",
               "I"
             ],
             [
@@ -272,7 +311,7 @@
               "as for…"
             ],
             [
-              "{学生|がくせい}",
+              "がくせい",
               "student"
             ],
             [
@@ -295,11 +334,11 @@
         },
         {
           "k": "ex",
-          "jp": "{田中|たなか}さんは {先生|せんせい}です。",
+          "jp": "たなかさんは せんせいです。",
           "en": "Ms Tanaka is a teacher.",
           "gl": [
             [
-              "{田中|たなか}さん",
+              "たなかさん",
               "Ms Tanaka"
             ],
             [
@@ -307,7 +346,7 @@
               "as for…"
             ],
             [
-              "{先生|せんせい}",
+              "せんせい",
               "teacher"
             ],
             [
@@ -323,7 +362,7 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {日本人|にほんじん}です。",
+          "jp": "わたしは {日本人|にほんじん}です。",
           "en": "I am Japanese."
         },
         {
@@ -334,20 +373,20 @@
           "k": "list",
           "items": [
             "です comes last. A Japanese sentence ends with its verb, or with です.",
-            "There is no “a”, “an” or “the”, and no plural: {学生|がくせい} means “a student” or “students”.",
-            "When it is clear who you are talking about, you can drop the topic. {学生|がくせい}です。 on its own can mean “I am a student.”"
+            "There is no “a”, “an” or “the”, and no plural: がくせい means “a student” or “students”.",
+            "When it is clear who you are talking about, you can drop the topic. がくせいです。 on its own can mean “I am a student.”"
           ]
         },
         {
           "k": "tip",
-          "x": "Put **さん** after other people’s names ({田中|たなか}さん), but never after your own. Introduce yourself with わたしは メイです。"
+          "x": "Put **さん** after other people’s names (たなかさん), but never after your own. Introduce yourself with わたしは メイです。"
         }
       ],
       "exercises": [
         {
           "t": "mc",
           "q": "Which particle marks the topic?",
-          "jp": "{私|わたし}＿ {学生|がくせい}です。",
+          "jp": "わたし＿ がくせいです。",
           "opts": [
             "は",
             "の",
@@ -359,7 +398,7 @@
         {
           "t": "mc",
           "q": "How is the particle は said in this sentence?",
-          "jp": "{私|わたし}は {学生|がくせい}です。",
+          "jp": "わたしは がくせいです。",
           "opts": [
             "ha",
             "wa"
@@ -372,9 +411,9 @@
           "q": "Put the words in order.",
           "en": "I am a student.",
           "w": [
-            "{私|わたし}",
+            "わたし",
             "は",
-            "{学生|がくせい}",
+            "がくせい",
             "です"
           ],
           "x": [
@@ -387,9 +426,9 @@
           "q": "Put the words in order.",
           "en": "Ms Tanaka is a teacher.",
           "w": [
-            "{田中|たなか}さん",
+            "たなかさん",
             "は",
-            "{先生|せんせい}",
+            "せんせい",
             "です"
           ],
           "x": [
@@ -413,10 +452,12 @@
           "t": "fill",
           "q": "Type “student” in Japanese.",
           "a": [
-            "がくせい",
-            "学生"
+            "がくせい"
           ],
-          "why": "{学生|がくせい} is read がくせい."
+          "why": "がくせい is read がくせい.",
+          "more": [
+            "学生"
+          ]
         },
         {
           "t": "mc",
@@ -434,11 +475,14 @@
           "q": "Say it in Japanese.",
           "en": "I am Japanese.",
           "a": [
-            "{私|わたし}は {日本人|にほんじん}です。",
+            "わたしは {日本人|にほんじん}です。",
             "{日本人|にほんじん}です。"
           ],
-          "why": "Topic, noun, です: {私|わたし}は {日本人|にほんじん}です。",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Topic, noun, です: わたしは {日本人|にほんじん}です。",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は {日本人|にほんじん}です。"
+          ]
         }
       ]
     },
@@ -455,16 +499,16 @@
         },
         {
           "k": "ex",
-          "jp": "{田中|たなか}さんは {先生|せんせい}です。",
+          "jp": "たなかさんは せんせいです。",
           "en": "Ms Tanaka is a teacher."
         },
         {
           "k": "ex",
-          "jp": "{田中|たなか}さんは {先生|せんせい}ですか。",
+          "jp": "たなかさんは せんせいですか。",
           "en": "Is Ms Tanaka a teacher?",
           "gl": [
             [
-              "{田中|たなか}さん",
+              "たなかさん",
               "Ms Tanaka"
             ],
             [
@@ -472,7 +516,7 @@
               "as for…"
             ],
             [
-              "{先生|せんせい}",
+              "せんせい",
               "teacher"
             ],
             [
@@ -487,12 +531,12 @@
         },
         {
           "k": "ex",
-          "jp": "はい、{先生|せんせい}です。",
+          "jp": "はい、せんせいです。",
           "en": "Yes, she is a teacher."
         },
         {
           "k": "ex",
-          "jp": "いいえ、{学生|がくせい}です。",
+          "jp": "いいえ、がくせいです。",
           "en": "No, she is a student."
         },
         {
@@ -526,11 +570,11 @@
         },
         {
           "k": "ex",
-          "jp": "お{名前|なまえ}は {何|なん}ですか。",
+          "jp": "おなまえは {何|なん}ですか。",
           "en": "What is your name?",
           "gl": [
             [
-              "お{名前|なまえ}",
+              "おなまえ",
               "name"
             ],
             [
@@ -554,12 +598,12 @@
         },
         {
           "k": "ex",
-          "jp": "{専攻|せんこう}は {何|なん}ですか。",
+          "jp": "せんこうは {何|なん}ですか。",
           "en": "What is your major?"
         },
         {
           "k": "ex",
-          "jp": "{音楽|おんがく}です。",
+          "jp": "おんがくです。",
           "en": "Music."
         },
         {
@@ -574,14 +618,14 @@
         },
         {
           "k": "tip",
-          "x": "To ask someone directly, use their name and **さん** instead of あなた (“you”), which can sound blunt. Ask メイさんは {学生|がくせい}ですか。 instead of あなたは…"
+          "x": "To ask someone directly, use their name and **さん** instead of あなた (“you”), which can sound blunt. Ask メイさんは がくせいですか。 instead of あなたは…"
         }
       ],
       "exercises": [
         {
           "t": "fill",
           "q": "Make it a question: type the missing word.",
-          "jp": "{田中|たなか}さんは {先生|せんせい}です＿",
+          "jp": "たなかさんは せんせいです＿",
           "a": [
             "か"
           ],
@@ -590,11 +634,11 @@
         {
           "t": "mc",
           "q": "Choose the right answer. Mei is a student.",
-          "jp": "メイさんは {学生|がくせい}ですか。",
+          "jp": "メイさんは がくせいですか。",
           "opts": [
-            "はい、{学生|がくせい}です。",
-            "はい、{学生|がくせい}ですか。",
-            "{学生|がくせい}は はいです。"
+            "はい、がくせいです。",
+            "はい、がくせいですか。",
+            "がくせいは はいです。"
           ],
           "a": 0
         },
@@ -605,7 +649,7 @@
           "w": [
             "ケンさん",
             "は",
-            "{大学生|だいがくせい}",
+            "だいがくせい",
             "です",
             "か"
           ],
@@ -619,7 +663,7 @@
           "q": "Put the words in order.",
           "en": "What is your major?",
           "w": [
-            "{専攻|せんこう}",
+            "せんこう",
             "は",
             "{何|なん}",
             "です",
@@ -641,7 +685,7 @@
         {
           "t": "mc",
           "q": "What does this question ask?",
-          "jp": "お{名前|なまえ}は {何|なん}ですか。",
+          "jp": "おなまえは {何|なん}ですか。",
           "opts": [
             "What is your name?",
             "Who is your teacher?",
@@ -652,7 +696,7 @@
         {
           "t": "mc",
           "q": "How do you answer this question?",
-          "jp": "お{名前|なまえ}は {何|なん}ですか。",
+          "jp": "おなまえは {何|なん}ですか。",
           "opts": [
             "メイです。",
             "メイさんです。",
@@ -666,11 +710,15 @@
           "q": "Say it in Japanese.",
           "en": "Is Mei a doctor?",
           "a": [
-            "メイさんは {医者|いしゃ}ですか。",
-            "メイは {医者|いしゃ}ですか。"
+            "メイさんは いしゃですか。",
+            "メイは いしゃですか。"
           ],
           "why": "Add か to the end.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "メイさんは {医者|いしゃ}ですか。",
+            "メイは {医者|いしゃ}ですか。"
+          ]
         }
       ]
     },
@@ -687,11 +735,11 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {先生|せんせい}じゃありません。",
+          "jp": "わたしは せんせいじゃありません。",
           "en": "I am not a teacher.",
           "gl": [
             [
-              "{私|わたし}",
+              "わたし",
               "I"
             ],
             [
@@ -699,7 +747,7 @@
               "as for…"
             ],
             [
-              "{先生|せんせい}",
+              "せんせい",
               "teacher"
             ],
             [
@@ -782,19 +830,19 @@
         },
         {
           "k": "ex",
-          "jp": "いいえ、{日本人|にほんじん}じゃありません。{中国人|ちゅうごくじん}です。",
+          "jp": "いいえ、{日本人|にほんじん}じゃありません。ちゅうごくじんです。",
           "en": "No, she is not Japanese. She is Chinese."
         },
         {
           "k": "tip",
-          "x": "**そうです** means “that’s right” and **{違|ちが}います** means “that’s wrong”. **そうですか** is “I see” or “oh, really?”, what you say when you take in something new."
+          "x": "**そうです** means “that’s right” and **ちがいます** means “that’s wrong”. **そうですか** is “I see” or “oh, really?”, what you say when you take in something new."
         }
       ],
       "exercises": [
         {
           "t": "fill",
           "q": "Say that Ken is not a teacher: type the missing word.",
-          "jp": "ケンさんは {先生|せんせい}＿＿＿＿＿＿＿。",
+          "jp": "ケンさんは せんせい＿＿＿＿＿＿＿。",
           "a": [
             "じゃありません",
             "じゃないです",
@@ -807,9 +855,9 @@
           "q": "Put the words in order.",
           "en": "I am not a student.",
           "w": [
-            "{私|わたし}",
+            "わたし",
             "は",
-            "{学生|がくせい}",
+            "がくせい",
             "じゃありません"
           ],
           "x": [
@@ -821,9 +869,9 @@
           "t": "mc",
           "q": "Which one means “Mei is not a doctor.”?",
           "opts": [
-            "メイさんは {医者|いしゃ}じゃありません。",
-            "メイさんは {医者|いしゃ}です。",
-            "メイさんは {医者|いしゃ}ですか。"
+            "メイさんは いしゃじゃありません。",
+            "メイさんは いしゃです。",
+            "メイさんは いしゃですか。"
           ],
           "a": 0
         },
@@ -849,7 +897,7 @@
           "t": "mc",
           "q": "Which one means “That’s wrong”?",
           "opts": [
-            "{違|ちが}います",
+            "ちがいます",
             "そうです",
             "そうですか"
           ],
@@ -861,7 +909,7 @@
           "en": "No, I am not an international student.",
           "w": [
             "いいえ",
-            "{留学生|りゅうがくせい}",
+            "りゅうがくせい",
             "じゃありません"
           ],
           "x": [
@@ -874,15 +922,23 @@
           "q": "Say it in Japanese.",
           "en": "I am not a doctor.",
           "a": [
+            "わたしは いしゃじゃありません。",
+            "わたしは いしゃじゃないです。",
+            "わたしは いしゃではありません。",
+            "いしゃじゃありません。",
+            "いしゃじゃないです。",
+            "いしゃではありません。"
+          ],
+          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {医者|いしゃ}じゃありません。",
             "{私|わたし}は {医者|いしゃ}じゃないです。",
             "{私|わたし}は {医者|いしゃ}ではありません。",
             "{医者|いしゃ}じゃありません。",
             "{医者|いしゃ}じゃないです。",
             "{医者|いしゃ}ではありません。"
-          ],
-          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         }
       ]
     },
@@ -906,36 +962,36 @@
         },
         {
           "who": "メイ",
-          "jp": "こちらこそ。ケンさんは {留学生|りゅうがくせい}ですか。",
+          "jp": "こちらこそ。ケンさんは りゅうがくせいですか。",
           "en": "Likewise. Are you an international student, Ken?"
         },
         {
           "who": "ケン",
-          "jp": "はい、そうです。アメリカ{人|じん}です。メイさんは {留学生|りゅうがくせい}ですか。",
+          "jp": "はい、そうです。アメリカ{人|じん}です。メイさんは りゅうがくせいですか。",
           "en": "Yes, I am. I am American. Are you an international student, Mei?"
         },
         {
           "who": "メイ",
-          "jp": "いいえ、{留学生|りゅうがくせい}じゃありません。{中国人|ちゅうごくじん}です。{大学生|だいがくせい}です。",
+          "jp": "いいえ、りゅうがくせいじゃありません。ちゅうごくじんです。だいがくせいです。",
           "en": "No, I am not an international student. I am Chinese. I am a university student."
         },
         {
           "who": "ケン",
-          "jp": "そうですか。{専攻|せんこう}は {何|なん}ですか。",
+          "jp": "そうですか。せんこうは {何|なん}ですか。",
           "en": "I see. What is your major?"
         },
         {
           "who": "メイ",
-          "jp": "{日本語|にほんご}です。ケンさんは？",
+          "jp": "にほんごです。ケンさんは？",
           "en": "Japanese. And you, Ken?"
         },
         {
           "who": "ケン",
-          "jp": "{音楽|おんがく}です。",
+          "jp": "おんがくです。",
           "en": "Music."
         },
         {
-          "who": "先生",
+          "who": "せんせい",
           "jp": "みなさん、おはようございます。",
           "en": "Good morning, everyone."
         },
@@ -989,7 +1045,9 @@
           "t": "fill",
           "q": "Type Ken’s major in Japanese.",
           "a": [
-            "おんがく",
+            "おんがく"
+          ],
+          "more": [
             "音楽"
           ]
         },
@@ -1013,7 +1071,7 @@
             "Mei"
           ],
           "a": 0,
-          "why": "先生 (the teacher) greets everyone with みなさん、おはようございます。"
+          "why": "せんせい (the teacher) greets everyone with みなさん、おはようございます。"
         }
       ]
     },
@@ -1030,11 +1088,11 @@
         },
         {
           "k": "ex",
-          "jp": "{田中|たなか}さんは {先生|せんせい}です。{山田|やまだ}さんも {先生|せんせい}です。",
+          "jp": "たなかさんは せんせいです。やまださんも せんせいです。",
           "en": "Ms Tanaka is a teacher. Mr Yamada is a teacher too.",
           "gl": [
             [
-              "{山田|やまだ}さん",
+              "やまださん",
               "Mr Yamada"
             ],
             [
@@ -1042,7 +1100,7 @@
               "also"
             ],
             [
-              "{先生|せんせい}",
+              "せんせい",
               "teacher"
             ],
             [
@@ -1053,7 +1111,7 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {学生|がくせい}です。ケンさんも {学生|がくせい}です。",
+          "jp": "わたしは がくせいです。ケンさんも がくせいです。",
           "en": "I am a student. Ken is a student too."
         },
         {
@@ -1079,12 +1137,12 @@
         },
         {
           "k": "ex",
-          "jp": "ケンさんと メイさんは {大学生|だいがくせい}です。",
+          "jp": "ケンさんと メイさんは だいがくせいです。",
           "en": "Ken and Mei are university students."
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}と {友達|ともだち}は {学生|がくせい}です。",
+          "jp": "わたしと ともだちは がくせいです。",
           "en": "My friend and I are students."
         },
         {
@@ -1093,19 +1151,19 @@
         },
         {
           "k": "ex",
-          "jp": "ケンさんも メイさんも {大学生|だいがくせい}です。",
+          "jp": "ケンさんも メイさんも だいがくせいです。",
           "en": "Both Ken and Mei are university students."
         },
         {
           "k": "tip",
-          "x": "In と lists the English order is often the other way round: {私|わたし}と{友達|ともだち} puts yourself first, and that is perfectly polite in Japanese."
+          "x": "In と lists the English order is often the other way round: わたしとともだち puts yourself first, and that is perfectly polite in Japanese."
         }
       ],
       "exercises": [
         {
           "t": "mc",
           "q": "Ken is a student. Mei is a student too.",
-          "jp": "メイさん＿ {学生|がくせい}です。",
+          "jp": "メイさん＿ がくせいです。",
           "opts": [
             "も",
             "は",
@@ -1120,7 +1178,7 @@
           "w": [
             "ケンさん",
             "も",
-            "{学生|がくせい}",
+            "がくせい",
             "です"
           ],
           "x": [
@@ -1132,9 +1190,9 @@
           "t": "mc",
           "q": "Which one means “Ken and Mei are students”?",
           "opts": [
-            "ケンさんと メイさんは {学生|がくせい}です。",
-            "ケンさんは メイさんも {学生|がくせい}です。",
-            "ケンさんも メイさんは {学生|がくせい}です。"
+            "ケンさんと メイさんは がくせいです。",
+            "ケンさんは メイさんも がくせいです。",
+            "ケンさんも メイさんは がくせいです。"
           ],
           "a": 0
         },
@@ -1158,7 +1216,7 @@
             "も",
             "メイさん",
             "も",
-            "{大学生|だいがくせい}",
+            "だいがくせい",
             "です"
           ],
           "x": [
@@ -1208,11 +1266,11 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}の {友達|ともだち}",
+          "jp": "わたしの ともだち",
           "en": "my friend",
           "gl": [
             [
-              "{私|わたし}",
+              "わたし",
               "I"
             ],
             [
@@ -1220,34 +1278,34 @@
               "’s"
             ],
             [
-              "{友達|ともだち}",
+              "ともだち",
               "friend"
             ]
           ]
         },
         {
           "k": "ex",
-          "jp": "{日本語|にほんご}の {先生|せんせい}",
+          "jp": "にほんごの せんせい",
           "en": "a Japanese teacher (a teacher of Japanese)"
         },
         {
           "k": "ex",
-          "jp": "{大学|だいがく}の {学生|がくせい}",
+          "jp": "だいがくの がくせい",
           "en": "a university student (a student of the university)"
         },
         {
           "k": "ex",
-          "jp": "{田中|たなか}さんの {専攻|せんこう}は {音楽|おんがく}です。",
+          "jp": "たなかさんの せんこうは おんがくです。",
           "en": "Ms Tanaka’s major is music."
         },
         {
           "k": "ex",
-          "jp": "メイさんは {私|わたし}の {友達|ともだち}です。",
+          "jp": "メイさんは わたしの ともだちです。",
           "en": "Mei is my friend."
         },
         {
           "k": "tip",
-          "x": "A の B reads backwards compared with English. Start at the end: 友達 (friend), whose? 私の (mine). The last noun is always the main one."
+          "x": "A の B reads backwards compared with English. Start at the end: ともだち (friend), whose? わたしの (mine). The last noun is always the main one."
         },
         {
           "k": "h",
@@ -1259,14 +1317,14 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}の {友達|ともだち}の {名前|なまえ}",
+          "jp": "わたしの ともだちの なまえ",
           "en": "my friend’s name"
         },
         {
           "k": "ex",
-          "jp": "{今日|きょう}は {日本語|にほんご}の クラスの パーティーです。",
+          "jp": "きょうは にほんごの クラスの パーティーです。",
           "en": "Today is the party for the Japanese class.",
-          "note": "クラス is “class”, and {今日|きょう} is “today”. You will see both in the story."
+          "note": "クラス is “class”, and きょう is “today”. You will see both in the story."
         },
         {
           "k": "warn",
@@ -1277,7 +1335,7 @@
         {
           "t": "mc",
           "q": "Which particle completes “my friend”?",
-          "jp": "{私|わたし}＿ {友達|ともだち}",
+          "jp": "わたし＿ ともだち",
           "opts": [
             "の",
             "は",
@@ -1290,9 +1348,9 @@
           "q": "Put the words in order.",
           "en": "my friend",
           "w": [
-            "{私|わたし}",
+            "わたし",
             "の",
-            "{友達|ともだち}"
+            "ともだち"
           ],
           "x": [
             "は",
@@ -1306,9 +1364,9 @@
           "w": [
             "メイさん",
             "は",
-            "{私|わたし}",
+            "わたし",
             "の",
-            "{友達|ともだち}",
+            "ともだち",
             "です"
           ],
           "x": [
@@ -1319,7 +1377,7 @@
         {
           "t": "mc",
           "q": "What does this mean?",
-          "jp": "{日本語|にほんご}の {先生|せんせい}",
+          "jp": "にほんごの せんせい",
           "opts": [
             "a Japanese teacher",
             "a teacher’s Japanese",
@@ -1331,9 +1389,9 @@
           "t": "mc",
           "q": "Which one means “Ken’s major”?",
           "opts": [
-            "ケンさんの {専攻|せんこう}",
-            "{専攻|せんこう}の ケンさん",
-            "ケンさんは {専攻|せんこう}"
+            "ケンさんの せんこう",
+            "せんこうの ケンさん",
+            "ケンさんは せんこう"
           ],
           "a": 0
         },
@@ -1342,11 +1400,11 @@
           "q": "Put the words in order.",
           "en": "Ms Tanaka’s major is music.",
           "w": [
-            "{田中|たなか}さん",
+            "たなかさん",
             "の",
-            "{専攻|せんこう}",
+            "せんこう",
             "は",
-            "{音楽|おんがく}",
+            "おんがく",
             "です"
           ],
           "x": [
@@ -1365,9 +1423,12 @@
           "q": "Say it in Japanese.",
           "en": "my friend’s name",
           "a": [
-            "{私|わたし}の {友達|ともだち}の {名前|なまえ}"
+            "わたしの ともだちの なまえ"
           ],
-          "why": "Chains of の are read from the end: the name of my friend."
+          "why": "Chains of の are read from the end: the name of my friend.",
+          "more": [
+            "{私|わたし}の {友達|ともだち}の {名前|なまえ}"
+          ]
         }
       ]
     },
@@ -1474,8 +1535,9 @@
           "en": "90"
         },
         {
-          "jp": "{百|ひゃく}",
-          "en": "100"
+          "jp": "ひゃく",
+          "en": "100",
+          "old": "{百|ひゃく}"
         },
         {
           "g": "Put them together",
@@ -1501,17 +1563,17 @@
       "blocks": [
         {
           "k": "p",
-          "x": "Add a counting word to a number and you can say the time and an age. The first one is **{時|じ}**, “o’clock”."
+          "x": "Add a counting word to a number and you can say the time and an age. The first one is **じ**, “o’clock”."
         },
         {
           "k": "table",
           "head": [
-            "1時",
-            "2時",
-            "3時",
-            "4時",
-            "5時",
-            "6時"
+            "1じ",
+            "2じ",
+            "3じ",
+            "4じ",
+            "5じ",
+            "6じ"
           ],
           "rows": [
             [
@@ -1527,12 +1589,12 @@
         {
           "k": "table",
           "head": [
-            "7時",
-            "8時",
-            "9時",
-            "10時",
-            "11時",
-            "12時"
+            "7じ",
+            "8じ",
+            "9じ",
+            "10じ",
+            "11じ",
+            "12じ"
           ],
           "rows": [
             [
@@ -1547,7 +1609,7 @@
         },
         {
           "k": "warn",
-          "x": "Three are special: 4時 is **よじ** (not よんじ), 7時 is **しちじ** and 9時 is **くじ**."
+          "x": "Three are special: 4じ is **よじ** (not よんじ), 7じ is **しちじ** and 9じ is **くじ**."
         },
         {
           "k": "h",
@@ -1555,16 +1617,16 @@
         },
         {
           "k": "p",
-          "x": "Minutes are **{分|ふん}**, which turns into **ぷん** after some numbers. 1 to 10 minutes:"
+          "x": "Minutes are **ふん**, which turns into **ぷん** after some numbers. 1 to 10 minutes:"
         },
         {
           "k": "table",
           "head": [
-            "1分",
-            "2分",
-            "3分",
-            "4分",
-            "5分"
+            "1ぷん",
+            "2ふん",
+            "3ぷん",
+            "4ぷん",
+            "5ふん"
           ],
           "rows": [
             [
@@ -1579,11 +1641,11 @@
         {
           "k": "table",
           "head": [
-            "6分",
-            "7分",
-            "8分",
-            "9分",
-            "10分"
+            "6ぷん",
+            "7ふん",
+            "8ぷん",
+            "9ふん",
+            "10ぷん"
           ],
           "rows": [
             [
@@ -1597,7 +1659,7 @@
         },
         {
           "k": "p",
-          "x": "Above ten, say the tens and then the last digit with its own ending: {十五分|じゅうごふん} (15), {二十五分|にじゅうごふん} (25). For half past, just say **{半|はん}**: {三時半|さんじはん} is 3:30."
+          "x": "Above ten, say the tens and then the last digit with its own ending: じゅうごふん (15), にじゅうごふん (25). For half past, just say **はん**: さんじはん is 3:30."
         },
         {
           "k": "h",
@@ -1605,15 +1667,15 @@
         },
         {
           "k": "ex",
-          "jp": "{今|いま} {何時|なんじ}ですか。",
+          "jp": "いま なんじですか。",
           "en": "What time is it now?",
           "gl": [
             [
-              "{今|いま}",
+              "いま",
               "now"
             ],
             [
-              "{何時|なんじ}",
+              "なんじ",
               "what time"
             ],
             [
@@ -1624,26 +1686,26 @@
         },
         {
           "k": "ex",
-          "jp": "{三時|さんじ}です。",
+          "jp": "さんじです。",
           "en": "It is three o’clock."
         },
         {
           "k": "ex",
-          "jp": "{二時|にじ} {十分|じゅっぷん}です。",
+          "jp": "にじ じゅっぷんです。",
           "en": "It is ten past two."
         },
         {
           "k": "p",
-          "x": "For a.m. and p.m., put **{午前|ごぜん}** (a.m.) or **{午後|ごご}** (p.m.) in front of the time."
+          "x": "For a.m. and p.m., put **ごぜん** (a.m.) or **ごご** (p.m.) in front of the time."
         },
         {
           "k": "ex",
-          "jp": "{午後|ごご} {七時|しちじ}{半|はん}です。",
+          "jp": "ごご しちじはんです。",
           "en": "It is 7:30 p.m."
         },
         {
           "k": "ex",
-          "jp": "{午前|ごぜん} {九時|くじ} {十五分|じゅうごふん}です。",
+          "jp": "ごぜん くじ じゅうごふんです。",
           "en": "It is 9:15 a.m."
         },
         {
@@ -1652,16 +1714,16 @@
         },
         {
           "k": "p",
-          "x": "Ages use **{歳|さい}**. Ask with **{何歳|なんさい}ですか**. A few are irregular, and 20 has a word of its own: **はたち**."
+          "x": "Ages use **さい**. Ask with **なんさいですか**. A few are irregular, and 20 has a word of its own: **はたち**."
         },
         {
           "k": "table",
           "head": [
-            "1歳",
-            "2歳",
-            "3歳",
-            "4歳",
-            "5歳"
+            "1さい",
+            "2さい",
+            "3さい",
+            "4さい",
+            "5さい"
           ],
           "rows": [
             [
@@ -1676,12 +1738,12 @@
         {
           "k": "table",
           "head": [
-            "6歳",
-            "7歳",
-            "8歳",
-            "9歳",
-            "10歳",
-            "20歳"
+            "6さい",
+            "7さい",
+            "8さい",
+            "9さい",
+            "10さい",
+            "20さい"
           ],
           "rows": [
             [
@@ -1696,17 +1758,17 @@
         },
         {
           "k": "ex",
-          "jp": "メイさんは {何歳|なんさい}ですか。",
+          "jp": "メイさんは なんさいですか。",
           "en": "How old is Mei?"
         },
         {
           "k": "ex",
-          "jp": "{二十歳|はたち}です。",
+          "jp": "はたちです。",
           "en": "She is twenty."
         },
         {
           "k": "ex",
-          "jp": "ケンさんは {十九歳|じゅうきゅうさい}です。",
+          "jp": "ケンさんは じゅうきゅうさいです。",
           "en": "Ken is nineteen.",
           "note": "19 is just ten and nine: じゅう + きゅうさい."
         },
@@ -1718,21 +1780,21 @@
       "exercises": [
         {
           "t": "fill",
-          "q": "Type 4:00 in Japanese. (4時)",
+          "q": "Type 4:00 in Japanese. (4じ)",
           "a": [
             "よじ"
           ]
         },
         {
           "t": "fill",
-          "q": "Type 9:00 in Japanese. (9時)",
+          "q": "Type 9:00 in Japanese. (9じ)",
           "a": [
             "くじ"
           ]
         },
         {
           "t": "fill",
-          "q": "Type 7:00 in Japanese. (7時)",
+          "q": "Type 7:00 in Japanese. (7じ)",
           "a": [
             "しちじ",
             "ななじ"
@@ -1740,7 +1802,7 @@
         },
         {
           "t": "fill",
-          "q": "Type “6 minutes” in Japanese. (6分)",
+          "q": "Type “6 minutes” in Japanese. (6ぷん)",
           "a": [
             "ろっぷん"
           ]
@@ -1748,7 +1810,7 @@
         {
           "t": "mc",
           "q": "What time is this?",
-          "jp": "{午後|ごご} {三時|さんじ}{半|はん}です。",
+          "jp": "ごご さんじはんです。",
           "opts": [
             "3:30 p.m.",
             "3:30 a.m.",
@@ -1772,8 +1834,8 @@
           "q": "Put the words in order.",
           "en": "What time is it now?",
           "w": [
-            "{今|いま}",
-            "{何時|なんじ}",
+            "いま",
+            "なんじ",
             "です",
             "か"
           ],
@@ -1786,8 +1848,8 @@
           "q": "Put the words in order.",
           "en": "It is 3:30.",
           "w": [
-            "{三時|さんじ}",
-            "{半|はん}",
+            "さんじ",
+            "はん",
             "です"
           ],
           "x": [
@@ -1796,30 +1858,35 @@
         },
         {
           "t": "fill",
-          "q": "Type “how old?” in Japanese. (何歳)",
+          "q": "Type “how old?” in Japanese. (なんさい)",
           "a": [
-            "なんさい",
+            "なんさい"
+          ],
+          "more": [
             "何歳"
           ]
         },
         {
           "t": "mc",
           "q": "Choose the right answer.",
-          "jp": "{今|いま} {何時|なんじ}ですか。(It is 5:30.)",
+          "jp": "いま なんじですか。(It is 5:30.)",
           "opts": [
-            "{五時半|ごじはん}です。",
-            "{五分|ごふん}です。",
-            "{五歳|ごさい}です。"
+            "ごじはんです。",
+            "ごふんです。",
+            "ごさいです。"
           ],
           "a": 0
         },
         {
           "t": "fill",
-          "q": "Type 6:30 in Japanese. (6時半)",
+          "q": "Type 6:30 in Japanese. (6じはん)",
           "a": [
-            "{六時半|ろくじはん}"
+            "ろくじはん"
           ],
-          "why": "6時 is ろくじ, and 半 is はん."
+          "why": "6じ is ろくじ, and はん (half) goes on the end.",
+          "more": [
+            "{六時半|ろくじはん}"
+          ]
         }
       ]
     },
@@ -1833,47 +1900,47 @@
       "lines": [
         {
           "who": "ケン",
-          "jp": "すみません、{今|いま} {何時|なんじ}ですか。",
+          "jp": "すみません、いま なんじですか。",
           "en": "Excuse me, what time is it now?"
         },
         {
           "who": "メイ",
-          "jp": "{二時|にじ} {十分|じゅっぷん}です。",
+          "jp": "にじ じゅっぷんです。",
           "en": "It is ten past two."
         },
         {
           "who": "ケン",
-          "jp": "ありがとうございます。{日本語|にほんご}の クラスは {何時|なんじ}ですか。",
+          "jp": "ありがとうございます。にほんごの クラスは なんじですか。",
           "en": "Thank you. What time is the Japanese class?"
         },
         {
           "who": "メイ",
-          "jp": "{三時|さんじ}です。{私|わたし}も {三時|さんじ}の クラスです。",
+          "jp": "さんじです。わたしも さんじの クラスです。",
           "en": "It is three o’clock. I am in the three o’clock class too."
         },
         {
           "who": "ケン",
-          "jp": "そうですか。メイさんは {何歳|なんさい}ですか。",
+          "jp": "そうですか。メイさんは なんさいですか。",
           "en": "I see. How old are you, Mei?"
         },
         {
           "who": "メイ",
-          "jp": "{二十歳|はたち}です。ケンさんは？",
+          "jp": "はたちです。ケンさんは？",
           "en": "I am twenty. And you, Ken?"
         },
         {
           "who": "ケン",
-          "jp": "{十九歳|じゅうきゅうさい}です。",
+          "jp": "じゅうきゅうさいです。",
           "en": "I am nineteen."
         },
         {
           "who": "メイ",
-          "jp": "そうですか。{私|わたし}の {友達|ともだち}も {十九歳|じゅうきゅうさい}です。",
+          "jp": "そうですか。わたしの ともだちも じゅうきゅうさいです。",
           "en": "I see. My friend is nineteen too."
         },
         {
           "who": "ケン",
-          "jp": "{先生|せんせい}は {田中|たなか}さんですか。",
+          "jp": "せんせいは たなかさんですか。",
           "en": "Is the teacher Ms Tanaka?"
         },
         {
@@ -1898,7 +1965,7 @@
           "en": "class"
         },
         {
-          "jp": "{私|わたし}の {友達|ともだち}も",
+          "jp": "わたしの ともだちも",
           "en": "“my friend too”. も goes after the whole noun phrase."
         }
       ],
@@ -1929,10 +1996,12 @@
           "t": "fill",
           "q": "Type Mei’s age in Japanese.",
           "a": [
-            "はたち",
-            "二十歳"
+            "はたち"
           ],
-          "why": "20 years old is はたち."
+          "why": "20 years old is はたち.",
+          "more": [
+            "二十歳"
+          ]
         },
         {
           "t": "mc",
@@ -1963,7 +2032,7 @@
           "w": [
             "メイさん",
             "は",
-            "{何歳|なんさい}",
+            "なんさい",
             "です",
             "か"
           ],
@@ -1982,7 +2051,7 @@
       "setting": "Mei tells us about everyone in her Japanese class on the day of the class party. Tap a sentence to see what it means. Try to solve the cards before you read the answers!",
       "extra": [
         {
-          "jp": "{今日|きょう}",
+          "jp": "きょう",
           "en": "today"
         },
         {
@@ -2006,7 +2075,7 @@
           "en": "card"
         },
         {
-          "jp": "{答|こた}え",
+          "jp": "こたえ",
           "en": "answer"
         },
         {
@@ -2035,31 +2104,31 @@
               "en": "I am Mei."
             },
             {
-              "jp": "{中国人|ちゅうごくじん}です。",
+              "jp": "ちゅうごくじんです。",
               "en": "I am Chinese."
             },
             {
-              "jp": "{大学生|だいがくせい}です。",
+              "jp": "だいがくせいです。",
               "en": "I am a university student."
             },
             {
-              "jp": "{専攻|せんこう}は {日本語|にほんご}です。",
+              "jp": "せんこうは にほんごです。",
               "en": "My major is Japanese."
             },
             {
-              "jp": "{今日|きょう}は {日本語|にほんご}の クラスの パーティーです。",
+              "jp": "きょうは にほんごの クラスの パーティーです。",
               "en": "Today is the party for the Japanese class."
             },
             {
-              "jp": "パーティーは {午後|ごご} {六時|ろくじ}{半|はん}です。",
+              "jp": "パーティーは ごご ろくじはんです。",
               "en": "The party is at 6:30 p.m."
             },
             {
-              "jp": "{今|いま}は {午後|ごご} {六時|ろくじ}です。",
+              "jp": "いまは ごご ろくじです。",
               "en": "It is 6:00 p.m. now."
             },
             {
-              "jp": "みんなは {友達|ともだち}です。",
+              "jp": "みんなは ともだちです。",
               "en": "Everyone is a friend."
             }
           ]
@@ -2068,31 +2137,31 @@
           "h": "The teachers",
           "s": [
             {
-              "jp": "{先生|せんせい}は {田中|たなか}{先生|せんせい}です。",
+              "jp": "せんせいは たなかせんせいです。",
               "en": "The teacher is Tanaka-sensei."
             },
             {
-              "jp": "{田中|たなか}{先生|せんせい}は {日本人|にほんじん}です。",
+              "jp": "たなかせんせいは {日本人|にほんじん}です。",
               "en": "Tanaka-sensei is Japanese."
             },
             {
-              "jp": "{四十五歳|よんじゅうごさい}です。",
+              "jp": "よんじゅうごさいです。",
               "en": "She is 45."
             },
             {
-              "jp": "{山田|やまだ}{先生|せんせい}も {日本人|にほんじん}です。",
+              "jp": "やまだせんせいも {日本人|にほんじん}です。",
               "en": "Yamada-sensei is Japanese too."
             },
             {
-              "jp": "{山田|やまだ}{先生|せんせい}は {田中|たなか}{先生|せんせい}の {友達|ともだち}です。",
+              "jp": "やまだせんせいは たなかせんせいの ともだちです。",
               "en": "Yamada-sensei is Tanaka-sensei’s friend."
             },
             {
-              "jp": "{山田|やまだ}{先生|せんせい}は {四十五歳|よんじゅうごさい}じゃありません。",
+              "jp": "やまだせんせいは よんじゅうごさいじゃありません。",
               "en": "Yamada-sensei is not 45."
             },
             {
-              "jp": "{四十六歳|よんじゅうろくさい}です。",
+              "jp": "よんじゅうろくさいです。",
               "en": "He is 46."
             }
           ]
@@ -2105,11 +2174,11 @@
               "en": "Ken is American."
             },
             {
-              "jp": "{十九歳|じゅうきゅうさい}です。",
+              "jp": "じゅうきゅうさいです。",
               "en": "He is 19."
             },
             {
-              "jp": "{専攻|せんこう}は {音楽|おんがく}です。",
+              "jp": "せんこうは おんがくです。",
               "en": "His major is music."
             },
             {
@@ -2117,15 +2186,15 @@
               "en": "John is American too."
             },
             {
-              "jp": "ジョンさんは {二十歳|はたち}です。",
+              "jp": "ジョンさんは はたちです。",
               "en": "John is 20."
             },
             {
-              "jp": "ジョンさんの {専攻|せんこう}は {経済|けいざい}です。",
+              "jp": "ジョンさんの せんこうは けいざいです。",
               "en": "John’s major is economics."
             },
             {
-              "jp": "ケンさんと ジョンさんは {友達|ともだち}です。",
+              "jp": "ケンさんと ジョンさんは ともだちです。",
               "en": "Ken and John are friends."
             },
             {
@@ -2133,31 +2202,31 @@
               "en": "Lisa is British."
             },
             {
-              "jp": "{留学生|りゅうがくせい}です。",
+              "jp": "りゅうがくせいです。",
               "en": "She is an international student."
             },
             {
-              "jp": "{二十一歳|にじゅういっさい}です。",
+              "jp": "にじゅういっさいです。",
               "en": "She is 21."
             },
             {
-              "jp": "リサさんの {専攻|せんこう}は {歴史|れきし}です。",
+              "jp": "リサさんの せんこうは れきしです。",
               "en": "Lisa’s major is history."
             },
             {
-              "jp": "ミンさんは {韓国人|かんこくじん}です。",
+              "jp": "ミンさんは かんこくじんです。",
               "en": "Min is Korean."
             },
             {
-              "jp": "ミンさんは {大学生|だいがくせい}じゃありません。",
+              "jp": "ミンさんは だいがくせいじゃありません。",
               "en": "Min is not a university student."
             },
             {
-              "jp": "{高校生|こうこうせい}です。",
+              "jp": "こうこうせいです。",
               "en": "Min is a high-school student."
             },
             {
-              "jp": "{十七歳|じゅうななさい}です。",
+              "jp": "じゅうななさいです。",
               "en": "Min is 17."
             },
             {
@@ -2165,15 +2234,15 @@
               "en": "Anna is German."
             },
             {
-              "jp": "アンナさんは {学生|がくせい}じゃありません。",
+              "jp": "アンナさんは がくせいじゃありません。",
               "en": "Anna is not a student."
             },
             {
-              "jp": "{会社員|かいしゃいん}です。",
+              "jp": "かいしゃいんです。",
               "en": "She is an office worker."
             },
             {
-              "jp": "{三十歳|さんじゅっさい}です。",
+              "jp": "さんじゅっさいです。",
               "en": "She is 30."
             }
           ]
@@ -2195,7 +2264,7 @@
               "en": "Card 1."
             },
             {
-              "jp": "「わたしは {日本人|にほんじん}じゃありません。アメリカ{人|じん}です。{十九歳|じゅうきゅうさい}です。{専攻|せんこう}は {音楽|おんがく}です。わたしは だれでしょう。」",
+              "jp": "「わたしは {日本人|にほんじん}じゃありません。アメリカ{人|じん}です。じゅうきゅうさいです。せんこうは おんがくです。わたしは だれでしょう。」",
               "en": "“I am not Japanese. I am American. I am 19. My major is music. Who am I?”"
             }
           ]
@@ -2208,7 +2277,7 @@
               "en": "Card 2."
             },
             {
-              "jp": "「わたしは アメリカ{人|じん}じゃありません。イギリス{人|じん}です。{留学生|りゅうがくせい}です。わたしは だれでしょう。」",
+              "jp": "「わたしは アメリカ{人|じん}じゃありません。イギリス{人|じん}です。りゅうがくせいです。わたしは だれでしょう。」",
               "en": "“I am not American. I am British. I am an international student. Who am I?”"
             }
           ]
@@ -2221,7 +2290,7 @@
               "en": "Card 3."
             },
             {
-              "jp": "「わたしは {大学生|だいがくせい}じゃありません。{高校生|こうこうせい}です。{韓国人|かんこくじん}です。わたしは だれでしょう。」",
+              "jp": "「わたしは だいがくせいじゃありません。こうこうせいです。かんこくじんです。わたしは だれでしょう。」",
               "en": "“I am not a university student. I am a high-school student. I am Korean. Who am I?”"
             }
           ]
@@ -2234,7 +2303,7 @@
               "en": "Card 4."
             },
             {
-              "jp": "「わたしは {学生|がくせい}じゃありません。{先生|せんせい}です。{四十五歳|よんじゅうごさい}じゃありません。{四十六歳|よんじゅうろくさい}です。わたしは だれでしょう。」",
+              "jp": "「わたしは がくせいじゃありません。せんせいです。よんじゅうごさいじゃありません。よんじゅうろくさいです。わたしは だれでしょう。」",
               "en": "“I am not a student. I am a teacher. I am not 45. I am 46. Who am I?”"
             }
           ]
@@ -2247,7 +2316,7 @@
               "en": "Card 5."
             },
             {
-              "jp": "「わたしは {学生|がくせい}じゃありません。{会社員|かいしゃいん}です。ドイツ{人|じん}です。わたしは だれでしょう。」",
+              "jp": "「わたしは がくせいじゃありません。かいしゃいんです。ドイツ{人|じん}です。わたしは だれでしょう。」",
               "en": "“I am not a student. I am an office worker. I am German. Who am I?”"
             }
           ]
@@ -2256,7 +2325,7 @@
           "h": "The answers",
           "s": [
             {
-              "jp": "{答|こた}えは…",
+              "jp": "こたえは…",
               "en": "The answers are…"
             },
             {
@@ -2272,7 +2341,7 @@
               "en": "Card 3 is Min."
             },
             {
-              "jp": "カード4は {山田|やまだ}{先生|せんせい}です。",
+              "jp": "カード4は やまだせんせいです。",
               "en": "Card 4 is Yamada-sensei."
             },
             {
@@ -2280,7 +2349,7 @@
               "en": "Card 5 is Anna."
             },
             {
-              "jp": "みんな わたしの {友達|ともだち}です。",
+              "jp": "みんな わたしの ともだちです。",
               "en": "They are all my friends."
             },
             {
@@ -2292,7 +2361,7 @@
               "en": "Thank you, everyone."
             },
             {
-              "jp": "{先生|せんせい}、さようなら。みんな、さようなら。",
+              "jp": "せんせい、さようなら。みんな、さようなら。",
               "en": "Goodbye, teacher. Goodbye, everyone."
             }
           ]
@@ -2358,7 +2427,9 @@
           "t": "fill",
           "q": "Ken’s major is music. Type it in Japanese.",
           "a": [
-            "おんがく",
+            "おんがく"
+          ],
+          "more": [
             "音楽"
           ]
         },
@@ -2427,7 +2498,7 @@
         {
           "t": "fill",
           "q": "Make it a question: type the missing word.",
-          "jp": "メイさんは {学生|がくせい}です＿",
+          "jp": "メイさんは がくせいです＿",
           "a": [
             "か"
           ],
@@ -2440,7 +2511,7 @@
           "w": [
             "ケンさん",
             "は",
-            "{学生|がくせい}",
+            "がくせい",
             "です",
             "か"
           ],
@@ -2453,9 +2524,9 @@
           "t": "mc",
           "q": "Which one means “Ms Tanaka is not a student”?",
           "opts": [
-            "{田中|たなか}さんは {学生|がくせい}じゃありません。",
-            "{田中|たなか}さんは {学生|がくせい}です。",
-            "{田中|たなか}さんも {学生|がくせい}です。"
+            "たなかさんは がくせいじゃありません。",
+            "たなかさんは がくせいです。",
+            "たなかさんも がくせいです。"
           ],
           "a": 0
         },
@@ -2475,7 +2546,7 @@
             "は",
             "ケンさん",
             "の",
-            "{友達|ともだち}",
+            "ともだち",
             "です"
           ],
           "x": [
@@ -2485,7 +2556,7 @@
         {
           "t": "mc",
           "q": "What does this mean?",
-          "jp": "{山田|やまだ}さんも {先生|せんせい}です。",
+          "jp": "やまださんも せんせいです。",
           "opts": [
             "Mr Yamada is a teacher too.",
             "Mr Yamada is not a teacher.",
@@ -2495,27 +2566,29 @@
         },
         {
           "t": "fill",
-          "q": "Type 3:00 in Japanese. (3時)",
+          "q": "Type 3:00 in Japanese. (3じ)",
           "a": [
             "さんじ"
           ]
         },
         {
           "t": "fill",
-          "q": "Type “how old?” in Japanese. (何歳)",
+          "q": "Type “how old?” in Japanese. (なんさい)",
           "a": [
-            "なんさい",
+            "なんさい"
+          ],
+          "more": [
             "何歳"
           ]
         },
         {
           "t": "mc",
           "q": "Choose the right answer.",
-          "jp": "{今|いま} {何時|なんじ}ですか。(It is 5:30.)",
+          "jp": "いま なんじですか。(It is 5:30.)",
           "opts": [
-            "{五時半|ごじはん}です。",
-            "{五分|ごふん}です。",
-            "{五歳|ごさい}です。"
+            "ごじはんです。",
+            "ごふんです。",
+            "ごさいです。"
           ],
           "a": 0
         },
@@ -2532,10 +2605,13 @@
           "q": "Say it in Japanese.",
           "en": "What is your name?",
           "a": [
-            "お{名前|なまえ}は {何|なん}ですか。"
+            "おなまえは {何|なん}ですか。"
           ],
           "why": "何 is read なん before です and か.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "お{名前|なまえ}は {何|なん}ですか。"
+          ]
         },
         {
           "t": "mc",
@@ -2563,8 +2639,8 @@
           "q": "Put the words in order.",
           "en": "It is 2:10.",
           "w": [
-            "{二時|にじ}",
-            "{十分|じゅっぷん}",
+            "にじ",
+            "じゅっぷん",
             "です"
           ],
           "x": [
@@ -7437,7 +7513,7 @@
           "opts": [
             "そうですか。",
             "そうです。",
-            "{違|ちが}います。",
+            "ちがいます。",
             "どういたしまして。"
           ],
           "a": 0,
@@ -7447,15 +7523,15 @@
           "t": "mc",
           "k": "ph",
           "q": "Yuki is a doctor. Which answer agrees with that?",
-          "jp": "ユキさんは {医者|いしゃ}ですか。",
+          "jp": "ユキさんは いしゃですか。",
           "opts": [
             "はい、そうです。",
-            "はい、{違|ちが}います。",
+            "はい、ちがいます。",
             "いいえ、そうです。",
             "そうですか。"
           ],
           "a": 0,
-          "why": "はい goes with そうです, and いいえ goes with {違|ちが}います."
+          "why": "はい goes with そうです, and いいえ goes with ちがいます."
         },
         {
           "t": "fill",
@@ -7504,7 +7580,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "ポールさんは {先生|せんせい}です。ハンさん＿ {先生|せんせい}です。",
+          "jp": "ポールさんは せんせいです。ハンさん＿ せんせいです。",
           "en": "Paul is a teacher. Han is a teacher too.",
           "a": [
             "も"
@@ -7515,18 +7591,18 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}＿ {友達|ともだち}は {医者|いしゃ}です。",
+          "jp": "わたし＿ ともだちは いしゃです。",
           "en": "My friend is a doctor.",
           "a": [
             "の"
           ],
-          "why": "の links two nouns: {私|わたし}の {友達|ともだち} is “my friend”."
+          "why": "の links two nouns: わたしの ともだち is “my friend”."
         },
         {
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "ユキさんは {学生|がくせい}です＿",
+          "jp": "ユキさんは がくせいです＿",
           "en": "Is Yuki a student?",
           "a": [
             "か"
@@ -7537,7 +7613,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "サラさん＿ ポールさんは {友達|ともだち}です。",
+          "jp": "サラさん＿ ポールさんは ともだちです。",
           "en": "Sarah and Paul are friends.",
           "a": [
             "と"
@@ -7548,7 +7624,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "{私|わたし}は {会社員|かいしゃいん}＿＿＿＿＿＿＿。",
+          "jp": "わたしは かいしゃいん＿＿＿＿＿＿＿。",
           "en": "I am not an office worker.",
           "a": [
             "じゃありません",
@@ -7561,18 +7637,18 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{日本語|にほんご}＿ {先生|せんせい}は {田中|たなか}さんです。",
+          "jp": "にほんご＿ せんせいは たなかさんです。",
           "en": "The Japanese teacher is Ms Tanaka.",
           "a": [
             "の"
           ],
-          "why": "A の B: the noun you are really talking about comes last. {日本語|にほんご}の {先生|せんせい} is “a Japanese teacher”."
+          "why": "A の B: the noun you are really talking about comes last. にほんごの せんせい is “a Japanese teacher”."
         },
         {
           "t": "fill",
           "k": "gr",
           "q": "Type the missing question word.",
-          "jp": "{先生|せんせい}は ＿ですか。",
+          "jp": "せんせいは ＿ですか。",
           "en": "Who is the teacher?",
           "a": [
             "だれ"
@@ -7583,7 +7659,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle. It is the same in both gaps.",
-          "jp": "ケンさん＿ メイさん＿ {大学生|だいがくせい}です。",
+          "jp": "ケンさん＿ メイさん＿ だいがくせいです。",
           "en": "Both Ken and Mei are university students.",
           "a": [
             "も"
@@ -7594,7 +7670,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}の {友達|ともだち}＿ {日本人|にほんじん}じゃありません。",
+          "jp": "わたしの ともだち＿ {日本人|にほんじん}じゃありません。",
           "en": "My friend is not Japanese either.",
           "a": [
             "も"
@@ -7606,10 +7682,10 @@
           "k": "gr",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{私|わたし}は {田中|たなか}さんです。",
-            "ケンさんは {学生|がくせい}です。",
-            "メイさんも {先生|せんせい}じゃありません。",
-            "{田中|たなか}さんは {先生|せんせい}ですか。"
+            "わたしは たなかさんです。",
+            "ケンさんは がくせいです。",
+            "メイさんも せんせいじゃありません。",
+            "たなかさんは せんせいですか。"
           ],
           "a": 0,
           "why": "Never put さん after your own name."
@@ -7619,10 +7695,10 @@
           "k": "gr",
           "q": "Which sentence is wrong?",
           "opts": [
-            "ケンさんはも {学生|がくせい}です。",
-            "ケンさんも {学生|がくせい}です。",
-            "ケンさんと メイさんは {学生|がくせい}です。",
-            "ケンさんは {学生|がくせい}です。"
+            "ケンさんはも がくせいです。",
+            "ケンさんも がくせいです。",
+            "ケンさんと メイさんは がくせいです。",
+            "ケンさんは がくせいです。"
           ],
           "a": 0,
           "why": "も replaces は. It never joins it."
@@ -7632,10 +7708,10 @@
           "k": "gr",
           "q": "Which sentence is wrong?",
           "opts": [
-            "メイさんは {学生|がくせい}のです。",
-            "メイさんの {友達|ともだち}は {学生|がくせい}です。",
-            "メイさんは {学生|がくせい}ですか。",
-            "メイさんは {学生|がくせい}じゃありません。"
+            "メイさんは がくせいのです。",
+            "メイさんの ともだちは がくせいです。",
+            "メイさんは がくせいですか。",
+            "メイさんは がくせいじゃありません。"
           ],
           "a": 0,
           "why": "の only sits between two nouns, never before です or か."
@@ -7644,12 +7720,12 @@
           "t": "mc",
           "k": "gr",
           "q": "Which is the right answer to this question?",
-          "jp": "{先生|せんせい}は だれですか。",
+          "jp": "せんせいは だれですか。",
           "opts": [
-            "{田中|たなか}さんです。",
-            "はい、{田中|たなか}さんです。",
-            "いいえ、{田中|たなか}さんです。",
-            "{田中|たなか}さんですか。"
+            "たなかさんです。",
+            "はい、たなかさんです。",
+            "いいえ、たなかさんです。",
+            "たなかさんですか。"
           ],
           "a": 0,
           "why": "A question word asks for information. Answer with it directly, without はい or いいえ."
@@ -7659,19 +7735,19 @@
           "k": "gr",
           "q": "Which sentence means “Ms Tanaka is not Ken’s teacher”?",
           "opts": [
-            "{田中|たなか}さんは ケンさんの {先生|せんせい}じゃありません。",
-            "{田中|たなか}さんの ケンさんは {先生|せんせい}じゃありません。",
-            "ケンさんは {田中|たなか}さんの {先生|せんせい}です。",
-            "{田中|たなか}さんも ケンさんの {先生|せんせい}です。"
+            "たなかさんは ケンさんの せんせいじゃありません。",
+            "たなかさんの ケンさんは せんせいじゃありません。",
+            "ケンさんは たなかさんの せんせいです。",
+            "たなかさんも ケンさんの せんせいです。"
           ],
           "a": 0,
-          "why": "Read A の B from the end: ケンさんの {先生|せんせい} is “Ken’s teacher”."
+          "why": "Read A の B from the end: ケンさんの せんせい is “Ken’s teacher”."
         },
         {
           "t": "mc",
           "k": "gr",
           "q": "What does this sentence say?",
-          "jp": "メイさんの {友達|ともだち}の {名前|なまえ}は ユキです。",
+          "jp": "メイさんの ともだちの なまえは ユキです。",
           "opts": [
             "Mei’s friend’s name is Yuki.",
             "Mei’s name is Yuki’s friend.",
@@ -7687,10 +7763,14 @@
           "q": "Say it in Japanese.",
           "en": "I am a doctor.",
           "a": [
+            "わたしは いしゃです。",
+            "いしゃです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {医者|いしゃ}です。",
             "{医者|いしゃ}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -7698,10 +7778,14 @@
           "q": "Say it in Japanese.",
           "en": "Is Paul an office worker?",
           "a": [
+            "ポールさんは かいしゃいんですか。",
+            "ポールは かいしゃいんですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ポールさんは {会社員|かいしゃいん}ですか。",
             "ポールは {会社員|かいしゃいん}ですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -7709,15 +7793,23 @@
           "q": "Say it in Japanese.",
           "en": "Sarah is not a student.",
           "a": [
+            "サラさんは がくせいじゃありません。",
+            "サラさんは がくせいじゃないです。",
+            "サラさんは がくせいではありません。",
+            "サラは がくせいじゃありません。",
+            "サラは がくせいじゃないです。",
+            "サラは がくせいではありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk.",
+          "more": [
             "サラさんは {学生|がくせい}じゃありません。",
             "サラさんは {学生|がくせい}じゃないです。",
             "サラさんは {学生|がくせい}ではありません。",
             "サラは {学生|がくせい}じゃありません。",
             "サラは {学生|がくせい}じゃないです。",
             "サラは {学生|がくせい}ではありません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
-          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk."
+          ]
         },
         {
           "t": "fill",
@@ -7725,11 +7817,15 @@
           "q": "Say it in Japanese.",
           "en": "Han is Korean too.",
           "a": [
-            "ハンさんも {韓国人|かんこくじん}です。",
-            "ハンも {韓国人|かんこくじん}です。"
+            "ハンさんも かんこくじんです。",
+            "ハンも かんこくじんです。"
           ],
           "why": "も replaces は.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ハンさんも {韓国人|かんこくじん}です。",
+            "ハンも {韓国人|かんこくじん}です。"
+          ]
         },
         {
           "t": "fill",
@@ -7737,10 +7833,14 @@
           "q": "Say it in Japanese.",
           "en": "My friend’s name is Yuki.",
           "a": [
+            "わたしの ともだちの なまえは ユキです。",
+            "ともだちの なまえは ユキです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}の {友達|ともだち}の {名前|なまえ}は ユキです。",
             "{友達|ともだち}の {名前|なまえ}は ユキです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -7748,9 +7848,12 @@
           "q": "Say it in Japanese.",
           "en": "It is 8:15 a.m.",
           "a": [
-            "{午前|ごぜん} {八時|はちじ} {十五分|じゅうごふん}です。"
+            "ごぜん はちじ じゅうごふんです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{午前|ごぜん} {八時|はちじ} {十五分|じゅうごふん}です。"
+          ]
         },
         {
           "t": "fill",
@@ -7758,9 +7861,12 @@
           "q": "Say it in Japanese.",
           "en": "How old is Mr Yamada?",
           "a": [
-            "{山田|やまだ}さんは {何歳|なんさい}ですか。"
+            "やまださんは なんさいですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{山田|やまだ}さんは {何歳|なんさい}ですか。"
+          ]
         },
         {
           "t": "fill",
@@ -7768,11 +7874,15 @@
           "q": "Say it in Japanese.",
           "en": "I am an American university student.",
           "a": [
-            "{私|わたし}は アメリカ{人|じん}の {大学生|だいがくせい}です。",
-            "アメリカ{人|じん}の {大学生|だいがくせい}です。"
+            "わたしは アメリカ{人|じん}の だいがくせいです。",
+            "アメリカ{人|じん}の だいがくせいです。"
           ],
           "why": "の links the nationality and the noun.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は アメリカ{人|じん}の {大学生|だいがくせい}です。",
+            "アメリカ{人|じん}の {大学生|だいがくせい}です。"
+          ]
         },
         {
           "t": "fill",
@@ -7780,15 +7890,23 @@
           "q": "Say it in Japanese.",
           "en": "Ken’s teacher is not Japanese.",
           "a": [
+            "ケンさんの せんせいは {日本人|にほんじん}じゃありません。",
+            "ケンさんの せんせいは {日本人|にほんじん}じゃないです。",
+            "ケンさんの せんせいは {日本人|にほんじん}ではありません。",
+            "ケンの せんせいは {日本人|にほんじん}じゃありません。",
+            "ケンの せんせいは {日本人|にほんじん}じゃないです。",
+            "ケンの せんせいは {日本人|にほんじん}ではありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk.",
+          "more": [
             "ケンさんの {先生|せんせい}は {日本人|にほんじん}じゃありません。",
             "ケンさんの {先生|せんせい}は {日本人|にほんじん}じゃないです。",
             "ケンさんの {先生|せんせい}は {日本人|にほんじん}ではありません。",
             "ケンの {先生|せんせい}は {日本人|にほんじん}じゃありません。",
             "ケンの {先生|せんせい}は {日本人|にほんじん}じゃないです。",
             "ケンの {先生|せんせい}は {日本人|にほんじん}ではありません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
-          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk."
+          ]
         },
         {
           "t": "fill",
@@ -7796,6 +7914,17 @@
           "q": "Say it in Japanese.",
           "en": "Min and Anna are university students.",
           "a": [
+            "ミンさんと アンナさんは だいがくせいです。",
+            "ミンさんと アンナは だいがくせいです。",
+            "ミンと アンナさんは だいがくせいです。",
+            "ミンと アンナは だいがくせいです。",
+            "ミンさんも アンナさんも だいがくせいです。",
+            "ミンさんも アンナも だいがくせいです。",
+            "ミンも アンナさんも だいがくせいです。",
+            "ミンも アンナも だいがくせいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ミンさんと アンナさんは {大学生|だいがくせい}です。",
             "ミンさんと アンナは {大学生|だいがくせい}です。",
             "ミンと アンナさんは {大学生|だいがくせい}です。",
@@ -7804,8 +7933,7 @@
             "ミンさんも アンナも {大学生|だいがくせい}です。",
             "ミンも アンナさんも {大学生|だいがくせい}です。",
             "ミンも アンナも {大学生|だいがくせい}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -7813,6 +7941,22 @@
           "q": "Say it in Japanese.",
           "en": "No, I am not Chinese. I am Korean.",
           "a": [
+            "いいえ、わたしは ちゅうごくじんじゃありません。わたしは かんこくじんです。",
+            "いいえ、わたしは ちゅうごくじんじゃありません。かんこくじんです。",
+            "いいえ、わたしは ちゅうごくじんじゃないです。わたしは かんこくじんです。",
+            "いいえ、わたしは ちゅうごくじんじゃないです。かんこくじんです。",
+            "いいえ、わたしは ちゅうごくじんではありません。わたしは かんこくじんです。",
+            "いいえ、わたしは ちゅうごくじんではありません。かんこくじんです。",
+            "いいえ、ちゅうごくじんじゃありません。わたしは かんこくじんです。",
+            "いいえ、ちゅうごくじんじゃありません。かんこくじんです。",
+            "いいえ、ちゅうごくじんじゃないです。わたしは かんこくじんです。",
+            "いいえ、ちゅうごくじんじゃないです。かんこくじんです。",
+            "いいえ、ちゅうごくじんではありません。わたしは かんこくじんです。",
+            "いいえ、ちゅうごくじんではありません。かんこくじんです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk.",
+          "more": [
             "いいえ、{私|わたし}は {中国人|ちゅうごくじん}じゃありません。{私|わたし}は {韓国人|かんこくじん}です。",
             "いいえ、{私|わたし}は {中国人|ちゅうごくじん}じゃありません。{韓国人|かんこくじん}です。",
             "いいえ、{私|わたし}は {中国人|ちゅうごくじん}じゃないです。{私|わたし}は {韓国人|かんこくじん}です。",
@@ -7825,9 +7969,7 @@
             "いいえ、{中国人|ちゅうごくじん}じゃないです。{韓国人|かんこくじん}です。",
             "いいえ、{中国人|ちゅうごくじん}ではありません。{私|わたし}は {韓国人|かんこくじん}です。",
             "いいえ、{中国人|ちゅうごくじん}ではありません。{韓国人|かんこくじん}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
-          "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk."
+          ]
         },
         {
           "t": "fill",
@@ -7835,10 +7977,14 @@
           "q": "Say it in Japanese.",
           "en": "What is Ken’s major?",
           "a": [
+            "ケンさんの せんこうは {何|なん}ですか。",
+            "ケンの せんこうは {何|なん}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ケンさんの {専攻|せんこう}は {何|なん}ですか。",
             "ケンの {専攻|せんこう}は {何|なん}ですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -7846,9 +7992,12 @@
           "q": "Say it in Japanese.",
           "en": "Who is Ms Tanaka?",
           "a": [
-            "{田中|たなか}さんは だれですか。"
+            "たなかさんは だれですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{田中|たなか}さんは だれですか。"
+          ]
         },
         {
           "t": "fill",
@@ -7856,10 +8005,13 @@
           "q": "Say it in Japanese.",
           "en": "It is 4:30 p.m.",
           "a": [
-            "{午後|ごご} {四時半|よじはん}です。"
+            "ごご よじはんです。"
           ],
-          "why": "4時 is よじ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "4じ is よじ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{午後|ごご} {四時半|よじはん}です。"
+          ]
         },
         {
           "t": "fill",
@@ -7902,65 +8054,86 @@
         {
           "t": "fill",
           "k": "nt",
-          "q": "Type 12:00 in Japanese. (12時)",
+          "q": "Type 12:00 in Japanese. (12じ)",
           "a": [
+            "じゅうにじ"
+          ],
+          "why": "じゅうに + じ.",
+          "more": [
             "{十二時|じゅうにじ}"
-          ],
-          "why": "じゅうに + じ."
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
-          "q": "Type 4:30 in Japanese. (4時半)",
+          "q": "Type 4:30 in Japanese. (4じはん)",
           "a": [
+            "よじはん"
+          ],
+          "why": "4じ is よじ, and はん (half) goes on the end.",
+          "more": [
             "{四時半|よじはん}"
-          ],
-          "why": "4時 is よじ, and 半 is はん."
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
-          "q": "Type “15 minutes” in Japanese. (15分)",
+          "q": "Type “15 minutes” in Japanese. (15ふん)",
           "a": [
+            "じゅうごふん"
+          ],
+          "why": "After ten you say the tens and then the last digit: じゅうご + ふん.",
+          "more": [
             "{十五分|じゅうごふん}"
-          ],
-          "why": "After ten you say the tens and then the last digit: じゅうご + ふん."
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
-          "q": "Type “8 minutes” in Japanese. (8分)",
+          "q": "Type “8 minutes” in Japanese. (8ぷん)",
           "a": [
+            "はっぷん"
+          ],
+          "why": "8ぷん is はっぷん.",
+          "more": [
             "{八分|はっぷん}"
-          ],
-          "why": "8分 is はっぷん."
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
-          "q": "Type “19 years old” in Japanese. (19歳)",
+          "q": "Type “19 years old” in Japanese. (19さい)",
           "a": [
+            "じゅうきゅうさい"
+          ],
+          "why": "十九 is じゅうきゅう, then さい.",
+          "more": [
             "{十九歳|じゅうきゅうさい}"
-          ],
-          "why": "十九 is じゅうきゅう, then さい."
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
-          "q": "Type “what time” in Japanese. (何時)",
+          "q": "Type “what time” in Japanese. (なんじ)",
           "a": [
+            "なんじ"
+          ],
+          "why": "何 is read なん, and じ is the word for “o’clock”.",
+          "more": [
             "{何時|なんじ}"
-          ],
-          "why": "何 is read なん, and 時 is じ."
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
-          "q": "Type “10 years old” in Japanese. (10歳)",
+          "q": "Type “10 years old” in Japanese. (10さい)",
           "a": [
-            "{十歳|じゅっさい}"
+            "じゅっさい"
           ],
-          "why": "10歳 is じゅっさい."
+          "why": "10さい is じゅっさい.",
+          "more": [
+            "{十歳|じゅっさい}"
+          ]
         },
         {
           "t": "mc",
@@ -7980,7 +8153,7 @@
           "t": "mc",
           "k": "nt",
           "q": "What time is this?",
-          "jp": "{午前|ごぜん} {十時|じゅうじ} {十五分|じゅうごふん}です。",
+          "jp": "ごぜん じゅうじ じゅうごふんです。",
           "opts": [
             "10:15 a.m.",
             "10:15 p.m.",
@@ -7988,13 +8161,13 @@
             "11:15 a.m."
           ],
           "a": 0,
-          "why": "{午前|ごぜん} is a.m. {十時|じゅうじ} is 10:00, and {十五分|じゅうごふん} is 15 minutes."
+          "why": "ごぜん is a.m. じゅうじ is 10:00, and じゅうごふん is 15 minutes."
         },
         {
           "t": "mc",
           "k": "nt",
           "q": "How old is Paul?",
-          "jp": "ポールさんは {十八歳|じゅうはっさい}です。",
+          "jp": "ポールさんは じゅうはっさいです。",
           "opts": [
             "18",
             "8",
@@ -8009,7 +8182,7 @@
           "k": "rd",
           "q": "What is the speaker’s major?",
           "ctx": [
-            "{私|わたし}は サラです。イギリス{人|じん}です。{大学生|だいがくせい}です。{専攻|せんこう}は {歴史|れきし}です。"
+            "わたしは サラです。イギリス{人|じん}です。だいがくせいです。せんこうは れきしです。"
           ],
           "opts": [
             "History",
@@ -8024,7 +8197,7 @@
           "k": "rd",
           "q": "What is Paul’s job?",
           "ctx": [
-            "ポールさんは カナダ{人|じん}です。{医者|いしゃ}じゃありません。{会社員|かいしゃいん}です。"
+            "ポールさんは カナダ{人|じん}です。いしゃじゃありません。かいしゃいんです。"
           ],
           "opts": [
             "Office worker",
@@ -8033,15 +8206,15 @@
             "University student"
           ],
           "a": 0,
-          "why": "{医者|いしゃ}じゃありません says that he is not a doctor."
+          "why": "いしゃじゃありません says that he is not a doctor."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What time is it?",
           "ctx": [
-            "トム：すみません、{今|いま} {何時|なんじ}ですか。",
-            "ユキ：{午後|ごご} {五時|ごじ} {十分|じゅっぷん}です。",
+            "トム：すみません、いま なんじですか。",
+            "ユキ：ごご ごじ じゅっぷんです。",
             "トム：ありがとうございます。",
             "ユキ：どういたしまして。"
           ],
@@ -8058,9 +8231,9 @@
           "k": "rd",
           "q": "Who is not Korean?",
           "ctx": [
-            "ユキさんは {韓国人|かんこくじん}じゃありません。",
-            "ハンさんは {韓国人|かんこくじん}です。",
-            "ジュンさんも {韓国人|かんこくじん}です。"
+            "ユキさんは かんこくじんじゃありません。",
+            "ハンさんは かんこくじんです。",
+            "ジュンさんも かんこくじんです。"
           ],
           "opts": [
             "Yuki",
@@ -8075,7 +8248,7 @@
           "k": "rd",
           "q": "How old is Jane?",
           "ctx": [
-            "ジェーンさんは {私|わたし}の {友達|ともだち}です。{二十歳|はたち}です。ジェーンさんの {専攻|せんこう}は {経済|けいざい}です。"
+            "ジェーンさんは わたしの ともだちです。はたちです。ジェーンさんの せんこうは けいざいです。"
           ],
           "opts": [
             "20",
@@ -8091,9 +8264,9 @@
           "k": "rd",
           "q": "Who is not a student?",
           "ctx": [
-            "{私|わたし}は {学生|がくせい}です。",
-            "{友達|ともだち}も {学生|がくせい}です。",
-            "{先生|せんせい}は {学生|がくせい}じゃありません。"
+            "わたしは がくせいです。",
+            "ともだちも がくせいです。",
+            "せんせいは がくせいじゃありません。"
           ],
           "opts": [
             "The teacher",
@@ -8108,9 +8281,9 @@
           "k": "rd",
           "q": "What is the first thing A asks?",
           "ctx": [
-            "A：お{名前|なまえ}は {何|なん}ですか。",
+            "A：おなまえは {何|なん}ですか。",
             "B：ソラです。",
-            "A：ソラさんは {高校生|こうこうせい}ですか。",
+            "A：ソラさんは こうこうせいですか。",
             "B：はい、そうです。"
           ],
           "opts": [
@@ -8120,15 +8293,15 @@
             "Who is the teacher?"
           ],
           "a": 0,
-          "why": "お{名前|なまえ}は {何|なん}ですか is “What is your name?”."
+          "why": "おなまえは {何|なん}ですか is “What is your name?”."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "When is the English class?",
           "ctx": [
-            "{日本語|にほんご}の クラスは {午前|ごぜん} {九時|くじ}です。",
-            "{英語|えいご}の クラスは {午後|ごご} {一時|いちじ}です。"
+            "にほんごの クラスは ごぜん くじです。",
+            "えいごの クラスは ごご いちじです。"
           ],
           "opts": [
             "1:00 p.m.",
@@ -8143,7 +8316,7 @@
           "k": "rd",
           "q": "Who is Bob?",
           "ctx": [
-            "ボブさんは {私|わたし}の {日本語|にほんご}の {先生|せんせい}です。"
+            "ボブさんは わたしの にほんごの せんせいです。"
           ],
           "opts": [
             "The speaker’s Japanese teacher",
@@ -8152,7 +8325,7 @@
             "A teacher of English"
           ],
           "a": 0,
-          "why": "Read A の B の C from the end: 先生 (teacher), of Japanese, and mine."
+          "why": "Read A の B の C from the end: せんせい (teacher), of Japanese, and mine."
         },
         {
           "t": "mc",
@@ -8175,7 +8348,7 @@
             "こちらこそ。",
             "どういたしまして。",
             "さようなら。",
-            "{違|ちが}います。"
+            "ちがいます。"
           ],
           "a": 0,
           "why": "こちらこそ means “likewise”: the pleasure is mine too."
@@ -8211,13 +8384,13 @@
           "k": "ph",
           "q": "Ken says 「メイさんは アメリカ{人|じん}です。」 but Mei is Chinese. How do you say that he is wrong?",
           "opts": [
-            "いいえ、{違|ちが}います。",
+            "いいえ、ちがいます。",
             "はい、そうです。",
             "どういたしまして。",
             "そうですか。"
           ],
           "a": 0,
-          "why": "{違|ちが}います means “that is wrong”. そうです means “that is right”."
+          "why": "ちがいます means “that is wrong”. そうです means “that is right”."
         },
         {
           "t": "fill",
@@ -8250,19 +8423,19 @@
           "k": "ph",
           "q": "You want to ask someone’s name. Which question is right?",
           "opts": [
-            "お{名前|なまえ}は {何|なん}ですか。",
-            "お{名前|なまえ}は だれですか。",
-            "お{名前|なまえ}は {何歳|なんさい}ですか。",
-            "お{名前|なまえ}は {何時|なんじ}ですか。"
+            "おなまえは {何|なん}ですか。",
+            "おなまえは だれですか。",
+            "おなまえは なんさいですか。",
+            "おなまえは なんじですか。"
           ],
           "a": 0,
-          "why": "{何|なん} is “what”. You ask what a name is. {何歳|なんさい} is for age and {何時|なんじ} is for the time."
+          "why": "{何|なん} is “what”. You ask what a name is. なんさい is for age and なんじ is for the time."
         },
         {
           "t": "fill",
           "k": "ph",
           "q": "Type the missing word.",
-          "jp": "A：メイさんは {中国人|ちゅうごくじん}ですか。　B：＿＿＿＿、{中国人|ちゅうごくじん}です。",
+          "jp": "A：メイさんは ちゅうごくじんですか。　B：＿＿＿＿、ちゅうごくじんです。",
           "en": "A: Is Mei Chinese? B: ___, she is Chinese.",
           "a": [
             "はい"
@@ -8273,7 +8446,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "ケンさん＿ {留学生|りゅうがくせい}です。",
+          "jp": "ケンさん＿ りゅうがくせいです。",
           "en": "Ken is an international student.",
           "a": [
             "は"
@@ -8285,7 +8458,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}＿ {高校生|こうこうせい}です。",
+          "jp": "わたし＿ こうこうせいです。",
           "en": "I am a high-school student.",
           "a": [
             "は"
@@ -8297,7 +8470,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}は {経済|けいざい}の {学生|がくせい}です。ミンさん＿ {経済|けいざい}の {学生|がくせい}です。",
+          "jp": "わたしは けいざいの がくせいです。ミンさん＿ けいざいの がくせいです。",
           "en": "I am an economics student. Min is an economics student too.",
           "a": [
             "も"
@@ -8308,7 +8481,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "ユキさんは {会社員|かいしゃいん}じゃありません。ジュンさん＿ {会社員|かいしゃいん}じゃありません。",
+          "jp": "ユキさんは かいしゃいんじゃありません。ジュンさん＿ かいしゃいんじゃありません。",
           "en": "Yuki is not an office worker. Jun is not one either.",
           "a": [
             "も"
@@ -8319,7 +8492,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{音楽|おんがく}＿ {先生|せんせい}は {山田|やまだ}さんです。",
+          "jp": "おんがく＿ せんせいは やまださんです。",
           "en": "The music teacher is Mr Yamada.",
           "a": [
             "の"
@@ -8330,7 +8503,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}の {友達|ともだち}＿ {専攻|せんこう}は {歴史|れきし}です。",
+          "jp": "わたしの ともだち＿ せんこうは れきしです。",
           "en": "My friend’s major is history.",
           "a": [
             "の"
@@ -8341,7 +8514,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{田中|たなか}さん＿ {山田|やまだ}さんは {先生|せんせい}です。",
+          "jp": "たなかさん＿ やまださんは せんせいです。",
           "en": "Ms Tanaka and Mr Yamada are teachers.",
           "a": [
             "と"
@@ -8352,7 +8525,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "ハンさん＿ {私|わたし}は {友達|ともだち}です。",
+          "jp": "ハンさん＿ わたしは ともだちです。",
           "en": "Han and I are friends.",
           "a": [
             "と"
@@ -8363,7 +8536,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{山田|やまだ}さんは {医者|いしゃ}です＿",
+          "jp": "やまださんは いしゃです＿",
           "en": "Is Mr Yamada a doctor?",
           "a": [
             "か"
@@ -8374,7 +8547,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing question word.",
-          "jp": "ポールさんの {専攻|せんこう}は ＿ですか。",
+          "jp": "ポールさんの せんこうは ＿ですか。",
           "en": "What is Paul’s major?",
           "a": [
             "{何|なん}"
@@ -8385,7 +8558,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing question word.",
-          "jp": "{田中|たなか}さんは ＿＿ですか。",
+          "jp": "たなかさんは ＿＿ですか。",
           "en": "Who is Ms Tanaka?",
           "a": [
             "だれ"
@@ -8396,7 +8569,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing ending.",
-          "jp": "ハンさんは {大学生|だいがくせい}＿＿＿＿＿＿＿。",
+          "jp": "ハンさんは だいがくせい＿＿＿＿＿＿＿。",
           "en": "Han is not a university student.",
           "a": [
             "じゃありません",
@@ -8410,24 +8583,24 @@
           "k": "gr",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{私|わたし}は {友達|ともだち}は {学生|がくせい}です。",
-            "{私|わたし}の {友達|ともだち}は {学生|がくせい}です。",
-            "ケンさんも {学生|がくせい}です。",
-            "メイさんは {先生|せんせい}ですか。"
+            "わたしは ともだちは がくせいです。",
+            "わたしの ともだちは がくせいです。",
+            "ケンさんも がくせいです。",
+            "メイさんは せんせいですか。"
           ],
           "a": 0,
-          "why": "To say “my friend” you need の: {私|わたし}の {友達|ともだち}. Two は in a row do not work here."
+          "why": "To say “my friend” you need の: わたしの ともだち. Two は in a row do not work here."
         },
         {
           "t": "mc",
           "k": "gr",
           "q": "Someone asks this question. Which answer does not fit?",
-          "jp": "{専攻|せんこう}は {何|なん}ですか。",
+          "jp": "せんこうは {何|なん}ですか。",
           "opts": [
             "はい、そうです。",
-            "{歴史|れきし}です。",
-            "{経済|けいざい}です。",
-            "{音楽|おんがく}です。"
+            "れきしです。",
+            "けいざいです。",
+            "おんがくです。"
           ],
           "a": 0,
           "why": "Do not answer a question word question with はい or いいえ. Say the thing they ask about."
@@ -8437,23 +8610,23 @@
           "k": "gr",
           "q": "Which phrase means “the teacher of Japanese”?",
           "opts": [
-            "{日本語|にほんご}の {先生|せんせい}",
-            "{先生|せんせい}の {日本語|にほんご}",
-            "{日本語|にほんご}と {先生|せんせい}",
-            "{日本語|にほんご}も {先生|せんせい}"
+            "にほんごの せんせい",
+            "せんせいの にほんご",
+            "にほんごと せんせい",
+            "にほんごも せんせい"
           ],
           "a": 0,
-          "why": "In A の B the main noun comes last: {先生|せんせい} (teacher) is what you are talking about."
+          "why": "In A の B the main noun comes last: せんせい (teacher) is what you are talking about."
         },
         {
           "t": "mc",
           "k": "gr",
           "q": "Which sentence means “Mei is not a student either”?",
           "opts": [
-            "メイさんも {学生|がくせい}じゃありません。",
-            "メイさんは {学生|がくせい}じゃありません。",
-            "メイさんも {学生|がくせい}です。",
-            "メイさんは {学生|がくせい}ですか。"
+            "メイさんも がくせいじゃありません。",
+            "メイさんは がくせいじゃありません。",
+            "メイさんも がくせいです。",
+            "メイさんは がくせいですか。"
           ],
           "a": 0,
           "why": "も replaces は and adds “either” to a negative sentence."
@@ -8462,7 +8635,7 @@
           "t": "mc",
           "k": "gr",
           "q": "What does this sentence say?",
-          "jp": "ケンさんと メイさんは {友達|ともだち}じゃありません。",
+          "jp": "ケンさんと メイさんは ともだちじゃありません。",
           "opts": [
             "Ken and Mei are not friends.",
             "Ken and Mei are friends.",
@@ -8476,12 +8649,12 @@
           "t": "mc",
           "k": "gr",
           "q": "Mei is a student. Which answer to this question is right?",
-          "jp": "メイさんは {先生|せんせい}ですか。",
+          "jp": "メイさんは せんせいですか。",
           "opts": [
-            "いいえ、{先生|せんせい}じゃありません。{学生|がくせい}です。",
-            "はい、{学生|がくせい}です。",
-            "いいえ、{先生|せんせい}です。",
-            "はい、{先生|せんせい}じゃありません。"
+            "いいえ、せんせいじゃありません。がくせいです。",
+            "はい、がくせいです。",
+            "いいえ、せんせいです。",
+            "はい、せんせいじゃありません。"
           ],
           "a": 0,
           "why": "The question asks whether she is a teacher. She is not, so you say いいえ, then what she is."
@@ -8492,10 +8665,14 @@
           "q": "Say it in Japanese.",
           "en": "I am a teacher.",
           "a": [
+            "わたしは せんせいです。",
+            "せんせいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {先生|せんせい}です。",
             "{先生|せんせい}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8503,10 +8680,14 @@
           "q": "Say it in Japanese.",
           "en": "Ken is a high-school student.",
           "a": [
+            "ケンさんは こうこうせいです。",
+            "ケンは こうこうせいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ケンさんは {高校生|こうこうせい}です。",
             "ケンは {高校生|こうこうせい}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8514,10 +8695,14 @@
           "q": "Say it in Japanese.",
           "en": "Is Mei Chinese?",
           "a": [
+            "メイさんは ちゅうごくじんですか。",
+            "メイは ちゅうごくじんですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "メイさんは {中国人|ちゅうごくじん}ですか。",
             "メイは {中国人|ちゅうごくじん}ですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8525,15 +8710,23 @@
           "q": "Say it in Japanese.",
           "en": "Yuki is not a doctor.",
           "a": [
+            "ユキさんは いしゃじゃありません。",
+            "ユキさんは いしゃじゃないです。",
+            "ユキさんは いしゃではありません。",
+            "ユキは いしゃじゃありません。",
+            "ユキは いしゃじゃないです。",
+            "ユキは いしゃではありません。"
+          ],
+          "why": "Both じゃありません and じゃないです are polite, so both count.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ユキさんは {医者|いしゃ}じゃありません。",
             "ユキさんは {医者|いしゃ}じゃないです。",
             "ユキさんは {医者|いしゃ}ではありません。",
             "ユキは {医者|いしゃ}じゃありません。",
             "ユキは {医者|いしゃ}じゃないです。",
             "ユキは {医者|いしゃ}ではありません。"
-          ],
-          "why": "Both じゃありません and じゃないです are polite, so both count.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8552,10 +8745,14 @@
           "q": "Say it in Japanese.",
           "en": "My friend is Australian.",
           "a": [
+            "わたしの ともだちは オーストラリア{人|じん}です。",
+            "ともだちは オーストラリア{人|じん}です。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}の {友達|ともだち}は オーストラリア{人|じん}です。",
             "{友達|ともだち}は オーストラリア{人|じん}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8563,10 +8760,14 @@
           "q": "Say it in Japanese.",
           "en": "What is Mei’s major?",
           "a": [
+            "メイさんの せんこうは {何|なん}ですか。",
+            "メイの せんこうは {何|なん}ですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "メイさんの {専攻|せんこう}は {何|なん}ですか。",
             "メイの {専攻|せんこう}は {何|なん}ですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8574,9 +8775,12 @@
           "q": "Say it in Japanese.",
           "en": "Who is the teacher?",
           "a": [
-            "{先生|せんせい}は だれですか。"
+            "せんせいは だれですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{先生|せんせい}は だれですか。"
+          ]
         },
         {
           "t": "fill",
@@ -8584,9 +8788,12 @@
           "q": "Say it in Japanese.",
           "en": "It is 5:25 p.m.",
           "a": [
-            "{午後|ごご} {五時|ごじ} {二十五分|にじゅうごふん}です。"
+            "ごご ごじ にじゅうごふんです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{午後|ごご} {五時|ごじ} {二十五分|にじゅうごふん}です。"
+          ]
         },
         {
           "t": "fill",
@@ -8594,9 +8801,12 @@
           "q": "Say it in Japanese.",
           "en": "It is half past two.",
           "a": [
-            "{二時半|にじはん}です。"
+            "にじはんです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{二時半|にじはん}です。"
+          ]
         },
         {
           "t": "fill",
@@ -8604,10 +8814,14 @@
           "q": "Say it in Japanese.",
           "en": "I am twenty years old.",
           "a": [
+            "わたしは はたちです。",
+            "はたちです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {二十歳|はたち}です。",
             "{二十歳|はたち}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8615,10 +8829,14 @@
           "q": "Say it in Japanese.",
           "en": "How old is Han?",
           "a": [
+            "ハンさんは なんさいですか。",
+            "ハンは なんさいですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "ハンさんは {何歳|なんさい}ですか。",
             "ハンは {何歳|なんさい}ですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8626,10 +8844,14 @@
           "q": "Say it in Japanese.",
           "en": "My friend and I are university students.",
           "a": [
+            "わたしと ともだちは だいがくせいです。",
+            "ともだちと わたしは だいがくせいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}と {友達|ともだち}は {大学生|だいがくせい}です。",
             "{友達|ともだち}と {私|わたし}は {大学生|だいがくせい}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8637,10 +8859,14 @@
           "q": "Say it in Japanese.",
           "en": "Yes, I am a student.",
           "a": [
+            "はい、わたしは がくせいです。",
+            "はい、がくせいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "はい、{私|わたし}は {学生|がくせい}です。",
             "はい、{学生|がくせい}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -8675,48 +8901,63 @@
           "k": "nt",
           "q": "Type “three o’clock” in Japanese.",
           "a": [
-            "{三時|さんじ}"
+            "さんじ"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{三時|さんじ}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “seven o’clock” in Japanese.",
           "a": [
-            "{七時|しちじ}"
+            "しちじ"
           ],
           "why": "Seven o’clock is しちじ, not ななじ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{七時|しちじ}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “six minutes” in Japanese.",
           "a": [
-            "{六分|ろっぷん}"
+            "ろっぷん"
           ],
           "why": "Six minutes is ろっぷん, with a small っ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{六分|ろっぷん}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “five years old” in Japanese.",
           "a": [
-            "{五歳|ごさい}"
+            "ごさい"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{五歳|ごさい}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “twenty years old” in Japanese.",
           "a": [
-            "{二十歳|はたち}"
+            "はたち"
           ],
           "why": "Twenty has a word of its own: はたち.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{二十歳|はたち}"
+          ]
         },
         {
           "t": "mc",
@@ -8736,7 +8977,7 @@
           "t": "mc",
           "k": "nt",
           "q": "What time is this?",
-          "jp": "{午後|ごご} {二時|にじ} {二十五分|にじゅうごふん}です。",
+          "jp": "ごご にじ にじゅうごふんです。",
           "opts": [
             "2:25 p.m.",
             "2:15 p.m.",
@@ -8744,14 +8985,14 @@
             "12:25 p.m."
           ],
           "a": 0,
-          "why": "{午後|ごご} is p.m. and {二十五分|にじゅうごふん} is 25 minutes."
+          "why": "ごご is p.m. and にじゅうごふん is 25 minutes."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What does Han study?",
           "ctx": [
-            "ハンさんは {韓国人|かんこくじん}です。{大学生|だいがくせい}です。{専攻|せんこう}は {経済|けいざい}です。"
+            "ハンさんは かんこくじんです。だいがくせいです。せんこうは けいざいです。"
           ],
           "opts": [
             "Economics",
@@ -8760,15 +9001,15 @@
             "Japanese"
           ],
           "a": 0,
-          "why": "{専攻|せんこう} is the major, and Han’s is {経済|けいざい}, economics."
+          "why": "せんこう is the major, and Han’s is けいざい, economics."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Where is Min from?",
           "ctx": [
-            "{私|わたし}は ミンです。",
-            "{中国人|ちゅうごくじん}じゃありません。{韓国人|かんこくじん}です。"
+            "わたしは ミンです。",
+            "ちゅうごくじんじゃありません。かんこくじんです。"
           ],
           "opts": [
             "South Korea",
@@ -8777,14 +9018,14 @@
             "America"
           ],
           "a": 0,
-          "why": "じゃありません says Min is not Chinese, and {韓国人|かんこくじん} says Korean."
+          "why": "じゃありません says Min is not Chinese, and かんこくじん says Korean."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How old is Mr Yamada?",
           "ctx": [
-            "{山田|やまだ}さんは {先生|せんせい}です。{日本語|にほんご}の {先生|せんせい}です。{四十二歳|よんじゅうにさい}です。"
+            "やまださんは せんせいです。にほんごの せんせいです。よんじゅうにさいです。"
           ],
           "opts": [
             "42",
@@ -8800,8 +9041,8 @@
           "k": "rd",
           "q": "What is Ken’s job?",
           "ctx": [
-            "A：ケンさんは {学生|がくせい}ですか。",
-            "B：いいえ、{学生|がくせい}じゃありません。{会社員|かいしゃいん}です。"
+            "A：ケンさんは がくせいですか。",
+            "B：いいえ、がくせいじゃありません。かいしゃいんです。"
           ],
           "opts": [
             "Office worker",
@@ -8810,14 +9051,14 @@
             "High-school student"
           ],
           "a": 0,
-          "why": "B says no to “student”, then gives {会社員|かいしゃいん}, office worker."
+          "why": "B says no to “student”, then gives かいしゃいん, office worker."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "When does the Japanese class start?",
           "ctx": [
-            "{今|いま} {午後|ごご} {三時|さんじ}です。{日本語|にほんご}の クラスは {三時|さんじ} {半|はん}です。"
+            "いま ごご さんじです。にほんごの クラスは さんじ はんです。"
           ],
           "opts": [
             "3:30 p.m.",
@@ -8826,14 +9067,14 @@
             "4:30 p.m."
           ],
           "a": 0,
-          "why": "The time now is three; the class is at {三時半|さんじはん}, half past three."
+          "why": "The time now is three; the class is at さんじはん, half past three."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Which friend is a high-school student?",
           "ctx": [
-            "{私|わたし}の {友達|ともだち}は ユキさんと ジュンさんです。ユキさんは {大学生|だいがくせい}です。ジュンさんは {高校生|こうこうせい}です。"
+            "わたしの ともだちは ユキさんと ジュンさんです。ユキさんは だいがくせいです。ジュンさんは こうこうせいです。"
           ],
           "opts": [
             "Jun",
@@ -8842,7 +9083,7 @@
             "Neither of them"
           ],
           "a": 0,
-          "why": "{高校生|こうこうせい} means high-school student, and that is Jun."
+          "why": "こうこうせい means high-school student, and that is Jun."
         },
         {
           "t": "mc",
@@ -8865,7 +9106,7 @@
           "k": "rd",
           "q": "What is Min’s teacher’s major?",
           "ctx": [
-            "ミンさんの {先生|せんせい}は {田中|たなか}さんです。{田中|たなか}さんの {専攻|せんこう}は {歴史|れきし}です。"
+            "ミンさんの せんせいは たなかさんです。たなかさんの せんこうは れきしです。"
           ],
           "opts": [
             "History",
@@ -8874,15 +9115,15 @@
             "Japanese"
           ],
           "a": 0,
-          "why": "Read from the end: Ms Tanaka’s major is {歴史|れきし}, history."
+          "why": "Read from the end: Ms Tanaka’s major is れきし, history."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What time is it?",
           "ctx": [
-            "ケン：{今|いま} {何時|なんじ}ですか。",
-            "メイ：{十時|じゅうじ} {二十五分|にじゅうごふん}です。",
+            "ケン：いま なんじですか。",
+            "メイ：じゅうじ にじゅうごふんです。",
             "ケン：ありがとうございます。",
             "メイ：どういたしまして。"
           ],
@@ -8893,7 +9134,7 @@
             "9:25"
           ],
           "a": 0,
-          "why": "{十時|じゅうじ} is ten o’clock and {二十五分|にじゅうごふん} is 25 minutes."
+          "why": "じゅうじ is ten o’clock and にじゅうごふん is 25 minutes."
         }
       ]
     }

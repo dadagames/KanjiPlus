@@ -5,14 +5,30 @@
   "blurb": "Talk about your home and your family: what there is in a room, who is there and where things are. You learn the two verbs for “there is”, the words for positions (on, under, next to, between), the family words, how to count people and things, and how to say “nothing” and “nobody”. At the end you read about a class photo and work out who stands where.",
   "can": [
     "Say what there is in a place and who is there (あります, います)",
-    "Say where something is ({机|つくえ}の {上|うえ}に, {駅|えき}の {隣|となり}に, 〜は どこに ありますか)",
-    "Use position words: {上|うえ}, {下|した}, {中|なか}, {外|そと}, {前|まえ}, {後|うし}ろ, {横|よこ}, {隣|となり}, {間|あいだ}, {右|みぎ}, {左|ひだり}",
-    "Talk about your family and somebody else’s ({父|ちち}, お{父|とう}さん, ご{兄弟|きょうだい}は いますか)",
-    "Count people, flat things, long things, animals, books and cups ({三人|さんにん}, {二枚|にまい}, {三本|さんぼん}, {二匹|にひき}, {五冊|ごさつ}, {二杯|にはい})",
-    "Ask “how many?” ({何人|なんにん}, {何枚|なんまい}, {何冊|なんさつ} …) and name the floors of a building",
+    "Say where something is (つくえの {上|うえ}に, えきの となりに, 〜は どこに ありますか)",
+    "Use position words: {上|うえ}, {下|した}, {中|なか}, {外|そと}, {前|まえ}, {後|うし}ろ, よこ, となり, {間|あいだ}, {右|みぎ}, {左|ひだり}",
+    "Talk about your family and somebody else’s ({父|ちち}, お{父|とう}さん, ごきょうだいは いますか)",
+    "Count people, flat things, long things, animals, books and cups ({三人|さんにん}, にまい, {三本|さんぼん}, にひき, ごさつ, にはい)",
+    "Ask “how many?” ({何人|なんにん}, なんまい, なんさつ …) and name the floors of a building",
     "List examples with や, and say “nothing” and “nobody” ({何|なに}も, だれも)",
-    "Say what you have ({兄|あに}が {二人|ふたり} います, {時間|じかん}が ありません)",
+    "Say what you have (あにが {二人|ふたり} います, {時間|じかん}が ありません)",
     "Read about a photo and work out who stands where from the clues"
+  ],
+  "kanji": [
+    "上",
+    "下",
+    "左",
+    "右",
+    "前",
+    "後",
+    "午",
+    "中",
+    "外",
+    "父",
+    "母",
+    "男",
+    "女",
+    "子"
   ],
   "parts": [
     {
@@ -21,30 +37,34 @@
       "title": "Around the house",
       "sub": "Rooms, furniture, animals and plants",
       "min": 9,
-      "intro": "You already know {部屋|へや}, {家|うち}, {机|つくえ}, {椅子|いす} and テレビ. These are more words for a home, and for what you see in a garden.",
+      "intro": "You already know へや, うち, つくえ, いす and テレビ. These are more words for a home, and for what you see in a garden.",
       "items": [
         {
           "g": "Parts of a house"
         },
         {
-          "jp": "{台所|だいどころ}",
+          "jp": "だいどころ",
           "en": "kitchen",
-          "note": "Read だいどころ."
+          "note": "Read だいどころ.",
+          "old": "{台所|だいどころ}"
         },
         {
-          "jp": "{玄関|げんかん}",
+          "jp": "げんかん",
           "en": "entrance hall",
-          "note": "Read げんかん. The place where you take off your shoes."
+          "note": "Read げんかん. The place where you take off your shoes.",
+          "old": "{玄関|げんかん}"
         },
         {
-          "jp": "{庭|にわ}",
+          "jp": "にわ",
           "en": "garden",
-          "note": "Read にわ."
+          "note": "Read にわ.",
+          "old": "{庭|にわ}"
         },
         {
-          "jp": "{窓|まど}",
+          "jp": "まど",
           "en": "window",
-          "note": "Read まど."
+          "note": "Read まど.",
+          "old": "{窓|まど}"
         },
         {
           "jp": "ドア",
@@ -62,9 +82,10 @@
           "en": "table"
         },
         {
-          "jp": "{本棚|ほんだな}",
+          "jp": "ほんだな",
           "en": "bookshelf",
-          "note": "Read ほんだな."
+          "note": "Read ほんだな.",
+          "old": "{本棚|ほんだな}"
         },
         {
           "jp": "{電気|でんき}",
@@ -83,24 +104,28 @@
           "g": "Animals and plants"
         },
         {
-          "jp": "{犬|いぬ}",
+          "jp": "いぬ",
           "en": "dog",
-          "note": "Read いぬ."
+          "note": "Read いぬ.",
+          "old": "{犬|いぬ}"
         },
         {
-          "jp": "{猫|ねこ}",
+          "jp": "ねこ",
           "en": "cat",
-          "note": "Read ねこ."
+          "note": "Read ねこ.",
+          "old": "{猫|ねこ}"
         },
         {
-          "jp": "{鳥|とり}",
+          "jp": "とり",
           "en": "bird",
-          "note": "Read とり."
+          "note": "Read とり.",
+          "old": "{鳥|とり}"
         },
         {
-          "jp": "{花|はな}",
+          "jp": "はな",
           "en": "flower",
-          "note": "Read はな."
+          "note": "Read はな.",
+          "old": "{花|はな}"
         },
         {
           "jp": "{木|き}",
@@ -139,11 +164,11 @@
         },
         {
           "k": "ex",
-          "jp": "{部屋|へや}に ベッドが あります。",
+          "jp": "へやに ベッドが あります。",
           "en": "There is a bed in the room.",
           "gl": [
             [
-              "{部屋|へや}に",
+              "へやに",
               "in the room"
             ],
             [
@@ -158,22 +183,22 @@
         },
         {
           "k": "ex",
-          "jp": "{庭|にわ}に {犬|いぬ}が います。",
+          "jp": "にわに いぬが います。",
           "en": "There is a dog in the garden."
         },
         {
           "k": "ex",
-          "jp": "{教室|きょうしつ}に {学生|がくせい}が います。",
+          "jp": "きょうしつに {学生|がくせい}が います。",
           "en": "There are students in the classroom."
         },
         {
           "k": "ex",
-          "jp": "{町|まち}に {大|おお}きい {公園|こうえん}が あります。",
+          "jp": "まちに {大|おお}きい こうえんが あります。",
           "en": "There is a big park in the town."
         },
         {
           "k": "ex",
-          "jp": "{庭|にわ}に {木|き}と {花|はな}が あります。",
+          "jp": "にわに {木|き}と はなが あります。",
           "en": "There are trees and flowers in the garden."
         },
         {
@@ -186,12 +211,12 @@
         },
         {
           "k": "ex",
-          "jp": "{部屋|へや}に テレビが ありません。",
+          "jp": "へやに テレビが ありません。",
           "en": "There is no television in the room."
         },
         {
           "k": "ex",
-          "jp": "{庭|にわ}に {猫|ねこ}が いません。",
+          "jp": "にわに ねこが いません。",
           "en": "There is no cat in the garden."
         },
         {
@@ -204,17 +229,17 @@
         },
         {
           "k": "ex",
-          "jp": "{部屋|へや}に {何|なに}が ありますか。",
+          "jp": "へやに {何|なに}が ありますか。",
           "en": "What is there in the room?"
         },
         {
           "k": "ex",
-          "jp": "{庭|にわ}に だれが いますか。",
+          "jp": "にわに だれが いますか。",
           "en": "Who is in the garden?"
         },
         {
           "k": "ex",
-          "jp": "{教室|きょうしつ}に {先生|せんせい}が いますか。",
+          "jp": "きょうしつに {先生|せんせい}が いますか。",
           "en": "Is the teacher in the classroom?"
         },
         {
@@ -237,21 +262,21 @@
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {宿題|しゅくだい}が ありました。",
+          "jp": "きのうは しゅくだいが ありました。",
           "en": "I had homework yesterday."
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は {教室|きょうしつ}に {先生|せんせい}が いませんでした。",
+          "jp": "きのうは きょうしつに {先生|せんせい}が いませんでした。",
           "en": "The teacher was not in the classroom yesterday."
         },
         {
           "k": "warn",
-          "x": "Do not use です for “there is”. {部屋|へや}に ベッドです is wrong. Say {部屋|へや}に ベッドが あります."
+          "x": "Do not use です for “there is”. へやに ベッドです is wrong. Say へやに ベッドが あります."
         },
         {
           "k": "note",
-          "x": "Plants do not move by themselves, so a tree or a flower is あります: {庭|にわ}に {木|き}が あります. A fish or a bird is an animal: {魚|さかな}が います."
+          "x": "Plants do not move by themselves, so a tree or a flower is あります: にわに {木|き}が あります. A fish or a bird is an animal: さかなが います."
         },
         {
           "k": "tip",
@@ -282,7 +307,7 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{部屋|へや}に ベッドが ＿＿＿＿＿。",
+          "jp": "へやに ベッドが ＿＿＿＿＿。",
           "en": "There is a bed in the room.",
           "a": [
             "あります"
@@ -291,7 +316,7 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{庭|にわ}に {犬|いぬ}が ＿＿＿。",
+          "jp": "にわに いぬが ＿＿＿。",
           "en": "There is a dog in the garden.",
           "a": [
             "います"
@@ -300,7 +325,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{部屋|へや}＿ ベッドが あります。",
+          "jp": "へや＿ ベッドが あります。",
           "en": "There is a bed in the room.",
           "a": [
             "に"
@@ -309,7 +334,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{庭|にわ}に {猫|ねこ}＿ います。",
+          "jp": "にわに ねこ＿ います。",
           "en": "There is a cat in the garden.",
           "a": [
             "が"
@@ -320,34 +345,45 @@
           "q": "Say it in Japanese.",
           "en": "There is a big park in the town.",
           "a": [
+            "この まちに {大|おお}きい こうえんが あります。",
+            "まちに {大|おお}きい こうえんが あります。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "この {町|まち}に {大|おお}きい {公園|こうえん}が あります。",
             "{町|まち}に {大|おお}きい {公園|こうえん}が あります。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "There is no television in my room.",
           "a": [
+            "わたしの へやに テレビが ありません。",
+            "へやに テレビが ありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}の {部屋|へや}に テレビが ありません。",
             "{部屋|へや}に テレビが ありません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Is the teacher in the classroom?",
           "a": [
-            "{教室|きょうしつ}に {先生|せんせい}が いますか。"
+            "きょうしつに {先生|せんせい}が いますか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{教室|きょうしつ}に {先生|せんせい}が いますか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say no. Type your answer.",
-          "jp": "{庭|にわ}に {犬|いぬ}が いますか。",
+          "jp": "にわに いぬが いますか。",
           "a": [
             "いいえ、いません。"
           ],
@@ -357,9 +393,9 @@
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{部屋|へや}に ベッドです。",
-            "{部屋|へや}に ベッドが あります。",
-            "{部屋|へや}に ベッドが ありません。"
+            "へやに ベッドです。",
+            "へやに ベッドが あります。",
+            "へやに ベッドが ありません。"
           ],
           "a": 0
         },
@@ -368,9 +404,9 @@
           "q": "Put the words in order.",
           "en": "There is a cat in the garden.",
           "w": [
-            "{庭|にわ}",
+            "にわ",
             "に",
-            "{猫|ねこ}",
+            "ねこ",
             "が",
             "います"
           ],
@@ -392,7 +428,7 @@
               "{先生|せんせい}が います。"
             ],
             [
-              "{犬|いぬ}が いますか。",
+              "いぬが いますか。",
               "いいえ、いません。"
             ],
             [
@@ -448,14 +484,16 @@
           "note": "Read うしろ."
         },
         {
-          "jp": "{横|よこ}",
+          "jp": "よこ",
           "en": "beside, next to, the side",
-          "note": "Read よこ."
+          "note": "Read よこ.",
+          "old": "{横|よこ}"
         },
         {
-          "jp": "{隣|となり}",
+          "jp": "となり",
           "en": "next door, next to",
-          "note": "Read となり. It is for things of the same kind: {隣|となり}の {部屋|へや} is the room next door."
+          "note": "Read となり. It is for things of the same kind: となりの へや is the room next door.",
+          "old": "{隣|となり}"
         },
         {
           "jp": "{間|あいだ}",
@@ -463,9 +501,10 @@
           "note": "Read あいだ."
         },
         {
-          "jp": "{近|ちか}く",
+          "jp": "ちかく",
           "en": "near, the neighbourhood",
-          "note": "Read ちかく. It comes from {近|ちか}い."
+          "note": "Read ちかく. It comes from ちかい.",
+          "old": "{近|ちか}く"
         },
         {
           "g": "Right and left"
@@ -484,24 +523,28 @@
           "g": "Floors of a building"
         },
         {
-          "jp": "{一階|いっかい}",
+          "jp": "いっかい",
           "en": "first floor, ground floor",
-          "note": "Read いっかい."
+          "note": "Read いっかい.",
+          "old": "{一階|いっかい}"
         },
         {
-          "jp": "{二階|にかい}",
+          "jp": "にかい",
           "en": "second floor",
-          "note": "Read にかい."
+          "note": "Read にかい.",
+          "old": "{二階|にかい}"
         },
         {
-          "jp": "{三階|さんがい}",
+          "jp": "さんがい",
           "en": "third floor",
-          "note": "Read さんがい. Special: かい turns into がい."
+          "note": "Read さんがい. Special: かい turns into がい.",
+          "old": "{三階|さんがい}"
         },
         {
-          "jp": "{何階|なんがい}",
+          "jp": "なんがい",
           "en": "which floor?",
-          "note": "Read なんがい."
+          "note": "Read なんがい.",
+          "old": "{何階|なんがい}"
         }
       ]
     },
@@ -548,15 +591,15 @@
               "behind"
             ],
             [
-              "{横|よこ}",
+              "よこ",
               "beside"
             ],
             [
-              "{隣|となり}",
+              "となり",
               "next to"
             ],
             [
-              "{近|ちか}く",
+              "ちかく",
               "near"
             ],
             [
@@ -567,11 +610,11 @@
         },
         {
           "k": "ex",
-          "jp": "{机|つくえ}の {上|うえ}に {本|ほん}が あります。",
+          "jp": "つくえの {上|うえ}に {本|ほん}が あります。",
           "en": "There is a book on the desk.",
           "gl": [
             [
-              "{机|つくえ}の {上|うえ}に",
+              "つくえの {上|うえ}に",
               "on the desk"
             ],
             [
@@ -591,32 +634,32 @@
         },
         {
           "k": "ex",
-          "jp": "{椅子|いす}の {下|した}に {猫|ねこ}が います。",
+          "jp": "いすの {下|した}に ねこが います。",
           "en": "There is a cat under the chair."
         },
         {
           "k": "ex",
-          "jp": "{学校|がっこう}の {前|まえ}に {公園|こうえん}が あります。",
+          "jp": "{学校|がっこう}の {前|まえ}に こうえんが あります。",
           "en": "There is a park in front of the school."
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}の {後|うし}ろに {銀行|ぎんこう}が あります。",
+          "jp": "えきの {後|うし}ろに ぎんこうが あります。",
           "en": "There is a bank behind the station."
         },
         {
           "k": "ex",
-          "jp": "ケンさんの {隣|となり}に メイさんが います。",
+          "jp": "ケンさんの となりに メイさんが います。",
           "en": "Mei is next to Ken."
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}の {近|ちか}くに {店|みせ}が あります。",
+          "jp": "えきの ちかくに みせが あります。",
           "en": "There is a shop near the station."
         },
         {
           "k": "ex",
-          "jp": "{家|いえ}の {外|そと}に {車|くるま}が あります。",
+          "jp": "いえの {外|そと}に {車|くるま}が あります。",
           "en": "There is a car outside the house."
         },
         {
@@ -629,7 +672,7 @@
         },
         {
           "k": "ex",
-          "jp": "{銀行|ぎんこう}と {郵便局|ゆうびんきょく}の {間|あいだ}に {喫茶店|きっさてん}が あります。",
+          "jp": "ぎんこうと ゆうびんきょくの {間|あいだ}に きっさてんが あります。",
           "en": "There is a café between the bank and the post office."
         },
         {
@@ -638,7 +681,7 @@
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}の {右|みぎ}に {銀行|ぎんこう}が あります。",
+          "jp": "えきの {右|みぎ}に ぎんこうが あります。",
           "en": "There is a bank on the right of the station."
         },
         {
@@ -652,17 +695,17 @@
         },
         {
           "k": "warn",
-          "x": "Do not forget の between the thing and the position word. Say {机|つくえ}の {上|うえ}, never {机|つくえ} {上|うえ}."
+          "x": "Do not forget の between the thing and the position word. Say つくえの {上|うえ}, never つくえ {上|うえ}."
         },
         {
           "k": "tip",
-          "x": "{隣|となり} is for things of the same kind (a room next to a room, a person next to a person). {横|よこ} is more general and means “at the side of”."
+          "x": "となり is for things of the same kind (a room next to a room, a person next to a person). よこ is more general and means “at the side of”."
         }
       ],
       "exercises": [
         {
           "t": "mc",
-          "q": "What does {机|つくえ}の {下|した} mean?",
+          "q": "What does つくえの {下|した} mean?",
           "opts": [
             "under the desk",
             "on the desk",
@@ -673,7 +716,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{机|つくえ}の ＿＿に {本|ほん}が あります。",
+          "jp": "つくえの ＿＿に {本|ほん}が あります。",
           "en": "There is a book on the desk.",
           "a": [
             "{上|うえ}"
@@ -693,7 +736,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{椅子|いす}＿ {下|した}に {猫|ねこ}が います。",
+          "jp": "いす＿ {下|した}に ねこが います。",
           "en": "There is a cat under the chair.",
           "a": [
             "の"
@@ -704,36 +747,48 @@
           "q": "Say it in Japanese.",
           "en": "There is a book on the desk.",
           "a": [
-            "{机|つくえ}の {上|うえ}に {本|ほん}が あります。"
+            "つくえの {上|うえ}に {本|ほん}が あります。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{机|つくえ}の {上|うえ}に {本|ほん}が あります。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "There is a cat under the chair.",
           "a": [
-            "{椅子|いす}の {下|した}に {猫|ねこ}が います。"
+            "いすの {下|した}に ねこが います。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{椅子|いす}の {下|した}に {猫|ねこ}が います。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "There is a park in front of the school.",
           "a": [
-            "{学校|がっこう}の {前|まえ}に {公園|こうえん}が あります。"
+            "{学校|がっこう}の {前|まえ}に こうえんが あります。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{学校|がっこう}の {前|まえ}に {公園|こうえん}が あります。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "There is a shop near the station.",
           "a": [
-            "{駅|えき}の {近|ちか}くに {店|みせ}が あります。"
+            "えきの ちかくに みせが あります。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{駅|えき}の {近|ちか}くに {店|みせ}が あります。"
+          ]
         },
         {
           "t": "mc",
@@ -741,7 +796,7 @@
           "opts": [
             "{間|あいだ}",
             "{前|まえ}",
-            "{隣|となり}"
+            "となり"
           ],
           "a": 0
         },
@@ -749,9 +804,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{銀行|ぎんこう}の {右|みぎ}に {駅|えき}が あります。",
-            "{銀行|ぎんこう}の {右|みぎ}が {駅|えき}に あります。",
-            "{銀行|ぎんこう}{右|みぎ}に {駅|えき}が あります。"
+            "ぎんこうの {右|みぎ}に えきが あります。",
+            "ぎんこうの {右|みぎ}が えきに あります。",
+            "ぎんこう{右|みぎ}に えきが あります。"
           ],
           "a": 0
         },
@@ -761,7 +816,7 @@
           "opts": [
             "{後|うし}ろ",
             "{前|まえ}",
-            "{横|よこ}"
+            "よこ"
           ],
           "a": 0
         },
@@ -770,11 +825,11 @@
           "q": "Put the words in order.",
           "en": "There is a bank next to the post office.",
           "w": [
-            "{郵便局|ゆうびんきょく}",
+            "ゆうびんきょく",
             "の",
-            "{隣|となり}",
+            "となり",
             "に",
-            "{銀行|ぎんこう}",
+            "ぎんこう",
             "が",
             "あります"
           ],
@@ -808,7 +863,7 @@
         {
           "t": "mc",
           "q": "Where is the cat?",
-          "jp": "かばんの {中|なか}に {猫|ねこ}が います。",
+          "jp": "かばんの {中|なか}に ねこが います。",
           "opts": [
             "Inside the bag",
             "On the bag",
@@ -827,31 +882,31 @@
       "blocks": [
         {
           "k": "p",
-          "x": "So far you said what **there is** in a place: {部屋|へや}に {本|ほん}が あります. Now you talk about a thing that you **both know**, and say **where it is**. The thing becomes the topic with **は**, and the place follows."
+          "x": "So far you said what **there is** in a place: へやに {本|ほん}が あります. Now you talk about a thing that you **both know**, and say **where it is**. The thing becomes the topic with **は**, and the place follows."
         },
         {
           "k": "ex",
-          "jp": "{部屋|へや}に {本|ほん}が あります。",
+          "jp": "へやに {本|ほん}が あります。",
           "en": "There is a book in the room. (new information: が)"
         },
         {
           "k": "ex",
-          "jp": "{本|ほん}は {部屋|へや}に あります。",
+          "jp": "{本|ほん}は へやに あります。",
           "en": "The book is in the room. (you both know the book: は)"
         },
         {
           "k": "ex",
-          "jp": "{本|ほん}は {机|つくえ}の {上|うえ}に あります。",
+          "jp": "{本|ほん}は つくえの {上|うえ}に あります。",
           "en": "The book is on the desk."
         },
         {
           "k": "ex",
-          "jp": "{猫|ねこ}は {椅子|いす}の {下|した}に います。",
+          "jp": "ねこは いすの {下|した}に います。",
           "en": "The cat is under the chair."
         },
         {
           "k": "ex",
-          "jp": "{先生|せんせい}は {教室|きょうしつ}に います。",
+          "jp": "{先生|せんせい}は きょうしつに います。",
           "en": "The teacher is in the classroom."
         },
         {
@@ -860,7 +915,7 @@
         },
         {
           "k": "ex",
-          "jp": "{猫|ねこ}は どこに いますか。",
+          "jp": "ねこは どこに いますか。",
           "en": "Where is the cat?"
         },
         {
@@ -870,27 +925,27 @@
         },
         {
           "k": "ex",
-          "jp": "{二階|にかい}に あります。",
+          "jp": "にかいに あります。",
           "en": "It is on the second floor."
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}は どこですか。",
+          "jp": "えきは どこですか。",
           "en": "Where is the station?"
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}は あそこです。",
+          "jp": "えきは あそこです。",
           "en": "The station is over there."
         },
         {
           "k": "ex",
-          "jp": "{駅|えき}は {銀行|ぎんこう}の {隣|となり}です。",
+          "jp": "えきは ぎんこうの となりです。",
           "en": "The station is next to the bank."
         },
         {
           "k": "note",
-          "x": "To ask where a thing is, you can say どこに ありますか or どこですか. When the answer is a place or a position, you can end with です: {駅|えき}は {銀行|ぎんこう}の {隣|となり}です."
+          "x": "To ask where a thing is, you can say どこに ありますか or どこですか. When the answer is a place or a position, you can end with です: えきは ぎんこうの となりです."
         },
         {
           "k": "h",
@@ -902,17 +957,17 @@
         },
         {
           "k": "ex",
-          "jp": "{庭|にわ}に {犬|いぬ}が います。",
+          "jp": "にわに いぬが います。",
           "en": "There is a dog in the garden. (news)"
         },
         {
           "k": "ex",
-          "jp": "{犬|いぬ}は どこに いますか。",
+          "jp": "いぬは どこに いますか。",
           "en": "Where is the dog? (we both know the dog)"
         },
         {
           "k": "tip",
-          "x": "Answer a question with the same verb: {猫|ねこ}は どこに いますか。 {椅子|いす}の {下|した}に います。"
+          "x": "Answer a question with the same verb: ねこは どこに いますか。 いすの {下|した}に います。"
         }
       ],
       "exercises": [
@@ -920,16 +975,16 @@
           "t": "mc",
           "q": "Which sentence means “The book is on the desk”?",
           "opts": [
-            "{本|ほん}は {机|つくえ}の {上|うえ}に あります。",
-            "{本|ほん}が {机|つくえ}の {上|うえ}に あります。",
-            "{机|つくえ}は {本|ほん}の {上|うえ}に あります。"
+            "{本|ほん}は つくえの {上|うえ}に あります。",
+            "{本|ほん}が つくえの {上|うえ}に あります。",
+            "つくえは {本|ほん}の {上|うえ}に あります。"
           ],
           "a": 0
         },
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{猫|ねこ}＿ {椅子|いす}の {下|した}に います。",
+          "jp": "ねこ＿ いすの {下|した}に います。",
           "en": "The cat is under the chair.",
           "a": [
             "は"
@@ -938,7 +993,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{庭|にわ}に {猫|ねこ}＿ います。",
+          "jp": "にわに ねこ＿ います。",
           "en": "There is a cat in the garden.",
           "a": [
             "が"
@@ -958,48 +1013,66 @@
           "q": "Say it in Japanese.",
           "en": "Where is the cat?",
           "a": [
-            "{猫|ねこ}は どこに いますか。"
+            "ねこは どこに いますか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{猫|ねこ}は どこに いますか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "The station is over there.",
           "a": [
-            "{駅|えき}は あそこです。"
+            "えきは あそこです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{駅|えき}は あそこです。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "The teacher is in the classroom.",
           "a": [
-            "{先生|せんせい}は {教室|きょうしつ}に います。"
+            "{先生|せんせい}は きょうしつに います。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{先生|せんせい}は {教室|きょうしつ}に います。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "The toilet is on the second floor.",
           "a": [
-            "トイレは {二階|にかい}に あります。"
+            "トイレは にかいに あります。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "トイレは {二階|にかい}に あります。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say that it is on the first floor. Type your answer.",
           "jp": "トイレは どこに ありますか。",
           "a": [
+            "トイレは いっかいに あります。",
+            "トイレは いっかいです。",
+            "いっかいに あります。",
+            "いっかいです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "トイレは {一階|いっかい}に あります。",
             "トイレは {一階|いっかい}です。",
             "{一階|いっかい}に あります。",
             "{一階|いっかい}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
@@ -1016,7 +1089,7 @@
           "q": "Put the words in order.",
           "en": "Where is the post office?",
           "w": [
-            "{郵便局|ゆうびんきょく}",
+            "ゆうびんきょく",
             "は",
             "どこ",
             "です",
@@ -1031,9 +1104,9 @@
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{先生|せんせい}は {図書館|としょかん}に います。",
-            "{先生|せんせい}は {図書館|としょかん}に あります。",
-            "{先生|せんせい}が {図書館|としょかん}です。"
+            "{先生|せんせい}は としょかんに います。",
+            "{先生|せんせい}は としょかんに あります。",
+            "{先生|せんせい}が としょかんです。"
           ],
           "a": 0
         },
@@ -1042,20 +1115,20 @@
           "q": "Match each question to its answer.",
           "pairs": [
             [
-              "{猫|ねこ}は どこに いますか。",
-              "{椅子|いす}の {下|した}に います。"
+              "ねこは どこに いますか。",
+              "いすの {下|した}に います。"
             ],
             [
               "{本|ほん}は どこに ありますか。",
-              "{机|つくえ}の {上|うえ}に あります。"
+              "つくえの {上|うえ}に あります。"
             ],
             [
-              "{駅|えき}は どこですか。",
+              "えきは どこですか。",
               "あそこです。"
             ],
             [
               "{先生|せんせい}は どこに いますか。",
-              "{教室|きょうしつ}に います。"
+              "きょうしつに います。"
             ]
           ]
         }
@@ -1093,22 +1166,25 @@
           "note": "Read なんにん."
         },
         {
-          "g": "Flat things: {枚|まい}"
+          "g": "Flat things: まい"
         },
         {
-          "jp": "{一枚|いちまい}",
+          "jp": "いちまい",
           "en": "one sheet",
-          "note": "Read いちまい. {枚|まい} counts flat things: paper, tickets, photos, shirts."
+          "note": "Read いちまい. まい counts flat things: paper, tickets, photos, shirts.",
+          "old": "{一枚|いちまい}"
         },
         {
-          "jp": "{二枚|にまい}",
+          "jp": "にまい",
           "en": "two sheets",
-          "note": "Read にまい."
+          "note": "Read にまい.",
+          "old": "{二枚|にまい}"
         },
         {
-          "jp": "{何枚|なんまい}",
+          "jp": "なんまい",
           "en": "how many sheets?",
-          "note": "Read なんまい."
+          "note": "Read なんまい.",
+          "old": "{何枚|なんまい}"
         },
         {
           "g": "Long thin things: {本|ほん}"
@@ -1134,99 +1210,115 @@
           "note": "Read なんぼん."
         },
         {
-          "g": "Small animals: {匹|ひき}"
+          "g": "Small animals: ひき"
         },
         {
-          "jp": "{一匹|いっぴき}",
+          "jp": "いっぴき",
           "en": "one small animal",
-          "note": "Read いっぴき. {匹|ひき} counts cats, dogs, fish and insects. Special."
+          "note": "Read いっぴき. ひき counts cats, dogs, fish and insects. Special.",
+          "old": "{一匹|いっぴき}"
         },
         {
-          "jp": "{二匹|にひき}",
+          "jp": "にひき",
           "en": "two small animals",
-          "note": "Read にひき."
+          "note": "Read にひき.",
+          "old": "{二匹|にひき}"
         },
         {
-          "jp": "{三匹|さんびき}",
+          "jp": "さんびき",
           "en": "three small animals",
-          "note": "Read さんびき. Special: ひき turns into びき."
+          "note": "Read さんびき. Special: ひき turns into びき.",
+          "old": "{三匹|さんびき}"
         },
         {
-          "jp": "{何匹|なんびき}",
+          "jp": "なんびき",
           "en": "how many small animals?",
-          "note": "Read なんびき."
+          "note": "Read なんびき.",
+          "old": "{何匹|なんびき}"
         },
         {
-          "g": "Machines and vehicles: {台|だい}"
+          "g": "Machines and vehicles: だい"
         },
         {
-          "jp": "{一台|いちだい}",
+          "jp": "いちだい",
           "en": "one machine",
-          "note": "Read いちだい. {台|だい} counts cars, bicycles, televisions and computers."
+          "note": "Read いちだい. だい counts cars, bicycles, televisions and computers.",
+          "old": "{一台|いちだい}"
         },
         {
-          "jp": "{何台|なんだい}",
+          "jp": "なんだい",
           "en": "how many machines?",
-          "note": "Read なんだい."
+          "note": "Read なんだい.",
+          "old": "{何台|なんだい}"
         },
         {
-          "g": "Books: {冊|さつ}"
+          "g": "Books: さつ"
         },
         {
-          "jp": "{一冊|いっさつ}",
+          "jp": "いっさつ",
           "en": "one book",
-          "note": "Read いっさつ. Special."
+          "note": "Read いっさつ. Special.",
+          "old": "{一冊|いっさつ}"
         },
         {
-          "jp": "{二冊|にさつ}",
+          "jp": "にさつ",
           "en": "two books",
-          "note": "Read にさつ."
+          "note": "Read にさつ.",
+          "old": "{二冊|にさつ}"
         },
         {
-          "jp": "{何冊|なんさつ}",
+          "jp": "なんさつ",
           "en": "how many books?",
-          "note": "Read なんさつ."
+          "note": "Read なんさつ.",
+          "old": "{何冊|なんさつ}"
         },
         {
-          "g": "Small things: {個|こ}"
+          "g": "Small things: こ"
         },
         {
-          "jp": "{一個|いっこ}",
+          "jp": "いっこ",
           "en": "one piece",
-          "note": "Read いっこ. {個|こ} counts small round things: apples, eggs, sweets."
+          "note": "Read いっこ. こ counts small round things: apples, eggs, sweets.",
+          "old": "{一個|いっこ}"
         },
         {
-          "jp": "{二個|にこ}",
+          "jp": "にこ",
           "en": "two pieces",
-          "note": "Read にこ."
+          "note": "Read にこ.",
+          "old": "{二個|にこ}"
         },
         {
-          "jp": "{何個|なんこ}",
+          "jp": "なんこ",
           "en": "how many pieces?",
-          "note": "Read なんこ."
+          "note": "Read なんこ.",
+          "old": "{何個|なんこ}"
         },
         {
-          "g": "Cups and glasses: {杯|はい}"
+          "g": "Cups and glasses: はい"
         },
         {
-          "jp": "{一杯|いっぱい}",
+          "jp": "いっぱい",
           "en": "one cup",
-          "note": "Read いっぱい. {杯|はい} counts cups and glasses of a drink."
+          "note": "Read いっぱい. はい counts cups and glasses of a drink.",
+          "old": "{一杯|いっぱい}"
         },
         {
-          "jp": "{二杯|にはい}",
+          "jp": "にはい",
           "en": "two cups",
-          "note": "Read にはい."
+          "note": "Read にはい.",
+          "old": "{二杯|にはい}"
         },
         {
-          "jp": "{三杯|さんばい}",
+          "jp": "さんばい",
           "en": "three cups",
-          "note": "Read さんばい. Special: はい turns into ばい."
+          "note": "Read さんばい. Special: はい turns into ばい.",
+          "old": "{三杯|さんばい}"
         },
         {
-          "jp": "{何杯|なんばい}",
+          "jp": "なんばい",
           "en": "how many cups?",
-          "note": "Read なんばい."
+          "note": "Read なんばい.",
+          "old": "{何杯|なんばい}"
         }
       ]
     },
@@ -1243,11 +1335,11 @@
         },
         {
           "k": "ex",
-          "jp": "{部屋|へや}に {学生|がくせい}が {三人|さんにん} います。",
+          "jp": "へやに {学生|がくせい}が {三人|さんにん} います。",
           "en": "There are three students in the room.",
           "gl": [
             [
-              "{部屋|へや}に",
+              "へやに",
               "in the room"
             ],
             [
@@ -1266,37 +1358,37 @@
         },
         {
           "k": "ex",
-          "jp": "{庭|にわ}に {猫|ねこ}が {二匹|にひき} います。",
+          "jp": "にわに ねこが にひき います。",
           "en": "There are two cats in the garden."
         },
         {
           "k": "ex",
-          "jp": "{机|つくえ}の {上|うえ}に {本|ほん}が {五冊|ごさつ} あります。",
+          "jp": "つくえの {上|うえ}に {本|ほん}が ごさつ あります。",
           "en": "There are five books on the desk."
         },
         {
           "k": "ex",
-          "jp": "{車|くるま}が {一台|いちだい} あります。",
+          "jp": "{車|くるま}が いちだい あります。",
           "en": "There is one car."
         },
         {
           "k": "ex",
-          "jp": "{切符|きっぷ}を {二枚|にまい} ください。",
+          "jp": "きっぷを にまい ください。",
           "en": "Two tickets, please."
         },
         {
           "k": "ex",
-          "jp": "りんごを {三個|さんこ} {買|か}いました。",
+          "jp": "りんごを さんこ かいました。",
           "en": "I bought three apples."
         },
         {
           "k": "ex",
-          "jp": "コーヒーを {二杯|にはい} {飲|の}みました。",
+          "jp": "コーヒーを にはい のみました。",
           "en": "I drank two cups of coffee."
         },
         {
           "k": "ex",
-          "jp": "{鉛筆|えんぴつ}が {五本|ごほん} あります。",
+          "jp": "えんぴつが {五本|ごほん} あります。",
           "en": "There are five pencils."
         },
         {
@@ -1319,12 +1411,12 @@
         },
         {
           "k": "ex",
-          "jp": "{本|ほん}が {何冊|なんさつ} ありますか。",
+          "jp": "{本|ほん}が なんさつ ありますか。",
           "en": "How many books are there?"
         },
         {
           "k": "ex",
-          "jp": "{犬|いぬ}が {何匹|なんびき} いますか。",
+          "jp": "いぬが なんびき いますか。",
           "en": "How many dogs are there?"
         },
         {
@@ -1343,7 +1435,7 @@
               "people"
             ],
             [
-              "{枚|まい}",
+              "まい",
               "flat things"
             ],
             [
@@ -1351,23 +1443,23 @@
               "long thin things"
             ],
             [
-              "{匹|ひき}",
+              "ひき",
               "small animals"
             ],
             [
-              "{台|だい}",
+              "だい",
               "machines, vehicles"
             ],
             [
-              "{冊|さつ}",
+              "さつ",
               "books"
             ],
             [
-              "{個|こ}",
+              "こ",
               "small things"
             ],
             [
-              "{杯|はい}",
+              "はい",
               "cups, glasses"
             ]
           ]
@@ -1384,29 +1476,29 @@
           "k": "table",
           "head": [
             "{本|ほん}",
-            "{匹|ひき}",
-            "{杯|はい}"
+            "ひき",
+            "はい"
           ],
           "rows": [
             [
               "{一本|いっぽん}",
-              "{一匹|いっぴき}",
-              "{一杯|いっぱい}"
+              "いっぴき",
+              "いっぱい"
             ],
             [
               "{二本|にほん}",
-              "{二匹|にひき}",
-              "{二杯|にはい}"
+              "にひき",
+              "にはい"
             ],
             [
               "{三本|さんぼん}",
-              "{三匹|さんびき}",
-              "{三杯|さんばい}"
+              "さんびき",
+              "さんばい"
             ],
             [
               "{何本|なんぼん}",
-              "{何匹|なんびき}",
-              "{何杯|なんばい}"
+              "なんびき",
+              "なんばい"
             ]
           ]
         },
@@ -1416,7 +1508,7 @@
         },
         {
           "k": "warn",
-          "x": "The number and the counter take no particle of their own. Say {猫|ねこ}が {二匹|にひき} います, not {猫|ねこ}が {二匹|にひき}が います."
+          "x": "The number and the counter take no particle of their own. Say ねこが にひき います, not ねこが にひきが います."
         }
       ],
       "exercises": [
@@ -1424,9 +1516,9 @@
           "t": "mc",
           "q": "Which counter do you use for cats?",
           "opts": [
-            "{匹|ひき}",
+            "ひき",
             "{本|ほん}",
-            "{枚|まい}"
+            "まい"
           ],
           "a": 0
         },
@@ -1434,9 +1526,9 @@
           "t": "mc",
           "q": "Which counter do you use for tickets?",
           "opts": [
-            "{枚|まい}",
-            "{冊|さつ}",
-            "{台|だい}"
+            "まい",
+            "さつ",
+            "だい"
           ],
           "a": 0
         },
@@ -1444,16 +1536,16 @@
           "t": "mc",
           "q": "Which counter do you use for books?",
           "opts": [
-            "{冊|さつ}",
-            "{枚|まい}",
-            "{個|こ}"
+            "さつ",
+            "まい",
+            "こ"
           ],
           "a": 0
         },
         {
           "t": "fill",
           "q": "Type the missing counter.",
-          "jp": "{部屋|へや}に {学生|がくせい}が {三|さん}＿ います。",
+          "jp": "へやに {学生|がくせい}が {三|さん}＿ います。",
           "en": "There are three students in the room.",
           "a": [
             "{人|にん}"
@@ -1463,51 +1555,68 @@
         {
           "t": "fill",
           "q": "Type the missing counter.",
-          "jp": "{庭|にわ}に {猫|ねこ}が {二|に}＿ います。",
+          "jp": "にわに ねこが {二|に}＿ います。",
           "en": "There are two cats in the garden.",
           "a": [
-            "{匹|ひき}"
+            "ひき"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{匹|ひき}"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the missing counter.",
-          "jp": "{机|つくえ}の {上|うえ}に {本|ほん}が {五|ご}＿ あります。",
+          "jp": "つくえの {上|うえ}に {本|ほん}が {五|ご}＿ あります。",
           "en": "There are five books on the desk.",
           "a": [
-            "{冊|さつ}"
+            "さつ"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{冊|さつ}"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Two tickets, please.",
           "a": [
-            "{切符|きっぷ}を {二枚|にまい} ください。"
+            "きっぷを にまい ください。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{切符|きっぷ}を {二枚|にまい} ください。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I bought three apples.",
           "a": [
+            "わたしは りんごを さんこ かいました。",
+            "りんごを さんこ かいました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は りんごを {三個|さんこ} {買|か}いました。",
             "りんごを {三個|さんこ} {買|か}いました。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I drank two cups of coffee.",
           "a": [
+            "わたしは コーヒーを にはい のみました。",
+            "コーヒーを にはい のみました。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は コーヒーを {二杯|にはい} {飲|の}みました。",
             "コーヒーを {二杯|にはい} {飲|の}みました。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -1557,11 +1666,11 @@
           "q": "Put the words in order.",
           "en": "There are three cats in the garden.",
           "w": [
-            "{庭|にわ}",
+            "にわ",
             "に",
-            "{猫|ねこ}",
+            "ねこ",
             "が",
-            "{三匹|さんびき}",
+            "さんびき",
             "います"
           ],
           "x": [
@@ -1578,15 +1687,15 @@
               "people"
             ],
             [
-              "{匹|ひき}",
+              "ひき",
               "small animals"
             ],
             [
-              "{冊|さつ}",
+              "さつ",
               "books"
             ],
             [
-              "{枚|まい}",
+              "まい",
               "flat things"
             ]
           ]
@@ -1623,22 +1732,22 @@
         },
         {
           "k": "ex",
-          "jp": "{机|つくえ}の {上|うえ}に {本|ほん}や ノートが あります。",
+          "jp": "つくえの {上|うえ}に {本|ほん}や ノートが あります。",
           "en": "There are books, notebooks and so on on the desk."
         },
         {
           "k": "ex",
-          "jp": "かばんの {中|なか}に ペンや {鉛筆|えんぴつ}が あります。",
+          "jp": "かばんの {中|なか}に ペンや えんぴつが あります。",
           "en": "There are pens, pencils and so on in the bag."
         },
         {
           "k": "ex",
-          "jp": "{日曜日|にちようび}は {買|か}い{物|もの}や {掃除|そうじ}を しました。",
+          "jp": "にちようびは かいものや そうじを しました。",
           "en": "On Sunday I did the shopping, the cleaning and so on."
         },
         {
           "k": "ex",
-          "jp": "{庭|にわ}に {犬|いぬ}や {猫|ねこ}が います。",
+          "jp": "にわに いぬや ねこが います。",
           "en": "There are dogs, cats and so on in the garden."
         },
         {
@@ -1651,22 +1760,22 @@
         },
         {
           "k": "ex",
-          "jp": "{部屋|へや}に {何|なに}も ありません。",
+          "jp": "へやに {何|なに}も ありません。",
           "en": "There is nothing in the room."
         },
         {
           "k": "ex",
-          "jp": "{教室|きょうしつ}に だれも いません。",
+          "jp": "きょうしつに だれも いません。",
           "en": "There is nobody in the classroom."
         },
         {
           "k": "ex",
-          "jp": "{今朝|けさ}は {何|なに}も {食|た}べませんでした。",
+          "jp": "けさは {何|なに}も {食|た}べませんでした。",
           "en": "I did not eat anything this morning."
         },
         {
           "k": "ex",
-          "jp": "{昨日|きのう}は だれも {来|き}ませんでした。",
+          "jp": "きのうは だれも {来|き}ませんでした。",
           "en": "Nobody came yesterday."
         },
         {
@@ -1679,7 +1788,7 @@
         },
         {
           "k": "ex",
-          "jp": "{週末|しゅうまつ}は どこへも {行|い}きませんでした。",
+          "jp": "しゅうまつは どこへも {行|い}きませんでした。",
           "en": "I did not go anywhere at the weekend."
         },
         {
@@ -1689,7 +1798,7 @@
         },
         {
           "k": "warn",
-          "x": "{何|なに}も always needs a negative verb. {部屋|へや}に {何|なに}も あります is wrong. Say {部屋|へや}に {何|なに}も ありません."
+          "x": "{何|なに}も always needs a negative verb. へやに {何|なに}も あります is wrong. Say へやに {何|なに}も ありません."
         },
         {
           "k": "tip",
@@ -1720,7 +1829,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{机|つくえ}の {上|うえ}に {本|ほん}＿ ノートが あります。",
+          "jp": "つくえの {上|うえ}に {本|ほん}＿ ノートが あります。",
           "en": "On the desk there are books, notebooks and so on.",
           "a": [
             "や"
@@ -1729,7 +1838,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{部屋|へや}に ＿＿ ありません。",
+          "jp": "へやに ＿＿ ありません。",
           "en": "There is nothing in the room.",
           "a": [
             "{何|なに}も"
@@ -1739,7 +1848,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "{教室|きょうしつ}に ＿＿＿ いません。",
+          "jp": "きょうしつに ＿＿＿ いません。",
           "en": "There is nobody in the classroom.",
           "a": [
             "だれも"
@@ -1751,54 +1860,70 @@
           "q": "Say it in Japanese.",
           "en": "There is nothing in the room.",
           "a": [
+            "この へやに {何|なに}も ありません。",
+            "へやに {何|なに}も ありません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "この {部屋|へや}に {何|なに}も ありません。",
             "{部屋|へや}に {何|なに}も ありません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "There is nobody in the garden.",
           "a": [
-            "{庭|にわ}に だれも いません。"
+            "にわに だれも いません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{庭|にわ}に だれも いません。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I did not eat anything this morning.",
           "a": [
+            "わたしは けさは {何|なに}も {食|た}べませんでした。",
+            "わたしは けさ {何|なに}も {食|た}べませんでした。",
+            "けさは {何|なに}も {食|た}べませんでした。",
+            "けさ {何|なに}も {食|た}べませんでした。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {今朝|けさ}は {何|なに}も {食|た}べませんでした。",
             "{私|わたし}は {今朝|けさ} {何|なに}も {食|た}べませんでした。",
             "{今朝|けさ}は {何|なに}も {食|た}べませんでした。",
             "{今朝|けさ} {何|なに}も {食|た}べませんでした。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I did not go anywhere at the weekend.",
           "a": [
-            "{週末|しゅうまつ}は どこへも {行|い}きませんでした。"
+            "しゅうまつは どこへも {行|い}きませんでした。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{週末|しゅうまつ}は どこへも {行|い}きませんでした。"
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{部屋|へや}に {何|なに}も あります。",
-            "{部屋|へや}に {何|なに}も ありません。",
-            "{部屋|へや}に {何|なに}が ありますか。"
+            "へやに {何|なに}も あります。",
+            "へやに {何|なに}も ありません。",
+            "へやに {何|なに}が ありますか。"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "What does {昨日|きのう}は だれも {来|き}ませんでした mean?",
+          "q": "What does きのうは だれも {来|き}ませんでした mean?",
           "opts": [
             "Nobody came yesterday.",
             "Everybody came yesterday.",
@@ -1811,7 +1936,7 @@
           "q": "Put the words in order.",
           "en": "There is nothing on the desk.",
           "w": [
-            "{机|つくえ}",
+            "つくえ",
             "の",
             "{上|うえ}",
             "に",
@@ -1826,7 +1951,7 @@
         {
           "t": "fill",
           "q": "Nothing is there. Type your answer.",
-          "jp": "{机|つくえ}の {上|うえ}に {何|なに}が ありますか。",
+          "jp": "つくえの {上|うえ}に {何|なに}が ありますか。",
           "a": [
             "{何|なに}も ありません。"
           ],
@@ -1840,20 +1965,22 @@
       "title": "Family",
       "sub": "Talk about your own family, and ask about somebody else’s",
       "min": 9,
-      "intro": "Japanese has **two sets of words for the family**. When you talk about **your own family** to somebody outside it, you use the plain words: {父|ちち}, {母|はは}, {兄|あに}, {姉|あね}. When you talk about **somebody else’s family**, you use the polite words with **さん**: お{父|とう}さん, お{母|かあ}さん, お{兄|にい}さん, お{姉|ねえ}さん. The polite words are also what you call your own relatives when you speak to them. Kanji for the family words are common in everyday life, so look at them closely.",
+      "intro": "Japanese has **two sets of words for the family**. When you talk about **your own family** to somebody outside it, you use the plain words: {父|ちち}, {母|はは}, あに, あね. When you talk about **somebody else’s family**, you use the polite words with **さん**: お{父|とう}さん, お{母|かあ}さん, おにいさん, おねえさん. The polite words are also what you call your own relatives when you speak to them. Kanji for the family words are common in everyday life, so look at them closely.",
       "items": [
         {
           "g": "Your own family"
         },
         {
-          "jp": "{家族|かぞく}",
+          "jp": "かぞく",
           "en": "family",
-          "note": "Read かぞく."
+          "note": "Read かぞく.",
+          "old": "{家族|かぞく}"
         },
         {
-          "jp": "{両親|りょうしん}",
+          "jp": "りょうしん",
           "en": "parents",
-          "note": "Read りょうしん."
+          "note": "Read りょうしん.",
+          "old": "{両親|りょうしん}"
         },
         {
           "jp": "{父|ちち}",
@@ -1866,34 +1993,40 @@
           "note": "Read はは. You use it about your own mother, when you speak to other people."
         },
         {
-          "jp": "{兄|あに}",
+          "jp": "あに",
           "en": "my older brother",
-          "note": "Read あに."
+          "note": "Read あに.",
+          "old": "{兄|あに}"
         },
         {
-          "jp": "{姉|あね}",
+          "jp": "あね",
           "en": "my older sister",
-          "note": "Read あね."
+          "note": "Read あね.",
+          "old": "{姉|あね}"
         },
         {
-          "jp": "{弟|おとうと}",
+          "jp": "おとうと",
           "en": "my younger brother",
-          "note": "Read おとうと."
+          "note": "Read おとうと.",
+          "old": "{弟|おとうと}"
         },
         {
-          "jp": "{妹|いもうと}",
+          "jp": "いもうと",
           "en": "my younger sister",
-          "note": "Read いもうと."
+          "note": "Read いもうと.",
+          "old": "{妹|いもうと}"
         },
         {
-          "jp": "{兄弟|きょうだい}",
+          "jp": "きょうだい",
           "en": "brothers and sisters",
-          "note": "Read きょうだい. The word covers sisters too: two sisters are {兄弟|きょうだい}."
+          "note": "Read きょうだい. The word covers sisters too: two sisters are きょうだい.",
+          "old": "{兄弟|きょうだい}"
         },
         {
-          "jp": "{子供|こども}",
+          "jp": "こども",
           "en": "child, children",
-          "note": "Read こども."
+          "note": "Read こども.",
+          "old": "{子供|こども}"
         },
         {
           "g": "Somebody else’s family"
@@ -1909,20 +2042,24 @@
           "note": "Use it about somebody else’s mother. You also use it to talk to your own mother."
         },
         {
-          "jp": "お{兄|にい}さん",
-          "en": "older brother"
+          "jp": "おにいさん",
+          "en": "older brother",
+          "old": "お{兄|にい}さん"
         },
         {
-          "jp": "お{姉|ねえ}さん",
-          "en": "older sister"
+          "jp": "おねえさん",
+          "en": "older sister",
+          "old": "お{姉|ねえ}さん"
         },
         {
-          "jp": "{弟|おとうと}さん",
-          "en": "younger brother"
+          "jp": "おとうとさん",
+          "en": "younger brother",
+          "old": "{弟|おとうと}さん"
         },
         {
-          "jp": "{妹|いもうと}さん",
-          "en": "younger sister"
+          "jp": "いもうとさん",
+          "en": "younger sister",
+          "old": "{妹|いもうと}さん"
         },
         {
           "jp": "おじいさん",
@@ -1935,14 +2072,16 @@
           "note": "Written in kana."
         },
         {
-          "jp": "ご{家族|かぞく}",
+          "jp": "ごかぞく",
           "en": "your family",
-          "note": "Read ごかぞく. ご makes the word polite. It is only for other people’s family."
+          "note": "Read ごかぞく. ご makes the word polite. It is only for other people’s family.",
+          "old": "ご{家族|かぞく}"
         },
         {
-          "jp": "ご{兄弟|きょうだい}",
+          "jp": "ごきょうだい",
           "en": "your brothers and sisters",
-          "note": "Read ごきょうだい."
+          "note": "Read ごきょうだい.",
+          "old": "ご{兄弟|きょうだい}"
         },
         {
           "g": "People"
@@ -1978,11 +2117,11 @@
       "blocks": [
         {
           "k": "p",
-          "x": "Ask how many people are in a family with **{何人|なんにん}**: ご{家族|かぞく}は {何人|なんにん}ですか. The answer is a number with **{人|ひと}**, or **〜{人家族|にんかぞく}**."
+          "x": "Ask how many people are in a family with **{何人|なんにん}**: ごかぞくは {何人|なんにん}ですか. The answer is a number with **{人|ひと}**, or **〜にんかぞく**."
         },
         {
           "k": "ex",
-          "jp": "ご{家族|かぞく}は {何人|なんにん}ですか。",
+          "jp": "ごかぞくは {何人|なんにん}ですか。",
           "en": "How many people are in your family?"
         },
         {
@@ -1992,12 +2131,12 @@
         },
         {
           "k": "ex",
-          "jp": "{四人家族|よにんかぞく}です。",
+          "jp": "よにんかぞくです。",
           "en": "There are four of us in my family."
         },
         {
           "k": "ex",
-          "jp": "{父|ちち}と {母|はは}と {姉|あね}と {私|わたし}です。",
+          "jp": "{父|ちち}と {母|はは}と あねと わたしです。",
           "en": "My father, my mother, my older sister and me."
         },
         {
@@ -2006,12 +2145,12 @@
         },
         {
           "k": "ex",
-          "jp": "ご{兄弟|きょうだい}は いますか。",
+          "jp": "ごきょうだいは いますか。",
           "en": "Do you have any brothers or sisters?"
         },
         {
           "k": "ex",
-          "jp": "はい、{兄|あに}が {一人|ひとり} います。",
+          "jp": "はい、あにが {一人|ひとり} います。",
           "en": "Yes, I have one older brother."
         },
         {
@@ -2021,7 +2160,7 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {姉|あね}が {二人|ふたり} います。",
+          "jp": "わたしは あねが {二人|ふたり} います。",
           "en": "I have two older sisters."
         },
         {
@@ -2030,7 +2169,7 @@
         },
         {
           "k": "ex",
-          "jp": "{父|ちち}は {会社員|かいしゃいん}です。",
+          "jp": "{父|ちち}は かいしゃいんです。",
           "en": "My father is an office worker."
         },
         {
@@ -2040,17 +2179,17 @@
         },
         {
           "k": "ex",
-          "jp": "{兄|あに}は {大学生|だいがくせい}です。",
+          "jp": "あには {大学生|だいがくせい}です。",
           "en": "My older brother is a university student."
         },
         {
           "k": "ex",
-          "jp": "{姉|あね}は {二十五歳|にじゅうごさい}です。",
+          "jp": "あねは にじゅうごさいです。",
           "en": "My older sister is twenty-five."
         },
         {
           "k": "ex",
-          "jp": "{妹|いもうと}は {十五歳|じゅうごさい}です。",
+          "jp": "いもうとは じゅうごさいです。",
           "en": "My younger sister is fifteen."
         },
         {
@@ -2063,17 +2202,17 @@
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {犬|いぬ}が {一匹|いっぴき} います。",
+          "jp": "わたしは いぬが いっぴき います。",
           "en": "I have a dog."
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {車|くるま}が あります。",
+          "jp": "わたしは {車|くるま}が あります。",
           "en": "I have a car."
         },
         {
           "k": "ex",
-          "jp": "{私|わたし}は {時間|じかん}が ありません。",
+          "jp": "わたしは {時間|じかん}が ありません。",
           "en": "I do not have time."
         },
         {
@@ -2087,7 +2226,7 @@
         },
         {
           "k": "p",
-          "x": "Use the plain words ({父|ちち}, {母|はは}, {兄|あに}, {姉|あね}) for **your own** family when you talk to someone outside it. Use the polite words (お{父|とう}さん, お{母|かあ}さん, お{兄|にい}さん, お{姉|ねえ}さん) for **somebody else’s** family, and to call your own relatives directly."
+          "x": "Use the plain words ({父|ちち}, {母|はは}, あに, あね) for **your own** family when you talk to someone outside it. Use the polite words (お{父|とう}さん, お{母|かあ}さん, おにいさん, おねえさん) for **somebody else’s** family, and to call your own relatives directly."
         },
         {
           "k": "ex",
@@ -2101,7 +2240,7 @@
         },
         {
           "k": "ex",
-          "jp": "{妹|いもうと}さんは {元気|げんき}ですか。",
+          "jp": "いもうとさんは げんきですか。",
           "en": "Is your younger sister well?"
         },
         {
@@ -2110,7 +2249,7 @@
         },
         {
           "k": "tip",
-          "x": "Teachers and strangers will ask 〜は お{元気|げんき}ですか about your family. A short answer is はい、{元気|げんき}です."
+          "x": "Teachers and strangers will ask 〜は おげんきですか about your family. A short answer is はい、げんきです."
         }
       ],
       "exercises": [
@@ -2118,9 +2257,9 @@
           "t": "mc",
           "q": "How do you say “my younger brother” to a stranger?",
           "opts": [
-            "{弟|おとうと}",
-            "{弟|おとうと}さん",
-            "お{弟|おとうと}"
+            "おとうと",
+            "おとうとさん",
+            "おおとうと"
           ],
           "a": 0
         },
@@ -2137,7 +2276,7 @@
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "ご{家族|かぞく}は ＿＿＿ですか。",
+          "jp": "ごかぞくは ＿＿＿ですか。",
           "en": "How many people are in your family?",
           "a": [
             "{何人|なんにん}"
@@ -2147,7 +2286,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}は {弟|おとうと}＿ {一人|ひとり} います。",
+          "jp": "わたしは おとうと＿ {一人|ひとり} います。",
           "en": "I have one younger brother.",
           "a": [
             "が"
@@ -2158,62 +2297,82 @@
           "q": "Say it in Japanese.",
           "en": "How many people are in your family?",
           "a": [
-            "ご{家族|かぞく}は {何人|なんにん}ですか。"
+            "ごかぞくは {何人|なんにん}ですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ご{家族|かぞく}は {何人|なんにん}ですか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "There are four of us in my family.",
           "a": [
-            "{四人家族|よにんかぞく}です。"
+            "よにんかぞくです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{四人家族|よにんかぞく}です。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "My father is an office worker.",
           "a": [
+            "わたしの {父|ちち}は かいしゃいんです。",
+            "{父|ちち}は かいしゃいんです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}の {父|ちち}は {会社員|かいしゃいん}です。",
             "{父|ちち}は {会社員|かいしゃいん}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I have two older sisters.",
           "a": [
+            "わたしは あねが {二人|ふたり} います。",
+            "あねが {二人|ふたり} います。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {姉|あね}が {二人|ふたり} います。",
             "{姉|あね}が {二人|ふたり} います。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Do you have any brothers or sisters?",
           "a": [
-            "ご{兄弟|きょうだい}は いますか。"
+            "ごきょうだいは いますか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ご{兄弟|きょうだい}は いますか。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I do not have time.",
           "a": [
-            "{私|わたし}は {時間|じかん}が ありません。",
+            "わたしは {時間|じかん}が ありません。",
             "{時間|じかん}が ありません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は {時間|じかん}が ありません。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say yes. Type your answer.",
-          "jp": "ご{兄弟|きょうだい}は いますか。",
+          "jp": "ごきょうだいは いますか。",
           "a": [
             "はい、います。"
           ],
@@ -2221,7 +2380,7 @@
         },
         {
           "t": "mc",
-          "q": "Which verb fits? {私|わたし}は {犬|いぬ}が {一匹|いっぴき} ＿＿＿。",
+          "q": "Which verb fits? わたしは いぬが いっぴき ＿＿＿。",
           "opts": [
             "います",
             "あります",
@@ -2234,7 +2393,7 @@
           "q": "Put the words in order.",
           "en": "My older brother is a university student.",
           "w": [
-            "{兄|あに}",
+            "あに",
             "は",
             "{大学生|だいがくせい}",
             "です"
@@ -2248,9 +2407,9 @@
           "t": "mc",
           "q": "Which sentence is wrong when you speak about your own mother to a teacher?",
           "opts": [
-            "お{母|かあ}さんは {医者|いしゃ}です。",
-            "{母|はは}は {医者|いしゃ}です。",
-            "{母|はは}は {五十歳|ごじゅっさい}です。"
+            "お{母|かあ}さんは いしゃです。",
+            "{母|はは}は いしゃです。",
+            "{母|はは}は ごじゅっさいです。"
           ],
           "a": 0
         }
@@ -2271,72 +2430,72 @@
         },
         {
           "who": "メイ",
-          "jp": "いらっしゃい。どうぞ。ここが {私|わたし}の {部屋|へや}です。",
+          "jp": "いらっしゃい。どうぞ。ここが わたしの へやです。",
           "en": "Welcome. Please. This is my room."
         },
         {
           "who": "ケン",
-          "jp": "いい {部屋|へや}ですね。{窓|まど}が {大|おお}きいですね。",
+          "jp": "いい へやですね。まどが {大|おお}きいですね。",
           "en": "What a nice room. The window is big, is it not?"
         },
         {
           "who": "メイ",
-          "jp": "ありがとう。ベッドの {隣|となり}に {本棚|ほんだな}が あります。",
+          "jp": "ありがとう。ベッドの となりに ほんだなが あります。",
           "en": "Thank you. There is a bookshelf next to the bed."
         },
         {
           "who": "ケン",
-          "jp": "{本|ほん}が {多|おお}いですね。{何冊|なんさつ} ありますか。",
+          "jp": "{本|ほん}が おおいですね。なんさつ ありますか。",
           "en": "You have a lot of books. How many are there?"
         },
         {
           "who": "メイ",
-          "jp": "{五十冊|ごじゅっさつ}ぐらい あります。{日本語|にほんご}の {本|ほん}が {二十冊|にじゅっさつ} あります。",
+          "jp": "ごじゅっさつぐらい あります。{日本語|にほんご}の {本|ほん}が にじゅっさつ あります。",
           "en": "About fifty. Twenty of them are Japanese books."
         },
         {
           "who": "ケン",
-          "jp": "{机|つくえ}の {上|うえ}に {写真|しゃしん}が {三枚|さんまい} ありますね。",
+          "jp": "つくえの {上|うえ}に しゃしんが さんまい ありますね。",
           "en": "There are three photos on the desk."
         },
         {
           "who": "メイ",
-          "jp": "はい。これは {私|わたし}の {家族|かぞく}の {写真|しゃしん}です。",
+          "jp": "はい。これは わたしの かぞくの しゃしんです。",
           "en": "Yes. This is a photo of my family."
         },
         {
           "who": "ケン",
-          "jp": "ご{家族|かぞく}は {何人|なんにん}ですか。",
+          "jp": "ごかぞくは {何人|なんにん}ですか。",
           "en": "How many people are in your family?"
         },
         {
           "who": "メイ",
-          "jp": "{四人|よにん}です。{父|ちち}と {母|はは}と {弟|おとうと}と {私|わたし}です。",
+          "jp": "{四人|よにん}です。{父|ちち}と {母|はは}と おとうとと わたしです。",
           "en": "Four. My father, my mother, my younger brother and me."
         },
         {
           "who": "ケン",
-          "jp": "{弟|おとうと}さんは {何歳|なんさい}ですか。",
+          "jp": "おとうとさんは なんさいですか。",
           "en": "How old is your younger brother?"
         },
         {
           "who": "メイ",
-          "jp": "{十五歳|じゅうごさい}です。{高校生|こうこうせい}です。ケンさんは ご{兄弟|きょうだい}が いますか。",
+          "jp": "じゅうごさいです。{高校生|こうこうせい}です。ケンさんは ごきょうだいが いますか。",
           "en": "He is fifteen. He is a high-school student. Do you have any brothers or sisters, Ken?"
         },
         {
           "who": "ケン",
-          "jp": "はい、{姉|あね}が {一人|ひとり} います。",
+          "jp": "はい、あねが {一人|ひとり} います。",
           "en": "Yes, I have one older sister."
         },
         {
           "who": "メイ",
-          "jp": "{窓|まど}の {外|そと}に {木|き}が ありますね。{春|はる}は {花|はな}が きれいです。",
+          "jp": "まどの {外|そと}に {木|き}が ありますね。はるは はなが きれいです。",
           "en": "There is a tree outside the window. In spring the flowers are pretty."
         },
         {
           "who": "ケン",
-          "jp": "いいですね。メイさんの {部屋|へや}は {静|しず}かです。{明|あか}るいです。",
+          "jp": "いいですね。メイさんの へやは しずかです。あかるいです。",
           "en": "Lovely. Your room is quiet. It is bright too."
         }
       ],
@@ -2366,20 +2525,27 @@
           "t": "fill",
           "q": "How many books does Mei have, about? Type the number in Japanese.",
           "a": [
+            "ごじゅっさつ",
+            "ごじゅっさつぐらい"
+          ],
+          "why": "ごじゅっさつぐらい あります.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{五十冊|ごじゅっさつ}",
             "{五十冊|ごじゅっさつ}ぐらい"
-          ],
-          "why": "{五十冊|ごじゅっさつ}ぐらい あります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "How many Japanese books does Mei have? Type the number in Japanese.",
           "a": [
-            "{二十冊|にじゅっさつ}"
+            "にじゅっさつ"
           ],
-          "why": "{日本語|にほんご}の {本|ほん}が {二十冊|にじゅっさつ} あります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "{日本語|にほんご}の {本|ほん}が にじゅっさつ あります.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{二十冊|にじゅっさつ}"
+          ]
         },
         {
           "t": "mc",
@@ -2416,10 +2582,13 @@
           "t": "fill",
           "q": "How old is Mei’s younger brother? Type his age in Japanese.",
           "a": [
-            "{十五歳|じゅうごさい}"
+            "じゅうごさい"
           ],
-          "why": "{十五歳|じゅうごさい}です.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "じゅうごさいです.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{十五歳|じゅうごさい}"
+          ]
         },
         {
           "t": "mc",
@@ -2437,7 +2606,7 @@
           "q": "Put the words in order.",
           "en": "There is a tree outside the window.",
           "w": [
-            "{窓|まど}",
+            "まど",
             "の",
             "{外|そと}",
             "に",
@@ -2462,12 +2631,12 @@
       "lines": [
         {
           "who": "先生",
-          "jp": "リサさん、これは ご{家族|かぞく}の {写真|しゃしん}ですか。",
+          "jp": "リサさん、これは ごかぞくの しゃしんですか。",
           "en": "Lisa, is this a photo of your family?"
         },
         {
           "who": "リサ",
-          "jp": "はい、そうです。イギリスの {家|いえ}の {前|まえ}で {撮|と}りました。",
+          "jp": "はい、そうです。イギリスの いえの {前|まえ}で とりました。",
           "en": "Yes. I took it in front of our house in England."
         },
         {
@@ -2477,7 +2646,7 @@
         },
         {
           "who": "リサ",
-          "jp": "{六人|ろくにん}です。{両親|りょうしん}と、{兄|あに}と、{妹|いもうと}と、おじいさんと {私|わたし}です。",
+          "jp": "{六人|ろくにん}です。りょうしんと、あにと、いもうとと、おじいさんと わたしです。",
           "en": "Six. My parents, my older brother, my younger sister, my grandfather and me."
         },
         {
@@ -2487,12 +2656,12 @@
         },
         {
           "who": "リサ",
-          "jp": "はい、{父|ちち}です。{会社員|かいしゃいん}です。{隣|となり}に {母|はは}が います。{母|はは}は {先生|せんせい}です。",
+          "jp": "はい、{父|ちち}です。かいしゃいんです。となりに {母|はは}が います。{母|はは}は {先生|せんせい}です。",
           "en": "Yes, that is my father. He is an office worker. My mother is next to him. She is a teacher."
         },
         {
           "who": "先生",
-          "jp": "お{母|かあ}さんも {先生|せんせい}ですか。{私|わたし}と {同|おな}じですね。",
+          "jp": "お{母|かあ}さんも {先生|せんせい}ですか。わたしと おなじですね。",
           "en": "Your mother is a teacher too? The same as me."
         },
         {
@@ -2507,34 +2676,34 @@
         },
         {
           "who": "リサ",
-          "jp": "{左|ひだり}は {兄|あに}です。{右|みぎ}は おじいさんです。{兄|あに}は {二十五歳|にじゅうごさい}です。",
+          "jp": "{左|ひだり}は あにです。{右|みぎ}は おじいさんです。あには にじゅうごさいです。",
           "en": "The one on the left is my brother. The one on the right is my grandfather. My brother is twenty-five."
         },
         {
           "who": "先生",
-          "jp": "{妹|いもうと}さんは どこに いますか。",
+          "jp": "いもうとさんは どこに いますか。",
           "en": "Where is your younger sister?"
         },
         {
           "who": "リサ",
-          "jp": "ここです。{犬|いぬ}と いっしょに {前|まえ}に います。",
+          "jp": "ここです。いぬと いっしょに {前|まえ}に います。",
           "en": "Here. She is in front, with the dog."
         },
         {
           "who": "先生",
-          "jp": "かわいい {犬|いぬ}ですね。{何歳|なんさい}ですか。",
+          "jp": "かわいい いぬですね。なんさいですか。",
           "en": "What a cute dog. How old is it?"
         },
         {
           "who": "リサ",
-          "jp": "{三歳|さんさい}です。{名前|なまえ}は モモです。",
+          "jp": "さんさいです。なまえは モモです。",
           "en": "Three. Its name is Momo."
         }
       ],
       "notes": [
         {
-          "jp": "{同|おな}じ",
-          "en": "Read おなじ. “The same”. {私|わたし}と {同|おな}じです means “the same as me”."
+          "jp": "おなじ",
+          "en": "Read おなじ. “The same”. わたしと おなじです means “the same as me”."
         }
       ],
       "exercises": [
@@ -2595,10 +2764,13 @@
           "t": "fill",
           "q": "How old is Lisa’s brother? Type his age in Japanese.",
           "a": [
-            "{二十五歳|にじゅうごさい}"
+            "にじゅうごさい"
           ],
-          "why": "{兄|あに}は {二十五歳|にじゅうごさい}です.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "あには にじゅうごさいです.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{二十五歳|にじゅうごさい}"
+          ]
         },
         {
           "t": "mc",
@@ -2615,10 +2787,13 @@
           "t": "fill",
           "q": "How old is the dog? Type its age in Japanese.",
           "a": [
-            "{三歳|さんさい}"
+            "さんさい"
           ],
-          "why": "{三歳|さんさい}です.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "さんさいです.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{三歳|さんさい}"
+          ]
         },
         {
           "t": "order",
@@ -2655,19 +2830,19 @@
           "h": "My class",
           "s": [
             {
-              "jp": "{私|わたし}は ミンです。",
+              "jp": "わたしは ミンです。",
               "en": "I am Min."
             },
             {
-              "jp": "{十七歳|じゅうななさい}です。{高校生|こうこうせい}です。",
+              "jp": "じゅうななさいです。{高校生|こうこうせい}です。",
               "en": "I am seventeen. I am a high-school student."
             },
             {
-              "jp": "{私|わたし}の クラスに {学生|がくせい}が {六人|ろくにん} います。",
+              "jp": "わたしの クラスに {学生|がくせい}が {六人|ろくにん} います。",
               "en": "There are six students in my class."
             },
             {
-              "jp": "メイさん、ケンさん、ジョンさん、リサさん、アンナさんと {私|わたし}です。",
+              "jp": "メイさん、ケンさん、ジョンさん、リサさん、アンナさんと わたしです。",
               "en": "They are Mei, Ken, John, Lisa, Anna and me."
             },
             {
@@ -2675,11 +2850,11 @@
               "en": "The teacher is a woman."
             },
             {
-              "jp": "{先生|せんせい}は {子供|こども}が {二人|ふたり} います。",
+              "jp": "{先生|せんせい}は こどもが {二人|ふたり} います。",
               "en": "The teacher has two children."
             },
             {
-              "jp": "{先生|せんせい}の ご{家族|かぞく}は {四人|よにん}です。",
+              "jp": "{先生|せんせい}の ごかぞくは {四人|よにん}です。",
               "en": "The teacher’s family has four people."
             }
           ]
@@ -2688,31 +2863,31 @@
           "h": "The photo",
           "s": [
             {
-              "jp": "{先週|せんしゅう}の {土曜日|どようび}に クラスの みんなで {公園|こうえん}へ {行|い}きました。",
+              "jp": "せんしゅうの どようびに クラスの みんなで こうえんへ {行|い}きました。",
               "en": "Last Saturday the whole class went to the park."
             },
             {
-              "jp": "{公園|こうえん}は {大学|だいがく}の {近|ちか}くに あります。",
+              "jp": "こうえんは {大学|だいがく}の ちかくに あります。",
               "en": "The park is near the university."
             },
             {
-              "jp": "{公園|こうえん}の {中|なか}に {大|おお}きい {木|き}が あります。",
+              "jp": "こうえんの {中|なか}に {大|おお}きい {木|き}が あります。",
               "en": "There is a big tree in the park."
             },
             {
-              "jp": "{木|き}の {前|まえ}で {写真|しゃしん}を {撮|と}りました。",
+              "jp": "{木|き}の {前|まえ}で しゃしんを とりました。",
               "en": "We took a photo in front of the tree."
             },
             {
-              "jp": "{先生|せんせい}の カメラで {撮|と}りました。",
+              "jp": "{先生|せんせい}の カメラで とりました。",
               "en": "We took it with the teacher’s camera."
             },
             {
-              "jp": "{先生|せんせい}は {写真|しゃしん}に いません。",
+              "jp": "{先生|せんせい}は しゃしんに いません。",
               "en": "The teacher is not in the photo."
             },
             {
-              "jp": "{写真|しゃしん}に {六人|ろくにん} います。",
+              "jp": "しゃしんに {六人|ろくにん} います。",
               "en": "There are six people in the photo."
             },
             {
@@ -2720,7 +2895,7 @@
               "en": "There are three people in front and three behind."
             },
             {
-              "jp": "{左|ひだり}と {右|みぎ}は {写真|しゃしん}の {左|ひだり}と {右|みぎ}です。",
+              "jp": "{左|ひだり}と {右|みぎ}は しゃしんの {左|ひだり}と {右|みぎ}です。",
               "en": "Left and right are the left and right of the photo."
             }
           ]
@@ -2737,7 +2912,7 @@
               "en": "Ken is behind Mei."
             },
             {
-              "jp": "リサさんは メイさんの {隣|となり}に います。",
+              "jp": "リサさんは メイさんの となりに います。",
               "en": "Lisa is next to Mei."
             },
             {
@@ -2745,11 +2920,11 @@
               "en": "Anna is on the right of Lisa."
             },
             {
-              "jp": "ジョンさんは ケンさんの {隣|となり}に います。",
+              "jp": "ジョンさんは ケンさんの となりに います。",
               "en": "John is next to Ken."
             },
             {
-              "jp": "{私|わたし}は アンナさんの {後|うし}ろに います。",
+              "jp": "わたしは アンナさんの {後|うし}ろに います。",
               "en": "I am behind Anna."
             },
             {
@@ -2761,7 +2936,7 @@
               "en": "Anna is not at the back."
             },
             {
-              "jp": "みんな {元気|げんき}です。",
+              "jp": "みんな げんきです。",
               "en": "Everybody looks well."
             }
           ]
@@ -2770,35 +2945,35 @@
           "h": "After the photo",
           "s": [
             {
-              "jp": "それから {公園|こうえん}を {歩|ある}きました。",
+              "jp": "それから こうえんを あるきました。",
               "en": "Then we walked in the park."
             },
             {
-              "jp": "{公園|こうえん}に {犬|いぬ}が {二匹|にひき} いました。",
+              "jp": "こうえんに いぬが にひき いました。",
               "en": "There were two dogs in the park."
             },
             {
-              "jp": "アンナさんは {花|はな}の {写真|しゃしん}を {撮|と}りました。",
+              "jp": "アンナさんは はなの しゃしんを とりました。",
               "en": "Anna took a photo of the flowers."
             },
             {
-              "jp": "{花|はな}は {赤|あか}いです。{白|しろ}いです。",
+              "jp": "はなは あかいです。{白|しろ}いです。",
               "en": "The flowers are red. They are white too."
             },
             {
-              "jp": "{私|わたし}は {犬|いぬ}と {木|き}の {写真|しゃしん}を {撮|と}りました。",
+              "jp": "わたしは いぬと {木|き}の しゃしんを とりました。",
               "en": "I took photos of a dog and a tree."
             },
             {
-              "jp": "メイさんは {写真|しゃしん}を {十枚|じゅうまい} {撮|と}りました。",
+              "jp": "メイさんは しゃしんを じゅうまい とりました。",
               "en": "Mei took ten photos."
             },
             {
-              "jp": "ケンさんは パンを {三個|さんこ} {食|た}べました。",
+              "jp": "ケンさんは パンを さんこ {食|た}べました。",
               "en": "Ken ate three rolls of bread."
             },
             {
-              "jp": "リサさんは {紅茶|こうちゃ}を {二杯|にはい} {飲|の}みました。",
+              "jp": "リサさんは こうちゃを にはい のみました。",
               "en": "Lisa drank two cups of tea."
             },
             {
@@ -2806,15 +2981,15 @@
               "en": "John did not eat anything."
             },
             {
-              "jp": "みんなで {三時間|さんじかん} {遊|あそ}びました。",
+              "jp": "みんなで {三時間|さんじかん} あそびました。",
               "en": "We played together for three hours."
             },
             {
-              "jp": "とても {楽|たの}しかったです。",
+              "jp": "とても たのしかったです。",
               "en": "It was a lot of fun."
             },
             {
-              "jp": "{来週|らいしゅう}も みんなで {行|い}きましょう。",
+              "jp": "らいしゅうも みんなで {行|い}きましょう。",
               "en": "Let’s all go next week too."
             }
           ]
@@ -2823,27 +2998,27 @@
           "h": "At home",
           "s": [
             {
-              "jp": "{家|うち}は {駅|えき}の {近|ちか}くに あります。",
+              "jp": "うちは えきの ちかくに あります。",
               "en": "My house is near the station."
             },
             {
-              "jp": "{家|うち}に {父|ちち}と {母|はは}と {妹|いもうと}が います。",
+              "jp": "うちに {父|ちち}と {母|はは}と いもうとが います。",
               "en": "My father, my mother and my younger sister are at home."
             },
             {
-              "jp": "{妹|いもうと}は {十二歳|じゅうにさい}です。",
+              "jp": "いもうとは じゅうにさいです。",
               "en": "My younger sister is twelve."
             },
             {
-              "jp": "{犬|いぬ}も います。{名前|なまえ}は ポチです。",
+              "jp": "いぬも います。なまえは ポチです。",
               "en": "There is a dog too. His name is Pochi."
             },
             {
-              "jp": "ポチは {玄関|げんかん}の {前|まえ}に います。",
+              "jp": "ポチは げんかんの {前|まえ}に います。",
               "en": "Pochi is in front of the entrance hall."
             },
             {
-              "jp": "{晩|ばん}ご{飯|はん}は {母|はは}が {作|つく}りました。",
+              "jp": "ばんごはんは {母|はは}が つくりました。",
               "en": "My mother made dinner."
             },
             {
@@ -2851,7 +3026,7 @@
               "en": "It was very delicious."
             },
             {
-              "jp": "{九時|くじ}に {寝|ね}ました。",
+              "jp": "{九時|くじ}に ねました。",
               "en": "I went to bed at nine."
             }
           ]
@@ -2874,10 +3049,13 @@
           "t": "fill",
           "q": "How old is Min? Type the age in Japanese.",
           "a": [
-            "{十七歳|じゅうななさい}"
+            "じゅうななさい"
           ],
-          "why": "{十七歳|じゅうななさい}です.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "じゅうななさいです.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{十七歳|じゅうななさい}"
+          ]
         },
         {
           "t": "mc",
@@ -2889,7 +3067,7 @@
             "To the station"
           ],
           "a": 0,
-          "why": "{公園|こうえん}は {大学|だいがく}の {近|ちか}くに あります."
+          "why": "こうえんは {大学|だいがく}の ちかくに あります."
         },
         {
           "t": "mc",
@@ -2901,7 +3079,7 @@
             "Min’s"
           ],
           "a": 0,
-          "why": "{先生|せんせい}の カメラで {撮|と}りました."
+          "why": "{先生|せんせい}の カメラで とりました."
         },
         {
           "t": "mc",
@@ -3000,28 +3178,37 @@
           "t": "fill",
           "q": "How many dogs were in the park? Type the number in Japanese.",
           "a": [
-            "{二匹|にひき}"
+            "にひき"
           ],
-          "why": "{公園|こうえん}に {犬|いぬ}が {二匹|にひき} いました.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "こうえんに いぬが にひき いました.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{二匹|にひき}"
+          ]
         },
         {
           "t": "fill",
           "q": "How many photos did Mei take? Type the number in Japanese.",
           "a": [
-            "{十枚|じゅうまい}"
+            "じゅうまい"
           ],
-          "why": "メイさんは {写真|しゃしん}を {十枚|じゅうまい} {撮|と}りました.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "メイさんは しゃしんを じゅうまい とりました.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{十枚|じゅうまい}"
+          ]
         },
         {
           "t": "fill",
           "q": "How many cups of tea did Lisa drink? Type the number in Japanese.",
           "a": [
-            "{二杯|にはい}"
+            "にはい"
           ],
-          "why": "リサさんは {紅茶|こうちゃ}を {二杯|にはい} {飲|の}みました.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "リサさんは こうちゃを にはい のみました.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{二杯|にはい}"
+          ]
         },
         {
           "t": "mc",
@@ -3045,16 +3232,19 @@
             "Nobody"
           ],
           "a": 0,
-          "why": "{家|うち}に {父|ちち}と {母|はは}と {妹|いもうと}が います. {犬|いぬ}も います."
+          "why": "うちに {父|ちち}と {母|はは}と いもうとが います. いぬも います."
         },
         {
           "t": "fill",
           "q": "How old is Min’s younger sister? Type the age in Japanese.",
           "a": [
-            "{十二歳|じゅうにさい}"
+            "じゅうにさい"
           ],
-          "why": "{妹|いもうと}は {十二歳|じゅうにさい}です.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "いもうとは じゅうにさいです.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{十二歳|じゅうにさい}"
+          ]
         }
       ]
     },
@@ -3068,7 +3258,7 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{駅|えき}の {前|まえ}に {銀行|ぎんこう}が ＿＿＿＿＿。",
+          "jp": "えきの {前|まえ}に ぎんこうが ＿＿＿＿＿。",
           "en": "There is a bank in front of the station.",
           "a": [
             "あります"
@@ -3077,7 +3267,7 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{公園|こうえん}に {子供|こども}が ＿＿＿。",
+          "jp": "こうえんに こどもが ＿＿＿。",
           "en": "There are children in the park.",
           "a": [
             "います"
@@ -3095,7 +3285,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{庭|にわ}に {花|はな}＿ あります。",
+          "jp": "にわに はな＿ あります。",
           "en": "There are flowers in the garden.",
           "a": [
             "が"
@@ -3104,7 +3294,7 @@
         {
           "t": "fill",
           "q": "Type the missing particle.",
-          "jp": "{私|わたし}の かばん＿ どこに ありますか。",
+          "jp": "わたしの かばん＿ どこに ありますか。",
           "en": "Where is my bag?",
           "a": [
             "は"
@@ -3113,27 +3303,33 @@
         {
           "t": "fill",
           "q": "Type the missing counter.",
-          "jp": "{本|ほん}を {三|さん}＿ {買|か}いました。",
+          "jp": "{本|ほん}を {三|さん}＿ かいました。",
           "en": "I bought three books.",
           "a": [
-            "{冊|さつ}"
+            "さつ"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{冊|さつ}"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the missing counter.",
-          "jp": "{犬|いぬ}が {四|よん}＿ います。",
+          "jp": "いぬが {四|よん}＿ います。",
           "en": "There are four dogs.",
           "a": [
-            "{匹|ひき}"
+            "ひき"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{匹|ひき}"
+          ]
         },
         {
           "t": "fill",
           "q": "Type the missing word.",
-          "jp": "ご{兄弟|きょうだい}は ＿＿＿ いますか。",
+          "jp": "ごきょうだいは ＿＿＿ いますか。",
           "en": "How many brothers and sisters do you have?",
           "a": [
             "{何人|なんにん}"
@@ -3145,85 +3341,114 @@
           "q": "Say it in Japanese.",
           "en": "There is a cat on the bed.",
           "a": [
-            "ベッドの {上|うえ}に {猫|ねこ}が います。"
+            "ベッドの {上|うえ}に ねこが います。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ベッドの {上|うえ}に {猫|ねこ}が います。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "The bank is next to the station.",
           "a": [
+            "ぎんこうは えきの となりに あります。",
+            "ぎんこうは えきの となりです。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{銀行|ぎんこう}は {駅|えき}の {隣|となり}に あります。",
             "{銀行|ぎんこう}は {駅|えき}の {隣|となり}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "There are two dogs in the garden.",
           "a": [
-            "{庭|にわ}に {犬|いぬ}が {二匹|にひき} います。"
+            "にわに いぬが にひき います。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{庭|にわ}に {犬|いぬ}が {二匹|にひき} います。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I have one older brother.",
           "a": [
+            "わたしは あにが {一人|ひとり} います。",
+            "あにが {一人|ひとり} います。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {兄|あに}が {一人|ひとり} います。",
             "{兄|あに}が {一人|ひとり} います。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "There is nobody in the room.",
           "a": [
+            "この へやに だれも いません。",
+            "へやに だれも いません。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "この {部屋|へや}に だれも いません。",
             "{部屋|へや}に だれも いません。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I have no money.",
           "a": [
-            "{私|わたし}は お{金|かね}が ありません。",
+            "わたしは お{金|かね}が ありません。",
             "お{金|かね}が ありません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は お{金|かね}が ありません。"
+          ]
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "Where is the post office?",
           "a": [
+            "ゆうびんきょくは どこに ありますか。",
+            "ゆうびんきょくは どこですか。"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{郵便局|ゆうびんきょく}は どこに ありますか。",
             "{郵便局|ゆうびんきょく}は どこですか。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Type the question: “What is on the desk?”",
           "a": [
+            "つくえの {上|うえ}に {何|なに}が ありますか。",
+            "つくえの {上|うえ}に {何|なに}が ありますか"
+          ],
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{机|つくえ}の {上|うえ}に {何|なに}が ありますか。",
             "{机|つくえ}の {上|うえ}に {何|なに}が ありますか"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "q": "Which sentence is right?",
           "opts": [
-            "{机|つくえ}の {上|うえ}に {鉛筆|えんぴつ}が {三本|さんぼん} あります。",
-            "{机|つくえ}の {上|うえ}に {鉛筆|えんぴつ}が {三本|さんぼん}が あります。",
-            "{机|つくえ}の {上|うえ}に {鉛筆|えんぴつ}を {三本|さんぼん} あります。"
+            "つくえの {上|うえ}に えんぴつが {三本|さんぼん} あります。",
+            "つくえの {上|うえ}に えんぴつが {三本|さんぼん}が あります。",
+            "つくえの {上|うえ}に えんぴつを {三本|さんぼん} あります。"
           ],
           "a": 0
         },
@@ -3233,14 +3458,14 @@
           "opts": [
             "{父|ちち}",
             "お{父|とう}さん",
-            "{弟|おとうと}"
+            "おとうと"
           ],
           "a": 0
         },
         {
           "t": "mc",
-          "q": "How do you read {三匹|さんびき}?",
-          "jp": "{三匹|さんびき}",
+          "q": "How do you read さんびき?",
+          "jp": "さんびき",
           "opts": [
             "さんびき",
             "さんひき",
@@ -3254,7 +3479,7 @@
           "q": "Put the words in order.",
           "en": "There are three students in the classroom.",
           "w": [
-            "{教室|きょうしつ}",
+            "きょうしつ",
             "に",
             "{学生|がくせい}",
             "が",
@@ -3275,7 +3500,7 @@
             "は",
             "{父|ちち}",
             "の",
-            "{隣|となり}",
+            "となり",
             "に",
             "います"
           ],
@@ -3310,9 +3535,9 @@
           "t": "mc",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{庭|にわ}に {木|き}が います。",
-            "{庭|にわ}に {犬|いぬ}が います。",
-            "{庭|にわ}に {木|き}が あります。"
+            "にわに {木|き}が います。",
+            "にわに いぬが います。",
+            "にわに {木|き}が あります。"
           ],
           "a": 0
         }
@@ -3365,10 +3590,10 @@
           "k": "ph",
           "q": "You want to know whether your friend has brothers or sisters. What do you ask?",
           "opts": [
-            "ご{兄弟|きょうだい}は いますか。",
-            "{兄弟|きょうだい}は ありますか。",
-            "ご{兄弟|きょうだい}は ありますか。",
-            "ご{兄弟|きょうだい}は {何|なん}ですか。"
+            "ごきょうだいは いますか。",
+            "きょうだいは ありますか。",
+            "ごきょうだいは ありますか。",
+            "ごきょうだいは {何|なん}ですか。"
           ],
           "a": 0,
           "why": "Brothers and sisters are people, so you use います."
@@ -3378,10 +3603,10 @@
           "k": "ph",
           "q": "You want to know how big your friend’s family is. What do you ask?",
           "opts": [
-            "ご{家族|かぞく}は {何人|なんにん}ですか。",
-            "ご{家族|かぞく}は {何歳|なんさい}ですか。",
-            "ご{家族|かぞく}は {何|なん}ですか。",
-            "ご{家族|かぞく}は いくらですか。"
+            "ごかぞくは {何人|なんにん}ですか。",
+            "ごかぞくは なんさいですか。",
+            "ごかぞくは {何|なん}ですか。",
+            "ごかぞくは いくらですか。"
           ],
           "a": 0,
           "why": "{何人|なんにん} asks how many people."
@@ -3404,32 +3629,44 @@
           "k": "ph",
           "q": "You want to know which floor the restaurants are on. What do you ask?",
           "opts": [
-            "レストランは {何階|なんがい}ですか。",
+            "レストランは なんがいですか。",
             "レストランは {何人|なんにん}ですか。",
             "レストランは {何本|なんぼん}ですか。",
             "レストランは だれですか。"
           ],
           "a": 0,
-          "why": "{何階|なんがい} asks which floor."
+          "why": "なんがい asks which floor."
         },
         {
           "t": "mc",
           "k": "ph",
           "q": "You want to say that your family has five people. What do you say?",
           "opts": [
-            "{五人家族|ごにんかぞく}です。",
-            "{五|ご}{家族|かぞく}です。",
-            "{五つ|いつつ}{家族|かぞく}です。",
-            "{五匹|ごひき}{家族|かぞく}です。"
+            "ごにんかぞくです。",
+            "{五|ご}かぞくです。",
+            "{五つ|いつつ}かぞくです。",
+            "ごひきかぞくです。"
           ],
           "a": 0,
-          "why": "〜{人家族|にんかぞく} counts the members of a family."
+          "why": "〜にんかぞく counts the members of a family."
         },
         {
           "t": "fill",
           "k": "ph",
           "q": "You introduce your older sister. Type: “This is my older sister.”",
           "a": [
+            "これは わたしの あねです。",
+            "これは わたしの あねです",
+            "これは あねです。",
+            "これは あねです",
+            "こちらは わたしの あねです。",
+            "こちらは わたしの あねです",
+            "こちらは あねです。",
+            "こちらは あねです"
+          ],
+          "why": "あね is your own older sister, so there is no お and no さん.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "これは {私|わたし}の {姉|あね}です。",
             "これは {私|わたし}の {姉|あね}です",
             "これは {姉|あね}です。",
@@ -3438,19 +3675,17 @@
             "こちらは {私|わたし}の {姉|あね}です",
             "こちらは {姉|あね}です。",
             "こちらは {姉|あね}です"
-          ],
-          "why": "{姉|あね} is your own older sister, so there is no お and no さん.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
           "k": "ph",
           "q": "You ask about your friend’s mother. Which sentence is polite?",
           "opts": [
-            "お{母|かあ}さんは お{元気|げんき}ですか。",
-            "{母|はは}は {元気|げんき}ですか。",
-            "お{母|はは}は {元気|げんき}ですか。",
-            "{私|わたし}の {母|はは}は {元気|げんき}ですか。"
+            "お{母|かあ}さんは おげんきですか。",
+            "{母|はは}は げんきですか。",
+            "お{母|はは}は げんきですか。",
+            "わたしの {母|はは}は げんきですか。"
           ],
           "a": 0,
           "why": "For somebody else’s mother you say お{母|かあ}さん."
@@ -3458,7 +3693,7 @@
         {
           "t": "mc",
           "k": "ph",
-          "q": "Your friend asks ご{兄弟|きょうだい}は いますか。 You have none. What do you answer?",
+          "q": "Your friend asks ごきょうだいは いますか。 You have none. What do you answer?",
           "opts": [
             "いいえ、いません。",
             "いいえ、ありません。",
@@ -3471,7 +3706,7 @@
         {
           "t": "mc",
           "k": "ph",
-          "q": "A friend asks {部屋|へや}に {何|なに}が ありますか。 There is nothing. What do you answer?",
+          "q": "A friend asks へやに {何|なに}が ありますか。 There is nothing. What do you answer?",
           "opts": [
             "{何|なに}も ありません。",
             "{何|なに}も あります。",
@@ -3486,10 +3721,10 @@
           "k": "ph",
           "q": "You ask where your friend’s cat is. Which question is right?",
           "opts": [
-            "{猫|ねこ}は どこに いますか。",
-            "{猫|ねこ}は どこに ありますか。",
-            "{猫|ねこ}が どこですか。",
-            "{猫|ねこ}は {何|なん}ですか。"
+            "ねこは どこに いますか。",
+            "ねこは どこに ありますか。",
+            "ねこが どこですか。",
+            "ねこは {何|なん}ですか。"
           ],
           "a": 0,
           "why": "A cat is an animal, so you use います."
@@ -3499,11 +3734,15 @@
           "k": "ph",
           "q": "Ask: “Is there a bank near here?” Type the question.",
           "a": [
+            "この ちかくに ぎんこうが ありますか。",
+            "この ちかくに ぎんこうが ありますか"
+          ],
+          "why": "ちかく is “near”, and a bank is a thing, so あります.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "この {近|ちか}くに {銀行|ぎんこう}が ありますか。",
             "この {近|ちか}くに {銀行|ぎんこう}が ありますか"
-          ],
-          "why": "{近|ちか}く is “near”, and a bank is a thing, so あります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "mc",
@@ -3523,13 +3762,13 @@
           "k": "ph",
           "q": "You tell a shop assistant that you want two tickets. What do you say?",
           "opts": [
-            "{切符|きっぷ}を {二枚|にまい} ください。",
-            "{切符|きっぷ}を {二人|ふたり} ください。",
-            "{切符|きっぷ}を {二本|にほん} ください。",
-            "{切符|きっぷ}が {二枚|にまい} ください。"
+            "きっぷを にまい ください。",
+            "きっぷを {二人|ふたり} ください。",
+            "きっぷを {二本|にほん} ください。",
+            "きっぷが にまい ください。"
           ],
           "a": 0,
-          "why": "Tickets are flat, so the counter is {枚|まい}."
+          "why": "Tickets are flat, so the counter is まい."
         },
         {
           "t": "fill",
@@ -3562,10 +3801,10 @@
           "k": "ph",
           "q": "You are asked {学校|がっこう}は どこに ありますか。 It is near the park. What do you say?",
           "opts": [
-            "{公園|こうえん}の {近|ちか}くに あります。",
-            "{公園|こうえん}の {近|ちか}くが あります。",
-            "{公園|こうえん}{近|ちか}くに あります。",
-            "{公園|こうえん}に {近|ちか}くを あります。"
+            "こうえんの ちかくに あります。",
+            "こうえんの ちかくが あります。",
+            "こうえんちかくに あります。",
+            "こうえんに ちかくを あります。"
           ],
           "a": 0,
           "why": "A position word joins with の and then takes に."
@@ -3574,7 +3813,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing verb.",
-          "jp": "{机|つくえ}の {上|うえ}に {辞書|じしょ}が ＿＿＿＿＿。",
+          "jp": "つくえの {上|うえ}に じしょが ＿＿＿＿＿。",
           "en": "There is a dictionary on the desk.",
           "a": [
             "あります"
@@ -3585,7 +3824,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing verb.",
-          "jp": "{駅|えき}の {前|まえ}に {男|おとこ}の{人|ひと}が ＿＿＿。",
+          "jp": "えきの {前|まえ}に {男|おとこ}の{人|ひと}が ＿＿＿。",
           "en": "There is a man in front of the station.",
           "a": [
             "います"
@@ -3596,7 +3835,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing verb.",
-          "jp": "{部屋|へや}に {窓|まど}が ＿＿＿＿＿＿＿。",
+          "jp": "へやに まどが ＿＿＿＿＿＿＿。",
           "en": "There is no window in the room.",
           "a": [
             "ありません"
@@ -3607,7 +3846,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing verb.",
-          "jp": "{庭|にわ}に {犬|いぬ}が ＿＿＿＿＿。",
+          "jp": "にわに いぬが ＿＿＿＿＿。",
           "en": "There is no dog in the garden.",
           "a": [
             "いません"
@@ -3618,7 +3857,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{学校|がっこう}の {前|まえ}＿ {公園|こうえん}が あります。",
+          "jp": "{学校|がっこう}の {前|まえ}＿ こうえんが あります。",
           "en": "There is a park in front of the school.",
           "a": [
             "に"
@@ -3629,7 +3868,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{銀行|ぎんこう}＿ {隣|となり}に {郵便局|ゆうびんきょく}が あります。",
+          "jp": "ぎんこう＿ となりに ゆうびんきょくが あります。",
           "en": "There is a post office next to the bank.",
           "a": [
             "の"
@@ -3640,7 +3879,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{猫|ねこ}＿ どこに いますか。",
+          "jp": "ねこ＿ どこに いますか。",
           "en": "Where is the cat?",
           "a": [
             "は"
@@ -3651,7 +3890,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing particle.",
-          "jp": "{庭|にわ}に {鳥|とり}＿ います。",
+          "jp": "にわに とり＿ います。",
           "en": "There are birds in the garden.",
           "a": [
             "が"
@@ -3662,7 +3901,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "{昨日|きのう}は ＿＿ {食|た}べませんでした。",
+          "jp": "きのうは ＿＿ {食|た}べませんでした。",
           "en": "I did not eat anything yesterday.",
           "a": [
             "{何|なに}も"
@@ -3686,7 +3925,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the missing word.",
-          "jp": "かばんの {中|なか}に ペン＿ {鉛筆|えんぴつ}が あります。",
+          "jp": "かばんの {中|なか}に ペン＿ えんぴつが あります。",
           "en": "There are pens, pencils and so on in the bag.",
           "a": [
             "や"
@@ -3697,7 +3936,7 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the number and counter.",
-          "jp": "{部屋|へや}に {女|おんな}の{人|ひと}が ＿＿＿ います。",
+          "jp": "へやに {女|おんな}の{人|ひと}が ＿＿＿ います。",
           "en": "There are three women in the room.",
           "a": [
             "{三人|さんにん}"
@@ -3709,13 +3948,16 @@
           "t": "fill",
           "k": "gr",
           "q": "Type the number and counter.",
-          "jp": "{切符|きっぷ}を ＿＿＿ {買|か}いました。",
+          "jp": "きっぷを ＿＿＿ かいました。",
           "en": "I bought five tickets.",
           "a": [
-            "{五枚|ごまい}"
+            "ごまい"
           ],
-          "why": "Tickets are flat things: {枚|まい}.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Tickets are flat things: まい.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{五枚|ごまい}"
+          ]
         },
         {
           "t": "fill",
@@ -3724,20 +3966,23 @@
           "jp": "{本|ほん}が ＿＿＿ ありますか。",
           "en": "How many books are there?",
           "a": [
-            "{何冊|なんさつ}"
+            "なんさつ"
           ],
-          "why": "{何冊|なんさつ} asks how many books.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "なんさつ asks how many books.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{何冊|なんさつ}"
+          ]
         },
         {
           "t": "mc",
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "{庭|にわ}に {鳥|とり}が います。",
-            "{庭|にわ}に {鳥|とり}が あります。",
-            "{庭|にわ}に {鳥|とり}が です。",
-            "{庭|にわ}で {鳥|とり}が います。"
+            "にわに とりが います。",
+            "にわに とりが あります。",
+            "にわに とりが です。",
+            "にわで とりが います。"
           ],
           "a": 0,
           "why": "A bird is an animal: います."
@@ -3747,10 +3992,10 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "{庭|にわ}に {木|き}が あります。",
-            "{庭|にわ}に {木|き}が います。",
-            "{庭|にわ}に {木|き}が です。",
-            "{庭|にわ}で {木|き}が あります。"
+            "にわに {木|き}が あります。",
+            "にわに {木|き}が います。",
+            "にわに {木|き}が です。",
+            "にわで {木|き}が あります。"
           ],
           "a": 0,
           "why": "A tree does not move by itself: あります."
@@ -3758,8 +4003,8 @@
         {
           "t": "mc",
           "k": "gr",
-          "q": "What does {椅子|いす}の {後|うし}ろに {犬|いぬ}が います mean?",
-          "jp": "{椅子|いす}の {後|うし}ろに {犬|いぬ}が います。",
+          "q": "What does いすの {後|うし}ろに いぬが います mean?",
+          "jp": "いすの {後|うし}ろに いぬが います。",
           "opts": [
             "There is a dog behind the chair.",
             "There is a dog under the chair.",
@@ -3774,10 +4019,10 @@
           "k": "gr",
           "q": "Which sentence means “The cat is on the table”?",
           "opts": [
-            "{猫|ねこ}は テーブルの {上|うえ}に います。",
-            "{猫|ねこ}は テーブルの {下|した}に います。",
-            "{猫|ねこ}が テーブルの {上|うえ}です。",
-            "{猫|ねこ}は テーブルの {上|うえ}に あります。"
+            "ねこは テーブルの {上|うえ}に います。",
+            "ねこは テーブルの {下|した}に います。",
+            "ねこが テーブルの {上|うえ}です。",
+            "ねこは テーブルの {上|うえ}に あります。"
           ],
           "a": 0,
           "why": "{上|うえ} is “on”, and a cat is います."
@@ -3787,10 +4032,10 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "お{母|かあ}さんは {台所|だいどころ}に います。",
-            "お{母|かあ}さんは {台所|だいどころ}に あります。",
-            "お{母|かあ}さんが {台所|だいどころ}です。",
-            "お{母|かあ}さんは {台所|だいどころ}を います。"
+            "お{母|かあ}さんは だいどころに います。",
+            "お{母|かあ}さんは だいどころに あります。",
+            "お{母|かあ}さんが だいどころです。",
+            "お{母|かあ}さんは だいどころを います。"
           ],
           "a": 0,
           "why": "A person is います, and the place takes に."
@@ -3798,7 +4043,7 @@
         {
           "t": "mc",
           "k": "gr",
-          "q": "Which particle fits? {部屋|へや}に {窓|まど}＿ あります。",
+          "q": "Which particle fits? へやに まど＿ あります。",
           "opts": [
             "が",
             "を",
@@ -3826,10 +4071,10 @@
           "k": "gr",
           "q": "Which sentence is wrong?",
           "opts": [
-            "{部屋|へや}に だれも います。",
-            "{部屋|へや}に だれも いません。",
-            "{部屋|へや}に だれが いますか。",
-            "{部屋|へや}に {先生|せんせい}が います。"
+            "へやに だれも います。",
+            "へやに だれも いません。",
+            "へやに だれが いますか。",
+            "へやに {先生|せんせい}が います。"
           ],
           "a": 0,
           "why": "だれも needs a negative verb."
@@ -3840,9 +4085,9 @@
           "q": "Which counter do you use for pens?",
           "opts": [
             "{本|ほん}",
-            "{枚|まい}",
-            "{冊|さつ}",
-            "{個|こ}"
+            "まい",
+            "さつ",
+            "こ"
           ],
           "a": 0,
           "why": "Pens are long and thin: {本|ほん}."
@@ -3852,13 +4097,13 @@
           "k": "gr",
           "q": "Which counter do you use for cups of tea?",
           "opts": [
-            "{杯|はい}",
+            "はい",
             "{本|ほん}",
-            "{個|こ}",
-            "{台|だい}"
+            "こ",
+            "だい"
           ],
           "a": 0,
-          "why": "Cups and glasses are counted with {杯|はい}."
+          "why": "Cups and glasses are counted with はい."
         },
         {
           "t": "mc",
@@ -3895,10 +4140,10 @@
           "k": "gr",
           "q": "What is the polite word for somebody else’s older sister?",
           "opts": [
-            "お{姉|ねえ}さん",
-            "{姉|あね}",
-            "お{姉|あね}",
-            "あね"
+            "おねえさん",
+            "あね",
+            "おあね",
+            "おあねさん"
           ],
           "a": 0,
           "why": "For other people’s family you add お and さん."
@@ -3908,10 +4153,10 @@
           "k": "gr",
           "q": "Which sentence is right?",
           "opts": [
-            "{銀行|ぎんこう}と {郵便局|ゆうびんきょく}の {間|あいだ}に {喫茶店|きっさてん}が あります。",
-            "{銀行|ぎんこう}と {郵便局|ゆうびんきょく}の {間|あいだ}が {喫茶店|きっさてん}に あります。",
-            "{銀行|ぎんこう}の {郵便局|ゆうびんきょく} {間|あいだ}に {喫茶店|きっさてん}が あります。",
-            "{銀行|ぎんこう}と {郵便局|ゆうびんきょく} {間|あいだ}に {喫茶店|きっさてん}が あります。"
+            "ぎんこうと ゆうびんきょくの {間|あいだ}に きっさてんが あります。",
+            "ぎんこうと ゆうびんきょくの {間|あいだ}が きっさてんに あります。",
+            "ぎんこうの ゆうびんきょく {間|あいだ}に きっさてんが あります。",
+            "ぎんこうと ゆうびんきょく {間|あいだ}に きっさてんが あります。"
           ],
           "a": 0,
           "why": "A と B の {間|あいだ}."
@@ -3921,10 +4166,10 @@
           "k": "gr",
           "q": "Which sentence means “I have two younger brothers”?",
           "opts": [
-            "{弟|おとうと}が {二人|ふたり} います。",
-            "{弟|おとうと}が {二匹|にひき} います。",
-            "{弟|おとうと}を {二人|ふたり} います。",
-            "{弟|おとうと}が {二本|にほん} あります。"
+            "おとうとが {二人|ふたり} います。",
+            "おとうとが にひき います。",
+            "おとうとを {二人|ふたり} います。",
+            "おとうとが {二本|にほん} あります。"
           ],
           "a": 0,
           "why": "People are counted with {人|ひと}."
@@ -3935,11 +4180,11 @@
           "q": "Put the words in order.",
           "en": "There is a dictionary on the desk.",
           "w": [
-            "{机|つくえ}",
+            "つくえ",
             "の",
             "{上|うえ}",
             "に",
-            "{辞書|じしょ}",
+            "じしょ",
             "が",
             "あります"
           ],
@@ -3947,7 +4192,7 @@
             "を",
             "で"
           ],
-          "why": "の joins {机|つくえ} and {上|うえ}."
+          "why": "の joins つくえ and {上|うえ}."
         },
         {
           "t": "order",
@@ -3955,7 +4200,7 @@
           "q": "Put the words in order.",
           "en": "There are four students in the garden.",
           "w": [
-            "{庭|にわ}",
+            "にわ",
             "に",
             "{学生|がくせい}",
             "が",
@@ -3974,11 +4219,11 @@
           "q": "Put the words in order.",
           "en": "The park is near the university.",
           "w": [
-            "{公園|こうえん}",
+            "こうえん",
             "は",
             "{大学|だいがく}",
             "の",
-            "{近|ちか}く",
+            "ちかく",
             "に",
             "あります"
           ],
@@ -3986,7 +4231,7 @@
             "が",
             "で"
           ],
-          "why": "{近|ちか}く is a position word: の and then に."
+          "why": "ちかく is a position word: の and then に."
         },
         {
           "t": "order",
@@ -3996,7 +4241,7 @@
           "w": [
             "{父|ちち}",
             "は",
-            "{台所|だいどころ}",
+            "だいどころ",
             "に",
             "います"
           ],
@@ -4051,10 +4296,13 @@
           "q": "Say it in Japanese.",
           "en": "There is a clock on the desk.",
           "a": [
-            "{机|つくえ}の {上|うえ}に {時計|とけい}が あります。"
+            "つくえの {上|うえ}に とけいが あります。"
           ],
           "why": "A clock is a thing: あります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{机|つくえ}の {上|うえ}に {時計|とけい}が あります。"
+          ]
         },
         {
           "t": "fill",
@@ -4062,10 +4310,13 @@
           "q": "Say it in Japanese.",
           "en": "There is a telephone next to the bed.",
           "a": [
-            "ベッドの {隣|となり}に {電話|でんわ}が あります。"
+            "ベッドの となりに {電話|でんわ}が あります。"
           ],
-          "why": "{隣|となり} is a position word: の and then に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "となり is a position word: の and then に.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "ベッドの {隣|となり}に {電話|でんわ}が あります。"
+          ]
         },
         {
           "t": "fill",
@@ -4073,10 +4324,13 @@
           "q": "Say it in Japanese.",
           "en": "There are flowers in front of the station.",
           "a": [
-            "{駅|えき}の {前|まえ}に {花|はな}が あります。"
+            "えきの {前|まえ}に はなが あります。"
           ],
           "why": "A flower does not move: あります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{駅|えき}の {前|まえ}に {花|はな}が あります。"
+          ]
         },
         {
           "t": "fill",
@@ -4095,10 +4349,13 @@
           "q": "Say it in Japanese.",
           "en": "There is a dog in the car.",
           "a": [
-            "{車|くるま}の {中|なか}に {犬|いぬ}が います。"
+            "{車|くるま}の {中|なか}に いぬが います。"
           ],
           "why": "A dog is an animal: います.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{車|くるま}の {中|なか}に {犬|いぬ}が います。"
+          ]
         },
         {
           "t": "fill",
@@ -4106,10 +4363,13 @@
           "q": "Say it in Japanese.",
           "en": "There are two students outside the classroom.",
           "a": [
-            "{教室|きょうしつ}の {外|そと}に {学生|がくせい}が {二人|ふたり} います。"
+            "きょうしつの {外|そと}に {学生|がくせい}が {二人|ふたり} います。"
           ],
           "why": "The number and counter stand before the verb.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{教室|きょうしつ}の {外|そと}に {学生|がくせい}が {二人|ふたり} います。"
+          ]
         },
         {
           "t": "fill",
@@ -4117,10 +4377,13 @@
           "q": "Say it in Japanese.",
           "en": "There is a bank between the station and the park.",
           "a": [
-            "{駅|えき}と {公園|こうえん}の {間|あいだ}に {銀行|ぎんこう}が あります。"
+            "えきと こうえんの {間|あいだ}に ぎんこうが あります。"
           ],
           "why": "A と B の {間|あいだ}.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{駅|えき}と {公園|こうえん}の {間|あいだ}に {銀行|ぎんこう}が あります。"
+          ]
         },
         {
           "t": "fill",
@@ -4139,10 +4402,13 @@
           "q": "Say it in Japanese.",
           "en": "There is nobody in the kitchen.",
           "a": [
-            "{台所|だいどころ}に だれも いません。"
+            "だいどころに だれも いません。"
           ],
           "why": "だれも goes with a negative verb.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{台所|だいどころ}に だれも いません。"
+          ]
         },
         {
           "t": "fill",
@@ -4150,11 +4416,15 @@
           "q": "Say it in Japanese.",
           "en": "My bag is on the chair.",
           "a": [
-            "{私|わたし}の かばんは {椅子|いす}の {上|うえ}に あります。",
-            "かばんは {椅子|いす}の {上|うえ}に あります。"
+            "わたしの かばんは いすの {上|うえ}に あります。",
+            "かばんは いすの {上|うえ}に あります。"
           ],
           "why": "は marks the topic, and に marks the place.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}の かばんは {椅子|いす}の {上|うえ}に あります。",
+            "かばんは {椅子|いす}の {上|うえ}に あります。"
+          ]
         },
         {
           "t": "fill",
@@ -4162,11 +4432,15 @@
           "q": "Say it in Japanese.",
           "en": "My cat is under the table.",
           "a": [
-            "{私|わたし}の {猫|ねこ}は テーブルの {下|した}に います。",
-            "{猫|ねこ}は テーブルの {下|した}に います。"
+            "わたしの ねこは テーブルの {下|した}に います。",
+            "ねこは テーブルの {下|した}に います。"
           ],
           "why": "A cat is an animal: います.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}の {猫|ねこ}は テーブルの {下|した}に います。",
+            "{猫|ねこ}は テーブルの {下|した}に います。"
+          ]
         },
         {
           "t": "fill",
@@ -4174,11 +4448,15 @@
           "q": "Say it in Japanese.",
           "en": "Where is the library?",
           "a": [
-            "{図書館|としょかん}は どこに ありますか。",
-            "{図書館|としょかん}は どこですか。"
+            "としょかんは どこに ありますか。",
+            "としょかんは どこですか。"
           ],
           "why": "どこに ありますか and どこですか both ask where.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{図書館|としょかん}は どこに ありますか。",
+            "{図書館|としょかん}は どこですか。"
+          ]
         },
         {
           "t": "fill",
@@ -4186,10 +4464,13 @@
           "q": "Say it in Japanese.",
           "en": "The library is on the third floor.",
           "a": [
-            "{図書館|としょかん}は {三階|さんがい}に あります。"
+            "としょかんは さんがいに あります。"
           ],
           "why": "A floor takes に.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{図書館|としょかん}は {三階|さんがい}に あります。"
+          ]
         },
         {
           "t": "fill",
@@ -4197,11 +4478,15 @@
           "q": "Say it in Japanese.",
           "en": "Is there a post office near here?",
           "a": [
+            "この ちかくに ゆうびんきょくが ありますか。",
+            "ちかくに ゆうびんきょくが ありますか。"
+          ],
+          "why": "ちかく is a position word: に follows.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "この {近|ちか}くに {郵便局|ゆうびんきょく}が ありますか。",
             "{近|ちか}くに {郵便局|ゆうびんきょく}が ありますか。"
-          ],
-          "why": "{近|ちか}く is a position word: に follows.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4209,11 +4494,15 @@
           "q": "Say it in Japanese.",
           "en": "I have two older brothers.",
           "a": [
-            "{私|わたし}は {兄|あに}が {二人|ふたり} います。",
-            "{兄|あに}が {二人|ふたり} います。"
+            "わたしは あにが {二人|ふたり} います。",
+            "あにが {二人|ふたり} います。"
           ],
           "why": "います also means “to have” for people.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は {兄|あに}が {二人|ふたり} います。",
+            "{兄|あに}が {二人|ふたり} います。"
+          ]
         },
         {
           "t": "fill",
@@ -4221,11 +4510,15 @@
           "q": "Say it in Japanese.",
           "en": "My father is a doctor.",
           "a": [
-            "{私|わたし}の {父|ちち}は {医者|いしゃ}です。",
-            "{父|ちち}は {医者|いしゃ}です。"
+            "わたしの {父|ちち}は いしゃです。",
+            "{父|ちち}は いしゃです。"
           ],
           "why": "Say {父|ちち} for your own father.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}の {父|ちち}は {医者|いしゃ}です。",
+            "{父|ちち}は {医者|いしゃ}です。"
+          ]
         },
         {
           "t": "fill",
@@ -4233,11 +4526,15 @@
           "q": "Say it in Japanese.",
           "en": "My mother is forty-eight.",
           "a": [
+            "わたしの {母|はは}は よんじゅうはっさいです。",
+            "{母|はは}は よんじゅうはっさいです。"
+          ],
+          "why": "さい counts years of age.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}の {母|はは}は {四十八歳|よんじゅうはっさい}です。",
             "{母|はは}は {四十八歳|よんじゅうはっさい}です。"
-          ],
-          "why": "{歳|さい} counts years of age.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4245,10 +4542,13 @@
           "q": "Say it in Japanese.",
           "en": "Is your younger brother a student?",
           "a": [
-            "{弟|おとうと}さんは {学生|がくせい}ですか。"
+            "おとうとさんは {学生|がくせい}ですか。"
           ],
-          "why": "Say {弟|おとうと}さん for somebody else’s younger brother.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Say おとうとさん for somebody else’s younger brother.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{弟|おとうと}さんは {学生|がくせい}ですか。"
+          ]
         },
         {
           "t": "fill",
@@ -4256,10 +4556,13 @@
           "q": "Say it in Japanese.",
           "en": "We are a family of five.",
           "a": [
-            "{五人家族|ごにんかぞく}です。"
+            "ごにんかぞくです。"
           ],
-          "why": "〜{人家族|にんかぞく} counts the members of a family.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "〜にんかぞく counts the members of a family.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{五人家族|ごにんかぞく}です。"
+          ]
         },
         {
           "t": "fill",
@@ -4267,6 +4570,34 @@
           "q": "Say it in Japanese.",
           "en": "Yesterday I drank two cups of coffee at the café.",
           "a": [
+            "わたしは きのう きっさてんで コーヒーを にはい のみました。",
+            "きのう きっさてんで コーヒーを にはい のみました。",
+            "わたしは きのうは きっさてんで コーヒーを にはい のみました。",
+            "きのうは きっさてんで コーヒーを にはい のみました。",
+            "わたしは きのう コーヒーを にはい きっさてんで のみました。",
+            "きのう コーヒーを にはい きっさてんで のみました。",
+            "わたしは きのうは コーヒーを にはい きっさてんで のみました。",
+            "きのうは コーヒーを にはい きっさてんで のみました。",
+            "わたしは きっさてんで きのう コーヒーを にはい のみました。",
+            "きっさてんで きのう コーヒーを にはい のみました。",
+            "わたしは きっさてんで きのうは コーヒーを にはい のみました。",
+            "きっさてんで きのうは コーヒーを にはい のみました。",
+            "わたしは きっさてんで コーヒーを にはい きのう のみました。",
+            "きっさてんで コーヒーを にはい きのう のみました。",
+            "わたしは きっさてんで コーヒーを にはい きのうは のみました。",
+            "きっさてんで コーヒーを にはい きのうは のみました。",
+            "わたしは コーヒーを にはい きのう きっさてんで のみました。",
+            "コーヒーを にはい きのう きっさてんで のみました。",
+            "わたしは コーヒーを にはい きのうは きっさてんで のみました。",
+            "コーヒーを にはい きのうは きっさてんで のみました。",
+            "わたしは コーヒーを にはい きっさてんで きのう のみました。",
+            "コーヒーを にはい きっさてんで きのう のみました。",
+            "わたしは コーヒーを にはい きっさてんで きのうは のみました。",
+            "コーヒーを にはい きっさてんで きのうは のみました。"
+          ],
+          "why": "はい counts cups, and the number goes before the verb.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {昨日|きのう} {喫茶店|きっさてん}で コーヒーを {二杯|にはい} {飲|の}みました。",
             "{昨日|きのう} {喫茶店|きっさてん}で コーヒーを {二杯|にはい} {飲|の}みました。",
             "{私|わたし}は {昨日|きのう}は {喫茶店|きっさてん}で コーヒーを {二杯|にはい} {飲|の}みました。",
@@ -4291,9 +4622,7 @@
             "コーヒーを {二杯|にはい} {喫茶店|きっさてん}で {昨日|きのう} {飲|の}みました。",
             "{私|わたし}は コーヒーを {二杯|にはい} {喫茶店|きっさてん}で {昨日|きのう}は {飲|の}みました。",
             "コーヒーを {二杯|にはい} {喫茶店|きっさてん}で {昨日|きのう}は {飲|の}みました。"
-          ],
-          "why": "{杯|はい} counts cups, and the number goes before the verb.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4301,13 +4630,19 @@
           "q": "Say it in Japanese.",
           "en": "I bought three tickets at the station.",
           "a": [
+            "わたしは えきで きっぷを さんまい かいました。",
+            "えきで きっぷを さんまい かいました。",
+            "わたしは きっぷを さんまい えきで かいました。",
+            "きっぷを さんまい えきで かいました。"
+          ],
+          "why": "まい counts flat things such as tickets.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
             "{私|わたし}は {駅|えき}で {切符|きっぷ}を {三枚|さんまい} {買|か}いました。",
             "{駅|えき}で {切符|きっぷ}を {三枚|さんまい} {買|か}いました。",
             "{私|わたし}は {切符|きっぷ}を {三枚|さんまい} {駅|えき}で {買|か}いました。",
             "{切符|きっぷ}を {三枚|さんまい} {駅|えき}で {買|か}いました。"
-          ],
-          "why": "{枚|まい} counts flat things such as tickets.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -4315,10 +4650,13 @@
           "q": "Say it in Japanese.",
           "en": "Three coffees, please.",
           "a": [
-            "コーヒーを {三杯|さんばい} ください。"
+            "コーヒーを さんばい ください。"
           ],
-          "why": "{杯|はい} counts cups.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "はい counts cups.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "コーヒーを {三杯|さんばい} ください。"
+          ]
         },
         {
           "t": "fill",
@@ -4326,10 +4664,13 @@
           "q": "Say it in Japanese.",
           "en": "There are six cats in the garden.",
           "a": [
-            "{庭|にわ}に {猫|ねこ}が {六匹|ろっぴき} います。"
+            "にわに ねこが ろっぴき います。"
           ],
-          "why": "{匹|ひき} counts small animals.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "ひき counts small animals.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{庭|にわ}に {猫|ねこ}が {六匹|ろっぴき} います。"
+          ]
         },
         {
           "t": "fill",
@@ -4337,10 +4678,13 @@
           "q": "Say it in Japanese.",
           "en": "I did not do anything at the weekend.",
           "a": [
-            "{週末|しゅうまつ}は {何|なに}も しませんでした。"
+            "しゅうまつは {何|なに}も しませんでした。"
           ],
           "why": "{何|なに}も goes with a negative verb.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{週末|しゅうまつ}は {何|なに}も しませんでした。"
+          ]
         },
         {
           "t": "fill",
@@ -4348,11 +4692,15 @@
           "q": "Say it in Japanese.",
           "en": "Nobody came to my room.",
           "a": [
-            "{私|わたし}の {部屋|へや}に だれも {来|き}ませんでした。",
-            "{部屋|へや}に だれも {来|き}ませんでした。"
+            "わたしの へやに だれも {来|き}ませんでした。",
+            "へやに だれも {来|き}ませんでした。"
           ],
           "why": "だれも goes with a negative verb.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}の {部屋|へや}に だれも {来|き}ませんでした。",
+            "{部屋|へや}に だれも {来|き}ませんでした。"
+          ]
         },
         {
           "t": "fill",
@@ -4360,13 +4708,17 @@
           "q": "Say it in Japanese.",
           "en": "There are books and notebooks in my bag.",
           "a": [
-            "{私|わたし}の かばんの {中|なか}に {本|ほん}や ノートが あります。",
-            "{私|わたし}の かばんの {中|なか}に {本|ほん}と ノートが あります。",
+            "わたしの かばんの {中|なか}に {本|ほん}や ノートが あります。",
+            "わたしの かばんの {中|なか}に {本|ほん}と ノートが あります。",
             "かばんの {中|なか}に {本|ほん}や ノートが あります。",
             "かばんの {中|なか}に {本|ほん}と ノートが あります。"
           ],
           "why": "と names everything. や gives examples.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}の かばんの {中|なか}に {本|ほん}や ノートが あります。",
+            "{私|わたし}の かばんの {中|なか}に {本|ほん}と ノートが あります。"
+          ]
         },
         {
           "t": "fill",
@@ -4374,11 +4726,15 @@
           "q": "Say it in Japanese.",
           "en": "I have a dog and a cat.",
           "a": [
-            "{私|わたし}は {犬|いぬ}と {猫|ねこ}が います。",
-            "{犬|いぬ}と {猫|ねこ}が います。"
+            "わたしは いぬと ねこが います。",
+            "いぬと ねこが います。"
           ],
           "why": "と joins two nouns.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は {犬|いぬ}と {猫|ねこ}が います。",
+            "{犬|いぬ}と {猫|ねこ}が います。"
+          ]
         },
         {
           "t": "fill",
@@ -4386,11 +4742,14 @@
           "q": "Say it in Japanese.",
           "en": "I do not have a car.",
           "a": [
-            "{私|わたし}は {車|くるま}が ありません。",
+            "わたしは {車|くるま}が ありません。",
             "{車|くるま}が ありません。"
           ],
           "why": "あります also means “to have”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{私|わたし}は {車|くるま}が ありません。"
+          ]
         },
         {
           "t": "fill",
@@ -4417,30 +4776,39 @@
           "k": "nt",
           "q": "Type “two tickets” in Japanese.",
           "a": [
-            "{二枚|にまい}"
+            "にまい"
           ],
-          "why": "{枚|まい} counts flat things.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "まい counts flat things.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{二枚|にまい}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “five books” in Japanese.",
           "a": [
-            "{五冊|ごさつ}"
+            "ごさつ"
           ],
-          "why": "{冊|さつ} counts books.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "さつ counts books.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{五冊|ごさつ}"
+          ]
         },
         {
           "t": "fill",
           "k": "nt",
           "q": "Type “three cats” in Japanese.",
           "a": [
-            "{三匹|さんびき}"
+            "さんびき"
           ],
-          "why": "{匹|ひき} counts small animals.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "ひき counts small animals.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{三匹|さんびき}"
+          ]
         },
         {
           "t": "fill",
@@ -4458,11 +4826,11 @@
           "t": "fill",
           "k": "nt",
           "q": "Type the reading of this in kana.",
-          "jp": "{一冊|いっさつ}",
+          "jp": "いっさつ",
           "a": [
             "いっさつ"
           ],
-          "why": "{一冊|いっさつ} is いっさつ.",
+          "why": "いっさつ is いっさつ.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "plain": 1
         },
@@ -4470,11 +4838,11 @@
           "t": "fill",
           "k": "nt",
           "q": "Type the reading of this in kana.",
-          "jp": "{三杯|さんばい}",
+          "jp": "さんばい",
           "a": [
             "さんばい"
           ],
-          "why": "{三杯|さんばい} is さんばい.",
+          "why": "さんばい is さんばい.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "plain": 1
         },
@@ -4482,11 +4850,11 @@
           "t": "fill",
           "k": "nt",
           "q": "Type the reading of this in kana.",
-          "jp": "{何|なん}{匹|ひき}",
+          "jp": "{何|なん}ひき",
           "a": [
             "なんびき"
           ],
-          "why": "{何匹|なんびき} is なんびき.",
+          "why": "なんびき is なんびき.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "plain": 1
         },
@@ -4494,7 +4862,7 @@
           "t": "mc",
           "k": "nt",
           "q": "How do you read this?",
-          "jp": "{十匹|じゅっぴき}",
+          "jp": "じゅっぴき",
           "opts": [
             "じゅっぴき",
             "じゅうひき",
@@ -4502,7 +4870,7 @@
             "じっひき"
           ],
           "a": 0,
-          "why": "{十匹|じゅっぴき} is じゅっぴき.",
+          "why": "じゅっぴき is じゅっぴき.",
           "plain": 1
         },
         {
@@ -4524,7 +4892,7 @@
           "t": "mc",
           "k": "nt",
           "q": "How do you read this?",
-          "jp": "{三階|さんがい}",
+          "jp": "さんがい",
           "opts": [
             "さんがい",
             "さんかい",
@@ -4532,7 +4900,7 @@
             "さんげい"
           ],
           "a": 0,
-          "why": "{三階|さんがい} is さんがい.",
+          "why": "さんがい is さんがい.",
           "plain": 1
         },
         {
@@ -4540,10 +4908,13 @@
           "k": "nt",
           "q": "There are 3 cats and 2 dogs in the garden. How many animals are there? Type it in Japanese.",
           "a": [
-            "{五匹|ごひき}"
+            "ごひき"
           ],
-          "why": "3 + 2 = 5, and animals take {匹|ひき}.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "3 + 2 = 5, and animals take ひき.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{五匹|ごひき}"
+          ]
         },
         {
           "t": "fill",
@@ -4564,7 +4935,7 @@
             "{五人|ごにん}",
             "{四人|よにん}",
             "{六人|ろくにん}",
-            "{五匹|ごひき}"
+            "ごひき"
           ],
           "a": 0,
           "why": "1 + 1 + 2 + 1 = 5."
@@ -4574,36 +4945,36 @@
           "k": "nt",
           "q": "You buy five tickets and give two to friends. How many are left?",
           "opts": [
-            "{三枚|さんまい}",
-            "{二枚|にまい}",
-            "{四枚|よんまい}",
-            "{三冊|さんさつ}"
+            "さんまい",
+            "にまい",
+            "よんまい",
+            "さんさつ"
           ],
           "a": 0,
-          "why": "5 − 2 = 3, and tickets take {枚|まい}."
+          "why": "5 − 2 = 3, and tickets take まい."
         },
         {
           "t": "mc",
           "k": "nt",
           "q": "You have ten apples and eat four. How many are left?",
           "opts": [
-            "{六個|ろっこ}",
-            "{五個|ごこ}",
-            "{七個|ななこ}",
+            "ろっこ",
+            "ごこ",
+            "ななこ",
             "{六人|ろくにん}"
           ],
           "a": 0,
-          "why": "10 − 4 = 6, and apples take {個|こ}."
+          "why": "10 − 4 = 6, and apples take こ."
         },
         {
           "t": "mc",
           "k": "nt",
           "q": "The library is two floors above the first floor. Which floor is it on?",
           "opts": [
-            "{三階|さんがい}",
-            "{二階|にかい}",
-            "{四階|よんかい}",
-            "{一階|いっかい}"
+            "さんがい",
+            "にかい",
+            "よんかい",
+            "いっかい"
           ],
           "a": 0,
           "why": "The first floor plus two floors is the third floor."
@@ -4613,10 +4984,10 @@
           "k": "nt",
           "q": "The café is on the floor below the third floor. Which floor is it on?",
           "opts": [
-            "{二階|にかい}",
-            "{一階|いっかい}",
-            "{三階|さんがい}",
-            "{四階|よんかい}"
+            "にかい",
+            "いっかい",
+            "さんがい",
+            "よんかい"
           ],
           "a": 0,
           "why": "The floor below the third is the second."
@@ -4651,7 +5022,7 @@
           "t": "mc",
           "k": "nt",
           "q": "How do you read this?",
-          "jp": "{十八歳|じゅうはっさい}",
+          "jp": "じゅうはっさい",
           "opts": [
             "じゅうはっさい",
             "じゅうはちさい",
@@ -4659,7 +5030,7 @@
             "じゅうやっさい"
           ],
           "a": 0,
-          "why": "{十八歳|じゅうはっさい} is じゅうはっさい.",
+          "why": "じゅうはっさい is じゅうはっさい.",
           "plain": 1
         },
         {
@@ -4693,9 +5064,9 @@
           "k": "rd",
           "q": "How many books are on the desk?",
           "ctx": [
-            "{私|わたし}の {部屋|へや}に ベッドと {机|つくえ}が あります。",
-            "{机|つくえ}の {上|うえ}に {本|ほん}が {三冊|さんさつ} あります。",
-            "ベッドの {隣|となり}に {窓|まど}が あります。"
+            "わたしの へやに ベッドと つくえが あります。",
+            "つくえの {上|うえ}に {本|ほん}が さんさつ あります。",
+            "ベッドの となりに まどが あります。"
           ],
           "opts": [
             "Three",
@@ -4704,16 +5075,16 @@
             "Five"
           ],
           "a": 0,
-          "why": "{机|つくえ}の {上|うえ}に {本|ほん}が {三冊|さんさつ} あります."
+          "why": "つくえの {上|うえ}に {本|ほん}が さんさつ あります."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Where is the dog?",
           "ctx": [
-            "{庭|にわ}に {木|き}が {二本|にほん} あります。",
-            "{木|き}の {下|した}に {犬|いぬ}が います。",
-            "{犬|いぬ}の {名前|なまえ}は ポチです。"
+            "にわに {木|き}が {二本|にほん} あります。",
+            "{木|き}の {下|した}に いぬが います。",
+            "いぬの なまえは ポチです。"
           ],
           "opts": [
             "Under a tree",
@@ -4722,17 +5093,17 @@
             "In the house"
           ],
           "a": 0,
-          "why": "{木|き}の {下|した}に {犬|いぬ}が います."
+          "why": "{木|き}の {下|した}に いぬが います."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What is B’s older brother?",
           "ctx": [
-            "A「ご{家族|かぞく}は {何人|なんにん}ですか。」",
-            "B「{五人|ごにん}です。{父|ちち}と {母|はは}と {兄|あに}と {妹|いもうと}と {私|わたし}です。」",
-            "A「お{兄|にい}さんは {学生|がくせい}ですか。」",
-            "B「いいえ、{会社員|かいしゃいん}です。」"
+            "A「ごかぞくは {何人|なんにん}ですか。」",
+            "B「{五人|ごにん}です。{父|ちち}と {母|はは}と あにと いもうとと わたしです。」",
+            "A「おにいさんは {学生|がくせい}ですか。」",
+            "B「いいえ、かいしゃいんです。」"
           ],
           "opts": [
             "An office worker",
@@ -4741,16 +5112,16 @@
             "A doctor"
           ],
           "a": 0,
-          "why": "B says {会社員|かいしゃいん}です about the older brother."
+          "why": "B says かいしゃいんです about the older brother."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What is next to the bank?",
           "ctx": [
-            "{駅|えき}の {前|まえ}に {銀行|ぎんこう}が あります。",
-            "{銀行|ぎんこう}の {隣|となり}に {郵便局|ゆうびんきょく}が あります。",
-            "{郵便局|ゆうびんきょく}の {後|うし}ろに {公園|こうえん}が あります。"
+            "えきの {前|まえ}に ぎんこうが あります。",
+            "ぎんこうの となりに ゆうびんきょくが あります。",
+            "ゆうびんきょくの {後|うし}ろに こうえんが あります。"
           ],
           "opts": [
             "The post office",
@@ -4759,16 +5130,16 @@
             "A school"
           ],
           "a": 0,
-          "why": "{銀行|ぎんこう}の {隣|となり}に {郵便局|ゆうびんきょく}が あります."
+          "why": "ぎんこうの となりに ゆうびんきょくが あります."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How many parks are there?",
           "ctx": [
-            "この {町|まち}は {駅|えき}の {近|ちか}くに {店|みせ}が たくさん あります。",
-            "でも、{公園|こうえん}は あまり ありません。",
-            "{公園|こうえん}は {一つ|ひとつ}です。"
+            "この まちは えきの ちかくに みせが たくさん あります。",
+            "でも、こうえんは あまり ありません。",
+            "こうえんは {一つ|ひとつ}です。"
           ],
           "opts": [
             "One",
@@ -4777,16 +5148,16 @@
             "None"
           ],
           "a": 0,
-          "why": "{公園|こうえん}は {一つ|ひとつ}です."
+          "why": "こうえんは {一つ|ひとつ}です."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Where can you buy shoes?",
           "ctx": [
-            "デパートの {一階|いっかい}に {食|た}べ{物|もの}の {店|みせ}が あります。",
-            "{二階|にかい}に {靴|くつ}や かばんの {店|みせ}が あります。",
-            "{三階|さんがい}に {本|ほん}の {店|みせ}が あります。"
+            "デパートの いっかいに {食|た}べものの みせが あります。",
+            "にかいに くつや かばんの みせが あります。",
+            "さんがいに {本|ほん}の みせが あります。"
           ],
           "opts": [
             "On the second floor",
@@ -4795,15 +5166,15 @@
             "In the basement"
           ],
           "a": 0,
-          "why": "{二階|にかい}に {靴|くつ}や かばんの {店|みせ}が あります."
+          "why": "にかいに くつや かばんの みせが あります."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How old is the younger of the two brothers?",
           "ctx": [
-            "{私|わたし}は {弟|おとうと}が {二人|ふたり} います。",
-            "{十五歳|じゅうごさい}と {十歳|じゅっさい}です。"
+            "わたしは おとうとが {二人|ふたり} います。",
+            "じゅうごさいと じゅっさいです。"
           ],
           "opts": [
             "Ten",
@@ -4812,16 +5183,16 @@
             "Fifteen"
           ],
           "a": 0,
-          "why": "The brothers are {十五歳|じゅうごさい} and {十歳|じゅっさい}."
+          "why": "The brothers are じゅうごさい and じゅっさい."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Where is the teacher?",
           "ctx": [
-            "{先生|せんせい}は {教室|きょうしつ}に いません。",
-            "{図書館|としょかん}に います。",
-            "{学生|がくせい}は {教室|きょうしつ}に います。"
+            "{先生|せんせい}は きょうしつに いません。",
+            "としょかんに います。",
+            "{学生|がくせい}は きょうしつに います。"
           ],
           "opts": [
             "In the library",
@@ -4830,15 +5201,15 @@
             "At home"
           ],
           "a": 0,
-          "why": "{図書館|としょかん}に います."
+          "why": "としょかんに います."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "What colours were the dogs?",
           "ctx": [
-            "{昨日|きのう} {公園|こうえん}で {犬|いぬ}を {三匹|さんびき} {見|み}ました。",
-            "{白|しろ}い {犬|いぬ}と {黒|くろ}い {犬|いぬ}と {茶色|ちゃいろ}い {犬|いぬ}です。"
+            "きのう こうえんで いぬを さんびき {見|み}ました。",
+            "{白|しろ}い いぬと くろい いぬと ちゃいろい いぬです。"
           ],
           "opts": [
             "White, black and brown",
@@ -4847,16 +5218,16 @@
             "Brown and green"
           ],
           "a": 0,
-          "why": "{白|しろ}い {犬|いぬ}と {黒|くろ}い {犬|いぬ}と {茶色|ちゃいろ}い {犬|いぬ}です."
+          "why": "{白|しろ}い いぬと くろい いぬと ちゃいろい いぬです."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How many rooms are on the second floor?",
           "ctx": [
-            "{私|わたし}の {家|うち}に {部屋|へや}が {四つ|よっつ} あります。",
-            "{一階|いっかい}に {台所|だいどころ}が あります。",
-            "{二階|にかい}に {部屋|へや}が {三つ|みっつ} あります。"
+            "わたしの うちに へやが {四つ|よっつ} あります。",
+            "いっかいに だいどころが あります。",
+            "にかいに へやが {三つ|みっつ} あります。"
           ],
           "opts": [
             "Three",
@@ -4865,7 +5236,7 @@
             "Four"
           ],
           "a": 0,
-          "why": "{二階|にかい}に {部屋|へや}が {三つ|みっつ} あります."
+          "why": "にかいに へやが {三つ|みっつ} あります."
         },
         {
           "t": "mc",
@@ -4873,7 +5244,7 @@
           "q": "What is on the table?",
           "ctx": [
             "テーブルの {上|うえ}に {何|なに}も ありません。",
-            "{椅子|いす}の {上|うえ}に かばんが あります。"
+            "いすの {上|うえ}に かばんが あります。"
           ],
           "opts": [
             "Nothing",
@@ -4889,10 +5260,10 @@
           "k": "rd",
           "q": "Where is the cat?",
           "ctx": [
-            "A「{猫|ねこ}が いません。どこに いますか。」",
+            "A「ねこが いません。どこに いますか。」",
             "B「テーブルの {下|した}に いますか。」",
             "A「いいえ、いません。」",
-            "B「あ、{窓|まど}の {横|よこ}に います。」"
+            "B「あ、まどの よこに います。」"
           ],
           "opts": [
             "Next to the window",
@@ -4901,17 +5272,17 @@
             "In the bag"
           ],
           "a": 0,
-          "why": "{窓|まど}の {横|よこ}に います."
+          "why": "まどの よこに います."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "Who is the oldest?",
           "ctx": [
-            "{父|ちち}は {五十歳|ごじゅっさい}です。",
-            "{母|はは}は {四十八歳|よんじゅうはっさい}です。",
-            "{兄|あに}は {二十五歳|にじゅうごさい}です。",
-            "{私|わたし}は {二十歳|はたち}です。"
+            "{父|ちち}は ごじゅっさいです。",
+            "{母|はは}は よんじゅうはっさいです。",
+            "あには にじゅうごさいです。",
+            "わたしは はたちです。"
           ],
           "opts": [
             "The father",
@@ -4920,17 +5291,17 @@
             "The writer"
           ],
           "a": 0,
-          "why": "{五十歳|ごじゅっさい} is the highest number."
+          "why": "ごじゅっさい is the highest number."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How many dogs are in the photo?",
           "ctx": [
-            "{写真|しゃしん}に {六人|ろくにん} います。",
+            "しゃしんに {六人|ろくにん} います。",
             "{前|まえ}に {三人|さんにん} います。",
             "{後|うし}ろに {三人|さんにん} います。",
-            "{犬|いぬ}も {一匹|いっぴき} います。"
+            "いぬも いっぴき います。"
           ],
           "opts": [
             "One",
@@ -4939,15 +5310,15 @@
             "Six"
           ],
           "a": 0,
-          "why": "{犬|いぬ}も {一匹|いっぴき} います."
+          "why": "いぬも いっぴき います."
         },
         {
           "t": "mc",
           "k": "rd",
           "q": "How much did the writer pay?",
           "ctx": [
-            "{切符|きっぷ}は {一枚|いちまい} {千二百円|せんにひゃくえん}です。",
-            "{私|わたし}は {二枚|にまい} {買|か}いました。"
+            "きっぷは いちまい {千二百円|せんにひゃくえん}です。",
+            "わたしは にまい かいました。"
           ],
           "opts": [
             "2,400 yen",
@@ -4963,9 +5334,9 @@
           "k": "rd",
           "q": "Where is the writer’s room?",
           "ctx": [
-            "{私|わたし}の {部屋|へや}は {二階|にかい}に あります。",
-            "{窓|まど}の {外|そと}に {大|おお}きい {木|き}が あります。",
-            "{春|はる}は {花|はな}が {白|しろ}いです。"
+            "わたしの へやは にかいに あります。",
+            "まどの {外|そと}に {大|おお}きい {木|き}が あります。",
+            "はるは はなが {白|しろ}いです。"
           ],
           "opts": [
             "On the second floor",
@@ -4974,7 +5345,7 @@
             "Under the tree"
           ],
           "a": 0,
-          "why": "{私|わたし}の {部屋|へや}は {二階|にかい}に あります."
+          "why": "わたしの へやは にかいに あります."
         },
         {
           "t": "mc",
@@ -5001,8 +5372,8 @@
           "ctx": [
             "A「ペンは {何本|なんぼん} ありますか。」",
             "B「{三本|さんぼん} あります。」",
-            "A「{鉛筆|えんぴつ}は？」",
-            "B「{鉛筆|えんぴつ}は ありません。」"
+            "A「えんぴつは？」",
+            "B「えんぴつは ありません。」"
           ],
           "opts": [
             "None",
@@ -5011,7 +5382,7 @@
             "Many"
           ],
           "a": 0,
-          "why": "{鉛筆|えんぴつ}は ありません means there are none."
+          "why": "えんぴつは ありません means there are none."
         }
       ],
       "pass": 80

@@ -60,9 +60,12 @@ Only `id`, `name` and `chapters` are required. `reading` is optional: `level` is
   "romaji": "all",
   "blurb": "One or two sentences shown on the chapter page and the start page.",
   "can": ["Greet people", "Say who you are"],
+  "kanji": ["一", "二", "三"],
   "parts": [ ... ]
 }
 ```
+
+`kanji` (optional) lists the kanji this chapter introduces, in the order they are taught (see "Kanji in the lessons"). The chapter page and the word steps offer them for the Review tab and for Writing.
 
 `romaji` is optional. `"all"` puts romaji above every kana of the chapter, `"kata"` above the katakana only (a reader can switch it off in Reading options). Leave it out for a chapter without romaji. The page works the romaji out itself (particles は, へ, を read "wa", "e", "o"; long vowels and small っ as written), so lesson text needs no romaji of its own.
 
@@ -77,6 +80,14 @@ Only `id`, `name` and `chapters` are required. `reading` is optional: `level` is
 - `{あ|~a}` forces a romaji note on kana, which is useful for one character on its own ("{し|~shi} is not “si”"). `{は|~}` (nothing after the `~`) means no romaji over it.
 - A step can set `"ro": 0` (never show romaji in this step) or `"ro": "lesson"` (show it in the lesson text but not in the questions). Use `"lesson"` for the kana steps, so that the drills cannot be answered by reading the romaji.
 
+## Kanji in the lessons
+
+The lessons teach kanji slowly, and only the easy N5 ones. A kanji may appear in a chapter only if it was introduced in that chapter or an earlier one (the `kanji` list of each chapter). Every other word is written in hiragana, the way Genki does, even when the word has a common kanji: so *ちがいます*, *げつようび*, *わたし* and *あたらしい* stay in hiragana and a learner does not meet 違, 曜, 私 or 新 before the chapter that introduces them. Kanji that are not N5 are never used in a chapter's text, not even with furigana.
+
+- Write kanji with furigana as usual (`{日本|にほん}`). A kanji that is not introduced yet is simply written as its reading.
+- When a word loses a kanji, keep the old spelling in `old` on the word, and in `more` on typed questions, so that nothing a learner already knows turns wrong.
+- A chapter's `kanji` list is what the cards in the chapter page and in the word steps offer. Each kanji must have stroke data on the Writing page, or the card leaves it out.
+
 ## Step types
 
 ### `vocab`: a word list
@@ -89,6 +100,8 @@ Only `id`, `name` and `chapters` are required. `reading` is optional: `level` is
     { "jp": "{私|わたし}", "en": "I, me", "note": "Optional extra line.", "alt": ["optional other accepted readings"] }
   ] }
 ```
+
+A word may carry `"old": "{私|わたし}"`, the spelling it had before a kanji was left out (see "Kanji in the lessons"): a learner who types the old spelling is still right, and a review schedule that was started under the old spelling moves to the new one.
 
 `{ "g": "..." }` starts a group with a heading. Exercises for a word list are made from the words themselves (meaning, typing the word, typing the reading, matching), so a `vocab` step needs no `exercises`. Add `exercises` only for extra questions. Start a word with `〜` for endings (such as `〜さん`): it is left out of the typing questions.
 
@@ -201,6 +214,7 @@ Other fields every exercise may have:
 | `hint` | The small line under a typed answer (instead of "Type in romaji. It turns into kana as you type."). Use it when the answer has a trap, for example that the particle は is typed "ha". |
 | `ctx` | A list of lines of Japanese (with `{漢字|かんじ}` as usual) shown in a box above the question, for questions about a short text. Use it for every reading question in a test. |
 | `k` | The part of the test the question belongs to (see `test`). |
+| `more` | Extra accepted answers for a typed question, in the same form as `a`. Use it for the spelling a word had before a kanji was left out of the chapter, so that a learner who knows the kanji is still right. |
 | `near` | Wrong answers that are worth a second try, for a typed question: `[{ "a": ["ありがとう"], "say": "That is the casual form. Add ございます to make it polite." }]`. If the learner types one of the `a` answers (in kana), the page shows `say` (with the title `title`, default "Use the polite form.") and lets them fix the answer or hand it in as it is. |
 
 In a practice step or a lesson step a wrong answer comes back later in the same run, and the score is the share answered right at the first try, shown as a percentage. In a test every question is asked once and the score is the share of questions answered right (see `test`). The chapter page shows each step's best score; a step counts as done after its first finished run, and a test only when it reaches the pass mark. In practice, prefer typing and building sentences to multiple choice and matching: a learner can guess a multiple-choice question without knowing the answer.
@@ -210,8 +224,8 @@ In a practice step or a lesson step a wrong answer comes back later in the same 
 Nothing has to be added to a chapter for the Review tab. Once a step is finished, the page takes from it:
 
 - every word of a `vocab` step and of the `words` blocks in `kana` steps (not the ones that start with `〜`): the learner types the meaning in English, and the reading in kana when the word has kanji. The English of a word counts as several answers: it is split at commas and semicolons, and a bracket such as `(language)` is accepted with and without. Write the `en` of a word so that a learner who knows it would type one of those parts;
-- every kanji in those words: the learner types its meaning, and any on'yomi or kun'yomi;
-- every cell of the `kana` charts: the learner chooses the sound of a kana and the kana of a sound (not when two kana share the sound, like じ and ぢ).
+- every kanji the learner has added: the chapter page and the word steps show the chapter's `kanji` as tiles, and the learner taps the ones to add (or adds all of them, or starts learning to write them on the Writing page). Nothing is added by itself. The learner types the meaning of a kanji, and any on'yomi or kun'yomi;
+- every cell of the `kana` charts, for each script the learner has not switched off: the learner types the sound of a kana, and chooses the kana of a sound (not when two kana share the sound, like じ and ぢ). Writing the kana is a separate choice on the kana steps and the chapter page.
 
 Two words with the same spelling and reading are one item, whichever chapter they are in.
 
