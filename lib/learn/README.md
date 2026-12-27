@@ -82,6 +82,17 @@ Only `id`, `name` and `chapters` are required. `reading` is optional: `level` is
 - `{あ|~a}` forces a romaji note on kana, which is useful for one character on its own ("{し|~shi} is not “si”"). `{は|~}` (nothing after the `~`) means no romaji over it.
 - A step can set `"ro": 0` (never show romaji in this step) or `"ro": "lesson"` (show it in the lesson text but not in the questions). Use `"lesson"` for the kana steps, so that the drills cannot be answered by reading the romaji.
 
+## Word help (`gloss.json`)
+
+In scenes, dialogues, stories, example sentences and signs, a reader can tap a word (or point at it with a mouse) to see how it is read and what it means. There is nothing to write for this in a chapter file: the page finds the words itself, from the word list `lib/learn/gloss.json`.
+
+- The list is **generated**: `python3 lib/learn/tools/build_gloss.py` writes it. It takes the words of the word steps, the story word lists and the dialogue notes of every chapter, adds the words, particles, names and counters of `tools/gloss_words.json` and the verb forms, adjective forms and numbers that `tools/forms.py` and `tools/counters.py` make, and keeps the words that the lessons use. Then **raise `LJ_V` in `index.html`**, because browsers keep the file.
+- After you write new Japanese lines, run the script. If a line has something that no word explains, it stops and lists it: put the word in the word list of a step (best, the reader meets it there too), or add it to `tools/gloss_words.json`. Entries there are `[reading, meaning, note, first chapter, kanji spelling]` (the last three are optional); a sixth item `"+"` adds the entry next to a word of the same reading from the lists (は the particle next to 歯 the tooth).
+- A word shows only the meanings that the reader has met (a sense has a first chapter), and a word written with kanji shows the sense of that kanji. A one-kana particle (は, に, か) shows its particle meaning only, unless it is written with kanji.
+- The splitter is the same in the script (`tools/seg.py`) and in the page (`ljWmParse`): the cheapest way to cut a run of Japanese into words of the list, among equal ways the one with the longest first word. If a line is split wrongly, adjust the word list or the cost (`w` in the file) rather than the text.
+- The page does not touch how a line is drawn. After drawing, it wraps the words in `<lj-t>` elements. A line whose drawn text is not what was expected is left as it is. Exercises and tests have no word help.
+- Readers can switch word help off under Reading options.
+
 ## Kanji in the lessons
 
 The lessons teach kanji slowly, and only N5 ones: the ten chapters together introduce all 80 kanji of the usual JLPT N5 list, a few per chapter (14, 13, 11, 10, 8, 14, 8, 0, 1 and 1). The Part 1 page shows all of them in one card, with a button that adds them all to the Review tab and a button that starts the Writing lessons for them, so a chapter's `kanji` list is also what that card is built from. A kanji may appear in a chapter only if it was introduced in that chapter or an earlier one (the `kanji` list of each chapter). Every other word is written in hiragana, the way Genki does, even when the word has a common kanji: so *ちがいます*, *げつようび*, *わたし* and *あたらしい* stay in hiragana and a learner does not meet 違, 曜, 私 or 新 before the chapter that introduces them. Kanji that are not N5 are never used in a chapter's text, not even with furigana.

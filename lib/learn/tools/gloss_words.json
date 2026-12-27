@@ -1,0 +1,1713 @@
+{
+ "_": "Words that the lesson word lists do not have: particles and endings, demonstratives, names and so on. Each word: [reading, meaning, note, chapter]. A word that a word list already has keeps the meaning of the list.",
+ "words": [
+  [
+   "は",
+   "topic marker: “as for …”",
+   "Said “wa”.",
+   1,
+   "",
+   "+"
+  ],
+  [
+   "が",
+   "subject marker; also “but” at the end of a clause",
+   "",
+   1
+  ],
+  [
+   "を",
+   "object marker (what you do something to)",
+   "Said “o”.",
+   1
+  ],
+  [
+   "に",
+   "at, in, to; at (a time)",
+   "Marks a time, a place where something is, or a goal.",
+   1,
+   "",
+   "+"
+  ],
+  [
+   "へ",
+   "to, towards (a direction)",
+   "Said “e”.",
+   1
+  ],
+  [
+   "で",
+   "at, in (where you do something); by, with (a means)",
+   "",
+   1
+  ],
+  [
+   "と",
+   "and (joining nouns); with; “that” (after what you say or think)",
+   "",
+   1
+  ],
+  [
+   "も",
+   "also, too; “both … and”",
+   "With a negative: “not … either”.",
+   1
+  ],
+  [
+   "の",
+   "of, ’s (links two nouns); “one” (replaces a noun)",
+   "",
+   1
+  ],
+  [
+   "か",
+   "question marker; “or” between choices",
+   "",
+   1
+  ],
+  [
+   "ね",
+   "“…, isn’t it?”, “right?”",
+   "Asks for agreement.",
+   1
+  ],
+  [
+   "よ",
+   "“…, you know”",
+   "Adds emphasis or news.",
+   1
+  ],
+  [
+   "や",
+   "“and” (and others like it)",
+   "A や B: A and B, among other things.",
+   3
+  ],
+  [
+   "から",
+   "from; because",
+   "",
+   3
+  ],
+  [
+   "まで",
+   "until, as far as, up to",
+   "",
+   3
+  ],
+  [
+   "より",
+   "than",
+   "",
+   5
+  ],
+  [
+   "だけ",
+   "only, just",
+   "",
+   6
+  ],
+  [
+   "しか",
+   "only (always with a negative)",
+   "",
+   8
+  ],
+  [
+   "ずつ",
+   "each, … at a time",
+   "",
+   8
+  ],
+  [
+   "ぐらい",
+   "about, around",
+   "",
+   4
+  ],
+  [
+   "くらい",
+   "about, around (an amount)",
+   "",
+   4,
+   "",
+   "+"
+  ],
+  [
+   "ごろ",
+   "about, around (a time)",
+   "",
+   3
+  ],
+  [
+   "など",
+   "and so on, such as",
+   "",
+   6
+  ],
+  [
+   "ので",
+   "because, so",
+   "",
+   8
+  ],
+  [
+   "けど",
+   "but",
+   "Casual.",
+   8
+  ],
+  [
+   "けれど",
+   "but",
+   "",
+   8
+  ],
+  [
+   "けれども",
+   "but, however",
+   "",
+   8
+  ],
+  [
+   "な",
+   "links a な-adjective to a noun (きれいな ひと)",
+   "",
+   5
+  ],
+  [
+   "だ",
+   "is, am, are (plain form of です)",
+   "",
+   8
+  ],
+  [
+   "だった",
+   "was, were (plain form of でした)",
+   "",
+   8
+  ],
+  [
+   "です",
+   "is, am, are (polite)",
+   "",
+   1
+  ],
+  [
+   "でした",
+   "was, were (polite)",
+   "",
+   4
+  ],
+  [
+   "でしょう",
+   "probably, I think; “…, right?”",
+   "",
+   5
+  ],
+  [
+   "だろう",
+   "probably (plain form of でしょう)",
+   "",
+   8
+  ],
+  [
+   "じゃ",
+   "short for では: “then”, or part of じゃありません",
+   "",
+   1
+  ],
+  [
+   "では",
+   "then, well then; part of ではありません",
+   "",
+   1
+  ],
+  [
+   "じゃあ",
+   "well then, in that case",
+   "",
+   3
+  ],
+  [
+   "じゃありません",
+   "is not, are not (polite, casual)",
+   "",
+   1
+  ],
+  [
+   "ではありません",
+   "is not, are not (polite, formal)",
+   "",
+   1
+  ],
+  [
+   "じゃありませんでした",
+   "was not, were not (polite, casual)",
+   "",
+   4
+  ],
+  [
+   "ではありませんでした",
+   "was not, were not (polite, formal)",
+   "",
+   4
+  ],
+  [
+   "じゃない",
+   "is not (plain, casual)",
+   "",
+   8
+  ],
+  [
+   "ではない",
+   "is not (plain, formal)",
+   "",
+   8
+  ],
+  [
+   "じゃなかった",
+   "was not (plain, casual)",
+   "",
+   8
+  ],
+  [
+   "ではなかった",
+   "was not (plain, formal)",
+   "",
+   8
+  ],
+  [
+   "これ",
+   "this (thing near me)",
+   "",
+   2
+  ],
+  [
+   "それ",
+   "that (thing near you)",
+   "",
+   2
+  ],
+  [
+   "あれ",
+   "that (thing over there)",
+   "",
+   2
+  ],
+  [
+   "どれ",
+   "which (of three or more things)",
+   "",
+   2
+  ],
+  [
+   "この",
+   "this …",
+   "",
+   2
+  ],
+  [
+   "その",
+   "that … (near you)",
+   "",
+   2
+  ],
+  [
+   "あの",
+   "that … (over there); “um …”",
+   "",
+   2
+  ],
+  [
+   "どの",
+   "which …",
+   "",
+   2
+  ],
+  [
+   "ここ",
+   "here",
+   "",
+   2
+  ],
+  [
+   "そこ",
+   "there (near you)",
+   "",
+   2
+  ],
+  [
+   "あそこ",
+   "over there",
+   "",
+   2
+  ],
+  [
+   "どこ",
+   "where",
+   "",
+   2
+  ],
+  [
+   "こちら",
+   "this way, here; this person (polite)",
+   "",
+   2
+  ],
+  [
+   "そちら",
+   "that way, there; you (polite)",
+   "",
+   2
+  ],
+  [
+   "あちら",
+   "that way, over there; that person (polite)",
+   "",
+   2
+  ],
+  [
+   "どちら",
+   "which way, where (polite); which of two",
+   "",
+   2
+  ],
+  [
+   "こんな",
+   "this kind of …",
+   "",
+   9
+  ],
+  [
+   "そんな",
+   "that kind of …",
+   "",
+   9
+  ],
+  [
+   "あんな",
+   "that kind of … (over there)",
+   "",
+   9
+  ],
+  [
+   "どんな",
+   "what kind of …",
+   "",
+   5
+  ],
+  [
+   "なに",
+   "what",
+   "",
+   1
+  ],
+  [
+   "なん",
+   "what",
+   "Used before です, a counter or a な/の sound.",
+   1
+  ],
+  [
+   "だれ",
+   "who",
+   "",
+   2
+  ],
+  [
+   "どなた",
+   "who (polite)",
+   "",
+   2
+  ],
+  [
+   "いつ",
+   "when",
+   "",
+   3
+  ],
+  [
+   "どう",
+   "how",
+   "",
+   5
+  ],
+  [
+   "どうして",
+   "why",
+   "",
+   8
+  ],
+  [
+   "なぜ",
+   "why",
+   "",
+   8
+  ],
+  [
+   "いくら",
+   "how much (a price)",
+   "",
+   2
+  ],
+  [
+   "いくつ",
+   "how many; how old",
+   "",
+   6
+  ],
+  [
+   "どのくらい",
+   "how long, how much",
+   "",
+   4
+  ],
+  [
+   "どれぐらい",
+   "how long, how much",
+   "",
+   4
+  ],
+  [
+   "とても",
+   "very",
+   "",
+   5
+  ],
+  [
+   "ちょっと",
+   "a little, a bit; just a moment",
+   "",
+   1
+  ],
+  [
+   "すこし",
+   "a little, a few",
+   "",
+   5
+  ],
+  [
+   "あまり",
+   "not very, not much (with a negative)",
+   "",
+   5
+  ],
+  [
+   "ぜんぜん",
+   "not at all (with a negative)",
+   "",
+   5
+  ],
+  [
+   "よく",
+   "often; well",
+   "",
+   3
+  ],
+  [
+   "いつも",
+   "always",
+   "",
+   3
+  ],
+  [
+   "ときどき",
+   "sometimes",
+   "",
+   3
+  ],
+  [
+   "たいてい",
+   "usually, mostly",
+   "",
+   3
+  ],
+  [
+   "もう",
+   "already; more, another",
+   "",
+   4
+  ],
+  [
+   "まだ",
+   "still; not yet",
+   "",
+   4
+  ],
+  [
+   "また",
+   "again; also",
+   "",
+   4
+  ],
+  [
+   "もっと",
+   "more",
+   "",
+   5
+  ],
+  [
+   "ずっと",
+   "much (more); all the time",
+   "",
+   5
+  ],
+  [
+   "いちばん",
+   "the most, number one",
+   "",
+   5
+  ],
+  [
+   "すぐ",
+   "at once, soon",
+   "",
+   3
+  ],
+  [
+   "ぜんぶ",
+   "all, everything",
+   "",
+   4
+  ],
+  [
+   "みんな",
+   "everyone, all",
+   "",
+   2
+  ],
+  [
+   "たくさん",
+   "a lot, many",
+   "",
+   4
+  ],
+  [
+   "そして",
+   "and then, and",
+   "",
+   3
+  ],
+  [
+   "それから",
+   "and then, after that",
+   "",
+   3
+  ],
+  [
+   "でも",
+   "but",
+   "",
+   3
+  ],
+  [
+   "しかし",
+   "but, however",
+   "",
+   8
+  ],
+  [
+   "だから",
+   "so, therefore",
+   "",
+   8
+  ],
+  [
+   "それで",
+   "and so, because of that",
+   "",
+   8
+  ],
+  [
+   "はい",
+   "yes",
+   "",
+   1
+  ],
+  [
+   "いいえ",
+   "no; not at all",
+   "",
+   1
+  ],
+  [
+   "ええ",
+   "yes (a bit softer than はい)",
+   "",
+   1
+  ],
+  [
+   "うん",
+   "yes (casual)",
+   "",
+   3
+  ],
+  [
+   "ううん",
+   "no (casual)",
+   "",
+   3
+  ],
+  [
+   "あ",
+   "oh!, ah",
+   "",
+   1
+  ],
+  [
+   "ああ",
+   "oh, ah; I see",
+   "",
+   1
+  ],
+  [
+   "え",
+   "eh?, what?",
+   "",
+   1,
+   "",
+   "+"
+  ],
+  [
+   "ええと",
+   "um, let me see",
+   "",
+   1
+  ],
+  [
+   "さあ",
+   "well …, come on",
+   "",
+   3
+  ],
+  [
+   "ください",
+   "please give me; please (after a て-form)",
+   "",
+   2
+  ],
+  [
+   "おねがいします",
+   "please (a request); I ask you",
+   "",
+   1
+  ],
+  [
+   "おねがい",
+   "a request, a favour",
+   "",
+   2
+  ],
+  [
+   "すみません",
+   "excuse me; I am sorry; thank you (for the trouble)",
+   "",
+   1
+  ],
+  [
+   "ごめんなさい",
+   "I am sorry",
+   "",
+   3
+  ],
+  [
+   "どうぞ",
+   "please (go ahead, here you are)",
+   "",
+   1
+  ],
+  [
+   "どうも",
+   "thanks; very much",
+   "",
+   1
+  ],
+  [
+   "ありがとう",
+   "thank you",
+   "",
+   1
+  ],
+  [
+   "いろいろ",
+   "various, many kinds",
+   "",
+   5
+  ],
+  [
+   "ほう",
+   "side; (A の ほうが …: A is more …)",
+   "",
+   5
+  ],
+  [
+   "こと",
+   "thing (something done or experienced)",
+   "",
+   8
+  ],
+  [
+   "もの",
+   "thing (an object)",
+   "",
+   8
+  ],
+  [
+   "ひみつ",
+   "a secret",
+   "",
+   9
+  ],
+  [
+   "お",
+   "polite prefix (お + noun)",
+   "お/ご make a word more polite: おなまえ, おくに.",
+   1
+  ],
+  [
+   "ご",
+   "polite prefix (ご + noun)",
+   "",
+   1,
+   "",
+   "+"
+  ],
+  [
+   "たち",
+   "plural for people (わたしたち: we)",
+   "",
+   6
+  ],
+  [
+   "いま",
+   "now",
+   "",
+   1
+  ],
+  [
+   "にほんじん",
+   "Japanese person",
+   "",
+   1
+  ],
+  [
+   "アメリカじん",
+   "American",
+   "",
+   1
+  ],
+  [
+   "イギリスじん",
+   "British person",
+   "",
+   1
+  ],
+  [
+   "カナダじん",
+   "Canadian",
+   "",
+   1
+  ],
+  [
+   "オーストラリアじん",
+   "Australian",
+   "",
+   1
+  ],
+  [
+   "ドイツじん",
+   "German person",
+   "",
+   1
+  ],
+  [
+   "ちゅうごくじん",
+   "Chinese person",
+   "",
+   1
+  ],
+  [
+   "かんこくじん",
+   "Korean person",
+   "",
+   1
+  ],
+  [
+   "ビンゴ",
+   "bingo",
+   "",
+   1
+  ],
+  [
+   "はん",
+   "half; half past (the hour)",
+   "ろくじはん: half past six.",
+   1
+  ],
+  [
+   "ごぜん",
+   "a.m., in the morning (before noon)",
+   "",
+   1
+  ],
+  [
+   "ごご",
+   "p.m., in the afternoon",
+   "",
+   1
+  ],
+  [
+   "あのう",
+   "um …, excuse me",
+   "",
+   2
+  ],
+  [
+   "ふふ",
+   "hee hee (a soft laugh)",
+   "",
+   3
+  ],
+  [
+   "インスタント",
+   "instant",
+   "",
+   4
+  ],
+  [
+   "テスト",
+   "test, exam",
+   "",
+   4
+  ],
+  [
+   "バレンタインデー",
+   "Valentine’s Day",
+   "",
+   4
+  ],
+  [
+   "ゴールデンウィーク",
+   "Golden Week (a run of holidays in late April and early May)",
+   "",
+   4
+  ],
+  [
+   "つゆ",
+   "the rainy season",
+   "",
+   4
+  ],
+  [
+   "たなばた",
+   "Tanabata, the Star Festival (7 July)",
+   "",
+   4
+  ],
+  [
+   "ひ",
+   "day; sun",
+   "",
+   4
+  ],
+  [
+   "キロ",
+   "kilometre; kilogram",
+   "",
+   4
+  ],
+  [
+   "せんたく",
+   "laundry",
+   "",
+   4
+  ],
+  [
+   "りょこう",
+   "travel, a trip",
+   "",
+   4
+  ],
+  [
+   "そうじ",
+   "cleaning",
+   "",
+   4
+  ],
+  [
+   "えっ",
+   "eh?! (surprise)",
+   "",
+   4
+  ],
+  [
+   "くびわ",
+   "a collar (for a pet)",
+   "",
+   5
+  ],
+  [
+   "やっぱり",
+   "as I thought, after all",
+   "",
+   5
+  ],
+  [
+   "いえ",
+   "house, home",
+   "",
+   5
+  ],
+  [
+   "バナナ",
+   "banana",
+   "",
+   5
+  ],
+  [
+   "よろしく",
+   "best regards, please treat me well",
+   "",
+   1
+  ],
+  [
+   "ボール",
+   "ball",
+   "",
+   6
+  ],
+  [
+   "おさら",
+   "plate, dish",
+   "",
+   6
+  ],
+  [
+   "おやつ",
+   "a snack",
+   "",
+   6
+  ],
+  [
+   "じかん",
+   "time; hours",
+   "",
+   6
+  ],
+  [
+   "べんきょう",
+   "study",
+   "",
+   7
+  ],
+  [
+   "なべ",
+   "a pot",
+   "",
+   7
+  ],
+  [
+   "たな",
+   "a shelf",
+   "",
+   7
+  ],
+  [
+   "しっ",
+   "shh!",
+   "",
+   7
+  ],
+  [
+   "ほしい",
+   "want, would like (to have)",
+   "",
+   7
+  ],
+  [
+   "もしもし",
+   "hello (on the phone)",
+   "",
+   10
+  ],
+  [
+   "あら",
+   "oh my, oh dear",
+   "",
+   10
+  ],
+  [
+   "ごめん",
+   "sorry (casual)",
+   "",
+   9
+  ],
+  [
+   "まず",
+   "first of all",
+   "",
+   10
+  ],
+  [
+   "こんど",
+   "this time; next time",
+   "",
+   10
+  ],
+  [
+   "こう",
+   "like this, this way",
+   "",
+   10
+  ],
+  [
+   "そう",
+   "so, like that; I see",
+   "",
+   9
+  ],
+  [
+   "ああ",
+   "oh, ah",
+   "",
+   1
+  ],
+  [
+   "おにぎり",
+   "a rice ball",
+   "",
+   10
+  ],
+  [
+   "スイッチ",
+   "a switch",
+   "",
+   10
+  ],
+  [
+   "じゅうしょ",
+   "address",
+   "",
+   10
+  ],
+  [
+   "ひらがな",
+   "hiragana",
+   "",
+   10
+  ],
+  [
+   "カタカナ",
+   "katakana",
+   "",
+   10
+  ],
+  [
+   "おきなわ",
+   "Okinawa",
+   "",
+   7
+  ],
+  [
+   "つもり",
+   "intention, plan (…つもりです: I plan to …)",
+   "",
+   9
+  ],
+  [
+   "んです",
+   "“it is that …” (explaining, asking for a reason)",
+   "",
+   10
+  ],
+  [
+   "ちゃ",
+   "casual short form of ては (みちゃ いけない: you must not look)",
+   "",
+   9
+  ],
+  [
+   "なきゃ",
+   "casual short form of なければ (かえらなきゃ: I must go home)",
+   "",
+   9
+  ],
+  [
+   "セール",
+   "a sale",
+   "",
+   9
+  ],
+  [
+   "ばんごう",
+   "number",
+   "",
+   6
+  ],
+  [
+   "こうこう",
+   "high school",
+   "",
+   9
+  ],
+  [
+   "とも",
+   "friend (the kanji 友)",
+   "",
+   9
+  ],
+  [
+   "きゅうがつ",
+   "September (the usual reading is くがつ)",
+   "The character gets this one wrong.",
+   4
+  ],
+  [
+   "ななにち",
+   "7 days (the usual reading is なのか)",
+   "The character gets this one wrong.",
+   4
+  ],
+  [
+   "げつ",
+   "Monday (the kanji 月)",
+   "",
+   3,
+   "月"
+  ],
+  [
+   "か",
+   "Tuesday (the kanji 火)",
+   "",
+   3,
+   "火"
+  ],
+  [
+   "すい",
+   "Wednesday (the kanji 水)",
+   "",
+   3,
+   "水"
+  ],
+  [
+   "もく",
+   "Thursday (the kanji 木)",
+   "",
+   3,
+   "木"
+  ],
+  [
+   "きん",
+   "Friday (the kanji 金)",
+   "",
+   3,
+   "金"
+  ],
+  [
+   "ど",
+   "Saturday (the kanji 土)",
+   "",
+   3,
+   "土"
+  ],
+  [
+   "にち",
+   "Sunday (the kanji 日)",
+   "",
+   3,
+   "日"
+  ],
+  [
+   "いっしょ",
+   "together",
+   "",
+   3
+  ],
+  [
+   "スープ",
+   "soup",
+   "",
+   10
+  ],
+  [
+   "クリスマス",
+   "Christmas",
+   "",
+   4
+  ],
+  [
+   "しろ",
+   "white",
+   "",
+   8,
+   "白"
+  ],
+  [
+   "くろ",
+   "black",
+   "",
+   8,
+   "黒"
+  ],
+  [
+   "おめでとう",
+   "congratulations",
+   "",
+   4
+  ],
+  [
+   "じ",
+   "o’clock (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "ふん",
+   "minutes (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "ぷん",
+   "minutes (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "がつ",
+   "month (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "にち",
+   "day (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "ねん",
+   "year (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "さい",
+   "years old (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "にん",
+   "people (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "かい",
+   "times; floor (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "ほん",
+   "long thin things (after a number)",
+   "Counter",
+   2,
+   "",
+   "+"
+  ],
+  [
+   "まい",
+   "flat things (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "ひき",
+   "small animals (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "だい",
+   "machines, vehicles (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "さつ",
+   "books (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "こ",
+   "small things (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "えん",
+   "yen (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "かげつ",
+   "months (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "しゅうかん",
+   "weeks (after a number)",
+   "Counter",
+   2
+  ],
+  [
+   "んだ",
+   "“it is that …” (casual explaining)",
+   "",
+   10
+  ],
+  [
+   "うめ",
+   "plum (the tree and its flowers)",
+   "",
+   10
+  ],
+  [
+   "とき",
+   "time; when",
+   "ひまな とき: when you are free.",
+   9
+  ],
+  [
+   "ねえ",
+   "hey; you know",
+   "",
+   9
+  ],
+  [
+   "うんどう",
+   "exercise, sport",
+   "",
+   10
+  ],
+  [
+   "どにち",
+   "Saturday and Sunday, the weekend",
+   "",
+   3,
+   "土日"
+  ],
+  [
+   "ごはん",
+   "a meal; cooked rice",
+   "",
+   3
+  ],
+  [
+   "あお",
+   "blue",
+   "",
+   5,
+   "青"
+  ],
+  [
+   "あか",
+   "red",
+   "",
+   5,
+   "赤"
+  ],
+  [
+   "きいろ",
+   "yellow",
+   "",
+   5,
+   "黄"
+  ],
+  [
+   "みどり",
+   "green",
+   "",
+   5
+  ],
+  [
+   "ちゃいろ",
+   "brown",
+   "",
+   5
+  ],
+  [
+   "はいいろ",
+   "grey",
+   "",
+   5
+  ],
+  [
+   "ももいろ",
+   "pink",
+   "",
+   5
+  ],
+  [
+   "ははは",
+   "ha ha ha (laughing)",
+   "",
+   9
+  ],
+  [
+   "ない",
+   "there is not, do not have; not (plain form)",
+   "",
+   2
+  ],
+  [
+   "なかった",
+   "there was not, did not have; was not (plain past)",
+   "",
+   2
+  ],
+  [
+   "ありません",
+   "there is not, do not have (polite)",
+   "",
+   2
+  ],
+  [
+   "ありませんでした",
+   "there was not, did not have (polite past)",
+   "",
+   2
+  ],
+  [
+   "いません",
+   "there is not (people, animals)",
+   "",
+   2
+  ],
+  [
+   "いませんでした",
+   "there was not (people, animals)",
+   "",
+   2
+  ]
+ ],
+ "verbs": [
+  [
+   "あります",
+   "v5r*",
+   "there is, have (things that do not move)",
+   2
+  ],
+  [
+   "います",
+   "v1",
+   "there is, be (people and animals); be …ing",
+   2
+  ],
+  [
+   "なります",
+   "v5",
+   "become, get to be",
+   5
+  ],
+  [
+   "わかります",
+   "v5",
+   "understand, know",
+   2
+  ],
+  [
+   "あげます",
+   "v1",
+   "give (to someone else)",
+   8
+  ],
+  [
+   "もらいます",
+   "v5",
+   "receive, get",
+   8
+  ],
+  [
+   "くれます",
+   "v1",
+   "give (to me)",
+   8
+  ],
+  [
+   "できます",
+   "v1",
+   "can do, be able to; be made",
+   8
+  ],
+  [
+   "いけます",
+   "v1",
+   "can go",
+   8
+  ],
+  [
+   "みえます",
+   "v1",
+   "can be seen, can see",
+   7
+  ],
+  [
+   "はらいます",
+   "v5",
+   "pay",
+   9
+  ],
+  [
+   "すぎます",
+   "v1",
+   "pass; (after a verb stem) do too much",
+   10
+  ],
+  [
+   "あんないします",
+   "vs",
+   "guide, show around",
+   10
+  ],
+  [
+   "すきます",
+   "v5",
+   "become empty (おなかが すきます: be hungry)",
+   10
+  ]
+ ],
+ "adj": {
+  "i": [
+   "あおい",
+   "あかい",
+   "あかるい",
+   "あたたかい",
+   "あたらしい",
+   "あつい",
+   "あまい",
+   "いそがしい",
+   "うるさい",
+   "おいしい",
+   "おおい",
+   "おおきい",
+   "おそい",
+   "おもい",
+   "おもしろい",
+   "からい",
+   "かるい",
+   "かわいい",
+   "きいろい",
+   "くらい",
+   "くろい",
+   "さむい",
+   "しろい",
+   "すくない",
+   "すずしい",
+   "せまい",
+   "たかい",
+   "たのしい",
+   "ちいさい",
+   "ちかい",
+   "ちゃいろい",
+   "つまらない",
+   "つめたい",
+   "とおい",
+   "ながい",
+   "はやい",
+   "ひくい",
+   "ひろい",
+   "ふるい",
+   "みじかい",
+   "むずかしい",
+   "やさしい",
+   "やすい",
+   "わかい",
+   "わるい",
+   "いたい",
+   "つよい",
+   "ふとい",
+   "ほそい",
+   "まるい",
+   "よわい",
+   "あぶない",
+   "きたない",
+   "すごい",
+   "ぬるい",
+   "まずい",
+   "ない",
+   "ほしい"
+  ],
+  "irregular": [
+   "いい"
+  ],
+  "na": [
+   "きれい",
+   "きらい",
+   "ゆうめい",
+   "しずか",
+   "にぎやか",
+   "げんき",
+   "すき",
+   "べんり",
+   "じょうず",
+   "へた",
+   "ひま",
+   "たいへん",
+   "だいじょうぶ"
+  ]
+ },
+ "names": [
+  [
+   "メイ",
+   "Mei (a girl’s name)"
+  ],
+  [
+   "ケン",
+   "Ken (a boy’s name)"
+  ],
+  [
+   "リサ",
+   "Lisa (a girl’s name)"
+  ],
+  [
+   "アンナ",
+   "Anna (a girl’s name)"
+  ],
+  [
+   "ジョン",
+   "John (a boy’s name)"
+  ],
+  [
+   "ポチ",
+   "Pochi (a dog’s name)"
+  ],
+  [
+   "たなか",
+   "Tanaka (a family name)"
+  ],
+  [
+   "さとう",
+   "Sato (a family name)"
+  ],
+  [
+   "やまだ",
+   "Yamada (a family name)"
+  ],
+  [
+   "モモ",
+   "Momo (a dog’s name)"
+  ],
+  [
+   "モチ",
+   "Mochi (Sato-san’s white cat)"
+  ]
+ ],
+ "drop": []
+}

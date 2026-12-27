@@ -1396,6 +1396,20 @@ summary.ljrvh::-webkit-details-marker{display:none}
 .ljs.on{background:color-mix(in srgb,var(--s1) 18%,transparent);text-decoration-color:var(--s1)}
 .ljtr{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--card2);border-left:4px solid var(--s1);color:var(--ink);font-size:15px;line-height:1.5}
 .ljtr[hidden]{display:none}
+/*p136*/
+lj-t{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:3px;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--ink2) 45%,transparent);text-decoration-thickness:1px;text-underline-offset:6px}
+lj-t.ljwon{background:color-mix(in srgb,var(--s1) 22%,transparent);text-decoration-color:var(--s1)}
+#ljwp{position:fixed;z-index:70;left:0;top:0;max-width:min(300px,calc(100vw - 16px));min-width:150px;padding:9px 12px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 8px 28px rgba(20,24,40,.24);font-size:14.5px;line-height:1.4;pointer-events:none}
+#ljwp.tch{pointer-events:auto}
+#ljwp[hidden]{display:none}
+#ljwp .wh{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px}
+#ljwp .wj{font-size:20px;font-weight:700;line-height:1.35}
+#ljwp .wr{color:var(--ink2);font-size:14px}
+#ljwp .wo{color:var(--ink2);font-size:13px;font-style:italic}
+#ljwp .wmn{margin-top:5px}
+#ljwp .wmn+.wmn{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)}
+#ljwp .wmn small{display:block;color:var(--ink2);font-size:12.5px}
+#ljwp .wtr{margin-top:9px;width:100%;justify-content:center}
 .ljsl{padding:4px 0;border-bottom:1px solid var(--line);display:grid;gap:0}
 .ljsl .jp{font-size:19px;line-height:2}
 .ljsl .ljsen{color:var(--ink2);font-size:14px;padding-bottom:4px}
@@ -2832,7 +2846,7 @@ function viewHelp(){
       <li><b>Kanji.</b> Part 1 teaches all 80 kanji of the JLPT N5 list, a few in each chapter, and writes them with furigana until you know them. Every chapter page and word step has a card with its new kanji: tap a kanji to add it to your Review, or add them all, and Learn to write opens the Writing lessons for them. The Part 1 page has one card with all 80, to add them all to your review at once and to work through the Writing lessons in batches.</li>
       <li><b>Exercises.</b> Every step ends with exercises: multiple choice, typing (in romaji, which turns into kana as you type), building a sentence from word tiles, and matching. A wrong answer comes back later until you get it right. Your score is the share you got right at the first try. The chapter test needs 80% to pass, and it asks different questions every time.</li>
       <li><b>Review.</b> The Review tab brings back the words, kanji and kana of every step you finished, on a schedule of their own (after 4 hours, 8 hours, a day, two days, a week and so on). You type the meaning and the reading, a wrong answer comes back in the same session, and kana are chosen from a few options. Each word and kanji has a Move to main site button: a word goes to Saved words under Reviews, and a kanji goes to Writing, where you practise writing it. It keeps its stage, and you can move it back from the Elsewhere list, which also holds the items you removed. The size of a session is the same setting as the other reviews.</li>
-      <li><b>Reading help.</b> The bar at the top of each step has switches for furigana (on, kana only or off), spaces between words, and English (tap a line to see it, or always show it). In chapters 1 and 2 there is one more: romaji, the Latin letters above the kana. In dialogues and stories, tap a line to see what it means.</li>
+      <li><b>Reading help.</b> The bar at the top of each step has switches for furigana (on, kana only or off), spaces between words, and English (tap a line to see it, or always show it). In chapters 1 and 2 there is one more: romaji, the Latin letters above the kana. In dialogues and stories, tap a line to see what it means. Word help is on by default: tap a word in a scene, dialogue, story or example sentence (or point at it with a mouse) to see how it is read and what it means. You can switch it off in the same bar.</li>
       <li><b>Progress.</b> It is saved with the rest of your progress, so it follows you to your other devices when you are connected. You do not need a WaniKani account for this part.</li></ul>`),
     T('Reading',free,`<p>Reading works without an account, and gets sharper once you connect, because then it can see which kanji you know.</p><ul>
       <li><b>Stories.</b> Real stories with a beginning and an end, at every JLPT level from N5 to N1. Choose a length (short, medium or long) and what the list is based on: your progress (stories that fit the kanji you know, with a limit on new kanji per story) or a JLPT level. Mark a story as read when you finish it, and Next story takes you to one you have not read. Once you have finished some, set Finished stories to Hide and they leave the list, so you do not have to scroll past them. Show brings them back with a ✓. Which stories you have finished follows you to your other devices when you are connected; Show or Hide is set on each device.</li>
@@ -10058,8 +10072,8 @@ function ljParse(r){const m=/^learn(?:-([a-z0-9]+)(?:-([a-z0-9]+))?)?$/.exec(r||
 const LJ_TYPES={vocab:'Words',grammar:'Grammar',dialogue:'Dialogue',reading:'Story',practice:'Practice',test:'Test',kana:'Kana'};
 
 /* ---- what the reader chose: furigana, spaces between words, English ---- */
-function ljCfg(){const c=S.cfg||{};return{furi:c.ljFuri==='kana'||c.ljFuri==='kanji'?c.ljFuri:'ruby',sp:c.ljSp!==0,en:c.ljEn==='all'?'all':'tap',ro:c.ljRo!==0}}
-function ljSetCfg(k,v){S.cfg[k]=k==='ljSp'||k==='ljRo'?(+v?1:0):v;persistLater('cfg',()=>S.cfg);render()}
+function ljCfg(){const c=S.cfg||{};return{furi:c.ljFuri==='kana'||c.ljFuri==='kanji'?c.ljFuri:'ruby',sp:c.ljSp!==0,en:c.ljEn==='all'?'all':'tap',ro:c.ljRo!==0,wm:c.ljWm!==0}}
+function ljSetCfg(k,v){S.cfg[k]=k==='ljSp'||k==='ljRo'||k==='ljWm'?(+v?1:0):v;persistLater('cfg',()=>S.cfg);render()}
 
 /* ---- text: {kanji|reading} markup ---- */
 /* an annotated word: romaji above it. rom is the HTML of the romaji, inner the word (with its furigana) */
@@ -10112,14 +10126,14 @@ function ljBold(h){
   let n=(h.match(/\*\*/g)||[]).length;
   if(!n)return h;
   n-=n%2;
-  let out='',bold=false,depth=0,box=-1;
+  let out='',bold=false,depth=0;const boxes=[];/*p138: boxes can sit inside boxes*/
   for(const t of h.split(/(\*\*|<\/?span\b[^>]*>)/)){
     if(t==='**'&&n>0){n--;bold=!bold;out+=bold?'<b>':'</b>';continue}
     if(t.slice(0,6)==='</span'){
       depth--;
-      if(depth===box){box=-1;out+=bold?'</b>'+t+'<b>':t}else out+=t;
+      if(boxes.length&&boxes[boxes.length-1]===depth){boxes.pop();out+=bold?'</b>'+t+'<b>':t}else out+=t;
     }else if(t.slice(0,5)==='<span'){
-      if(box<0&&t.indexOf('ljbx')>0){out+=bold?'</b>'+t+'<b>':t;box=depth}else out+=t;
+      if(t.indexOf('ljbx')>0){out+=bold?'</b>'+t+'<b>':t;boxes.push(depth)}else out+=t;
       depth++;
     }else out+=t;
   }
@@ -10347,18 +10361,19 @@ function ljTabs(){
   const a=n.querySelector('[aria-current=page]');
   if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.offsetWidth)/2);
 }
-function ljPost(){if(LJ.tabsFor!==LJ.idx)ljTabs()}
+function ljPost(){if(LJ.tabsFor!==LJ.idx)ljTabs();ljWmHide();ljWmApply()}
 
 /* ---- pages ---- */
 function ljBar(){
-  const c=ljCfg(),pc=ljCur().part,tst=!!(pc&&pc.type==='test'),ra=ljRomAvail(),rm=tst?(ra==='all'?'kata':''):ra;
+  const c=ljCfg(),pc=ljCur().part,tst=!!(pc&&pc.type==='test'),ra=ljRomAvail(),rm=tst?(ra==='all'?'kata':''):ra,wmb=!!(pc&&pc.type!=='test'&&pc.type!=='practice');/*p136*/
   const b=(k,v,t,on)=>`<button type="button" data-lj="cfg" data-k="${k}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
-  const sum='Furigana '+(c.furi==='ruby'?'on':c.furi==='kana'?'kana only':'off')+' · spaces '+(c.sp?'on':'off')+(tst?'':' · English '+(c.en==='all'?'always':'on tap'))+(rm?' · romaji '+(c.ro?'on':'off'):'');
+  const sum='Furigana '+(c.furi==='ruby'?'on':c.furi==='kana'?'kana only':'off')+' · spaces '+(c.sp?'on':'off')+(wmb?' · word help '+(c.wm?'on':'off'):'')+(tst?'':' · English '+(c.en==='all'?'always':'on tap'))+(rm?' · romaji '+(c.ro?'on':'off'):'');
   return`<div class="ljbar${LJ.bar?' open':''}" role="group" aria-label="Reading options">
     <button type="button" class="ljbtog" data-lj="bar" aria-expanded="${!!LJ.bar}"><span><b>Reading options</b> <small>${sum}</small></span></button>
     <div class="ljbgs">
     <div class="ljbg"><span class="ljbl">Furigana</span><div class="seg">${b('ljFuri','ruby','On',c.furi==='ruby')}${b('ljFuri','kana','Kana only',c.furi==='kana')}${b('ljFuri','kanji','Off',c.furi==='kanji')}</div></div>
     <div class="ljbg"><span class="ljbl">Spaces</span><div class="seg">${b('ljSp',1,'On',c.sp)}${b('ljSp',0,'Off',!c.sp)}</div></div>
+    ${wmb?`<div class="ljbg"><span class="ljbl">Word help</span><div class="seg">${b('ljWm',1,'On',c.wm)}${b('ljWm',0,'Off',!c.wm)}</div></div>`:''}
     ${rm?`<div class="ljbg"><span class="ljbl">Romaji <small>${rm==='kata'?'over katakana':'over all kana'}</small></span><div class="seg">${b('ljRo',1,'On',c.ro)}${b('ljRo',0,'Off',!c.ro)}</div></div>`:''}
     ${tst?'':`<div class="ljbg"><span class="ljbl">English</span><div class="seg">${b('ljEn','tap','Tap to show',c.en==='tap')}${b('ljEn','all','Always',c.en==='all')}</div></div>`}</div></div>`;
 }
@@ -10568,17 +10583,17 @@ function ljPartPage(ch,part){
 }
 function ljVocab(part){
   let h=part.intro?`<p class="ljp">${ljInline(part.intro)}</p>`:'';
-  h+=ljTipBox(part.tip)+ljScene(part);
   h+=`<div class="tools"><button type="button" class="btn sm" data-lj="cover" aria-pressed="${LJ.cover}">${LJ.cover?'Show the English':'Cover the English'}</button><span class="hint">${LJ.cover?'Tap a word to peek at its meaning.':'Cover the meanings to test yourself.'}</span></div>`;
   let open=false;
   h+=`<div class="${LJ.cover?'ljcover':''}">`;
   for(const w of part.items||[]){
-    if(w.g){if(open)h+='</ul>';h+=`<h4 class="ljgh" style="margin:10px 0 6px">${ljInline(w.g)}</h4><ul class="ljvoc">`;open=true}
+    if(w.g){if(open)h+='</ul>';h+=`<h4 class="ljgh" style="margin:10px 0 6px">${ljInline(w.g)}</h4><ul class="ljvoc">`;open=true;if(!w.jp)continue/*p139,p140: a heading that has no word of its own*/}
     else if(!open){h+='<ul class="ljvoc">';open=true}
     const more=!!((w.ex&&w.ex.jp)||w.clue);
     h+=`<li class="ljw${more?' ljwe':''}" data-lj="wrd"${more||LJ.cover?' tabindex="0" role="button"':''}${more?' aria-expanded="false"':''}><span class="jp ljwj">${w.pic?`<span class="ljwp" aria-hidden="true">${esc(w.pic)}</span>`:''}${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span>${more?'<span class="ljwc" aria-hidden="true">▾</span>':''}${w.note?`<span class="ljwn">${ljInline(w.note)}</span>`:''}${more?ljWordMore(w):''}</li>`;
   }
-  return h+(open?'</ul>':'')+'</div>';
+  h+=(open?'</ul>':'')+'</div>';
+  return h+ljTipBox(part.tip)+ljScene(part);/*p136: the words come before the scene that uses them*/
 }
 function ljBlock(b){
   switch(b.k){
@@ -10593,7 +10608,7 @@ function ljBlock(b){
     case'mochi':return ljTipBox(b.x);
     case'sign':return ljSign(b);
     case'words':return`<ul class="ljvoc ljwords">${(b.items||[]).map(w=>`<li class="ljw${[...String(w.jp)].length>6?' ljwide':''}"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul>`;
-    case'ex':return`<div class="ljex"><div class="ljexj"><span class="jp">${ljJp(b.jp)}</span></div>${b.gl?`<div class="ljgl">${b.gl.map(g=>`<span class="ljglc"><span class="jp">${ljJp(g[0])}</span><small>${ljInline(g[1])}</small></span>`).join('')}</div>`:''}<div class="ljexe">${ljInline(b.en)}</div>${b.note?`<div class="ljexn">${ljInline(b.note)}</div>`:''}</div>`;
+    case'ex':return`<div class="ljex"><div class="ljexj"><span class="jp"${ljWm(b.jp)}>${ljJp(b.jp)}</span></div>${b.gl?`<div class="ljgl">${b.gl.map(g=>`<span class="ljglc"><span class="jp">${ljJp(g[0])}</span><small>${ljInline(g[1])}</small></span>`).join('')}</div>`:''}<div class="ljexe">${ljInline(b.en)}</div>${b.note?`<div class="ljexn">${ljInline(b.note)}</div>`:''}</div>`;
   }
   return'';
 }
@@ -10692,33 +10707,33 @@ function ljMochiLine(pct){return pct>=90?'Mochi approves.':pct>=70?'Mochi is ple
 /* ---- richer word steps: a scene with the characters, a tip from Mochi, pictures, examples and clues ---- */
 function ljTalk(lines,size){
   const who=[],c=ljCfg();for(const l of lines||[])if(!who.includes(l.who))who.push(l.who);
-  return'<div class="ljtalk">'+(lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljline ${k%2?'r':'l'}"><span class="ljfc" aria-hidden="true">${ljFace(l,size)}</span><div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp">${ljBold(ljJp(l.jp))}</span></div><div class="ljben">${ljInline(l.en)}</div></div></div>`}).join('')+'</div>';
+  return'<div class="ljtalk">'+(lines||[]).map(l=>{const k=who.indexOf(l.who);return`<div class="ljline ${k%2?'r':'l'}"><span class="ljfc" aria-hidden="true">${ljFace(l,size)}</span><div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp"${ljWm(l.jp)}>${ljBold(ljJp(l.jp))}</span></div><div class="ljben">${ljInline(l.en)}</div></div></div>`}).join('')+'</div>';
 }
 function ljScene(part){
   const sc=part.scene;if(!sc||!(sc.lines||[]).length)return'';
   const c=ljCfg();
-  return`<section class="ljscene"><h4 class="ljsct">${esc(sc.title||'The words in a scene')}</h4>${sc.setting?`<p class="ljset">${ljInline(sc.setting)}</p>`:''}${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}${ljTalk(sc.lines,36)}</section>`;
+  return`<section class="ljscene"><h4 class="ljsct">${esc(sc.title||'The words in a scene')}</h4>${sc.setting?`<p class="ljset">${ljInline(sc.setting)}</p>`:''}${ljHint('line')}${ljTalk(sc.lines,36)}</section>`;
 }
 const ljTipBox=t=>t?`<aside class="ljtip"><span class="ljtipav" aria-hidden="true">${ljMochi(44,'smile')}</span><div><b class="ljtiph">Mochi’s tip</b><p>${ljInline(t)}</p></div></aside>`:'';
-const ljWordMore=w=>`<div class="ljwx">${w.ex&&w.ex.jp?`<div class="ljwex"><span class="jp">${ljJp(w.ex.jp)}</span><small>${ljInline(w.ex.en||'')}</small></div>`:''}${w.clue?`<p class="ljwcl"><b>Clue</b> ${ljInline(w.clue)}</p>`:''}</div>`;
+const ljWordMore=w=>`<div class="ljwx">${w.ex&&w.ex.jp?`<div class="ljwex"><span class="jp"${ljWm(w.ex.jp)}>${ljJp(w.ex.jp)}</span><small>${ljInline(w.ex.en||'')}</small></div>`:''}${w.clue?`<p class="ljwcl"><b>Clue</b> ${ljInline(w.clue)}</p>`:''}</div>`;
 
 /* p125: blocks for grammar steps. scene/chat: {k,title,setting?,lines:[{who,jp,en}]}; sign: {k,jp,en,where?,tone?}; mochi: {k,x} */
 function ljBlockScene(b){
   const c=ljCfg(),chat=b.k==='chat';
   if(!(b.lines||[]).length)return'';
-  return`<section class="ljscene${chat?' ljchat':''}"><h4 class="ljsct">${esc(b.title||(chat?'On the phone':'A little scene'))}</h4>${b.setting?`<p class="ljset">${ljInline(b.setting)}</p>`:''}${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}${ljTalk(b.lines,chat?32:36)}</section>`;
+  return`<section class="ljscene${chat?' ljchat':''}"><h4 class="ljsct">${esc(b.title||(chat?'On the phone':'A little scene'))}</h4>${b.setting?`<p class="ljset">${ljInline(b.setting)}</p>`:''}${ljHint('line')}${ljTalk(b.lines,chat?32:36)}</section>`;
 }
 function ljSign(b){
   const tones=['red','blue','green','yellow','white'],tone=tones.includes(b.tone)?b.tone:'white';
   const rows=String(b.jp==null?'':b.jp).split('\n');/*p132*/
-  return`<figure class="ljsign ljsign-${tone}"><div class="ljsignb">${rows.map(r=>`<span class="jp">${ljJp(r)}</span>`).join('')}</div><figcaption>${b.where?`<b>${esc(b.where)}:</b> `:''}${ljInline(b.en)}</figcaption></figure>`;
+  return`<figure class="ljsign ljsign-${tone}"><div class="ljsignb">${rows.map(r=>`<span class="jp"${ljWm(r)}>${ljJp(r)}</span>`).join('')}</div><figcaption>${b.where?`<b>${esc(b.where)}:</b> `:''}${ljInline(b.en)}</figcaption></figure>`;
 }
 
 function ljDialogue(part){
   const c=ljCfg();
   let h=part.setting?`<p class="ljset">${ljInline(part.setting)}</p>`:'';
   h+=ljLegend(part.lines||[]);
-  h+=`${c.en==='all'?'':'<p class="hint">Tap a line to see the English.</p>'}`;
+  h+=ljHint('line');
   h+=ljTalk(part.lines,42);
   if((part.notes||[]).length)h+=`<h4 class="ljgh" style="margin-top:12px">Useful to know</h4><ul class="ljvoc">${part.notes.map(n=>`<li class="ljw"><span class="jp ljwj">${ljJp(n.jp)}</span><span class="ljwm">${ljInline(n.en)}</span></li>`).join('')}</ul>`;
   return h;
@@ -10726,12 +10741,12 @@ function ljDialogue(part){
 function ljReading(part){
   const c=ljCfg();
   let h=part.setting?`<p class="ljset">${ljInline(part.setting)}</p>`:'';
-  if((part.extra||[]).length)h+=`<details class="ljextra"><summary>New words in this story (${part.extra.length})</summary><ul class="ljvoc">${part.extra.map(w=>`<li class="ljw"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul></details>`;
-  if(c.en!=='all')h+='<p class="hint">Tap a sentence to see the English. Tap it again to hide it.</p>';
+  if((part.extra||[]).length)h+=`<details class="ljextra" open><summary>New words in this story (${part.extra.length})</summary><ul class="ljvoc">${part.extra.map(w=>`<li class="ljw"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul></details>`;
+  h+=ljHint('sent');
   (part.paras||[]).forEach((p,pi)=>{
     h+=p.h?`<h4>${esc(p.h)}</h4>`:'';
-    if(c.en==='all')h+=p.s.map(s=>`<div class="ljsl"><div class="jp">${ljJp(s.jp)}</div><div class="ljsen">${ljInline(s.en)}</div></div>`).join('');
-    else h+=`<p class="ljpara jp">${p.s.map((s,si)=>`<span class="ljs" role="button" tabindex="0" data-lj="sent" data-p="${pi}" data-i="${si}">${ljJp(s.jp)}</span>`).join('<wbr>')}</p><div class="ljtr" id="ljtr-${pi}" hidden></div>`;
+    if(c.en==='all')h+=p.s.map(s=>`<div class="ljsl"><div class="jp"${ljWm(s.jp)}>${ljJp(s.jp)}</div><div class="ljsen">${ljInline(s.en)}</div></div>`).join('');
+    else h+=`<p class="ljpara jp">${p.s.map((s,si)=>`<span class="ljs" role="button" tabindex="0" data-lj="sent" data-p="${pi}" data-i="${si}"${ljWm(s.jp)}>${ljJp(s.jp)}</span>`).join('<wbr>')}</p><div class="ljtr" id="ljtr-${pi}" hidden></div>`;
   });
   return h;
 }
@@ -10743,6 +10758,193 @@ function ljSentTap(el){
   el.classList.add('on');
   box.innerHTML=`<span>${ljInline(s.en)}</span>`;box.hidden=false;
 }
+/*p136*/
+/* ---- word help. A tap (phone) or a hover (computer) on a word of a line shows how it is read and what it means. The lines are drawn as before, with their markup in data-wm.
+   Once the page is drawn, ljWmApply wraps the words of those lines in <lj-t> elements, using the word list lib/learn/gloss.json (made by lib/learn/tools/build_gloss.py).
+   A line whose drawn text is not what the splitter expected is left alone, so word help can never spoil a line. ---- */
+const LJ_WM_BOUND=new Set([...'はがをにへのねよかもとやで']);
+const LJ_WM_JA=/[\u3041-\u3096\u30a1-\u30fa\u30fc\u3005\u4e00-\u9fff]/;
+const ljWm=s=>ljCfg().wm?' data-wm="'+esc(s)+'"':'';
+function ljHint(kind){
+  const c=ljCfg(),a=c.en==='all'?'':kind==='sent'?'Tap a sentence to see the English. Tap it again to hide it.':'Tap a line to see the English.',w=c.wm?'Tap a word, or point at it with a mouse, to see what it means.':'';
+  return a||w?'<p class="hint">'+a+(a&&w?' ':'')+w+'</p>':'';
+}
+function ljLoadGloss(){
+  if(LJ.gl||LJ.pend.gl||LJ.err.gl)return;
+  LJ.pend.gl=1;
+  exGet('lib/learn/gloss.json?v='+LJ_V,d=>d&&d.e&&typeof d.e==='object')
+    .then(d=>{LJ.gl={e:d.e,w:d.w||{},k:d.k||{}}},()=>{LJ.err.gl=1})
+    .then(()=>{LJ.pend.gl=0;ljWmApply()});
+}
+/* a line to its atoms: a {kanji|reading} group or one character. t is g (group), c (Japanese character) or s (anything else, which ends a word); v is what the drawn line shows for it */
+function ljWmAtoms(src,furi){
+  const at=[],re=/\{([^{}|]+)\|([^{}|]+)\}/g;let last=0,m;
+  src=String(src).replace(/\*\*/g,'');
+  const chars=t=>{for(const c of t)at.push({t:LJ_WM_JA.test(c)?'c':'s',b:c,r:c,v:c})};
+  while((m=re.exec(src))){
+    chars(src.slice(last,m.index));
+    const note=m[2][0]==='~';
+    at.push({t:'g',b:m[1],r:note?m[1]:m[2],v:furi==='kana'&&!note?m[2]:m[1]});
+    last=m.index+m[0].length;
+  }
+  chars(src.slice(last));
+  return at;
+}
+/* a run of atoms to words: the cheapest way to cut it into words of the list (an atom that no word explains costs 1000, a word costs its w, 10 unless the list says otherwise;
+   a particle that starts a run with more after it costs 60 more), and among equal ways the one with the longest first word. Returns [from, to, known] */
+function ljWmParse(run,G){
+  const n=run.length,R=run.map(a=>ljToHira(a.r)),S_=run.map(a=>a.b),C=[];
+  for(let i=0;i<n;i++){
+    const o=[[i+1,1000,0]];let acc='',accs='';
+    for(let j=i;j<Math.min(n,i+26);j++){
+      acc+=R[j];accs+=S_[j];
+      if(!G.e[acc])continue;
+      const ko=G.k[acc];if(ko&&ko.indexOf(accs)<0)continue;
+      o.push([j+1,(G.w[acc]||10)+(i===0&&LJ_WM_BOUND.has(acc)&&j+1<n?60:0),1]);
+    }
+    C.push(o);
+  }
+  const best=new Array(n+1).fill(1e9);best[n]=0;
+  for(let i=n-1;i>=0;i--)for(const x of C[i])best[i]=Math.min(best[i],x[1]+best[x[0]]);
+  const out=[];
+  for(let i=0;i<n;){
+    let pick=null;
+    for(const x of C[i])if(x[1]+best[x[0]]===best[i]&&(!pick||x[0]>pick[0]||(x[0]===pick[0]&&x[2]&&!pick[2])))pick=x;
+    out.push([i,pick[0],pick[2]]);i=pick[0];
+  }
+  return out;
+}
+/* the words of a line: [{a,b (where they stand in the drawn text), k (the reading, in hiragana), s (as written)}] */
+function ljWmWords(src,furi,sp,G){
+  const at=ljWmAtoms(src,furi);
+  if(!sp)for(const a of at)if(a.t==='s'&&a.b===' ')a.v='';/*p137*/
+  let D='';const off=at.map(a=>{const o=D.length;D+=a.v;return o});
+  const toks=[];
+  for(let i=0;i<at.length;){
+    if(at[i].t==='s'){i++;continue}
+    let j=i;while(j<at.length&&at[j].t!=='s')j++;
+    const run=at.slice(i,j);
+    for(const x of ljWmParse(run,G)){
+      if(!x[2])continue;
+      const f=i+x[0],l=i+x[1]-1,part=run.slice(x[0],x[1]);
+      toks.push({a:off[f],b:off[l]+at[l].v.length,k:part.map(q=>ljToHira(q.r)).join(''),s:part.map(q=>q.b).join('')});
+    }
+    i=j;
+  }
+  return{text:D,words:toks};
+}
+function ljWmWrap(el){
+  el.dataset.wd='1';
+  const c=ljCfg(),L=ljWmWords(el.dataset.wm,c.furi,c.sp,LJ.gl);
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeType===1?(n.matches('rt,rp,.ljrr')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_SKIP):NodeFilter.FILTER_ACCEPT});
+  const nodes=[];let got='',n;
+  while((n=tw.nextNode())){nodes.push({n,s:got.length,e:got.length+n.data.length});got+=n.data}
+  const st=LJ.wmStat||(LJ.wmStat={lines:0,bad:0,words:0});st.lines++;
+  if(got!==L.text){st.bad++;el.dataset.wd='x';return}
+  for(let t=L.words.length-1;t>=0;t--){
+    const T=L.words[t];
+    for(let q=nodes.length-1;q>=0;q--){
+      const N=nodes[q];
+      if(N.e<=T.a)break;
+      if(N.s>=T.b)continue;
+      const lo=Math.max(T.a,N.s)-N.s,hi=Math.min(T.b,N.e)-N.s;
+      let mid=N.n;
+      if(hi<mid.data.length)mid.splitText(hi);
+      if(lo>0)mid=mid.splitText(lo);
+      const w=document.createElement('lj-t');
+      w.dataset.t=t;w.dataset.k=T.k;w.dataset.s=T.s;
+      mid.parentNode.insertBefore(w,mid);w.appendChild(mid);
+    }
+    st.words++;
+  }
+}
+function ljWmApply(){
+  if(!isLj(S.route))return;
+  const els=$$('[data-wm]:not([data-wd])');
+  if(!els.length)return;
+  if(!LJ.gl){ljLoadGloss();return}
+  for(const el of els){try{ljWmWrap(el)}catch(x){el.dataset.wd='x'}}
+}
+/* the bubble */
+function ljWmEl(){
+  let p=document.getElementById('ljwp');
+  if(!p){p=document.createElement('div');p.id='ljwp';p.setAttribute('role','tooltip');p.hidden=true;document.body.appendChild(p)}
+  return p;
+}
+function ljWmHide(){
+  const s=LJ.wms;
+  if(s){for(const x of s.marks)x.classList.remove('ljwon');LJ.wms=null}
+  const p=document.getElementById('ljwp');
+  if(p&&!p.hidden){p.hidden=true;p.innerHTML=''}
+}
+function ljWmHtml(piece,pin,line){
+  const G=LJ.gl,key=piece.dataset.k,surf=piece.dataset.s||key;
+  let ss=G.e[key];if(!ss||!ss.length)return'';
+  const chn=+((ljParse(S.route)||{}).ch)||99,kj=/[\u4e00-\u9fff]/.test(surf);
+  const ok=ss.filter(x=>(x[2]||1)<=chn);if(ok.length)ss=ok;/* the senses that the reader has met (a word used before its chapter shows them all) */
+  if(kj){const m=ss.filter(x=>x[3]===surf);if(m.length)ss=m}/* written with kanji: the sense of that kanji */
+  else if((G.w[key]||10)<=5&&[...key].length===1)ss=ss.slice(0,1);/* は, に, か: the particle, not 歯, 二 or 火 */
+  ss=ss.slice(0,3);
+  const rm=ljRomMode(),rom=rm==='all'||(rm==='kata'&&/[\u30a1-\u30fa]/.test(surf))?ljRomaji(key):'';
+  let h='<div class="wh"><span class="wj jp" lang="ja">'+esc(surf)+'</span>'+(kj?'<span class="wr jp" lang="ja">'+esc(key)+'</span>':'')+(rom?'<span class="wo">'+esc(rom)+'</span>':'')+'</div>';
+  h+=ss.map(x=>'<div class="wmn">'+esc(x[0])+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</div>').join('');
+  if(pin&&ljCfg().en!=='all'){
+    const el=line.closest('.ljbub')||line.closest('.ljs');
+    if(el)h+='<button type="button" class="btn sm wtr" data-lj="wptr">'+(el.classList.contains('on')?'Hide the English':'Show the English')+'</button>';
+  }
+  return h;
+}
+function ljWmShow(piece,pin,pt){
+  const line=piece.closest('[data-wm]');if(!line||!LJ.gl)return;
+  const html=ljWmHtml(piece,pin,line);
+  ljWmHide();
+  if(!html)return;
+  const marks=[...line.querySelectorAll('lj-t')].filter(x=>x.dataset.t===piece.dataset.t);
+  marks.forEach(x=>x.classList.add('ljwon'));
+  const p=ljWmEl();p.innerHTML=html;p.className=pin?'tch':'';
+  LJ.wms={t:piece.dataset.t,line,pin,marks};
+  p.style.visibility='hidden';p.hidden=false;
+  const rs=[...piece.getClientRects()],r=(pt&&rs.find(q=>pt.x>=q.left-1&&pt.x<=q.right+1&&pt.y>=q.top-1&&pt.y<=q.bottom+1))||rs[0]||piece.getBoundingClientRect();
+  const W=document.documentElement.clientWidth,H=document.documentElement.clientHeight,w=p.offsetWidth,h=p.offsetHeight;
+  const left=clamp(r.left+r.width/2-w/2,8,Math.max(8,W-w-8));
+  const hd=document.querySelector('header.top'),min=Math.max(8,hd?Math.round(hd.getBoundingClientRect().bottom)+6:8);/*p141: not over the sticky header*/
+  let top=r.top-h-8;
+  if(top<min){top=r.bottom+8;if(top+h>H-8)top=Math.max(min,Math.min(top,H-h-8))}
+  p.style.left=left+'px';p.style.top=top+'px';p.style.visibility='';
+}
+/* a tap on a word (touch or pen) shows the bubble and leaves the line alone; a click with a mouse goes on to toggle the English, as before */
+function ljWmClick(e){
+  const tg=e.target;if(!tg||!tg.closest||tg.closest('#ljwp'))return false;
+  const t=tg.closest('lj-t');
+  if(t&&LJ.wpt!=='mouse'){
+    e.preventDefault();
+    const line=t.closest('[data-wm]');
+    if(LJ.wms&&LJ.wms.pin&&LJ.wms.line===line&&LJ.wms.t===t.dataset.t)ljWmHide();
+    else ljWmShow(t,true,{x:e.clientX,y:e.clientY});
+    return true;
+  }
+  if(LJ.wms&&LJ.wms.pin)ljWmHide();
+  return false;
+}
+function ljWmTr(){
+  const s=LJ.wms;if(!s)return;
+  const line=s.line;ljWmHide();
+  const b=line.closest('.ljbub'),sn=!b&&line.closest('.ljs');
+  if(b)b.classList.toggle('on');else if(sn)ljSentTap(sn);
+}
+document.addEventListener('pointerdown',e=>{LJ.wpt=e.pointerType},true);
+document.addEventListener('pointerover',e=>{
+  if(e.pointerType!=='mouse'||!LJ.gl||(LJ.wms&&LJ.wms.pin))return;
+  const t=e.target.closest&&e.target.closest('lj-t');
+  if(!t){if(LJ.wms)ljWmHide();return}
+  if(LJ.wms&&LJ.wms.line===t.closest('[data-wm]')&&LJ.wms.t===t.dataset.t)return;
+  ljWmShow(t,false,{x:e.clientX,y:e.clientY});
+});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.relatedTarget&&LJ.wms&&!LJ.wms.pin)ljWmHide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ljWmHide()});
+window.addEventListener('scroll',()=>{if(LJ.wms)ljWmHide()},true);
+window.addEventListener('hashchange',ljWmHide);
+window.addEventListener('resize',ljWmHide);
 
 /* ---- exercises: made from the step's own questions, and for words, from the word list ---- */
 const ljClone=x=>JSON.parse(JSON.stringify(x));
@@ -11040,6 +11242,7 @@ function ljEndHtml(){
 }
 /* ---- events ---- */
 document.addEventListener('click',e=>{
+  if(ljWmClick(e))return;/*p136*/
   const el=e.target.closest&&e.target.closest('[data-lj]');if(!el||!isLj(S.route)||el.disabled)return;
   const R=LJ.run,d=el.dataset;
   switch(d.lj){
@@ -11047,6 +11250,7 @@ document.addEventListener('click',e=>{
     case'bar':LJ.bar=!LJ.bar;ljKeep();render();break;
     case'sent':ljSentTap(el);break;
     case'bub':el.classList.toggle('on');break;
+    case'wptr':ljWmTr();break;
     case'wrd':{if(LJ.cover)el.classList.toggle('ljrev');if(el.classList.contains('ljwe')){el.classList.toggle('open');el.setAttribute('aria-expanded',el.classList.contains('open')?'true':'false')}break}
     case'cover':LJ.cover=!LJ.cover;render();break;
     case'kcover':LJ.kcover=!LJ.kcover;render();break;
