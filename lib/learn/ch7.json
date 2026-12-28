@@ -2,21 +2,23 @@
   "id": "7",
   "title": "Please do",
   "jp": "どうぞ みて ください",
-  "blurb": "Ask for things, give permission and ask the way. You learn the three groups of Japanese verbs, the て-form and the ない-form, and what you can do with them: “please do …”, “please do not …”, “may I …?”, “you must not …”, “is doing …”, “and then …” and “shall I …?”. You also learn the verbs and words for clothes and for directions. At the end you read a small mystery in which a birthday cake disappears, and you work out who ate it from the clues.",
+  "blurb": "Ask for things, give permission and ask the way. You learn the three groups of Japanese verbs, the て-form and the ない-form, and what you can do with them: “please do …”, “please do not …”, “may I …?”, “you must not …”, “is doing …”, “and then …” and “shall I …?”. You also learn the verbs for the things that you do with things, the words for clothes and for directions, and eight more kanji, among them the four points of the compass. At the end you read a small mystery in which a birthday cake disappears, and you work out who ate it from the clues.",
   "story": {
     "when": "December",
     "title": "Test day",
     "cast": [
-      "tanaka",
       "ken",
       "john",
+      "sato",
       "mei",
       "lisa",
       "anna",
       "min",
+      "tanaka",
+      "yamada",
       "man"
     ],
-    "line": "The class has its test, Anna cannot find the station and asks the way, and then the teacher’s birthday cake goes missing."
+    "line": "Ken and John study for the test, a rumour about Yamada-sensei goes round the school, and Ken’s drawing of the way sends three friends in the wrong direction. Then comes the test, Anna gets lost, and Tanaka-sensei’s birthday cake goes missing."
   },
   "can": [
     "Tell the three verb groups apart and make the dictionary form ({食|た}べる, のむ, {来|く}る)",
@@ -27,7 +29,8 @@
     "Ask for permission and say what is not allowed: 〜ても いいですか, 〜ては いけません",
     "Join actions and descriptions: 〜て、〜て, 〜てから, ひろくて、あかるいです",
     "Offer to help (〜ましょうか), and ask for and give directions (まっすぐ {行|い}って、しんごうを {右|みぎ}に まがって)",
-    "Read a short mystery and work out who did it from the clues"
+    "Read a short mystery and work out who did it from the clues",
+    "Recognise 8 more kanji"
   ],
   "kanji": [
     "入",
@@ -45,73 +48,123 @@
       "type": "vocab",
       "title": "Actions with things",
       "sub": "Verbs for opening, using, lending and washing",
-      "min": 9,
-      "intro": "You know about fifty verbs by now. Here are seventeen more, for things you do with things. Soon you will make a new form of every verb, so it helps to know each one well first.",
+      "min": 11,
+      "intro": "You know about fifty verbs by now. This lesson adds eighteen more words, most of them for the things that you do with things: open, hold, lend, wash. Soon you will make a new form of every verb, so it helps to know each verb well first. There are four short groups with a note after each one, and the long story at the end is an evening in the kitchen of the share house, ten days before the test, with a cat who steals the meat.",
       "items": [
         {
-          "g": "Open, close and switch"
+          "g": "Open, close and switch",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Five verbs for things that open, close and switch. Two of them are pairs of opposites: あけます (open) and しめます (close), つけます (turn on) and けします (turn off). You open and close a door, a window or a box. You turn on and turn off a light, the television or the air conditioner. The fifth verb, おします, is for pushing a button or a door."
+            }
+          ]
         },
         {
           "jp": "あけます",
           "en": "open",
           "note": "You open a door, a window or a box.",
-          "pic": "📦",
           "ex": {
             "jp": "まどを あけます。",
             "en": "I open the window."
           },
           "clue": "The opposite of しめます. You open a door, a window or a box.",
-          "old": "{開|あ}けます"
+          "old": "{開|あ}けます",
+          "near": [
+            {
+              "a": [
+                "しめます"
+              ],
+              "title": "That is “close”.",
+              "say": "あけます is “open”. しめます is its opposite, “close”."
+            }
+          ]
         },
         {
           "jp": "しめます",
           "en": "close, shut",
-          "pic": "🚪",
           "ex": {
             "jp": "ドアを しめます。",
             "en": "I close the door."
           },
-          "old": "{閉|し}めます"
+          "old": "{閉|し}めます",
+          "near": [
+            {
+              "a": [
+                "あけます"
+              ],
+              "title": "That is “open”.",
+              "say": "しめます is “close”. あけます is its opposite, “open”."
+            }
+          ]
         },
         {
           "jp": "つけます",
           "en": "turn on",
           "note": "Written in kana. You turn on a light, a television or an air conditioner.",
-          "pic": "💡",
           "ex": {
             "jp": "{電気|でんき}を つけます。",
             "en": "I turn on the light."
           },
-          "clue": "For lights, the television and the air conditioner."
+          "clue": "For lights, the television and the air conditioner.",
+          "near": [
+            {
+              "a": [
+                "けします"
+              ],
+              "title": "That is “turn off”.",
+              "say": "つけます is “turn on”. けします is its opposite, “turn off”."
+            }
+          ]
         },
         {
           "jp": "けします",
           "en": "turn off; erase",
-          "pic": "🔌",
           "ex": {
             "jp": "テレビを けします。",
             "en": "I turn off the TV."
           },
           "clue": "Also “erase”: けしゴム is the “erase rubber”, an eraser.",
-          "old": "{消|け}します"
+          "old": "{消|け}します",
+          "near": [
+            {
+              "a": [
+                "つけます"
+              ],
+              "title": "That is “turn on”.",
+              "say": "けします is “turn off”. つけます is its opposite, “turn on”."
+            }
+          ]
         },
         {
           "jp": "おします",
           "en": "push, press",
-          "pic": "👆",
           "ex": {
-            "jp": "ボタンを おします。",
-            "en": "I press the button."
+            "jp": "ドアを おします。",
+            "en": "I push the door."
           },
           "old": "{押|お}します"
         },
         {
-          "g": "Hold, take and put"
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "Japan loves buttons. Rice cookers, lifts, vending machines, toilets and baths all have them, and many are marked only with a small picture. On some local trains in the cold north the doors do not open by themselves. You press a button, and the door opens, so that the warm air stays inside the train. It is the perfect place to practise おします."
+            }
+          ]
+        },
+        {
+          "g": "Hold, take and put",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Five verbs for moving things around. もちます is “to hold” or “to carry”, and it also means “to have with you”, for example an umbrella that you take along. とります is “to take” something that is within your reach, such as a book from a shelf. おきます is “to put” or “to place”: you put a bag on a desk. {出|だ}します is “to take out”, and {入|い}れます is “to put in”. Those two are opposites, like the verbs in the first group."
+            }
+          ]
         },
         {
           "jp": "もちます",
           "en": "hold, carry, have with you",
-          "pic": "🛍️",
           "ex": {
             "jp": "おもい かばんを もちます。",
             "en": "I carry a heavy bag."
@@ -123,7 +176,6 @@
           "jp": "とります",
           "en": "take, pick up",
           "note": "It is not とります, “take a photo”. Both are read とります.",
-          "pic": "🤲",
           "ex": {
             "jp": "たなの {本|ほん}を とります。",
             "en": "I take a book from the shelf."
@@ -134,7 +186,6 @@
           "jp": "おきます",
           "en": "put, place",
           "note": "It is not おきます, “get up”. Both are read おきます.",
-          "pic": "📍",
           "ex": {
             "jp": "かばんを つくえの {上|うえ}に おきます。",
             "en": "I put the bag on the desk."
@@ -145,31 +196,66 @@
           "jp": "{出|だ}します",
           "en": "take out; hand in; send",
           "note": "Read だします. てがみを {出|だ}します means “post a letter”.",
-          "pic": "📮",
           "ex": {
             "jp": "てがみを {出|だ}します。",
             "en": "I post a letter."
           },
-          "clue": "Many things come out: you take out a book, hand in homework, post a letter, send an email: all {出|だ}します."
+          "clue": "Many things come out: you take out a book, hand in homework, post a letter, send an email: all {出|だ}します.",
+          "near": [
+            {
+              "a": [
+                "いれます",
+                "入れます"
+              ],
+              "title": "That is “put in”.",
+              "say": "だします is “take out” and いれます is “put in”."
+            }
+          ]
         },
         {
           "jp": "{入|い}れます",
           "en": "put in",
           "note": "Read いれます. It is not {入|はい}ります, “enter”.",
-          "pic": "🧺",
           "ex": {
             "jp": "かばんに {本|ほん}を {入|い}れます。",
             "en": "I put a book in the bag."
           },
-          "clue": "You put something in ({入|い}れます), but you go in yourself ({入|はい}ります)."
+          "clue": "You put something in ({入|い}れます), but you go in yourself ({入|はい}ります).",
+          "near": [
+            {
+              "a": [
+                "だします",
+                "出します"
+              ],
+              "title": "That is “take out”.",
+              "say": "いれます is “put in” and だします is “take out”."
+            }
+          ]
         },
         {
-          "g": "Use, lend and borrow"
+          "blocks": [
+            {
+              "k": "note",
+              "x": "Two of these verbs have a twin that sounds exactly the same. とります is “take” here, but there is another とります, “take a photo”, written with a different kanji. おきます is “put” here, and you already know おきます, “get up”. Japanese has many words like this, and the sentence always shows which one is meant: ペンを つくえの {上|うえ}に **おきます** is “put”, and あさ {六時|ろくじ}に **おきます** is “get up”."
+            },
+            {
+              "k": "mochi",
+              "x": "Mochi’s tip: when you hear とります, look at what is being taken. A book, a pen or a cup is “take”. A photo is “take a photo”. And Mochi? Nobody ever takes Mochi. Mochi is the one who takes the meat."
+            }
+          ]
+        },
+        {
+          "g": "Use, lend and borrow",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Lend and borrow are a pair, and they confuse everybody at first. かします means “I lend”, and かります means “I borrow”. The sound changes by one letter, but the meaning turns round. In both sentences the other person takes に: ともだちに ペンを かします is “I lend a friend a pen”, and ともだちに ペンを かります is “I borrow a pen from a friend”. つかいます is “to use”, かえします is “to give back” and {見|み}せます is “to show”: ともだちに しゃしんを {見|み}せます."
+            }
+          ]
         },
         {
           "jp": "つかいます",
           "en": "use",
-          "pic": "🛠️",
           "ex": {
             "jp": "じしょを つかいます。",
             "en": "I use a dictionary."
@@ -179,41 +265,64 @@
         {
           "jp": "かします",
           "en": "lend",
-          "pic": "🤝",
           "ex": {
             "jp": "ともだちに {本|ほん}を かします。",
             "en": "I lend my friend a book."
           },
           "clue": "かします and かります are a pair: whose side are you on?",
-          "old": "{貸|か}します"
+          "old": "{貸|か}します",
+          "near": [
+            {
+              "a": [
+                "かります"
+              ],
+              "title": "That is “borrow”.",
+              "say": "かします is “lend” and かります is “borrow”. The person who gives is かします."
+            }
+          ]
         },
         {
           "jp": "かります",
           "en": "borrow",
-          "pic": "🙏",
           "ex": {
             "jp": "ともだちに {本|ほん}を かります。",
             "en": "I borrow a book from my friend."
           },
           "clue": "Careful: the friend still takes に. ともだちに かります means “from a friend”.",
-          "old": "{借|か}ります"
+          "old": "{借|か}ります",
+          "near": [
+            {
+              "a": [
+                "かします"
+              ],
+              "title": "That is “lend”.",
+              "say": "かります is “borrow” and かします is “lend”. The person who receives is かります."
+            }
+          ]
         },
         {
           "jp": "かえします",
           "en": "give back, return",
           "note": "It is not かえります, “go home”.",
-          "pic": "↩️",
           "ex": {
             "jp": "あした {本|ほん}を かえします。",
             "en": "I will give the book back tomorrow."
           },
-          "old": "{返|かえ}します"
+          "old": "{返|かえ}します",
+          "near": [
+            {
+              "a": [
+                "かえります"
+              ],
+              "title": "That is “go home”.",
+              "say": "かえします is “give back”, with し. かえります, with り, is “go home”."
+            }
+          ]
         },
         {
           "jp": "{見|み}せます",
           "en": "show",
           "note": "Read みせます.",
-          "pic": "🪪",
           "ex": {
             "jp": "ともだちに しゃしんを {見|み}せます。",
             "en": "I show my friend a photo."
@@ -221,12 +330,29 @@
           "clue": "It is {見|み}ます (see) with a small change: “make see”, so “show”."
         },
         {
-          "g": "Wash and cut"
+          "blocks": [
+            {
+              "k": "note",
+              "x": "Do not mix up かえします (give back) and かえります (go home). The first one has し. You borrow a book (かります), you use it (つかいます) and you give it back (かえします). After that you go home (かえります)."
+            },
+            {
+              "k": "culture",
+              "x": "If it rains in Japan, you rarely get wet for long. Hotels lend an umbrella (かさを かします) at the front desk, and you simply bring it back. Every convenience store sells a clear plastic umbrella for a few hundred yen, so many people own several and keep forgetting them."
+            }
+          ]
+        },
+        {
+          "g": "Wash and cut",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "The last group has two kitchen verbs and a word for the face. あらいます is “to wash”: you wash plates, hands, clothes and your face. きります is “to cut”, and it also means “to hang up” a phone call. かお is “face”, and かおを あらいます is one of the first things that you do in the morning."
+            }
+          ]
         },
         {
           "jp": "あらいます",
           "en": "wash",
-          "pic": "🧼",
           "ex": {
             "jp": "おさらを あらいます。",
             "en": "I wash the plates."
@@ -236,28 +362,51 @@
         {
           "jp": "きります",
           "en": "cut",
-          "pic": "✂️",
           "ex": {
             "jp": "ケーキを きります。",
             "en": "I cut the cake."
           },
           "clue": "Also “hang up” the phone: {電話|でんわ}を きります.",
           "old": "{切|き}ります"
+        },
+        {
+          "jp": "かお",
+          "en": "face",
+          "note": "かおを あらいます means “wash your face”.",
+          "ex": {
+            "jp": "かおを あらいます。",
+            "en": "I wash my face."
+          },
+          "clue": "かおが ひろい is “a wide face”: a person who knows many people.",
+          "old": "{顔|かお}"
+        },
+        {
+          "blocks": [
+            {
+              "k": "note",
+              "x": "Listen for the small り. きります (cut) is longer than きます (come), and in speech that one extra beat is all that separates them. Say both aloud once: きます, きります."
+            }
+          ]
         }
       ],
-      "tip": "Learn these in pairs: **あけます / しめます** (open / close), **つけます / けします** (turn on / turn off), **かします / かります** (lend / borrow), **{出|だ}します / {入|い}れます** (take out / put in). Watch the look-alikes: とります (take) and とります (take a photo) sound the same, and so do おきます (put) and おきます (get up). Mochi’s tip: the sentence always shows you which one is meant: ペンを **かします** is “I lend a pen”, and ともだちに ペンを **かります** is “I borrow a pen from a friend”.",
       "scene": {
+        "k": "scene",
         "title": "Studying in the kitchen",
-        "setting": "Tuesday 3 December, evening. The test is in ten days. John and Ken study Japanese at the kitchen table while Sato-san cooks dinner next to them.",
         "lines": [
+          {
+            "n": "The share house smells of curry. Ken and John sit at the kitchen table with their Japanese books. The television is on, and Sato-san stands at the cooker."
+          },
           {
             "who": "さとう",
             "jp": "ケンさん、ジョンさん、べんきょうですか。テレビを **けします**よ。",
             "en": "Studying, Ken and John? I will turn the TV off."
           },
           {
+            "n": "The room is suddenly quiet. Ken opens his bag and looks inside."
+          },
+          {
             "who": "ケン",
-            "jp": "ありがとう。…あれ？ペンが ありません。",
+            "jp": "ありがとうございます。…あれ？ペンが ありません。",
             "en": "Thank you. …Huh? I don’t have a pen."
           },
           {
@@ -267,13 +416,16 @@
           },
           {
             "who": "ケン",
-            "jp": "ありがとう。じしょも **かります**。あした **かえします**。",
+            "jp": "ありがとう。ジョンさんの じしょも **かります**。あした **かえします**。",
             "en": "Thank you. I will borrow your dictionary too. I will give it back tomorrow."
           },
           {
             "who": "ジョン",
-            "jp": "はい。わたしは {電話|でんわ}の じしょを **つかいます**から、いいですよ。",
-            "en": "Yes. I use the dictionary on my phone, so it is fine."
+            "jp": "わたしは {電話|でんわ}の じしょを **つかいます**から、いいですよ。",
+            "en": "I use the dictionary on my phone, so it is fine."
+          },
+          {
+            "n": "Sato-san puts a pot on the cooker. A moment later she goes to the window."
           },
           {
             "who": "さとう",
@@ -292,31 +444,157 @@
           },
           {
             "who": "ジョン",
-            "jp": "わたしが ごはんの ボタンを **おします**。",
-            "en": "I will press the button of the rice cooker."
+            "jp": "わたしが おさらを {出|だ}します。",
+            "en": "I will take out the plates."
           },
           {
             "who": "さとう",
-            "jp": "おねがいします。わたしが おさらを **{出|だ}します**。",
-            "en": "Please do. I will take out the plates."
+            "jp": "おねがいします。",
+            "en": "Please do."
           },
           {
             "who": "ケン",
-            "jp": "はい。おさらを テーブルに **おきます**。あ、{電気|でんき}を **つけます**。くらいですから。",
-            "en": "Yes. I put the plates on the table. Oh, I will turn on the light. It is dark."
+            "jp": "わたしは おさらを テーブルに **おきます**。",
+            "en": "I will put the plates on the table."
+          },
+          {
+            "n": "It is getting dark outside, and the kitchen is lit only by the cooker."
+          },
+          {
+            "who": "ケン",
+            "jp": "くらいですね。{電気|でんき}を **つけます**。",
+            "en": "It is dark, isn’t it. I will turn on the light."
           },
           {
             "who": "さとう",
-            "jp": "やさいを なべに **{入|い}れます**。なべは あついですから、わたしが **もちます**。",
+            "jp": "やさいを なべに {入|い}れます。なべは あついですから、わたしが **もちます**。",
             "en": "I put the vegetables into the pot. The pot is hot, so I will carry it."
           },
           {
+            "n": "While everybody looks at the pot, Mochi jumps on to the table and takes a piece of meat from the chopping board."
+          },
+          {
             "who": "ジョン",
-            "jp": "ケンさん、ノートを **{見|み}せます**。ここが テストに {出|で}ますよ。",
-            "en": "Ken, I will show you my notes. This will be in the test."
+            "jp": "あ！モチが にくを **とりました**！",
+            "en": "Oh! Mochi took the meat!"
+          },
+          {
+            "who": "ケン",
+            "jp": "モチは にくを **かえしません**ね。",
+            "en": "Mochi is not giving the meat back, is she?"
+          },
+          {
+            "n": "Mochi runs under the table with the meat, and nobody can catch her. Ken goes back to his seat."
+          },
+          {
+            "who": "ジョン",
+            "jp": "ケンさん、ノートを {見|み}せます。ここは テストに ありますよ。",
+            "en": "Ken, I will show you my notes. This part will be on the test."
+          },
+          {
+            "n": "Under the table, Mochi finishes the meat. The test is still ten days away."
           }
+        ],
+        "setting": "Tuesday 3 December, evening. The test is in ten days. Ken and John study Japanese at the kitchen table while Sato-san makes curry next to them. Mochi lies on the chair by the window and watches the chopping board."
+      },
+      "apart": [
+        [
+          "あけます",
+          "しめます"
+        ],
+        [
+          "つけます",
+          "けします"
+        ],
+        [
+          "かします",
+          "かります",
+          "かえします"
+        ],
+        [
+          "出します",
+          "入れます"
+        ],
+        [
+          "もちます",
+          "とります",
+          "おきます"
         ]
-      }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Why are Ken and John sitting at the kitchen table?",
+          "opts": [
+            "They are studying for a test.",
+            "They are cooking curry with Sato-san.",
+            "They are watching television.",
+            "They are waiting for Mochi."
+          ],
+          "a": 0,
+          "why": "べんきょうですか。 Sato-san says it, and the story says that the test is in ten days."
+        },
+        {
+          "t": "mc",
+          "q": "What does Sato-san do first?",
+          "opts": [
+            "She turns off the television.",
+            "She opens the window.",
+            "She lends Ken a pen.",
+            "She washes the vegetables."
+          ],
+          "a": 0,
+          "why": "テレビを けしますよ。"
+        },
+        {
+          "t": "mc",
+          "q": "Why is it all right for John to lend his dictionary?",
+          "opts": [
+            "He uses the dictionary on his phone.",
+            "He has two paper dictionaries.",
+            "He does not need it for the test.",
+            "Ken will give it back tonight."
+          ],
+          "a": 0,
+          "why": "わたしは {電話|でんわ}の じしょを つかいますから、いいですよ。"
+        },
+        {
+          "t": "mc",
+          "q": "What does Sato-san do with the window?",
+          "opts": [
+            "She opens it, and then closes it because it is cold.",
+            "She opens it and leaves it open all evening.",
+            "She closes it because it is hot.",
+            "She opens it because it is dark."
+          ],
+          "a": 0,
+          "why": "まどを あけます。…ああ、さむい！しめます。"
+        },
+        {
+          "t": "mc",
+          "q": "Why does Sato-san carry the pot herself?",
+          "opts": [
+            "The pot is hot.",
+            "The pot is very heavy.",
+            "John is busy with the plates.",
+            "Ken is not allowed to cook."
+          ],
+          "a": 0,
+          "why": "なべは あついですから、わたしが もちます。"
+        },
+        {
+          "t": "mc",
+          "q": "What does Mochi do?",
+          "opts": [
+            "She takes a piece of meat and does not give it back.",
+            "She carries the hot pot to the table.",
+            "She sits on John’s notebook.",
+            "She turns off the light."
+          ],
+          "a": 0,
+          "why": "モチが にくを とりました！ ケンさん says that Mochi does not give the meat back (かえしません)."
+        }
+      ]
     },
     {
       "id": "g1",
@@ -417,7 +695,7 @@
         },
         {
           "k": "p",
-          "x": "A few group 2 verbs have an **い-sound** before ます. You already know seven of them, so learn these by heart: **{見|み}ます, おきます, かります, おります, あびます, きます, います.**"
+          "x": "A few group 2 verbs have an **い-sound** before ます, so they look like group 1, but they are not. You already know six of them, so learn them by heart: **{見|み}ます** (see), **おきます** (get up), **かります** (borrow), **おります** (get off), **あびます** (take a shower) and **います** (there is, be). One more verb of this kind, “wear”, comes in a later lesson."
         },
         {
           "k": "h",
@@ -429,7 +707,7 @@
         },
         {
           "k": "note",
-          "x": "かえります, {入|はい}ります, きります and しります are group 1. Their dictionary forms (かえる, {入|はい}る, きる, しる) look like group 2, but they are not."
+          "x": "かえります, {入|はい}ります and きります are group 1. Their dictionary forms (かえる, {入|はい}る, きる) look like group 2, but they are not. Be careful with おきます too: “get up” is group 2 (おきる, おきて) and “put” is group 1 (おく, おいて)."
         },
         {
           "k": "h",
@@ -634,12 +912,12 @@
           "t": "mc",
           "q": "Which verb is in group 2?",
           "opts": [
-            "おきます",
+            "おきます (get up)",
             "{書|か}きます",
             "のみます"
           ],
           "a": 0,
-          "why": "おきます is on the list of group 2 verbs with an い-sound."
+          "why": "おきます, “get up”, is on the list of group 2 verbs with an い-sound. おきます, “put”, would be group 1."
         },
         {
           "t": "mc",
@@ -782,7 +1060,7 @@
               "{見|み}て"
             ],
             [
-              "おきます",
+              "おきます (get up)",
               "おきて"
             ],
             [
@@ -1246,7 +1524,7 @@
               "はたらいて"
             ],
             [
-              "おきます",
+              "おきます (put)",
               "おいて"
             ],
             [
@@ -1658,38 +1936,59 @@
       "type": "vocab",
       "title": "Sitting, living and manners",
       "sub": "Verbs for people, and words that say how to do something",
-      "min": 9,
-      "intro": "These verbs are about people: sitting, standing, living and getting married. The second group are small words that tell somebody **how** to do something. You use them a lot when you ask for something: “Please speak slowly.”",
+      "min": 12,
+      "intro": "These verbs are about people: sitting, standing, calling, forgetting, saying, living and getting married, and one is about smoking. The last group has six small words that tell somebody **how** to do something. There are four short groups, a little scene in a ramen shop and a longer story: a rumour about Yamada-sensei in the corridor before class.",
       "items": [
         {
-          "g": "People and life"
+          "g": "Sit, stand, call, forget, say",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Five verbs for everyday moments in a classroom. すわります is “to sit down” and たちます is “to stand up”. よびます is “to call” somebody or something: you call a taxi, or you call a friend to come over. For a phone call you use a different verb, {電話|でんわ}を かけます. わすれます is “to forget”, and いいます is “to say”. いいます follows a pattern: 「what you say」と いいます, for example 「おいしい」と いいます."
+            }
+          ]
         },
         {
           "jp": "すわります",
           "en": "sit down",
-          "pic": "🪑",
           "ex": {
             "jp": "いすに すわります。",
             "en": "I sit on a chair."
           },
           "clue": "The traditional way to sit on the floor is called せいざ, with your knees folded under you. It hurts after ten minutes!",
-          "old": "{座|すわ}ります"
+          "old": "{座|すわ}ります",
+          "near": [
+            {
+              "a": [
+                "たちます"
+              ],
+              "title": "That is “stand up”.",
+              "say": "すわります is “sit down”. たちます is its opposite, “stand up”."
+            }
+          ]
         },
         {
           "jp": "たちます",
           "en": "stand up",
-          "pic": "🧍",
           "ex": {
             "jp": "{電車|でんしゃ}で たちます。",
             "en": "I stand on the train."
           },
-          "old": "{立|た}ちます"
+          "old": "{立|た}ちます",
+          "near": [
+            {
+              "a": [
+                "すわります"
+              ],
+              "title": "That is “sit down”.",
+              "say": "たちます is “stand up”. すわります is its opposite, “sit down”."
+            }
+          ]
         },
         {
           "jp": "よびます",
           "en": "call, invite",
           "note": "You call a taxi, or call a friend to come.",
-          "pic": "📞",
           "ex": {
             "jp": "タクシーを よびます。",
             "en": "I call a taxi."
@@ -1701,7 +2000,6 @@
           "jp": "わすれます",
           "en": "forget; leave behind",
           "note": "かばんを わすれます means that you leave your bag behind.",
-          "pic": "🤦",
           "ex": {
             "jp": "ケンさんは いつも かさを わすれます。",
             "en": "Ken always forgets his umbrella."
@@ -1712,7 +2010,6 @@
         {
           "jp": "いいます",
           "en": "say, tell",
-          "pic": "🗣️",
           "ex": {
             "jp": "ともだちは 「おいしい」と いいます。",
             "en": "My friend says “delicious”."
@@ -1721,9 +2018,29 @@
           "old": "{言|い}います"
         },
         {
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "In a traditional Japanese room you sit on the floor, on a flat cushion called a ざぶとん. The formal way to sit is called せいざ: you kneel and sit back on your heels. Hardly anybody can do it for more than ten minutes, and Japanese people complain about it too. That is why a host often says “please make yourself comfortable”, and then everybody changes to a more relaxed way of sitting."
+            },
+            {
+              "k": "note",
+              "x": "わすれます means both “forget” and “leave behind”. かさを わすれます can mean “I forget my umbrella” and also “I left my umbrella somewhere”. You will use it every time that it rains."
+            }
+          ]
+        },
+        {
+          "g": "Live, get to know, get married",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "These three verbs are about life more than about one moment. すみます is “to live” in a place: とうきょうに すみます. しります is “to get to know”, and けっこんします is “to get married”. In real life you mostly hear them in another form: すんで います (“I live”), しって います (“I know”) and けっこんして います (“I am married”). You learn that form later in this chapter, so for now just remember the three verbs."
+            }
+          ]
+        },
+        {
           "jp": "すみます",
           "en": "live (in a place)",
-          "pic": "🏠",
           "ex": {
             "jp": "わたしは とうきょうに すみます。",
             "en": "I live in Tokyo."
@@ -1734,11 +2051,10 @@
         {
           "jp": "しります",
           "en": "get to know",
-          "note": "In everyday talk you say しって います, “I know”, and しりません, “I do not know”.",
-          "pic": "🧠",
+          "note": "It means “get to know”. In everyday talk you say しって います, “I know”, and しりません, “I do not know”.",
           "ex": {
-            "jp": "{日本|にほん}の まちを もっと しります。",
-            "en": "I get to know the towns of Japan better."
+            "jp": "ケンさんの ともだちを しります。",
+            "en": "I get to know Ken’s friends."
           },
           "clue": "“I know” is しって います, but “I don’t know” is simply しりません.",
           "old": "{知|し}ります"
@@ -1746,7 +2062,6 @@
         {
           "jp": "けっこんします",
           "en": "get married",
-          "pic": "💍",
           "ex": {
             "jp": "やまだ{先生|せんせい}は {来月|らいげつ} けっこんします。",
             "en": "Yamada-sensei is getting married next month."
@@ -1754,10 +2069,26 @@
           "old": "{結婚|けっこん}します"
         },
         {
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "In Japan a couple is officially married when they hand in a form at the city office. The wedding ceremony and the party are a separate event, and many couples hold them months later. At the party the guests do not bring a present from a shop. They give money in a special envelope with a pretty paper cord."
+            }
+          ]
+        },
+        {
+          "g": "Smoking",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "すいます means “to breathe in”. With たばこ (cigarette) it means “to smoke”: たばこを すいます. Smoking used to be allowed almost everywhere in Japan. Today most restaurants, offices and trains have rules, and there are special rooms and corners for smokers. The question that you hear in a restaurant is おたばこは すいますか。“Do you smoke?”"
+            }
+          ]
+        },
+        {
           "jp": "すいます",
           "en": "smoke; breathe in",
           "note": "たばこを すいます means “smoke a cigarette”.",
-          "pic": "🚬",
           "ex": {
             "jp": "ここで たばこを すいます。",
             "en": "I smoke a cigarette here."
@@ -1769,7 +2100,6 @@
           "jp": "たばこ",
           "en": "cigarette",
           "note": "Written in kana.",
-          "pic": "🚭",
           "ex": {
             "jp": "{父|ちち}は たばこを すいません。",
             "en": "My father does not smoke."
@@ -1777,56 +2107,105 @@
           "clue": "In many places in Japan you may only smoke in marked areas."
         },
         {
-          "jp": "かお",
-          "en": "face",
-          "note": "かおを あらいます means “wash your face”.",
-          "pic": "😊",
-          "ex": {
-            "jp": "かおを あらいます。",
-            "en": "I wash my face."
-          },
-          "clue": "かおが ひろい is “a wide face”: a person who knows many people.",
-          "old": "{顔|かお}"
+          "blocks": [
+            {
+              "k": "scene",
+              "title": "Smoking or non-smoking?",
+              "lines": [
+                {
+                  "n": "A man at the door welcomes them and looks at the menu in his hand."
+                },
+                {
+                  "who": "みせの人",
+                  "jp": "いらっしゃいませ！おたばこは **すいます**か。",
+                  "en": "Welcome! Do you smoke?"
+                },
+                {
+                  "who": "ケン",
+                  "jp": "いいえ、**すいません**。ジョンさんも **すいません**。",
+                  "en": "No, I do not. John does not smoke either."
+                },
+                {
+                  "who": "みせの人",
+                  "jp": "では、こちらへ どうぞ。",
+                  "en": "Then please come this way."
+                },
+                {
+                  "n": "He leads them past a glass door with the smoking room behind it, and they sit down at a table by the window."
+                }
+              ],
+              "setting": "Wednesday 4 December, lunch time. Ken and John go to a small ramen shop near the school."
+            }
+          ]
         },
         {
-          "g": "How to do it"
+          "g": "How to do it",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "The last group has six small words that say how or when you do something. They go in front of the verb, as in ゆっくり {食|た}べます, “I eat slowly”. Soon you will use them to ask for things: ゆっくり {話|はな}して ください, “please speak slowly”."
+            }
+          ]
         },
         {
           "jp": "ゆっくり",
           "en": "slowly, without hurry",
-          "pic": "🐌",
           "ex": {
             "jp": "ゆっくり {食|た}べます。",
             "en": "I eat slowly."
           },
-          "clue": "ゆっくり して ください is what a host says to a guest: “take your time, make yourself at home”."
+          "clue": "ゆっくり して ください is what a host says to a guest: “take your time, make yourself at home”.",
+          "near": [
+            {
+              "a": [
+                "はやく"
+              ],
+              "title": "That is “quickly”.",
+              "say": "ゆっくり is “slowly”. はやく is its opposite, “quickly”."
+            }
+          ]
         },
         {
           "jp": "はやく",
           "en": "quickly; early",
           "note": "It comes from はやい.",
-          "pic": "⏩",
           "ex": {
             "jp": "はやく ねます。",
             "en": "I go to bed early."
           },
           "clue": "Also “quickly”: はやく {来|き}て ください! means “come quickly!”.",
-          "old": "{早|はや}く"
+          "old": "{早|はや}く",
+          "near": [
+            {
+              "a": [
+                "ゆっくり"
+              ],
+              "title": "That is “slowly”.",
+              "say": "はやく is “quickly”. ゆっくり is its opposite, “slowly”."
+            }
+          ]
         },
         {
           "jp": "すぐ",
           "en": "at once, soon",
-          "pic": "⚡",
           "ex": {
             "jp": "すぐ {行|い}きます。",
             "en": "I will go at once."
           },
-          "clue": "すぐ {来|き}ます is “I will be right there”."
+          "clue": "すぐ {来|き}ます is “I will be right there”.",
+          "near": [
+            {
+              "a": [
+                "あとで"
+              ],
+              "title": "That is “later”.",
+              "say": "すぐ is “at once”. あとで is “later”."
+            }
+          ]
         },
         {
           "jp": "すこし",
           "en": "a little, a bit",
-          "pic": "🤏",
           "ex": {
             "jp": "すこし {休|やす}みます。",
             "en": "I rest a little."
@@ -1838,7 +2217,6 @@
           "jp": "もう いちど",
           "en": "once more",
           "note": "Read もう いちど.",
-          "pic": "🔁",
           "ex": {
             "jp": "もう いちど いいます。",
             "en": "I will say it once more."
@@ -1850,22 +2228,44 @@
           "jp": "あとで",
           "en": "later, afterwards",
           "note": "Written in kana.",
-          "pic": "🕒",
           "ex": {
             "jp": "あとで {電話|でんわ}します。",
             "en": "I will phone later."
-          }
+          },
+          "near": [
+            {
+              "a": [
+                "すぐ"
+              ],
+              "title": "That is “at once”.",
+              "say": "あとで is “later”. すぐ is “at once”."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "k": "note",
+              "x": "もう いちど is made of もう (more) and いちど (one time): “one more time”. It is the most useful phrase for a learner. When you do not understand your teacher, you do not need a long sentence. Say もう いちど, and a moment later ゆっくり."
+            },
+            {
+              "k": "mochi",
+              "x": "Mochi’s tip: with もう いちど and ゆっくり you can survive any lesson. Say it to the teacher: もう いちど ゆっくり おねがいします, “once more, slowly, please”."
+            }
+          ]
         }
       ],
-      "tip": "The first group is about people: sitting, standing, calling, forgetting, saying, living and getting married. The second group are small words that say **how** you do something: **ゆっくり** (slowly), **はやく** (quickly), **すぐ** (at once), **すこし** (a little), **もう いちど** (once more) and **あとで** (later). Mochi’s tip: with ゆっくり and もう いちど you can survive any lesson. Say it to the teacher: **もう いちど ゆっくり おねがいします**, “once more, slowly, please”.",
       "scene": {
+        "k": "scene",
         "title": "Rumours in the corridor",
-        "setting": "Wednesday 4 December, in the corridor before class. Lisa has big news about Yamada-sensei. Ken, Mei and Min listen.",
         "lines": [
           {
+            "n": "The class waits in the corridor, because the classroom is still locked. Lisa runs up to the others with big eyes."
+          },
+          {
             "who": "リサ",
-            "jp": "やまだ{先生|せんせい}は {来月|らいげつ} **けっこんします**よ！",
-            "en": "Yamada-sensei is getting married next month!"
+            "jp": "みなさん！やまだ{先生|せんせい}は {来月|らいげつ} **けっこんします**よ！",
+            "en": "Everybody! Yamada-sensei is getting married next month!"
           },
           {
             "who": "メイ",
@@ -1874,18 +2274,23 @@
           },
           {
             "who": "リサ",
-            "jp": "たなか{先生|せんせい}が **いいました**。ひみつですよ。",
-            "en": "Tanaka-sensei said so. It is a secret!"
+            "jp": "たなか{先生|せんせい}が **いいました**。けさ、{先生|せんせい}の へやで。",
+            "en": "Tanaka-sensei said so. This morning, in the staff room."
           },
           {
             "who": "ケン",
-            "jp": "**しりません**。どんな {人|ひと}ですか。メイさんは？",
-            "en": "I don’t know. What kind of person is it? Mei?"
+            "jp": "リサさん、もう いちど **ゆっくり** おねがいします。どんな {人|ひと}ですか。",
+            "en": "Lisa, once more, slowly, please. What kind of person is it?"
+          },
+          {
+            "who": "リサ",
+            "jp": "わたしは **しりません**。{先生|せんせい}も いいませんでした。",
+            "en": "I don’t know. The teacher did not say either."
           },
           {
             "who": "メイ",
-            "jp": "わたしも **しりません**。その {人|ひと}の **かお**も {見|み}ませんでした。",
-            "en": "I don’t know either. I have not seen that person’s face."
+            "jp": "その {人|ひと}の **かお**も **しりません**ね。",
+            "en": "We don’t even know that person’s face."
           },
           {
             "who": "ミン",
@@ -1898,19 +2303,30 @@
             "en": "One hour from here by train. A little far, isn’t it?"
           },
           {
+            "who": "ケン",
+            "jp": "じゃあ、やまだ{先生|せんせい}は {毎日|まいにち} {電車|でんしゃ}で {来|き}ますね。",
+            "en": "Then Yamada-sensei will come by train every day."
+          },
+          {
+            "n": "Suddenly a key turns in the lock. The classroom door opens, and Yamada-sensei looks out into the corridor."
+          },
+          {
             "who": "ミン",
             "jp": "しっ！やまだ{先生|せんせい}です。わたしは **はやく** **すわります**。",
             "en": "Shh! It is Yamada-sensei. I will quickly sit down."
           },
           {
+            "n": "Everybody hurries to a seat, and for ten seconds nobody says a word. Yamada-sensei puts his bag on the desk."
+          },
+          {
             "who": "やまだせんせい",
-            "jp": "みなさん、おはよう。{何|なん}の {話|はな}ですか。",
-            "en": "Good morning, everybody. What are you talking about?"
+            "jp": "みなさん、おはよう。きょうは みんな しずかですね。",
+            "en": "Good morning, everybody. You are all very quiet today."
           },
           {
             "who": "ケン",
-            "jp": "{天気|てんき}の {話|はな}です。いい {天気|てんき}ですね。",
-            "en": "About the weather. Nice weather, is it not?"
+            "jp": "はい。…いい {天気|てんき}ですね。",
+            "en": "Yes. …Nice weather, isn’t it?"
           },
           {
             "who": "やまだせんせい",
@@ -1919,11 +2335,130 @@
           },
           {
             "who": "ケン",
-            "jp": "あっ… **もう いちど** いいます。{今日|きょう}は {雨|あめ}ですね。",
-            "en": "Oh… let me say it once more. It is raining today, is it not?"
+            "jp": "あ…**もう いちど** いいます。{今日|きょう}は {雨|あめ}ですね。",
+            "en": "Oh… let me say it once more. It is raining today, isn’t it?"
+          },
+          {
+            "n": "Lisa looks hard at her desk so that nobody sees her laugh."
+          },
+          {
+            "who": "やまだせんせい",
+            "jp": "そうですか。では、{天気|てんき}は **あとで**。ケンさんは いつも かさを **わすれます**ね。",
+            "en": "I see. Then the weather can wait until later. Ken always forgets his umbrella, doesn’t he?"
+          },
+          {
+            "who": "ケン",
+            "jp": "はい。きのうも **わすれました**。",
+            "en": "Yes. I forgot it yesterday too."
+          },
+          {
+            "n": "Yamada-sensei smiles, opens the register and starts to call the names of the class."
+          },
+          {
+            "who": "やまだせんせい",
+            "jp": "では、{名前|なまえ}を **よびます**。ケンさん！",
+            "en": "Now I will call your names. Ken!"
+          },
+          {
+            "who": "ケン",
+            "jp": "はい！",
+            "en": "Here!"
           }
+        ],
+        "setting": "Wednesday 4 December, in the corridor before class. Lisa has big news about Yamada-sensei. Ken, Mei and Min listen. Tanaka-sensei told Lisa in the staff room this morning, and Yamada-sensei takes the class today because Tanaka-sensei has a meeting."
+      },
+      "apart": [
+        [
+          "すわります",
+          "たちます"
+        ],
+        [
+          "ゆっくり",
+          "はやく"
+        ],
+        [
+          "すぐ",
+          "あとで"
+        ],
+        [
+          "すぐ",
+          "すこし"
         ]
-      }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "What is the news that Lisa tells the others?",
+          "opts": [
+            "Yamada-sensei will get married next month.",
+            "Yamada-sensei will leave the school.",
+            "Tanaka-sensei will get married next month.",
+            "There will be a test next month."
+          ],
+          "a": 0,
+          "why": "やまだ{先生|せんせい}は {来月|らいげつ} けっこんします。"
+        },
+        {
+          "t": "mc",
+          "q": "Who told Lisa the news?",
+          "opts": [
+            "Tanaka-sensei",
+            "Yamada-sensei himself",
+            "Mei",
+            "Min"
+          ],
+          "a": 0,
+          "why": "たなか{先生|せんせい}が いいました。"
+        },
+        {
+          "t": "mc",
+          "q": "What do Lisa and the others know about the future wife or husband?",
+          "opts": [
+            "Nothing at all.",
+            "Her name and her face.",
+            "Only her face.",
+            "Her name and where she works."
+          ],
+          "a": 0,
+          "why": "わたしは しりません。 and その {人|ひと}の かおも しりません。"
+        },
+        {
+          "t": "mc",
+          "q": "Where will Yamada-sensei and his partner live?",
+          "opts": [
+            "One hour from the school by train.",
+            "Next to the school.",
+            "In the next town, by bus.",
+            "In Tokyo, one hour on foot."
+          ],
+          "a": 0,
+          "why": "ここから {電車|でんしゃ}で {一時間|いちじかん}です。"
+        },
+        {
+          "t": "mc",
+          "q": "Why does Ken say もう いちど いいます to Yamada-sensei?",
+          "opts": [
+            "He said that the weather was nice, but it is raining.",
+            "He did not hear the question.",
+            "He forgot the teacher’s name.",
+            "He wants to ask the teacher a question."
+          ],
+          "a": 0,
+          "why": "いい {天気|てんき}ですね。 Yamada-sensei: {今日|きょう}は {雨|あめ}ですよ。"
+        },
+        {
+          "t": "mc",
+          "q": "What does Yamada-sensei say about Ken?",
+          "opts": [
+            "Ken always forgets his umbrella.",
+            "Ken always sits at the back.",
+            "Ken always arrives late.",
+            "Ken never speaks in class."
+          ],
+          "a": 0,
+          "why": "ケンさんは いつも かさを わすれますね。"
+        }
+      ]
     },
     {
       "id": "g4",
@@ -2095,6 +2630,10 @@
           "en": "Yes, here you are."
         },
         {
+          "k": "culture",
+          "x": "Japanese has levels of politeness, and a request shows them clearly. With a friend you can use the bare て-form: まって！ みて！ With a teacher, a landlady or a stranger you add ください, and that is the level that you need almost every day. In a shop, an office or a ceremony people soften a request even more, but those softer forms are for a later course."
+        },
+        {
           "k": "warn",
           "x": "Always say **ください**. しめて on its own is a casual way of speaking to a friend."
         },
@@ -2129,8 +2668,8 @@
             "ください"
           ],
           "x": [
-            "が",
-            "は"
+            "で",
+            "に"
           ]
         },
         {
@@ -2144,7 +2683,7 @@
             "ください"
           ],
           "x": [
-            "が",
+            "で",
             "に"
           ]
         },
@@ -2173,8 +2712,8 @@
             "ください"
           ],
           "x": [
-            "が",
-            "で"
+            "で",
+            "に"
           ]
         },
         {
@@ -2245,11 +2784,13 @@
           "q": "Say it in Japanese.",
           "en": "Please sit down.",
           "a": [
-            "すわって ください。"
+            "すわって ください。",
+            "どうぞ すわって ください。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{座|すわ}って ください。"
+            "{座|すわ}って ください。",
+            "どうぞ {座|すわ}って ください。"
           ]
         },
         {
@@ -2262,6 +2803,14 @@
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "もう {一度|いちど} {言|い}って ください。"
+          ],
+          "ok": [
+            {
+              "a": [
+                "もう いちど おねがいします。"
+              ],
+              "note": "That is also right, and very polite. In this lesson you practise 〜て ください: もう いちど いって ください."
+            }
           ]
         },
         {
@@ -2346,75 +2895,233 @@
       "type": "vocab",
       "title": "Clothes",
       "sub": "What you wear, and the verbs for putting it on",
-      "min": 9,
-      "intro": "Japanese uses a different verb for putting something on, depending on the part of the body: **きます** for the body, **はきます** for the legs and feet, **かぶります** for the head and **かけます** for glasses. You know the words ぼうし, くつ and とけい already.",
+      "min": 10,
+      "intro": "Japanese uses a different verb for putting something on, depending on the part of the body. This lesson has three short groups: the five verbs for wearing and taking off, the clothes themselves and a few small things. The story is a winter sale at the department store, where three friends end up with the same sweater.",
       "items": [
         {
-          "g": "Verbs for wearing"
+          "g": "Wearing and taking off",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "English says “wear” for everything. Japanese uses a different verb for each part of the body. きます is for the body (shirts, sweaters, coats), はきます is for the legs and feet (trousers, skirts, socks, shoes), かぶります is for the head (hats and caps) and かけます is for glasses. The opposite of all of them is ぬぎます, “take off”."
+            },
+            {
+              "k": "table",
+              "fit": true,
+              "head": [
+                "Where",
+                "Verb",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "body",
+                  "きます",
+                  "セーターを きます"
+                ],
+                [
+                  "legs, feet",
+                  "はきます",
+                  "ズボンを はきます"
+                ],
+                [
+                  "head",
+                  "かぶります",
+                  "ぼうしを かぶります"
+                ],
+                [
+                  "glasses",
+                  "かけます",
+                  "めがねを かけます"
+                ],
+                [
+                  "take off",
+                  "ぬぎます",
+                  "くつを ぬぎます"
+                ]
+              ]
+            }
+          ]
         },
         {
           "jp": "きます",
           "en": "wear, put on (on the body)",
           "note": "It sounds like {来|き}ます, “come”. The sentence shows which one it is.",
-          "pic": "👔",
           "ex": {
             "jp": "セーターを きます。",
             "en": "I wear a sweater."
           },
           "clue": "A kimono is a きもの, literally a “thing to wear”.",
-          "old": "{着|き}ます"
-        },
-        {
-          "jp": "ぬぎます",
-          "en": "take off (clothes, shoes)",
-          "pic": "🧥",
-          "ex": {
-            "jp": "げんかんで くつを ぬぎます。",
-            "en": "I take my shoes off in the entrance hall."
-          },
-          "clue": "You do it every time you enter a Japanese home.",
-          "old": "{脱|ぬ}ぎます"
+          "old": "{着|き}ます",
+          "near": [
+            {
+              "a": [
+                "はきます"
+              ],
+              "title": "That verb is for the legs and feet.",
+              "say": "きます is the verb for the body. はきます is the verb for the legs and feet."
+            },
+            {
+              "a": [
+                "かぶります"
+              ],
+              "title": "That verb is for the head.",
+              "say": "きます is the verb for the body. かぶります is the verb for the head."
+            },
+            {
+              "a": [
+                "かけます"
+              ],
+              "title": "That verb is for glasses.",
+              "say": "きます is the verb for the body. かけます is the verb for glasses."
+            }
+          ]
         },
         {
           "jp": "はきます",
           "en": "wear (on the legs and feet)",
           "note": "Written in kana. You use it for shoes, trousers, skirts and socks.",
-          "pic": "👖",
           "ex": {
             "jp": "ズボンを はきます。",
             "en": "I put on trousers."
           },
-          "clue": "Anything on the legs and feet: trousers, skirts, socks, shoes."
+          "clue": "Anything on the legs and feet: trousers, skirts, socks, shoes.",
+          "near": [
+            {
+              "a": [
+                "きます"
+              ],
+              "title": "That verb is for the body.",
+              "say": "はきます is the verb for the legs and feet. きます is the verb for the body."
+            },
+            {
+              "a": [
+                "かぶります"
+              ],
+              "title": "That verb is for the head.",
+              "say": "はきます is the verb for the legs and feet. かぶります is the verb for the head."
+            },
+            {
+              "a": [
+                "かけます"
+              ],
+              "title": "That verb is for glasses.",
+              "say": "はきます is the verb for the legs and feet. かけます is the verb for glasses."
+            }
+          ]
         },
         {
           "jp": "かぶります",
           "en": "wear (on the head)",
           "note": "Written in kana. You use it for a hat.",
-          "pic": "🧢",
           "ex": {
             "jp": "ぼうしを かぶります。",
             "en": "I put on a hat."
           },
-          "clue": "Anything on the head: hats, caps, helmets."
+          "clue": "Anything on the head: hats, caps, helmets.",
+          "near": [
+            {
+              "a": [
+                "きます"
+              ],
+              "title": "That verb is for the body.",
+              "say": "かぶります is the verb for the head. きます is the verb for the body."
+            },
+            {
+              "a": [
+                "はきます"
+              ],
+              "title": "That verb is for the legs and feet.",
+              "say": "かぶります is the verb for the head. はきます is the verb for the legs and feet."
+            },
+            {
+              "a": [
+                "かけます"
+              ],
+              "title": "That verb is for glasses.",
+              "say": "かぶります is the verb for the head. かけます is the verb for glasses."
+            }
+          ]
         },
         {
           "jp": "かけます",
           "en": "wear (glasses)",
           "note": "Written in kana. めがねを かけます. You know {電話|でんわ}を かけます, “make a phone call”.",
-          "pic": "👓",
           "ex": {
             "jp": "めがねを かけます。",
             "en": "I put on glasses."
           },
-          "clue": "You “hang” glasses on your nose. It is the same verb as in {電話|でんわ}を かけます, where you “hang” a call."
+          "clue": "You “hang” glasses on your nose. It is the same verb as in {電話|でんわ}を かけます, where you “hang” a call.",
+          "near": [
+            {
+              "a": [
+                "きます"
+              ],
+              "title": "That verb is for the body.",
+              "say": "かけます is the verb for glasses. きます is the verb for the body."
+            },
+            {
+              "a": [
+                "はきます"
+              ],
+              "title": "That verb is for the legs and feet.",
+              "say": "かけます is the verb for glasses. はきます is the verb for the legs and feet."
+            },
+            {
+              "a": [
+                "かぶります"
+              ],
+              "title": "That verb is for the head.",
+              "say": "かけます is the verb for glasses. かぶります is the verb for the head."
+            }
+          ]
         },
         {
-          "g": "Clothes"
+          "jp": "ぬぎます",
+          "en": "take off (clothes, shoes)",
+          "ex": {
+            "jp": "げんかんで くつを ぬぎます。",
+            "en": "I take my shoes off in the entrance hall."
+          },
+          "clue": "You do it every time you enter a Japanese home.",
+          "old": "{脱|ぬ}ぎます",
+          "near": [
+            {
+              "a": [
+                "きます",
+                "はきます",
+                "かぶります",
+                "かけます"
+              ],
+              "title": "That is a verb for putting on.",
+              "say": "ぬぎます is “take off”. The verbs for putting on are きます, はきます, かぶります and かけます."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "k": "note",
+              "x": "きます (wear) sounds exactly like {来|き}ます (come). The sentence shows which one it is: セーターを **きます** is clothes, えきに {来|き}ます is a visit. Do not mix them up with きります (cut) either: that one is longer. And a grammar hint: きます (wear) is a group 2 verb with an い-sound before ます, like おきます (get up), so its て-form is きて."
+            },
+            {
+              "k": "culture",
+              "x": "ぬぎます is what you do every time that you enter a Japanese home, as you saw in the げんかん. You also take your shoes off in schools, in temples, at many traditional restaurants and at old inns. At the door of such a place you often find a row of slippers, and a different pair of slippers waits for you at the toilet."
+            }
+          ]
+        },
+        {
+          "g": "Clothes",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Now the clothes themselves. Most of them are katakana words from English, so they are easy to guess: シャツ (shirt), セーター (sweater), コート (coat) and スカート (skirt). ズボン (trousers) is the odd one out. It is not English. It is said to come from the French word jupon, a kind of petticoat."
+            }
+          ]
         },
         {
           "jp": "シャツ",
           "en": "shirt",
-          "pic": "👕",
           "ex": {
             "jp": "{白|しろ}い シャツを きます。",
             "en": "I wear a white shirt."
@@ -2423,7 +3130,6 @@
         {
           "jp": "セーター",
           "en": "sweater",
-          "pic": "🧶",
           "ex": {
             "jp": "あおい セーターを きます。",
             "en": "I wear a blue sweater."
@@ -2433,7 +3139,6 @@
         {
           "jp": "コート",
           "en": "coat",
-          "pic": "🧥",
           "ex": {
             "jp": "くろい コートを きます。",
             "en": "I wear a black coat."
@@ -2442,25 +3147,39 @@
         {
           "jp": "ズボン",
           "en": "trousers",
-          "pic": "👖",
           "ex": {
-            "jp": "ズボンは {長|なが}いです。",
-            "en": "The trousers are long."
+            "jp": "この ズボンは すこし {長|なが}いです。",
+            "en": "These trousers are a little long."
           }
         },
         {
           "jp": "スカート",
           "en": "skirt",
-          "pic": "👗",
           "ex": {
             "jp": "スカートは みじかいです。",
             "en": "The skirt is short."
           }
         },
         {
+          "blocks": [
+            {
+              "k": "note",
+              "x": "Look at セーター and スカート: the long mark ー is a line, and it means “hold the vowel for one more beat”. セーター is not “seta”, it is “se-e-ta-a”. If you forget the line, you say a different word. The same mark is in コーヒー and ケーキ."
+            }
+          ]
+        },
+        {
+          "g": "Small things",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "The last three words are small things that you wear. くつした (socks) is くつ (shoes) plus した (under): “under the shoes”. めがね is “glasses”, and ネクタイ is “tie”. With a tie you do not use かけます. You say ネクタイを します."
+            }
+          ]
+        },
+        {
           "jp": "くつした",
           "en": "socks",
-          "pic": "🧦",
           "ex": {
             "jp": "くつしたを はきます。",
             "en": "I put on socks."
@@ -2472,7 +3191,6 @@
           "jp": "めがね",
           "en": "glasses",
           "note": "Written in kana.",
-          "pic": "👓",
           "ex": {
             "jp": "めがねを かいました。",
             "en": "I bought glasses."
@@ -2481,53 +3199,87 @@
         {
           "jp": "ネクタイ",
           "en": "tie",
-          "pic": "👔",
           "ex": {
             "jp": "ケンさんは ネクタイが きらいです。",
             "en": "Ken dislikes ties."
           },
           "clue": "With a tie you use します: ネクタイを します, not かけます."
+        },
+        {
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "Every summer the Japanese government asks office workers to take off their jackets and ties, so that the air conditioners do not have to work so hard. The campaign is called クールビズ, “cool biz”, and it has been running for years. Even so, a dark suit and a tie are still the normal clothes for a job interview."
+            },
+            {
+              "k": "mochi",
+              "x": "Mochi’s tip: because shoes come off at the door, your くつした are always on show in Japan. A sock with a hole in it is a classic embarrassment. Check your くつした before you visit a Japanese home."
+            }
+          ]
         }
       ],
-      "tip": "Japanese uses a different verb for each part of the body: **きます** for the body (shirts, sweaters, coats), **はきます** for the legs and feet (trousers, skirts, socks, shoes), **かぶります** for the head (hats) and **かけます** for glasses. English says “wear” for all of them. Mochi’s tip: **きます** (きます) sounds exactly like **{来|き}ます** (“come”). The sentence tells you which one it is: セーターを きます is clothes, えきに きます is a visit.",
       "scene": {
+        "k": "scene",
         "title": "The same blue sweater",
-        "setting": "Saturday 7 December. There is a winter sale at the department store, and Mei, Anna, John and Lisa are looking at clothes. A shop assistant helps them.",
         "lines": [
           {
+            "n": "The clothes department is crowded, and every rack has a red sale sign. John arrives in a hurry, with his supermarket apron still in his bag."
+          },
+          {
+            "who": "ジョン",
+            "jp": "おそく なりました。しごとが おわりました。",
+            "en": "Sorry I am late. My work has just finished."
+          },
+          {
             "who": "アンナ",
-            "jp": "この **セーター**は どうですか。あおいです。",
-            "en": "How about this sweater? It is blue."
+            "jp": "ジョンさん、この **セーター**は どうですか。あおいです。",
+            "en": "John, how about this sweater? It is blue."
           },
           {
             "who": "メイ",
-            "jp": "いいですね！わたしも あおい **セーター**が ほしいです。",
-            "en": "Nice! I want a blue sweater too."
+            "jp": "いいですね！わたしも あおい **セーター**に します。",
+            "en": "Nice! I will take a blue sweater too."
           },
           {
             "who": "リサ",
-            "jp": "わたしは **コート**が ほしいです。くろい **コート**です。",
-            "en": "I want a coat. A black coat."
+            "jp": "わたしは **コート**を かいます。くろい **コート**です。",
+            "en": "I will buy a coat. A black coat."
+          },
+          {
+            "n": "A shop assistant comes up to them with a friendly smile."
           },
           {
             "who": "みせの人",
-            "jp": "この **セーター**は どうですか。**きます**か。",
-            "en": "How about this sweater? Would you like to try it on?"
+            "jp": "いらっしゃいませ。この **セーター**を **きて** ください。",
+            "en": "Welcome. Please put this sweater on."
           },
           {
             "who": "アンナ",
-            "jp": "はい、**きます**。…あたたかいです！**めがね**を **かけます**。よく {見|み}えますね。",
-            "en": "Yes, I will. …It is warm! I will put on my glasses. I can see it well."
+            "jp": "はい。…あたたかいです！**めがね**を **かけます**。…{三千円|さんぜんえん}ですか。やすい！",
+            "en": "Yes. …It is warm! I will put on my glasses. …Three thousand yen? That is cheap!"
           },
           {
             "who": "みせの人",
-            "jp": "**ズボン**も ありますよ。**スカート**も あります。",
-            "en": "We have trousers too. And skirts."
+            "jp": "はい、きょうは やすいですよ。**シャツ**も やすいですよ。**ズボン**も **スカート**も あります。",
+            "en": "Yes, everything is cheap today. The shirts are cheap too. We have trousers and skirts as well."
           },
           {
             "who": "メイ",
-            "jp": "わたしは **ズボン**を **はきます**。**くつした**も かいます。",
-            "en": "I will put on trousers. I will buy socks too."
+            "jp": "わたしは この **ズボン**を **はきます**。…ちょっと ながいですね。",
+            "en": "I will put on these trousers. …They are a bit long."
+          },
+          {
+            "n": "Mei turns in front of the long mirror. The legs of the trousers are a little too long, and Anna tries on a hat from the next shelf."
+          },
+          {
+            "who": "アンナ",
+            "jp": "この ぼうしを **かぶります**。どうですか。",
+            "en": "I will put on this hat. How is it?"
+          },
+          {
+            "who": "メイ",
+            "jp": "かわいいです！",
+            "en": "Cute!"
           },
           {
             "who": "リサ",
@@ -2535,22 +3287,123 @@
             "en": "It is hot in the shop. I will take my coat off."
           },
           {
-            "who": "ジョン",
-            "jp": "この **セーター**は やすいですね。わたしも あおい **セーター**に します。",
-            "en": "This sweater is cheap. I will take the blue sweater too."
+            "who": "みせの人",
+            "jp": "**ネクタイ**も ありますよ。",
+            "en": "We have ties too."
           },
           {
-            "who": "みせの人",
-            "jp": "ありがとうございます。**シャツ**も やすいですよ。",
-            "en": "Thank you. The shirts are cheap too."
+            "who": "ジョン",
+            "jp": "**ネクタイ**は きらいです。…この **セーター**は やすいですね。わたしも あおい **セーター**に します。",
+            "en": "I don’t like ties. …This sweater is cheap. I will take the blue one too."
+          },
+          {
+            "who": "メイ",
+            "jp": "わたしは **くつした**も かいます。",
+            "en": "I will buy socks too."
+          },
+          {
+            "n": "At the till, Mei, Anna and John each put down the same blue sweater. Lisa stands behind them with her black coat over her arm."
           },
           {
             "who": "リサ",
-            "jp": "ジョンさんも！みんな おなじ **セーター**ですね。",
-            "en": "You too, John! You all have the same sweater."
+            "jp": "みんな おなじ **セーター**ですね！",
+            "en": "You all have the same sweater!"
           }
+        ],
+        "setting": "Saturday 7 December, early evening. There is a winter sale at the department store, and it is open until eight. John has just finished his shift at the supermarket and meets Mei, Anna and Lisa on the second floor. A shop assistant helps them."
+      },
+      "apart": [
+        [
+          "きます",
+          "はきます",
+          "かぶります",
+          "かけます",
+          "ぬぎます"
+        ],
+        [
+          "シャツ",
+          "セーター",
+          "コート"
+        ],
+        [
+          "ズボン",
+          "スカート"
         ]
-      }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "What does the shop assistant say about the prices today?",
+          "opts": [
+            "Everything is cheap today.",
+            "Everything is expensive today.",
+            "Only the coats are cheap.",
+            "The prices are the same as always."
+          ],
+          "a": 0,
+          "why": "はい、きょうは やすいですよ。"
+        },
+        {
+          "t": "mc",
+          "q": "What does Lisa buy?",
+          "opts": [
+            "A black coat",
+            "A blue sweater",
+            "A pair of trousers",
+            "A skirt"
+          ],
+          "a": 0,
+          "why": "わたしは コートを かいます。くろい コートです。"
+        },
+        {
+          "t": "mc",
+          "q": "What does Mei say about the trousers?",
+          "opts": [
+            "They are a bit long.",
+            "They are too short.",
+            "They are very expensive.",
+            "She does not like the colour."
+          ],
+          "a": 0,
+          "why": "ちょっと ながいですね。"
+        },
+        {
+          "t": "mc",
+          "q": "Why does Lisa take off her coat in the shop?",
+          "opts": [
+            "The shop is hot.",
+            "She wants to try a sweater on.",
+            "She is leaving the shop.",
+            "The coat is too big."
+          ],
+          "a": 0,
+          "why": "みせは あついですね。コートを ぬぎます。"
+        },
+        {
+          "t": "mc",
+          "q": "What does John say about ties?",
+          "opts": [
+            "He does not like them.",
+            "He wears one every day at work.",
+            "He wants to buy a blue one.",
+            "He has never seen one."
+          ],
+          "a": 0,
+          "why": "ネクタイは きらいです。"
+        },
+        {
+          "t": "mc",
+          "q": "What do Mei, Anna and John all buy?",
+          "opts": [
+            "The same blue sweater",
+            "The same black coat",
+            "The same hat",
+            "The same socks"
+          ],
+          "a": 0,
+          "why": "みんな おなじ セーターですね！"
+        }
+      ]
     },
     {
       "id": "g5",
@@ -2724,6 +3577,10 @@
           "en": "Please do not use this dictionary."
         },
         {
+          "k": "culture",
+          "x": "Rules in Japan are often written as polite requests, not as orders. A sign in a train asks you not to talk loudly on the phone, and a sign in a museum asks you not to touch the pictures. Many of them end in おねがいします, which here means “we count on you”. The tone is soft because everybody is expected to understand and to join in."
+        },
+        {
           "k": "warn",
           "x": "Do not end a polite sentence with the ない-form. Say {食|た}べません, not {食|た}べない. In ないで ください the ない-form is only a part of the pattern."
         },
@@ -2892,11 +3749,13 @@
           "q": "Say it in Japanese.",
           "en": "Please do not take photos here.",
           "a": [
-            "ここで しゃしんを とらないで ください。"
+            "ここで しゃしんを とらないで ください。",
+            "しゃしんを ここで とらないで ください。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "ここで {写真|しゃしん}を {撮|と}らないで ください。"
+            "ここで {写真|しゃしん}を {撮|と}らないで ください。",
+            "{写真|しゃしん}を ここで {撮|と}らないで ください。"
           ]
         },
         {
@@ -2922,8 +3781,8 @@
             "ください"
           ],
           "x": [
-            "が",
-            "は"
+            "で",
+            "に"
           ]
         },
         {
@@ -2939,8 +3798,18 @@
             "ください"
           ],
           "x": [
-            "に",
-            "が"
+            "が",
+            "と"
+          ],
+          "alt": [
+            [
+              "たばこ",
+              "を",
+              "ここ",
+              "で",
+              "すわないで",
+              "ください"
+            ]
           ]
         },
         {
@@ -3029,8 +3898,8 @@
         },
         {
           "k": "ex",
-          "jp": "{雨|あめ}が ふって います。",
-          "en": "It is raining."
+          "jp": "ジョンさんは しゅくだいを して います。",
+          "en": "John is doing his homework."
         },
         {
           "k": "h",
@@ -3226,26 +4095,29 @@
         {
           "t": "fill",
           "q": "Type the missing verb.",
-          "jp": "{雨|あめ}が ＿＿＿ います。",
-          "en": "It is raining.",
+          "jp": "ジョンさんは しゅくだいを ＿＿＿ います。",
+          "en": "John is doing his homework.",
           "a": [
-            "ふって"
+            "して"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
-          "more": [
-            "{降|ふ}って"
-          ]
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "fill",
           "q": "Say it in Japanese.",
           "en": "I am studying Japanese now.",
           "a": [
-            "{今|いま} {日本語|にほんご}を べんきょうして います。"
+            "{今|いま} {日本語|にほんご}を べんきょうして います。",
+            "わたしは {今|いま} {日本語|にほんご}を べんきょうして います。",
+            "{日本語|にほんご}を {今|いま} べんきょうして います。",
+            "わたしは {日本語|にほんご}を {今|いま} べんきょうして います。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{今|いま} {日本語|にほんご}を {勉強|べんきょう}して います。"
+            "{今|いま} {日本語|にほんご}を {勉強|べんきょう}して います。",
+            "私は {今|いま} {日本語|にほんご}を {勉強|べんきょう}して います。",
+            "{日本語|にほんご}を {今|いま} {勉強|べんきょう}して います。",
+            "私は {日本語|にほんご}を {今|いま} {勉強|べんきょう}して います。"
           ]
         },
         {
@@ -3274,11 +4146,13 @@
           "q": "Say it in Japanese.",
           "en": "I am not married.",
           "a": [
-            "けっこんして いません。"
+            "けっこんして いません。",
+            "わたしは けっこんして いません。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{結婚|けっこん}して いません。"
+            "{結婚|けっこん}して いません。",
+            "私は {結婚|けっこん}して いません。"
           ]
         },
         {
@@ -3286,11 +4160,15 @@
           "q": "Say it in Japanese.",
           "en": "Do you know Mei?",
           "a": [
-            "メイさんを しって いますか。"
+            "メイさんを しって いますか。",
+            "あなたは メイさんを しって いますか。",
+            "メイさんは しって いますか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "メイさんを {知|し}って いますか。"
+            "メイさんを {知|し}って いますか。",
+            "あなたは メイさんを {知|し}って いますか。",
+            "メイさんは {知|し}って いますか。"
           ]
         },
         {
@@ -3307,8 +4185,19 @@
             "います"
           ],
           "x": [
-            "が",
-            "に"
+            "で",
+            "と"
+          ],
+          "alt": [
+            [
+              "{白|しろ}い",
+              "シャツ",
+              "を",
+              "メイさん",
+              "は",
+              "きて",
+              "います"
+            ]
           ]
         },
         {
@@ -3324,9 +4213,442 @@
             "か"
           ],
           "x": [
-            "が",
-            "は"
+            "で",
+            "に"
+          ],
+          "alt": [
+            [
+              "{何|なん}",
+              "を",
+              "{今|いま}",
+              "して",
+              "います",
+              "か"
+            ]
           ]
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "type": "vocab",
+      "title": "Directions",
+      "sub": "Words for finding your way",
+      "min": 10,
+      "intro": "When you ask the way in Japan, people answer with a few short sentences and a few landmarks: go straight on, turn right at the traffic light. This lesson has three short groups: streets and landmarks, going and turning, and the four points of the compass. The story is Ken’s drawing of the way to the best ramen shop in town.",
+      "items": [
+        {
+          "g": "Streets and landmarks",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "When you ask the way in Japan, people answer with landmarks. みち is “road” or “street”, かど is “corner”, しんごう is “traffic light” and はし is “bridge”. The last word is the most useful of all: コンビニ, the convenience store, which seems to stand on every second corner."
+            }
+          ]
+        },
+        {
+          "jp": "みち",
+          "en": "road, street, way",
+          "ex": {
+            "jp": "この みちを まっすぐ {行|い}きます。",
+            "en": "I go straight along this road."
+          },
+          "clue": "Inside words it is どう: {北|ほっ}かいどう is the “north sea road”.",
+          "old": "{道|みち}"
+        },
+        {
+          "jp": "かど",
+          "en": "corner",
+          "ex": {
+            "jp": "つぎの かどを {右|みぎ}に まがります。",
+            "en": "At the next corner you turn right."
+          },
+          "clue": "The same kanji can be read つの, “horn”: a street corner sticks out like a horn.",
+          "old": "{角|かど}"
+        },
+        {
+          "jp": "しんごう",
+          "en": "traffic light",
+          "ex": {
+            "jp": "しんごうを {左|ひだり}に まがります。",
+            "en": "I turn left at the traffic light."
+          },
+          "clue": "In Japan the green light is called あお, “blue”.",
+          "old": "{信号|しんごう}"
+        },
+        {
+          "jp": "はし",
+          "en": "bridge",
+          "ex": {
+            "jp": "はしの {前|まえ}に コンビニが あります。",
+            "en": "There is a convenience store in front of the bridge."
+          },
+          "old": "{橋|はし}"
+        },
+        {
+          "jp": "コンビニ",
+          "en": "convenience store",
+          "ex": {
+            "jp": "コンビニで のみものを かいます。",
+            "en": "I buy a drink at the convenience store."
+          },
+          "clue": "Short for コンビニエンス ストア. Most are open 24 hours, and you can pay bills, send parcels and buy a hot meal there."
+        },
+        {
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "Most streets in Japan have no name. An address does not say “12 Oak Street”. It says which town, which district and which block, and then the number of the building inside the block. So when you ask the way, nobody answers “turn left into Oak Street”. They tell you which corner, which traffic light and which shop to look for. That is why these five words are so useful."
+            },
+            {
+              "k": "note",
+              "x": "In Japan the green traffic light is called あお, “blue”. In old Japanese あお covered both blue and green, and the habit stayed. A person who says しんごうが あおに なりました means that the light has turned green."
+            }
+          ]
+        },
+        {
+          "g": "Going and turning",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Three words for following directions. まっすぐ is “straight on”. まがります is “to turn”: you turn at a corner or a traffic light (かどを まがります) and in a direction ({右|みぎ}に まがります). つぎの is “next”, and it comes before a noun: つぎの かど, “the next corner”. Directions repeat the same pattern again and again."
+            }
+          ]
+        },
+        {
+          "jp": "まっすぐ",
+          "en": "straight on",
+          "note": "Written in kana.",
+          "ex": {
+            "jp": "えきまで まっすぐ {行|い}きます。",
+            "en": "I go straight on to the station."
+          }
+        },
+        {
+          "jp": "まがります",
+          "en": "turn",
+          "note": "You turn at a corner: かどを まがります.",
+          "ex": {
+            "jp": "{右|みぎ}に まがります。",
+            "en": "I turn right."
+          },
+          "clue": "You turn at a corner: かどを まがります.",
+          "old": "{曲|ま}がります"
+        },
+        {
+          "jp": "つぎの",
+          "en": "next",
+          "ex": {
+            "jp": "つぎの えきで おります。",
+            "en": "I get off at the next station."
+          },
+          "clue": "つぎの comes before a noun: つぎの えき, つぎの かど.",
+          "old": "{次|つぎ}の"
+        },
+        {
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Here is a little script that you can use to follow almost any directions:"
+            },
+            {
+              "k": "ex",
+              "jp": "この みちを まっすぐ {行|い}きます。",
+              "en": "You go straight along this road."
+            },
+            {
+              "k": "ex",
+              "jp": "つぎの かどを {右|みぎ}に まがります。",
+              "en": "You turn right at the next corner."
+            },
+            {
+              "k": "ex",
+              "jp": "はしの {前|まえ}に コンビニが あります。",
+              "en": "There is a convenience store in front of the bridge."
+            }
+          ]
+        },
+        {
+          "g": "The compass",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "The four points of the compass are four kanji that you will learn to write later in this chapter: {東|ひがし} (east), {西|にし} (west), {南|みなみ} (south) and {北|きた} (north). In a list, Japanese people say them in the order {東|ひがし}, {西|にし}, {南|みなみ}, {北|きた}."
+            }
+          ]
+        },
+        {
+          "jp": "{東|ひがし}",
+          "en": "east",
+          "note": "Read ひがし. In とうきょう (Tokyo) it is read とう.",
+          "ex": {
+            "jp": "えきは まちの {東|ひがし}です。",
+            "en": "The station is in the east of town."
+          },
+          "clue": "On its own it is ひがし, but in the word for Tokyo, {東|とう}きょう, it is とう: the “eastern capital”.",
+          "near": [
+            {
+              "a": [
+                "にし",
+                "西"
+              ],
+              "title": "That is “west”.",
+              "say": "ひがし is “east”. にし is its opposite, “west”."
+            }
+          ]
+        },
+        {
+          "jp": "{西|にし}",
+          "en": "west",
+          "note": "Read にし.",
+          "ex": {
+            "jp": "こうえんは えきの {西|にし}です。",
+            "en": "The park is west of the station."
+          },
+          "clue": "The region around Osaka and Kyoto is called かんさい, the “west” of Japan.",
+          "near": [
+            {
+              "a": [
+                "ひがし",
+                "東"
+              ],
+              "title": "That is “east”.",
+              "say": "にし is “west”. ひがし is its opposite, “east”."
+            }
+          ]
+        },
+        {
+          "jp": "{南|みなみ}",
+          "en": "south",
+          "note": "Read みなみ.",
+          "ex": {
+            "jp": "おきなわは {日本|にほん}の {南|みなみ}です。",
+            "en": "Okinawa is in the south of Japan."
+          },
+          "near": [
+            {
+              "a": [
+                "きた",
+                "北"
+              ],
+              "title": "That is “north”.",
+              "say": "みなみ is “south”. きた is its opposite, “north”."
+            }
+          ]
+        },
+        {
+          "jp": "{北|きた}",
+          "en": "north",
+          "note": "Read きた.",
+          "ex": {
+            "jp": "えきの {北|きた}に こうえんが あります。",
+            "en": "There is a park north of the station."
+          },
+          "clue": "You know it from {北|ほっ}かいどう, the “north sea road”.",
+          "near": [
+            {
+              "a": [
+                "みなみ",
+                "南"
+              ],
+              "title": "That is “south”.",
+              "say": "きた is “north”. みなみ is its opposite, “south”."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "Station exits are named after the compass: the ひがしぐち is the east exit and the にしぐち the west exit. In a big station the right exit can save you a ten-minute walk, so friends say “let’s meet at the east exit”. The compass also hides in place names. とうきょう is the “eastern capital” and ほっかいどう is the “northern sea road”. Tokyo even has subway lines called the とうざいせん (east–west) and the なんぼくせん (north–south)."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "k": "scene",
+        "title": "Ken’s way to the ramen shop",
+        "lines": [
+          {
+            "n": "It is a cold, sunny Sunday. Ken holds up a drawing of streets, a bridge and a big star, and Min and Mei look at it politely."
+          },
+          {
+            "who": "ケン",
+            "jp": "これを {見|み}て ください。ここが えきです。ラーメンの みせは ここです。",
+            "en": "Please look at this. Here is the station. The ramen shop is here."
+          },
+          {
+            "who": "ミン",
+            "jp": "どう {行|い}きますか。",
+            "en": "How do we get there?"
+          },
+          {
+            "who": "ケン",
+            "jp": "この **みち**を **まっすぐ** {行|い}きます。**つぎの** **しんごう**を {右|みぎ}に **まがります**。",
+            "en": "We go straight along this road. At the next traffic light we turn right."
+          },
+          {
+            "who": "メイ",
+            "jp": "それから？",
+            "en": "And then?"
+          },
+          {
+            "who": "ケン",
+            "jp": "それから **はし**の {前|まえ}に **コンビニ**が あります。ラーメンの みせは **コンビニ**の となりです。",
+            "en": "Then there is a convenience store in front of the bridge. The ramen shop is next to the convenience store."
+          },
+          {
+            "n": "They walk for twenty minutes. At the traffic light they turn right, but behind the corner there is only a quiet street with small houses. There is no bridge and no convenience store."
+          },
+          {
+            "who": "ミン",
+            "jp": "ケンさん、**はし**も **コンビニ**も ありませんよ。",
+            "en": "Ken, there is no bridge and no convenience store."
+          },
+          {
+            "who": "ケン",
+            "jp": "あれ？…ありません。",
+            "en": "Huh? …There is not."
+          },
+          {
+            "n": "Mei takes the paper from Ken’s hand. She turns it round, and then she turns it round again."
+          },
+          {
+            "who": "メイ",
+            "jp": "ケンさん、**{北|きた}**が {下|した}ですよ！",
+            "en": "Ken, north is at the bottom!"
+          },
+          {
+            "who": "ケン",
+            "jp": "えっ！**{北|きた}**は {上|うえ}ですか。",
+            "en": "What? Is north at the top?"
+          },
+          {
+            "who": "メイ",
+            "jp": "そうです。**{北|きた}**が {上|うえ}、**{南|みなみ}**が {下|した}、**{東|ひがし}**が {右|みぎ}、**{西|にし}**が {左|ひだり}です。",
+            "en": "Yes. North is up, south is down, east is right and west is left."
+          },
+          {
+            "who": "ミン",
+            "jp": "ラーメンの みせは えきの **{西|にし}**です。わたしたちは えきの **{東|ひがし}**に います。",
+            "en": "The ramen shop is west of the station. We are east of the station."
+          },
+          {
+            "who": "メイ",
+            "jp": "しんごうまで かえります。それから {左|ひだり}に **まがります**。",
+            "en": "We go back to the traffic light. Then we turn left."
+          },
+          {
+            "n": "They walk back, and this time they turn left. After ten minutes they see a bridge. In front of the bridge there is a convenience store, and next to it a small ramen shop with a dark window."
+          },
+          {
+            "who": "ケン",
+            "jp": "あ、あの みせです！…でも、{今日|きょう}は {休|やす}みです。",
+            "en": "Oh, that is the shop! …But it is closed today."
+          },
+          {
+            "who": "メイ",
+            "jp": "ケンさん！",
+            "en": "Ken!"
+          },
+          {
+            "who": "ミン",
+            "jp": "**コンビニ**にも ラーメンが ありますよ。",
+            "en": "The convenience store has ramen too."
+          }
+        ],
+        "setting": "Sunday 8 December, noon. Ken wants to take Min and Mei to the best ramen shop in town. He has drawn the way on a sheet of paper, and he says that he knows it by heart. The three of them stand in front of the station."
+      },
+      "apart": [
+        [
+          "東",
+          "西"
+        ],
+        [
+          "南",
+          "北"
+        ],
+        [
+          "みち",
+          "かど"
+        ],
+        [
+          "しんごう",
+          "はし"
+        ]
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "How does Ken explain the way to the ramen shop?",
+          "opts": [
+            "He shows a drawing that he made himself.",
+            "He asks a person in the street.",
+            "He reads the way from a book.",
+            "He follows Min."
+          ],
+          "a": 0,
+          "why": "これを {見|み}て ください。 Ken shows his drawing."
+        },
+        {
+          "t": "mc",
+          "q": "What does Ken say that they must do at the traffic light?",
+          "opts": [
+            "Turn right.",
+            "Turn left.",
+            "Go straight on.",
+            "Cross the bridge."
+          ],
+          "a": 0,
+          "why": "つぎの しんごうを {右|みぎ}に まがります。"
+        },
+        {
+          "t": "mc",
+          "q": "What is wrong after twenty minutes of walking?",
+          "opts": [
+            "There is no bridge and no convenience store.",
+            "The ramen shop has no name.",
+            "It starts to rain.",
+            "Min has lost her bag."
+          ],
+          "a": 0,
+          "why": "はしも コンビニも ありませんよ。"
+        },
+        {
+          "t": "mc",
+          "q": "What mistake did Ken make with his drawing?",
+          "opts": [
+            "North was at the bottom.",
+            "He drew the station in the wrong place.",
+            "He forgot the traffic light.",
+            "He drew only the bridge."
+          ],
+          "a": 0,
+          "why": "ケンさん、{北|きた}が {下|した}ですよ！"
+        },
+        {
+          "t": "mc",
+          "q": "In which direction from the station is the ramen shop?",
+          "opts": [
+            "West",
+            "East",
+            "North",
+            "South"
+          ],
+          "a": 0,
+          "why": "ラーメンの みせは えきの {西|にし}です。"
+        },
+        {
+          "t": "mc",
+          "q": "What happens at the end?",
+          "opts": [
+            "The ramen shop is closed today.",
+            "They eat ramen with a long queue.",
+            "They are lost again.",
+            "They go home without a word."
+          ],
+          "a": 0,
+          "why": "でも、{今日|きょう}は {休|やす}みです。"
         }
       ]
     },
@@ -3433,6 +4755,10 @@
           "en": "You must not smoke here."
         },
         {
+          "k": "culture",
+          "x": "Japanese people avoid a hard “no”. A direct いいえ can sound cold, so they say すみません、ちょっと… and let the sentence die. The listener understands the rest: “that is difficult”. If a Japanese friend answers your invitation with ちょっと…, it nearly always means no, and nobody expects you to ask why. You can use it yourself: it is polite, it is short, and it ends many awkward moments. ては いけません, on the other hand, is blunt. You see it on signs and in rules, but you hardly ever say it to a person."
+        },
+        {
           "k": "warn",
           "x": "Do not answer 〜ても いいですか with いいえ、いいです. It can mean “no, thank you”, and it confuses people. Say はい、いいですよ for yes."
         },
@@ -3519,11 +4845,13 @@
           "q": "Say it in Japanese.",
           "en": "May I borrow your pen?",
           "a": [
-            "ペンを かりても いいですか。"
+            "ペンを かりても いいですか。",
+            "あなたの ペンを かりても いいですか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "ペンを {借|か}りても いいですか。"
+            "ペンを {借|か}りても いいですか。",
+            "あなたの ペンを {借|か}りても いいですか。"
           ]
         },
         {
@@ -3543,11 +4871,13 @@
           "q": "Say it in Japanese.",
           "en": "You must not take photos here.",
           "a": [
-            "ここで しゃしんを とっては いけません。"
+            "ここで しゃしんを とっては いけません。",
+            "しゃしんを ここで とっては いけません。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "ここで {写真|しゃしん}を {撮|と}っては いけません。"
+            "ここで {写真|しゃしん}を {撮|と}っては いけません。",
+            "{写真|しゃしん}を ここで {撮|と}っては いけません。"
           ]
         },
         {
@@ -3555,11 +4885,13 @@
           "q": "Say it in Japanese.",
           "en": "You must not smoke here.",
           "a": [
-            "ここで たばこを すっては いけません。"
+            "ここで たばこを すっては いけません。",
+            "たばこを ここで すっては いけません。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "ここで たばこを {吸|す}っては いけません。"
+            "ここで たばこを {吸|す}っては いけません。",
+            "たばこを ここで {吸|す}っては いけません。"
           ]
         },
         {
@@ -3628,8 +4960,19 @@
             "か"
           ],
           "x": [
-            "に",
-            "が"
+            "が",
+            "と"
+          ],
+          "alt": [
+            [
+              "しゃしん",
+              "を",
+              "ここ",
+              "で",
+              "とっても",
+              "いいです",
+              "か"
+            ]
           ]
         },
         {
@@ -3643,8 +4986,8 @@
             "いけません"
           ],
           "x": [
-            "に",
-            "が"
+            "が",
+            "と"
           ]
         },
         {
@@ -3669,6 +5012,485 @@
             ]
           ]
         }
+      ]
+    },
+    {
+      "id": "j1",
+      "type": "kanji",
+      "title": "Kanji for the compass, reading and names",
+      "sub": "The 8 kanji of this chapter, one by one",
+      "min": 9,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "This chapter has 8 kanji, and you know the words for most of them already: {入|はい}ります, {聞|き}きます, {読|よ}みます and {名前|なまえ}. The four points of the compass go together, so learn them as a set. They are the first kanji that you can use to read a map or a station sign, and you will find them again and again on the way."
+        },
+        {
+          "k": "h",
+          "x": "Going in"
+        },
+        {
+          "k": "kj",
+          "c": "入",
+          "m": "enter, put in",
+          "on": "ニュウ",
+          "kun": "い(れる)・はい(る)",
+          "x": "An arrow that points into something: you go in. Do not mix it up with {人|ひと}, “person”. In {人|ひと} the left stroke is the long one and the right stroke leans on it. In {入|い} it is the other way round: the right stroke is the long one. On its own it is {入|はい}ります (enter) or {入|い}れます (put in). In a few words it is にゅう, as in {入学|にゅうがく}, “entering a school”, and {入国|にゅうこく}, “entering a country”. The second word is on the sign at passport control.",
+          "w": [
+            {
+              "jp": "{入|はい}ります",
+              "en": "enter"
+            },
+            {
+              "jp": "{入|い}れます",
+              "en": "put in"
+            },
+            {
+              "jp": "{入学|にゅうがく}",
+              "en": "entering a school"
+            },
+            {
+              "jp": "{入国|にゅうこく}",
+              "en": "entering a country"
+            }
+          ]
+        },
+        {
+          "k": "mochi",
+          "x": "Mochi’s favourite kanji is {入|い}. Nothing makes her happier than a new cardboard box: she looks at it, she looks at you, and then she goes in. {入|はい}ります!"
+        },
+        {
+          "k": "h",
+          "x": "The four directions"
+        },
+        {
+          "k": "kj",
+          "c": "東",
+          "m": "east",
+          "on": "トウ",
+          "kun": "ひがし",
+          "x": "A picture to remember it by: the sun {日|ひ} rising behind a tree {木|き}. The sun comes up in the east. On its own it is {東|ひがし}, and in the name of the capital it is とう: {東|とう}きょう is the “eastern capital”.",
+          "w": [
+            {
+              "jp": "{東|ひがし}",
+              "en": "east"
+            },
+            {
+              "jp": "{東|とう}きょう",
+              "en": "Tokyo, the “eastern capital”"
+            },
+            {
+              "jp": "{東西|とうざい}",
+              "en": "east and west"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "西",
+          "m": "west",
+          "on": "セイ・サイ",
+          "kun": "にし",
+          "x": "The picture is a bird in its nest. Birds fly home in the evening, when the sun goes down in the west. On its own it is {西|にし}. In {東西|とうざい}, “east and west”, it is ざい.",
+          "w": [
+            {
+              "jp": "{西|にし}",
+              "en": "west"
+            },
+            {
+              "jp": "{東西|とうざい}",
+              "en": "east and west"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "南",
+          "m": "south",
+          "on": "ナン",
+          "kun": "みなみ",
+          "x": "To remember it, think of a house with a big sunny window: in old Japanese houses the best rooms looked south, where the sun is. On its own it is {南|みなみ}, and in {南北|なんぼく}, “north and south”, it is なん.",
+          "w": [
+            {
+              "jp": "{南|みなみ}",
+              "en": "south"
+            },
+            {
+              "jp": "{南北|なんぼく}",
+              "en": "north and south"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "北",
+          "m": "north",
+          "on": "ホク",
+          "kun": "きた",
+          "x": "The old picture shows two people with their backs to each other. A king sat facing south, so his back was to the north, and that is how the “back” kanji came to mean north. On its own it is {北|きた}. In {北|ほっ}かいどう, the “northern sea road”, it is ほっ.",
+          "w": [
+            {
+              "jp": "{北|きた}",
+              "en": "north"
+            },
+            {
+              "jp": "{北|ほっ}かいどう",
+              "en": "Hokkaido, the “northern sea road”"
+            },
+            {
+              "jp": "{南北|なんぼく}",
+              "en": "north and south"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Listening, reading and names"
+        },
+        {
+          "k": "kj",
+          "c": "聞",
+          "m": "listen, hear, ask",
+          "on": "ブン",
+          "kun": "き(く)",
+          "x": "Inside a gate, an ear: a person who listens at the door. It means “hear” and “listen”, and also “ask”, because to ask is to listen for the answer. The verb is {聞|き}きます, and the form that you use for a request is {聞|き}いて ください.",
+          "w": [
+            {
+              "jp": "{聞|き}きます",
+              "en": "listen, hear, ask"
+            },
+            {
+              "jp": "{聞|き}いて ください",
+              "en": "please listen; please ask"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "読",
+          "m": "read",
+          "on": "ドク",
+          "kun": "よ(む)",
+          "x": "The left part is the one for words and speaking, because in the old days people read aloud. The verb is {読|よ}みます, and the te-form is {読|よ}んで. In {読書|どくしょ}, “reading”, it is どく: it is the word that people write under “hobbies” on a form.",
+          "w": [
+            {
+              "jp": "{読|よ}みます",
+              "en": "read"
+            },
+            {
+              "jp": "{読|よ}んで ください",
+              "en": "please read"
+            },
+            {
+              "jp": "{読書|どくしょ}",
+              "en": "reading (as a hobby)"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "名",
+          "m": "name",
+          "on": "メイ・ミョウ",
+          "kun": "な",
+          "x": "Above, a piece of the evening moon, and below, a mouth. In the dark of the evening you cannot see who is coming, so you say your name aloud. You know it from {名前|なまえ}, “name”, which you write on every form. The polite form is お{名前|なまえ}.",
+          "w": [
+            {
+              "jp": "{名前|なまえ}",
+              "en": "name"
+            },
+            {
+              "jp": "お{名前|なまえ}",
+              "en": "your name (polite)"
+            },
+            {
+              "jp": "{名前|なまえ}を {書|か}いて ください",
+              "en": "please write your name"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{読|よ}みます",
+          "plain": 1,
+          "a": [
+            "よみます",
+            "よむ"
+          ],
+          "more": [
+            "読みます"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{入|はい}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "enter, put in",
+            "name",
+            "north",
+            "west"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “south”?",
+          "opts": [
+            "南",
+            "名",
+            "読",
+            "入"
+          ],
+          "a": 0,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{北|きた}",
+          "plain": 1,
+          "a": [
+            "きた"
+          ],
+          "more": [
+            "北"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{入|はい}ります",
+          "plain": 1,
+          "a": [
+            "はいります",
+            "はいる"
+          ],
+          "more": [
+            "入ります"
+          ]
+        },
+        {
+          "t": "match",
+          "q": "Match the kanji with their meanings.",
+          "pairs": [
+            [
+              "北",
+              "north"
+            ],
+            [
+              "入",
+              "enter, put in"
+            ],
+            [
+              "聞",
+              "listen, hear, ask"
+            ],
+            [
+              "名",
+              "name"
+            ],
+            [
+              "西",
+              "west"
+            ],
+            [
+              "南",
+              "south"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “name”?",
+          "opts": [
+            "名",
+            "入",
+            "読",
+            "西"
+          ],
+          "a": 0,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “east”?",
+          "opts": [
+            "東",
+            "北",
+            "読",
+            "南"
+          ],
+          "a": 0,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{聞|き}きます",
+          "plain": 1,
+          "a": [
+            "ききます",
+            "きく"
+          ],
+          "more": [
+            "聞きます"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{西|にし}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "west",
+            "listen, hear, ask",
+            "enter, put in",
+            "read"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{読|よ}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "read",
+            "enter, put in",
+            "name",
+            "listen, hear, ask"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{東|とう}きょう",
+          "plain": 1,
+          "a": [
+            "とうきょう"
+          ],
+          "more": [
+            "東きょう"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{名前|なまえ}",
+          "plain": 1,
+          "a": [
+            "なまえ"
+          ],
+          "more": [
+            "名前"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{北|きた}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "north",
+            "west",
+            "south",
+            "enter, put in"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{東|ひがし}",
+          "plain": 1,
+          "a": [
+            "ひがし"
+          ],
+          "more": [
+            "東"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{入|い}れます",
+          "plain": 1,
+          "a": [
+            "いれます"
+          ],
+          "more": [
+            "入れます"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{南|みなみ}",
+          "plain": 1,
+          "a": [
+            "みなみ"
+          ],
+          "more": [
+            "南"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{入学|にゅうがく}",
+          "plain": 1,
+          "a": [
+            "にゅうがく"
+          ],
+          "more": [
+            "入学"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{西|にし}",
+          "plain": 1,
+          "a": [
+            "にし"
+          ],
+          "more": [
+            "西"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “listen, hear, ask”?",
+          "opts": [
+            "聞",
+            "東",
+            "西",
+            "名"
+          ],
+          "a": 0,
+          "big": 1
+        }
+      ],
+      "kanji": [
+        "入",
+        "東",
+        "西",
+        "南",
+        "北",
+        "聞",
+        "読",
+        "名"
       ]
     },
     {
@@ -3793,6 +5615,10 @@
           "en": "This hotel is cheap and quiet."
         },
         {
+          "k": "culture",
+          "x": "The Japanese bath is for relaxing, not for washing. You wash your body first, sitting on a small stool beside the tub, and you rinse off all the soap. Only then do you step into the hot water (おふろに {入|はい}ります). The water stays clean, so the whole family uses the same bath one after the other, and many people take their bath in the evening, just before bed. That is why おふろに {入|はい}って、ねます is such a natural sentence."
+        },
+        {
           "k": "warn",
           "x": "An い-adjective does not take で. Say ひろくて, not ひろいで."
         },
@@ -3897,11 +5723,13 @@
           "q": "Say it in Japanese.",
           "en": "In the morning I get up, wash my face and eat breakfast.",
           "a": [
-            "あさ おきて、かおを あらって、あさごはんを {食|た}べます。"
+            "あさ おきて、かおを あらって、あさごはんを {食|た}べます。",
+            "おきて、かおを あらって、あさごはんを {食|た}べます。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{朝|あさ} {起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べます。"
+            "{朝|あさ} {起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べます。",
+            "{起|お}きて、{顔|かお}を {洗|あら}って、{朝|あさ}ご{飯|はん}を {食|た}べます。"
           ]
         },
         {
@@ -3921,11 +5749,21 @@
           "q": "Say it in Japanese.",
           "en": "I take a bath and go to bed.",
           "a": [
-            "おふろに {入|はい}って、ねます。"
+            "おふろに {入|はい}って、ねます。",
+            "わたしは おふろに {入|はい}って、ねます。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "お{風呂|ふろ}に {入|はい}って、{寝|ね}ます。"
+            "お{風呂|ふろ}に {入|はい}って、{寝|ね}ます。",
+            "私は お{風呂|ふろ}に {入|はい}って、{寝|ね}ます。"
+          ],
+          "ok": [
+            {
+              "a": [
+                "おふろに {入|はい}ってから、ねます。"
+              ],
+              "note": "That is also right. 〜てから stresses “after”: after my bath I go to bed. The simple 〜て, ねます is the pattern of this lesson."
+            }
           ]
         },
         {
@@ -3933,11 +5771,13 @@
           "q": "Say it in Japanese.",
           "en": "This room is big and bright.",
           "a": [
-            "この へやは {大|おお}きくて、あかるいです。"
+            "この へやは {大|おお}きくて、あかるいです。",
+            "この へやは ひろくて、あかるいです。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "この {部屋|へや}は {大|おお}きくて、{明|あか}るいです。"
+            "この {部屋|へや}は {大|おお}きくて、{明|あか}るいです。",
+            "この {部屋|へや}は {広|ひろ}くて、{明|あか}るいです。"
           ]
         },
         {
@@ -3982,7 +5822,7 @@
             "かりました"
           ],
           "x": [
-            "に",
+            "で",
             "が"
           ]
         },
@@ -4007,216 +5847,6 @@
           "a": 0
         }
       ]
-    },
-    {
-      "id": "v4",
-      "type": "vocab",
-      "title": "Directions",
-      "sub": "Words for finding your way",
-      "min": 9,
-      "intro": "When you ask the way, people answer with a few short sentences: go straight on, turn right at the traffic light. You already know {右|みぎ}, {左|ひだり}, {前|まえ}, となり and あるいて. These words are the rest, and you also learn the four points of the compass.",
-      "items": [
-        {
-          "g": "The way"
-        },
-        {
-          "jp": "みち",
-          "en": "road, street, way",
-          "pic": "🛣️",
-          "ex": {
-            "jp": "この みちを まっすぐ {行|い}きます。",
-            "en": "I go straight along this road."
-          },
-          "clue": "Inside words it is どう: {北|ほっ}かいどう is the “north sea road”.",
-          "old": "{道|みち}"
-        },
-        {
-          "jp": "かど",
-          "en": "corner",
-          "pic": "📐",
-          "ex": {
-            "jp": "つぎの かどを {右|みぎ}に まがります。",
-            "en": "At the next corner you turn right."
-          },
-          "clue": "The same kanji can be read つの, “horn”: a street corner sticks out like a horn.",
-          "old": "{角|かど}"
-        },
-        {
-          "jp": "しんごう",
-          "en": "traffic light",
-          "pic": "🚦",
-          "ex": {
-            "jp": "しんごうを {左|ひだり}に まがります。",
-            "en": "I turn left at the traffic light."
-          },
-          "clue": "In Japan the green light is called あお, “blue”.",
-          "old": "{信号|しんごう}"
-        },
-        {
-          "jp": "はし",
-          "en": "bridge",
-          "pic": "🌉",
-          "ex": {
-            "jp": "はしの {前|まえ}に コンビニが あります。",
-            "en": "There is a convenience store in front of the bridge."
-          },
-          "old": "{橋|はし}"
-        },
-        {
-          "jp": "コンビニ",
-          "en": "convenience store",
-          "pic": "🏪",
-          "ex": {
-            "jp": "コンビニで のみものを かいます。",
-            "en": "I buy a drink at the convenience store."
-          },
-          "clue": "Short for コンビニエンス ストア. Most are open 24 hours, and you can pay bills, send parcels and buy a hot meal there."
-        },
-        {
-          "g": "Going and turning"
-        },
-        {
-          "jp": "まっすぐ",
-          "en": "straight on",
-          "note": "Written in kana.",
-          "pic": "⬆️",
-          "ex": {
-            "jp": "えきまで まっすぐ {行|い}きます。",
-            "en": "I go straight on to the station."
-          }
-        },
-        {
-          "jp": "まがります",
-          "en": "turn",
-          "note": "You turn at a corner: かどを まがります.",
-          "pic": "↪️",
-          "ex": {
-            "jp": "{右|みぎ}に まがります。",
-            "en": "I turn right."
-          },
-          "clue": "You turn at a corner: かどを まがります.",
-          "old": "{曲|ま}がります"
-        },
-        {
-          "jp": "つぎの",
-          "en": "next",
-          "pic": "⏭️",
-          "ex": {
-            "jp": "つぎの えきで おります。",
-            "en": "I get off at the next station."
-          },
-          "clue": "つぎの comes before a noun: つぎの えき, つぎの かど.",
-          "old": "{次|つぎ}の"
-        },
-        {
-          "g": "Compass points"
-        },
-        {
-          "jp": "{北|きた}",
-          "en": "north",
-          "note": "Read きた.",
-          "pic": "🧭",
-          "ex": {
-            "jp": "ラーメンの みせは えきの {北|きた}です。",
-            "en": "The ramen shop is north of the station."
-          },
-          "clue": "You know it from {北|ほっ}かいどう, the “north sea road”."
-        },
-        {
-          "jp": "{南|みなみ}",
-          "en": "south",
-          "note": "Read みなみ.",
-          "pic": "🏝️",
-          "ex": {
-            "jp": "おきなわは {日本|にほん}の {南|みなみ}です。",
-            "en": "Okinawa is in the south of Japan."
-          }
-        },
-        {
-          "jp": "{東|ひがし}",
-          "en": "east",
-          "note": "Read ひがし. In とうきょう (Tokyo) it is read とう.",
-          "pic": "🌅",
-          "ex": {
-            "jp": "えきは まちの {東|ひがし}です。",
-            "en": "The station is in the east of town."
-          },
-          "clue": "On its own it is ひがし, but in the word for Tokyo, {東|とう}きょう, it is とう: the “eastern capital”."
-        },
-        {
-          "jp": "{西|にし}",
-          "en": "west",
-          "note": "Read にし.",
-          "pic": "🌇",
-          "ex": {
-            "jp": "こうえんは えきの {西|にし}です。",
-            "en": "The park is west of the station."
-          },
-          "clue": "The region around Osaka and Kyoto is called かんさい, the “west” of Japan."
-        }
-      ],
-      "tip": "Asking the way and giving directions follow a little script: **まっすぐ** {行|い}きます。**しんごう**を **{右|みぎ}**に **まがります**。**はし**の {前|まえ}です。Learn the order and you can follow or give any directions. The four points of the compass: **{東|ひがし}** east, **{西|にし}** west, **{南|みなみ}** south, **{北|きた}** north. Mochi’s tip: the compass hides in many place names. {東|とう}きょう is the “eastern capital” and {北|ほっ}かいどう the “northern sea road”.",
-      "scene": {
-        "title": "Ken’s map",
-        "setting": "Sunday 8 December. Ken wants to take Min to the best ramen shop in town, and he has drawn a map himself. Mei comes along.",
-        "lines": [
-          {
-            "who": "ケン",
-            "jp": "ラーメンの みせは この **みち**の **つぎの** **かど**です。",
-            "en": "The ramen shop is on the next corner of this road."
-          },
-          {
-            "who": "ミン",
-            "jp": "**しんごう**が ありますね。**しんごう**を {右|みぎ}に **まがります**か。",
-            "en": "There is a traffic light. Do we turn right at the traffic light?"
-          },
-          {
-            "who": "ケン",
-            "jp": "はい。それから **まっすぐ** {行|い}きます。",
-            "en": "Yes. And then we go straight on."
-          },
-          {
-            "who": "メイ",
-            "jp": "**はし**の {前|まえ}に **コンビニ**が ありますね。",
-            "en": "There is a convenience store in front of the bridge."
-          },
-          {
-            "who": "ケン",
-            "jp": "**コンビニ**の となりが ラーメンの みせです。…あれ？ありません。",
-            "en": "The ramen shop is next to the convenience store. …Huh? It is not there."
-          },
-          {
-            "who": "ミン",
-            "jp": "ケンさん、この ちずは **{北|きた}**が {下|した}ですよ！",
-            "en": "Ken, on this map north is at the bottom!"
-          },
-          {
-            "who": "ケン",
-            "jp": "えっ！**{北|きた}**は {上|うえ}ですか。じゃあ、あの みせは **{南|みなみ}**ですね。",
-            "en": "What? North is at the top? Then that shop is in the south."
-          },
-          {
-            "who": "メイ",
-            "jp": "そうです。**{北|きた}**が {上|うえ}、**{南|みなみ}**が {下|した}、**{東|ひがし}**が {右|みぎ}、**{西|にし}**が {左|ひだり}です。",
-            "en": "Yes. North is up, south is down, east is right and west is left."
-          },
-          {
-            "who": "ミン",
-            "jp": "えきは **{東|ひがし}**です。ラーメンの みせは えきの **{西|にし}**ですね。",
-            "en": "The station is in the east. The ramen shop is west of the station."
-          },
-          {
-            "who": "ケン",
-            "jp": "あ、あの みせです！…でも、{今日|きょう}は {休|やす}みです。",
-            "en": "Oh, that is the shop! …But today it is closed."
-          },
-          {
-            "who": "メイ",
-            "jp": "ケンさん！",
-            "en": "Ken!"
-          }
-        ]
-      }
     },
     {
       "id": "g9",
@@ -4345,8 +5975,8 @@
           "x": "Repeat the directions to be sure: しんごうを {右|みぎ}ですね。 This is polite and very common."
         },
         {
-          "k": "mochi",
-          "x": "Most streets in Japan have no names. So people do not say “turn left into Oak Street”. They give directions with landmarks: a convenience store, a bridge, a traffic light. That is why you hear コンビニ, はし and しんごう so often."
+          "k": "culture",
+          "x": "If you are really lost, look for a こうばん, a small police box. The police officers there (おまわりさん) are used to helping people with directions, and many boxes have a big map of the neighbourhood on the wall. Say すみません、えきは どこですか。 and the officer will often draw a little map for you on a piece of paper."
         }
       ],
       "exercises": [
@@ -4379,11 +6009,13 @@
           "q": "Say it in Japanese.",
           "en": "Shall we have lunch together?",
           "a": [
-            "いっしょに ひるごはんを {食|た}べましょうか。"
+            "いっしょに ひるごはんを {食|た}べましょうか。",
+            "ひるごはんを いっしょに {食|た}べましょうか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "いっしょに {昼|ひる}ご{飯|はん}を {食|た}べましょうか。"
+            "いっしょに {昼|ひる}ご{飯|はん}を {食|た}べましょうか。",
+            "{昼|ひる}ご{飯|はん}を いっしょに {食|た}べましょうか。"
           ]
         },
         {
@@ -4391,11 +6023,13 @@
           "q": "Say it in Japanese.",
           "en": "Please tell me the way to the station.",
           "a": [
-            "えきまでの みちを おしえて ください。"
+            "えきまでの みちを おしえて ください。",
+            "えきへの みちを おしえて ください。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{駅|えき}までの {道|みち}を {教|おし}えて ください。"
+            "{駅|えき}までの {道|みち}を {教|おし}えて ください。",
+            "{駅|えき}への {道|みち}を {教|おし}えて ください。"
           ]
         },
         {
@@ -4415,11 +6049,13 @@
           "q": "Say it in Japanese.",
           "en": "Turn right at the next corner.",
           "a": [
-            "つぎの かどを {右|みぎ}に まがって ください。"
+            "つぎの かどを {右|みぎ}に まがって ください。",
+            "つぎの かどで {右|みぎ}に まがって ください。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください。"
+            "{次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください。",
+            "{次|つぎ}の {角|かど}で {右|みぎ}に {曲|ま}がって ください。"
           ]
         },
         {
@@ -4427,11 +6063,13 @@
           "q": "Say it in Japanese.",
           "en": "Turn left at the traffic light.",
           "a": [
-            "しんごうを {左|ひだり}に まがって ください。"
+            "しんごうを {左|ひだり}に まがって ください。",
+            "しんごうで {左|ひだり}に まがって ください。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{信号|しんごう}を {左|ひだり}に {曲|ま}がって ください。"
+            "{信号|しんごう}を {左|ひだり}に {曲|ま}がって ください。",
+            "{信号|しんごう}で {左|ひだり}に {曲|ま}がって ください。"
           ]
         },
         {
@@ -4452,7 +6090,15 @@
           "a": [
             "を"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "ok": [
+            {
+              "a": [
+                "で"
+              ],
+              "note": "で is also right: you can turn “at” a corner (かどで) or turn “along” it (かどを). In this lesson the usual pattern is かどを {右|みぎ}に まがります."
+            }
+          ]
         },
         {
           "t": "fill",
@@ -4489,8 +6135,8 @@
           "q": "Which particle fits? しんごう＿ {左|ひだり}に まがって ください。",
           "opts": [
             "を",
-            "で",
-            "が"
+            "が",
+            "に"
           ],
           "a": 0
         },
@@ -4505,7 +6151,7 @@
           ],
           "x": [
             "を",
-            "に"
+            "で"
           ]
         },
         {
@@ -4522,7 +6168,7 @@
           ],
           "x": [
             "が",
-            "で"
+            "と"
           ]
         },
         {
@@ -4555,8 +6201,11 @@
       "title": "Test day",
       "sub": "Tanaka-sensei tells the class what to do before a test",
       "min": 9,
-      "setting": "It is the day of the first test. Tanaka-sensei gives the class a few instructions, and the students have some questions.",
+      "setting": "Friday 13 December, nine o’clock in the morning. It is the day of the first test, ten days after the evening in the kitchen. Tanaka-sensei gives the class a few instructions, and the students have some questions.",
       "lines": [
+        {
+          "n": "The classroom is very quiet. The six students sit in two rows, and Tanaka-sensei stands in front of the board with a pile of test papers in her hand."
+        },
         {
           "who": "先生",
           "jp": "みなさん、おはようございます。{今日|きょう}は テストです。",
@@ -4566,6 +6215,9 @@
           "who": "先生",
           "jp": "かばんを つくえの {下|した}に おいて ください。",
           "en": "Please put your bags under your desks."
+        },
+        {
+          "n": "Ken puts up his hand. He looks very pale."
         },
         {
           "who": "ケン",
@@ -4588,9 +6240,15 @@
           "en": "Thank you."
         },
         {
+          "n": "John gives Ken a pen, and the test papers go round the room."
+        },
+        {
           "who": "先生",
           "jp": "では、{名前|なまえ}を {書|か}いて ください。それから、しずかに して ください。",
           "en": "Now, please write your name. Then please be quiet."
+        },
+        {
+          "n": "Mei looks at her dictionary, and then at the teacher."
         },
         {
           "who": "メイ",
@@ -4603,6 +6261,9 @@
           "en": "No, you must not use one. Please do not use your telephone either."
         },
         {
+          "n": "The heating in the room is on, and it is warm."
+        },
+        {
           "who": "ジョン",
           "jp": "{先生|せんせい}、まどを あけても いいですか。あついです。",
           "en": "Sensei, may I open the window? It is hot."
@@ -4611,6 +6272,9 @@
           "who": "先生",
           "jp": "はい、いいですよ。",
           "en": "Yes, you may."
+        },
+        {
+          "n": "Lisa did not hear the end of the sentence."
         },
         {
           "who": "リサ",
@@ -4631,6 +6295,9 @@
           "who": "先生",
           "jp": "では、どうぞ。",
           "en": "Now, please begin."
+        },
+        {
+          "n": "The students turn over their papers. For the next hour the only sound in the room is the sound of pens."
         }
       ],
       "exercises": [
@@ -4737,6 +6404,18 @@
           "x": [
             "が",
             "で"
+          ],
+          "alt": [
+            [
+              "つくえ",
+              "の",
+              "{下|した}",
+              "に",
+              "かばん",
+              "を",
+              "おいて",
+              "ください"
+            ]
           ]
         }
       ]
@@ -4747,8 +6426,11 @@
       "title": "Which way to the station?",
       "sub": "Anna is lost and asks a man in the street",
       "min": 9,
-      "setting": "Anna is going to the station, but she cannot find it. She asks a man in the street.",
+      "setting": "Saturday 14 December, in the afternoon. Anna went to a part of town that she does not know, to look for a café that Lisa told her about. She is carrying a heavy bag full of library books, and now she cannot find the station. She asks a man in the street.",
       "lines": [
+        {
+          "n": "Anna stands at a crossroads in a quiet part of town. She has turned a corner three times, and every street looks the same. A man is sweeping the pavement in front of his shop."
+        },
         {
           "who": "アンナ",
           "jp": "すみません、えきは どこですか。",
@@ -4785,6 +6467,9 @@
           "en": "The station is next to the convenience store."
         },
         {
+          "n": "Anna looks along the long road. It is already getting dark."
+        },
+        {
           "who": "アンナ",
           "jp": "とおいですか。",
           "en": "Is it far?"
@@ -4798,6 +6483,9 @@
           "who": "アンナ",
           "jp": "ありがとうございます。",
           "en": "Thank you very much."
+        },
+        {
+          "n": "The man looks at the heavy bag on Anna’s shoulder. It is full of books from the library."
         },
         {
           "who": "男の人",
@@ -4818,6 +6506,9 @@
           "who": "アンナ",
           "jp": "はい。さようなら。",
           "en": "Yes. Goodbye."
+        },
+        {
+          "n": "Anna walks off along the road. The man watches her go, and then he goes back to his sweeping."
         }
       ],
       "exercises": [
@@ -4880,7 +6571,8 @@
           "t": "fill",
           "q": "How many minutes does it take on foot? Type the time in Japanese.",
           "a": [
-            "{五分|ごふん}"
+            "{五分|ごふん}",
+            "{五分|ごふん}です"
           ],
           "why": "あるいて {五分|ごふん}です.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -4923,7 +6615,7 @@
           ],
           "x": [
             "が",
-            "で"
+            "と"
           ]
         }
       ]
@@ -4934,7 +6626,7 @@
       "title": "Who ate the cake?",
       "sub": "Work out who it was from the clothes and the places",
       "min": 12,
-      "setting": "It is Tanaka-sensei’s birthday and the class has bought her a cake. Then the cake disappears. Min tells the story, and the clues are all in the text: what a witness saw, what everybody wore and where everybody was. Tap a sentence to see what it means. Can you find out who ate the cake?",
+      "setting": "Monday 16 December. It is Tanaka-sensei’s birthday and the class has bought her a cake. Then the cake disappears. Min tells the story, and the clues are all in the text: what a witness saw, what everybody wore and where everybody was. Tap a sentence to see what it means. Can you find out who ate the cake?",
       "extra": [
         {
           "jp": "やまだ{先生|せんせい}",
@@ -5194,12 +6886,14 @@
           "t": "fill",
           "q": "How old did the teacher become? Type the age in Japanese.",
           "a": [
-            "よんじゅうごさい"
+            "よんじゅうごさい",
+            "よんじゅうごさいです"
           ],
           "why": "{先生|せんせい}は よんじゅうごさいに なりました.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{四十五歳|よんじゅうごさい}"
+            "{四十五歳|よんじゅうごさい}",
+            "{四十五歳|よんじゅうごさい}です"
           ]
         },
         {
@@ -5266,10 +6960,17 @@
           "t": "fill",
           "q": "At what time did the person come out? Type the time in Japanese.",
           "a": [
-            "{三時|さんじ}{二十分|にじゅっぷん}"
+            "{三時|さんじ}{二十分|にじゅっぷん}",
+            "さんじにじっぷん",
+            "{三時|さんじ}{二十分|にじゅっぷん}です",
+            "さんじにじっぷんです"
           ],
           "why": "{三時|さんじ}{二十分|にじゅっぷん}に {一人|ひとり}の {人|ひと}が きょうしつから {出|で}て {来|き}ました.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "{三時|さんじ}{二十分|にじっぷん}",
+            "{三時|さんじ}{二十分|にじっぷん}です"
+          ]
         },
         {
           "t": "mc",
@@ -5405,8 +7106,19 @@
             "いました"
           ],
           "x": [
-            "が",
-            "を"
+            "を",
+            "で"
+          ],
+          "alt": [
+            [
+              "きょうしつ",
+              "の",
+              "{前|まえ}",
+              "に",
+              "やまだ{先生|せんせい}",
+              "は",
+              "いました"
+            ]
           ]
         }
       ]
@@ -5587,11 +7299,13 @@
           "q": "Say it in Japanese.",
           "en": "Please lend me your dictionary.",
           "a": [
-            "じしょを かして ください。"
+            "じしょを かして ください。",
+            "あなたの じしょを かして ください。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{辞書|じしょ}を {貸|か}して ください。"
+            "{辞書|じしょ}を {貸|か}して ください。",
+            "あなたの {辞書|じしょ}を {貸|か}して ください。"
           ]
         },
         {
@@ -5667,11 +7381,13 @@
           "q": "Say it in Japanese.",
           "en": "Turn left at the next corner.",
           "a": [
-            "つぎの かどを {左|ひだり}に まがって ください。"
+            "つぎの かどを {左|ひだり}に まがって ください。",
+            "つぎの かどで {左|ひだり}に まがって ください。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{次|つぎ}の {角|かど}を {左|ひだり}に {曲|ま}がって ください。"
+            "{次|つぎ}の {角|かど}を {左|ひだり}に {曲|ま}がって ください。",
+            "{次|つぎ}の {角|かど}で {左|ひだり}に {曲|ま}がって ください。"
           ]
         },
         {
@@ -5679,11 +7395,13 @@
           "q": "Say it in Japanese.",
           "en": "Shall I carry your bag?",
           "a": [
-            "かばんを もちましょうか。"
+            "かばんを もちましょうか。",
+            "あなたの かばんを もちましょうか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "かばんを {持|も}ちましょうか。"
+            "かばんを {持|も}ちましょうか。",
+            "あなたの かばんを {持|も}ちましょうか。"
           ]
         },
         {
@@ -5858,19 +7576,23 @@
           "q": "Tell a visitor: “Please turn right at the traffic light.”",
           "a": [
             "しんごうを {右|みぎ}に まがって ください。",
-            "しんごうを {右|みぎ}に まがって ください"
+            "しんごうを {右|みぎ}に まがって ください",
+            "しんごうで {右|みぎ}に まがって ください。",
+            "しんごうで {右|みぎ}に まがって ください"
           ],
           "why": "You turn at a traffic light with を, and to the right with に.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{信号|しんごう}を {右|みぎ}に {曲|ま}がって ください。",
-            "{信号|しんごう}を {右|みぎ}に {曲|ま}がって ください"
+            "{信号|しんごう}を {右|みぎ}に {曲|ま}がって ください",
+            "{信号|しんごう}で {右|みぎ}に {曲|ま}がって ください。",
+            "{信号|しんごう}で {右|みぎ}に {曲|ま}がって ください"
           ]
         },
         {
           "t": "fill",
           "k": "ph",
-          "q": "Ask a friend: “Please wait a moment.”",
+          "q": "Ask a stranger who is hurrying past: “Please wait a moment.”",
           "a": [
             "ちょっと まって ください。",
             "ちょっと まって ください"
@@ -6084,7 +7806,8 @@
           "jp": "しんごうを {右|みぎ}＿ まがって ください。",
           "en": "Please turn right at the traffic light.",
           "a": [
-            "に"
+            "に",
+            "へ"
           ],
           "why": "A direction takes に."
         },
@@ -6514,10 +8237,20 @@
             "ください"
           ],
           "x": [
-            "に",
-            "が"
+            "が",
+            "と"
           ],
-          "why": "The ない-form of つかいます is つかわない. Then add で ください."
+          "why": "The ない-form of つかいます is つかわない. Then add で ください.",
+          "alt": [
+            [
+              "{電話|でんわ}",
+              "を",
+              "きょうしつ",
+              "で",
+              "つかわないで",
+              "ください"
+            ]
+          ]
         },
         {
           "t": "order",
@@ -6548,8 +8281,8 @@
             "いいですか"
           ],
           "x": [
-            "が",
-            "は"
+            "で",
+            "に"
           ],
           "why": "〜ても いいですか asks for permission."
         },
@@ -6585,8 +8318,8 @@
             "ください"
           ],
           "x": [
-            "を",
-            "で"
+            "で",
+            "が"
           ],
           "why": "Only the last verb takes ください."
         },
@@ -6704,12 +8437,14 @@
           "q": "Say it in Japanese.",
           "en": "Please show me your dictionary.",
           "a": [
-            "じしょを {見|み}せて ください。"
+            "じしょを {見|み}せて ください。",
+            "あなたの じしょを {見|み}せて ください。"
           ],
           "why": "{見|み}せます is group 2: {見|み}せて.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{辞書|じしょ}を {見|み}せて ください。"
+            "{辞書|じしょ}を {見|み}せて ください。",
+            "あなたの {辞書|じしょ}を {見|み}せて ください。"
           ]
         },
         {
@@ -6746,12 +8481,14 @@
           "q": "Say it in Japanese.",
           "en": "Please come early tomorrow.",
           "a": [
-            "あした はやく {来|き}て ください。"
+            "あした はやく {来|き}て ください。",
+            "はやく あした {来|き}て ください。"
           ],
           "why": "はやい becomes はやく. {来|き}ます becomes {来|き}て.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{明日|あした} {早|はや}く {来|き}て ください。"
+            "{明日|あした} {早|はや}く {来|き}て ください。",
+            "{早|はや}く {明日|あした} {来|き}て ください。"
           ]
         },
         {
@@ -6774,12 +8511,14 @@
           "q": "Say it in Japanese.",
           "en": "Please do not forget your bag.",
           "a": [
-            "かばんを わすれないで ください。"
+            "かばんを わすれないで ください。",
+            "あなたの かばんを わすれないで ください。"
           ],
           "why": "わすれます is group 2: わすれない.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "かばんを {忘|わす}れないで ください。"
+            "かばんを {忘|わす}れないで ください。",
+            "あなたの かばんを {忘|わす}れないで ください。"
           ]
         },
         {
@@ -6841,12 +8580,14 @@
           "q": "Say it in Japanese.",
           "en": "You must not take photos in the library.",
           "a": [
-            "としょかんで しゃしんを とっては いけません。"
+            "としょかんで しゃしんを とっては いけません。",
+            "しゃしんを としょかんで とっては いけません。"
           ],
           "why": "〜ては いけません is a rule.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{図書館|としょかん}で {写真|しゃしん}を {撮|と}っては いけません。"
+            "{図書館|としょかん}で {写真|しゃしん}を {撮|と}っては いけません。",
+            "{写真|しゃしん}を {図書館|としょかん}で {撮|と}っては いけません。"
           ]
         },
         {
@@ -6913,7 +8654,9 @@
           "en": "Yesterday I got up, took a shower and went to school.",
           "a": [
             "きのうは わたしは おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
+            "きのう わたしは おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
             "きのうは おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
+            "きのう おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
             "わたしは おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
             "おきて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。"
           ],
@@ -6921,7 +8664,9 @@
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{昨日|きのう}は {私|わたし}は {起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
+            "{昨日|きのう} {私|わたし}は {起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
             "{昨日|きのう}は {起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
+            "{昨日|きのう} {起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
             "{私|わたし}は {起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。",
             "{起|お}きて、シャワーを あびて、{学校|がっこう}へ {行|い}きました。"
           ]
@@ -6990,12 +8735,14 @@
           "q": "Say it in Japanese.",
           "en": "Please turn right at the next corner.",
           "a": [
-            "つぎの かどを {右|みぎ}に まがって ください。"
+            "つぎの かどを {右|みぎ}に まがって ください。",
+            "つぎの かどで {右|みぎ}に まがって ください。"
           ],
           "why": "You turn at a corner with を, and to the right with に.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください。"
+            "{次|つぎ}の {角|かど}を {右|みぎ}に {曲|ま}がって ください。",
+            "{次|つぎ}の {角|かど}で {右|みぎ}に {曲|ま}がって ください。"
           ]
         },
         {
