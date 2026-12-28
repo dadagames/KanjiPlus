@@ -1039,6 +1039,10 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "Most katakana words are English words in disguise, so say them out loud and listen for the English. This is only reading practice: you do not need to learn these words."
+        },
+        {
           "k": "words",
           "items": [
             {
@@ -1046,24 +1050,12 @@
               "en": "ice cream"
             },
             {
-              "jp": "スイス",
-              "en": "Switzerland"
-            },
-            {
               "jp": "ココア",
               "en": "cocoa"
             },
             {
-              "jp": "アクセス",
-              "en": "access"
-            },
-            {
               "jp": "オアシス",
               "en": "oasis"
-            },
-            {
-              "jp": "ケア",
-              "en": "care"
             },
             {
               "jp": "キス",
@@ -1346,61 +1338,16 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "ケア",
-          "opts": [
-            "care",
-            "kiss",
-            "Switzerland",
-            "oasis"
-          ],
-          "a": 0,
-          "why": "ケア is “care”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "アイス",
           "opts": [
-            "ice cream",
-            "access",
-            "oasis",
-            "cocoa"
+            "aisu",
+            "aishi",
+            "aike",
+            "akesu"
           ],
           "a": 0,
-          "why": "アイス is “ice cream”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "オアシス",
-          "opts": [
-            "oasis",
-            "Switzerland",
-            "access",
-            "ice cream"
-          ],
-          "a": 0,
-          "why": "オアシス is “oasis”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "How is this word read?",
-          "jp": "キス",
-          "opts": [
-            "kisu",
-            "kiko",
-            "kio",
-            "kii"
-          ],
-          "a": 0,
-          "why": "キス is read “kisu”.",
+          "why": "アイス is read “aisu”.",
           "plain": 1,
           "big": 1
         },
@@ -1410,9 +1357,9 @@
           "jp": "ココア",
           "opts": [
             "kokoa",
-            "kokoka",
             "kokoo",
-            "kokoke"
+            "kosea",
+            "kokua"
           ],
           "a": 0,
           "why": "ココア is read “kokoa”.",
@@ -1420,47 +1367,107 @@
           "big": 1
         },
         {
-          "t": "order",
-          "q": "Build the word.",
-          "en": "oasis",
-          "w": [
-            "オ",
-            "ア",
-            "シ",
-            "ス"
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "オアシス",
+          "opts": [
+            "oashisu",
+            "oashie",
+            "seashisu",
+            "oashisa"
           ],
-          "x": [
-            "イ",
-            "ウ"
+          "a": 0,
+          "why": "オアシス is read “oashisu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "キス",
+          "opts": [
+            "kisu",
+            "kosu",
+            "kie",
+            "kishi"
           ],
-          "why": "oasis is オアシス."
+          "a": 0,
+          "why": "キス is read “kisu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “aisu”?",
+          "opts": [
+            "アイス",
+            "アソス",
+            "スイス",
+            "アイケ"
+          ],
+          "a": 0,
+          "why": "“aisu” is written アイス.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “oashisu”?",
+          "opts": [
+            "オアシス",
+            "オアオス",
+            "オアソス",
+            "アアシス"
+          ],
+          "a": 0,
+          "why": "“oashisu” is written オアシス.",
+          "big": 1
         },
         {
           "t": "fill",
-          "q": "Type “kiss” in katakana.",
-          "a": [
-            "キス"
-          ],
-          "why": "kiss is written キス.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
-        },
-        {
-          "t": "fill",
-          "q": "Type “cocoa” in katakana.",
+          "q": "Type “kokoa” in katakana.",
           "a": [
             "ココア"
           ],
-          "why": "cocoa is written ココア.",
+          "why": "“kokoa” is written ココア.",
           "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
         },
         {
           "t": "fill",
-          "q": "Type “oasis” in katakana.",
+          "q": "Type “kisu” in katakana.",
           "a": [
-            "オアシス"
+            "キス"
           ],
-          "why": "oasis is written オアシス.",
+          "why": "“kisu” is written キス.",
           "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "kisu",
+          "w": [
+            "キ",
+            "ス"
+          ],
+          "x": [
+            "エ",
+            "ク"
+          ],
+          "why": "“kisu” is キス."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "aisu",
+          "w": [
+            "ア",
+            "イ",
+            "ス"
+          ],
+          "x": [
+            "コ",
+            "オ"
+          ],
+          "why": "“aisu” is アイス."
         },
         {
           "t": "match",
@@ -2666,6 +2673,10 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "Most katakana words are English words in disguise, so say them out loud and listen for the English. This is only reading practice: you do not need to learn these words."
+        },
+        {
           "k": "words",
           "items": [
             {
@@ -2675,26 +2686,6 @@
             {
               "jp": "テニス",
               "en": "tennis"
-            },
-            {
-              "jp": "タイ",
-              "en": "Thailand"
-            },
-            {
-              "jp": "サイト",
-              "en": "website"
-            },
-            {
-              "jp": "コスト",
-              "en": "cost"
-            },
-            {
-              "jp": "ナイス",
-              "en": "nice"
-            },
-            {
-              "jp": "ヘア",
-              "en": "hair"
             },
             {
               "jp": "ネクタイ",
@@ -2979,58 +2970,13 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "カタカナ",
-          "opts": [
-            "katakana",
-            "Thailand",
-            "cost",
-            "care"
-          ],
-          "a": 0,
-          "why": "カタカナ is “katakana”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "タイ",
-          "opts": [
-            "Thailand",
-            "hair",
-            "cocoa",
-            "oasis"
-          ],
-          "a": 0,
-          "why": "タイ is “Thailand”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "コスト",
-          "opts": [
-            "cost",
-            "website",
-            "kiss",
-            "Thailand"
-          ],
-          "a": 0,
-          "why": "コスト is “cost”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
           "q": "How is this word read?",
           "jp": "テスト",
           "opts": [
             "tesuto",
-            "chisuto",
-            "tosuto",
-            "hesuto"
+            "tesuko",
+            "tesuki",
+            "tetoto"
           ],
           "a": 0,
           "why": "テスト is read “tesuto”.",
@@ -3040,17 +2986,91 @@
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "ナイス",
+          "jp": "テニス",
           "opts": [
-            "naisu",
-            "natesu",
-            "natasu",
-            "nanusu"
+            "tenisu",
+            "tenia",
+            "tetosu",
+            "sanisu"
           ],
           "a": 0,
-          "why": "ナイス is read “naisu”.",
+          "why": "テニス is read “tenisu”.",
           "plain": 1,
           "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ネクタイ",
+          "opts": [
+            "nekutai",
+            "nesutai",
+            "ikutai",
+            "nekukii"
+          ],
+          "a": 0,
+          "why": "ネクタイ is read “nekutai”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "カタカナ",
+          "opts": [
+            "katakana",
+            "katakai",
+            "kaekana",
+            "katakaki"
+          ],
+          "a": 0,
+          "why": "カタカナ is read “katakana”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “tesuto”?",
+          "opts": [
+            "テスト",
+            "テスエ",
+            "テスヘ",
+            "ススト"
+          ],
+          "a": 0,
+          "why": "“tesuto” is written テスト.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “nekutai”?",
+          "opts": [
+            "ネクタイ",
+            "ネホタイ",
+            "オクタイ",
+            "ネクホイ"
+          ],
+          "a": 0,
+          "why": "“nekutai” is written ネクタイ.",
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “tenisu” in katakana.",
+          "a": [
+            "テニス"
+          ],
+          "why": "“tenisu” is written テニス.",
+          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
+        },
+        {
+          "t": "fill",
+          "q": "Type “katakana” in katakana.",
+          "a": [
+            "カタカナ"
+          ],
+          "why": "“katakana” is written カタカナ.",
+          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
         },
         {
           "t": "order",
@@ -3063,37 +3083,25 @@
             "ナ"
           ],
           "x": [
-            "チ",
-            "ツ"
+            "ウ",
+            "シ"
           ],
-          "why": "katakana is カタカナ."
+          "why": "“katakana” is カタカナ."
         },
         {
-          "t": "fill",
-          "q": "Type “nice” in katakana.",
-          "a": [
-            "ナイス"
+          "t": "order",
+          "q": "Build the word.",
+          "en": "tesuto",
+          "w": [
+            "テ",
+            "ス",
+            "ト"
           ],
-          "why": "nice is written ナイス.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
-        },
-        {
-          "t": "fill",
-          "q": "Type “Thailand” in katakana.",
-          "a": [
-            "タイ"
+          "x": [
+            "ノ",
+            "ナ"
           ],
-          "why": "Thailand is written タイ.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
-        },
-        {
-          "t": "fill",
-          "q": "Type “website” in katakana.",
-          "a": [
-            "サイト"
-          ],
-          "why": "website is written サイト.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
+          "why": "“tesuto” is テスト."
         },
         {
           "t": "match",
@@ -4311,6 +4319,10 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "Most katakana words are English words in disguise, so say them out loud and listen for the English. This is only reading practice: you do not need to learn these words."
+        },
+        {
           "k": "words",
           "items": [
             {
@@ -4318,52 +4330,20 @@
               "en": "hotel"
             },
             {
-              "jp": "トマト",
-              "en": "tomato"
+              "jp": "トイレ",
+              "en": "toilet"
             },
             {
               "jp": "ミルク",
               "en": "milk"
             },
             {
-              "jp": "レモン",
-              "en": "lemon"
-            },
-            {
               "jp": "カメラ",
               "en": "camera"
             },
             {
-              "jp": "メモ",
-              "en": "note, memo"
-            },
-            {
-              "jp": "トイレ",
-              "en": "toilet"
-            },
-            {
-              "jp": "レストラン",
-              "en": "restaurant"
-            },
-            {
-              "jp": "アメリカ",
-              "en": "America"
-            },
-            {
-              "jp": "イタリア",
-              "en": "Italy"
-            },
-            {
-              "jp": "フランス",
-              "en": "France"
-            },
-            {
               "jp": "ワイン",
               "en": "wine"
-            },
-            {
-              "jp": "スマホ",
-              "en": "smartphone"
             }
           ]
         },
@@ -4912,121 +4892,152 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "メモ",
-          "opts": [
-            "note, memo",
-            "restaurant",
-            "smartphone",
-            "website"
-          ],
-          "a": 0,
-          "why": "メモ is “note, memo”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "ホテル",
           "opts": [
-            "hotel",
-            "website",
-            "test",
-            "necktie"
+            "hoteru",
+            "hoteo",
+            "hokuru",
+            "niteru"
           ],
           "a": 0,
-          "why": "ホテル is “hotel”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "トマト",
-          "opts": [
-            "tomato",
-            "tennis",
-            "Thailand",
-            "test"
-          ],
-          "a": 0,
-          "why": "トマト is “tomato”.",
+          "why": "ホテル is read “hoteru”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "フランス",
+          "jp": "トイレ",
           "opts": [
-            "furansu",
-            "furannu",
-            "furan'ya",
-            "furanme"
+            "toire",
+            "toiku",
+            "tokure",
+            "torere"
           ],
           "a": 0,
-          "why": "フランス is read “furansu”.",
+          "why": "トイレ is read “toire”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "レモン",
+          "jp": "ミルク",
           "opts": [
-            "remon",
-            "yomon",
-            "memon",
-            "mamon"
+            "miruku",
+            "eruku",
+            "minoku",
+            "nruku"
           ],
           "a": 0,
-          "why": "レモン is read “remon”.",
+          "why": "ミルク is read “miruku”.",
           "plain": 1,
           "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "カメラ",
+          "opts": [
+            "kamera",
+            "kametsu",
+            "kamei",
+            "omera"
+          ],
+          "a": 0,
+          "why": "カメラ is read “kamera”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ワイン",
+          "opts": [
+            "wain",
+            "yuin",
+            "riin",
+            "kein"
+          ],
+          "a": 0,
+          "why": "ワイン is read “wain”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “hoteru”?",
+          "opts": [
+            "ホテル",
+            "ホラル",
+            "ヌテル",
+            "ホテウ"
+          ],
+          "a": 0,
+          "why": "“hoteru” is written ホテル.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “miruku”?",
+          "opts": [
+            "ミルク",
+            "ミイク",
+            "ミメク",
+            "アルク"
+          ],
+          "a": 0,
+          "why": "“miruku” is written ミルク.",
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “toire” in katakana.",
+          "a": [
+            "トイレ"
+          ],
+          "why": "“toire” is written トイレ.",
+          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
+        },
+        {
+          "t": "fill",
+          "q": "Type “kamera” in katakana.",
+          "a": [
+            "カメラ"
+          ],
+          "why": "“kamera” is written カメラ.",
+          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "Italy",
+          "en": "wain",
           "w": [
+            "ワ",
             "イ",
-            "タ",
-            "リ",
-            "ア"
+            "ン"
           ],
           "x": [
-            "マ",
-            "ミ"
+            "モ",
+            "キ"
           ],
-          "why": "Italy is イタリア."
+          "why": "“wain” is ワイン."
         },
         {
-          "t": "fill",
-          "q": "Type “wine” in katakana.",
-          "a": [
-            "ワイン"
+          "t": "order",
+          "q": "Build the word.",
+          "en": "hoteru",
+          "w": [
+            "ホ",
+            "テ",
+            "ル"
           ],
-          "why": "wine is written ワイン.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
-        },
-        {
-          "t": "fill",
-          "q": "Type “hotel” in katakana.",
-          "a": [
-            "ホテル"
+          "x": [
+            "ミ",
+            "サ"
           ],
-          "why": "hotel is written ホテル.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
-        },
-        {
-          "t": "fill",
-          "q": "Type “restaurant” in katakana.",
-          "a": [
-            "レストラン"
-          ],
-          "why": "restaurant is written レストラン.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
+          "why": "“hoteru” is ホテル."
         },
         {
           "t": "match",
@@ -6350,6 +6361,10 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "Most katakana words are English words in disguise, so say them out loud and listen for the English. This is only reading practice: you do not need to learn these words."
+        },
+        {
           "k": "words",
           "items": [
             {
@@ -6357,64 +6372,20 @@
               "en": "coffee"
             },
             {
-              "jp": "ケーキ",
-              "en": "cake"
-            },
-            {
-              "jp": "ビール",
-              "en": "beer"
-            },
-            {
-              "jp": "テレビ",
-              "en": "television"
-            },
-            {
-              "jp": "パン",
-              "en": "bread"
-            },
-            {
-              "jp": "ゲーム",
-              "en": "game"
-            },
-            {
-              "jp": "ノート",
-              "en": "notebook"
-            },
-            {
               "jp": "サッカー",
               "en": "football, soccer"
-            },
-            {
-              "jp": "タクシー",
-              "en": "taxi"
-            },
-            {
-              "jp": "スーパー",
-              "en": "supermarket"
-            },
-            {
-              "jp": "プール",
-              "en": "swimming pool"
-            },
-            {
-              "jp": "バス",
-              "en": "bus"
-            },
-            {
-              "jp": "ペン",
-              "en": "pen"
             },
             {
               "jp": "ベッド",
               "en": "bed"
             },
             {
-              "jp": "ギター",
-              "en": "guitar"
+              "jp": "ゲーム",
+              "en": "game"
             },
             {
-              "jp": "パソコン",
-              "en": "computer"
+              "jp": "パン",
+              "en": "bread"
             }
           ]
         },
@@ -6767,46 +6738,61 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "ゲーム",
+          "q": "How is this word read?",
+          "jp": "コーヒー",
           "opts": [
-            "game",
-            "supermarket",
-            "oasis",
-            "coffee"
+            "koohii",
+            "koohi",
+            "kuuhii",
+            "guuhii"
           ],
           "a": 0,
-          "why": "ゲーム is “game”.",
+          "why": "コーヒー is read “koohii”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "バス",
-          "opts": [
-            "bus",
-            "nice",
-            "tomato",
-            "note, memo"
-          ],
-          "a": 0,
-          "why": "バス is “bus”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "サッカー",
           "opts": [
-            "football, soccer",
-            "wine",
-            "Italy",
-            "smartphone"
+            "sakkaa",
+            "sakaa",
+            "ekkaa",
+            "pukkaa"
           ],
           "a": 0,
-          "why": "サッカー is “football, soccer”.",
+          "why": "サッカー is read “sakkaa”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ベッド",
+          "opts": [
+            "beddo",
+            "bedo",
+            "noddo",
+            "paddo"
+          ],
+          "a": 0,
+          "why": "ベッド is read “beddo”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ゲーム",
+          "opts": [
+            "geemu",
+            "gemu",
+            "giimu",
+            "keemu"
+          ],
+          "a": 0,
+          "why": "ゲーム is read “geemu”.",
           "plain": 1,
           "big": 1
         },
@@ -6816,9 +6802,9 @@
           "jp": "パン",
           "opts": [
             "pan",
-            "zen",
-            "pin",
-            "pon"
+            "papo",
+            "paa",
+            "pado"
           ],
           "a": 0,
           "why": "パン is read “pan”.",
@@ -6827,23 +6813,66 @@
         },
         {
           "t": "mc",
-          "q": "How is this word read?",
-          "jp": "テレビ",
+          "q": "Which word is read “koohii”?",
           "opts": [
-            "terebi",
-            "teregu",
-            "tereji",
-            "terepe"
+            "コーヒー",
+            "コーヒ",
+            "エーヒー",
+            "ソーヒー"
           ],
           "a": 0,
-          "why": "テレビ is read “terebi”.",
-          "plain": 1,
+          "why": "“koohii” is written コーヒー.",
           "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “beddo”?",
+          "opts": [
+            "ベッド",
+            "ベド",
+            "アッド",
+            "キッド"
+          ],
+          "a": 0,
+          "why": "“beddo” is written ベッド.",
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “beddo” in katakana.",
+          "a": [
+            "ベッド"
+          ],
+          "why": "“beddo” is written ベッド.",
+          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
+        },
+        {
+          "t": "fill",
+          "q": "Type “pan” in katakana.",
+          "a": [
+            "パン"
+          ],
+          "why": "“pan” is written パン.",
+          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "coffee",
+          "en": "pan",
+          "w": [
+            "パ",
+            "ン"
+          ],
+          "x": [
+            "フ",
+            "ヤ"
+          ],
+          "why": "“pan” is パン."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "koohii",
           "w": [
             "コ",
             "ー",
@@ -6851,37 +6880,10 @@
             "ー"
           ],
           "x": [
-            "ガ",
-            "ギ"
+            "パ",
+            "ス"
           ],
-          "why": "coffee is コーヒー."
-        },
-        {
-          "t": "fill",
-          "q": "Type “supermarket” in katakana.",
-          "a": [
-            "スーパー"
-          ],
-          "why": "supermarket is written スーパー.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
-        },
-        {
-          "t": "fill",
-          "q": "Type “game” in katakana.",
-          "a": [
-            "ゲーム"
-          ],
-          "why": "game is written ゲーム.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
-        },
-        {
-          "t": "fill",
-          "q": "Type “television” in katakana.",
-          "a": [
-            "テレビ"
-          ],
-          "why": "television is written テレビ.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
+          "why": "“koohii” is コーヒー."
         },
         {
           "t": "match",
@@ -6908,65 +6910,6 @@
               "ゴ"
             ]
           ],
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "How is this word read?",
-          "jp": "コーヒー",
-          "opts": [
-            "koohii",
-            "kohi",
-            "kohii",
-            "koohi"
-          ],
-          "a": 0,
-          "why": "コーヒー is read “koohii”: hold the long vowel for two beats.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "How is this word read?",
-          "jp": "ケーキ",
-          "opts": [
-            "keeki",
-            "keki",
-            "keekii"
-          ],
-          "a": 0,
-          "why": "ケーキ is read “keeki”: hold the long vowel for two beats.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "How is this word read?",
-          "jp": "サッカー",
-          "opts": [
-            "sakkaa",
-            "sakaa",
-            "saakaa",
-            "sakkaaa"
-          ],
-          "a": 0,
-          "why": "サッカー is read “sakkaa”: the small っ doubles the next consonant.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "How is this word read?",
-          "jp": "ベッド",
-          "opts": [
-            "beddo",
-            "bedo",
-            "beedo",
-            "beddoo"
-          ],
-          "a": 0,
-          "why": "ベッド is read “beddo”: the small っ doubles the next consonant.",
-          "plain": 1,
           "big": 1
         }
       ]
@@ -7760,6 +7703,10 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "Most katakana words are English words in disguise, so say them out loud and listen for the English. This is only reading practice: you do not need to learn these words."
+        },
+        {
           "k": "words",
           "items": [
             {
@@ -7771,52 +7718,16 @@
               "en": "shower"
             },
             {
-              "jp": "シャツ",
-              "en": "shirt"
-            },
-            {
-              "jp": "ニュース",
-              "en": "news"
-            },
-            {
-              "jp": "チョコレート",
-              "en": "chocolate"
-            },
-            {
-              "jp": "ジャム",
-              "en": "jam"
-            },
-            {
-              "jp": "キャンプ",
-              "en": "camping"
-            },
-            {
               "jp": "ファイル",
               "en": "file"
-            },
-            {
-              "jp": "フォーク",
-              "en": "fork"
             },
             {
               "jp": "パーティー",
               "en": "party"
             },
             {
-              "jp": "ウェブ",
-              "en": "the web"
-            },
-            {
               "jp": "シェフ",
               "en": "chef"
-            },
-            {
-              "jp": "ミルクティー",
-              "en": "milk tea"
-            },
-            {
-              "jp": "コンピューター",
-              "en": "computer"
             }
           ]
         }
@@ -8149,61 +8060,46 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "ミルクティー",
+          "q": "How is this word read?",
+          "jp": "ジュース",
           "opts": [
-            "milk tea",
-            "camping",
-            "file",
-            "smartphone"
+            "juusu",
+            "jusu",
+            "juuchi",
+            "juubyu"
           ],
           "a": 0,
-          "why": "ミルクティー is “milk tea”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "ファイル",
-          "opts": [
-            "file",
-            "kiss",
-            "football, soccer",
-            "cocoa"
-          ],
-          "a": 0,
-          "why": "ファイル is “file”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "キャンプ",
-          "opts": [
-            "camping",
-            "ice cream",
-            "restaurant",
-            "necktie"
-          ],
-          "a": 0,
-          "why": "キャンプ is “camping”.",
+          "why": "ジュース is read “juusu”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "ニュース",
+          "jp": "シャワー",
           "opts": [
-            "nyuusu",
-            "choosu",
-            "joosu",
-            "juusu"
+            "shawaa",
+            "shawa",
+            "shafaa",
+            "sowaa"
           ],
           "a": 0,
-          "why": "ニュース is read “nyuusu”.",
+          "why": "シャワー is read “shawaa”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ファイル",
+          "opts": [
+            "fairu",
+            "suiru",
+            "faikyo",
+            "puiru"
+          ],
+          "a": 0,
+          "why": "ファイル is read “fairu”.",
           "plain": 1,
           "big": 1
         },
@@ -8213,9 +8109,9 @@
           "jp": "パーティー",
           "opts": [
             "paatii",
-            "paahyaa",
-            "paanyuu",
-            "paaryuu"
+            "paati",
+            "chootii",
+            "paayaa"
           ],
           "a": 0,
           "why": "パーティー is read “paatii”.",
@@ -8223,47 +8119,92 @@
           "big": 1
         },
         {
-          "t": "order",
-          "q": "Build the word.",
-          "en": "party",
-          "w": [
-            "パ",
-            "ー",
-            "ティ",
-            "ー"
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "シェフ",
+          "opts": [
+            "shefu",
+            "shecha",
+            "zefu",
+            "shema"
           ],
-          "x": [
-            "キャ",
-            "キュ"
+          "a": 0,
+          "why": "シェフ is read “shefu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “juusu”?",
+          "opts": [
+            "ジュース",
+            "ジュス",
+            "ジューテ",
+            "ジューニャ"
           ],
-          "why": "party is パーティー."
+          "a": 0,
+          "why": "“juusu” is written ジュース.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “fairu”?",
+          "opts": [
+            "ファイル",
+            "ビュイル",
+            "ファデル",
+            "ファイマ"
+          ],
+          "a": 0,
+          "why": "“fairu” is written ファイル.",
+          "big": 1
         },
         {
           "t": "fill",
-          "q": "Type “camping” in katakana.",
+          "q": "Type “fairu” in katakana.",
           "a": [
-            "キャンプ"
+            "ファイル"
           ],
-          "why": "camping is written キャンプ.",
+          "why": "“fairu” is written ファイル.",
           "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
         },
         {
           "t": "fill",
-          "q": "Type “juice” in katakana.",
-          "a": [
-            "ジュース"
-          ],
-          "why": "juice is written ジュース.",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
-        },
-        {
-          "t": "fill",
-          "q": "Type “chef” in katakana.",
+          "q": "Type “shefu” in katakana.",
           "a": [
             "シェフ"
           ],
-          "why": "chef is written シェフ.",
+          "why": "“shefu” is written シェフ.",
           "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "shefu",
+          "w": [
+            "シェ",
+            "フ"
+          ],
+          "x": [
+            "ウ",
+            "ム"
+          ],
+          "why": "“shefu” is シェフ."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "juusu",
+          "w": [
+            "ジュ",
+            "ー",
+            "ス"
+          ],
+          "x": [
+            "カ",
+            "ワ"
+          ],
+          "why": "“juusu” is ジュース."
         },
         {
           "t": "match",
@@ -9541,161 +9482,145 @@
           "x": "When a katakana word will not come, say it out loud slowly. It is often an English word: the long mark and the small ッ are the only things that you need to listen for."
         },
         {
-          "k": "h",
-          "x": "New words for the sentences"
-        },
-        {
-          "k": "words",
-          "items": [
-            {
-              "jp": "あれ",
-              "en": "that over there"
-            },
-            {
-              "jp": "それ",
-              "en": "that"
-            },
-            {
-              "jp": "のみます",
-              "en": "to drink"
-            }
-          ]
+          "k": "p",
+          "x": "There is nothing to learn by heart in this step. After each answer you see what the word or the sentence means, but only your reading counts."
         }
       ],
       "exercises": [
         {
           "t": "fill",
-          "q": "Type “test” in katakana.",
+          "q": "Type “tesuto” in katakana.",
           "a": [
             "テスト"
           ],
-          "why": "test is written テスト.",
+          "why": "“tesuto” is written テスト: “test”.",
           "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "アクセス",
           "opts": [
-            "access",
-            "hotel",
-            "chef",
-            "camping"
+            "akusesu",
+            "akusezu",
+            "akusege",
+            "akupusu"
           ],
           "a": 0,
-          "why": "アクセス is “access”.",
+          "why": "アクセス is read “akusesu”. It means “access”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "ナイス",
           "opts": [
-            "nice",
-            "chocolate",
-            "website",
-            "restaurant"
+            "naisu",
+            "choisu",
+            "natesu",
+            "ruisu"
           ],
           "a": 0,
-          "why": "ナイス is “nice”.",
+          "why": "ナイス is read “naisu”. It means “nice”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "カタカナ",
           "opts": [
             "katakana",
-            "bread",
-            "milk",
-            "supermarket"
+            "katakao",
+            "kasekana",
+            "katakano"
           ],
           "a": 0,
-          "why": "カタカナ is “katakana”.",
+          "why": "カタカナ is read “katakana”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "テスト",
           "opts": [
-            "test",
-            "France",
-            "cake",
-            "football, soccer"
+            "tesuto",
+            "tesuyu",
+            "tesuno",
+            "teshoto"
           ],
           "a": 0,
-          "why": "テスト is “test”.",
+          "why": "テスト is read “tesuto”. It means “test”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "ビール を のみます。",
           "opts": [
-            "I drink beer.",
-            "I go to the supermarket.",
-            "I watch television.",
-            "I go to the hotel."
+            "biiru o nomimasu",
+            "biiru wo nomimasu",
+            "biiru o nominsu",
+            "biru o nomimasu"
           ],
           "a": 0,
+          "why": "ビール を のみます。 is read “biiru o nomimasu”. It means “I drink beer.”",
           "plain": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "シェフ",
           "opts": [
-            "chef",
-            "juice",
-            "hair",
-            "Italy"
+            "shefu",
+            "shecha",
+            "zefu",
+            "shema"
           ],
           "a": 0,
-          "why": "シェフ is “chef”.",
+          "why": "シェフ is read “shefu”. It means “chef”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "fill",
-          "q": "Type this in kana: “I drink milk”",
+          "q": "Type this in kana: “miruku wo nomimasu” (I drink milk).",
           "a": [
             "ミルク を のみます"
           ],
-          "why": "I drink milk is written ミルク を のみます。",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー. The particle は is typed “ha”."
+          "why": "“I drink milk” is written ミルク を のみます。",
+          "hint": "Type exactly as shown. It turns into kana as you type: the particle は is typed “ha” and を is typed “wo”."
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "バス",
           "opts": [
-            "bus",
-            "France",
-            "football, soccer",
-            "note, memo"
+            "basu",
+            "kasu",
+            "bao",
+            "isu"
           ],
           "a": 0,
-          "why": "バス is “bus”.",
+          "why": "バス is read “basu”. It means “bus”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "オアシス",
           "opts": [
-            "oasis",
-            "jam",
-            "notebook",
-            "camera"
+            "oashisu",
+            "oashihe",
+            "faashisu",
+            "oashinya"
           ],
           "a": 0,
-          "why": "オアシス is “oasis”.",
+          "why": "オアシス is read “oashisu”. It means “oasis”.",
           "plain": 1,
           "big": 1
         },
@@ -9705,13 +9630,13 @@
           "a": [
             "カタカナ"
           ],
-          "why": "katakana is written カタカナ.",
+          "why": "“katakana” is written カタカナ.",
           "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
         },
         {
           "t": "order",
           "q": "Put the words in order.",
-          "en": "This is coffee",
+          "en": "kore wa koohii desu (This is coffee)",
           "w": [
             "これ",
             "は",
@@ -9726,28 +9651,30 @@
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "これ は なん です か。",
           "opts": [
-            "What is this?",
-            "I drink beer.",
-            "I go to the supermarket.",
-            "I watch television."
+            "kore wa nan desu ka",
+            "kore ha nan desu ka",
+            "koke wa nan desu ka",
+            "kore wa naji desu ka"
           ],
           "a": 0,
+          "why": "これ は なん です か。 is read “kore wa nan desu ka”. It means “What is this?”",
           "plain": 1
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "トイレ は どこ です か。",
           "opts": [
-            "Where is the toilet?",
-            "That is a camera.",
-            "I drink beer.",
-            "This is coffee."
+            "toire wa doko desu ka",
+            "toire ha doko desu ka",
+            "toirya wa doko desu ka",
+            "toire wa koko desu ka"
           ],
           "a": 0,
+          "why": "トイレ は どこ です か。 is read “toire wa doko desu ka”. It means “Where is the toilet?”",
           "plain": 1
         },
         {
@@ -9767,27 +9694,27 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "ジャム",
           "opts": [
-            "jam",
-            "care",
-            "oasis",
-            "hair"
+            "jamu",
+            "omu",
+            "sumu",
+            "jaya"
           ],
           "a": 0,
-          "why": "ジャム is “jam”.",
+          "why": "ジャム is read “jamu”. It means “jam”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "fill",
-          "q": "Type this in kana: “Where is the toilet?”",
+          "q": "Type this in kana: “toire ha doko desu ka” (Where is the toilet?).",
           "a": [
             "トイレ は どこ です か"
           ],
-          "why": "Where is the toilet? is written トイレ は どこ です か。",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー. The particle は is typed “ha”."
+          "why": "“Where is the toilet?” is written トイレ は どこ です か。",
+          "hint": "Type exactly as shown. It turns into kana as you type: the particle は is typed “ha” and を is typed “wo”."
         },
         {
           "t": "mc",
@@ -9836,26 +9763,26 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "レストラン",
           "opts": [
-            "restaurant",
-            "television",
-            "computer",
-            "toilet"
+            "resutoran",
+            "resutozen",
+            "resutiran",
+            "renyatoran"
           ],
           "a": 0,
-          "why": "レストラン is “restaurant”.",
+          "why": "レストラン is read “resutoran”. It means “restaurant”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "fill",
-          "q": "Type “America” in katakana.",
+          "q": "Type “amerika” in katakana.",
           "a": [
             "アメリカ"
           ],
-          "why": "America is written アメリカ.",
+          "why": "“amerika” is written アメリカ: “America”.",
           "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
         },
         {
@@ -9874,106 +9801,77 @@
           "big": 1
         },
         {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "Where is the restaurant?",
-          "w": [
-            "レストラン",
-            "は",
-            "どこ",
-            "です",
-            "か"
-          ],
-          "x": [
-            "を",
-            "が"
-          ],
-          "why": "レストラン は どこ です か。"
-        },
-        {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "ホテル へ いきます。",
           "opts": [
-            "I go to the hotel.",
-            "Where is the restaurant?",
-            "I watch football.",
-            "I drink milk."
+            "hoteru e ikimasu",
+            "hoteru he ikimasu",
+            "byateru e ikimasu",
+            "howeru e ikimasu"
           ],
           "a": 0,
+          "why": "ホテル へ いきます。 is read “hoteru e ikimasu”. It means “I go to the hotel.”",
           "plain": 1
         },
         {
           "t": "fill",
-          "q": "Type “nice” in katakana.",
+          "q": "Type “naisu” in katakana.",
           "a": [
             "ナイス"
           ],
-          "why": "nice is written ナイス.",
+          "why": "“naisu” is written ナイス: “nice”.",
           "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー."
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "スーパー へ いきます。",
           "opts": [
-            "I go to the supermarket.",
-            "This is a cake.",
-            "I watch football.",
-            "I eat bread."
+            "suupaa e ikimasu",
+            "suupaa he ikimasu",
+            "suupaa e jikimasu",
+            "suupaa e hyukimasu"
           ],
           "a": 0,
+          "why": "スーパー へ いきます。 is read “suupaa e ikimasu”. It means “I go to the supermarket.”",
           "plain": 1
         },
         {
           "t": "fill",
-          "q": "Type this in kana: “That is a camera”",
+          "q": "Type this in kana: “sore ha kamera desu” (That is a camera).",
           "a": [
             "それ は カメラ です"
           ],
-          "why": "That is a camera is written それ は カメラ です。",
-          "hint": "Type in romaji. It turns into kana as you type, and a dash (-) makes the long mark ー. The particle は is typed “ha”."
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "I watch football",
-          "w": [
-            "サッカー",
-            "を",
-            "みます"
-          ],
-          "x": [
-            "です",
-            "か"
-          ],
-          "why": "サッカー を みます。"
+          "why": "“That is a camera” is written それ は カメラ です。",
+          "hint": "Type exactly as shown. It turns into kana as you type: the particle は is typed “ha” and を is typed “wo”."
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "テレビ を みます。",
           "opts": [
-            "I watch television.",
-            "I drink milk.",
-            "That is a camera.",
-            "I drink beer."
+            "terebi o mimasu",
+            "terebi wo mimasu",
+            "terebi o mimapa",
+            "terebi o minyasu"
           ],
           "a": 0,
+          "why": "テレビ を みます。 is read “terebi o mimasu”. It means “I watch television.”",
           "plain": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "アメリカ",
           "opts": [
-            "America",
-            "pen",
-            "nice",
-            "smartphone"
+            "amerika",
+            "amerike",
+            "amemaka",
+            "wemerika"
           ],
           "a": 0,
-          "why": "アメリカ is “America”.",
+          "why": "アメリカ is read “amerika”. It means “America”.",
           "plain": 1,
           "big": 1
         }

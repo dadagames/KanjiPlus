@@ -723,19 +723,15 @@
           "x": "Words you can read already"
         },
         {
+          "k": "p",
+          "x": "Just for practice: say these out loud, one kana at a time. You can already read real Japanese words! You do not need to learn what they mean: the words you need come in the word lessons."
+        },
+        {
           "k": "words",
           "items": [
             {
-              "jp": "あい",
-              "en": "love"
-            },
-            {
               "jp": "あお",
               "en": "blue"
-            },
-            {
-              "jp": "あか",
-              "en": "red"
             },
             {
               "jp": "いえ",
@@ -746,24 +742,8 @@
               "en": "above"
             },
             {
-              "jp": "え",
-              "en": "picture"
-            },
-            {
-              "jp": "かお",
-              "en": "face"
-            },
-            {
-              "jp": "えき",
-              "en": "station"
-            },
-            {
               "jp": "ここ",
               "en": "here"
-            },
-            {
-              "jp": "いく",
-              "en": "to go"
             }
           ]
         },
@@ -1042,119 +1022,135 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "あい",
-          "opts": [
-            "love",
-            "above",
-            "house",
-            "picture"
-          ],
-          "a": 0,
-          "why": "あい is “love”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "あお",
           "opts": [
-            "blue",
-            "station",
-            "here",
-            "face"
+            "ao",
+            "ake",
+            "aa",
+            "uo"
           ],
           "a": 0,
-          "why": "あお is “blue”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "え",
-          "opts": [
-            "picture",
-            "blue",
-            "house",
-            "love"
-          ],
-          "a": 0,
-          "why": "え is “picture”.",
+          "why": "あお is read “ao”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "えき",
+          "jp": "いえ",
           "opts": [
-            "eki",
-            "kaki",
-            "uki",
-            "iki"
-          ],
-          "a": 0,
-          "why": "えき is read “eki”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "How is this word read?",
-          "jp": "いく",
-          "opts": [
-            "iku",
-            "iu",
+            "ie",
             "ika",
-            "io"
+            "ae",
+            "iu"
           ],
           "a": 0,
-          "why": "いく is read “iku”.",
+          "why": "いえ is read “ie”.",
           "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "うえ",
+          "opts": [
+            "ue",
+            "ua",
+            "ie",
+            "uku"
+          ],
+          "a": 0,
+          "why": "うえ is read “ue”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ここ",
+          "opts": [
+            "koko",
+            "keko",
+            "uko",
+            "koke"
+          ],
+          "a": 0,
+          "why": "ここ is read “koko”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “ao”?",
+          "opts": [
+            "あお",
+            "ああ",
+            "えお",
+            "きお"
+          ],
+          "a": 0,
+          "why": "“ao” is written あお.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “ue”?",
+          "opts": [
+            "うえ",
+            "ええ",
+            "けえ",
+            "きえ"
+          ],
+          "a": 0,
+          "why": "“ue” is written うえ.",
           "big": 1
         },
         {
           "t": "fill",
-          "q": "Type “house” in hiragana.",
+          "q": "Type “ie” in hiragana.",
           "a": [
             "いえ"
           ],
-          "why": "house is written いえ.",
+          "why": "“ie” is written いえ.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "fill",
-          "q": "Type “face” in hiragana.",
+          "q": "Type “koko” in hiragana.",
           "a": [
-            "かお"
+            "ここ"
           ],
-          "why": "face is written かお.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type “station” in hiragana.",
-          "a": [
-            "えき"
-          ],
-          "why": "station is written えき.",
+          "why": "“koko” is written ここ.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "station",
+          "en": "koko",
           "w": [
-            "え",
-            "き"
+            "こ",
+            "こ"
           ],
           "x": [
-            "あ",
-            "い"
+            "う",
+            "け"
           ],
-          "why": "station is えき."
+          "why": "“koko” is ここ."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "ao",
+          "w": [
+            "あ",
+            "お"
+          ],
+          "x": [
+            "え",
+            "こ"
+          ],
+          "why": "“ao” is あお."
         }
       ]
     },
@@ -1936,59 +1932,27 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "These are only for reading practice. Sound them out, one kana at a time. There is nothing to memorise here: the words that you do need to learn come in the word lessons."
+        },
+        {
           "k": "words",
           "items": [
             {
-              "jp": "さかな",
-              "en": "fish"
-            },
-            {
               "jp": "すし",
               "en": "sushi"
-            },
-            {
-              "jp": "ねこ",
-              "en": "cat"
-            },
-            {
-              "jp": "いす",
-              "en": "chair"
-            },
-            {
-              "jp": "かさ",
-              "en": "umbrella"
-            },
-            {
-              "jp": "くつ",
-              "en": "shoes"
-            },
-            {
-              "jp": "つくえ",
-              "en": "desk"
-            },
-            {
-              "jp": "おいしい",
-              "en": "delicious"
             },
             {
               "jp": "あした",
               "en": "tomorrow"
             },
             {
-              "jp": "なつ",
-              "en": "summer"
+              "jp": "おいしい",
+              "en": "delicious"
             },
             {
-              "jp": "にく",
-              "en": "meat"
-            },
-            {
-              "jp": "せかい",
-              "en": "world"
-            },
-            {
-              "jp": "とけい",
-              "en": "clock, watch"
+              "jp": "ねこ",
+              "en": "cat"
             }
           ]
         },
@@ -2264,58 +2228,13 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "なつ",
-          "opts": [
-            "summer",
-            "to go",
-            "house",
-            "sushi"
-          ],
-          "a": 0,
-          "why": "なつ is “summer”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "かさ",
-          "opts": [
-            "umbrella",
-            "summer",
-            "sushi",
-            "shoes"
-          ],
-          "a": 0,
-          "why": "かさ is “umbrella”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "いす",
-          "opts": [
-            "chair",
-            "picture",
-            "clock, watch",
-            "house"
-          ],
-          "a": 0,
-          "why": "いす is “chair”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
           "q": "How is this word read?",
           "jp": "すし",
           "opts": [
             "sushi",
-            "sutsu",
-            "suto",
-            "suta"
+            "sute",
+            "koshi",
+            "eshi"
           ],
           "a": 0,
           "why": "すし is read “sushi”.",
@@ -2325,60 +2244,119 @@
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "とけい",
+          "jp": "あした",
           "opts": [
-            "tokei",
-            "tokenu",
-            "tokeno",
-            "tokechi"
+            "ashita",
+            "ateta",
+            "ashichi",
+            "neshita"
           ],
           "a": 0,
-          "why": "とけい is read “tokei”.",
+          "why": "あした is read “ashita”.",
           "plain": 1,
           "big": 1
         },
         {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "おいしい",
+          "opts": [
+            "oishii",
+            "onoshii",
+            "oishite",
+            "oikoi"
+          ],
+          "a": 0,
+          "why": "おいしい is read “oishii”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ねこ",
+          "opts": [
+            "neko",
+            "soko",
+            "uko",
+            "nenu"
+          ],
+          "a": 0,
+          "why": "ねこ is read “neko”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “sushi”?",
+          "opts": [
+            "すし",
+            "すき",
+            "たし",
+            "けし"
+          ],
+          "a": 0,
+          "why": "“sushi” is written すし.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “oishii”?",
+          "opts": [
+            "おいしい",
+            "おいつい",
+            "おししい",
+            "おすしい"
+          ],
+          "a": 0,
+          "why": "“oishii” is written おいしい.",
+          "big": 1
+        },
+        {
           "t": "fill",
-          "q": "Type “tomorrow” in hiragana.",
+          "q": "Type “ashita” in hiragana.",
           "a": [
             "あした"
           ],
-          "why": "tomorrow is written あした.",
+          "why": "“ashita” is written あした.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "fill",
-          "q": "Type “world” in hiragana.",
+          "q": "Type “neko” in hiragana.",
           "a": [
-            "せかい"
+            "ねこ"
           ],
-          "why": "world is written せかい.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type “delicious” in hiragana.",
-          "a": [
-            "おいしい"
-          ],
-          "why": "delicious is written おいしい.",
+          "why": "“neko” is written ねこ.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "delicious",
+          "en": "neko",
           "w": [
-            "お",
-            "い",
-            "し",
-            "い"
+            "ね",
+            "こ"
           ],
           "x": [
-            "さ",
-            "す"
+            "く",
+            "た"
           ],
-          "why": "delicious is おいしい."
+          "why": "“neko” is ねこ."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "sushi",
+          "w": [
+            "す",
+            "し"
+          ],
+          "x": [
+            "の",
+            "て"
+          ],
+          "why": "“sushi” is すし."
         }
       ]
     },
@@ -3311,55 +3289,27 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "Sound these out loud as practice. You do not have to remember them or their meanings: they only show you what the new kana look like inside real words."
+        },
+        {
           "k": "words",
           "items": [
             {
-              "jp": "はな",
-              "en": "flower"
+              "jp": "おはよう",
+              "en": "good morning"
             },
             {
               "jp": "ひと",
               "en": "person"
             },
             {
-              "jp": "ふね",
-              "en": "ship"
-            },
-            {
-              "jp": "へや",
-              "en": "room"
-            },
-            {
-              "jp": "ほし",
-              "en": "star"
-            },
-            {
-              "jp": "みみ",
-              "en": "ear"
-            },
-            {
-              "jp": "もの",
-              "en": "thing"
-            },
-            {
               "jp": "やま",
               "en": "mountain"
             },
             {
-              "jp": "ゆき",
-              "en": "snow"
-            },
-            {
               "jp": "あめ",
               "en": "rain"
-            },
-            {
-              "jp": "みせ",
-              "en": "shop"
-            },
-            {
-              "jp": "おはよう",
-              "en": "good morning"
             }
           ]
         },
@@ -3635,73 +3585,13 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "やま",
-          "opts": [
-            "mountain",
-            "sushi",
-            "station",
-            "ear"
-          ],
-          "a": 0,
-          "why": "やま is “mountain”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "ほし",
-          "opts": [
-            "star",
-            "tomorrow",
-            "delicious",
-            "above"
-          ],
-          "a": 0,
-          "why": "ほし is “star”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "あめ",
-          "opts": [
-            "rain",
-            "tomorrow",
-            "desk",
-            "sushi"
-          ],
-          "a": 0,
-          "why": "あめ is “rain”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "How is this word read?",
-          "jp": "はな",
-          "opts": [
-            "hana",
-            "hata",
-            "hayo",
-            "haho"
-          ],
-          "a": 0,
-          "why": "はな is read “hana”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
           "q": "How is this word read?",
           "jp": "おはよう",
           "opts": [
             "ohayou",
-            "ohafuu",
-            "ohahiu",
-            "ohahou"
+            "yahayou",
+            "ohayoma",
+            "kihayou"
           ],
           "a": 0,
           "why": "おはよう is read “ohayou”.",
@@ -3709,36 +3599,112 @@
           "big": 1
         },
         {
-          "t": "fill",
-          "q": "Type “ear” in hiragana.",
-          "a": [
-            "みみ"
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "ひと",
+          "opts": [
+            "hito",
+            "himu",
+            "hiu",
+            "moto"
           ],
-          "why": "ear is written みみ.",
+          "a": 0,
+          "why": "ひと is read “hito”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "やま",
+          "opts": [
+            "yama",
+            "toma",
+            "yahi",
+            "yae"
+          ],
+          "a": 0,
+          "why": "やま is read “yama”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "あめ",
+          "opts": [
+            "ame",
+            "hime",
+            "ime",
+            "tame"
+          ],
+          "a": 0,
+          "why": "あめ is read “ame”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “ohayou”?",
+          "opts": [
+            "おはよう",
+            "みはよう",
+            "おめよう",
+            "おはよは"
+          ],
+          "a": 0,
+          "why": "“ohayou” is written おはよう.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “yama”?",
+          "opts": [
+            "やま",
+            "ふま",
+            "やは",
+            "やか"
+          ],
+          "a": 0,
+          "why": "“yama” is written やま.",
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “hito” in hiragana.",
+          "a": [
+            "ひと"
+          ],
+          "why": "“hito” is written ひと.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "fill",
-          "q": "Type “mountain” in hiragana.",
+          "q": "Type “ame” in hiragana.",
           "a": [
-            "やま"
+            "あめ"
           ],
-          "why": "mountain is written やま.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type “room” in hiragana.",
-          "a": [
-            "へや"
-          ],
-          "why": "room is written へや.",
+          "why": "“ame” is written あめ.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "good morning",
+          "en": "ame",
+          "w": [
+            "あ",
+            "め"
+          ],
+          "x": [
+            "そ",
+            "や"
+          ],
+          "why": "“ame” is あめ."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "ohayou",
           "w": [
             "お",
             "は",
@@ -3746,10 +3712,10 @@
             "う"
           ],
           "x": [
-            "ひ",
-            "ふ"
+            "あ",
+            "え"
           ],
-          "why": "good morning is おはよう."
+          "why": "“ohayou” is おはよう."
         }
       ]
     },
@@ -4151,55 +4117,23 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "Just for practice: say these out loud, one kana at a time. You can already read real Japanese words! You do not need to learn what they mean: the words you need come in the word lessons."
+        },
+        {
           "k": "words",
           "items": [
-            {
-              "jp": "さくら",
-              "en": "cherry blossom"
-            },
-            {
-              "jp": "くるま",
-              "en": "car"
-            },
-            {
-              "jp": "ほん",
-              "en": "book"
-            },
-            {
-              "jp": "みかん",
-              "en": "mandarin orange"
-            },
-            {
-              "jp": "せんせい",
-              "en": "teacher"
-            },
             {
               "jp": "わたし",
               "en": "I, me"
             },
             {
+              "jp": "さくら",
+              "en": "cherry blossom"
+            },
+            {
               "jp": "これ",
               "en": "this"
-            },
-            {
-              "jp": "いろ",
-              "en": "colour"
-            },
-            {
-              "jp": "にほん",
-              "en": "Japan"
-            },
-            {
-              "jp": "みなさん",
-              "en": "everyone"
-            },
-            {
-              "jp": "こんにちは",
-              "en": "hello"
-            },
-            {
-              "jp": "さようなら",
-              "en": "goodbye"
             },
             {
               "jp": "すみません",
@@ -4720,58 +4654,13 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "すみません",
-          "opts": [
-            "excuse me",
-            "colour",
-            "delicious",
-            "to go"
-          ],
-          "a": 0,
-          "why": "すみません is “excuse me”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "これ",
-          "opts": [
-            "this",
-            "I, me",
-            "station",
-            "love"
-          ],
-          "a": 0,
-          "why": "これ is “this”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "こんにちは",
-          "opts": [
-            "hello",
-            "fish",
-            "mountain",
-            "rain"
-          ],
-          "a": 0,
-          "why": "こんにちは is “hello”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
           "q": "How is this word read?",
           "jp": "わたし",
           "opts": [
             "watashi",
             "wanashi",
-            "waroshi",
-            "waoshi"
+            "watai",
+            "wahashi"
           ],
           "a": 0,
           "why": "わたし is read “watashi”.",
@@ -4781,60 +4670,123 @@
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "せんせい",
+          "jp": "さくら",
           "opts": [
-            "sensei",
-            "nnsei",
-            "ronsei",
-            "onsei"
+            "sakura",
+            "sakira",
+            "akura",
+            "wakura"
           ],
           "a": 0,
-          "why": "せんせい is read “sensei”.",
+          "why": "さくら is read “sakura”.",
           "plain": 1,
           "big": 1
         },
         {
-          "t": "fill",
-          "q": "Type “I, me” in hiragana.",
-          "a": [
-            "わたし"
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "これ",
+          "opts": [
+            "kore",
+            "chire",
+            "koyu",
+            "sure"
           ],
-          "why": "I, me is written わたし.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "a": 0,
+          "why": "これ is read “kore”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "すみません",
+          "opts": [
+            "sumimasen",
+            "sumimahen",
+            "sumimaseo",
+            "sumimatan"
+          ],
+          "a": 0,
+          "why": "すみません is read “sumimasen”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “watashi”?",
+          "opts": [
+            "わたし",
+            "わたき",
+            "わせし",
+            "わきし"
+          ],
+          "a": 0,
+          "why": "“watashi” is written わたし.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “kore”?",
+          "opts": [
+            "これ",
+            "のれ",
+            "こめ",
+            "きれ"
+          ],
+          "a": 0,
+          "why": "“kore” is written これ.",
+          "big": 1
         },
         {
           "t": "fill",
-          "q": "Type “colour” in hiragana.",
-          "a": [
-            "いろ"
-          ],
-          "why": "colour is written いろ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type “cherry blossom” in hiragana.",
+          "q": "Type “sakura” in hiragana.",
           "a": [
             "さくら"
           ],
-          "why": "cherry blossom is written さくら.",
+          "why": "“sakura” is written さくら.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “sumimasen” in hiragana.",
+          "a": [
+            "すみません"
+          ],
+          "why": "“sumimasen” is written すみません.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "teacher",
+          "en": "sumimasen",
           "w": [
+            "す",
+            "み",
+            "ま",
             "せ",
-            "ん",
-            "せ",
-            "い"
+            "ん"
           ],
           "x": [
-            "ら",
-            "り"
+            "さ",
+            "う"
           ],
-          "why": "teacher is せんせい."
+          "why": "“sumimasen” is すみません."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "watashi",
+          "w": [
+            "わ",
+            "た",
+            "し"
+          ],
+          "x": [
+            "ぬ",
+            "ふ"
+          ],
+          "why": "“watashi” is わたし."
         }
       ]
     },
@@ -5564,59 +5516,31 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "These are only for reading practice. Sound them out, one kana at a time. There is nothing to memorise here: the words that you do need to learn come in the word lessons."
+        },
+        {
           "k": "words",
           "items": [
             {
-              "jp": "がくせい",
-              "en": "student"
-            },
-            {
-              "jp": "ごはん",
-              "en": "rice, a meal"
-            },
-            {
-              "jp": "かばん",
-              "en": "bag"
-            },
-            {
-              "jp": "えんぴつ",
-              "en": "pencil"
-            },
-            {
-              "jp": "だいがく",
-              "en": "university"
+              "jp": "ありがとう",
+              "en": "thank you"
             },
             {
               "jp": "ともだち",
               "en": "friend"
             },
             {
-              "jp": "ありがとう",
-              "en": "thank you"
-            },
-            {
-              "jp": "でんわ",
-              "en": "telephone"
-            },
-            {
-              "jp": "りんご",
-              "en": "apple"
-            },
-            {
-              "jp": "おんがく",
-              "en": "music"
+              "jp": "かばん",
+              "en": "bag"
             },
             {
               "jp": "どうぞ",
               "en": "please"
             },
             {
-              "jp": "だれ",
-              "en": "who"
-            },
-            {
-              "jp": "ごめんなさい",
-              "en": "I'm sorry"
+              "jp": "えんぴつ",
+              "en": "pencil"
             }
           ]
         },
@@ -5960,121 +5884,155 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "えんぴつ",
+          "q": "How is this word read?",
+          "jp": "ありがとう",
           "opts": [
-            "pencil",
-            "book",
-            "here",
-            "sushi"
+            "arigatou",
+            "arigatobe",
+            "ariganuu",
+            "arigatohe"
           ],
           "a": 0,
-          "why": "えんぴつ is “pencil”.",
+          "why": "ありがとう is read “arigatou”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
+          "jp": "ともだち",
+          "opts": [
+            "tomodachi",
+            "tomodamu",
+            "tomodara",
+            "tosedachi"
+          ],
+          "a": 0,
+          "why": "ともだち is read “tomodachi”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
           "jp": "かばん",
           "opts": [
-            "bag",
-            "rain",
-            "mountain",
-            "everyone"
+            "kaban",
+            "kasun",
+            "piban",
+            "kabare"
           ],
           "a": 0,
-          "why": "かばん is “bag”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "ごはん",
-          "opts": [
-            "rice, a meal",
-            "I'm sorry",
-            "cherry blossom",
-            "hello"
-          ],
-          "a": 0,
-          "why": "ごはん is “rice, a meal”.",
+          "why": "かばん is read “kaban”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "でんわ",
+          "jp": "どうぞ",
           "opts": [
-            "denwa",
-            "tenwa",
-            "jinwa",
-            "ginwa"
+            "douzo",
+            "bouzo",
+            "douyu",
+            "doruzo"
           ],
           "a": 0,
-          "why": "でんわ is read “denwa”.",
+          "why": "どうぞ is read “douzo”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "だいがく",
+          "jp": "えんぴつ",
           "opts": [
-            "daigaku",
-            "daigahe",
-            "daigaze",
-            "daigazo"
+            "enpitsu",
+            "konpitsu",
+            "efupitsu",
+            "banpitsu"
           ],
           "a": 0,
-          "why": "だいがく is read “daigaku”.",
+          "why": "えんぴつ is read “enpitsu”.",
           "plain": 1,
           "big": 1
         },
         {
-          "t": "fill",
-          "q": "Type “student” in hiragana.",
-          "a": [
-            "がくせい"
+          "t": "mc",
+          "q": "Which word is read “arigatou”?",
+          "opts": [
+            "ありがとう",
+            "ありつとう",
+            "ありだとう",
+            "ぐりがとう"
           ],
-          "why": "student is written がくせい.",
+          "a": 0,
+          "why": "“arigatou” is written ありがとう.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “kaban”?",
+          "opts": [
+            "かばん",
+            "まばん",
+            "かばさ",
+            "かばね"
+          ],
+          "a": 0,
+          "why": "“kaban” is written かばん.",
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type “tomodachi” in hiragana.",
+          "a": [
+            "ともだち"
+          ],
+          "why": "“tomodachi” is written ともだち.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "fill",
-          "q": "Type “university” in hiragana.",
+          "q": "Type “douzo” in hiragana.",
           "a": [
-            "だいがく"
+            "どうぞ"
           ],
-          "why": "university is written だいがく.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type “music” in hiragana.",
-          "a": [
-            "おんがく"
-          ],
-          "why": "music is written おんがく.",
+          "why": "“douzo” is written どうぞ.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "student",
+          "en": "enpitsu",
           "w": [
+            "え",
+            "ん",
+            "ぴ",
+            "つ"
+          ],
+          "x": [
+            "ぢ",
+            "べ"
+          ],
+          "why": "“enpitsu” is えんぴつ."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "arigatou",
+          "w": [
+            "あ",
+            "り",
             "が",
-            "く",
-            "せ",
-            "い"
+            "と",
+            "う"
           ],
           "x": [
             "ぎ",
-            "ぐ"
+            "く"
           ],
-          "why": "student is がくせい."
+          "why": "“arigatou” is ありがとう."
         }
       ]
     },
@@ -6808,6 +6766,10 @@
           "x": "Words you can read now"
         },
         {
+          "k": "p",
+          "x": "Sound these out loud as practice. You do not have to remember them or their meanings: they only show you what the new kana look like inside real words."
+        },
+        {
           "k": "words",
           "items": [
             {
@@ -6823,40 +6785,12 @@
               "en": "photo"
             },
             {
-              "jp": "じてんしゃ",
-              "en": "bicycle"
-            },
-            {
-              "jp": "ちゅうごく",
-              "en": "China"
-            },
-            {
-              "jp": "ぎゅうにゅう",
-              "en": "milk"
-            },
-            {
-              "jp": "りょこう",
-              "en": "trip"
-            },
-            {
-              "jp": "びょういん",
-              "en": "hospital"
-            },
-            {
-              "jp": "りょうり",
-              "en": "cooking"
-            },
-            {
-              "jp": "しゅくだい",
-              "en": "homework"
-            },
-            {
               "jp": "じゅう",
               "en": "ten"
             },
             {
-              "jp": "ひゃく",
-              "en": "hundred"
+              "jp": "りょこう",
+              "en": "trip"
             }
           ]
         }
@@ -7189,61 +7123,31 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "ちゅうごく",
+          "q": "How is this word read?",
+          "jp": "きょう",
           "opts": [
-            "China",
-            "blue",
-            "delicious",
-            "teacher"
+            "kyou",
+            "kyohya",
+            "dau",
+            "sou"
           ],
           "a": 0,
-          "why": "ちゅうごく is “China”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "りょこう",
-          "opts": [
-            "trip",
-            "teacher",
-            "student",
-            "pencil"
-          ],
-          "a": 0,
-          "why": "りょこう is “trip”.",
-          "plain": 1,
-          "big": 1
-        },
-        {
-          "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "りょうり",
-          "opts": [
-            "cooking",
-            "teacher",
-            "rain",
-            "colour"
-          ],
-          "a": 0,
-          "why": "りょうり is “cooking”.",
+          "why": "きょう is read “kyou”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
           "q": "How is this word read?",
-          "jp": "じゅう",
+          "jp": "おちゃ",
           "opts": [
-            "juu",
-            "gyau",
-            "chou",
-            "shau"
+            "ocha",
+            "hyacha",
+            "secha",
+            "chucha"
           ],
           "a": 0,
-          "why": "じゅう is read “juu”.",
+          "why": "おちゃ is read “ocha”.",
           "plain": 1,
           "big": 1
         },
@@ -7253,9 +7157,9 @@
           "jp": "しゃしん",
           "opts": [
             "shashin",
-            "hyashin",
-            "kyoshin",
-            "myashin"
+            "shazun",
+            "shashibya",
+            "reshin"
           ],
           "a": 0,
           "why": "しゃしん is read “shashin”.",
@@ -7263,47 +7167,107 @@
           "big": 1
         },
         {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "じゅう",
+          "opts": [
+            "juu",
+            "jupo",
+            "keu",
+            "gou"
+          ],
+          "a": 0,
+          "why": "じゅう is read “juu”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "How is this word read?",
+          "jp": "りょこう",
+          "opts": [
+            "ryokou",
+            "tokou",
+            "okou",
+            "ryosou"
+          ],
+          "a": 0,
+          "why": "りょこう is read “ryokou”.",
+          "plain": 1,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “kyou”?",
+          "opts": [
+            "きょう",
+            "ねう",
+            "にゃう",
+            "きょひゅ"
+          ],
+          "a": 0,
+          "why": "“kyou” is written きょう.",
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which word is read “shashin”?",
+          "opts": [
+            "しゃしん",
+            "しゃしじ",
+            "しゃぴゃん",
+            "しゃしにょ"
+          ],
+          "a": 0,
+          "why": "“shashin” is written しゃしん.",
+          "big": 1
+        },
+        {
           "t": "fill",
-          "q": "Type “ten” in hiragana.",
+          "q": "Type “ocha” in hiragana.",
+          "a": [
+            "おちゃ"
+          ],
+          "why": "“ocha” is written おちゃ.",
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+        },
+        {
+          "t": "fill",
+          "q": "Type “juu” in hiragana.",
           "a": [
             "じゅう"
           ],
-          "why": "ten is written じゅう.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type “trip” in hiragana.",
-          "a": [
-            "りょこう"
-          ],
-          "why": "trip is written りょこう.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type “China” in hiragana.",
-          "a": [
-            "ちゅうごく"
-          ],
-          "why": "China is written ちゅうごく.",
+          "why": "“juu” is written じゅう.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "hospital",
+          "en": "ryokou",
           "w": [
-            "びょ",
-            "う",
-            "い",
-            "ん"
+            "りょ",
+            "こ",
+            "う"
           ],
           "x": [
-            "きゃ",
-            "きゅ"
+            "な",
+            "み"
           ],
-          "why": "hospital is びょういん."
+          "why": "“ryokou” is りょこう."
+        },
+        {
+          "t": "order",
+          "q": "Build the word.",
+          "en": "kyou",
+          "w": [
+            "きょ",
+            "う"
+          ],
+          "x": [
+            "み",
+            "る"
+          ],
+          "why": "“kyou” is きょう."
         }
       ]
     },
@@ -7946,15 +7910,15 @@
           "x": "Words with a small っ"
         },
         {
+          "k": "p",
+          "x": "Only for practice: say them out loud and listen for the long vowels. You do not have to learn them."
+        },
+        {
           "k": "words",
           "items": [
             {
               "jp": "がっこう",
               "en": "school"
-            },
-            {
-              "jp": "きって",
-              "en": "stamp"
             },
             {
               "jp": "ざっし",
@@ -7963,10 +7927,6 @@
             {
               "jp": "ちょっと",
               "en": "a little"
-            },
-            {
-              "jp": "いっしょ",
-              "en": "together"
             }
           ]
         },
@@ -8059,19 +8019,15 @@
           "x": "Words with long vowels"
         },
         {
+          "k": "p",
+          "x": "Only for practice: say them out loud and listen for the long vowels. You do not have to learn them."
+        },
+        {
           "k": "words",
           "items": [
             {
               "jp": "おかあさん",
               "en": "mother"
-            },
-            {
-              "jp": "おとうさん",
-              "en": "father"
-            },
-            {
-              "jp": "おにいさん",
-              "en": "older brother"
             },
             {
               "jp": "ゆうめい",
@@ -8080,10 +8036,6 @@
             {
               "jp": "とうきょう",
               "en": "Tokyo"
-            },
-            {
-              "jp": "おおきい",
-              "en": "big"
             }
           ]
         },
@@ -8118,137 +8070,119 @@
       "exercises": [
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "おかあさん",
+          "q": "Which word is read “okaasan”?",
           "opts": [
-            "mother",
-            "homework",
-            "rain",
-            "I'm sorry"
+            "おかあさん",
+            "おかさん",
+            "おかさあん",
+            "おがあさん"
           ],
           "a": 0,
-          "why": "おかあさん is “mother”.",
-          "plain": 1,
+          "why": "The long “aa” of okaasan is written with an extra あ: おかあさん.",
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "ほんや",
+          "q": "Which word is read “obaasan”?",
           "opts": [
-            "bookshop",
-            "older brother",
-            "famous",
-            "apple"
+            "おばあさん",
+            "おばさん",
+            "おはあさん",
+            "おばさあん"
           ],
           "a": 0,
-          "why": "ほんや is “bookshop”.",
-          "plain": 1,
+          "why": "Compare おばさん (obasan, short) with おばあさん (obaasan, long): one extra あ.",
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "おにいさん",
+          "q": "Which word is read “ojisan”?",
           "opts": [
-            "older brother",
-            "goodbye",
-            "blue",
-            "today"
+            "おじさん",
+            "おじいさん",
+            "おちさん",
+            "おしさん"
           ],
           "a": 0,
-          "why": "おにいさん is “older brother”.",
-          "plain": 1,
+          "why": "Compare おじさん (ojisan, short) with おじいさん (ojiisan, long): one extra い.",
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "おとうさん",
+          "q": "Which word is read “yuki”?",
           "opts": [
-            "father",
-            "telephone",
-            "everyone",
-            "bookshop"
+            "ゆき",
+            "ゆうき",
+            "ゆっき",
+            "ゆぎ"
           ],
           "a": 0,
-          "why": "おとうさん is “father”.",
-          "plain": 1,
+          "why": "Compare ゆき (yuki, short) with ゆうき (yuuki, long): one extra う.",
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "えいが",
+          "q": "Which word is read “yuuki”?",
           "opts": [
-            "film, movie",
-            "mountain",
-            "big",
-            "ten"
+            "ゆうき",
+            "ゆき",
+            "ゆっき",
+            "ゆうぎ"
           ],
           "a": 0,
-          "why": "えいが is “film, movie”.",
-          "plain": 1,
+          "why": "Compare ゆうき (yuuki, long) with ゆき (yuki, short): one extra う.",
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "おばさん",
+          "q": "Which word is read “kite”?",
           "opts": [
-            "aunt",
-            "grandmother",
-            "teacher",
-            "mandarin orange"
+            "きて",
+            "きって",
+            "きいて",
+            "きとて"
           ],
           "a": 0,
-          "why": "おばさん means “aunt”, and おばあさん means “grandmother”.",
-          "plain": 1,
+          "why": "Compare きて (kite) with きって (kitte): the small っ adds a stop.",
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "おじさん",
+          "q": "Which word is read “kitte”?",
           "opts": [
-            "uncle",
-            "grandfather",
-            "student",
-            "telephone"
+            "きって",
+            "きて",
+            "きっと",
+            "きっで"
           ],
           "a": 0,
-          "why": "おじさん means “uncle”, and おじいさん means “grandfather”.",
-          "plain": 1,
+          "why": "Compare きって (kitte) with きて (kite): the small っ adds a stop.",
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "ゆうき",
+          "q": "Which word is read “eiga”?",
           "opts": [
-            "courage",
-            "snow",
-            "teacher",
-            "ship"
+            "えいが",
+            "ええが",
+            "えが",
+            "えいか"
           ],
           "a": 0,
-          "why": "ゆき means “snow”, and ゆうき means “courage”.",
-          "plain": 1,
+          "why": "The long “ei” is written with え and い: えいが.",
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
-          "jp": "きて",
+          "q": "Which word is read “toukyou”?",
           "opts": [
-            "come",
-            "a stamp",
-            "face",
-            "room"
+            "とうきょう",
+            "ときょう",
+            "とうきょ",
+            "とおきょう"
           ],
           "a": 0,
-          "why": "きて means “come”, and きって means “a stamp”.",
-          "plain": 1,
+          "why": "The long “ou” is usually written with う: とうきょう.",
           "big": 1
         },
         {
@@ -8379,35 +8313,35 @@
         },
         {
           "t": "fill",
-          "q": "Type “film, movie” in hiragana.",
-          "a": [
-            "えいが"
-          ],
-          "why": "film, movie is written えいが.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type “mother” in hiragana.",
-          "a": [
-            "おかあさん"
-          ],
-          "why": "mother is written おかあさん.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
-        },
-        {
-          "t": "fill",
-          "q": "Type “magazine” in hiragana.",
+          "q": "Type “zasshi” in hiragana.",
           "a": [
             "ざっし"
           ],
-          "why": "magazine is written ざっし.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“zasshi” is written ざっし.",
+          "hint": "Type in romaji. It turns into kana as you type: a doubled consonant gives the small っ (zasshi), and a long vowel is typed as it is written (okaasan)."
+        },
+        {
+          "t": "fill",
+          "q": "Type “okaasan” in hiragana.",
+          "a": [
+            "おかあさん"
+          ],
+          "why": "“okaasan” is written おかあさん.",
+          "hint": "Type in romaji. It turns into kana as you type: a doubled consonant gives the small っ (zasshi), and a long vowel is typed as it is written (okaasan)."
+        },
+        {
+          "t": "fill",
+          "q": "Type “eiga” in hiragana.",
+          "a": [
+            "えいが"
+          ],
+          "why": "“eiga” is written えいが.",
+          "hint": "Type in romaji. It turns into kana as you type: a doubled consonant gives the small っ (zasshi), and a long vowel is typed as it is written (okaasan)."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "mother",
+          "en": "okaasan",
           "w": [
             "お",
             "か",
@@ -8419,12 +8353,12 @@
             "い",
             "う"
           ],
-          "why": "mother is おかあさん."
+          "why": "“okaasan” is おかあさん."
         },
         {
           "t": "order",
           "q": "Build the word.",
-          "en": "bookshop",
+          "en": "honya",
           "w": [
             "ほ",
             "ん",
@@ -8434,7 +8368,7 @@
             "あ",
             "い"
           ],
-          "why": "bookshop is ほんや."
+          "why": "“honya” is ほんや."
         }
       ]
     },
@@ -8891,41 +8825,8 @@
           "x": "If a character will not come back to you, go back to the whole chart in “R, W and ん” and use “Cover the romaji” until it does. After this step you can read every hiragana word in this course, and you can switch the romaji off."
         },
         {
-          "k": "h",
-          "x": "New words for the sentences"
-        },
-        {
-          "k": "words",
-          "items": [
-            {
-              "jp": "いきます",
-              "en": "to go"
-            },
-            {
-              "jp": "たべます",
-              "en": "to eat"
-            },
-            {
-              "jp": "のみます",
-              "en": "to drink"
-            },
-            {
-              "jp": "みます",
-              "en": "to see, to watch"
-            },
-            {
-              "jp": "よみます",
-              "en": "to read"
-            },
-            {
-              "jp": "なん",
-              "en": "what"
-            },
-            {
-              "jp": "どこ",
-              "en": "where"
-            }
-          ]
+          "k": "p",
+          "x": "There is nothing to learn by heart in this step. After each answer you see what the word or the sentence means, but only your reading counts."
         }
       ],
       "exercises": [
@@ -8976,70 +8877,72 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "ともだち",
           "opts": [
-            "friend",
-            "I, me",
-            "I'm sorry",
-            "ten"
+            "tomodachi",
+            "tomodamu",
+            "tomodara",
+            "tosedachi"
           ],
           "a": 0,
-          "why": "ともだち is “friend”.",
+          "why": "ともだち is read “tomodachi”. It means “friend”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "fill",
-          "q": "Type this in hiragana: “I eat a meal”",
+          "q": "Type this in hiragana: “gohan wo tabemasu” (I eat a meal).",
           "a": [
             "ごはん を たべます"
           ],
-          "why": "I eat a meal is written ごはん を たべます。",
-          "hint": "Type in romaji. It turns into kana as you type. Type it as it is written: は is “ha”, へ is “he” and を is “wo”."
+          "why": "“I eat a meal” is written ごはん を たべます。",
+          "hint": "Type exactly as shown. It turns into kana as you type: the particle は is typed “ha” and を is typed “wo”."
         },
         {
           "t": "fill",
-          "q": "Type “summer” in hiragana.",
+          "q": "Type “natsu” in hiragana.",
           "a": [
             "なつ"
           ],
-          "why": "summer is written なつ.",
+          "why": "“natsu” is written なつ: “summer”.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "これ は ほん です。",
           "opts": [
-            "This is a book.",
-            "I am a student.",
-            "What is this?",
-            "Tomorrow I go to school."
+            "kore wa hon desu",
+            "kore ha hon desu",
+            "gare wa hon desu",
+            "kono wa hon desu"
           ],
           "a": 0,
+          "why": "これ は ほん です。 is read “kore wa hon desu”. It means “This is a book.”",
           "plain": 1
         },
         {
           "t": "fill",
-          "q": "Type this in hiragana: “I eat fish”",
+          "q": "Type this in hiragana: “sakana wo tabemasu” (I eat fish).",
           "a": [
             "さかな を たべます"
           ],
-          "why": "I eat fish is written さかな を たべます。",
-          "hint": "Type in romaji. It turns into kana as you type. Type it as it is written: は is “ha”, へ is “he” and を is “wo”."
+          "why": "“I eat fish” is written さかな を たべます。",
+          "hint": "Type exactly as shown. It turns into kana as you type: the particle は is typed “ha” and を is typed “wo”."
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "えいが を みます。",
           "opts": [
-            "I watch a film.",
-            "My friend is a teacher.",
-            "Where is the telephone?",
-            "It is rainy today."
+            "eiga o mimasu",
+            "eiga wo mimasu",
+            "ega o mimasu",
+            "eiga o mimago"
           ],
           "a": 0,
+          "why": "えいが を みます。 is read “eiga o mimasu”. It means “I watch a film.”",
           "plain": 1
         },
         {
@@ -9059,23 +8962,23 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "なつ",
           "opts": [
-            "summer",
-            "apple",
-            "umbrella",
-            "tea"
+            "natsu",
+            "nato",
+            "nashi",
+            "nitsu"
           ],
           "a": 0,
-          "why": "なつ is “summer”.",
+          "why": "なつ is read “natsu”. It means “summer”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "order",
           "q": "Put the words in order.",
-          "en": "I go to school",
+          "en": "gakkou e ikimasu (I go to school)",
           "w": [
             "がっこう",
             "へ",
@@ -9089,163 +8992,133 @@
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "ありがとう",
           "opts": [
-            "thank you",
-            "this",
-            "ten",
-            "goodbye"
+            "arigatou",
+            "arigatobyu",
+            "arigatobe",
+            "arigaryuu"
           ],
           "a": 0,
-          "why": "ありがとう is “thank you”.",
+          "why": "ありがとう is read “arigatou”. It means “thank you”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "おちゃ を のみます。",
           "opts": [
-            "I drink tea.",
-            "I eat a meal.",
-            "Tea, please.",
-            "What is this?"
+            "ocha o nomimasu",
+            "ocha wo nomimasu",
+            "ocha o jamimasu",
+            "mecha o nomimasu"
           ],
           "a": 0,
+          "why": "おちゃ を のみます。 is read “ocha o nomimasu”. It means “I drink tea.”",
           "plain": 1
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "わたし は がくせい です。",
           "opts": [
-            "I am a student.",
-            "It is rainy today.",
-            "I watch a film.",
-            "I eat fish."
+            "watashi wa gakusei desu",
+            "watashi ha gakusei desu",
+            "wajushi wa gakusei desu",
+            "watashi wa yakusei desu"
           ],
           "a": 0,
+          "why": "わたし は がくせい です。 is read “watashi wa gakusei desu”. It means “I am a student.”",
           "plain": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "おとうさん",
           "opts": [
-            "father",
-            "person",
-            "book",
-            "thank you"
+            "otousan",
+            "otouhyon",
+            "otousai",
+            "otousafu"
           ],
           "a": 0,
-          "why": "おとうさん is “father”.",
+          "why": "おとうさん is read “otousan”. It means “father”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "fill",
-          "q": "Type “rain” in hiragana.",
+          "q": "Type “ame” in hiragana.",
           "a": [
             "あめ"
           ],
-          "why": "rain is written あめ.",
+          "why": "“ame” is written あめ: “rain”.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "しゃしん",
           "opts": [
-            "photo",
-            "to go",
-            "friend",
-            "hundred"
+            "shashin",
+            "shazun",
+            "shashibya",
+            "reshin"
           ],
           "a": 0,
-          "why": "しゃしん is “photo”.",
+          "why": "しゃしん is read “shashin”. It means “photo”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "fill",
-          "q": "Type this in hiragana: “What is this?”",
+          "q": "Type this in hiragana: “kore ha nan desu ka” (What is this?).",
           "a": [
             "これ は なん です か"
           ],
-          "why": "What is this? is written これ は なん です か。",
-          "hint": "Type in romaji. It turns into kana as you type. Type it as it is written: は is “ha”, へ is “he” and を is “wo”."
+          "why": "“What is this?” is written これ は なん です か。",
+          "hint": "Type exactly as shown. It turns into kana as you type: the particle は is typed “ha” and を is typed “wo”."
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "しゅくだい",
           "opts": [
-            "homework",
-            "telephone",
-            "big",
-            "famous"
+            "shukudai",
+            "mekudai",
+            "shukufui",
+            "shukudazu"
           ],
           "a": 0,
-          "why": "しゅくだい is “homework”.",
+          "why": "しゅくだい is read “shukudai”. It means “homework”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "fill",
-          "q": "Type “friend” in hiragana.",
+          "q": "Type “tomodachi” in hiragana.",
           "a": [
             "ともだち"
           ],
-          "why": "friend is written ともだち.",
+          "why": "“tomodachi” is written ともだち: “friend”.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "にく",
           "opts": [
-            "meat",
-            "today",
-            "tomorrow",
-            "teacher"
+            "niku",
+            "chuku",
+            "nike",
+            "yoku"
           ],
           "a": 0,
-          "why": "にく is “meat”.",
+          "why": "にく is read “niku”. It means “meat”.",
           "plain": 1,
           "big": 1
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "It is rainy today",
-          "w": [
-            "きょう",
-            "は",
-            "あめ",
-            "です"
-          ],
-          "x": [
-            "か",
-            "を"
-          ],
-          "why": "きょう は あめ です。"
-        },
-        {
-          "t": "order",
-          "q": "Put the words in order.",
-          "en": "My mother is a teacher",
-          "w": [
-            "おかあさん",
-            "は",
-            "せんせい",
-            "です"
-          ],
-          "x": [
-            "か",
-            "を"
-          ],
-          "why": "おかあさん は せんせい です。"
         },
         {
           "t": "mc",
@@ -9264,66 +9137,68 @@
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "ほん を よみます。",
           "opts": [
-            "I read a book.",
-            "It is rainy today.",
-            "Where is the telephone?",
-            "I am a student."
+            "hon o yomimasu",
+            "hon wo yomimasu",
+            "hobyo o yomimasu",
+            "hon o yotomasu"
           ],
           "a": 0,
+          "why": "ほん を よみます。 is read “hon o yomimasu”. It means “I read a book.”",
           "plain": 1
         },
         {
           "t": "mc",
-          "q": "What does this sentence say?",
+          "q": "How is this sentence read?",
           "jp": "おちゃ を どうぞ。",
           "opts": [
-            "Tea, please.",
-            "This is a book.",
-            "I go to school.",
-            "I drink tea."
+            "ocha o douzo",
+            "ocha wo douzo",
+            "zocha o douzo",
+            "pocha o douzo"
           ],
           "a": 0,
+          "why": "おちゃ を どうぞ。 is read “ocha o douzo”. It means “Tea, please.”",
           "plain": 1
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "あめ",
           "opts": [
-            "rain",
-            "desk",
-            "China",
-            "who"
+            "ame",
+            "jime",
+            "jume",
+            "ime"
           ],
           "a": 0,
-          "why": "あめ is “rain”.",
+          "why": "あめ is read “ame”. It means “rain”.",
           "plain": 1,
           "big": 1
         },
         {
           "t": "fill",
-          "q": "Type “homework” in hiragana.",
+          "q": "Type “shukudai” in hiragana.",
           "a": [
             "しゅくだい"
           ],
-          "why": "homework is written しゅくだい.",
+          "why": "“shukudai” is written しゅくだい: “homework”.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
         {
           "t": "mc",
-          "q": "What does this word mean?",
+          "q": "How is this word read?",
           "jp": "おいしい",
           "opts": [
-            "delicious",
-            "cooking",
-            "room",
-            "father"
+            "oishii",
+            "obyashii",
+            "oishishu",
+            "oirii"
           ],
           "a": 0,
-          "why": "おいしい is “delicious”.",
+          "why": "おいしい is read “oishii”. It means “delicious”.",
           "plain": 1,
           "big": 1
         }
