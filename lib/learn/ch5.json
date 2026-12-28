@@ -1635,7 +1635,8 @@
               "いいです",
               "よかったです"
             ]
-          ]
+          ],
+          "fit": true
         },
         {
           "k": "table",
@@ -1660,7 +1661,8 @@
               "よくないです",
               "よくなかったです"
             ]
-          ]
+          ],
+          "fit": true
         },
         {
           "k": "ex",
@@ -2475,7 +2477,8 @@
               "ゆうめいです",
               "ゆうめいじゃありません"
             ]
-          ]
+          ],
+          "fit": true
         },
         {
           "k": "table",
@@ -2496,7 +2499,8 @@
               "ゆうめいでした",
               "ゆうめいじゃありませんでした"
             ]
-          ]
+          ],
+          "fit": true
         },
         {
           "k": "ex",
@@ -2578,7 +2582,8 @@
               "あたらしかったです",
               "しずかでした"
             ]
-          ]
+          ],
+          "fit": true
         },
         {
           "k": "warn",
@@ -4871,7 +4876,8 @@
           "a": [
             "{二十分|にじゅっぷん}",
             "{二十分|にじゅっぷん}ぐらい",
-            "{二十分|にじゅっぷん}です"
+            "{二十分|にじゅっぷん}です",
+            "{二十分|にじゅっぷん}ぐらいです"
           ],
           "why": "あるいて {二十分|にじゅっぷん} かかります.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -4890,7 +4896,8 @@
           "t": "fill",
           "q": "How much is the room a month? Type the price in Japanese.",
           "a": [
-            "{四万円|よんまんえん}"
+            "{四万円|よんまんえん}",
+            "{四万円|よんまんえん}です"
           ],
           "why": "{一か月|いっかげつ} {四万円|よんまんえん}です.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -5433,7 +5440,8 @@
           "t": "fill",
           "q": "How long is the bus from the station to Hotel Yama? Type the time in Japanese.",
           "a": [
-            "{三十分|さんじゅっぷん}"
+            "{三十分|さんじゅっぷん}",
+            "{三十分|さんじゅっぷん}です"
           ],
           "why": "バスで {三十分|さんじゅっぷん} かかります.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -5466,7 +5474,9 @@
           "q": "How much does one person pay at Hotel Umi for the three days? Type the price in Japanese.",
           "a": [
             "{二万円|にまんえん}",
-            "{二万|にまん}"
+            "{二万|にまん}",
+            "{二万円|にまんえん}です",
+            "{二万|にまん}です"
           ],
           "why": "{三日|みっか}で {一人|ひとり} {二万円|にまんえん}です.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -5476,7 +5486,9 @@
           "q": "How much do the three friends pay in total at Hotel Sakura? Type the price in Japanese.",
           "a": [
             "{四万五千円|よんまんごせんえん}",
-            "{四万五千|よんまんごせん}"
+            "{四万五千|よんまんごせん}",
+            "{四万五千円|よんまんごせんえん}です",
+            "{四万五千|よんまんごせん}です"
           ],
           "why": "15,000 yen for each of three people: 45,000 yen.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -5486,7 +5498,9 @@
           "q": "How much do the three friends pay in total at Hotel Yama? Type the price in Japanese.",
           "a": [
             "{三万円|さんまんえん}",
-            "{三万|さんまん}"
+            "{三万|さんまん}",
+            "{三万円|さんまんえん}です",
+            "{三万|さんまん}です"
           ],
           "why": "10,000 yen for each of three people: 30,000 yen.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -5540,7 +5554,9 @@
           "q": "How much more do the three friends pay at Hotel Umi than at Hotel Sakura? Type the price in Japanese.",
           "a": [
             "{一万五千円|いちまんごせんえん}",
-            "{一万五千|いちまんごせん}"
+            "{一万五千|いちまんごせん}",
+            "{一万五千円|いちまんごせんえん}です",
+            "{一万五千|いちまんごせん}です"
           ],
           "why": "60,000 yen minus 45,000 yen is 15,000 yen.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."

@@ -5847,12 +5847,15 @@
           "t": "fill",
           "q": "How much are the apples? Type the price in kana.",
           "a": [
-            "さんびゃくえん"
+            "さんびゃくえん",
+            "さんびゃくえんです"
           ],
           "why": "This is 300 yen: さんびゃく (300) + えん.",
           "more": [
             "三百円",
-            "{三百円|さんびゃくえん}"
+            "{三百円|さんびゃくえん}",
+            "三百円です",
+            "{三百円|さんびゃくえん}です"
           ],
           "ok": [
             {
@@ -7332,7 +7335,8 @@
               "ありがとうございました",
               "“thank you”: shop staff say it when you leave"
             ]
-          ]
+          ],
+          "fit": true
         }
       ],
       "exercises": [
@@ -8443,7 +8447,8 @@
           "t": "fill",
           "q": "Type the price of the black tea in Japanese.",
           "a": [
-            "{三百五十円|さんびゃくごじゅうえん}"
+            "{三百五十円|さんびゃくごじゅうえん}",
+            "{三百五十円|さんびゃくごじゅうえん}です"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
@@ -9458,7 +9463,8 @@
           "t": "fill",
           "q": "How many cakes does Lisa buy? Type the word in Japanese.",
           "a": [
-            "{二つ|ふたつ}"
+            "{二つ|ふたつ}",
+            "{二つ|ふたつ}です"
           ],
           "why": "Lisa asks for ケーキを {二つ|ふたつ}.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."

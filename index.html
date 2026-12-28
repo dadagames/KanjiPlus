@@ -1334,6 +1334,7 @@ body.lj .brand i{background:linear-gradient(135deg,#27b3ff,#7a4bf0)}
 .ljtable tr:last-child td{border-bottom:0}
 .ljtable .jp{font-size:17px}
 @media (max-width:560px){/*p52*/.ljtable th,.ljtable td{padding:6px 8px;white-space:normal}.ljtable .jp{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:16px}}
+@media (max-width:560px){/*p144*/.ljtf th,.ljtf td{padding:6px 5px}/*p147*//*p145*/.ljv .ljtf .jp{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:14.5px}.ljtf wbr,.ljts wbr{display:none}/*p146*/.ljts thead{display:none}.ljts,.ljts tbody{display:block}.ljts tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:5px 0}.ljts tr:last-child{border-bottom:0}.ljts td,.ljts tr:last-child td{display:block;border-bottom:0;padding:3px 12px}.ljts td:first-child{grid-column:1/-1;font-weight:600;padding-top:6px}.ljts td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;line-height:1.3;color:var(--ink2);font-weight:600}.ljv .ljts .jp{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}}
 .ljstrip{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:100%}
 .ljstrip .it{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
 .ljstrip .h{background:var(--card2);font-size:13.5px;font-weight:600;padding:5px 11px}
@@ -10278,7 +10279,7 @@ function ljRomMode(){
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
 /* the parts of a test, for the score by part at the end */
-const LJ_V='16';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_V='17';/* raise it when the lesson files change in a way an older page cannot read */
 const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
   ljKjSeal();
@@ -10619,7 +10620,7 @@ function ljBlock(b){
     case'list':return`<ul class="ljul">${(b.items||[]).map(x=>`<li>${ljInline(x)}</li>`).join('')}</ul>`;
     case'tip':case'warn':case'note':case'culture':return`<div class="ljcall lj-${b.k}"><b>${{tip:'Tip',warn:'Watch out',note:'Note',culture:'Culture'}[b.k]}</b><span>${ljInline(b.x)}</span></div>`;
     case'table':if((b.rows||[]).length===1&&(b.head||[]).length>=4){/*p53*/const hd=b.head,r0=b.rows[0];return`<div class="ljstrip" role="list">${hd.map((h,i)=>`<div class="it" role="listitem"><div class="h">${ljAuto(h)}</div><div class="v">${ljAuto(r0[i]==null?'':r0[i])}</div></div>`).join('')}</div>`}
-    return`<div class="ljtw"><table class="ljtable"><thead><tr>${(b.head||[]).map(x=>`<th scope="col">${ljAuto(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(x=>`<td>${ljAuto(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return`<div class="ljtw"><table class="ljtable${b.stack?' ljts':''}${b.fit?' ljtf':''}"><thead><tr>${(b.head||[]).map(x=>`<th scope="col">${ljAuto(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map((x,i)=>`<td${b.stack&&i>0&&(b.head||[])[i]?` data-l="${esc((b.head||[])[i])}"`:''}>${ljAuto(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;/*p144*/
     case'kana':return ljKanaChart(b);
     case'scene':case'chat':return ljBlockScene(b);/*p125*/
     case'mochi':return ljTipBox(b.x);

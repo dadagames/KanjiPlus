@@ -2,7 +2,7 @@
   "id": "6",
   "title": "Home and family",
   "jp": "うちに なにが ありますか",
-  "blurb": "Talk about your home and your family: what there is in a room, who is there and where things are. You learn the two verbs for “there is”, the words for positions (on, under, next to, between), the family words, how to count people and things, and how to say “nothing” and “nobody”. At the end you read about a class photo and work out who stands where.",
+  "blurb": "Talk about your home and your family: what there is in a room, who is there and where things are. You learn the two verbs for “there is”, the words for positions (on, under, next to, between), the family words for your own family and for somebody else’s, how to count people and things, and how to say “nothing” and “nobody”, and you meet 14 more kanji. At the end you read about a class photo and work out who stands where.",
   "story": {
     "when": "November",
     "title": "Rooms, families and photos",
@@ -10,10 +10,12 @@
       "ken",
       "mei",
       "lisa",
+      "john",
+      "sato",
       "tanaka",
       "min"
     ],
-    "line": "Ken visits Mei’s new room, Lisa shows Tanaka-sensei a photo of her family, and Min tells us about the class trip to the park."
+    "line": "Mochi goes missing, Mei’s friends plan her birthday party, and her family joins in by video call. Then Lisa shows Tanaka-sensei a family photo and Min tells us about a class trip."
   },
   "can": [
     "Say what there is in a place and who is there (あります, います)",
@@ -24,7 +26,8 @@
     "Ask “how many?” ({何人|なんにん}, なんまい, なんさつ …) and name the floors of a building",
     "List examples with や, and say “nothing” and “nobody” ({何|なに}も, だれも)",
     "Say what you have (あにが {二人|ふたり} います, {時間|じかん}が ありません)",
-    "Read about a photo and work out who stands where from the clues"
+    "Read about a photo and work out who stands where from the clues",
+    "Recognise 14 more kanji"
   ],
   "kanji": [
     "上",
@@ -48,39 +51,60 @@
       "type": "vocab",
       "title": "Around the house",
       "sub": "Rooms, furniture, animals and plants",
-      "min": 9,
-      "intro": "You already know へや, うち, つくえ, いす and テレビ. These are more words for a home, and for what you see in a garden.",
+      "min": 10,
+      "intro": "You already know へや, うち, つくえ, いす and テレビ. This lesson adds the rest of the home in three short groups: the parts of a house, the things in a room, and the animals, flowers and trees outside. A note or a little story comes after each group, and the long story at the end is a search for Mochi in the share house. It uses あります and います, “there is”: you have met both before, and the next lesson explains them properly, so for now follow the English.",
       "items": [
         {
-          "g": "Parts of a house"
+          "g": "Parts of a house",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "You already know へや (room) and うち (home). This group adds the other parts of a house that you use every day: the kitchen, the entrance hall, the garden, the window and the door. にわ is the garden of a house, so it is small, with a tree or two. A big public garden is a こうえん, a park."
+            }
+          ]
         },
         {
           "jp": "だいどころ",
           "en": "kitchen",
-          "pic": "🍳",
           "ex": {
             "jp": "だいどころで ごはんを つくります。",
             "en": "I cook rice in the kitchen."
           },
           "clue": "Today many people also say キッチン.",
-          "old": "{台所|だいどころ}"
+          "old": "{台所|だいどころ}",
+          "near": [
+            {
+              "a": [
+                "げんかん"
+              ],
+              "title": "That is “entrance hall”.",
+              "say": "だいどころ is the kitchen. げんかん is the entrance hall, where you take off your shoes."
+            }
+          ]
         },
         {
           "jp": "げんかん",
           "en": "entrance hall",
           "note": "The place where you take off your shoes.",
-          "pic": "🚪",
           "ex": {
             "jp": "げんかんで ケンさんに あいました。",
             "en": "I met Ken in the entrance hall."
           },
           "clue": "In a Japanese home you take your shoes off in the げんかん and step up into the house. Never walk into the rooms with shoes on!",
-          "old": "{玄関|げんかん}"
+          "old": "{玄関|げんかん}",
+          "near": [
+            {
+              "a": [
+                "だいどころ"
+              ],
+              "title": "That is “kitchen”.",
+              "say": "げんかん is the entrance hall. だいどころ is the kitchen."
+            }
+          ]
         },
         {
           "jp": "にわ",
           "en": "garden",
-          "pic": "🌳",
           "ex": {
             "jp": "にわで ねこが ねます。",
             "en": "The cat sleeps in the garden."
@@ -90,30 +114,59 @@
         {
           "jp": "まど",
           "en": "window",
-          "pic": "🪟",
           "ex": {
             "jp": "この へやは まどが {大|おお}きいです。",
             "en": "This room has a big window."
           },
-          "old": "{窓|まど}"
+          "old": "{窓|まど}",
+          "near": [
+            {
+              "a": [
+                "ドア"
+              ],
+              "title": "That is “door”.",
+              "say": "まど is “window” and ドア is “door”."
+            }
+          ]
         },
         {
           "jp": "ドア",
           "en": "door",
-          "pic": "🚪",
           "ex": {
             "jp": "ドアは おもいです。",
             "en": "The door is heavy."
           },
-          "clue": "The sliding doors of paper and wood inside a traditional home are called ふすま (between rooms) and しょうじ (to the garden)."
+          "clue": "The sliding doors of paper and wood inside a traditional home are called ふすま (between rooms) and しょうじ (to the garden).",
+          "near": [
+            {
+              "a": [
+                "まど"
+              ],
+              "title": "That is “window”.",
+              "say": "ドア is “door” and まど is “window”."
+            }
+          ]
         },
         {
-          "g": "Furniture and things"
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "The げんかん is the most Japanese part of a house. It is a small area just inside the front door, and its floor is lower than the rest of the house. You take your shoes off there, step up into the house and put on slippers. Shoes never touch the floor of the rooms, because in Japan people sit, eat and often sleep on the floor. It is polite to turn your shoes round so that they point at the door, and then they are ready when you leave. When you visit somebody, you say おじゃまします (“excuse me for coming in”) as you step up. You will use it in a dialogue at the end of this chapter."
+            }
+          ]
+        },
+        {
+          "g": "Things in a room",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "The first three are furniture: ベッド (bed), テーブル (table) and ほんだな (bookshelf). ベッド and テーブル come from English and are written in katakana, but ほんだな is Japanese: ほん (book) and たな (shelf). The other three belong to electricity. {電気|でんき} means “electricity”, and in a room it also means “the light”: {電気|でんき}を つけます, “I turn on the light”. エアコン (air conditioner) and カメラ (camera) are katakana words again. You know both kanji of {電気|でんき} already, from でんわ and てんき."
+            }
+          ]
         },
         {
           "jp": "ベッド",
           "en": "bed",
-          "pic": "🛏️",
           "ex": {
             "jp": "わたしの ベッドは {小|ちい}さいです。",
             "en": "My bed is small."
@@ -123,7 +176,6 @@
         {
           "jp": "テーブル",
           "en": "table",
-          "pic": "🍽️",
           "ex": {
             "jp": "テーブルの {上|うえ}に ケーキが あります。",
             "en": "There is a cake on the table."
@@ -132,7 +184,6 @@
         {
           "jp": "ほんだな",
           "en": "bookshelf",
-          "pic": "📚",
           "ex": {
             "jp": "ほんだなに {本|ほん}が たくさん あります。",
             "en": "There are a lot of books on the bookshelf."
@@ -144,60 +195,86 @@
           "jp": "{電気|でんき}",
           "en": "light; electricity",
           "note": "Read でんき.",
-          "pic": "💡",
           "ex": {
-            "jp": "{電気|でんき}を つけます。",
-            "en": "I turn on the light."
+            "jp": "この へやは {電気|でんき}が あかるいです。",
+            "en": "The light in this room is bright."
           },
           "clue": "{電気|でんき} is “electricity” and also “the light” in a room: {電|でん} (as in {電話|でんわ} and {電車|でんしゃ}) + {気|き} (as in {天気|てんき})."
         },
         {
           "jp": "エアコン",
           "en": "air conditioner",
-          "pic": "❄️",
           "ex": {
-            "jp": "なつは エアコンを つけます。",
-            "en": "In summer I turn on the air conditioner."
+            "jp": "へやに エアコンが あります。",
+            "en": "There is an air conditioner in the room."
           },
           "clue": "Short for “air conditioner”. The same machine also heats the room in winter."
         },
         {
           "jp": "カメラ",
           "en": "camera",
-          "pic": "📷",
           "ex": {
             "jp": "わたしは カメラで しゃしんを とります。",
             "en": "I take photos with a camera."
           }
         },
         {
-          "g": "Animals and plants"
+          "blocks": [
+            {
+              "k": "note",
+              "x": "Look at エアコン: “air conditioner” was cut short into エア and コン. Japanese does this to long English words all the time. Katakana words are also a gift for a learner. If you know the English word, you can often guess the Japanese one, because it is the same word with Japanese sounds. The rule is simple: after every consonant there has to be a vowel, so “bed” becomes ベッド (be-d-do) and “table” becomes テーブル (tē-bu-ru)."
+            }
+          ]
+        },
+        {
+          "g": "Animals, flowers and trees",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Now go outside, into the garden. いぬ is a dog, ねこ is a cat, とり is a bird, はな is a flower and {木|き} is a tree. {木|き} is a kanji that you know from もくようび, Thursday, the day of the tree. Dogs and cats are the two most popular pets in Japan, and a cat on the window sill of a small house with a garden is a picture that you see everywhere."
+            }
+          ]
         },
         {
           "jp": "いぬ",
           "en": "dog",
-          "pic": "🐕",
           "ex": {
             "jp": "いぬは {大|おお}きいです。",
             "en": "The dog is big."
           },
           "clue": "Dogs say わんわん and cats say にゃー in Japanese.",
-          "old": "{犬|いぬ}"
+          "old": "{犬|いぬ}",
+          "near": [
+            {
+              "a": [
+                "ねこ"
+              ],
+              "title": "That is “cat”.",
+              "say": "いぬ is “dog” and ねこ is “cat”."
+            }
+          ]
         },
         {
           "jp": "ねこ",
           "en": "cat",
-          "pic": "🐈",
           "ex": {
             "jp": "うちの ねこの なまえは モチです。",
             "en": "Our cat’s name is Mochi."
           },
-          "old": "{猫|ねこ}"
+          "old": "{猫|ねこ}",
+          "near": [
+            {
+              "a": [
+                "いぬ"
+              ],
+              "title": "That is “dog”.",
+              "say": "ねこ is “cat” and いぬ is “dog”."
+            }
+          ]
         },
         {
           "jp": "とり",
           "en": "bird",
-          "pic": "🐦",
           "ex": {
             "jp": "にわに とりが います。",
             "en": "There is a bird in the garden."
@@ -208,7 +285,6 @@
         {
           "jp": "はな",
           "en": "flower",
-          "pic": "🌸",
           "ex": {
             "jp": "にわの はなは あかいです。",
             "en": "The flowers in the garden are red."
@@ -220,81 +296,192 @@
           "jp": "{木|き}",
           "en": "tree",
           "note": "Read き.",
-          "pic": "🌳",
           "ex": {
             "jp": "{木|き}の {下|した}で ごはんを {食|た}べます。",
             "en": "I eat under a tree."
           },
           "clue": "The same {木|もく} as in もくようび, Thursday: the tree day."
+        },
+        {
+          "blocks": [
+            {
+              "k": "note",
+              "x": "Animals make different sounds in different languages. In Japanese a dog says わんわん, a cat says にゃー and a little bird says ちゅんちゅん. Japanese is full of sound words like these, and people use them in everyday talk, not only in books for children."
+            },
+            {
+              "k": "culture",
+              "x": "Every spring, when the cherry trees flower, Japan has はなみ: はな (flower) and み (from みます, “to look at”). Friends, families and colleagues sit under the trees on a plastic sheet with food and drinks. The flowers last only a week or two, so everybody goes at the same time, and somebody is often sent to the park early in the morning to keep a good place."
+            },
+            {
+              "k": "mochi",
+              "x": "Mochi is a ねこ, and in this lesson she gets her own story. She is white, she sleeps on the sofa, she sits on Ken’s homework, and she has never once come when somebody called her. At dinner time on Thursday evening she disappears."
+            }
+          ]
         }
       ],
-      "tip": "You already know へや, いえ, つくえ and いす. These are the other words you need to talk about a home: **だいどころ** (kitchen), **げんかん** (entrance hall), **にわ** (garden), **まど** (window). In a Japanese home the げんかん is where you take your shoes off, so the rooms stay clean. Mochi’s tip: you will see the animals and plants in a garden here: **いぬ** dog, **ねこ** cat, **とり** bird, **はな** flower, **{木|き}** tree.",
       "scene": {
+        "k": "scene",
         "title": "Where is Mochi?",
-        "setting": "Thursday 31 October, evening. Mochi has not come in for his dinner. Sato-san, Ken and John look for him in the share house.",
         "lines": [
           {
-            "who": "さとう",
-            "jp": "モチが いません！**だいどころ**にも いません。",
-            "en": "Mochi is not here! He is not in the kitchen either."
-          },
-          {
-            "who": "ケン",
-            "jp": "**げんかん**は どうですか。",
-            "en": "What about the entrance hall?"
-          },
-          {
-            "who": "ジョン",
-            "jp": "**げんかん**にも いません。",
-            "en": "He is not in the entrance hall either."
+            "n": "Sato-san comes into the living room with a bowl of cat food in her hand. Ken and John look up from their homework."
           },
           {
             "who": "さとう",
-            "jp": "ケンさんの **ベッド**は？モチは ケンさんの **ベッド**が だいすきです。",
-            "en": "What about Ken’s bed? Mochi loves Ken’s bed."
-          },
-          {
-            "who": "ケン",
-            "jp": "いません。**テーブル**の {下|した}にも いません。",
-            "en": "He is not there. Not under the table either."
-          },
-          {
-            "who": "ジョン",
-            "jp": "**エアコン**の {前|まえ}は？モチは あたたかい ところが すきです。",
-            "en": "What about in front of the air conditioner? Mochi likes warm places."
-          },
-          {
-            "who": "ケン",
-            "jp": "いません。**ほんだな**の {上|うえ}にも いません。",
-            "en": "He is not there. Not on top of the bookshelf either."
+            "jp": "モチが いません！ごはんの {時間|じかん}ですよ。",
+            "en": "Mochi is not here! It is time for her dinner."
           },
           {
             "who": "さとう",
-            "jp": "あっ、**まど**の {外|そと}に **とり**が いますね。**にわ**ですか。",
-            "en": "Oh, there is a bird outside the window. Is it the garden?"
-          },
-          {
-            "who": "ジョン",
-            "jp": "**にわ**に **はな**が あります。**{木|き}**も あります。…**{木|き}**の {上|うえ}に… モチです！",
-            "en": "There are flowers in the garden. And a tree. …On the tree… it is Mochi!"
-          },
-          {
-            "who": "さとう",
-            "jp": "モチ！**ねこ**は **{木|き}**が すきですね。",
-            "en": "Mochi! Cats do like trees."
+            "jp": "**だいどころ**にも **げんかん**にも いません。",
+            "en": "She is not in the kitchen, and she is not in the entrance hall either."
           },
           {
             "who": "ケン",
-            "jp": "**カメラ**で しゃしんを とりましょう。",
-            "en": "Let’s take a photo with the camera."
+            "jp": "わたしの **ベッド**に いませんか。モチは わたしの **ベッド**が だいすきです。",
+            "en": "Is she not on my bed? Mochi loves my bed."
+          },
+          {
+            "n": "Ken runs upstairs. A minute later he comes back, shaking his head."
+          },
+          {
+            "who": "ケン",
+            "jp": "いません。**ほんだな**にも いません。",
+            "en": "She is not there. She is not on the bookshelf either."
           },
           {
             "who": "ジョン",
-            "jp": "もう よるです。**{電気|でんき}**を つけましょう。くらいです。",
-            "en": "It is night already. Let’s turn on the light. It is dark."
+            "jp": "**まど**は どうですか。**ねこ**は **まど**が すきですよ。",
+            "en": "What about the window? Cats like windows."
+          },
+          {
+            "n": "John goes to the window and looks out. It is dark outside, and he can only see the shape of the garden."
+          },
+          {
+            "who": "ジョン",
+            "jp": "あ！**にわ**に **とり**が います。",
+            "en": "Oh! There is a bird in the garden."
+          },
+          {
+            "who": "さとう",
+            "jp": "あ、**とり**と **ねこ**が います！モチです！**{木|き}**に います！",
+            "en": "Oh, there is a bird and a cat! It is Mochi! She is in the tree!"
+          },
+          {
+            "who": "ケン",
+            "jp": "**ねこ**は **{木|き}**が すきですね。**カメラ**で しゃしんを とりましょう！",
+            "en": "Cats do like trees. Let’s take a photo with the camera!"
+          },
+          {
+            "n": "Ken runs to get his camera."
+          },
+          {
+            "who": "ジョン",
+            "jp": "もう よるです。にわは くらいです。**{電気|でんき}**は どこですか。",
+            "en": "It is night already, and the garden is dark. Where is the light switch?"
+          },
+          {
+            "who": "さとう",
+            "jp": "**げんかん**です。わたしが {行|い}きます。",
+            "en": "In the entrance hall. I will go."
+          },
+          {
+            "n": "Sato-san goes to the entrance hall. A moment later the light in the garden comes on. Mochi looks down at the three faces, and she does not look happy."
+          },
+          {
+            "who": "さとう",
+            "jp": "モチ！ごはんですよ！",
+            "en": "Mochi! Dinner!"
+          },
+          {
+            "n": "Mochi yawns and stays exactly where she is. Dinner can wait."
           }
+        ],
+        "setting": "Thursday 31 October, about seven in the evening. Mochi has not come for her dinner. Sato-san, Ken and John look for her in the share house."
+      },
+      "apart": [
+        [
+          "いぬ",
+          "ねこ",
+          "とり"
+        ],
+        [
+          "ベッド",
+          "テーブル",
+          "ほんだな"
+        ],
+        [
+          "だいどころ",
+          "げんかん",
+          "にわ"
+        ],
+        [
+          "まど",
+          "ドア"
         ]
-      }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Why are Sato-san, Ken and John looking around the house?",
+          "opts": [
+            "Mochi has not come for her dinner.",
+            "Ken has lost his camera.",
+            "The light in the garden has gone out.",
+            "Mochi is ill and cannot be found."
+          ],
+          "a": 0,
+          "why": "モチが いません！ごはんの {時間|じかん}ですよ。"
+        },
+        {
+          "t": "mc",
+          "q": "Where has Sato-san already looked when the story starts?",
+          "opts": [
+            "In the kitchen and the entrance hall",
+            "In the garden and the kitchen",
+            "On Ken’s bed and the bookshelf",
+            "At the window and in the garden"
+          ],
+          "a": 0,
+          "why": "だいどころにも げんかんにも いません。"
+        },
+        {
+          "t": "mc",
+          "q": "What does Ken check upstairs?",
+          "opts": [
+            "His bed and his bookshelf",
+            "The kitchen and the entrance hall",
+            "The window and the door",
+            "The garden and the tree"
+          ],
+          "a": 0,
+          "why": "ケンさんの ベッドと ほんだなです。 He says いません twice."
+        },
+        {
+          "t": "mc",
+          "q": "What does John see when he looks out of the window?",
+          "opts": [
+            "A bird in the garden",
+            "A dog in the garden",
+            "Mochi on the window sill",
+            "Nothing at all"
+          ],
+          "a": 0,
+          "why": "にわに とりが います。"
+        },
+        {
+          "t": "mc",
+          "q": "Where is Mochi in the end?",
+          "opts": [
+            "In a tree in the garden",
+            "On Ken’s bed",
+            "In the kitchen",
+            "Behind the door"
+          ],
+          "a": 0,
+          "why": "{木|き}に います！"
+        }
+      ]
     },
     {
       "id": "g1",
@@ -500,6 +687,15 @@
           "en": "There is a cat in the garden.",
           "a": [
             "が"
+          ],
+          "near": [
+            {
+              "a": [
+                "は"
+              ],
+              "title": "は is for something you both know.",
+              "say": "This sentence introduces something new, “there is …”, so it takes が. For something that you both know, you would say Xは Yに います."
+            }
           ]
         },
         {
@@ -508,12 +704,16 @@
           "en": "There is a big park in the town.",
           "a": [
             "この まちに {大|おお}きい こうえんが あります。",
-            "まちに {大|おお}きい こうえんが あります。"
+            "まちに {大|おお}きい こうえんが あります。",
+            "この まちに {大|おお}きな こうえんが あります。",
+            "まちに {大|おお}きな こうえんが あります。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "この {町|まち}に {大|おお}きい {公園|こうえん}が あります。",
-            "{町|まち}に {大|おお}きい {公園|こうえん}が あります。"
+            "{町|まち}に {大|おお}きい {公園|こうえん}が あります。",
+            "この {町|まち}に {大|おお}きな {公園|こうえん}が あります。",
+            "{町|まち}に {大|おお}きな {公園|こうえん}が あります。"
           ]
         },
         {
@@ -522,12 +722,24 @@
           "en": "There is no television in my room.",
           "a": [
             "わたしの へやに テレビが ありません。",
-            "へやに テレビが ありません。"
+            "テレビが わたしの へやに ありません。",
+            "へやに テレビが ありません。",
+            "テレビが へやに ありません。",
+            "わたしの へやには テレビが ありません。",
+            "テレビが わたしの へやには ありません。",
+            "へやには テレビが ありません。",
+            "テレビが へやには ありません。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{私|わたし}の {部屋|へや}に テレビが ありません。",
-            "{部屋|へや}に テレビが ありません。"
+            "テレビが {私|わたし}の {部屋|へや}に ありません。",
+            "{部屋|へや}に テレビが ありません。",
+            "テレビが {部屋|へや}に ありません。",
+            "{私|わたし}の {部屋|へや}には テレビが ありません。",
+            "テレビが {私|わたし}の {部屋|へや}には ありません。",
+            "{部屋|へや}には テレビが ありません。",
+            "テレビが {部屋|へや}には ありません。"
           ]
         },
         {
@@ -535,11 +747,17 @@
           "q": "Say it in Japanese.",
           "en": "Is the teacher in the classroom?",
           "a": [
-            "きょうしつに {先生|せんせい}が いますか。"
+            "きょうしつに {先生|せんせい}が いますか。",
+            "{先生|せんせい}が きょうしつに いますか。",
+            "{先生|せんせい}は きょうしつに いますか。",
+            "きょうしつに {先生|せんせい}は いますか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{教室|きょうしつ}に {先生|せんせい}が いますか。"
+            "{教室|きょうしつ}に {先生|せんせい}が いますか。",
+            "{先生|せんせい}が {教室|きょうしつ}に いますか。",
+            "{先生|せんせい}は {教室|きょうしつ}に いますか。",
+            "{教室|きょうしつ}に {先生|せんせい}は いますか。"
           ]
         },
         {
@@ -549,7 +767,10 @@
           "a": [
             "いいえ、いません。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "いません。"
+          ]
         },
         {
           "t": "mc",
@@ -574,7 +795,16 @@
           ],
           "x": [
             "を",
-            "は"
+            "で"
+          ],
+          "alt": [
+            [
+              "ねこ",
+              "が",
+              "にわ",
+              "に",
+              "います"
+            ]
           ]
         },
         {
@@ -606,107 +836,212 @@
       "type": "vocab",
       "title": "Where?",
       "sub": "Position words and the floors of a building",
-      "min": 9,
-      "intro": "Position words tell where something is: on the desk, behind the door, next to the station. They are nouns, and you meet the pattern in the grammar steps after this one.",
+      "min": 11,
+      "intro": "Position words say where something is: on the desk, behind the door, next to the station. They are nouns, so they always follow the pattern thing + の + position: テーブルの {上|うえ}, literally “the top of the table”. There are four short groups, a scene in a department store and a longer story in the kitchen on the morning of Mei’s birthday. The position words are written with kanji here, and the chapter has a kanji lesson for them after the grammar.",
       "items": [
         {
-          "g": "Up, down, in and out"
+          "g": "Above, below, inside, outside",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Position words say where something is. In Japanese they are nouns, so they take の like any other noun: テーブルの {上|うえ} is literally “the top of the table”, and it means “on the table”. This group has the four basic ones, in two pairs of opposites: {上|うえ} (above, on) and {下|した} (below, under), {中|なか} (inside) and {外|そと} (outside). Learn each pair together, and the other one comes for free."
+            }
+          ]
         },
         {
           "jp": "{上|うえ}",
           "en": "on, above, top",
           "note": "Read うえ.",
-          "pic": "⬆️",
           "ex": {
             "jp": "テーブルの {上|うえ}に ケーキが あります。",
             "en": "There is a cake on the table."
           },
-          "clue": "{上|うえ} and {下|した} are pictures: a line with a small mark above it, or below it."
+          "clue": "{上|うえ} and {下|した} are pictures: a line with a small mark above it, or below it.",
+          "near": [
+            {
+              "a": [
+                "した",
+                "下"
+              ],
+              "title": "That is “below”.",
+              "say": "うえ is “above, on”. した is its opposite, “below, under”."
+            }
+          ]
         },
         {
           "jp": "{下|した}",
           "en": "under, below, bottom",
           "note": "Read した.",
-          "pic": "⬇️",
           "ex": {
             "jp": "ベッドの {下|した}に ねこが います。",
             "en": "There is a cat under the bed."
-          }
+          },
+          "near": [
+            {
+              "a": [
+                "うえ",
+                "上"
+              ],
+              "title": "That is “above”.",
+              "say": "した is “below, under”. うえ is its opposite, “above, on”."
+            }
+          ]
         },
         {
           "jp": "{中|なか}",
           "en": "inside, in the middle",
           "note": "Read なか.",
-          "pic": "🎯",
           "ex": {
             "jp": "かばんの {中|なか}に {本|ほん}が あります。",
             "en": "There is a book in the bag."
           },
-          "clue": "A line straight through a box: right in the middle."
+          "clue": "A line straight through a box: right in the middle.",
+          "near": [
+            {
+              "a": [
+                "そと",
+                "外"
+              ],
+              "title": "That is “outside”.",
+              "say": "なか is “inside”. そと is its opposite, “outside”."
+            }
+          ]
         },
         {
           "jp": "{外|そと}",
           "en": "outside",
           "note": "Read そと.",
-          "pic": "🌳",
           "ex": {
             "jp": "まどの {外|そと}に {木|き}が あります。",
             "en": "There is a tree outside the window."
           },
-          "clue": "The opposite of {中|なか}."
+          "clue": "The opposite of {中|なか}.",
+          "near": [
+            {
+              "a": [
+                "なか",
+                "中"
+              ],
+              "title": "That is “inside”.",
+              "say": "そと is “outside”. なか is its opposite, “inside”."
+            }
+          ]
         },
         {
-          "g": "Front, back and sides"
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "{外|そと} has a famous partner: うち, “inside”, which you know as “home”. Japanese divides the world into うち (your own group: your family, your company, your class) and そと (everybody else), and the language changes with it. In a few lessons you meet the family words, and you will see exactly how: one word for your own father, and another one for somebody else’s father."
+            }
+          ]
+        },
+        {
+          "g": "In front, behind and beside",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Now the places around something. {前|まえ} is “in front of” and {後|うし}ろ is “behind”: a pair of opposites again. よこ is “beside”, and となり is “next to” as well, but となり is used for things of the same kind that stand in a row: the next house, the next seat, the room next door. よこ is for anything that stands beside something else, such as a lamp beside a bed."
+            }
+          ]
         },
         {
           "jp": "{前|まえ}",
           "en": "in front of, before",
-          "note": "Read まえ. In chapter 1 you saw it in {午前|ごぜん}, “a.m.”.",
-          "pic": "➡️",
+          "note": "Read まえ.",
           "ex": {
             "jp": "えきの {前|まえ}で あいましょう。",
             "en": "Let’s meet in front of the station."
           },
-          "clue": "You know it from なまえ, name. It also means “before” in time: {三時|さんじ}の {前|まえ}に, “before three o’clock”."
+          "clue": "You know it from なまえ, name. It also means “before” in time: {三時|さんじ}の {前|まえ}に, “before three o’clock”.",
+          "near": [
+            {
+              "a": [
+                "うしろ"
+              ],
+              "title": "That is “behind”.",
+              "say": "まえ is “in front of”. うしろ is its opposite, “behind”."
+            }
+          ]
         },
         {
           "jp": "{後|うし}ろ",
           "en": "behind, back",
           "note": "Read うしろ.",
-          "pic": "⬅️",
           "ex": {
             "jp": "わたしの {後|うし}ろに だれが いますか。",
             "en": "Who is behind me?"
           },
-          "clue": "The {後|うし} is the same as in ごご, the afternoon: the part that comes after."
+          "clue": "The first kanji, {後|うし}, is the same one as in ごご, “p.m.”: the time that comes after noon, and here the place that comes after.",
+          "near": [
+            {
+              "a": [
+                "まえ",
+                "前"
+              ],
+              "title": "That is “in front of”.",
+              "say": "うしろ is “behind”. まえ is its opposite, “in front of”."
+            }
+          ]
         },
         {
           "jp": "よこ",
           "en": "beside, next to, the side",
-          "pic": "↔️",
           "ex": {
             "jp": "ケンさんの よこに ジョンさんが います。",
             "en": "John is beside Ken."
           },
-          "old": "{横|よこ}"
+          "old": "{横|よこ}",
+          "near": [
+            {
+              "a": [
+                "となり"
+              ],
+              "title": "That is “next to” for things of one kind.",
+              "say": "となり is for things of the same kind in a row, like the next room. よこ is for anything beside something else."
+            }
+          ]
         },
         {
           "jp": "となり",
           "en": "next door, next to",
           "note": "It is for things of the same kind: となりの へや is the room next door.",
-          "pic": "🏘️",
           "ex": {
             "jp": "わたしの となりに リサさんが います。",
             "en": "Lisa is next to me."
           },
           "clue": "For things of the same kind in a row: the next house, the next seat. For anything else beside you use よこ.",
-          "old": "{隣|となり}"
+          "old": "{隣|となり}",
+          "near": [
+            {
+              "a": [
+                "よこ"
+              ],
+              "title": "That is “beside”.",
+              "say": "よこ is “beside” in general. となり is for things of the same kind in a row, like the room next door."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "When you move into a new home in Japan, it is the custom to greet the neighbours. People bring a small gift, often a towel or some sweets, to the flat next door (the となり) and to the ones above and below, and say a few words at the door. A good start with the neighbours makes life in a small building much easier."
+            }
+          ]
+        },
+        {
+          "g": "Between, near, right and left",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "{間|あいだ} means “between”: A と B の {間|あいだ}, “between A and B”. ちかく is “near” or “the neighbourhood”. It is a noun made from the adjective ちかい that you know, so it works like the other position words: えきの ちかく, “near the station”. The last two are {右|みぎ} (right) and {左|ひだり} (left)."
+            }
+          ]
         },
         {
           "jp": "{間|あいだ}",
           "en": "between, space between",
           "note": "Read あいだ.",
-          "pic": "🪜",
           "ex": {
             "jp": "えきと {学校|がっこう}の {間|あいだ}に こうえんが あります。",
             "en": "There is a park between the station and the school."
@@ -716,57 +1051,124 @@
         {
           "jp": "ちかく",
           "en": "near, the neighbourhood",
-          "note": "It comes from ちかい.",
-          "pic": "📍",
+          "note": "It is a noun, made from the adjective ちかい.",
           "ex": {
             "jp": "えきの ちかくに みせが あります。",
             "en": "There is a shop near the station."
           },
           "clue": "It comes from the adjective ちかい.",
-          "old": "{近|ちか}く"
-        },
-        {
-          "g": "Right and left"
+          "old": "{近|ちか}く",
+          "near": [
+            {
+              "a": [
+                "ちかい"
+              ],
+              "title": "That is the adjective.",
+              "say": "ちかい is the adjective “near”. The noun that follows えきの is ちかく: えきの ちかく."
+            }
+          ]
         },
         {
           "jp": "{右|みぎ}",
           "en": "right",
           "note": "Read みぎ.",
-          "pic": "👉",
           "ex": {
             "jp": "トイレは {右|みぎ}です。",
             "en": "The toilet is on the right."
           },
-          "clue": "The right has a little square at the bottom: a mouth. You eat with your right hand."
+          "clue": "The right has a little square at the bottom: a mouth. You eat with your right hand.",
+          "near": [
+            {
+              "a": [
+                "ひだり",
+                "左"
+              ],
+              "title": "That is “left”.",
+              "say": "みぎ is “right”. ひだり is “left”."
+            }
+          ]
         },
         {
           "jp": "{左|ひだり}",
           "en": "left",
           "note": "Read ひだり.",
-          "pic": "👈",
           "ex": {
             "jp": "{左|ひだり}は ジョンさんの へやです。",
             "en": "On the left is John’s room."
           },
-          "clue": "The left has a shape like a capital I at the bottom, like a tool. The left hand holds the tool."
+          "clue": "The left has a shape like a capital I at the bottom, like a tool. The left hand holds the tool.",
+          "near": [
+            {
+              "a": [
+                "みぎ",
+                "右"
+              ],
+              "title": "That is “right”.",
+              "say": "ひだり is “left”. みぎ is “right”."
+            }
+          ]
         },
         {
-          "g": "Floors of a building"
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "Japan drives on the left, as Britain does, so the steering wheel of a Japanese car is on the {右|みぎ}. Escalators have a rule of their own. In Tokyo people stand on the {左|ひだり} and leave the {右|みぎ} free for people in a hurry, and in Osaka it is the other way round. The railway companies ask everybody to stand still on both sides, but many people still do not."
+            }
+          ]
+        },
+        {
+          "g": "The floors of a building",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Floors use the counter かい. It follows the numbers that you know, with two sound changes: the first floor is いっかい, with a small っ, and from the third floor on かい turns into がい. なんがい is “which floor?”. Japan counts floors like America: the いっかい is the ground floor. In Britain the first floor is the one above the ground floor, so a British first floor is a Japanese にかい."
+            },
+            {
+              "k": "table",
+              "fit": true,
+              "head": [
+                "",
+                "Japanese",
+                "What changes"
+              ],
+              "rows": [
+                [
+                  "1st floor",
+                  "いっかい",
+                  "small っ"
+                ],
+                [
+                  "2nd floor",
+                  "にかい",
+                  "nothing"
+                ],
+                [
+                  "3rd floor",
+                  "さんがい",
+                  "かい becomes がい"
+                ],
+                [
+                  "which floor?",
+                  "なんがい",
+                  "かい becomes がい"
+                ]
+              ]
+            }
+          ]
         },
         {
           "jp": "いっかい",
           "en": "first floor, ground floor",
-          "pic": "🏢",
           "ex": {
             "jp": "だいどころは いっかいです。",
             "en": "The kitchen is on the first floor."
           },
-          "old": "{一階|いっかい}"
+          "old": "{一階|いっかい}",
+          "note": "The first floor, which is the ground floor in Japan. Special: a small っ."
         },
         {
           "jp": "にかい",
           "en": "second floor",
-          "pic": "🪜",
           "ex": {
             "jp": "わたしの へやは にかいです。",
             "en": "My room is on the second floor."
@@ -777,9 +1179,8 @@
           "jp": "さんがい",
           "en": "third floor",
           "note": "Special: かい turns into がい.",
-          "pic": "🏬",
           "ex": {
-            "jp": "デパートの さんがいに ほんやが あります。",
+            "jp": "デパートの さんがいに ほんの みせが あります。",
             "en": "There is a bookshop on the third floor of the department store."
           },
           "clue": "Special: かい turns into がい: さんがい.",
@@ -788,38 +1189,126 @@
         {
           "jp": "なんがい",
           "en": "which floor?",
-          "pic": "❓",
           "ex": {
             "jp": "トイレは なんがいですか。",
             "en": "Which floor is the toilet on?"
           },
           "old": "{何階|なんがい}"
+        },
+        {
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "A Japanese department store is a world of its own. The food hall is usually in the basement, the clothes and bags are on the floors in the middle, and the restaurants are on the top floor. A sign next to the lift tells you what is on every floor, which makes it a good place to practise the floor words."
+            },
+            {
+              "k": "scene",
+              "title": "At the department store",
+              "lines": [
+                {
+                  "n": "The shop is big and bright. Lisa and Min stand in front of a sign with the floors of the shop. A shop assistant stands next to it."
+                },
+                {
+                  "who": "リサ",
+                  "jp": "すみません。かばんの みせは **なんがい**ですか。",
+                  "en": "Excuse me. Which floor is the bag shop on?"
+                },
+                {
+                  "who": "みせの人",
+                  "jp": "かばんの みせは **にかい**です。**いっかい**は くつの みせです。**さんがい**は ほんの みせです。",
+                  "en": "The bag shop is on the second floor. The first floor is the shoe shop, and the third floor is the bookshop."
+                },
+                {
+                  "who": "ミン",
+                  "jp": "リサさん、ほんも いいですね。メイさんは ほんが すきです。",
+                  "en": "Lisa, a book would be nice too. Mei likes books."
+                },
+                {
+                  "who": "リサ",
+                  "jp": "でも メイさんの ほんだなには ほんが たくさん あります。かばんに しましょう。",
+                  "en": "But Mei already has lots of books on her bookshelf. Let’s get a bag."
+                },
+                {
+                  "n": "They go up to the second floor. There are two bag shops side by side, one on the right and one on the left."
+                },
+                {
+                  "who": "ミン",
+                  "jp": "**みぎ**の みせは {高|たか}いですね。",
+                  "en": "The shop on the right is expensive."
+                },
+                {
+                  "who": "リサ",
+                  "jp": "**ひだり**の みせは やすいですよ。あの あかい かばんは どうですか。",
+                  "en": "The shop on the left is cheap. What about that red bag?"
+                },
+                {
+                  "who": "ミン",
+                  "jp": "かわいいですね！メイさんの かばんは ふるいです。",
+                  "en": "Cute! Mei’s bag is old."
+                },
+                {
+                  "who": "リサ",
+                  "jp": "じゃあ、これに しましょう。",
+                  "en": "Then let’s take this one."
+                },
+                {
+                  "n": "Lisa pays, and the assistant puts the bag into a paper bag with a ribbon."
+                }
+              ],
+              "setting": "Friday 1 November, after class. Lisa and Min are in a department store near the station. They want to buy a birthday present for Mei, and they have no idea what to buy."
+            }
+          ]
         }
       ],
-      "tip": "Position words are nouns, so the pattern is always the same: **the thing you measure from + の + position**. テーブル**の** {上|うえ} is “the top of the table”, so “on the table”. You will see this pattern in the grammar steps next. For floors, only two change: **さんがい** (3rd floor) and **なんがい** (which floor?), where かい turns into がい. Mochi’s tip: the **いっかい** in Japan is the ground floor, as in America. In Britain it is the first floor up.",
       "scene": {
+        "k": "scene",
         "title": "A cake for Mei",
-        "setting": "Saturday 2 November, morning. It is Mei’s birthday. Ken is baking her a cake in the share house kitchen, and John helps him. Ken cannot find anything.",
         "lines": [
           {
-            "who": "ケン",
-            "jp": "{今日|きょう}は メイさんの おたんじょうびです。ケーキを つくります！たまごは どこですか。",
-            "en": "Today is Mei’s birthday. I am making a cake! Where are the eggs?"
-          },
-          {
-            "who": "ジョン",
-            "jp": "れいぞうこの **{中|なか}**です。",
-            "en": "In the fridge."
+            "n": "Ken stands in the kitchen in a big apron. The table is full of bowls and bags, and a recipe lies open next to the cooker."
           },
           {
             "who": "ケン",
-            "jp": "ぎゅうにゅうは？",
-            "en": "And the milk?"
+            "jp": "{今日|きょう}は メイさんの おたんじょうびです。ケーキを つくります！",
+            "en": "Today is Mei’s birthday. I am making a cake!"
           },
           {
-            "who": "ジョン",
-            "jp": "れいぞうこの **よこ**です。…いいえ、テーブルの **{上|うえ}**です。",
-            "en": "Beside the fridge… no, on the table."
+            "who": "さとう",
+            "jp": "いいですね。おいしい ケーキを つくりましょう。",
+            "en": "Good. Let’s make a delicious cake."
+          },
+          {
+            "who": "ケン",
+            "jp": "さとうさん、たまごは どこですか。",
+            "en": "Sato-san, where are the eggs?"
+          },
+          {
+            "who": "さとう",
+            "jp": "ケンさんの かばんの **{中|なか}**ですよ。",
+            "en": "In your bag."
+          },
+          {
+            "who": "ケン",
+            "jp": "かばんは どこですか。",
+            "en": "And where is my bag?"
+          },
+          {
+            "who": "さとう",
+            "jp": "げんかんの **{外|そと}**です！",
+            "en": "Outside the front door!"
+          },
+          {
+            "n": "Ken runs to the front door and comes back with a heavy bag."
+          },
+          {
+            "who": "ケン",
+            "jp": "あ、ありました！ぎゅうにゅうは？",
+            "en": "Oh, here they are! And the milk?"
+          },
+          {
+            "who": "さとう",
+            "jp": "まどの **よこ**… いいえ、テーブルの **{上|うえ}**です。",
+            "en": "Beside the window… no, on the table."
           },
           {
             "who": "ケン",
@@ -827,47 +1316,155 @@
             "en": "And the apples?"
           },
           {
-            "who": "ジョン",
+            "who": "さとう",
             "jp": "ケンさんの **{前|まえ}**です！",
-            "en": "In front of you!"
+            "en": "Right in front of you!"
           },
           {
             "who": "ケン",
-            "jp": "あっ。ボールは どこですか。",
+            "jp": "あ。ボールは どこですか。",
             "en": "Oh. Where is the bowl?"
           },
           {
-            "who": "ジョン",
-            "jp": "テーブルの **{下|した}**です。…いいえ、ケンさんの **{後|うし}ろ**です！",
+            "who": "さとう",
+            "jp": "テーブルの **{下|した}**… いいえ、ケンさんの **{後|うし}**ろです！",
             "en": "Under the table… no, behind you!"
           },
           {
-            "who": "ケン",
-            "jp": "プレゼントは わたしの へやです。ジョンさんの へやの **となり**です。",
-            "en": "The present is in my room. Next to John’s room."
+            "n": "Ken turns round. The big bowl is on the chair behind him. Sato-san laughs."
           },
           {
-            "who": "ジョン",
-            "jp": "ケンさんの へやは **なんがい**ですか。",
-            "en": "Which floor is your room on?"
+            "who": "さとう",
+            "jp": "ケンさん、メイさんの プレゼントは？",
+            "en": "Ken, what about Mei’s present?"
           },
           {
             "who": "ケン",
-            "jp": "**にかい**です。**{右|みぎ}**の ドアです。ジョンさんの へやは **{左|ひだり}**ですね。",
-            "en": "The second floor. The door on the right. And John’s room is on the left."
+            "jp": "わたしの へやです。**にかい**の **{右|みぎ}**の ドアです。ジョンさんの へやの **となり**です。",
+            "en": "It is in my room. The door on the right on the second floor, next to John’s room."
           },
           {
-            "who": "ジョン",
-            "jp": "はい。{学校|がっこう}と えきの **{間|あいだ}**に ケーキの みせが ありますよ。**ちかく**ですから、かいに {行|い}きましょうか。",
-            "en": "Yes. There is a cake shop between the school and the station. It is near, so shall we go and buy one?"
+            "who": "さとう",
+            "jp": "ジョンさんの へやは **{左|ひだり}**ですね。",
+            "en": "So John’s room is the one on the left."
+          },
+          {
+            "n": "Sato-san looks at the clock, and then at the pile of bowls on the table."
+          },
+          {
+            "who": "さとう",
+            "jp": "ケーキの みせは えきと {学校|がっこう}の **{間|あいだ}**に ありますよ。えきの **ちかく**です。かいに いきましょうか。",
+            "en": "There is a cake shop between the station and the school. It is near the station. Shall we go and buy one?"
           },
           {
             "who": "ケン",
             "jp": "いいえ！わたしが つくります！",
-            "en": "No! I will make it!"
+            "en": "No! I will make it myself!"
           }
+        ],
+        "setting": "Saturday 2 November, ten in the morning. It is Mei’s birthday, and there is a party in the share house this evening. John is at work in the supermarket, so Sato-san helps Ken to bake the cake. Ken cannot find anything."
+      },
+      "apart": [
+        [
+          "上",
+          "下"
+        ],
+        [
+          "中",
+          "外"
+        ],
+        [
+          "前",
+          "後ろ"
+        ],
+        [
+          "よこ",
+          "となり"
+        ],
+        [
+          "右",
+          "左"
+        ],
+        [
+          "いっかい",
+          "にかい",
+          "さんがい"
         ]
-      }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "On which floor of the department store is the bag shop?",
+          "opts": [
+            "On the second floor",
+            "On the first floor",
+            "On the third floor",
+            "In the basement"
+          ],
+          "a": 0,
+          "why": "かばんの みせは にかいです。 The first floor is the shoe shop, the third floor is the bookshop."
+        },
+        {
+          "t": "mc",
+          "q": "Which of the two bag shops is the cheaper one?",
+          "opts": [
+            "The one on the left",
+            "The one on the right",
+            "The one on the first floor",
+            "They cost the same"
+          ],
+          "a": 0,
+          "why": "みぎの みせは {高|たか}いです。ひだりの みせは やすいです。"
+        },
+        {
+          "t": "mc",
+          "q": "Where does Ken find the eggs?",
+          "opts": [
+            "In his bag, which is outside the front door",
+            "On the table, next to the milk",
+            "Under the table",
+            "Behind Ken, on a chair"
+          ],
+          "a": 0,
+          "why": "たまごは ケンさんの かばんの {中|なか}です。かばんは げんかんの {外|そと}です。"
+        },
+        {
+          "t": "mc",
+          "q": "Where is the big bowl?",
+          "opts": [
+            "Behind Ken",
+            "Under the table",
+            "In front of Ken",
+            "Beside the window"
+          ],
+          "a": 0,
+          "why": "テーブルの {下|した}… いいえ、ケンさんの {後|うし}ろです！ Sato-san corrects herself."
+        },
+        {
+          "t": "mc",
+          "q": "Where is Mei’s present?",
+          "opts": [
+            "In Ken’s room on the second floor, next to John’s room",
+            "In John’s room, on the left",
+            "On the table in the kitchen",
+            "Outside the front door"
+          ],
+          "a": 0,
+          "why": "わたしの へやです。にかいの {右|みぎ}の ドアです。ジョンさんの へやの となりです。"
+        },
+        {
+          "t": "mc",
+          "q": "Where is the cake shop?",
+          "opts": [
+            "Between the station and the school",
+            "Next to the supermarket",
+            "In front of the school",
+            "Behind the station"
+          ],
+          "a": 0,
+          "why": "ケーキの みせは えきと {学校|がっこう}の {間|あいだ}に あります。"
+        }
+      ]
     },
     {
       "id": "g2",
@@ -1068,11 +1665,13 @@
           "q": "Say it in Japanese.",
           "en": "There is a book on the desk.",
           "a": [
-            "つくえの {上|うえ}に {本|ほん}が あります。"
+            "つくえの {上|うえ}に {本|ほん}が あります。",
+            "{本|ほん}が つくえの {上|うえ}に あります。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{机|つくえ}の {上|うえ}に {本|ほん}が あります。"
+            "{机|つくえ}の {上|うえ}に {本|ほん}が あります。",
+            "{本|ほん}が {机|つくえ}の {上|うえ}に あります。"
           ]
         },
         {
@@ -1080,11 +1679,13 @@
           "q": "Say it in Japanese.",
           "en": "There is a cat under the chair.",
           "a": [
-            "いすの {下|した}に ねこが います。"
+            "いすの {下|した}に ねこが います。",
+            "ねこが いすの {下|した}に います。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{椅子|いす}の {下|した}に {猫|ねこ}が います。"
+            "{椅子|いす}の {下|した}に {猫|ねこ}が います。",
+            "{猫|ねこ}が {椅子|いす}の {下|した}に います。"
           ]
         },
         {
@@ -1092,11 +1693,13 @@
           "q": "Say it in Japanese.",
           "en": "There is a park in front of the school.",
           "a": [
-            "{学校|がっこう}の {前|まえ}に こうえんが あります。"
+            "{学校|がっこう}の {前|まえ}に こうえんが あります。",
+            "こうえんが {学校|がっこう}の {前|まえ}に あります。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{学校|がっこう}の {前|まえ}に {公園|こうえん}が あります。"
+            "{学校|がっこう}の {前|まえ}に {公園|こうえん}が あります。",
+            "{公園|こうえん}が {学校|がっこう}の {前|まえ}に あります。"
           ]
         },
         {
@@ -1104,11 +1707,13 @@
           "q": "Say it in Japanese.",
           "en": "There is a shop near the station.",
           "a": [
-            "えきの ちかくに みせが あります。"
+            "えきの ちかくに みせが あります。",
+            "みせが えきの ちかくに あります。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{駅|えき}の {近|ちか}くに {店|みせ}が あります。"
+            "{駅|えき}の {近|ちか}くに {店|みせ}が あります。",
+            "{店|みせ}が {駅|えき}の {近|ちか}くに あります。"
           ]
         },
         {
@@ -1157,6 +1762,17 @@
           "x": [
             "で",
             "を"
+          ],
+          "alt": [
+            [
+              "ぎんこう",
+              "が",
+              "ゆうびんきょく",
+              "の",
+              "となり",
+              "に",
+              "あります"
+            ]
           ]
         },
         {
@@ -1346,6 +1962,15 @@
           "en": "The cat is under the chair.",
           "a": [
             "は"
+          ],
+          "near": [
+            {
+              "a": [
+                "が"
+              ],
+              "title": "That would be “there is a cat under the chair”.",
+              "say": "Here the cat is a topic that both of you know: “the cat is under the chair”. That needs は. The particle が introduces something new: いすの 下に ねこが います, “there is a cat under the chair”."
+            }
           ]
         },
         {
@@ -1355,6 +1980,15 @@
           "en": "There is a cat in the garden.",
           "a": [
             "が"
+          ],
+          "near": [
+            {
+              "a": [
+                "は"
+              ],
+              "title": "は is for something you both know.",
+              "say": "This sentence introduces something new, “there is …”, so it takes が. For something that you both know, you would say Xは Yに います."
+            }
           ]
         },
         {
@@ -1371,11 +2005,15 @@
           "q": "Say it in Japanese.",
           "en": "Where is the cat?",
           "a": [
-            "ねこは どこに いますか。"
+            "ねこは どこに いますか。",
+            "どこに ねこは いますか。",
+            "ねこは どこですか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{猫|ねこ}は どこに いますか。"
+            "{猫|ねこ}は どこに いますか。",
+            "どこに {猫|ねこ}は いますか。",
+            "{猫|ねこ}は どこですか。"
           ]
         },
         {
@@ -1383,11 +2021,13 @@
           "q": "Say it in Japanese.",
           "en": "The station is over there.",
           "a": [
-            "えきは あそこです。"
+            "えきは あそこです。",
+            "えきは あそこに あります。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{駅|えき}は あそこです。"
+            "{駅|えき}は あそこです。",
+            "{駅|えき}は あそこに あります。"
           ]
         },
         {
@@ -1395,11 +2035,13 @@
           "q": "Say it in Japanese.",
           "en": "The teacher is in the classroom.",
           "a": [
-            "{先生|せんせい}は きょうしつに います。"
+            "{先生|せんせい}は きょうしつに います。",
+            "きょうしつに {先生|せんせい}は います。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{先生|せんせい}は {教室|きょうしつ}に います。"
+            "{先生|せんせい}は {教室|きょうしつ}に います。",
+            "{教室|きょうしつ}に {先生|せんせい}は います。"
           ]
         },
         {
@@ -1407,11 +2049,15 @@
           "q": "Say it in Japanese.",
           "en": "The toilet is on the second floor.",
           "a": [
-            "トイレは にかいに あります。"
+            "トイレは にかいに あります。",
+            "にかいに トイレは あります。",
+            "トイレは にかいです。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "トイレは {二階|にかい}に あります。"
+            "トイレは {二階|にかい}に あります。",
+            "{二階|にかい}に トイレは あります。",
+            "トイレは {二階|にかい}です。"
           ]
         },
         {
@@ -1454,8 +2100,8 @@
             "か"
           ],
           "x": [
-            "に",
-            "が"
+            "を",
+            "で"
           ]
         },
         {
@@ -1493,67 +2139,617 @@
       ]
     },
     {
+      "id": "j1",
+      "type": "kanji",
+      "title": "Kanji for places and directions",
+      "sub": "9 of the 14 kanji of this chapter, one by one",
+      "min": 9,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "This chapter has 14 kanji, so there are two kanji steps. This first one has nine kanji for places and directions: {上|うえ} (up), {下|した} (down), {中|なか} (inside), {外|そと} (outside), {前|まえ} (in front), {後|うし}ろ (behind), {左|ひだり} (left) and {右|みぎ} (right), and one odd one out, {午|ご}, which you need for the time words ごぜん and ごご. You have met all of them in the word lessons. Learn them in pairs: {上|うえ} and {下|した}, {中|なか} and {外|そと}, {前|まえ} and {後|うし}ろ, {左|ひだり} and {右|みぎ}."
+        },
+        {
+          "k": "h",
+          "x": "Up, down, inside and outside"
+        },
+        {
+          "k": "kj",
+          "c": "上",
+          "m": "up, above, on",
+          "on": "ジョウ",
+          "kun": "うえ・あ(がる)",
+          "x": "A line with a small mark above it: something that is above. On its own it is {上|うえ}, as in テーブルの {上|うえ}, “on the table”. In a few words that you meet later it is じょう.",
+          "w": [
+            {
+              "jp": "{上|うえ}",
+              "en": "above, on"
+            },
+            {
+              "jp": "テーブルの {上|うえ}",
+              "en": "on the table"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "下",
+          "m": "down, below, under",
+          "on": "カ・ゲ",
+          "kun": "した・さ(がる)",
+          "x": "The same picture the other way round: a line with a small mark below it. It is {下|した} on its own, as in ベッドの {下|した}, “under the bed”. In ください you will sometimes see {下|くだ}さい, but most people write ください in kana.",
+          "w": [
+            {
+              "jp": "{下|した}",
+              "en": "below, under"
+            },
+            {
+              "jp": "ベッドの {下|した}",
+              "en": "under the bed"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "中",
+          "m": "inside, middle",
+          "on": "チュウ",
+          "kun": "なか",
+          "x": "A line straight through the middle of a box: right in the middle, so “inside”. On its own it is {中|なか}, as in かばんの {中|なか}. In words with other kanji it is ちゅう, as in {中国|ちゅうごく}, the “middle country”. That is the Japanese name of China, where Mei comes from.",
+          "w": [
+            {
+              "jp": "{中|なか}",
+              "en": "inside"
+            },
+            {
+              "jp": "かばんの {中|なか}",
+              "en": "in the bag"
+            },
+            {
+              "jp": "{中国|ちゅうごく}",
+              "en": "China"
+            }
+          ]
+        },
+        {
+          "k": "mochi",
+          "x": "Mochi’s favourite kanji is {中|なか}. She is happiest inside a box, inside a bag or inside Ken’s guitar case: anywhere that she can be {中|なか}."
+        },
+        {
+          "k": "kj",
+          "c": "外",
+          "m": "outside",
+          "on": "ガイ",
+          "kun": "そと・ほか",
+          "x": "The opposite of {中|なか}. It is {外|そと} on its own and がい in words like {外国|がいこく}, “a foreign country”. A {外国人|がいこくじん} is a foreigner, and that is what Ken, Lisa and Anna are in Japan.",
+          "w": [
+            {
+              "jp": "{外|そと}",
+              "en": "outside"
+            },
+            {
+              "jp": "{外国|がいこく}",
+              "en": "foreign country"
+            },
+            {
+              "jp": "{外国人|がいこくじん}",
+              "en": "foreigner"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Before, after and noon"
+        },
+        {
+          "k": "kj",
+          "c": "前",
+          "m": "in front, before",
+          "on": "ゼン",
+          "kun": "まえ",
+          "x": "Read {前|まえ}. It means a place (“in front of the station”) and a time (“before three o’clock”). That is why {午前|ごぜん} means “before noon”.",
+          "w": [
+            {
+              "jp": "{前|まえ}",
+              "en": "in front of, before"
+            },
+            {
+              "jp": "{三時|さんじ}の {前|まえ}",
+              "en": "before three o’clock"
+            },
+            {
+              "jp": "{午前|ごぜん}",
+              "en": "a.m."
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "後",
+          "m": "behind, after",
+          "on": "ゴ・コウ",
+          "kun": "うし(ろ)・あと",
+          "x": "The partner of {前|まえ}: it means “behind” and “after”. It is {後|うし}ろ for the place, and {後|ご} in {午後|ごご}, “after noon”.",
+          "w": [
+            {
+              "jp": "{後|うし}ろ",
+              "en": "behind"
+            },
+            {
+              "jp": "{午後|ごご}",
+              "en": "p.m., afternoon"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "午",
+          "m": "noon",
+          "on": "ゴ",
+          "x": "In the old Chinese clock the day was cut into twelve double hours, and each one had an animal. Noon belonged to the horse, written {午|ご}. So {午|ご} means “noon”. Put {前|ぜん} or {後|ご} after it: {午前|ごぜん} is “a.m.” and {午後|ごご} is “p.m.”.",
+          "w": [
+            {
+              "jp": "{午前|ごぜん}",
+              "en": "a.m., before noon"
+            },
+            {
+              "jp": "{午後|ごご}",
+              "en": "p.m., after noon"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Left and right"
+        },
+        {
+          "k": "kj",
+          "c": "左",
+          "m": "left",
+          "on": "サ",
+          "kun": "ひだり",
+          "x": "Read {左|ひだり}. The bottom of the kanji is a shape like a capital I: a tool. Most people hold a tool in the right hand and the work in the left.",
+          "w": [
+            {
+              "jp": "{左|ひだり}",
+              "en": "left"
+            },
+            {
+              "jp": "{左|ひだり}の ドア",
+              "en": "the door on the left"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "右",
+          "m": "right",
+          "on": "ウ・ユウ",
+          "kun": "みぎ",
+          "x": "Read {右|みぎ}. The bottom of the kanji is a little square: a mouth, and most people eat with the right hand. So {右|みぎ} has a mouth at the bottom, and {左|ひだり} has a tool.",
+          "w": [
+            {
+              "jp": "{右|みぎ}",
+              "en": "right"
+            },
+            {
+              "jp": "{右|みぎ}の ドア",
+              "en": "the door on the right"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{上|うえ}",
+          "plain": 1,
+          "a": [
+            "うえ"
+          ],
+          "more": [
+            "上"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{後|うし}ろ",
+          "plain": 1,
+          "a": [
+            "うしろ"
+          ],
+          "more": [
+            "後ろ"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “left”?",
+          "opts": [
+            "左",
+            "中",
+            "右",
+            "下"
+          ],
+          "a": 0,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{下|した}",
+          "plain": 1,
+          "a": [
+            "した"
+          ],
+          "more": [
+            "下"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{中国|ちゅうごく}",
+          "plain": 1,
+          "a": [
+            "ちゅうごく"
+          ],
+          "more": [
+            "中国"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{外国人|がいこくじん}",
+          "plain": 1,
+          "a": [
+            "がいこくじん"
+          ],
+          "more": [
+            "外国人"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{外|そと}",
+          "plain": 1,
+          "a": [
+            "そと"
+          ],
+          "more": [
+            "外"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{午|ご}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "noon",
+            "left",
+            "right",
+            "down, below, under"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{中|なか}",
+          "plain": 1,
+          "a": [
+            "なか"
+          ],
+          "more": [
+            "中"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{右|みぎ}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "right",
+            "inside, middle",
+            "up, above, on",
+            "left"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “down, below, under”?",
+          "opts": [
+            "下",
+            "左",
+            "前",
+            "右"
+          ],
+          "a": 0,
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{前|まえ}",
+          "plain": 1,
+          "a": [
+            "まえ"
+          ],
+          "more": [
+            "前"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{右|みぎ}",
+          "plain": 1,
+          "a": [
+            "みぎ"
+          ],
+          "more": [
+            "右"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{上|うえ}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "up, above, on",
+            "down, below, under",
+            "in front, before",
+            "noon"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{左|ひだり}",
+          "plain": 1,
+          "a": [
+            "ひだり"
+          ],
+          "more": [
+            "左"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “outside”?",
+          "opts": [
+            "外",
+            "上",
+            "前",
+            "下"
+          ],
+          "a": 0,
+          "big": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “behind, after”?",
+          "opts": [
+            "後",
+            "下",
+            "左",
+            "前"
+          ],
+          "a": 0,
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kanji with their meanings.",
+          "pairs": [
+            [
+              "下",
+              "down, below, under"
+            ],
+            [
+              "外",
+              "outside"
+            ],
+            [
+              "午",
+              "noon"
+            ],
+            [
+              "右",
+              "right"
+            ],
+            [
+              "上",
+              "up, above, on"
+            ],
+            [
+              "前",
+              "in front, before"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{午前|ごぜん}",
+          "plain": 1,
+          "a": [
+            "ごぜん"
+          ],
+          "more": [
+            "午前"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{前|まえ}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "in front, before",
+            "right",
+            "behind, after",
+            "noon"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{午後|ごご}",
+          "plain": 1,
+          "a": [
+            "ごご"
+          ],
+          "more": [
+            "午後"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{中|なか}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "inside, middle",
+            "left",
+            "right",
+            "outside"
+          ],
+          "a": 0
+        }
+      ],
+      "kanji": [
+        "上",
+        "下",
+        "中",
+        "外",
+        "前",
+        "後",
+        "午",
+        "左",
+        "右"
+      ]
+    },
+    {
       "id": "v3",
       "type": "vocab",
       "title": "Counting things and people",
       "sub": "The counters you need most",
-      "min": 10,
-      "intro": "In chapter 2 you counted things with **{一つ|ひとつ}, {二つ|ふたつ}, {三つ|みっつ}**. Japanese also has a **counter** for each kind of thing: a number joined to a short word. The counters of this step are the ones you use every day. The number comes first, and a few sounds change, so the changes are marked. For anything you cannot count with a counter, **〜つ** is always there.",
+      "min": 11,
+      "intro": "In chapter 2 you counted things with ひとつ, ふたつ, みっつ. Japanese also has a counter for each kind of thing: a short word that comes after the number. This lesson has six short groups with one or two counters each, a note after most of them, and a longer story: the shopping list for Mei’s birthday party. A few sounds change when you join a number and a counter, but they change in patterns, and you only have to learn each pattern once.",
       "items": [
         {
-          "g": "People: {人|ひと}"
+          "g": "Counting people",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Start with the counter that you need most: people. Counting people has two special words, ひとり (one person) and ふたり (two people), that you simply have to learn. From three on it is easy: the number and にん, so さんにん, ごにん, ろくにん. There is one trap: four people is よにん, not よんにん. And なんにん means “how many people?”. ひとり also means “alone”: ひとりで {行|い}きました, “I went alone”."
+            }
+          ]
         },
         {
           "jp": "{一人|ひとり}",
           "en": "one person",
-          "note": "Read ひとり. Special.",
-          "pic": "☝️",
+          "note": "Read ひとり. A special word.",
           "ex": {
             "jp": "わたしは {一人|ひとり}で {行|い}きました。",
             "en": "I went alone."
           },
-          "clue": "Special: ひとり. {一人|ひとり}で also means “alone”."
+          "clue": "Special: ひとり. {一人|ひとり}で also means “alone”.",
+          "near": [
+            {
+              "a": [
+                "いちにん"
+              ],
+              "title": "Not いちにん.",
+              "say": "One person is ひとり, a special word that you simply learn. From three on it is the number and にん."
+            }
+          ]
         },
         {
           "jp": "{二人|ふたり}",
           "en": "two people",
-          "note": "Read ふたり. Special.",
-          "pic": "✌️",
+          "note": "Read ふたり. A special word.",
           "ex": {
             "jp": "{二人|ふたり}で きょうとへ {行|い}きました。",
             "en": "The two of us went to Kyoto."
           },
-          "clue": "Special: ふたり."
+          "clue": "Special: ふたり.",
+          "near": [
+            {
+              "a": [
+                "ににん"
+              ],
+              "title": "Not ににん.",
+              "say": "Two people is ふたり, a special word. From three on it is the number and にん."
+            }
+          ]
         },
         {
           "jp": "{三人|さんにん}",
           "en": "three people",
           "note": "Read さんにん. From three on, you say the number and にん. Careful: {四人|よにん} is よにん.",
-          "pic": "👨‍👩‍👦",
           "ex": {
             "jp": "{三人|さんにん}で えいがを {見|み}ます。",
             "en": "The three of us watch a film."
           },
-          "clue": "From here on it is regular, with one trap: four people is よにん, not よんにん."
+          "clue": "From here on it is regular, with one trap: four people is よにん, not よんにん.",
+          "near": [
+            {
+              "a": [
+                "さんひと"
+              ],
+              "title": "Not さんひと.",
+              "say": "From three on it is the number and にん: さんにん."
+            }
+          ]
         },
         {
           "jp": "{何人|なんにん}",
           "en": "how many people?",
           "note": "Read なんにん.",
-          "pic": "❓",
           "ex": {
             "jp": "クラスに {何人|なんにん} いますか。",
             "en": "How many people are in the class?"
           }
         },
         {
-          "g": "Flat things: まい"
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "The first question at the door of a restaurant is always how many people you are. You answer with the counter, and you usually show it with your fingers too: ふたりです. Practise it: it is the most useful sentence in this lesson, and you will use it again and again."
+            }
+          ]
+        },
+        {
+          "g": "Flat things and machines",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Japanese has a counter for every kind of thing, a short word that goes after the number. English does the same, but only for a few things: a pair of shoes, a slice of bread, a cup of tea. Two counters have no sound changes at all. まい counts flat, thin things: paper, tickets, plates, photos and shirts. だい counts machines: cars, bicycles, computers, cameras and televisions. Both follow the numbers you know: いちまい, にまい, さんまい, and いちだい, にだい, さんだい. なんまい and なんだい mean “how many?”."
+            }
+          ]
         },
         {
           "jp": "いちまい",
           "en": "one sheet",
           "note": "まい counts flat things: paper, tickets, photos, shirts.",
-          "pic": "📄",
           "ex": {
             "jp": "かみを いちまい ください。",
             "en": "One sheet of paper, please."
@@ -1563,7 +2759,6 @@
         {
           "jp": "にまい",
           "en": "two sheets",
-          "pic": "🎫",
           "ex": {
             "jp": "きっぷを にまい かいました。",
             "en": "I bought two tickets."
@@ -1574,7 +2769,6 @@
         {
           "jp": "なんまい",
           "en": "how many sheets?",
-          "pic": "❓",
           "ex": {
             "jp": "しゃしんを なんまい とりましたか。",
             "en": "How many photos did you take?"
@@ -1582,105 +2776,9 @@
           "old": "{何枚|なんまい}"
         },
         {
-          "g": "Long thin things: {本|ほん}"
-        },
-        {
-          "jp": "{一本|いっぽん}",
-          "en": "one long thing",
-          "note": "Read いっぽん. {本|ほん} counts pens, bottles, umbrellas and trees. Special: ほん turns into ぽん.",
-          "pic": "🖊️",
-          "ex": {
-            "jp": "ペンを {一本|いっぽん} かいました。",
-            "en": "I bought a pen."
-          },
-          "clue": "Long, thin things: pens, bottles, trees, umbrellas, trains, even a phone call."
-        },
-        {
-          "jp": "{二本|にほん}",
-          "en": "two long things",
-          "note": "Read にほん.",
-          "pic": "🍾",
-          "ex": {
-            "jp": "ジュースを {二本|にほん} かいました。",
-            "en": "I bought two bottles of juice."
-          }
-        },
-        {
-          "jp": "{三本|さんぼん}",
-          "en": "three long things",
-          "note": "Read さんぼん. Special: ほん turns into ぼん.",
-          "pic": "🌲",
-          "ex": {
-            "jp": "{木|き}が {三本|さんぼん} あります。",
-            "en": "There are three trees."
-          },
-          "clue": "Special: ほん turns into ぼん: say sam-bon."
-        },
-        {
-          "jp": "{何本|なんぼん}",
-          "en": "how many long things?",
-          "note": "Read なんぼん.",
-          "pic": "❓",
-          "ex": {
-            "jp": "かさは {何本|なんぼん} ありますか。",
-            "en": "How many umbrellas are there?"
-          }
-        },
-        {
-          "g": "Small animals: ひき"
-        },
-        {
-          "jp": "いっぴき",
-          "en": "one small animal",
-          "note": "ひき counts cats, dogs, fish and insects. Special.",
-          "pic": "🐱",
-          "ex": {
-            "jp": "ねこが いっぴき います。",
-            "en": "There is one cat."
-          },
-          "clue": "Small animals: cats, dogs, fish, even insects.",
-          "old": "{一匹|いっぴき}"
-        },
-        {
-          "jp": "にひき",
-          "en": "two small animals",
-          "pic": "🐟",
-          "ex": {
-            "jp": "さかなが にひき います。",
-            "en": "There are two fish."
-          },
-          "old": "{二匹|にひき}"
-        },
-        {
-          "jp": "さんびき",
-          "en": "three small animals",
-          "note": "Special: ひき turns into びき.",
-          "pic": "🐶",
-          "ex": {
-            "jp": "いぬが さんびき います。",
-            "en": "There are three dogs."
-          },
-          "clue": "Special: ひき turns into びき: さんびき.",
-          "old": "{三匹|さんびき}"
-        },
-        {
-          "jp": "なんびき",
-          "en": "how many small animals?",
-          "pic": "❓",
-          "ex": {
-            "jp": "ねこは なんびき いますか。",
-            "en": "How many cats are there?"
-          },
-          "old": "{何匹|なんびき}"
-        },
-        {
-          "g": "Machines and vehicles: だい"
-        },
-        {
           "jp": "いちだい",
           "en": "one machine",
-          "note": "だい counts cars, bicycles, televisions and computers.",
-          "pic": "🚲",
+          "note": "だい counts machines: cars, bicycles, cameras, computers and televisions.",
           "ex": {
             "jp": "じてんしゃを いちだい かいました。",
             "en": "I bought a bicycle."
@@ -1691,7 +2789,6 @@
         {
           "jp": "なんだい",
           "en": "how many machines?",
-          "pic": "❓",
           "ex": {
             "jp": "{車|くるま}は なんだい ありますか。",
             "en": "How many cars are there?"
@@ -1699,24 +2796,199 @@
           "old": "{何台|なんだい}"
         },
         {
-          "g": "Books: さつ"
+          "g": "Long, thin things",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "ほん counts long, thin things: pens, bottles, umbrellas, trees, and even trains and phone calls. This one has sound changes, and they follow a pattern. After 1 the ほん turns into ぽん, with a small っ in front: いっぽん. After 3 and after なん it turns into ぼん: さんぼん, なんぼん. After 2 it stays the same: にほん. A trap: the ほん of “book” is a different word, even though it is written with the same kanji. Books have a counter of their own, and you meet it in a moment."
+            }
+          ]
+        },
+        {
+          "jp": "{一本|いっぽん}",
+          "en": "one long thing",
+          "note": "Read いっぽん. {本|ほん} counts pens, bottles, umbrellas and trees. Special: ほん turns into ぽん.",
+          "ex": {
+            "jp": "ペンを {一本|いっぽん} かいました。",
+            "en": "I bought a pen."
+          },
+          "clue": "Long, thin things: pens, bottles, trees, umbrellas, trains, even a phone call.",
+          "near": [
+            {
+              "a": [
+                "いちほん"
+              ],
+              "title": "Not いちほん.",
+              "say": "After 1 the ほん turns into ぽん, with a small っ: いっぽん."
+            }
+          ]
+        },
+        {
+          "jp": "{二本|にほん}",
+          "en": "two long things",
+          "note": "Read にほん.",
+          "ex": {
+            "jp": "ジュースを {二本|にほん} かいました。",
+            "en": "I bought two bottles of juice."
+          }
+        },
+        {
+          "jp": "{三本|さんぼん}",
+          "en": "three long things",
+          "note": "Read さんぼん. Special: ほん turns into ぼん.",
+          "ex": {
+            "jp": "{木|き}が {三本|さんぼん} あります。",
+            "en": "There are three trees."
+          },
+          "clue": "Special: ほん turns into ぼん: say sam-bon.",
+          "near": [
+            {
+              "a": [
+                "さんほん"
+              ],
+              "title": "Not さんほん.",
+              "say": "After 3 the ほん turns into ぼん: さんぼん."
+            }
+          ]
+        },
+        {
+          "jp": "{何本|なんぼん}",
+          "en": "how many long things?",
+          "note": "Read なんぼん.",
+          "ex": {
+            "jp": "かさは {何本|なんぼん} ありますか。",
+            "en": "How many umbrellas are there?"
+          },
+          "near": [
+            {
+              "a": [
+                "なんほん"
+              ],
+              "title": "Not なんほん.",
+              "say": "After なん the ほん turns into ぼん: なんぼん."
+            }
+          ]
+        },
+        {
+          "g": "Small animals",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "ひき counts small animals: cats, dogs, fish and insects. It follows exactly the same pattern as ほん: after 1 the h turns into p (いっぴき), after 3 and なん it turns into b (さんびき, なんびき), and after 2 it stays (にひき). You only have to learn the pattern once."
+            }
+          ]
+        },
+        {
+          "jp": "いっぴき",
+          "en": "one small animal",
+          "note": "ひき counts cats, dogs, fish and insects. Special.",
+          "ex": {
+            "jp": "ねこが いっぴき います。",
+            "en": "There is one cat."
+          },
+          "clue": "Small animals: cats, dogs, fish, even insects.",
+          "old": "{一匹|いっぴき}",
+          "near": [
+            {
+              "a": [
+                "いちひき"
+              ],
+              "title": "Not いちひき.",
+              "say": "After 1 the ひき turns into ぴき, with a small っ: いっぴき."
+            }
+          ]
+        },
+        {
+          "jp": "にひき",
+          "en": "two small animals",
+          "ex": {
+            "jp": "さかなが にひき います。",
+            "en": "There are two fish."
+          },
+          "old": "{二匹|にひき}"
+        },
+        {
+          "jp": "さんびき",
+          "en": "three small animals",
+          "note": "Special: ひき turns into びき.",
+          "ex": {
+            "jp": "いぬが さんびき います。",
+            "en": "There are three dogs."
+          },
+          "clue": "Special: ひき turns into びき: さんびき.",
+          "old": "{三匹|さんびき}",
+          "near": [
+            {
+              "a": [
+                "さんひき"
+              ],
+              "title": "Not さんひき.",
+              "say": "After 3 the ひき turns into びき: さんびき."
+            }
+          ]
+        },
+        {
+          "jp": "なんびき",
+          "en": "how many small animals?",
+          "ex": {
+            "jp": "ねこは なんびき いますか。",
+            "en": "How many cats are there?"
+          },
+          "old": "{何匹|なんびき}",
+          "near": [
+            {
+              "a": [
+                "なんひき"
+              ],
+              "title": "Not なんひき.",
+              "say": "After なん the ひき turns into びき: なんびき."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "k": "mochi",
+              "x": "Mochi is a ねこ, so when somebody asks how many cats there are in the share house, the answer is いっぴきです. She is the only one, and she thinks that is exactly right."
+            },
+            {
+              "k": "note",
+              "x": "Big animals, such as horses and cows, and birds have other counters, and you do not need them yet. A popular story says that rabbits are counted like birds, with the counter わ, because Buddhist monks who were not allowed to eat four-legged animals decided that a rabbit was a bird."
+            }
+          ]
+        },
+        {
+          "g": "Books and small things",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "さつ counts books and things that are bound like a book: notebooks and magazines. こ counts small things, usually round ones: eggs, apples, sweets, even stones. Both take a small っ after 1: いっさつ and いっこ. After that they are regular: にさつ, にこ, なんさつ, なんこ."
+            }
+          ]
         },
         {
           "jp": "いっさつ",
           "en": "one book",
           "note": "Special.",
-          "pic": "📕",
           "ex": {
             "jp": "{本|ほん}を いっさつ よみました。",
             "en": "I read one book."
           },
           "clue": "Special: いっさつ, with a quick stop between the two.",
-          "old": "{一冊|いっさつ}"
+          "old": "{一冊|いっさつ}",
+          "near": [
+            {
+              "a": [
+                "いちさつ"
+              ],
+              "title": "Not いちさつ.",
+              "say": "After 1 the さつ gets a small っ: いっさつ."
+            }
+          ]
         },
         {
           "jp": "にさつ",
           "en": "two books",
-          "pic": "📚",
           "ex": {
             "jp": "じしょを にさつ かいました。",
             "en": "I bought two dictionaries."
@@ -1726,7 +2998,6 @@
         {
           "jp": "なんさつ",
           "en": "how many books?",
-          "pic": "❓",
           "ex": {
             "jp": "{本|ほん}は なんさつ ありますか。",
             "en": "How many books are there?"
@@ -1734,24 +3005,28 @@
           "old": "{何冊|なんさつ}"
         },
         {
-          "g": "Small things: こ"
-        },
-        {
           "jp": "いっこ",
           "en": "one piece",
           "note": "こ counts small round things: apples, eggs, sweets.",
-          "pic": "🥚",
           "ex": {
             "jp": "たまごを いっこ {食|た}べました。",
             "en": "I ate one egg."
           },
           "clue": "こ is the general counter for small things: eggs, apples, sweets.",
-          "old": "{一個|いっこ}"
+          "old": "{一個|いっこ}",
+          "near": [
+            {
+              "a": [
+                "いちこ"
+              ],
+              "title": "Not いちこ.",
+              "say": "After 1 the こ gets a small っ: いっこ."
+            }
+          ]
         },
         {
           "jp": "にこ",
           "en": "two pieces",
-          "pic": "🍎",
           "ex": {
             "jp": "りんごを にこ かいました。",
             "en": "I bought two apples."
@@ -1761,7 +3036,6 @@
         {
           "jp": "なんこ",
           "en": "how many pieces?",
-          "pic": "❓",
           "ex": {
             "jp": "ケーキは なんこ ありますか。",
             "en": "How many cakes are there?"
@@ -1769,24 +3043,45 @@
           "old": "{何個|なんこ}"
         },
         {
-          "g": "Cups and glasses: はい"
+          "blocks": [
+            {
+              "k": "tip",
+              "x": "If you do not know the counter for something, you can always fall back on the numbers from chapter 2: ひとつ, ふたつ, みっつ. They work for almost anything, and nobody will mind. Counters are a good thing to learn slowly, one at a time."
+            }
+          ]
+        },
+        {
+          "g": "Cups and glasses",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "はい counts cups and glasses of a drink, and also bowls of soup or rice. It follows the same pattern as ほん and ひき: いっぱい, にはい, さんばい, なんばい. So いっぱい has two meanings: “one cup” and “full”, as in かばんが いっぱいです, “the bag is full”. The sentence tells you which one is meant."
+            }
+          ]
         },
         {
           "jp": "いっぱい",
           "en": "one cup",
           "note": "はい counts cups and glasses of a drink.",
-          "pic": "☕",
           "ex": {
             "jp": "コーヒーを いっぱい のみました。",
             "en": "I drank a cup of coffee."
           },
-          "clue": "いっぱい also means “full”: おなかが いっぱいです is “I am full”. The sentence tells you which.",
-          "old": "{一杯|いっぱい}"
+          "clue": "いっぱい also means “full”: かばんが いっぱいです is “the bag is full”. The sentence tells you which one is meant.",
+          "old": "{一杯|いっぱい}",
+          "near": [
+            {
+              "a": [
+                "いちはい"
+              ],
+              "title": "Not いちはい.",
+              "say": "After 1 the はい turns into ぱい, with a small っ: いっぱい."
+            }
+          ]
         },
         {
           "jp": "にはい",
           "en": "two cups",
-          "pic": "🍵",
           "ex": {
             "jp": "おちゃを にはい のみました。",
             "en": "I drank two cups of tea."
@@ -1797,30 +3092,129 @@
           "jp": "さんばい",
           "en": "three cups",
           "note": "Special: はい turns into ばい.",
-          "pic": "🍺",
           "ex": {
             "jp": "ビールを さんばい のみました。",
             "en": "I drank three glasses of beer."
           },
           "clue": "Special: はい turns into ばい. The same sound is in かんぱい, “cheers”, the empty-the-cup toast.",
-          "old": "{三杯|さんばい}"
+          "old": "{三杯|さんばい}",
+          "near": [
+            {
+              "a": [
+                "さんはい"
+              ],
+              "title": "Not さんはい.",
+              "say": "After 3 the はい turns into ばい: さんばい."
+            }
+          ]
         },
         {
           "jp": "なんばい",
           "en": "how many cups?",
-          "pic": "❓",
           "ex": {
             "jp": "おちゃを なんばい のみましたか。",
             "en": "How many cups of tea did you drink?"
           },
-          "old": "{何杯|なんばい}"
+          "old": "{何杯|なんばい}",
+          "near": [
+            {
+              "a": [
+                "なんはい"
+              ],
+              "title": "Not なんはい.",
+              "say": "After なん the はい turns into ばい: なんばい."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "k": "culture",
+              "x": "At a party, before anybody drinks, somebody lifts a glass and says かんぱい! (“cheers”). The はい is the same word as in さんばい: it means “a cup”, and the first part means “dry”, so you empty the cup. In a group it is polite to wait until everybody has a drink, and to pour for the person next to you before you pour for yourself."
+            },
+            {
+              "k": "p",
+              "x": "Here are all eight counters together. Do not learn the table by heart: read it once, then learn the story that follows, and come back to the table whenever you are not sure. The h-counters (ほん, ひき, はい) all change in the same way."
+            },
+            {
+              "k": "table",
+              "stack": true,
+              "head": [
+                "Counter",
+                "1",
+                "2",
+                "3",
+                "How many?"
+              ],
+              "rows": [
+                [
+                  "にん (people)",
+                  "ひとり",
+                  "ふたり",
+                  "さんにん",
+                  "なんにん"
+                ],
+                [
+                  "まい (flat things)",
+                  "いちまい",
+                  "にまい",
+                  "さんまい",
+                  "なんまい"
+                ],
+                [
+                  "ほん (long things)",
+                  "いっぽん",
+                  "にほん",
+                  "さんぼん",
+                  "なんぼん"
+                ],
+                [
+                  "ひき (small animals)",
+                  "いっぴき",
+                  "にひき",
+                  "さんびき",
+                  "なんびき"
+                ],
+                [
+                  "だい (machines)",
+                  "いちだい",
+                  "にだい",
+                  "さんだい",
+                  "なんだい"
+                ],
+                [
+                  "さつ (books)",
+                  "いっさつ",
+                  "にさつ",
+                  "さんさつ",
+                  "なんさつ"
+                ],
+                [
+                  "こ (small things)",
+                  "いっこ",
+                  "にこ",
+                  "さんこ",
+                  "なんこ"
+                ],
+                [
+                  "はい (cups)",
+                  "いっぱい",
+                  "にはい",
+                  "さんばい",
+                  "なんばい"
+                ]
+              ]
+            }
+          ]
         }
       ],
-      "tip": "A counter is a number plus a short word that says what kind of thing you count, like “three **sheets** of paper” or “two **cups** of tea” in English. Learn the short word as a shape: **{人|にん}** people, **まい** flat things, **{本|ほん}** long thin things, **ひき** small animals, **だい** machines, **さつ** books, **こ** small round things, **はい** cups. A few sounds change, and the changes are marked. Mochi’s tip: Mochi is **いっぴき**, a tiny animal. Everything you cannot count with a counter you can count with つ.",
       "scene": {
+        "k": "scene",
         "title": "A long shopping list",
-        "setting": "Friday 1 November, afternoon. Mei’s birthday party is tomorrow evening. Ken, John and Lisa are at the supermarket with a very long list.",
         "lines": [
+          {
+            "n": "John pushes the trolley. Ken holds the list, and Lisa reads it over his shoulder."
+          },
           {
             "who": "リサ",
             "jp": "パーティーに **{何人|なんにん}** {来|き}ますか。",
@@ -1828,51 +3222,198 @@
           },
           {
             "who": "ケン",
-            "jp": "メイさんと アンナさんと ミンさんで **{三人|さんにん}**。わたしたちも **{三人|さんにん}**です。",
-            "en": "Mei, Anna and Min: three. The three of us make three more."
+            "jp": "メイさんと アンナさんと ミンさんで **{三人|さんにん}**です。わたしたちも **{三人|さんにん}**です。",
+            "en": "Mei, Anna and Min make three people. We are three people too."
           },
           {
             "who": "ジョン",
             "jp": "ぜんぶで {六人|ろくにん}ですね。ジュースは **{何本|なんぼん}**ですか。",
-            "en": "Six in all. How many bottles of juice?"
+            "en": "Six people in all. How many bottles of juice?"
           },
           {
             "who": "ケン",
-            "jp": "**{三本|さんぼん}**です。たまごは **にこ**で いいですね。",
-            "en": "Three. And two eggs will do."
+            "jp": "**{三本|さんぼん}**です。",
+            "en": "Three bottles."
+          },
+          {
+            "n": "They stop in front of the eggs. Ken takes one small box and puts it into the trolley."
+          },
+          {
+            "who": "ケン",
+            "jp": "たまごは **にこ**で いいですね。",
+            "en": "Two eggs will be fine."
           },
           {
             "who": "ジョン",
-            "jp": "ケーキに たまごが **にこ**ですか。すくないですね。",
-            "en": "Two eggs for a cake? That is not many."
+            "jp": "ケーキに たまごが **にこ**ですか。すくないですよ。",
+            "en": "Only two eggs for a cake? That is not many."
+          },
+          {
+            "who": "ケン",
+            "jp": "だいじょうぶです！",
+            "en": "It is all right!"
           },
           {
             "who": "リサ",
             "jp": "おさらは **なんまい**ですか。",
-            "en": "How many plates?"
+            "en": "How many plates do we need?"
           },
           {
             "who": "ケン",
-            "jp": "{六|ろく}まいです。それから プレゼントは {本|ほん}を **いっさつ**。",
-            "en": "Six. And for a present, one book."
+            "jp": "{六|ろく}まいです。それから カードも **いちまい**。",
+            "en": "Six. And a card too: one."
           },
           {
             "who": "リサ",
-            "jp": "いいですね。ここで コーヒーを **いっぱい** のみましょう。",
-            "en": "Good. Let’s have a cup of coffee here."
+            "jp": "カードは わたしが {書|か}きます。",
+            "en": "I will write the card."
+          },
+          {
+            "n": "It is already seven, and the shop is full of people on their way home from work. Near the entrance there is a small coffee machine."
           },
           {
             "who": "ジョン",
-            "jp": "しゃしんも たくさん とりましょう。カメラは **いちだい**で いいですね。",
+            "jp": "あそこの コーヒーは やすいですよ。**いっぱい** のみましょう。",
+            "en": "The coffee over there is cheap. Let’s have a cup."
+          },
+          {
+            "who": "ケン",
+            "jp": "いいですね。",
+            "en": "Good idea."
+          },
+          {
+            "who": "ジョン",
+            "jp": "しゃしんも たくさん とりましょう。**カメラ**は **いちだい**で いいですね。",
             "en": "Let’s take lots of photos too. One camera will do."
           },
           {
             "who": "ケン",
-            "jp": "モチの おやつも かいましょう。**いっぴき**ですから、ちょっとで いいです。",
-            "en": "Let’s buy treats for Mochi too. There is only one of him, so a little will do."
+            "jp": "モチの おやつも かいましょう。",
+            "en": "Let’s buy some treats for Mochi too."
+          },
+          {
+            "who": "ジョン",
+            "jp": "うちの **ねこ**は **いっぴき**です。おやつは ちょっとで いいですよ。",
+            "en": "We only have one cat. A few treats are enough."
+          },
+          {
+            "n": "John puts a small bag of fish snacks into the trolley. Back in the share house somebody is already waiting at the door, sure that it is for her."
           }
+        ],
+        "setting": "Friday 1 November, six in the evening. Mei’s birthday party is tomorrow. Ken, John and Lisa are in the supermarket where John works on Saturdays. They have a very long shopping list."
+      },
+      "apart": [
+        [
+          "一人",
+          "二人",
+          "三人"
+        ],
+        [
+          "いちまい",
+          "にまい"
+        ],
+        [
+          "一本",
+          "二本",
+          "三本"
+        ],
+        [
+          "いっぴき",
+          "にひき",
+          "さんびき"
+        ],
+        [
+          "いちだい",
+          "なんだい"
+        ],
+        [
+          "いっさつ",
+          "にさつ"
+        ],
+        [
+          "いっこ",
+          "にこ"
+        ],
+        [
+          "いっぱい",
+          "にはい",
+          "さんばい"
         ]
-      }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "How many people will be at the party?",
+          "opts": [
+            "Six",
+            "Three",
+            "Four",
+            "Seven"
+          ],
+          "a": 0,
+          "why": "メイさんと アンナさんと ミンさんで {三人|さんにん}。わたしたちも {三人|さんにん}。ぜんぶで {六人|ろくにん}です。"
+        },
+        {
+          "t": "mc",
+          "q": "How many bottles of juice do they buy?",
+          "opts": [
+            "Three",
+            "Six",
+            "Two",
+            "One"
+          ],
+          "a": 0,
+          "why": "ジュースは {三本|さんぼん}です。"
+        },
+        {
+          "t": "mc",
+          "q": "How many eggs does Ken take, and what does John think?",
+          "opts": [
+            "Two eggs, and John thinks that is not many",
+            "Two eggs, and John thinks that is too many",
+            "Six eggs, and John thinks that is plenty",
+            "One egg, and John agrees"
+          ],
+          "a": 0,
+          "why": "たまごは にこです。 John says すくないですよ, “that is not many”."
+        },
+        {
+          "t": "mc",
+          "q": "What do they buy six of, and what do they buy one of?",
+          "opts": [
+            "Six plates and one card",
+            "Six cards and one plate",
+            "Six plates and one camera",
+            "Six bottles and one card"
+          ],
+          "a": 0,
+          "why": "おさらは {六|ろく}まいです。カードは いちまいです。"
+        },
+        {
+          "t": "mc",
+          "q": "How many cameras do they need for the photos?",
+          "opts": [
+            "One",
+            "Two",
+            "Three",
+            "Six"
+          ],
+          "a": 0,
+          "why": "カメラは いちだいで いいですね。"
+        },
+        {
+          "t": "mc",
+          "q": "Why does John buy only a few treats for Mochi?",
+          "opts": [
+            "There is only one cat in the house.",
+            "Mochi does not like treats.",
+            "The treats are very expensive.",
+            "Mochi is not at home."
+          ],
+          "a": 0,
+          "why": "うちの ねこは いっぴきです。おやつは ちょっとで いいですよ。"
+        }
+      ]
     },
     {
       "id": "g4",
@@ -2135,11 +3676,15 @@
           "q": "Say it in Japanese.",
           "en": "Two tickets, please.",
           "a": [
-            "きっぷを にまい ください。"
+            "きっぷを にまい ください。",
+            "きっぷを ふたつ ください。",
+            "きっぷ にまい ください。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{切符|きっぷ}を {二枚|にまい} ください。"
+            "{切符|きっぷ}を {二枚|にまい} ください。",
+            "{切符|きっぷ}を {二|ふた}つ ください。",
+            "{切符|きっぷ} {二枚|にまい} ください。"
           ]
         },
         {
@@ -2148,12 +3693,16 @@
           "en": "I bought three apples.",
           "a": [
             "わたしは りんごを さんこ かいました。",
-            "りんごを さんこ かいました。"
+            "りんごを さんこ かいました。",
+            "りんごを みっつ かいました。",
+            "わたしは りんごを みっつ かいました。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{私|わたし}は りんごを {三個|さんこ} {買|か}いました。",
-            "りんごを {三個|さんこ} {買|か}いました。"
+            "りんごを {三個|さんこ} {買|か}いました。",
+            "りんごを {三|みっ}つ {買|か}いました。",
+            "私は りんごを {三|みっ}つ {買|か}いました。"
           ]
         },
         {
@@ -2162,12 +3711,16 @@
           "en": "I drank two cups of coffee.",
           "a": [
             "わたしは コーヒーを にはい のみました。",
-            "コーヒーを にはい のみました。"
+            "コーヒーを にはい のみました。",
+            "コーヒーを ふたつ のみました。",
+            "わたしは コーヒーを ふたつ のみました。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{私|わたし}は コーヒーを {二杯|にはい} {飲|の}みました。",
-            "コーヒーを {二杯|にはい} {飲|の}みました。"
+            "コーヒーを {二杯|にはい} {飲|の}みました。",
+            "コーヒーを {二|ふた}つ {飲|の}みました。",
+            "私は コーヒーを {二|ふた}つ {飲|の}みました。"
           ]
         },
         {
@@ -2175,7 +3728,8 @@
           "q": "Say it in Japanese.",
           "en": "How many students are there?",
           "a": [
-            "{学生|がくせい}が {何人|なんにん} いますか。"
+            "{学生|がくせい}が {何人|なんにん} いますか。",
+            "{学生|がくせい}は {何人|なんにん} いますか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
@@ -2227,7 +3781,17 @@
           ],
           "x": [
             "を",
-            "は"
+            "で"
+          ],
+          "alt": [
+            [
+              "ねこ",
+              "が",
+              "さんびき",
+              "にわ",
+              "に",
+              "います"
+            ]
           ]
         },
         {
@@ -2413,12 +3977,24 @@
           "en": "There is nothing in the room.",
           "a": [
             "この へやに {何|なに}も ありません。",
-            "へやに {何|なに}も ありません。"
+            "{何|なに}も この へやに ありません。",
+            "へやに {何|なに}も ありません。",
+            "{何|なに}も へやに ありません。",
+            "この へやには {何|なに}も ありません。",
+            "{何|なに}も この へやには ありません。",
+            "へやには {何|なに}も ありません。",
+            "{何|なに}も へやには ありません。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "この {部屋|へや}に {何|なに}も ありません。",
-            "{部屋|へや}に {何|なに}も ありません。"
+            "{何|なに}も この {部屋|へや}に ありません。",
+            "{部屋|へや}に {何|なに}も ありません。",
+            "{何|なに}も {部屋|へや}に ありません。",
+            "この {部屋|へや}には {何|なに}も ありません。",
+            "{何|なに}も この {部屋|へや}には ありません。",
+            "{部屋|へや}には {何|なに}も ありません。",
+            "{何|なに}も {部屋|へや}には ありません。"
           ]
         },
         {
@@ -2426,11 +4002,17 @@
           "q": "Say it in Japanese.",
           "en": "There is nobody in the garden.",
           "a": [
-            "にわに だれも いません。"
+            "にわに だれも いません。",
+            "だれも にわに いません。",
+            "にわには だれも いません。",
+            "だれも にわには いません。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{庭|にわ}に だれも いません。"
+            "{庭|にわ}に だれも いません。",
+            "だれも {庭|にわ}に いません。",
+            "{庭|にわ}には だれも いません。",
+            "だれも {庭|にわ}には いません。"
           ]
         },
         {
@@ -2439,16 +4021,24 @@
           "en": "I did not eat anything this morning.",
           "a": [
             "わたしは けさは {何|なに}も {食|た}べませんでした。",
-            "わたしは けさ {何|なに}も {食|た}べませんでした。",
+            "わたしは {何|なに}も けさは {食|た}べませんでした。",
             "けさは {何|なに}も {食|た}べませんでした。",
-            "けさ {何|なに}も {食|た}べませんでした。"
+            "{何|なに}も けさは {食|た}べませんでした。",
+            "わたしは けさ {何|なに}も {食|た}べませんでした。",
+            "わたしは {何|なに}も けさ {食|た}べませんでした。",
+            "けさ {何|なに}も {食|た}べませんでした。",
+            "{何|なに}も けさ {食|た}べませんでした。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{私|わたし}は {今朝|けさ}は {何|なに}も {食|た}べませんでした。",
-            "{私|わたし}は {今朝|けさ} {何|なに}も {食|た}べませんでした。",
+            "{私|わたし}は {何|なに}も {今朝|けさ}は {食|た}べませんでした。",
             "{今朝|けさ}は {何|なに}も {食|た}べませんでした。",
-            "{今朝|けさ} {何|なに}も {食|た}べませんでした。"
+            "{何|なに}も {今朝|けさ}は {食|た}べませんでした。",
+            "{私|わたし}は {今朝|けさ} {何|なに}も {食|た}べませんでした。",
+            "{私|わたし}は {何|なに}も {今朝|けさ} {食|た}べませんでした。",
+            "{今朝|けさ} {何|なに}も {食|た}べませんでした。",
+            "{何|なに}も {今朝|けさ} {食|た}べませんでした。"
           ]
         },
         {
@@ -2456,11 +4046,33 @@
           "q": "Say it in Japanese.",
           "en": "I did not go anywhere at the weekend.",
           "a": [
-            "しゅうまつは どこへも {行|い}きませんでした。"
+            "しゅうまつは どこへも {行|い}きませんでした。",
+            "どこへも しゅうまつは {行|い}きませんでした。",
+            "わたしは しゅうまつは どこへも {行|い}きませんでした。",
+            "わたしは どこへも しゅうまつは {行|い}きませんでした。",
+            "しゅうまつ どこへも {行|い}きませんでした。",
+            "どこへも しゅうまつ {行|い}きませんでした。",
+            "わたしは しゅうまつ どこへも {行|い}きませんでした。",
+            "わたしは どこへも しゅうまつ {行|い}きませんでした。",
+            "しゅうまつは どこにも {行|い}きませんでした。",
+            "どこにも しゅうまつは {行|い}きませんでした。",
+            "わたしは しゅうまつは どこにも {行|い}きませんでした。",
+            "わたしは どこにも しゅうまつは {行|い}きませんでした。",
+            "しゅうまつ どこにも {行|い}きませんでした。",
+            "どこにも しゅうまつ {行|い}きませんでした。",
+            "わたしは しゅうまつ どこにも {行|い}きませんでした。",
+            "わたしは どこにも しゅうまつ {行|い}きませんでした。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{週末|しゅうまつ}は どこへも {行|い}きませんでした。"
+            "{週末|しゅうまつ}は どこへも {行|い}きませんでした。",
+            "どこへも {週末|しゅうまつ}は {行|い}きませんでした。",
+            "私は {週末|しゅうまつ}は どこへも {行|い}きませんでした。",
+            "私は どこへも {週末|しゅうまつ}は {行|い}きませんでした。",
+            "{週末|しゅうまつ}は どこにも {行|い}きませんでした。",
+            "どこにも {週末|しゅうまつ}は {行|い}きませんでした。",
+            "私は {週末|しゅうまつ}は どこにも {行|い}きませんでした。",
+            "私は どこにも {週末|しゅうまつ}は {行|い}きませんでした。"
           ]
         },
         {
@@ -2496,8 +4108,8 @@
             "ありません"
           ],
           "x": [
-            "が",
-            "を"
+            "を",
+            "で"
           ]
         },
         {
@@ -2516,27 +4128,40 @@
       "type": "vocab",
       "title": "Family",
       "sub": "Talk about your own family, and ask about somebody else’s",
-      "min": 9,
-      "intro": "Japanese has **two sets of words for the family**. When you talk about **your own family** to somebody outside it, you use the plain words: {父|ちち}, {母|はは}, あに, あね. When you talk about **somebody else’s family**, you use the polite words with **さん**: お{父|とう}さん, お{母|かあ}さん, おにいさん, おねえさん. The polite words are also what you call your own relatives when you speak to them. Kanji for the family words are common in everyday life, so look at them closely.",
+      "min": 10,
+      "intro": "Japanese has two sets of family words, and the one you use depends on whose family you are talking about. For your own family you use the plain words, and for somebody else’s family you use the polite ones. This lesson has five short groups, a scene in Tanaka-sensei’s class, a table that puts both sets side by side, and a video call from Mei’s family at her birthday party.",
       "items": [
         {
-          "g": "Your own family"
+          "g": "The family and its members",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Four general words to start with. かぞく is “family”, and りょうしん is “parents”, the father and the mother together. きょうだい is “brothers and sisters”, and it covers everybody: two sisters are きょうだい, too. こども means “child” and also “children”, because Japanese has no plural."
+            }
+          ]
         },
         {
           "jp": "かぞく",
           "en": "family",
-          "pic": "👪",
           "ex": {
             "jp": "わたしの かぞくは {四人|よにん}です。",
             "en": "My family has four people."
           },
           "clue": "You say かぞく for your own family. For somebody else’s, add ご: ごかぞく.",
-          "old": "{家族|かぞく}"
+          "old": "{家族|かぞく}",
+          "near": [
+            {
+              "a": [
+                "ごかぞく"
+              ],
+              "title": "That is for somebody else’s family.",
+              "say": "ごかぞく is for somebody else’s family. For your own, say かぞく."
+            }
+          ]
         },
         {
           "jp": "りょうしん",
           "en": "parents",
-          "pic": "👫",
           "ex": {
             "jp": "りょうしんは {先生|せんせい}です。",
             "en": "My parents are teachers."
@@ -2545,81 +4170,28 @@
           "old": "{両親|りょうしん}"
         },
         {
-          "jp": "{父|ちち}",
-          "en": "my father",
-          "note": "Read ちち. You use it about your own father, when you speak to other people.",
-          "pic": "👨",
-          "ex": {
-            "jp": "{父|ちち}は かいしゃいんです。",
-            "en": "My father is an office worker."
-          }
-        },
-        {
-          "jp": "{母|はは}",
-          "en": "my mother",
-          "note": "Read はは. You use it about your own mother, when you speak to other people.",
-          "pic": "👩",
-          "ex": {
-            "jp": "{母|はは}は {先生|せんせい}です。",
-            "en": "My mother is a teacher."
-          }
-        },
-        {
-          "jp": "あに",
-          "en": "my older brother",
-          "pic": "👦",
-          "ex": {
-            "jp": "あには {大学生|だいがくせい}です。",
-            "en": "My older brother is a university student."
-          },
-          "old": "{兄|あに}"
-        },
-        {
-          "jp": "あね",
-          "en": "my older sister",
-          "pic": "👧",
-          "ex": {
-            "jp": "あねは とうきょうに います。",
-            "en": "My older sister is in Tokyo."
-          },
-          "old": "{姉|あね}"
-        },
-        {
-          "jp": "おとうと",
-          "en": "my younger brother",
-          "pic": "🧒",
-          "ex": {
-            "jp": "おとうとは {高校生|こうこうせい}です。",
-            "en": "My younger brother is a high-school student."
-          },
-          "old": "{弟|おとうと}"
-        },
-        {
-          "jp": "いもうと",
-          "en": "my younger sister",
-          "pic": "👶",
-          "ex": {
-            "jp": "いもうとは じゅうにさいです。",
-            "en": "My younger sister is twelve."
-          },
-          "old": "{妹|いもうと}"
-        },
-        {
           "jp": "きょうだい",
           "en": "brothers and sisters",
           "note": "The word covers sisters too: two sisters are きょうだい.",
-          "pic": "👬",
           "ex": {
             "jp": "わたしは きょうだいが いません。",
             "en": "I have no brothers or sisters."
           },
           "clue": "きょうだい covers brothers and sisters together, whatever their sex or age.",
-          "old": "{兄弟|きょうだい}"
+          "old": "{兄弟|きょうだい}",
+          "near": [
+            {
+              "a": [
+                "ごきょうだい"
+              ],
+              "title": "That is for somebody else’s brothers and sisters.",
+              "say": "ごきょうだい is for somebody else’s brothers and sisters. For your own, say きょうだい."
+            }
+          ]
         },
         {
           "jp": "こども",
           "en": "child, children",
-          "pic": "🧒",
           "ex": {
             "jp": "こどもが {二人|ふたり} います。",
             "en": "I have two children."
@@ -2628,86 +4200,448 @@
           "old": "{子供|こども}"
         },
         {
-          "g": "Somebody else’s family"
+          "g": "Your own family",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "Now the words for the members of your own family. Use them when you talk to somebody outside the family: {父|ちち} (father), {母|はは} (mother), あに (older brother), あね (older sister), おとうと (younger brother) and いもうと (younger sister). Japanese always tells you who is older and who is younger, so there is no plain word for “brother”. Anything else, like きょうだい, only gives the group."
+            }
+          ]
+        },
+        {
+          "jp": "{父|ちち}",
+          "en": "my father",
+          "note": "Read ちち. Your own father, when you talk to other people.",
+          "ex": {
+            "jp": "{父|ちち}は かいしゃいんです。",
+            "en": "My father is an office worker."
+          },
+          "near": [
+            {
+              "a": [
+                "おとうさん",
+                "お父さん"
+              ],
+              "title": "That is for somebody else’s father.",
+              "say": "おとうさん is for somebody else’s father. For your own, say ちち."
+            },
+            {
+              "a": [
+                "はは",
+                "母"
+              ],
+              "title": "That is “mother”.",
+              "say": "ちち is “father” and はは is “mother”."
+            }
+          ]
+        },
+        {
+          "jp": "{母|はは}",
+          "en": "my mother",
+          "note": "Read はは. Your own mother, when you talk to other people.",
+          "ex": {
+            "jp": "{母|はは}は {先生|せんせい}です。",
+            "en": "My mother is a teacher."
+          },
+          "near": [
+            {
+              "a": [
+                "おかあさん",
+                "お母さん"
+              ],
+              "title": "That is for somebody else’s mother.",
+              "say": "おかあさん is for somebody else’s mother. For your own, say はは."
+            },
+            {
+              "a": [
+                "ちち",
+                "父"
+              ],
+              "title": "That is “father”.",
+              "say": "はは is “mother” and ちち is “father”."
+            }
+          ]
+        },
+        {
+          "jp": "あに",
+          "en": "my older brother",
+          "ex": {
+            "jp": "あには {大学生|だいがくせい}です。",
+            "en": "My older brother is a university student."
+          },
+          "old": "{兄|あに}",
+          "near": [
+            {
+              "a": [
+                "おにいさん"
+              ],
+              "title": "That is for somebody else’s older brother.",
+              "say": "おにいさん is for somebody else’s older brother. For your own, say あに."
+            },
+            {
+              "a": [
+                "あね"
+              ],
+              "title": "That is “older sister”.",
+              "say": "あに is “older brother” and あね is “older sister”."
+            }
+          ]
+        },
+        {
+          "jp": "あね",
+          "en": "my older sister",
+          "ex": {
+            "jp": "あねは とうきょうに います。",
+            "en": "My older sister is in Tokyo."
+          },
+          "old": "{姉|あね}",
+          "near": [
+            {
+              "a": [
+                "おねえさん"
+              ],
+              "title": "That is for somebody else’s older sister.",
+              "say": "おねえさん is for somebody else’s older sister. For your own, say あね."
+            },
+            {
+              "a": [
+                "あに"
+              ],
+              "title": "That is “older brother”.",
+              "say": "あね is “older sister” and あに is “older brother”."
+            }
+          ]
+        },
+        {
+          "jp": "おとうと",
+          "en": "my younger brother",
+          "ex": {
+            "jp": "おとうとは {高校生|こうこうせい}です。",
+            "en": "My younger brother is a high-school student."
+          },
+          "old": "{弟|おとうと}",
+          "near": [
+            {
+              "a": [
+                "おとうとさん"
+              ],
+              "title": "That is for somebody else’s younger brother.",
+              "say": "おとうとさん is for somebody else’s younger brother. For your own, say おとうと."
+            },
+            {
+              "a": [
+                "いもうと"
+              ],
+              "title": "That is “younger sister”.",
+              "say": "おとうと is “younger brother” and いもうと is “younger sister”."
+            }
+          ]
+        },
+        {
+          "jp": "いもうと",
+          "en": "my younger sister",
+          "ex": {
+            "jp": "いもうとは じゅうにさいです。",
+            "en": "My younger sister is twelve."
+          },
+          "old": "{妹|いもうと}",
+          "near": [
+            {
+              "a": [
+                "いもうとさん"
+              ],
+              "title": "That is for somebody else’s younger sister.",
+              "say": "いもうとさん is for somebody else’s younger sister. For your own, say いもうと."
+            },
+            {
+              "a": [
+                "おとうと"
+              ],
+              "title": "That is “younger brother”.",
+              "say": "いもうと is “younger sister” and おとうと is “younger brother”."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "k": "scene",
+              "title": "In Tanaka-sensei’s class",
+              "lines": [
+                {
+                  "n": "Tanaka-sensei has written two words on the board: かぞく and ごかぞく. She turns to the class with a smile."
+                },
+                {
+                  "who": "せんせい",
+                  "jp": "ケンさん、**ごかぞく**は {何人|なんにん}ですか。",
+                  "en": "Ken, how many people are in your family?"
+                },
+                {
+                  "who": "ケン",
+                  "jp": "わたしの **かぞく**は {四人|よにん}です。**{父|ちち}**と **{母|はは}**と **あね**と わたしです。",
+                  "en": "There are four people in my family: my father, my mother, my older sister and me."
+                },
+                {
+                  "who": "せんせい",
+                  "jp": "ケンさんの **おねえさん**は どこに いますか。",
+                  "en": "Where does your older sister live?"
+                },
+                {
+                  "who": "ケン",
+                  "jp": "**あね**は アメリカに います。",
+                  "en": "My older sister lives in America."
+                },
+                {
+                  "n": "Tanaka-sensei taps the board. When she asked about Ken’s sister, she said おねえさん. When Ken answered, he said あね, because the sister is his own."
+                },
+                {
+                  "who": "せんせい",
+                  "jp": "みなさん、わかりましたか。じゃあ、メイさん、**ごきょうだい**は？",
+                  "en": "Does everybody understand? Then, Mei, what about you? Do you have brothers and sisters?"
+                },
+                {
+                  "who": "メイ",
+                  "jp": "**おとうと**が {一人|ひとり} います。",
+                  "en": "I have one younger brother."
+                }
+              ],
+              "setting": "Wednesday 30 October. In the Japanese class, Tanaka-sensei is asking the students about their families."
+            }
+          ]
+        },
+        {
+          "g": "Somebody else’s family",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "For somebody else’s family the words become polite: お{父|とう}さん, お{母|かあ}さん, おにいさん and おねえさん, and for the younger ones the plain word and さん: おとうとさん, いもうとさん. And the whole family, and all the brothers and sisters, get a ご: ごかぞく and ごきょうだい. The rule is easy to say and hard to do: さん and ご are for other people’s families, never for your own. At home, you can call your own parents お{父|とう}さん and お{母|かあ}さん, but only to their faces."
+            }
+          ]
         },
         {
           "jp": "お{父|とう}さん",
           "en": "father",
-          "note": "Use it about somebody else’s father. You also use it to talk to your own father.",
-          "pic": "👨",
+          "note": "Read おとうさん. Somebody else’s father. You also say it to your own father.",
           "ex": {
             "jp": "お{父|とう}さんは {何|なに}を して いますか。",
             "en": "What does your father do?"
           },
-          "clue": "For somebody else’s father. A child also calls its own father お{父|とう}さん at home."
+          "clue": "For somebody else’s father. A child also calls its own father お{父|とう}さん at home.",
+          "near": [
+            {
+              "a": [
+                "ちち"
+              ],
+              "title": "That is for your own father.",
+              "say": "ちち is for your own father. For somebody else’s, say おとうさん."
+            }
+          ]
         },
         {
           "jp": "お{母|かあ}さん",
           "en": "mother",
-          "note": "Use it about somebody else’s mother. You also use it to talk to your own mother.",
-          "pic": "👩",
+          "note": "Read おかあさん. Somebody else’s mother. You also say it to your own mother.",
           "ex": {
             "jp": "リサさんの お{母|かあ}さんは {先生|せんせい}です。",
             "en": "Lisa’s mother is a teacher."
-          }
+          },
+          "near": [
+            {
+              "a": [
+                "はは"
+              ],
+              "title": "That is for your own mother.",
+              "say": "はは is for your own mother. For somebody else’s, say おかあさん."
+            }
+          ]
         },
         {
           "jp": "おにいさん",
           "en": "older brother",
-          "pic": "👦",
           "ex": {
             "jp": "リサさんの おにいさんは にじゅうごさいです。",
             "en": "Lisa’s older brother is twenty-five."
           },
           "clue": "In a family you also call your own older brother おにいさん directly.",
-          "old": "お{兄|にい}さん"
+          "old": "お{兄|にい}さん",
+          "near": [
+            {
+              "a": [
+                "あに"
+              ],
+              "title": "That is for your own older brother.",
+              "say": "あに is for your own older brother. For somebody else’s, say おにいさん."
+            },
+            {
+              "a": [
+                "おねえさん"
+              ],
+              "title": "That is “older sister”.",
+              "say": "おにいさん is “older brother” and おねえさん is “older sister”."
+            }
+          ]
         },
         {
           "jp": "おねえさん",
           "en": "older sister",
-          "pic": "👧",
           "ex": {
             "jp": "ケンさんの おねえさんは アメリカに います。",
             "en": "Ken’s older sister is in America."
           },
-          "old": "お{姉|ねえ}さん"
+          "old": "お{姉|ねえ}さん",
+          "near": [
+            {
+              "a": [
+                "あね"
+              ],
+              "title": "That is for your own older sister.",
+              "say": "あね is for your own older sister. For somebody else’s, say おねえさん."
+            },
+            {
+              "a": [
+                "おにいさん"
+              ],
+              "title": "That is “older brother”.",
+              "say": "おねえさん is “older sister” and おにいさん is “older brother”."
+            }
+          ]
         },
         {
           "jp": "おとうとさん",
           "en": "younger brother",
-          "pic": "🧒",
           "ex": {
             "jp": "メイさんの おとうとさんは じゅうごさいです。",
             "en": "Mei’s younger brother is fifteen."
           },
-          "old": "{弟|おとうと}さん"
+          "old": "{弟|おとうと}さん",
+          "near": [
+            {
+              "a": [
+                "おとうと"
+              ],
+              "title": "That is for your own younger brother.",
+              "say": "おとうと is for your own younger brother. For somebody else’s, say おとうとさん."
+            },
+            {
+              "a": [
+                "いもうとさん"
+              ],
+              "title": "That is “younger sister”.",
+              "say": "おとうとさん is “younger brother” and いもうとさん is “younger sister”."
+            }
+          ]
         },
         {
           "jp": "いもうとさん",
           "en": "younger sister",
-          "pic": "👧",
           "ex": {
             "jp": "ミンさんの いもうとさんは じゅうにさいです。",
             "en": "Min’s younger sister is twelve."
           },
-          "old": "{妹|いもうと}さん"
+          "old": "{妹|いもうと}さん",
+          "near": [
+            {
+              "a": [
+                "いもうと"
+              ],
+              "title": "That is for your own younger sister.",
+              "say": "いもうと is for your own younger sister. For somebody else’s, say いもうとさん."
+            },
+            {
+              "a": [
+                "おとうとさん"
+              ],
+              "title": "That is “younger brother”.",
+              "say": "いもうとさん is “younger sister” and おとうとさん is “younger brother”."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "k": "note",
+              "x": "Here is the whole system next to each other. Remember that the left column is for your own family and the right column for somebody else’s, and that the right column is also what you call them to their face."
+            },
+            {
+              "k": "table",
+              "fit": true,
+              "head": [
+                "",
+                "Mine",
+                "Yours / somebody else’s"
+              ],
+              "rows": [
+                [
+                  "father",
+                  "ちち",
+                  "おとうさん"
+                ],
+                [
+                  "mother",
+                  "はは",
+                  "おかあさん"
+                ],
+                [
+                  "older brother",
+                  "あに",
+                  "おにいさん"
+                ],
+                [
+                  "older sister",
+                  "あね",
+                  "おねえさん"
+                ],
+                [
+                  "younger brother",
+                  "おとうと",
+                  "おとうとさん"
+                ],
+                [
+                  "younger sister",
+                  "いもうと",
+                  "いもうとさん"
+                ],
+                [
+                  "family",
+                  "かぞく",
+                  "ごかぞく"
+                ],
+                [
+                  "brothers and sisters",
+                  "きょうだい",
+                  "ごきょうだい"
+                ]
+              ]
+            },
+            {
+              "k": "culture",
+              "x": "In a Japanese family people rarely use each other’s names. A younger child calls an older brother おにいさん and an older sister おねえさん, and the parents are お{父|とう}さん and お{母|かあ}さん. The family word is the name. It is the same at school and at work: students call their teacher せんせい, and a shop assistant calls a customer おきゃくさま, “honoured guest”. Names are for equals and for friends."
+            }
+          ]
+        },
+        {
+          "g": "Grandparents and the whole family",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "おじいさん and おばあさん are “grandfather” and “grandmother”. They are also what you call any old man or woman, so they are not about one family only. Then the two words with ご, which you already met in the table: ごかぞく and ごきょうだい. You use them for the family of the person that you are talking to: ごかぞくは {何人|なんにん}ですか, “how many people are in your family?”."
+            }
+          ]
         },
         {
           "jp": "おじいさん",
           "en": "grandfather; old man",
-          "note": "Written in kana.",
-          "pic": "👴",
+          "note": "Also what you call an old man.",
           "ex": {
             "jp": "おじいさんは {八十|はちじゅう}さいです。",
             "en": "My grandfather is eighty."
           },
-          "clue": "Also what you call an old man in the street. That is why it is often written in kana."
+          "clue": "Also what you call an old man in the street, and the same goes for おばあさん, an old woman."
         },
         {
           "jp": "おばあさん",
           "en": "grandmother; old woman",
-          "note": "Written in kana.",
-          "pic": "👵",
+          "note": "Also what you call an old woman.",
           "ex": {
             "jp": "おばあさんは げんきです。",
             "en": "My grandmother is well."
@@ -2717,76 +4651,176 @@
           "jp": "ごかぞく",
           "en": "your family",
           "note": "ご makes the word polite. It is only for other people’s family.",
-          "pic": "👪",
           "ex": {
             "jp": "ごかぞくは {何人|なんにん}ですか。",
             "en": "How many people are in your family?"
           },
           "clue": "The polite ご goes before somebody else’s family, never your own.",
-          "old": "ご{家族|かぞく}"
+          "old": "ご{家族|かぞく}",
+          "near": [
+            {
+              "a": [
+                "かぞく"
+              ],
+              "title": "That is for your own family.",
+              "say": "かぞく is for your own family. For somebody else’s, say ごかぞく."
+            }
+          ]
         },
         {
           "jp": "ごきょうだい",
           "en": "your brothers and sisters",
-          "pic": "👫",
           "ex": {
             "jp": "ごきょうだいが いますか。",
             "en": "Do you have brothers or sisters?"
           },
-          "old": "ご{兄弟|きょうだい}"
+          "old": "ご{兄弟|きょうだい}",
+          "near": [
+            {
+              "a": [
+                "きょうだい"
+              ],
+              "title": "That is for your own brothers and sisters.",
+              "say": "きょうだい is for your own brothers and sisters. For somebody else’s, say ごきょうだい."
+            }
+          ]
         },
         {
-          "g": "People"
+          "g": "Men, women, boys and girls",
+          "blocks": [
+            {
+              "k": "p",
+              "x": "The last four words are for people in general. {男の人|おとこのひと} is “man” and {女の人|おんなのひと} is “woman”, literally “male person” and “female person”. For children you change {人|ひと} into {子|こ}: {男の子|おとこのこ} is “boy” and {女の子|おんなのこ} is “girl”. Do not call a woman {女|おんな} on its own: it sounds blunt, even rude. Say {女の人|おんなのひと}, and the whole phrase is polite."
+            }
+          ]
         },
         {
           "jp": "{男|おとこ}の{人|ひと}",
           "en": "man",
           "note": "Read おとこの ひと.",
-          "pic": "👨",
           "ex": {
             "jp": "{男|おとこ}の{人|ひと}が {二人|ふたり} います。",
             "en": "There are two men."
           },
-          "clue": "Also a polite “that gentleman”: あの {男の人|おとこのひと}."
+          "clue": "Also a polite “that gentleman”: あの {男の人|おとこのひと}.",
+          "near": [
+            {
+              "a": [
+                "おんなのひと",
+                "女の人"
+              ],
+              "title": "That is “woman”.",
+              "say": "おとこのひと is “man” and おんなのひと is “woman”."
+            },
+            {
+              "a": [
+                "おとこのこ",
+                "男の子"
+              ],
+              "title": "That is “boy”.",
+              "say": "おとこのひと is “man”. For a boy you change ひと into こ: おとこのこ."
+            }
+          ]
         },
         {
           "jp": "{女|おんな}の{人|ひと}",
           "en": "woman",
           "note": "Read おんなの ひと.",
-          "pic": "👩",
           "ex": {
             "jp": "{女|おんな}の{人|ひと}は {先生|せんせい}です。",
             "en": "The woman is a teacher."
-          }
+          },
+          "near": [
+            {
+              "a": [
+                "おとこのひと",
+                "男の人"
+              ],
+              "title": "That is “man”.",
+              "say": "おんなのひと is “woman” and おとこのひと is “man”."
+            },
+            {
+              "a": [
+                "おんなのこ",
+                "女の子"
+              ],
+              "title": "That is “girl”.",
+              "say": "おんなのひと is “woman”. For a girl you change ひと into こ: おんなのこ."
+            }
+          ]
         },
         {
           "jp": "{男|おとこ}の{子|こ}",
           "en": "boy",
           "note": "Read おとこの こ.",
-          "pic": "👦",
           "ex": {
             "jp": "{男|おとこ}の{子|こ}が こうえんで あそびます。",
             "en": "The boy plays in the park."
-          }
+          },
+          "near": [
+            {
+              "a": [
+                "おんなのこ",
+                "女の子"
+              ],
+              "title": "That is “girl”.",
+              "say": "おとこのこ is “boy” and おんなのこ is “girl”."
+            },
+            {
+              "a": [
+                "おとこのひと",
+                "男の人"
+              ],
+              "title": "That is “man”.",
+              "say": "おとこのこ is “boy”. For a man you say おとこのひと."
+            }
+          ]
         },
         {
           "jp": "{女|おんな}の{子|こ}",
           "en": "girl",
           "note": "Read おんなの こ.",
-          "pic": "👧",
           "ex": {
             "jp": "{女|おんな}の{子|こ}は ピアノを ならいます。",
             "en": "The girl takes piano lessons."
-          }
+          },
+          "near": [
+            {
+              "a": [
+                "おとこのこ",
+                "男の子"
+              ],
+              "title": "That is “boy”.",
+              "say": "おんなのこ is “girl” and おとこのこ is “boy”."
+            },
+            {
+              "a": [
+                "おんなのひと",
+                "女の人"
+              ],
+              "title": "That is “woman”.",
+              "say": "おんなのこ is “girl”. For a woman you say おんなのひと."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "k": "mochi",
+              "x": "Mochi does not need any of these words. In her opinion the share house is her family, and Sato-san, Ken and John are the staff."
+            }
+          ]
         }
       ],
-      "tip": "Japanese has two sets of family words. For **your own** family, when you talk to someone outside it, you use the plain words: **{父|ちち}, {母|はは}, あに, あね, おとうと, いもうと**. For **somebody else’s** family you use the polite words with お… さん: **お{父|とう}さん, お{母|かあ}さん, おにいさん, おねえさん, おとうとさん, いもうとさん**, and ごかぞく for the whole family. The rule: **さん and ご are for other people’s families, never for your own**. Mochi’s tip: at home, with your own family, you can say お{母|かあ}さん and お{父|とう}さん to them directly.",
       "scene": {
+        "k": "scene",
         "title": "A call from home",
-        "setting": "Saturday 2 November, evening. Mei’s birthday party is in the share house. Her family is calling on video, and Ken holds the phone for Mei.",
         "lines": [
           {
-            "who": "女の人",
+            "n": "The living room is full of balloons and plates. Ken holds up the phone. On the screen Mei’s mother smiles at the camera, and behind her stand her father and a tall boy, Mei’s younger brother."
+          },
+          {
+            "who": "おんなのひと",
             "jp": "メイ、おたんじょうび おめでとう！みなさん、こんばんは。メイの **{母|はは}**です。",
             "en": "Mei, happy birthday! Good evening, everybody. I am Mei’s mother."
           },
@@ -2806,6 +4840,9 @@
             "en": "Her father and her younger brother? Good evening!"
           },
           {
+            "n": "Mei’s younger brother waves at the camera, and everybody in the room waves back."
+          },
+          {
             "who": "ミン",
             "jp": "メイさんの **ごかぞく**は {四人|よにん}ですね。わたしの **かぞく**も {四人|よにん}です。**りょうしん**と **いもうと**と わたしです。",
             "en": "Mei, your family is four people. Mine is four too: my parents, my younger sister and me."
@@ -2817,12 +4854,12 @@
           },
           {
             "who": "ミン",
-            "jp": "じゅうにさいです。リサさんの **ごかぞく**は？",
+            "jp": "{十二|じゅうに}さいです。リサさんの **ごかぞく**は？",
             "en": "She is twelve. Lisa, what about your family?"
           },
           {
             "who": "リサ",
-            "jp": "{六人|ろくにん}です。**りょうしん**と **あに**と いもうとと **おじいさん**と わたしです。",
+            "jp": "{六人|ろくにん}です。**りょうしん**と **あに**と **いもうと**と **おじいさん**と わたしです。",
             "en": "Six. My parents, my older brother, my younger sister, my grandfather and me."
           },
           {
@@ -2832,26 +4869,150 @@
           },
           {
             "who": "リサ",
-            "jp": "にじゅうごさいです。ケンさんは **ごきょうだい**が いますか。",
-            "en": "Twenty-five. Ken, do you have brothers or sisters?"
+            "jp": "{二十五|にじゅうご}さいです。メイさん、**おとうとさん**は なんさいですか。",
+            "en": "He is twenty-five. Mei, how old is your younger brother?"
+          },
+          {
+            "who": "メイ",
+            "jp": "{十五|じゅうご}さいです。{高校生|こうこうせい}です。",
+            "en": "He is fifteen. He is a high-school student."
+          },
+          {
+            "n": "The mother on the screen bows to the room."
+          },
+          {
+            "who": "おんなのひと",
+            "jp": "みなさん、メイを どうぞ よろしく おねがいします。",
+            "en": "Everybody, please take good care of Mei."
           },
           {
             "who": "ケン",
-            "jp": "はい、**あね**が {一人|ひとり} います。",
-            "en": "Yes, I have one older sister."
+            "jp": "こちらこそ！ケーキを つくりましたよ。メイさん、おたんじょうび おめでとうございます！",
+            "en": "The pleasure is ours! I made a cake. Mei, happy birthday!"
           },
           {
-            "who": "女の人",
-            "jp": "ケンさん、ケーキは？ケンさんが つくりましたか。",
-            "en": "Ken, what about the cake? Did you make it?"
+            "n": "Ken brings in the cake. It is a little crooked, but it has a lot of candles, and Mei laughs and cries at the same time."
           },
           {
-            "who": "ケン",
-            "jp": "はい！メイさん、おたんじょうび おめでとうございます！",
-            "en": "Yes! Mei, happy birthday!"
+            "who": "メイ",
+            "jp": "ありがとう、ケンさん。みなさん、ありがとう！",
+            "en": "Thank you, Ken. Thank you, everybody!"
           }
+        ],
+        "setting": "Saturday 2 November, evening. Mei’s birthday party is in full swing in the share house. Mei’s family is calling from China on video, and Ken holds the phone so that everybody can be seen."
+      },
+      "apart": [
+        [
+          "父",
+          "母"
+        ],
+        [
+          "あに",
+          "あね"
+        ],
+        [
+          "おとうと",
+          "いもうと"
+        ],
+        [
+          "お父さん",
+          "お母さん"
+        ],
+        [
+          "おにいさん",
+          "おねえさん"
+        ],
+        [
+          "おとうとさん",
+          "いもうとさん"
+        ],
+        [
+          "おじいさん",
+          "おばあさん"
+        ],
+        [
+          "男の人",
+          "女の人"
+        ],
+        [
+          "男の子",
+          "女の子"
         ]
-      }
+      ],
+      "exercises": [
+        {
+          "t": "mc",
+          "q": "Who is on the screen?",
+          "opts": [
+            "Mei’s mother, with her father and her younger brother behind her",
+            "Mei’s mother and her older sister",
+            "Mei’s grandfather and grandmother",
+            "Only Mei’s mother"
+          ],
+          "a": 0,
+          "why": "{母|はは}は まえに います。{父|ちち}と おとうとは {後|うし}ろに います。"
+        },
+        {
+          "t": "mc",
+          "q": "Ken says お{母|かあ}さん and Mei says {母|はは}. Why?",
+          "opts": [
+            "Ken talks about somebody else’s mother, and Mei talks about her own.",
+            "Ken is older than Mei.",
+            "Ken is more polite than Mei.",
+            "Mei is speaking to her mother."
+          ],
+          "a": 0,
+          "why": "さん and ご are for other people’s families, never for your own."
+        },
+        {
+          "t": "mc",
+          "q": "How many people are in Mei’s family?",
+          "opts": [
+            "Four",
+            "Three",
+            "Five",
+            "Six"
+          ],
+          "a": 0,
+          "why": "メイさんの ごかぞくは {四人|よにん}です。"
+        },
+        {
+          "t": "mc",
+          "q": "Who is in Min’s family?",
+          "opts": [
+            "Parents, a younger sister and Min",
+            "Parents, an older brother and Min",
+            "Parents, a grandfather and Min",
+            "Only parents and Min"
+          ],
+          "a": 0,
+          "why": "りょうしんと いもうとと わたしです。"
+        },
+        {
+          "t": "mc",
+          "q": "Who is twenty-five years old?",
+          "opts": [
+            "Lisa’s older brother",
+            "Lisa’s younger sister",
+            "Lisa’s father",
+            "Lisa’s grandfather"
+          ],
+          "a": 0,
+          "why": "リサさんの おにいさんは {二十五|にじゅうご}さいです。"
+        },
+        {
+          "t": "mc",
+          "q": "How old is Mei’s younger brother?",
+          "opts": [
+            "Fifteen",
+            "Twelve",
+            "Seventeen",
+            "Twenty-five"
+          ],
+          "a": 0,
+          "why": "{十五|じゅうご}さいです。{高校生|こうこうせい}です。 Twelve is Min’s sister, and twenty-five is Lisa’s brother."
+        }
+      ]
     },
     {
       "id": "g6",
@@ -3054,11 +5215,16 @@
           "q": "Say it in Japanese.",
           "en": "There are four of us in my family.",
           "a": [
-            "よにんかぞくです。"
+            "よにんかぞくです。",
+            "わたしの かぞくは {四人|よにん}です。",
+            "かぞくは {四人|よにん}です。",
+            "{四人|よにん}です。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{四人家族|よにんかぞく}です。"
+            "{四人家族|よにんかぞく}です。",
+            "{私|わたし}の {家族|かぞく}は {四人|よにん}です。",
+            "{家族|かぞく}は {四人|よにん}です。"
           ]
         },
         {
@@ -3094,11 +5260,13 @@
           "q": "Say it in Japanese.",
           "en": "Do you have any brothers or sisters?",
           "a": [
-            "ごきょうだいは いますか。"
+            "ごきょうだいは いますか。",
+            "あなたは ごきょうだいは いますか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "ご{兄弟|きょうだい}は いますか。"
+            "ご{兄弟|きょうだい}は いますか。",
+            "あなたは ご{兄弟|きょうだい}は いますか。"
           ]
         },
         {
@@ -3111,7 +5279,8 @@
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{私|わたし}は {時間|じかん}が ありません。"
+            "{私|わたし}は {時間|じかん}が ありません。",
+            "{時間|じかん}が ありません。"
           ]
         },
         {
@@ -3121,7 +5290,10 @@
           "a": [
             "はい、います。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "more": [
+            "います。"
+          ]
         },
         {
           "t": "mc",
@@ -3144,8 +5316,8 @@
             "です"
           ],
           "x": [
-            "が",
-            "お"
+            "を",
+            "で"
           ]
         },
         {
@@ -3161,15 +5333,331 @@
       ]
     },
     {
+      "id": "j2",
+      "type": "kanji",
+      "title": "Kanji for the family and for people",
+      "sub": "The last 5 kanji of this chapter, one by one",
+      "min": 7,
+      "blocks": [
+        {
+          "k": "p",
+          "x": "The second kanji step has the last five kanji of this chapter: {父|ちち} (father), {母|はは} (mother), {男|おとこ} (man), {女|おんな} (woman) and {子|こ} (child). They are the kanji of the family words, and they appear on forms, on doors, on signs and in every story about a family. Look closely at the first two, because they have special readings."
+        },
+        {
+          "k": "note",
+          "x": "Look at お{父|とう}さん and お{母|かあ}さん: the kanji {父|ちち} and {母|はは} are read とう and かあ here, and not ちち and はは. The family words are very old, and they keep readings that you will not find anywhere else. You do not have to learn the reasons: learn the words, and the kanji will follow."
+        },
+        {
+          "k": "h",
+          "x": "Father and mother"
+        },
+        {
+          "k": "kj",
+          "c": "父",
+          "m": "father",
+          "on": "フ",
+          "kun": "ちち",
+          "x": "An old picture of a hand that holds a stone axe: the father who works and protects the family. Read {父|ちち} for your own father. In お{父|とう}さん it is とう, a special reading that you simply have to learn.",
+          "w": [
+            {
+              "jp": "{父|ちち}",
+              "en": "my father"
+            },
+            {
+              "jp": "お{父|とう}さん",
+              "en": "somebody else’s father"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "母",
+          "m": "mother",
+          "on": "ボ",
+          "kun": "はは",
+          "x": "A woman with two dots: a mother who feeds her child. Read {母|はは} for your own mother. In お{母|かあ}さん it is かあ, another special reading.",
+          "w": [
+            {
+              "jp": "{母|はは}",
+              "en": "my mother"
+            },
+            {
+              "jp": "お{母|かあ}さん",
+              "en": "somebody else’s mother"
+            }
+          ]
+        },
+        {
+          "k": "h",
+          "x": "Men, women and children"
+        },
+        {
+          "k": "kj",
+          "c": "男",
+          "m": "man, male",
+          "on": "ダン・ナン",
+          "kun": "おとこ",
+          "x": "Above, a rice field, and below, the word for strength: a man who works with strength in the field. It is {男|おとこ} in {男|おとこ}の{人|ひと}, “man”, and in {男|おとこ}の{子|こ}, “boy”.",
+          "w": [
+            {
+              "jp": "{男|おとこ}の{人|ひと}",
+              "en": "man"
+            },
+            {
+              "jp": "{男|おとこ}の{子|こ}",
+              "en": "boy"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "女",
+          "m": "woman, female",
+          "on": "ジョ",
+          "kun": "おんな",
+          "x": "A person kneeling with folded hands: a woman in an old picture. It is {女|おんな} in {女|おんな}の{人|ひと}, “woman”, and in {女|おんな}の{子|こ}, “girl”. Remember: on its own, {女|おんな} is blunt, and you add {人|ひと} or {子|こ}.",
+          "w": [
+            {
+              "jp": "{女|おんな}の{人|ひと}",
+              "en": "woman"
+            },
+            {
+              "jp": "{女|おんな}の{子|こ}",
+              "en": "girl"
+            }
+          ]
+        },
+        {
+          "k": "kj",
+          "c": "子",
+          "m": "child",
+          "on": "シ・ス",
+          "kun": "こ",
+          "x": "A baby with a big head and arms stretched out: a child. It is {子|こ} in {男|おとこ}の{子|こ} and {女|おんな}の{子|こ}. The word こども, “child”, is written with this kanji and one more that you meet later.",
+          "w": [
+            {
+              "jp": "{男|おとこ}の{子|こ}",
+              "en": "boy"
+            },
+            {
+              "jp": "{女|おんな}の{子|こ}",
+              "en": "girl"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{父|ちち}",
+          "plain": 1,
+          "a": [
+            "ちち"
+          ],
+          "more": [
+            "父"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "お{父|とう}さん",
+          "plain": 1,
+          "a": [
+            "おとうさん"
+          ],
+          "more": [
+            "お父さん"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{女|おんな}の{人|ひと}",
+          "plain": 1,
+          "a": [
+            "おんなのひと"
+          ],
+          "more": [
+            "女の人"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{母|はは}",
+          "plain": 1,
+          "a": [
+            "はは"
+          ],
+          "more": [
+            "母"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{男|おとこ}の{子|こ}",
+          "plain": 1,
+          "a": [
+            "おとこのこ"
+          ],
+          "more": [
+            "男の子"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{子|こ}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "child",
+            "mother",
+            "father",
+            "woman, female"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{父|ちち}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "father",
+            "child",
+            "woman, female",
+            "mother"
+          ],
+          "a": 0
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “mother”?",
+          "opts": [
+            "母",
+            "子",
+            "父",
+            "女"
+          ],
+          "a": 0,
+          "big": 1
+        },
+        {
+          "t": "match",
+          "q": "Match the kanji with their meanings.",
+          "pairs": [
+            [
+              "母",
+              "mother"
+            ],
+            [
+              "父",
+              "father"
+            ],
+            [
+              "子",
+              "child"
+            ],
+            [
+              "男",
+              "man, male"
+            ],
+            [
+              "女",
+              "woman, female"
+            ]
+          ],
+          "big": 1
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{男|おとこ}の{人|ひと}",
+          "plain": 1,
+          "a": [
+            "おとこのひと"
+          ],
+          "more": [
+            "男の人"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "お{母|かあ}さん",
+          "plain": 1,
+          "a": [
+            "おかあさん"
+          ],
+          "more": [
+            "お母さん"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "What does this kanji mean?",
+          "jp": "{男|おとこ}",
+          "plain": 1,
+          "big": 1,
+          "opts": [
+            "man, male",
+            "woman, female",
+            "child",
+            "father"
+          ],
+          "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{女|おんな}の{子|こ}",
+          "plain": 1,
+          "a": [
+            "おんなのこ"
+          ],
+          "more": [
+            "女の子"
+          ]
+        },
+        {
+          "t": "mc",
+          "q": "Which kanji means “woman, female”?",
+          "opts": [
+            "女",
+            "男",
+            "父",
+            "母"
+          ],
+          "a": 0,
+          "big": 1
+        }
+      ],
+      "kanji": [
+        "父",
+        "母",
+        "男",
+        "女",
+        "子"
+      ]
+    },
+    {
       "id": "d1",
       "type": "dialogue",
       "title": "Visiting a room",
-      "sub": "Ken visits Mei in her new room",
+      "sub": "Lisa visits Mei in her new room",
       "min": 9,
-      "setting": "Ken has come to see Mei’s new room, as they arranged in chapter 5. He takes off his shoes in the entrance hall, and Mei shows him in.",
+      "setting": "Saturday 2 November, early afternoon. Lisa has come to see Mei’s new room, as they arranged on Monday. There is a party at the share house this evening. Lisa takes off her shoes in the entrance hall, and Mei shows her in.",
       "lines": [
         {
-          "who": "ケン",
+          "n": "Mei’s new room is in an old building near the station. Lisa rings the bell, and Mei opens the door."
+        },
+        {
+          "who": "リサ",
           "jp": "こんにちは。おじゃまします。",
           "en": "Hello. Excuse me for coming in."
         },
@@ -3179,7 +5667,10 @@
           "en": "Welcome. Please. This is my room."
         },
         {
-          "who": "ケン",
+          "n": "Lisa takes off her shoes, puts on the slippers that Mei has put out for her and steps up into the room."
+        },
+        {
+          "who": "リサ",
           "jp": "いい へやですね。まどが {大|おお}きいですね。",
           "en": "What a nice room. The window is big, is it not?"
         },
@@ -3189,17 +5680,23 @@
           "en": "Thank you. There is a bookshelf next to the bed."
         },
         {
-          "who": "ケン",
-          "jp": "{本|ほん}が おおいですね。なんさつ ありますか。",
-          "en": "You have a lot of books. How many are there?"
+          "n": "Lisa walks along the shelf. It is still almost empty, because Mei has only just moved in."
+        },
+        {
+          "who": "リサ",
+          "jp": "ほんだなに {本|ほん}が すくないですね。なんさつ ありますか。",
+          "en": "There are not many books on the shelf. How many are there?"
         },
         {
           "who": "メイ",
-          "jp": "ごじゅっさつぐらい あります。{日本語|にほんご}の {本|ほん}が にじゅっさつ あります。",
-          "en": "About fifty. Twenty of them are Japanese books."
+          "jp": "ろくさつ あります。ぜんぶ {日本語|にほんご}の {本|ほん}です。",
+          "en": "Six. They are all Japanese books."
         },
         {
-          "who": "ケン",
+          "n": "On the desk, next to a small lamp, three photos stand in a row."
+        },
+        {
+          "who": "リサ",
           "jp": "つくえの {上|うえ}に しゃしんが さんまい ありますね。",
           "en": "There are three photos on the desk."
         },
@@ -3209,7 +5706,7 @@
           "en": "Yes. This is a photo of my family."
         },
         {
-          "who": "ケン",
+          "who": "リサ",
           "jp": "ごかぞくは {何人|なんにん}ですか。",
           "en": "How many people are in your family?"
         },
@@ -3219,19 +5716,22 @@
           "en": "Four. My father, my mother, my younger brother and me."
         },
         {
-          "who": "ケン",
+          "who": "リサ",
           "jp": "おとうとさんは なんさいですか。",
           "en": "How old is your younger brother?"
         },
         {
           "who": "メイ",
-          "jp": "じゅうごさいです。{高校生|こうこうせい}です。ケンさんは ごきょうだいが いますか。",
-          "en": "He is fifteen. He is a high-school student. Do you have any brothers or sisters, Ken?"
+          "jp": "じゅうごさいです。{高校生|こうこうせい}です。リサさんは ごきょうだいが いますか。",
+          "en": "He is fifteen. He is a high-school student. Do you have any brothers or sisters, Lisa?"
         },
         {
-          "who": "ケン",
-          "jp": "はい、あねが {一人|ひとり} います。",
-          "en": "Yes, I have one older sister."
+          "who": "リサ",
+          "jp": "はい、あにと いもうとが います。",
+          "en": "Yes, I have an older brother and a younger sister."
+        },
+        {
+          "n": "Mei opens the window a little. Outside there is a tall tree, and a cool wind comes in."
         },
         {
           "who": "メイ",
@@ -3239,9 +5739,12 @@
           "en": "There is a tree outside the window. In spring the flowers are pretty."
         },
         {
-          "who": "ケン",
+          "who": "リサ",
           "jp": "いいですね。メイさんの へやは しずかです。あかるいです。",
           "en": "Lovely. Your room is quiet. It is bright too."
+        },
+        {
+          "n": "Mei makes a pot of tea. They sit at the low table and talk until it is time to go to the party at the share house."
         }
       ],
       "notes": [
@@ -3268,29 +5771,29 @@
         },
         {
           "t": "fill",
-          "q": "How many books does Mei have, about? Type the number in Japanese.",
+          "q": "How many books does Mei have? Type the number in Japanese.",
           "a": [
-            "ごじゅっさつ",
-            "ごじゅっさつぐらい"
+            "ろくさつ",
+            "ろくさつです"
           ],
-          "why": "ごじゅっさつぐらい あります.",
+          "why": "ろくさつ あります.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{五十冊|ごじゅっさつ}",
-            "{五十冊|ごじゅっさつ}ぐらい"
+            "{六冊|ろくさつ}",
+            "{六冊|ろくさつ}です"
           ]
         },
         {
-          "t": "fill",
-          "q": "How many Japanese books does Mei have? Type the number in Japanese.",
-          "a": [
-            "にじゅっさつ"
+          "t": "mc",
+          "q": "What kind of books are on Mei’s shelf?",
+          "opts": [
+            "All Japanese books",
+            "All English books",
+            "Half Japanese and half English",
+            "No books at all"
           ],
-          "why": "{日本語|にほんご}の {本|ほん}が にじゅっさつ あります.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
-          "more": [
-            "{二十冊|にじゅっさつ}"
-          ]
+          "a": 0,
+          "why": "ぜんぶ {日本語|にほんご}の {本|ほん}です."
         },
         {
           "t": "mc",
@@ -3307,10 +5810,20 @@
           "t": "fill",
           "q": "How many people are in Mei’s family? Type the number in Japanese.",
           "a": [
-            "{四人|よにん}"
+            "{四人|よにん}",
+            "{四人|よにん}です"
           ],
           "why": "{四人|よにん}です.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "near": [
+            {
+              "a": [
+                "よんにん"
+              ],
+              "title": "Close: four people is よにん.",
+              "say": "The people counter has two special words, ひとり and ふたり, and one special reading: four people is よにん, not よんにん."
+            }
+          ]
         },
         {
           "t": "mc",
@@ -3327,21 +5840,23 @@
           "t": "fill",
           "q": "How old is Mei’s younger brother? Type his age in Japanese.",
           "a": [
-            "じゅうごさい"
+            "じゅうごさい",
+            "じゅうごさいです"
           ],
           "why": "じゅうごさいです.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{十五歳|じゅうごさい}"
+            "{十五歳|じゅうごさい}",
+            "{十五歳|じゅうごさい}です"
           ]
         },
         {
           "t": "mc",
-          "q": "What does Ken have?",
+          "q": "What does Lisa have?",
           "opts": [
+            "An older brother and a younger sister",
             "One older sister",
             "One younger brother",
-            "Two older brothers",
             "No brothers or sisters"
           ],
           "a": 0
@@ -3361,7 +5876,18 @@
           ],
           "x": [
             "を",
-            "は"
+            "で"
+          ],
+          "alt": [
+            [
+              "{木|き}",
+              "が",
+              "まど",
+              "の",
+              "{外|そと}",
+              "に",
+              "あります"
+            ]
           ]
         }
       ]
@@ -3372,8 +5898,11 @@
       "title": "A family photograph",
       "sub": "Lisa shows Tanaka-sensei a photo of her family",
       "min": 9,
-      "setting": "After class Lisa shows Tanaka-sensei a photo on her telephone. It shows her family in front of their house in England.",
+      "setting": "Tuesday 5 November, after class. Monday was a public holiday, so this is the first class since Mei’s party. Lisa shows Tanaka-sensei a photo on her phone. It shows her family in front of their house in England.",
       "lines": [
+        {
+          "n": "The classroom is almost empty. Lisa is still at her desk, looking at her phone and smiling. Tanaka-sensei stops on her way out and looks over her shoulder."
+        },
         {
           "who": "先生",
           "jp": "リサさん、これは ごかぞくの しゃしんですか。",
@@ -3395,6 +5924,9 @@
           "en": "Six. My parents, my older brother, my younger sister, my grandfather and me."
         },
         {
+          "n": "Tanaka-sensei puts down her bag and bends over the phone. She points at a tall man in the middle of the photo."
+        },
+        {
           "who": "先生",
           "jp": "これが お{父|とう}さんですか。",
           "en": "Is this your father?"
@@ -3408,6 +5940,9 @@
           "who": "先生",
           "jp": "お{母|かあ}さんも {先生|せんせい}ですか。わたしと おなじですね。",
           "en": "Your mother is a teacher too? The same as me."
+        },
+        {
+          "n": "Lisa makes the photo bigger with two fingers and shows the back row."
         },
         {
           "who": "リサ",
@@ -3435,6 +5970,9 @@
           "en": "Here. She is in front, with the dog."
         },
         {
+          "n": "In front of everybody a small brown dog is sitting on the grass."
+        },
+        {
           "who": "先生",
           "jp": "かわいい いぬですね。なんさいですか。",
           "en": "What a cute dog. How old is it?"
@@ -3443,6 +5981,9 @@
           "who": "リサ",
           "jp": "さんさいです。なまえは モモです。",
           "en": "Three. Its name is Momo."
+        },
+        {
+          "n": "Lisa puts the phone back in her pocket. She is a little homesick, but she is still smiling."
         }
       ],
       "notes": [
@@ -3467,7 +6008,8 @@
           "t": "fill",
           "q": "How many people are in the photo? Type the number in Japanese.",
           "a": [
-            "{六人|ろくにん}"
+            "{六人|ろくにん}",
+            "{六人|ろくにん}です"
           ],
           "why": "{六人|ろくにん}です.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -3509,12 +6051,14 @@
           "t": "fill",
           "q": "How old is Lisa’s brother? Type his age in Japanese.",
           "a": [
-            "にじゅうごさい"
+            "にじゅうごさい",
+            "にじゅうごさいです"
           ],
           "why": "あには にじゅうごさいです.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{二十五歳|にじゅうごさい}"
+            "{二十五歳|にじゅうごさい}",
+            "{二十五歳|にじゅうごさい}です"
           ]
         },
         {
@@ -3532,12 +6076,14 @@
           "t": "fill",
           "q": "How old is the dog? Type its age in Japanese.",
           "a": [
-            "さんさい"
+            "さんさい",
+            "さんさいです"
           ],
           "why": "さんさいです.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{三歳|さんさい}"
+            "{三歳|さんさい}",
+            "{三歳|さんさい}です"
           ]
         },
         {
@@ -3551,8 +6097,8 @@
             "です"
           ],
           "x": [
-            "が",
-            "お"
+            "を",
+            "で"
           ]
         }
       ]
@@ -3608,8 +6154,8 @@
           "h": "The photo",
           "s": [
             {
-              "jp": "せんしゅうの どようびに クラスの みんなで こうえんへ {行|い}きました。",
-              "en": "Last Saturday the whole class went to the park."
+              "jp": "にちようびに クラスの みんなで こうえんへ {行|い}きました。",
+              "en": "On Sunday the whole class went to the park."
             },
             {
               "jp": "こうえんは {大学|だいがく}の ちかくに あります。",
@@ -3756,7 +6302,7 @@
             },
             {
               "jp": "いぬも います。なまえは ポチです。",
-              "en": "There is a dog too. His name is Pochi."
+              "en": "There is a dog too. The dog’s name is Pochi."
             },
             {
               "jp": "ポチは げんかんの {前|まえ}に います。",
@@ -3794,17 +6340,19 @@
           "t": "fill",
           "q": "How old is Min? Type the age in Japanese.",
           "a": [
-            "じゅうななさい"
+            "じゅうななさい",
+            "じゅうななさいです"
           ],
           "why": "じゅうななさいです.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{十七歳|じゅうななさい}"
+            "{十七歳|じゅうななさい}",
+            "{十七歳|じゅうななさい}です"
           ]
         },
         {
           "t": "mc",
-          "q": "Where did the class go last Saturday?",
+          "q": "Where did the class go on Sunday?",
           "opts": [
             "To a park near the university",
             "To a museum in Tokyo",
@@ -3842,7 +6390,8 @@
           "t": "fill",
           "q": "How many people are in the front row? Type the number in Japanese.",
           "a": [
-            "{三人|さんにん}"
+            "{三人|さんにん}",
+            "{三人|さんにん}です"
           ],
           "why": "{前|まえ}に {三人|さんにん} います.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -3923,36 +6472,42 @@
           "t": "fill",
           "q": "How many dogs were in the park? Type the number in Japanese.",
           "a": [
-            "にひき"
+            "にひき",
+            "にひきです"
           ],
           "why": "こうえんに いぬが にひき いました.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{二匹|にひき}"
+            "{二匹|にひき}",
+            "{二匹|にひき}です"
           ]
         },
         {
           "t": "fill",
           "q": "How many photos did Mei take? Type the number in Japanese.",
           "a": [
-            "じゅうまい"
+            "じゅうまい",
+            "じゅうまいです"
           ],
           "why": "メイさんは しゃしんを じゅうまい とりました.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{十枚|じゅうまい}"
+            "{十枚|じゅうまい}",
+            "{十枚|じゅうまい}です"
           ]
         },
         {
           "t": "fill",
           "q": "How many cups of tea did Lisa drink? Type the number in Japanese.",
           "a": [
-            "にはい"
+            "にはい",
+            "にはいです"
           ],
           "why": "リサさんは こうちゃを にはい のみました.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{二杯|にはい}"
+            "{二杯|にはい}",
+            "{二杯|にはい}です"
           ]
         },
         {
@@ -3983,12 +6538,14 @@
           "t": "fill",
           "q": "How old is Min’s younger sister? Type the age in Japanese.",
           "a": [
-            "じゅうにさい"
+            "じゅうにさい",
+            "じゅうにさいです"
           ],
           "why": "いもうとは じゅうにさいです.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{十二歳|じゅうにさい}"
+            "{十二歳|じゅうにさい}",
+            "{十二歳|じゅうにさい}です"
           ]
         }
       ]
@@ -4034,6 +6591,15 @@
           "en": "There are flowers in the garden.",
           "a": [
             "が"
+          ],
+          "near": [
+            {
+              "a": [
+                "は"
+              ],
+              "title": "は is for something you both know.",
+              "say": "This sentence introduces something new, “there is …”, so it takes が. For something that you both know, you would say Xは Yに います."
+            }
           ]
         },
         {
@@ -4086,11 +6652,13 @@
           "q": "Say it in Japanese.",
           "en": "There is a cat on the bed.",
           "a": [
-            "ベッドの {上|うえ}に ねこが います。"
+            "ベッドの {上|うえ}に ねこが います。",
+            "ねこが ベッドの {上|うえ}に います。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "ベッドの {上|うえ}に {猫|ねこ}が います。"
+            "ベッドの {上|うえ}に {猫|ねこ}が います。",
+            "{猫|ねこ}が ベッドの {上|うえ}に います。"
           ]
         },
         {
@@ -4099,12 +6667,20 @@
           "en": "The bank is next to the station.",
           "a": [
             "ぎんこうは えきの となりに あります。",
-            "ぎんこうは えきの となりです。"
+            "えきの となりに ぎんこうは あります。",
+            "ぎんこうは えきの となりです。",
+            "ぎんこうは えきの よこに あります。",
+            "えきの よこに ぎんこうは あります。",
+            "ぎんこうは えきの よこです。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{銀行|ぎんこう}は {駅|えき}の {隣|となり}に あります。",
-            "{銀行|ぎんこう}は {駅|えき}の {隣|となり}です。"
+            "{駅|えき}の {隣|となり}に {銀行|ぎんこう}は あります。",
+            "{銀行|ぎんこう}は {駅|えき}の {隣|となり}です。",
+            "{銀行|ぎんこう}は {駅|えき}の {横|よこ}に あります。",
+            "{駅|えき}の {横|よこ}に {銀行|ぎんこう}は あります。",
+            "{銀行|ぎんこう}は {駅|えき}の {横|よこ}です。"
           ]
         },
         {
@@ -4139,12 +6715,24 @@
           "en": "There is nobody in the room.",
           "a": [
             "この へやに だれも いません。",
-            "へやに だれも いません。"
+            "だれも この へやに いません。",
+            "へやに だれも いません。",
+            "だれも へやに いません。",
+            "この へやには だれも いません。",
+            "だれも この へやには いません。",
+            "へやには だれも いません。",
+            "だれも へやには いません。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "この {部屋|へや}に だれも いません。",
-            "{部屋|へや}に だれも いません。"
+            "だれも この {部屋|へや}に いません。",
+            "{部屋|へや}に だれも いません。",
+            "だれも {部屋|へや}に いません。",
+            "この {部屋|へや}には だれも いません。",
+            "だれも この {部屋|へや}には いません。",
+            "{部屋|へや}には だれも いません。",
+            "だれも {部屋|へや}には いません。"
           ]
         },
         {
@@ -4157,7 +6745,8 @@
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{私|わたし}は お{金|かね}が ありません。"
+            "{私|わたし}は お{金|かね}が ありません。",
+            "お{金|かね}が ありません。"
           ]
         },
         {
@@ -4166,11 +6755,13 @@
           "en": "Where is the post office?",
           "a": [
             "ゆうびんきょくは どこに ありますか。",
+            "どこに ゆうびんきょくは ありますか。",
             "ゆうびんきょくは どこですか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{郵便局|ゆうびんきょく}は どこに ありますか。",
+            "どこに {郵便局|ゆうびんきょく}は ありますか。",
             "{郵便局|ゆうびんきょく}は どこですか。"
           ]
         },
@@ -4233,7 +6824,17 @@
           ],
           "x": [
             "を",
-            "は"
+            "で"
+          ],
+          "alt": [
+            [
+              "{学生|がくせい}",
+              "が",
+              "{三人|さんにん}",
+              "きょうしつ",
+              "に",
+              "います"
+            ]
           ]
         },
         {
@@ -4250,8 +6851,19 @@
             "います"
           ],
           "x": [
-            "が",
+            "を",
             "で"
+          ],
+          "alt": [
+            [
+              "{父|ちち}",
+              "の",
+              "となり",
+              "に",
+              "{母|はは}",
+              "は",
+              "います"
+            ]
           ]
         },
         {
@@ -4480,13 +7092,19 @@
           "q": "Ask: “Is there a bank near here?” Type the question.",
           "a": [
             "この ちかくに ぎんこうが ありますか。",
-            "この ちかくに ぎんこうが ありますか"
+            "この ちかくに ぎんこうが ありますか",
+            "ちかくに ぎんこうが ありますか。",
+            "この ちかくに ぎんこうは ありますか。",
+            "ちかくに ぎんこうは ありますか。"
           ],
           "why": "ちかく is “near”, and a bank is a thing, so あります.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "この {近|ちか}くに {銀行|ぎんこう}が ありますか。",
-            "この {近|ちか}くに {銀行|ぎんこう}が ありますか"
+            "この {近|ちか}くに {銀行|ぎんこう}が ありますか",
+            "{近|ちか}くに {銀行|ぎんこう}が ありますか。",
+            "この {近|ちか}くに {銀行|ぎんこう}は ありますか。",
+            "{近|ちか}くに {銀行|ぎんこう}は ありますか。"
           ]
         },
         {
@@ -4640,7 +7258,16 @@
           "a": [
             "が"
           ],
-          "why": "が marks what is there."
+          "why": "が marks what is there.",
+          "near": [
+            {
+              "a": [
+                "は"
+              ],
+              "title": "は is for something you both know.",
+              "say": "This sentence introduces something new, “there is …”, so it takes が. For something that you both know, you would say Xは Yに います."
+            }
+          ]
         },
         {
           "t": "fill",
@@ -4675,7 +7302,16 @@
           "a": [
             "や"
           ],
-          "why": "や lists examples."
+          "why": "や lists examples.",
+          "near": [
+            {
+              "a": [
+                "と"
+              ],
+              "title": "と is “and”, and nothing more.",
+              "say": "The English says “and so on”, so the answer is や. と would list only the pens and the pencils."
+            }
+          ]
         },
         {
           "t": "fill",
@@ -4684,7 +7320,8 @@
           "jp": "へやに {女|おんな}の{人|ひと}が ＿＿＿ います。",
           "en": "There are three women in the room.",
           "a": [
-            "{三人|さんにん}"
+            "{三人|さんにん}",
+            "{三人|さんにん}です"
           ],
           "why": "People are counted with {人|ひと}: {三人|さんにん}.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -4696,12 +7333,14 @@
           "jp": "きっぷを ＿＿＿ かいました。",
           "en": "I bought five tickets.",
           "a": [
-            "ごまい"
+            "ごまい",
+            "ごまいです"
           ],
           "why": "Tickets are flat things: まい.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{五枚|ごまい}"
+            "{五枚|ごまい}",
+            "{五枚|ごまい}です"
           ]
         },
         {
@@ -4937,7 +7576,18 @@
             "を",
             "で"
           ],
-          "why": "の joins つくえ and {上|うえ}."
+          "why": "の joins つくえ and {上|うえ}.",
+          "alt": [
+            [
+              "じしょ",
+              "が",
+              "つくえ",
+              "の",
+              "{上|うえ}",
+              "に",
+              "あります"
+            ]
+          ]
         },
         {
           "t": "order",
@@ -4954,9 +7604,19 @@
           ],
           "x": [
             "を",
-            "は"
+            "で"
           ],
-          "why": "The number and counter stand before the verb."
+          "why": "The number and counter stand before the verb.",
+          "alt": [
+            [
+              "{学生|がくせい}",
+              "が",
+              "{四人|よにん}",
+              "にわ",
+              "に",
+              "います"
+            ]
+          ]
         },
         {
           "t": "order",
@@ -4973,10 +7633,21 @@
             "あります"
           ],
           "x": [
-            "が",
+            "を",
             "で"
           ],
-          "why": "ちかく is a position word: の and then に."
+          "why": "ちかく is a position word: の and then に.",
+          "alt": [
+            [
+              "{大学|だいがく}",
+              "の",
+              "ちかく",
+              "に",
+              "こうえん",
+              "は",
+              "あります"
+            ]
+          ]
         },
         {
           "t": "order",
@@ -4991,10 +7662,19 @@
             "います"
           ],
           "x": [
-            "が",
-            "を"
+            "を",
+            "で"
           ],
-          "why": "は marks the topic, and に marks the place."
+          "why": "は marks the topic, and に marks the place.",
+          "alt": [
+            [
+              "だいどころ",
+              "に",
+              "{父|ちち}",
+              "は",
+              "います"
+            ]
+          ]
         },
         {
           "t": "order",
@@ -5010,8 +7690,8 @@
             "ありません"
           ],
           "x": [
-            "が",
-            "を"
+            "を",
+            "で"
           ],
           "why": "{何|なに}も goes with a negative verb."
         },
@@ -5031,9 +7711,20 @@
           ],
           "x": [
             "を",
-            "は"
+            "で"
           ],
-          "why": "{何人|なんにん} asks how many people."
+          "why": "{何人|なんにん} asks how many people.",
+          "alt": [
+            [
+              "{学生|がくせい}",
+              "が",
+              "{何人|なんにん}",
+              "クラス",
+              "に",
+              "います",
+              "か"
+            ]
+          ]
         },
         {
           "t": "fill",
@@ -5041,12 +7732,14 @@
           "q": "Say it in Japanese.",
           "en": "There is a clock on the desk.",
           "a": [
-            "つくえの {上|うえ}に とけいが あります。"
+            "つくえの {上|うえ}に とけいが あります。",
+            "とけいが つくえの {上|うえ}に あります。"
           ],
           "why": "A clock is a thing: あります.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{机|つくえ}の {上|うえ}に {時計|とけい}が あります。"
+            "{机|つくえ}の {上|うえ}に {時計|とけい}が あります。",
+            "{時計|とけい}が {机|つくえ}の {上|うえ}に あります。"
           ]
         },
         {
@@ -5055,12 +7748,18 @@
           "q": "Say it in Japanese.",
           "en": "There is a telephone next to the bed.",
           "a": [
-            "ベッドの となりに {電話|でんわ}が あります。"
+            "ベッドの となりに {電話|でんわ}が あります。",
+            "{電話|でんわ}が ベッドの となりに あります。",
+            "ベッドの よこに {電話|でんわ}が あります。",
+            "{電話|でんわ}が ベッドの よこに あります。"
           ],
           "why": "となり is a position word: の and then に.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "ベッドの {隣|となり}に {電話|でんわ}が あります。"
+            "ベッドの {隣|となり}に {電話|でんわ}が あります。",
+            "{電話|でんわ}が ベッドの {隣|となり}に あります。",
+            "ベッドの {横|よこ}に {電話|でんわ}が あります。",
+            "{電話|でんわ}が ベッドの {横|よこ}に あります。"
           ]
         },
         {
@@ -5069,12 +7768,14 @@
           "q": "Say it in Japanese.",
           "en": "There are flowers in front of the station.",
           "a": [
-            "えきの {前|まえ}に はなが あります。"
+            "えきの {前|まえ}に はなが あります。",
+            "はなが えきの {前|まえ}に あります。"
           ],
           "why": "A flower does not move: あります.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{駅|えき}の {前|まえ}に {花|はな}が あります。"
+            "{駅|えき}の {前|まえ}に {花|はな}が あります。",
+            "{花|はな}が {駅|えき}の {前|まえ}に あります。"
           ]
         },
         {
@@ -5083,7 +7784,10 @@
           "q": "Say it in Japanese.",
           "en": "There is a big tree behind the school.",
           "a": [
-            "{学校|がっこう}の {後|うし}ろに {大|おお}きい {木|き}が あります。"
+            "{学校|がっこう}の {後|うし}ろに {大|おお}きい {木|き}が あります。",
+            "{大|おお}きい {木|き}が {学校|がっこう}の {後|うし}ろに あります。",
+            "{学校|がっこう}の {後|うし}ろに {大|おお}きな {木|き}が あります。",
+            "{大|おお}きな {木|き}が {学校|がっこう}の {後|うし}ろに あります。"
           ],
           "why": "An adjective stands in front of the noun.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -5094,12 +7798,14 @@
           "q": "Say it in Japanese.",
           "en": "There is a dog in the car.",
           "a": [
-            "{車|くるま}の {中|なか}に いぬが います。"
+            "{車|くるま}の {中|なか}に いぬが います。",
+            "いぬが {車|くるま}の {中|なか}に います。"
           ],
           "why": "A dog is an animal: います.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{車|くるま}の {中|なか}に {犬|いぬ}が います。"
+            "{車|くるま}の {中|なか}に {犬|いぬ}が います。",
+            "{犬|いぬ}が {車|くるま}の {中|なか}に います。"
           ]
         },
         {
@@ -5136,7 +7842,10 @@
           "q": "Say it in Japanese.",
           "en": "There is nothing on the bed.",
           "a": [
-            "ベッドの {上|うえ}に {何|なに}も ありません。"
+            "ベッドの {上|うえ}に {何|なに}も ありません。",
+            "{何|なに}も ベッドの {上|うえ}に ありません。",
+            "ベッドの {上|うえ}には {何|なに}も ありません。",
+            "{何|なに}も ベッドの {上|うえ}には ありません。"
           ],
           "why": "{何|なに}も goes with a negative verb.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -5147,12 +7856,18 @@
           "q": "Say it in Japanese.",
           "en": "There is nobody in the kitchen.",
           "a": [
-            "だいどころに だれも いません。"
+            "だいどころに だれも いません。",
+            "だれも だいどころに いません。",
+            "だいどころには だれも いません。",
+            "だれも だいどころには いません。"
           ],
           "why": "だれも goes with a negative verb.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{台所|だいどころ}に だれも いません。"
+            "{台所|だいどころ}に だれも いません。",
+            "だれも {台所|だいどころ}に いません。",
+            "{台所|だいどころ}には だれも いません。",
+            "だれも {台所|だいどころ}には いません。"
           ]
         },
         {
@@ -5162,13 +7877,17 @@
           "en": "My bag is on the chair.",
           "a": [
             "わたしの かばんは いすの {上|うえ}に あります。",
-            "かばんは いすの {上|うえ}に あります。"
+            "いすの {上|うえ}に わたしの かばんは あります。",
+            "かばんは いすの {上|うえ}に あります。",
+            "いすの {上|うえ}に かばんは あります。"
           ],
           "why": "は marks the topic, and に marks the place.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{私|わたし}の かばんは {椅子|いす}の {上|うえ}に あります。",
-            "かばんは {椅子|いす}の {上|うえ}に あります。"
+            "{椅子|いす}の {上|うえ}に {私|わたし}の かばんは あります。",
+            "かばんは {椅子|いす}の {上|うえ}に あります。",
+            "{椅子|いす}の {上|うえ}に かばんは あります。"
           ]
         },
         {
@@ -5178,13 +7897,17 @@
           "en": "My cat is under the table.",
           "a": [
             "わたしの ねこは テーブルの {下|した}に います。",
-            "ねこは テーブルの {下|した}に います。"
+            "テーブルの {下|した}に わたしの ねこは います。",
+            "ねこは テーブルの {下|した}に います。",
+            "テーブルの {下|した}に ねこは います。"
           ],
           "why": "A cat is an animal: います.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{私|わたし}の {猫|ねこ}は テーブルの {下|した}に います。",
-            "{猫|ねこ}は テーブルの {下|した}に います。"
+            "テーブルの {下|した}に {私|わたし}の {猫|ねこ}は います。",
+            "{猫|ねこ}は テーブルの {下|した}に います。",
+            "テーブルの {下|した}に {猫|ねこ}は います。"
           ]
         },
         {
@@ -5194,12 +7917,14 @@
           "en": "Where is the library?",
           "a": [
             "としょかんは どこに ありますか。",
+            "どこに としょかんは ありますか。",
             "としょかんは どこですか。"
           ],
           "why": "どこに ありますか and どこですか both ask where.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{図書館|としょかん}は どこに ありますか。",
+            "どこに {図書館|としょかん}は ありますか。",
             "{図書館|としょかん}は どこですか。"
           ]
         },
@@ -5209,12 +7934,14 @@
           "q": "Say it in Japanese.",
           "en": "The library is on the third floor.",
           "a": [
-            "としょかんは さんがいに あります。"
+            "としょかんは さんがいに あります。",
+            "さんがいに としょかんは あります。"
           ],
           "why": "A floor takes に.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{図書館|としょかん}は {三階|さんがい}に あります。"
+            "{図書館|としょかん}は {三階|さんがい}に あります。",
+            "{三階|さんがい}に {図書館|としょかん}は あります。"
           ]
         },
         {
@@ -5224,13 +7951,17 @@
           "en": "Is there a post office near here?",
           "a": [
             "この ちかくに ゆうびんきょくが ありますか。",
-            "ちかくに ゆうびんきょくが ありますか。"
+            "ゆうびんきょくが この ちかくに ありますか。",
+            "ちかくに ゆうびんきょくが ありますか。",
+            "ゆうびんきょくが ちかくに ありますか。"
           ],
           "why": "ちかく is a position word: に follows.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "この {近|ちか}くに {郵便局|ゆうびんきょく}が ありますか。",
-            "{近|ちか}くに {郵便局|ゆうびんきょく}が ありますか。"
+            "{郵便局|ゆうびんきょく}が この {近|ちか}くに ありますか。",
+            "{近|ちか}くに {郵便局|ゆうびんきょく}が ありますか。",
+            "{郵便局|ゆうびんきょく}が {近|ちか}くに ありますか。"
           ]
         },
         {
@@ -5423,12 +8154,22 @@
           "q": "Say it in Japanese.",
           "en": "I did not do anything at the weekend.",
           "a": [
-            "しゅうまつは {何|なに}も しませんでした。"
+            "しゅうまつは {何|なに}も しませんでした。",
+            "{何|なに}も しゅうまつは しませんでした。",
+            "わたしは しゅうまつは {何|なに}も しませんでした。",
+            "わたしは {何|なに}も しゅうまつは しませんでした。",
+            "しゅうまつ {何|なに}も しませんでした。",
+            "{何|なに}も しゅうまつ しませんでした。",
+            "わたしは しゅうまつ {何|なに}も しませんでした。",
+            "わたしは {何|なに}も しゅうまつ しませんでした。"
           ],
           "why": "{何|なに}も goes with a negative verb.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{週末|しゅうまつ}は {何|なに}も しませんでした。"
+            "{週末|しゅうまつ}は {何|なに}も しませんでした。",
+            "{何|なに}も {週末|しゅうまつ}は しませんでした。",
+            "私は {週末|しゅうまつ}は {何|なに}も しませんでした。",
+            "私は {何|なに}も {週末|しゅうまつ}は しませんでした。"
           ]
         },
         {
@@ -5438,13 +8179,17 @@
           "en": "Nobody came to my room.",
           "a": [
             "わたしの へやに だれも {来|き}ませんでした。",
-            "へやに だれも {来|き}ませんでした。"
+            "だれも わたしの へやに {来|き}ませんでした。",
+            "へやに だれも {来|き}ませんでした。",
+            "だれも へやに {来|き}ませんでした。"
           ],
           "why": "だれも goes with a negative verb.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{私|わたし}の {部屋|へや}に だれも {来|き}ませんでした。",
-            "{部屋|へや}に だれも {来|き}ませんでした。"
+            "だれも {私|わたし}の {部屋|へや}に {来|き}ませんでした。",
+            "{部屋|へや}に だれも {来|き}ませんでした。",
+            "だれも {部屋|へや}に {来|き}ませんでした。"
           ]
         },
         {
@@ -5472,13 +8217,17 @@
           "en": "I have a dog and a cat.",
           "a": [
             "わたしは いぬと ねこが います。",
-            "いぬと ねこが います。"
+            "わたしは ねこが いぬと います。",
+            "いぬと ねこが います。",
+            "ねこが いぬと います。"
           ],
           "why": "と joins two nouns.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{私|わたし}は {犬|いぬ}と {猫|ねこ}が います。",
-            "{犬|いぬ}と {猫|ねこ}が います。"
+            "{私|わたし}は {猫|ねこ}が {犬|いぬ}と います。",
+            "{犬|いぬ}と {猫|ねこ}が います。",
+            "{猫|ねこ}が {犬|いぬ}と います。"
           ]
         },
         {
@@ -5493,7 +8242,8 @@
           "why": "あります also means “to have”.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{私|わたし}は {車|くるま}が ありません。"
+            "{私|わたし}は {車|くるま}が ありません。",
+            "{車|くるま}が ありません。"
           ]
         },
         {
@@ -5653,12 +8403,14 @@
           "k": "nt",
           "q": "There are 3 cats and 2 dogs in the garden. How many animals are there? Type it in Japanese.",
           "a": [
-            "ごひき"
+            "ごひき",
+            "ごひきです"
           ],
           "why": "3 + 2 = 5, and animals take ひき.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
-            "{五匹|ごひき}"
+            "{五匹|ごひき}",
+            "{五匹|ごひき}です"
           ]
         },
         {
@@ -5667,7 +8419,9 @@
           "q": "There are 4 students in a room and 3 more come. How many students are there? Type it in Japanese.",
           "a": [
             "{七人|ななにん}",
-            "しちにん"
+            "しちにん",
+            "{七人|ななにん}です",
+            "しちにんです"
           ],
           "why": "4 + 3 = 7, and people take {人|ひと}.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -5714,7 +8468,7 @@
         {
           "t": "mc",
           "k": "nt",
-          "q": "The library is two floors above the first floor. Which floor is it on?",
+          "q": "The library is two floors above the いっかい, the ground floor. Which floor is it on?",
           "opts": [
             "さんがい",
             "にかい",

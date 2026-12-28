@@ -4946,7 +4946,8 @@
           "t": "fill",
           "q": "Lisa’s class ends at twelve. Type the time in Japanese.",
           "a": [
-            "{十二時|じゅうにじ}"
+            "{十二時|じゅうにじ}",
+            "{十二時|じゅうにじ}です"
           ],
           "why": "{九時|くじ}から {十二時|じゅうにじ}までです.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -6030,7 +6031,8 @@
           "t": "fill",
           "q": "Mei’s class ends at twelve. Type the time in Japanese.",
           "a": [
-            "{十二時|じゅうにじ}"
+            "{十二時|じゅうにじ}",
+            "{十二時|じゅうにじ}です"
           ],
           "why": "クラスは {九時|くじ}から {十二時|じゅうにじ}までです.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."

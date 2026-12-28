@@ -5358,7 +5358,9 @@
           "q": "How long did it take to get there? Type the time in Japanese.",
           "a": [
             "{四十分|よんじゅっぷん}",
-            "{四十分|よんじゅっぷん}ぐらい"
+            "{四十分|よんじゅっぷん}ぐらい",
+            "{四十分|よんじゅっぷん}です",
+            "{四十分|よんじゅっぷん}ぐらいです"
           ],
           "why": "{二時間|にじかん}ぐらい かかりました.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -5869,7 +5871,8 @@
           "t": "fill",
           "q": "When did the trip begin? Type the date in Japanese.",
           "a": [
-            "{十月|じゅうがつ} {十二日|じゅうににち}"
+            "{十月|じゅうがつ} {十二日|じゅうににち}",
+            "{十月|じゅうがつ} {十二日|じゅうににち}です"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
@@ -5909,7 +5912,8 @@
           "t": "fill",
           "q": "What time was the shinkansen? Type the time in Japanese.",
           "a": [
-            "{八時|はちじ} {十五分|じゅうごふん}"
+            "{八時|はちじ} {十五分|じゅうごふん}",
+            "{八時|はちじ} {十五分|じゅうごふん}です"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         },
@@ -5929,7 +5933,8 @@
           "t": "fill",
           "q": "What time did they arrive at the temple? Type the time in Japanese.",
           "a": [
-            "{十一時|じゅういちじ} {五分|ごふん}"
+            "{十一時|じゅういちじ} {五分|ごふん}",
+            "{十一時|じゅういちじ} {五分|ごふん}です"
           ],
           "why": "They took the 10:40 bus and the ride took twenty-five minutes: 11:05.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -7942,7 +7947,8 @@
           "k": "nt",
           "q": "It is half past eight. The bus ride takes twenty minutes. What time will you arrive? Type the time in Japanese.",
           "a": [
-            "{八時|はちじ} {五十分|ごじゅっぷん}"
+            "{八時|はちじ} {五十分|ごじゅっぷん}",
+            "{八時|はちじ} {五十分|ごじゅっぷん}です"
           ],
           "why": "8:30 plus 20 minutes is 8:50.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
