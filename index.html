@@ -531,6 +531,8 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .wkn{margin:4px 0 6px;font-size:13px;color:var(--ink2)}
 .wkw{margin:4px 0 6px;font-size:13px;color:var(--ink2)}.wkw b{color:var(--ink);font-size:inherit}.wc-k>.wkw{margin:0}
 .wkme{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--kan)}
+a.wkt{text-decoration:none}a.wkt:hover{filter:brightness(1.12)}a.wkt:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
+.brks .brkc{padding:8px 0}.brks .brkc+.brkc{border-top:1px solid var(--line)}.brkb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.brkb a.btn{text-decoration:none;color:inherit}
 .wc-t{margin:10px 0 0}
 /* the options screen */
 .rdpres{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
@@ -2837,7 +2839,7 @@ function viewHelp(){
       <li><b>WaniKani reviews.</b> When your token is allowed to send reviews (see WK Reviews), a WaniKani section appears among the sections, unticked. Tick it and your due WaniKani reviews are mixed into the same session as the other sections, and every WaniKani item you finish is sent to WaniKani straight away (the others stay in KanjiPlus). The card above each item says WaniKani for those. The green My goals button builds a session from your goals instead (see Goals and streaks). Reviews per session counts them all together. Without a token that can send reviews the section is not shown. You can also do WaniKani reviews on their own on the WK Reviews page.</li>
       <li><b>Resurrected items.</b> A burned WaniKani item can be resurrected here, from the Burned list on the Watchlist or from its own sheet. The ones you already resurrected are shaded green in that list, and a switch there hides them. Choose the stage it starts at (Apprentice 1 unless you pick another) and it is due straight away. Radicals ask the name, kanji and words the meaning and the reading. It gets a section on this page, and a row on the Dashboard, once you have some. If you resurrect the item on WaniKani itself it is left to WaniKani. Send an item back from this page and it stays burned on WaniKani.</li>
       <li><b>Saving words.</b> While you read, point at a word (or tap it) and choose Save word. Saved words are listed on this page. You learn them with short lessons like Extra Vocab: the meaning, the reading, the sentence you found the word in and how the word is built. Then they join your reviews.</li>
-      <li><b>Duplicates.</b> If the same word is in two places (a saved word that is also in Extra Vocab, or a word that WaniKani has taught you since), both copies would turn up in your reviews. Duplicates lists them and lets you remove the copy you do not want, or tidy them all up at once. A removed copy is only hidden, and you can bring it back.</li>
+      <li><b>Duplicates.</b> If the same word is in two places (a saved word that is also in Extra Vocab, or a word that WaniKani has taught you since), both copies would turn up in your reviews. Duplicates lists them and lets you remove the copy you do not want, or tidy them all up at once. A removed copy is only hidden, and you can bring it back. If WaniKani has burned the word, Duplicates offers Resurrect: the word comes back as a resurrected item with the stage and due date of your copy, and your copy is hidden, so it stays one review.</li>
       <li><b>Export.</b> Your saved words can be downloaded as a CSV file for Anki or a spreadsheet.</li></ul>`),
     T('Goals and streaks',free,`<p>Pick what you want to do each day and KanjiPlus keeps score.</p><ul>
       <li><b>Choosing goals.</b> On the welcome page, on the Goals page or with the small Goals button at the top right, tick what you want to practise (WaniKani reviews, Extra Kanji, Extra Vocab, Writing, the words you saved, stories) and set an amount per day. You can pick several, change the amounts whenever you like, or turn it all off.</li>
@@ -3794,19 +3796,26 @@ function vStats(){
 }
 const vTags=v=>`<span class="tag jlpt">JLPT N${v.lv}</span>${v.ex?'<span class="tag freq">Uses extra kanji</span>':''}`;
 
+/* one kanji of a word, laid out like the kanji cards on the word popup in the reader: meaning, where you stand with it, readings and a Full card button.
+   A WaniKani kanji also shows its WaniKani level, and its tile and a link open its page on WaniKani. */
+function kjRowHtml(ch,c){
+  const m=kanjiGloss(ch),w=KWd[ch],ex=NEW_BY.get(ch),st=kanjiState(ch),known=c.known.has(ch),g=stateGroup(st);
+  const url=w?WK_SITE+'kanji/'+encodeURIComponent(ch):'';
+  let label,cls=known?'s'+(g>=1?g:3):'s0';
+  if(w)label='WK L'+w[0]+(c.live?known?' · You know it':' · Not learned yet':'');
+  else if(ex)label='Extra kanji · '+(known?'You know it':'Not started');
+  else label='Not taught here';
+  const tile=url
+    ?`<a class="wkt" href="${url}" target="_blank" rel="noopener" style="background:${STAGE_COL[g]}" title="Open ${esc(ch)} on WaniKani" aria-label="${esc(ch)}, open on WaniKani in a new tab">${esc(ch)}</a>`
+    :`<span class="wkt" style="background:${STAGE_COL[g]}">${esc(ch)}</span>`;
+  const can=st.kind!=='none';
+  return`<div class="wkc brkc">${tile}<div class="wkb"><div class="wkm"><b>${esc(m||'?')}</b> <span class="pill ${cls}">${esc(label)}</span></div>${can?readCompactHtml(ch,3):''}${can?`<div class="brkb"><button type="button" class="btn sm" data-act="kanji" data-ch="${esc(ch)}">Full card</button>${url?`<a class="btn sm" href="${url}" target="_blank" rel="noopener">On WaniKani</a>`:''}</div>`:''}</div></div>`;
+}
 /* how the word is built: each kanji with its meaning, and where you stand with it */
 function vBreakdown(v){
   const c=vctx();
   if(!v.kj.length)return'';
-  const rows=v.kj.map(ch=>{
-    const m=KMd[ch]||'',w=KWd[ch],ex=NEW_BY.get(ch);
-    let st;
-    if(c.known.has(ch))st='<span class="pill s3">You know it</span>';
-    else if(w)st=`<span class="pill s0">WaniKani level ${w[0]}</span>`;
-    else if(ex)st='<span class="pill s0">Extra kanji, not started</span>';
-    else st='<span class="pill s0">Not taught here</span>';
-    return`<div class="brk"><span class="tile t-k sm">${esc(ch)}</span><span class="bm">${esc(m||'?')}</span>${st}</div>`;
-  }).join('');
+  const rows=v.kj.map(ch=>kjRowHtml(ch,c)).join('');
   const sum=v.kj.map(ch=>KMd[ch]).filter(Boolean).join(' + ');
   return`<div class="flabel">How the word is built</div><div class="brks">${rows}</div>${sum?`<p class="hint">${esc(v.w)} is built from ${esc(sum)}. It means “${esc(v.m)}”.</p>`:''}`;
 }
@@ -9235,30 +9244,52 @@ function rvStart(mode){
 }
 
 /* ---- duplicates: the same word in two places ---- */
+/* WaniKani's copy of a word. Once it is burned and resurrected here it is a copy of ours (a Resurrected review), otherwise it stays WaniKani's own */
+function rvWkPart(wk){
+  if(wk.srs>=9){const key=rzKey(wk.id),r=rzRec(key);if(r&&!r.x)return{sec:'rz',key,r,it:wk}}
+  return{sec:'wk',it:wk};
+}
 function rvDups(){
   const out=[],seen=new Set();
   for(const it of rwAll()){
     const parts=[{sec:'read',key:it.key,r:it.r}];
     const vk='v'+it.w,vr=S.srs[vk],vw=VW_BY.get(vk);
     if(vr&&!vr.x&&vw&&(!it.rd||it.rd===it.w||kata2hira(vw.rd)===kata2hira(it.rd))){parts.push({sec:'vocab',key:vk,r:vr});seen.add(vk)}
-    const wk=wkVocabFind(it.w);if(wk)parts.push({sec:'wk',it:wk});
+    const wk=wkVocabFind(it.w);if(wk)parts.push(rvWkPart(wk));
     if(parts.length>1)out.push({w:it.w,rd:it.rd,m:it.m,parts});
   }
   if(S.D&&S.source==='import')for(const key in S.srs){
     if(key[0]!=='v'||seen.has(key))continue;
     const v=VW_BY.get(key),r=S.srs[key];if(!v||!r||r.x)continue;
-    const wk=wkVocabFind(v.w);if(wk)out.push({w:v.w,rd:v.rd,m:v.m,parts:[{sec:'vocab',key,r},{sec:'wk',it:wk}]});
+    const wk=wkVocabFind(v.w);if(wk)out.push({w:v.w,rd:v.rd,m:v.m,parts:[{sec:'vocab',key,r},rvWkPart(wk)]});
   }
   return out;
 }
-const RV_SECNAME={read:'Saved words',vocab:'Extra Vocab',wk:'WaniKani'};
-/* the copies a tidy-up would remove: everything WaniKani has, otherwise the copy that is less far along (a tie keeps Extra Vocab) */
+const RV_SECNAME={read:'Saved words',vocab:'Extra Vocab',wk:'WaniKani',rz:'Resurrected'};
+/* burned on WaniKani and not resurrected here: WaniKani gives no reviews of it, so the copy here may be the only one */
+const rvBurnedWk=g=>g.parts.some(p=>p.sec==='wk'&&p.it&&p.it.srs>=9);
+/* the copies that a resurrect carries over: the one furthest along gives its stage and due date (a tie goes to the one due first) */
+function rvMergeBase(g){
+  const mine=g.parts.filter(p=>p.sec==='read'||p.sec==='vocab');
+  const started=mine.filter(p=>p.r&&p.r.s>=1&&p.r.s<9).sort((a,b)=>(b.r.s-a.r.s)||((a.r.n||1e15)-(b.r.n||1e15)));
+  return{mine,best:started[0]||null};
+}
+/* the copies here of a burned WaniKani word (saved word or Extra Vocab), when one of them is under way */
+function rzCopyOf(it){
+  if(!it||it.t!=='v'||!(it.srs>=9)||!(S.D&&S.source==='import'))return null;
+  const g=rvDups().find(x=>x.parts.some(p=>p.sec==='wk'&&p.it.id===it.id));
+  const mb=g&&rvMergeBase(g);
+  return mb&&mb.best?mb:null;
+}
+/* the copies a tidy-up would remove: everything WaniKani has, otherwise the copy that is less far along (a tie keeps Extra Vocab).
+   A word that is burned on WaniKani is left alone: its copy here may be the only review of it, and Resurrect merges the two. */
 function rvTidyPlan(){
-  const rm=[];
+  const rm=[],rank={vocab:0,rz:1,read:2};
   for(const g of rvDups()){
+    if(rvBurnedWk(g))continue;
     const mine=g.parts.filter(p=>p.sec!=='wk');
     if(g.parts.some(p=>p.sec==='wk')){mine.forEach(p=>rm.push(p.key));continue}
-    const best=mine.slice().sort((a,b)=>((b.r.s||0)-(a.r.s||0))||(a.sec==='vocab'?-1:1))[0];
+    const best=mine.slice().sort((a,b)=>((b.r.s||0)-(a.r.s||0))||(rank[a.sec]-rank[b.sec]))[0];
     mine.forEach(p=>{if(p!==best)rm.push(p.key)});
   }
   return rm;
@@ -9267,18 +9298,25 @@ function rvDupsHtml(){
   const d=rvDups();
   if(!d.length)return`<p class="muted">No duplicates. Nothing is in two places at once.</p>`;
   const rows=d.slice(0,60).map(g=>{
+    const mb=rvBurnedWk(g)?rvMergeBase(g):null;
     const copies=g.parts.map(p=>{
-      if(p.sec==='wk'){const st=p.it&&p.it.srs>=1?stageName(p.it.srs):'On your account';return`<span class="dupcopy"><b>WaniKani</b><span class="muted">${esc(st)}</span><span class="faint">kept, cannot be removed here</span></span>`}
+      if(p.sec==='wk'){
+        const st=p.it&&p.it.srs>=1?stageName(p.it.srs):'On your account';
+        if(mb&&mb.best){const sn=stageName(mb.best.r.s);return`<span class="dupcopy"><b>WaniKani</b><span class="muted">${esc(st)}</span><button class="btn sm primary" data-act="zMerge" data-id="${p.it.id}" aria-label="Resurrect ${esc(g.w)} at ${esc(sn)} and merge your other copy into it">Resurrect at ${esc(sn)}</button><span class="faint">your copy here is merged into it, so it stays one review</span></span>`}
+        return`<span class="dupcopy"><b>WaniKani</b><span class="muted">${esc(st)}</span><span class="faint">kept, cannot be removed here</span></span>`;
+      }
+      if(p.sec==='rz')return`<span class="dupcopy"><b>${RV_SECNAME.rz}</b><span class="muted">${esc(stageName(p.r.s))}</span><button class="btn sm" data-act="zBackOne" data-key="${esc(p.key)}" data-id="${p.it.id}" aria-label="Send ${esc(g.w)} back to burned">Send back</button></span>`;
       const st=p.r.s>=1?stageName(p.r.s):'Not started';
       return`<span class="dupcopy"><b>${RV_SECNAME[p.sec]}</b><span class="muted">${esc(st)}</span><button class="btn sm" data-act="rvRm" data-key="${esc(p.key)}" aria-label="Remove ${esc(g.w)} from ${RV_SECNAME[p.sec]}">Remove</button></span>`;
     }).join('');
     return`<div class="duprow"><span class="tile t-v tw">${esc(g.w)}</span><div class="rmain"><div class="rn">${esc(g.m)}</div>${g.rd&&g.rd!==g.w?`<div class="rr">${esc(g.rd)}</div>`:''}<div class="dupcopies">${copies}</div></div></div>`;
   }).join('');
-  const plan=rvTidyPlan();
-  const tidy=S.rvConfirm
+  const plan=rvTidyPlan(),burned=d.filter(rvBurnedWk).length;
+  const tidy=!plan.length?'':S.rvConfirm
     ?`<div class="tools" style="margin-top:12px"><span class="muted">Remove ${plan.length} cop${plan.length===1?'y':'ies'}? Where WaniKani has the word, the other copies go. Otherwise the copy that is further along stays.</span><button class="btn sm primary" data-act="rvTidyYes">Yes, tidy up</button><button class="btn sm" data-act="rvTidyNo">Cancel</button></div>`
     :`<div class="tools" style="margin-top:12px"><button class="btn sm" data-act="rvTidy">Tidy up all duplicates</button></div>`;
-  return`<div class="duplist">${rows}</div>${d.length>60?`<p class="hint">Showing 60 of ${d.length}. Tidying up deals with all of them.</p>`:''}${tidy}`;
+  const note=burned?`<p class="hint">${plural(burned,'word is','words are')} burned on WaniKani, which gives no reviews of ${burned===1?'it':'them'}. Tidying up leaves ${burned===1?'it':'them'} alone. Resurrect ${burned===1?'it':'them'} to merge your copy into the resurrected item, or remove your copy.</p>`:'';
+  return`<div class="duplist">${rows}</div>${d.length>60?`<p class="hint">Showing 60 of ${d.length}. Tidying up deals with all of them.</p>`:''}${note}${tidy}`;
 }
 
 /* ---- saved words: the list ---- */
@@ -9435,7 +9473,7 @@ function viewReview(){
   <div id="rvgoalnote">${gGoalNoteHtml()}</div>
   <p class="hint" style="margin:-4px 2px 0">Press Stop whenever you like, every answer you gave is already saved.</p>
   <section class="card" id="rvdups"><header><h3>Duplicates</h3><span class="sub">${dups.length?dups.length+' word'+(dups.length===1?' is':'s are')+' in more than one place':'None right now'}</span></header>
-    <p class="hint" style="margin-top:0">A duplicate is the same word in two places: a saved word that is also in Extra Vocab, or a word you started here that WaniKani has since taught. Both copies would turn up in your reviews. Remove the one you do not want. Its progress is kept, hidden, and you can bring it back.</p>
+    <p class="hint" style="margin-top:0">A duplicate is the same word in two places: a saved word that is also in Extra Vocab, or a word you started here that WaniKani has since taught. Both copies would turn up in your reviews. Remove the one you do not want. Its progress is kept, hidden, and you can bring it back. A word that WaniKani has burned gets no reviews there: resurrect it and it takes over the stage and due date of your copy here, which is hidden, so it stays one review.</p>
     ${rvDupsHtml()}</section>
   <section class="card"><header><h3>Saved words</h3><span class="sub">${rs.saved} saved · ${rs.started} learning or known</span></header>
     <div class="tools" style="margin-bottom:12px">
@@ -9936,18 +9974,30 @@ function rzQItem(x){return Object.assign(wkQItem(x.it),{key:'z'+x.id,sk:x.key,mk
 /* put burned items into the list at a stage, due now. Items already here keep their progress. */
 function rzAdd(ids,stage){
   stage=Math.max(1,Math.min(8,Math.round(+stage)||1));
-  const t=nowS();let added=0,kept=0,skipped=0;
+  const t=nowS();let added=0,kept=0,skipped=0,merged=0,dm=null;
   for(const id of ids){
     const it=S.D&&S.D.by.get(+id);
     if(!it||!(it.srs>=9)){skipped++;continue}
     const key=rzKey(it.id),old=rzRec(key);
     if(old&&!old.x){kept++;continue}
+    /* a word you also have here as a saved word or Extra Vocab is merged: the resurrected item takes the stage and due date of that copy, which is hidden, so there is still one review */
+    if(it.t==='v'){
+      if(!dm){dm=new Map();for(const g of rvDups())for(const p of g.parts)if(p.sec==='wk')dm.set(p.it.id,g)}
+      const g=dm.get(it.id),mb=g&&rvMergeBase(g);
+      if(mb&&mb.best){
+        const b=mb.best.r;
+        S.srs[key]={s:b.s,n:b.n||t,c:b.c||0,w:b.w||0,u:t,a:t};
+        if(S.source==='sample')S.srs[key].d=1;
+        mb.mine.forEach(p=>srsRemove(p.key));
+        added++;merged++;continue;
+      }
+    }
     S.srs[key]={s:stage,n:t,c:old?old.c||0:0,w:old?old.w||0:0,u:t,a:t};
     if(S.source==='sample')S.srs[key].d=1;
     added++;
   }
   if(added)persistLater('srs',()=>S.srs);
-  return{added,kept,skipped};
+  return{added,kept,skipped,merged};
 }
 function rzWhy(it){
   const d=it.burned?Math.max(0,Math.round((nowS()-it.burned)/DAY)):null;
@@ -9958,7 +10008,11 @@ function rzWhy(it){
 function rzToast(r,st){
   let m;
   if(r.added){
-    m='Resurrected '+plural(r.added,'item','items')+' at '+stageName(st)+'. '+(r.added===1?'It is':'They are')+' due now, on the Reviews page.';
+    const mg=r.merged||0,plain=r.added-mg,one=mg===1;
+    m=plain?'Resurrected '+plural(plain,'item','items')+' at '+stageName(st)+'. '+(plain===1?'It is':'They are')+' due now, on the Reviews page.':'';
+    if(mg)m+=m
+      ?' '+plural(mg,'word','words')+' you also had saved here '+(one?'was':'were')+' merged: '+(one?'it keeps':'they keep')+' the stage and due date of '+(one?'the saved copy, which is':'the saved copies, which are')+' hidden now.'
+      :'Resurrected '+plural(mg,'word','words')+' and merged '+(one?'it':'them')+' with your saved '+(one?'copy':'copies')+'. '+(one?'It keeps':'They keep')+' the stage and due date, and the saved '+(one?'copy is':'copies are')+' hidden now, so '+(one?'there is still only one review.':'each word still has only one review.');
     if(r.kept)m+=' '+plural(r.kept,'was','were')+' already here.';
   }else m=r.kept?(r.kept===1?'That item is':'Those items are')+' already resurrected.':'Only burned items can be resurrected.';
   toast(m);
@@ -9991,6 +10045,10 @@ function zSheetHtml(it){
       <p class="hint">${esc(stageName(r.s))}${when?' · '+esc(when):''}. It is reviewed on the Reviews page. WaniKani is not touched.</p>
       <div class="tools"><button type="button" class="btn sm" data-act="zBackOne" data-key="${key}" data-id="${it.id}">Send back to burned</button><a class="btn sm" href="#review" data-act="closeModal">Open Reviews</a></div></div>`;
   }
+  const cp=rzCopyOf(it);
+  if(cp)return`<div class="zsheet"><h4 class="subhead">Review it again</h4>
+    <p class="hint">This item is burned on WaniKani. You also have this word here, at ${esc(stageName(cp.best.r.s))}. Resurrect it and it takes over that stage and due date, and your copy is hidden, so it stays one review. WaniKani is not touched.</p>
+    <div class="tools"><button type="button" class="btn" data-act="zAddOne" data-id="${it.id}">Resurrect and merge</button></div></div>`;
   return`<div class="zsheet"><h4 class="subhead">Review it again</h4>
     <p class="hint">This item is burned on WaniKani. Resurrect it here and it joins your KanjiPlus reviews, starting at the stage you choose. WaniKani is not touched.</p>
     <div class="tools">${rzStageSelect()}<button type="button" class="btn" data-act="zAddOne" data-id="${it.id}">Resurrect in KanjiPlus</button></div></div>`;
@@ -10057,6 +10115,9 @@ document.addEventListener('click',e=>{
       const it=S.D&&S.D.by.get(+d.id),m=$('#modal');
       if(m&&!m.hidden&&it)rzReopen(it);else render();
       toast('Sent back. It stays burned on WaniKani.');break}
+    case'zMerge':{
+      const it=S.D&&S.D.by.get(+d.id);if(!it)break;
+      const st=rzStart(),r=rzAdd([it.id],st);S.rvConfirm=false;render();rzToast(r,st);break}
     case'zMore':S.zlimit=(S.zlimit||30)+30;render();break;
     case'zReviews':zStartReviews();break;
   }
