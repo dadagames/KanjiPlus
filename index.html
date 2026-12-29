@@ -5971,13 +5971,13 @@ async function syncNow(){
   if(sync.again){sync.again=false;syncSoon()}
 }
 /* Free Cloudflare KV allows about 1,000 writes a day across all users, so keep writes sparse:
-   a few seconds after an ordinary edit, but only every 90 seconds while a quiz is running.
-   Finishing or quitting a quiz (fast) and hiding the tab both sync straight away. */
+   a few seconds after an ordinary edit, but while a quiz is running only as a safety net every 10 minutes.
+   Finishing or quitting a quiz (fast) and hiding the tab both sync straight away, and the data is always kept in this browser first. */
 function syncSoon(fast){
   if(!syncActive())return;
   if(sync.timer&&!fast)return;
   clearTimeout(sync.timer);
-  sync.timer=setTimeout(()=>{sync.timer=null;syncNow()},fast?1500:S.quiz?90000:5000);
+  sync.timer=setTimeout(()=>{sync.timer=null;syncNow()},fast?1500:S.quiz?600000:5000);
 }
 async function syncDeleteRemote(){
   if(!syncActive())return;
