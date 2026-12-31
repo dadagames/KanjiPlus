@@ -1687,7 +1687,7 @@ window.KANJI_SHARE_URL=window.KANJI_SHARE_URL||'https://kanjiplus-share.daanvano
 <script>
 /* Optional sync. To let people keep their progress across browsers, deploy worker.js and paste its URL between the quotes. */
 window.KANJI_SYNC_URL = 'https://kanji-sync.daanvanooyen60.workers.dev';
-/* The Contact form on the Help page sends through the contact worker (source in contact-worker/worker.js).
+/* The Contact form on the Help page sends through a small contact worker that runs on Cloudflare.
    Its address goes between the quotes, with no slash at the end. Empty means the form is hidden. */
 window.KANJI_CONTACT_URL=window.KANJI_CONTACT_URL||'https://kanjiplus-contact.daanvanooyen60.workers.dev';
 window.KANJI_ANALYTICS = true;
@@ -2509,7 +2509,7 @@ function supportCardHtml(){
   return`<section class="card support"><div><h3>Support KanjiPlus</h3><p class="muted" style="margin-top:4px;max-width:62ch">KanjiPlus is free and has no ads. If it helps your studies and you would like to chip in toward keeping it running, you can do that on an external page${multi?', whichever way suits you best':''}. It is entirely optional.</p></div><div class="supbtns">${links.map((l,n)=>`<a class="btn${n===0?' primary':''}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(multi?l[0]:'Support KanjiPlus')}</a>`).join('')}</div></section>`;
 }
 
-/* ---------- contact form (sent by the contact worker, whose source is contact-worker/worker.js) ---------- */
+/* ---------- contact form (sent by the contact worker on Cloudflare) ---------- */
 const CT_TOPICS=[['bug','Something is not working'],['idea','An idea or request'],['mistake','A mistake in a lesson, word or translation'],['question','A question'],['other','Something else']];
 const CT_MAX=1000;
 function ctOn(){return!!(window.KANJI_CONTACT_URL&&String(window.KANJI_CONTACT_URL).trim())}
