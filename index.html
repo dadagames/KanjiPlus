@@ -6561,6 +6561,18 @@ async function wkProbe(tok){
   }
   return{ok:null,why:'rate'};
 }
+/* how many reviews WaniKani has recorded for you since midnight on this device, from the list's own total (reviews done on wanikani.com count too).
+   Null when it cannot be read, and then the page simply leaves the line out. */
+async function wkDoneToday(tok){
+  const d0=new Date();d0.setHours(0,0,0,0);
+  const r=await wkGet(WK_BASE+'reviews?updated_after='+encodeURIComponent(d0.toISOString()),tok);
+  return r&&typeof r.total_count==='number'?r.total_count:null;
+}
+function wkTodayHtml(){
+  const c=S.wk.chk,t=c&&c.today;
+  if(typeof t!=='number')return'';
+  return`<p class="wkline wktoday"><b>${fmtN(t)}</b><span class="muted">${t===1?'review':'reviews'} done today on WaniKani</span></p>`;
+}
 function wkCheck(){
   const w=S.wk;if(w.chkP)return w.chkP;
   w.err='';
@@ -6582,6 +6594,7 @@ async function wkCheckBody(out){
   catch(e){if(e.code==='auth'){out.badToken=true;return}throw e}
   out.name=u.username;out.level=u.level;
   out.acct=u.username===S.D.user.name;
+  if(out.acct)out.today=await wkDoneToday(tok).catch(()=>null);
   out.vac=u.current_vacation_started_at?tsOf(u.current_vacation_started_at):null;
   out.maxLv=(u.subscription&&u.subscription.max_level_granted)||60;
   out.free=!(u.subscription&&u.subscription.active);
@@ -6681,6 +6694,7 @@ function wkPanelHtml(){
   const sub=w.starting?'Getting your reviews ready…':st.ok?(take<n?`${take} of ${n} now`:`${n} to do`):st.text;
   return`<div class="bigs"><button class="big blue" data-act="wkStart"${st.ok&&!w.starting?'':' disabled'}><span><span class="bl">WaniKani reviews</span><br><span class="bt">${esc(sub)}</span></span><span class="bn">${n}</span></button></div>
   ${w.err?`<p class="hint bad" role="alert" style="margin:-4px 2px 0">${esc(w.err)}</p>`:''}
+  ${wkTodayHtml()}
   ${wkStatusHtml()}
   <section class="card"><header><h3>Items per session</h3><span class="sub">The rest stay due on WaniKani</span></header>
     ${cntCtl({key:'wkBatch',cur:batch,presets:[10,25,50],all:'Everything',fmt:x=>x+' items',max:2000,total:n,label:'Items per session'})}</section>
@@ -6882,6 +6896,7 @@ function wkRawOf(id){
 function wkOk(e,j){
   const w=S.wk,s=w.sess;
   wkGone(e);
+  if(w.chk&&typeof w.chk.today==='number')w.chk.today++;
   const d=j&&j.data,ru=j&&j.resources_updated,a=ru&&ru.assignment&&ru.assignment.data,st=ru&&ru.review_statistic&&ru.review_statistic.data;
   if(s&&e.ss===s.id){
     s.sent++;
