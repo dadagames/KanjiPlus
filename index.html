@@ -1687,6 +1687,9 @@ window.KANJI_SHARE_URL=window.KANJI_SHARE_URL||'https://kanjiplus-share.daanvano
 <script>
 /* Optional sync. To let people keep their progress across browsers, deploy worker.js and paste its URL between the quotes. */
 window.KANJI_SYNC_URL = 'https://kanji-sync.daanvanooyen60.workers.dev';
+/* The Contact form on the Help page sends through the contact worker (source in contact-worker/worker.js).
+   Its address goes between the quotes, with no slash at the end. Empty means the form is hidden. */
+window.KANJI_CONTACT_URL=window.KANJI_CONTACT_URL||'';
 window.KANJI_ANALYTICS = true;
 window.KANJI_DONATE_URL = 'https://ko-fi.com/kanjiplus';
 window.KANJI_DONATE_LINKS = [['Ko-fi (PayPal)','https://ko-fi.com/kanjiplus']];
@@ -2506,11 +2509,11 @@ function supportCardHtml(){
   return`<section class="card support"><div><h3>Support KanjiPlus</h3><p class="muted" style="margin-top:4px;max-width:62ch">KanjiPlus is free and has no ads. If it helps your studies and you would like to chip in toward keeping it running, you can do that on an external page${multi?', whichever way suits you best':''}. It is entirely optional.</p></div><div class="supbtns">${links.map((l,n)=>`<a class="btn${n===0?' primary':''}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(multi?l[0]:'Support KanjiPlus')}</a>`).join('')}</div></section>`;
 }
 
-/* ---------- contact form (opens the visitor's own email app) ---------- */
+/* ---------- contact form (sent by the contact worker, whose source is contact-worker/worker.js) ---------- */
 const CT_TOPICS=[['bug','Something is not working'],['idea','An idea or request'],['mistake','A mistake in a lesson, word or translation'],['question','A question'],['other','Something else']];
 const CT_MAX=1000;
-function ctAddr(){return['daanvanooyen60','gmail.com'].join('@')}
-function ctS(){return S.contact||(S.contact={topic:'question',msg:'',det:false,note:''})}
+function ctOn(){return!!(window.KANJI_CONTACT_URL&&String(window.KANJI_CONTACT_URL).trim())}
+function ctS(){return S.contact||(S.contact={topic:'question',msg:'',reply:'',det:false,hp:'',note:'',bad:false,busy:false})}
 function ctDetails(){
   const l=['KanjiPlus details'];
   l.push('Signed in as: '+(S.user&&S.user!=='_guest'?S.user:'not connected'));
@@ -2519,37 +2522,41 @@ function ctDetails(){
   l.push('Browser: '+navigator.userAgent);
   return l.join('\n');
 }
-function ctMail(){
-  const c=ctS(),t=CT_TOPICS.find(x=>x[0]===c.topic)||CT_TOPICS[3],msg=(c.msg||'').trim();
-  return{to:ctAddr(),subject:'KanjiPlus: '+t[1],msg,body:msg+(c.det?'\n\n---\n'+ctDetails():'')};
-}
-function ctNote(t){ctS().note=t;const n=$('#ctNote');if(n)n.textContent=t}
-function ctSend(){
-  const m=ctMail();
-  if(m.msg.length<3){ctNote('Please write your message first.');const x=$('#ctMsg');if(x)x.focus();return}
-  const a=document.createElement('a');
-  a.href='mailto:'+m.to+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);
-  a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
-  ctNote('Your email app should now open with the message ready to send. If nothing opened, this device may have no email app set up: press Copy message and paste it into an email to '+m.to+'.');
-}
-function ctCopy(){
-  const m=ctMail();
-  if(m.msg.length<3){ctNote('Please write your message first.');const x=$('#ctMsg');if(x)x.focus();return}
-  mnCopy('To: '+m.to+'\nSubject: '+m.subject+'\n\n'+m.body);
-  ctNote('Copied. Paste it into an email to '+m.to+'.');
+function ctNote(t,bad){const c=ctS();c.note=t;c.bad=!!bad;const n=$('#ctNote');if(n){n.textContent=t;n.style.color=bad?'var(--bad)':''}}
+function ctBusy(b){const x=$('#ctSendBtn');if(x){x.disabled=!!b;x.textContent=b?'Sending…':'Send message'}}
+async function ctSend(){
+  const c=ctS();if(c.busy||!ctOn())return;
+  const msg=(c.msg||'').trim(),rep=(c.reply||'').trim();
+  if(msg.length<3){ctNote('Please write your message first.',1);const x=$('#ctMsg');if(x)x.focus();return}
+  if(rep&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rep)){ctNote('That email address does not look right. Fix it, or clear it to send without a reply address.',1);const x=$('#ctReply');if(x)x.focus();return}
+  c.busy=true;ctBusy(true);ctNote('Sending…');
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const r=await fetch(String(window.KANJI_CONTACT_URL).trim(),{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+      body:JSON.stringify({topic:c.topic,message:msg,reply:rep,details:c.det?ctDetails():'',hp:c.hp||''})});
+    let j=null;try{j=await r.json()}catch(e){}
+    if(r.ok&&j&&j.ok){
+      c.msg='';c.hp='';const m=$('#ctMsg');if(m)m.value='';const n=$('#ctCount');if(n)n.textContent='0 / '+CT_MAX;
+      ctNote('Thank you, your message has been sent.');
+    }else ctNote(r.status===429?'Too many messages for now. Please try again later.':'Sorry, your message could not be sent. Your text is still here, so you can try again in a minute.',1);
+  }catch(e){ctNote('Sorry, your message could not be sent. Check your connection and try again. Your text is still here.',1)}
+  clearTimeout(to);c.busy=false;ctBusy(false);
 }
 function contactCardHtml(){
+  if(!ctOn())return'';
   const c=ctS();
   return`<section class="card contact" id="contactcard"><header><h3>Contact</h3><span class="sub">A bug, an idea, or a mistake you spotted</span></header>
-    <p class="muted" style="max-width:62ch;margin-top:0">Write your message here and your own email app opens with it ready to send. It goes straight to the person who makes KanjiPlus, and nothing is sent until you press send in your email app.</p>
+    <p class="muted" style="max-width:62ch;margin-top:0">Write to the person who makes KanjiPlus. Your message is sent straight from this page.</p>
     <label class="flabel" for="ctTopic">What is it about?<select class="field wide" id="ctTopic" data-ct="topic">${CT_TOPICS.map(t=>`<option value="${t[0]}"${c.topic===t[0]?' selected':''}>${esc(t[1])}</option>`).join('')}</select></label>
     <label class="flabel" for="ctMsg" style="margin-top:12px">Your message<textarea class="field wide" id="ctMsg" data-ct="msg" rows="6" maxlength="${CT_MAX}" placeholder="Tell me what happened or what you would like. For a bug: which page were you on, and what did you press?">${esc(c.msg)}</textarea></label>
     <div class="hint" style="text-align:right"><span id="ctCount">${c.msg.length} / ${CT_MAX}</span></div>
-    <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:6px"><input type="checkbox" data-ct="det"${c.det?' checked':''} style="margin-top:3px"><span>Add my username and device details. This helps with bug reports. Nothing extra is added unless you tick this.</span></label>
+    <label class="flabel" for="ctReply" style="margin-top:6px">Your email address, only if you would like a reply (optional)<input class="field wide" id="ctReply" data-ct="reply" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="you@example.com" value="${esc(c.reply)}"></label>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input type="text" name="ct_hp_x7" data-ct="hp" tabindex="-1" autocomplete="off" value=""></label></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:10px"><input type="checkbox" data-ct="det"${c.det?' checked':''} style="margin-top:3px"><span>Add my username and device details. This helps with bug reports. Nothing extra is added unless you tick this.</span></label>
     <details style="margin-top:6px"><summary class="muted" style="font-size:13px">What would be added?</summary><pre class="hint" style="white-space:pre-wrap;word-break:break-word;margin:6px 0 0">${esc(ctDetails())}</pre></details>
-    <div class="tools" style="margin-top:14px"><button class="btn primary" data-act="ctSend">Open my email app</button><button class="btn" data-act="ctCopy">Copy message</button></div>
-    <p class="hint" id="ctNote" style="margin-top:10px">${esc(c.note||'')}</p>
-    <p class="hint" style="margin-top:6px">Prefer to write it yourself? Email <a href="mailto:${esc(ctAddr())}">${esc(ctAddr())}</a>. I read every message, but cannot promise a reply to each one.</p></section>`;
+    <div class="tools" style="margin-top:14px"><button class="btn primary" id="ctSendBtn" data-act="ctSend"${c.busy?' disabled':''}>${c.busy?'Sending…':'Send message'}</button></div>
+    <p class="hint" id="ctNote" style="margin-top:10px${c.bad?';color:var(--bad)':''}">${esc(c.note||'')}</p>
+    <p class="hint" style="margin-top:6px">I read every message, but cannot promise a reply to each one.</p></section>`;
 }
 
 /* ---------- charts for stats ---------- */
@@ -2980,7 +2987,7 @@ function viewHelp(){
       <li><b>Want to read or write Japanese?</b> Open <a href="#reading">Reading</a> or <a href="#writing">Writing</a>. No account needed either.</li>
       <li><b>Want to learn Japanese from the start?</b> Switch to <a href="#learn">Learn Japanese</a> with the button at the top. No account needed.</li>
       <li><b>Just looking around?</b> Before you connect, the Dashboard has a Look around with demo data button.</li></ul>
-    <div class="tools" style="margin-top:12px"><button class="btn sm" data-act="helpAll">Open all topics</button><button class="btn sm" data-act="ctGo">Contact</button></div></section>
+    <div class="tools" style="margin-top:12px"><button class="btn sm" data-act="helpAll">Open all topics</button>${ctOn()?'<button class="btn sm" data-act="ctGo">Contact</button>':''}</div></section>
   <section class="card"><header><h3>The tabs</h3><span class="sub">One topic for each tab at the top</span></header><div class="faq">${tabs.join('')}</div></section>
   <section class="card"><header><h3>Learning tools</h3><span class="sub">What works the same across the tabs</span></header><div class="faq">${tools.join('')}</div></section>
   <section class="card"><header><h3>Good to know</h3></header><div class="faq">${helpFaq().map(q=>`<details><summary>${q[0]}</summary><p class="muted">${q[1]}</p></details>`).join('')}</div></section>
@@ -9869,7 +9876,6 @@ document.addEventListener('click',e=>{
     case'fc':setCfg('fc',d.v);break;
     case'goExtra':go('extra-kanji');break;
     case'ctSend':ctSend();break;
-    case'ctCopy':ctCopy();break;
     case'ctGo':{const c=$('#contactcard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});break}
     case'helpAll':{const ds=$$('.helpwrap details'),open=ds.some(x=>!x.open);ds.forEach(x=>{x.open=open});el.textContent=open?'Close all topics':'Open all topics';break}
     case'exportWkWords':{
