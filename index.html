@@ -6561,12 +6561,16 @@ async function wkProbe(tok){
   }
   return{ok:null,why:'rate'};
 }
-/* how many reviews WaniKani has recorded for you since midnight on this device, from the list's own total (reviews done on wanikani.com count too).
-   Null when it cannot be read, and then the page simply leaves the line out. */
+/* which items WaniKani has recorded a review for since midnight on this device (reviews done on wanikani.com count too). WaniKani no longer
+   keeps a list of single reviews, so this reads the review statistics, which change whenever an item is reviewed: an item answered twice
+   in a day counts once. Null when it cannot be read, and then the page simply leaves the line out. */
 async function wkDoneToday(tok){
   const d0=new Date();d0.setHours(0,0,0,0);
-  const r=await wkGet(WK_BASE+'reviews?updated_after='+encodeURIComponent(d0.toISOString()),tok);
-  return r&&typeof r.total_count==='number'?r.total_count:null;
+  const ids=new Set();
+  for await(const x of wkPages('review_statistics?updated_after='+encodeURIComponent(d0.toISOString()),tok)){
+    const d=x&&x.data;if(d&&!d.hidden&&d.subject_id!=null)ids.add(d.subject_id);
+  }
+  return ids;
 }
 function wkTodayHtml(){
   const c=S.wk.chk,t=c&&c.today;
@@ -6594,7 +6598,7 @@ async function wkCheckBody(out){
   catch(e){if(e.code==='auth'){out.badToken=true;return}throw e}
   out.name=u.username;out.level=u.level;
   out.acct=u.username===S.D.user.name;
-  if(out.acct)out.today=await wkDoneToday(tok).catch(()=>null);
+  if(out.acct){const ids=await wkDoneToday(tok).catch(()=>null);if(ids){out.todaySet=ids;out.today=ids.size}else out.today=null}
   out.vac=u.current_vacation_started_at?tsOf(u.current_vacation_started_at):null;
   out.maxLv=(u.subscription&&u.subscription.max_level_granted)||60;
   out.free=!(u.subscription&&u.subscription.active);
@@ -6896,7 +6900,7 @@ function wkRawOf(id){
 function wkOk(e,j){
   const w=S.wk,s=w.sess;
   wkGone(e);
-  if(w.chk&&typeof w.chk.today==='number')w.chk.today++;
+  if(w.chk&&w.chk.todaySet&&e.sid!=null&&!w.chk.todaySet.has(e.sid)){w.chk.todaySet.add(e.sid);w.chk.today=w.chk.todaySet.size}
   const d=j&&j.data,ru=j&&j.resources_updated,a=ru&&ru.assignment&&ru.assignment.data,st=ru&&ru.review_statistic&&ru.review_statistic.data;
   if(s&&e.ss===s.id){
     s.sent++;
