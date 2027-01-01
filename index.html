@@ -1434,6 +1434,9 @@ lj-t.ljwon{background:color-mix(in srgb,var(--s1) 22%,transparent);text-decorati
 .ljnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
 .ljrun{margin-top:12px;padding:16px;display:grid;gap:14px}
 .ljrtop{display:flex;align-items:center;gap:12px}
+.ljpeek{margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--card2);overflow:hidden}
+.ljpeekh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.ljpeekb{max-height:min(36vh,340px);overflow:auto;padding:10px 12px;-webkit-overflow-scrolling:touch}
 .ljq{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}
 .ljqi{margin:0;font-size:16px;font-weight:600;line-height:1.45}
 .ljqjp{font-size:28px;line-height:2;max-width:100%}
@@ -10732,8 +10735,9 @@ function ljPartPage(ch,part){
   const nav=`<div class="ljnav">${pv?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(pv.id)}">← ${esc(pv.title)}</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">← Chapter ${esc(ch.id)}</a>`}${nx?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(nx.id)}">${esc(nx.title)} →</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">Back to the chapter</a>${nxc?`<a class="btn" href="#learn-${esc(nxc.id)}">Chapter ${esc(nxc.id)} →</a>`:''}`}</div>`;
   return head+ljBar()+`<div class="ljbody">${body?`<section class="card ljtext">${body}</section>`:''}${kjc}${act}</div>`+nav;
 }
-function ljVocab(part){
-  let h=part.intro?`<p class="ljp">${ljInline(part.intro)}</p>`:'';
+function ljVocab(part,peek){
+  let h=part.intro&&!peek?`<p class="ljp">${ljInline(part.intro)}</p>`:'';
+  if(!peek)h+='<p class="hint">How to learn them: read each word and say it out loud, use “Cover the English” to test yourself, then tap “Practise” at the bottom. The practice is where the words stick, so wrong answers are fine: they come back later until you know them. Tap “Look back” during the practice to see the words and scenes again.</p>';
   h+=`<div class="tools"><button type="button" class="btn sm" data-lj="cover" aria-pressed="${LJ.cover}">${LJ.cover?'Show the English':'Cover the English'}</button><span class="hint">${LJ.cover?'Tap a word to peek at its meaning.':'Cover the meanings to test yourself.'}</span></div>`;
   let open=false;
   h+=`<div class="${LJ.cover?'ljcover':''}">`;
@@ -11272,7 +11276,7 @@ function ljStart(){
   if(!list.length)return;
   const test=part.type==='test';
   LJ.run={ch:ch.id,part:part.id,pass:test?(part.pass||80):0,test,q:list.map((e,i)=>({e,i,n:0})),total:list.length,ok:0,bad:0,first:0,by:{},miss:[],rev:0,fixed:0,cur:null,fb:null,end:null};
-  LJ.kata=false;
+  LJ.kata=false;LJ.peek=false;
   ljNext();window.scrollTo(0,0);
 }
 function ljPrep(it){
@@ -11302,6 +11306,20 @@ function ljNext(){
   else if(R.test){R.revDone=1;R.end=R.final}
   else{const pct=Math.round(100*R.first/R.total),ok=!R.pass||pct>=R.pass;R.end={pct,ok};if(!R.rv)ljSave(R.ch,R.part,pct,ok)}
   ljPaintRun();ljScrollRun();
+}
+/* Look back: while you practise a step of words, grammar, a dialogue, a story or kanji you can open the step itself, so there is no need to remember everything */
+function ljPeekPart(R){
+  if(!R||R.test||R.rv)return null;
+  const ch=LJ.ch[R.ch],part=ch&&ch.parts.find(p=>p.id===R.part);
+  return part&&/^(vocab|grammar|kanji|dialogue|reading)$/.test(part.type)?part:null;
+}
+function ljPeekHtml(part){
+  let b='';
+  if(part.type==='vocab')b=ljVocab(part,true);
+  else if(part.type==='grammar'||part.type==='kanji')b=(part.blocks||[]).map(ljBlock).join('');
+  else if(part.type==='dialogue')b=ljDialogue(part);
+  else if(part.type==='reading')b=ljReading(part);
+  return`<section class="ljpeek" id="ljpeek" aria-label="The step, to look back at"><div class="ljpeekh"><b>${esc(part.title)}</b><button type="button" class="btn sm" data-lj="peek">Close</button></div><div class="ljpeekb"><div class="ljtext">${b}</div></div></section>`;
 }
 function ljScrollRun(){
   const el=$('#ljrun'),h=$('header.top');if(!el)return;
@@ -11333,12 +11351,19 @@ function ljGrade(ok,extra){
 function ljPaintRun(){
   const el=$('#ljrun');
   if(!el){if(isLj(S.route))render();return}
+  const pb=$('#ljpeek .ljpeekb'),pt=pb?pb.scrollTop:0;
   el.innerHTML=ljRunInner();
+  if(pt){const nb=$('#ljpeek .ljpeekb');if(nb)nb.scrollTop=pt}
   const R=LJ.run,f=R&&(R.fb?$('#ljnext'):(R.cur&&/^(fill|en)$/.test(R.cur.e.t)?$('#ljin'):null));
   if(f)setTimeout(()=>{try{f.focus({preventScroll:true})}catch(_){}},0);
 }
 const ljBlank=(t,on)=>on?String(t).replace(/＿{2,}/g,'＿＿＿'):t;
 const ljSeq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+/* the line under a typing question: the ア button and a capital letter change the letters you type next; in chapter 1 (before katakana is taught) hiragana is fine for a katakana answer, and the grading does not mind */
+function ljKataNote(e,R){
+  const kat=R&&R.ch==='1'&&[].concat(e.a||[]).some(a=>/[\u30a0-\u30ff]/.test(a));
+  return' The ア button, or a capital letter, makes the letters you type next katakana.'+(kat?' Katakana comes in chapter 2, so for now you can type it in hiragana: the grading does not mind.':'');
+}
 function ljRunInner(){
   const R=LJ.run;
   if(!R)return'';
@@ -11353,7 +11378,11 @@ function ljRunInner(){
   }else if(rv){
     const n=R.miss.length,f=Math.min(n,R.fixed);
     h+=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button><div class="ljmeter" role="progressbar" aria-label="Revision progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${f}"><i style="width:${Math.round(100*f/n)}%"></i></div><span class="num muted">${f} / ${n}</span></div><div class="ljrevbar" role="status"><span><b>Revision.</b> Your score is final: <b>${R.final.pct}%</b>. Go over the ${n===1?'question':'questions'} you missed. This will not change your score.</span><button type="button" class="btn sm" data-lj="skiprev">Skip revision</button></div>`;
-  }else h+=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button><div class="ljmeter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="num muted">${R.ok} / ${R.total}</span></div>`;
+  }else{
+    const pk=ljPeekPart(R);
+    h+=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button>${pk?`<button type="button" class="btn sm" data-lj="peek" aria-expanded="${LJ.peek?'true':'false'}" aria-controls="ljpeek">${LJ.peek?'Hide the step':'Look back'}</button>`:''}<div class="ljmeter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="num muted">${R.ok} / ${R.total}</span></div>`;
+    if(pk&&LJ.peek)h+=ljPeekHtml(pk);
+  }
   h+='<div class="ljq">';
   if(e.ctx)h+=ljCtxHtml(e.ctx);
   if(e.q)h+=`<p class="ljqi">${ljInline(e.q)}</p>`;
@@ -11366,7 +11395,7 @@ function ljRunInner(){
   }else if(e.t==='fill'){
     h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field jp" type="text" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form>`
       +`<div id="ljnudge" class="ljnudge" role="status" aria-live="polite"${s.nudge&&!fb?'':' hidden'}>${s.nudge&&!fb?ljNudgeHtml(s.nudge):''}</div>`
-      +`<div class="ljhr"><div class="ljkb" role="group" aria-label="Type hiragana or katakana"><button type="button" class="${LJ.kata?'':'on'}" data-lj="kmode" data-v="0" aria-pressed="${LJ.kata?'false':'true'}" aria-label="Hiragana"${fb?' disabled':''}>あ</button><button type="button" class="${LJ.kata?'on':''}" data-lj="kmode" data-v="1" aria-pressed="${LJ.kata?'true':'false'}" aria-label="Katakana"${fb?' disabled':''}>ア</button></div><p class="hint">${e.hint?ljNoRo(()=>ljInline(e.hint)):'Type in romaji. It turns into kana as you type.'} Capital letters or the ア button type katakana.</p></div>`;
+      +`<div class="ljhr"><div class="ljkb" role="group" aria-label="Type hiragana or katakana"><button type="button" class="${LJ.kata?'':'on'}" data-lj="kmode" data-v="0" aria-pressed="${LJ.kata?'false':'true'}" aria-label="Hiragana"${fb?' disabled':''}>あ</button><button type="button" class="${LJ.kata?'on':''}" data-lj="kmode" data-v="1" aria-pressed="${LJ.kata?'true':'false'}" aria-label="Katakana"${fb?' disabled':''}>ア</button></div><p class="hint">${e.hint?ljNoRo(()=>ljInline(e.hint)):'Type in romaji. It turns into kana as you type.'}${ljKataNote(e,R)}</p></div>`;
   }else if(e.t==='en'){
     h+=`<form class="ljform" data-ljform="1" autocomplete="off"><input id="ljin" class="field" data-en="1" type="text" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(e.al||'Your answer in English')}" placeholder="${esc(e.ph||'Type the meaning')}" value="${esc(s.val||'')}"${fb?' readonly':''}><button class="btn primary" type="submit"${fb?' disabled':''}>Check</button></form><p class="hint">${s.warn?esc(s.warn):'Type the meaning in English.'}</p>`;
   }else if(e.t==='order'){
@@ -11449,6 +11478,7 @@ document.addEventListener('click',e=>{
     case'rvrm':ljRvRemove(d.key,1);break;
     case'rvput':ljRvRemove(d.key,0);break;
     case'start':case'again':ljStart();break;
+    case'peek':LJ.peek=!LJ.peek;ljPaintRun();break;
     case'quit':if(R&&R.test&&!R.rev&&!R.end&&R.cur&&!R.askStop){R.askStop=true;ljPaintRun();break}LJ.run=null;render();break;
     case'keep':if(R){R.askStop=false;ljPaintRun()}break;
     case'skiprev':if(R&&R.test&&R.rev&&!R.end){R.q=[];R.cur=null;R.fb=null;R.end=R.final;ljPaintRun();ljScrollRun()}break;
