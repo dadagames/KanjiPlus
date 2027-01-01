@@ -1112,8 +1112,7 @@
           "a": [
             "いえ"
           ],
-          "why": "“ie” is written いえ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“ie” is written いえ."
         },
         {
           "t": "fill",
@@ -1121,8 +1120,7 @@
           "a": [
             "ここ"
           ],
-          "why": "“koko” is written ここ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“koko” is written ここ."
         },
         {
           "t": "order",
@@ -1388,8 +1386,8 @@
                 },
                 {
                   "who": "ケン",
-                  "jp": "すごいですね。**がくせい**は たいへんです。",
-                  "en": "Wow. Being a student is hard work."
+                  "jp": "え、**いしゃ**ですか。そうですか。",
+                  "en": "What, a doctor? I see."
                 }
               ],
               "setting": "The corridor, a few minutes before the second class. Mei tells Ken about the other students."
@@ -2318,8 +2316,7 @@
           "a": [
             "あした"
           ],
-          "why": "“ashita” is written あした.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“ashita” is written あした."
         },
         {
           "t": "fill",
@@ -2327,8 +2324,7 @@
           "a": [
             "ねこ"
           ],
-          "why": "“neko” is written ねこ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“neko” is written ねこ."
         },
         {
           "t": "order",
@@ -2644,8 +2640,8 @@
           "jp": "カナダ",
           "en": "Canada",
           "ex": {
-            "jp": "メイさんの ともだちは カナダ{人|じん}です。",
-            "en": "Mei’s friend is Canadian."
+            "jp": "リサさんの ともだちは カナダ{人|じん}です。",
+            "en": "Lisa’s friend is Canadian."
           }
         },
         {
@@ -3063,7 +3059,7 @@
         },
         {
           "k": "ex",
-          "jp": "いいえ、{日本人|にほんじん}じゃありません。ちゅうごくじんです。",
+          "jp": "いいえ、{日本人|にほんじん}じゃありません。ちゅうごく{人|じん}です。",
           "en": "No, she is not Japanese. She is Chinese."
         },
         {
@@ -3673,8 +3669,7 @@
           "a": [
             "ひと"
           ],
-          "why": "“hito” is written ひと.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“hito” is written ひと."
         },
         {
           "t": "fill",
@@ -3682,8 +3677,7 @@
           "a": [
             "あめ"
           ],
-          "why": "“ame” is written あめ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“ame” is written あめ."
         },
         {
           "t": "order",
@@ -3747,7 +3741,7 @@
         },
         {
           "who": "メイ",
-          "jp": "いいえ、りゅうがくせいじゃありません。ちゅうごくじんです。だいがくせいです。",
+          "jp": "いいえ、りゅうがくせいじゃありません。ちゅうごく{人|じん}です。だいがくせいです。",
           "en": "No, I am not an international student. I am Chinese. I am a university student."
         },
         {
@@ -3931,7 +3925,7 @@
         },
         {
           "k": "tip",
-          "x": "In と lists the English order is often the other way round: わたしとともだち puts yourself first, and that is perfectly polite in Japanese."
+          "x": "In と lists the English order is often the other way round: わたしと ともだち puts yourself first, and that is perfectly polite in Japanese."
         }
       ],
       "exercises": [
@@ -4018,13 +4012,12 @@
         {
           "t": "fill",
           "q": "Say it in Japanese.",
-          "en": "Lisa is American too.",
+          "en": "John is American too.",
           "a": [
-            "リサさんも アメリカ{人|じん}です。",
-            "リサも アメリカ{人|じん}です。"
+            "ジョンさんも アメリカ{人|じん}です。",
+            "ジョンも アメリカ{人|じん}です。"
           ],
-          "why": "も takes the place of は.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "も takes the place of は."
         }
       ]
     },
@@ -4742,8 +4735,7 @@
           "a": [
             "さくら"
           ],
-          "why": "“sakura” is written さくら.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“sakura” is written さくら."
         },
         {
           "t": "fill",
@@ -4751,8 +4743,7 @@
           "a": [
             "すみません"
           ],
-          "why": "“sumimasen” is written すみません.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“sumimasen” is written すみません."
         },
         {
           "t": "order",
@@ -5272,8 +5263,8 @@
           },
           {
             "who": "せんせい",
-            "jp": "すごい！",
-            "en": "Wow!"
+            "jp": "はい、そうです！",
+            "en": "Yes, that’s right!"
           },
           {
             "n": "To finish, Tanaka-sensei reads the tens slowly, so that everyone can write them down."
@@ -5285,8 +5276,8 @@
           },
           {
             "who": "メイ",
-            "jp": "**ひゃく**…！すごいですね。",
-            "en": "A hundred…! Amazing, isn’t it?"
+            "jp": "**ひゃく**…！",
+            "en": "A hundred…!"
           }
         ]
       },
@@ -5987,8 +5978,7 @@
           "a": [
             "ともだち"
           ],
-          "why": "“tomodachi” is written ともだち.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“tomodachi” is written ともだち."
         },
         {
           "t": "fill",
@@ -5996,8 +5986,7 @@
           "a": [
             "どうぞ"
           ],
-          "why": "“douzo” is written どうぞ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“douzo” is written どうぞ."
         },
         {
           "t": "order",
@@ -7233,8 +7222,7 @@
           "a": [
             "おちゃ"
           ],
-          "why": "“ocha” is written おちゃ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“ocha” is written おちゃ."
         },
         {
           "t": "fill",
@@ -7242,8 +7230,7 @@
           "a": [
             "じゅう"
           ],
-          "why": "“juu” is written じゅう.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“juu” is written じゅう."
         },
         {
           "t": "order",
@@ -7543,7 +7530,7 @@
           "m": "what",
           "on": "カ",
           "kun": "なに・なん",
-          "x": "A person on the left and a part that means “can” on the right. Remember it as the question word. It is read なん before です and か, and before counting words such as さい, and なに before は, を and も.",
+          "x": "A person on the left and a part that means “can” on the right. Remember it as the question word. It is read なん before です (なんですか) and before counting words such as さい (なんさい), and なに before を and も.",
           "w": [
             {
               "jp": "{何|なん}ですか",
@@ -7551,7 +7538,7 @@
             },
             {
               "jp": "{何|なに}",
-              "en": "what (before は, を, も)"
+              "en": "what (before を, も)"
             }
           ]
         }
@@ -7916,7 +7903,7 @@
         },
         {
           "k": "p",
-          "x": "Only for practice: say them out loud and listen for the long vowels. You do not have to learn them."
+          "x": "Only for practice: say them out loud and listen for the short stop in the middle. You do not have to learn them."
         },
         {
           "k": "words",
@@ -7941,7 +7928,7 @@
         },
         {
           "k": "p",
-          "x": "A long vowel is held for two beats, and it can change the meaning. It is written by adding another kana after the vowel: あ after a, い after i, う after u, お after o, and usually い after e and う after o. The romaji above the kana shows it as it is written."
+          "x": "A long vowel is held for two beats, and it can change the meaning. It is written by adding another kana after the vowel: あ makes aa, い makes ii and う makes uu. For “ee” and “oo” you usually add い after え and う after お, as in せんせい and とうきょう, and a few words use お instead, as in おおきい. The romaji above the kana shows it as it is written."
         },
         {
           "k": "table",
@@ -8439,7 +8426,7 @@
               "en": "I am Mei."
             },
             {
-              "jp": "ちゅうごくじんです。",
+              "jp": "ちゅうごく{人|じん}です。",
               "en": "I am Chinese."
             },
             {
@@ -8549,7 +8536,7 @@
               "en": "Lisa’s major is history."
             },
             {
-              "jp": "ミンさんは かんこくじんです。",
+              "jp": "ミンさんは かんこく{人|じん}です。",
               "en": "Min is Korean."
             },
             {
@@ -8625,7 +8612,7 @@
               "en": "Card 3."
             },
             {
-              "jp": "「わたしは だいがくせいじゃありません。こうこうせいです。かんこくじんです。わたしは だれでしょう。」",
+              "jp": "「わたしは だいがくせいじゃありません。こうこうせいです。かんこく{人|じん}です。わたしは だれでしょう。」",
               "en": "“I am not a university student. I am a high-school student. I am Korean. Who am I?”"
             }
           ]
@@ -8910,8 +8897,7 @@
           "a": [
             "なつ"
           ],
-          "why": "“natsu” is written なつ: “summer”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“natsu” is written なつ: “summer”."
         },
         {
           "t": "mc",
@@ -9059,8 +9045,7 @@
           "a": [
             "あめ"
           ],
-          "why": "“ame” is written あめ: “rain”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“ame” is written あめ: “rain”."
         },
         {
           "t": "mc",
@@ -9107,8 +9092,7 @@
           "a": [
             "ともだち"
           ],
-          "why": "“tomodachi” is written ともだち: “friend”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“tomodachi” is written ともだち: “friend”."
         },
         {
           "t": "mc",
@@ -9189,8 +9173,7 @@
           "a": [
             "しゅくだい"
           ],
-          "why": "“shukudai” is written しゅくだい: “homework”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "“shukudai” is written しゅくだい: “homework”."
         },
         {
           "t": "mc",
@@ -9341,7 +9324,7 @@
             "おなまえは {何|なん}ですか。",
             "なまえは 何ですか。"
           ],
-          "why": "{何|なん} is read なん before です and か.",
+          "why": "{何|なん} is read なん before です.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "お{名前|なまえ}は {何|なん}ですか。",
@@ -9382,6 +9365,113 @@
           "x": [
             "か"
           ]
+        },
+        {
+          "t": "fill",
+          "q": "Type “Korean”, the language, in Japanese.",
+          "a": [
+            "かんこくご"
+          ],
+          "more": [
+            "{韓国語|かんこくご}"
+          ],
+          "why": "かんこく (Korea) + ご (language) is かんこくご."
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "ミンさんは かんこく{人|じん}です。",
+          "opts": [
+            "Min is Korean.",
+            "Min is a Korean teacher.",
+            "Is Min Korean?",
+            "Min is not Korean."
+          ],
+          "a": 0,
+          "why": "{人|じん} after a country says where a person is from."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Ken and Mei are friends.",
+          "a": [
+            "ケンさんと メイさんは ともだちです。",
+            "ケンと メイは ともだちです。",
+            "ケンさんと メイは ともだちです。",
+            "ケンと メイさんは ともだちです。"
+          ],
+          "more": [
+            "ケンさんと メイさんは {友達|ともだち}です。",
+            "ケンと メイは {友達|ともだち}です。",
+            "ケンさんと メイは {友達|ともだち}です。",
+            "ケンと メイさんは {友達|ともだち}です。"
+          ],
+          "why": "と joins two nouns: A と B は …"
+        },
+        {
+          "t": "order",
+          "q": "Put the words in order.",
+          "en": "My friend is a teacher.",
+          "w": [
+            "わたし",
+            "の",
+            "ともだち",
+            "は",
+            "せんせい",
+            "です"
+          ],
+          "x": [
+            "も",
+            "か"
+          ]
+        },
+        {
+          "t": "fill",
+          "q": "Type 67 in Japanese.",
+          "a": [
+            "{六十七|ろくじゅうなな}",
+            "{六十七|ろくじゅうしち}",
+            "ろくじゅうしち"
+          ],
+          "why": "Six tens and seven: ろくじゅう + なな (or しち)."
+        },
+        {
+          "t": "mc",
+          "q": "What time is this?",
+          "jp": "ごぜん くじ はんです。",
+          "opts": [
+            "9:30 a.m.",
+            "9:30 p.m.",
+            "9:00 a.m.",
+            "10:30 a.m."
+          ],
+          "a": 0,
+          "why": "ごぜん is a.m., くじ is 9 o’clock and はん is half past."
+        },
+        {
+          "t": "mc",
+          "q": "What does this sentence mean?",
+          "jp": "ポールさんは イギリス{人|じん}じゃありません。",
+          "opts": [
+            "Paul is not British.",
+            "Paul is British.",
+            "Is Paul British?",
+            "Paul is British too."
+          ],
+          "a": 0,
+          "why": "じゃありません says that he is not."
+        },
+        {
+          "t": "mc",
+          "q": "Mei asks ケンさんは なんさいですか。 Ken is 19. What does he answer?",
+          "opts": [
+            "じゅうきゅうさいです。",
+            "じゅうくじです。",
+            "はたちです。",
+            "きゅうじゅうさいです。"
+          ],
+          "a": 0,
+          "why": "19 is じゅうきゅう, and さい is the word for years of age. はたち is 20."
         }
       ]
     },
@@ -9741,11 +9831,10 @@
           "q": "Say it in Japanese.",
           "en": "Han is Korean too.",
           "a": [
-            "ハンさんも かんこくじんです。",
-            "ハンも かんこくじんです。"
+            "ハンさんも かんこく{人|じん}です。",
+            "ハンも かんこく{人|じん}です。"
           ],
           "why": "も replaces は.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "ハンさんも {韓国人|かんこくじん}です。",
             "ハンも {韓国人|かんこくじん}です。"
@@ -9865,18 +9954,18 @@
           "q": "Say it in Japanese.",
           "en": "No, I am not Chinese. I am Korean.",
           "a": [
-            "いいえ、わたしは ちゅうごくじんじゃありません。わたしは かんこくじんです。",
-            "いいえ、わたしは ちゅうごくじんじゃありません。かんこくじんです。",
-            "いいえ、わたしは ちゅうごくじんじゃないです。わたしは かんこくじんです。",
-            "いいえ、わたしは ちゅうごくじんじゃないです。かんこくじんです。",
-            "いいえ、わたしは ちゅうごくじんではありません。わたしは かんこくじんです。",
-            "いいえ、わたしは ちゅうごくじんではありません。かんこくじんです。",
-            "いいえ、ちゅうごくじんじゃありません。わたしは かんこくじんです。",
-            "いいえ、ちゅうごくじんじゃありません。かんこくじんです。",
-            "いいえ、ちゅうごくじんじゃないです。わたしは かんこくじんです。",
-            "いいえ、ちゅうごくじんじゃないです。かんこくじんです。",
-            "いいえ、ちゅうごくじんではありません。わたしは かんこくじんです。",
-            "いいえ、ちゅうごくじんではありません。かんこくじんです。"
+            "いいえ、わたしは ちゅうごく{人|じん}じゃありません。わたしは かんこく{人|じん}です。",
+            "いいえ、わたしは ちゅうごく{人|じん}じゃありません。かんこく{人|じん}です。",
+            "いいえ、わたしは ちゅうごく{人|じん}じゃないです。わたしは かんこく{人|じん}です。",
+            "いいえ、わたしは ちゅうごく{人|じん}じゃないです。かんこく{人|じん}です。",
+            "いいえ、わたしは ちゅうごく{人|じん}ではありません。わたしは かんこく{人|じん}です。",
+            "いいえ、わたしは ちゅうごく{人|じん}ではありません。かんこく{人|じん}です。",
+            "いいえ、ちゅうごく{人|じん}じゃありません。わたしは かんこく{人|じん}です。",
+            "いいえ、ちゅうごく{人|じん}じゃありません。かんこく{人|じん}です。",
+            "いいえ、ちゅうごく{人|じん}じゃないです。わたしは かんこく{人|じん}です。",
+            "いいえ、ちゅうごく{人|じん}じゃないです。かんこく{人|じん}です。",
+            "いいえ、ちゅうごく{人|じん}ではありません。わたしは かんこく{人|じん}です。",
+            "いいえ、ちゅうごく{人|じん}ではありません。かんこく{人|じん}です。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "why": "Both じゃありません and じゃないです are polite and mean “is not”, so both count. じゃありません is the textbook form; じゃないです is what you hear more in daily talk.",
@@ -10162,9 +10251,9 @@
           "k": "rd",
           "q": "Who is not Korean?",
           "ctx": [
-            "ユキさんは かんこくじんじゃありません。",
-            "ハンさんは かんこくじんです。",
-            "ジュンさんも かんこくじんです。"
+            "ユキさんは かんこく{人|じん}じゃありません。",
+            "ハンさんは かんこく{人|じん}です。",
+            "ジュンさんも かんこく{人|じん}です。"
           ],
           "opts": [
             "Yuki",
@@ -10368,7 +10457,7 @@
           "t": "fill",
           "k": "ph",
           "q": "Type the missing word.",
-          "jp": "A：メイさんは ちゅうごくじんですか。　B：＿＿＿＿、ちゅうごくじんです。",
+          "jp": "A：メイさんは ちゅうごく{人|じん}ですか。　B：＿＿＿＿、ちゅうごく{人|じん}です。",
           "en": "A: Is Mei Chinese? B: ___, she is Chinese.",
           "a": [
             "はい",
@@ -10630,8 +10719,8 @@
           "q": "Say it in Japanese.",
           "en": "Is Mei Chinese?",
           "a": [
-            "メイさんは ちゅうごくじんですか。",
-            "メイは ちゅうごくじんですか。"
+            "メイさんは ちゅうごく{人|じん}ですか。",
+            "メイは ちゅうごく{人|じん}ですか。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
@@ -10671,8 +10760,7 @@
           "a": [
             "ジュンさんも カナダ{人|じん}です。",
             "ジュンも カナダ{人|じん}です。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -10725,7 +10813,6 @@
           "a": [
             "ごご ごじ にじゅうごふんです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{午後|ごご} {五時|ごじ} {二十五分|にじゅうごふん}です。"
           ]
@@ -10809,8 +10896,7 @@
           "q": "Type 38 in Japanese.",
           "a": [
             "{三十八|さんじゅうはち}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -10820,8 +10906,7 @@
             "{七十二|ななじゅうに}",
             "{七十二|しちじゅうに}",
             "しちじゅうに"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -10829,8 +10914,7 @@
           "q": "Type 90 in Japanese.",
           "a": [
             "{九十|きゅうじゅう}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -10839,7 +10923,6 @@
           "a": [
             "さんじ"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{三時|さんじ}"
           ]
@@ -10852,8 +10935,7 @@
             "しちじ",
             "ななじ"
           ],
-          "why": "Seven o’clock is しちじ, not ななじ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
+          "why": "Seven o’clock is しちじ. You may hear ななじ too, but しちじ is the one to learn.",
           "more": [
             "{七時|しちじ}",
             "{七時|ななじ}"
@@ -10867,7 +10949,6 @@
             "ろっぷん"
           ],
           "why": "Six minutes is ろっぷん, with a small っ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{六分|ろっぷん}"
           ]
@@ -10879,7 +10960,6 @@
           "a": [
             "ごさい"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{五歳|ごさい}"
           ]
@@ -10940,7 +11020,7 @@
           "k": "rd",
           "q": "What does Han study?",
           "ctx": [
-            "ハンさんは かんこくじんです。だいがくせいです。せんこうは けいざいです。"
+            "ハンさんは かんこく{人|じん}です。だいがくせいです。せんこうは けいざいです。"
           ],
           "opts": [
             "Economics",
@@ -10957,7 +11037,7 @@
           "q": "Where is Min from?",
           "ctx": [
             "わたしは ミンです。",
-            "ちゅうごくじんじゃありません。かんこくじんです。"
+            "ちゅうごく{人|じん}じゃありません。かんこく{人|じん}です。"
           ],
           "opts": [
             "South Korea",
@@ -10966,7 +11046,7 @@
             "America"
           ],
           "a": 0,
-          "why": "じゃありません says Min is not Chinese, and かんこくじん says Korean."
+          "why": "じゃありません says Min is not Chinese, and かんこく{人|じん} says Korean."
         },
         {
           "t": "mc",

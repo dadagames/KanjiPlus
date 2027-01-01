@@ -546,7 +546,7 @@
             "en": "These are shoes."
           },
           {
-            "n": "At the bottom of the box there are a notebook, a pen, a pencil and a sheet of paper. Mei, Ken and Lisa take one each."
+            "n": "At the bottom of the box there are a notebook, a pen, a pencil and a sheet of paper. Mei takes the notebook, Ken takes the pen, and Lisa takes the pencil and the paper."
           },
           {
             "who": "メイ",
@@ -632,7 +632,7 @@
         },
         {
           "t": "mc",
-          "q": "Whose things are at the bottom of the box?",
+          "q": "Whose are the umbrella, the bag and the hat that come out of the box last?",
           "opts": [
             "Ken’s",
             "Lisa’s",
@@ -3138,7 +3138,7 @@
       "title": "Where is the library?",
       "sub": "Mei shows Lisa around",
       "min": 7,
-      "setting": "Lisa has been at the school for a few days and does not know her way around yet. After the last lesson Mei offers to show her the building.",
+      "setting": "Lisa has been at the school for two weeks and does not know her way around yet. After the last lesson Mei offers to show her the building.",
       "lines": [
         {
           "n": "The lesson is over and the classroom is empty. Mei and Lisa stand in the doorway."
@@ -3251,8 +3251,7 @@
           "a": [
             "あちら"
           ],
-          "why": "あちら is the polite way to point in a direction.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "あちら is the polite way to point in a direction."
         },
         {
           "t": "mc",
@@ -3428,7 +3427,6 @@
           "a": [
             "わたしのです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{私|わたし}のです。"
           ]
@@ -3439,8 +3437,7 @@
           "en": "It is Ken’s.",
           "a": [
             "ケンさんのです。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "order",
@@ -3551,7 +3548,7 @@
             "jp": "メイさんは おちゃですか。",
             "en": "Is Mei having green tea?"
           },
-          "clue": "On its own it usually means Japanese green tea.",
+          "clue": "People nearly always say it with the polite お in front, so that is the form to learn.",
           "old": "お{茶|ちゃ}",
           "ask": "Type “tea”, the everyday Japanese green tea, in Japanese. It starts with the polite お.",
           "near": [
@@ -5114,7 +5111,7 @@
         },
         {
           "k": "ex",
-          "jp": "あの {人|ひと}は {日本人|にほんじん}ですか、かんこくじんですか。",
+          "jp": "あの {人|ひと}は {日本人|にほんじん}ですか、かんこく{人|じん}ですか。",
           "en": "Is that person Japanese or Korean?"
         },
         {
@@ -5271,7 +5268,7 @@
         {
           "t": "mc",
           "q": "What does this question ask?",
-          "jp": "あの {人|ひと}は {日本人|にほんじん}ですか、かんこくじんですか。",
+          "jp": "あの {人|ひと}は {日本人|にほんじん}ですか、かんこく{人|じん}ですか。",
           "opts": [
             "Is that person Japanese or Korean?",
             "Is that person Japanese?",
@@ -5621,7 +5618,7 @@
           "blocks": [
             {
               "k": "note",
-              "x": "The same rule as before: さん + せん becomes さんぜん (the s turns into a z). And 8,000 is はっせん, with a small っ, just like はっぴゃく. Those are the only odd sounds in the thousands: 300, 600, 800, 3,000 and 8,000. Everything else is regular."
+              "x": "The same rule as before: さん + せん becomes さんぜん (the s turns into a z). And 8,000 is はっせん, with a small っ, just like はっぴゃく. Those are the only odd sounds in the hundreds and the thousands: 300, 600, 800, 3,000 and 8,000. Everything else is regular."
             }
           ]
         },
@@ -6164,7 +6161,6 @@
           "a": [
             "ぜんぶで いくらですか。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{全部|ぜんぶ}で いくらですか。"
           ]
@@ -8390,16 +8386,14 @@
           "a": [
             "{三百五十円|さんびゃくごじゅうえん}",
             "{三百五十円|さんびゃくごじゅうえん}です"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
           "q": "Type the total in Japanese.",
           "a": [
             "{千三百五十円|せんさんびゃくごじゅうえん}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "order",
@@ -8655,7 +8649,7 @@
           "m": "country",
           "on": "コク",
           "kun": "くに",
-          "x": "A wall around a little jewel: a country is a territory that is kept safe inside its borders. The on reading is ごく when it follows another sound: ちゅうごく (China) and かんこく (Korea) both end in it.",
+          "x": "A wall around a little jewel: a country is a territory that is kept safe inside its borders. The on reading is こく, and it becomes ごく after another sound: ちゅうごく (China) has ごく, and かんこく (Korea) has こく.",
           "w": [
             {
               "jp": "{国|くに}",
@@ -9407,8 +9401,7 @@
             "{二つ|ふたつ}",
             "{二つ|ふたつ}です"
           ],
-          "why": "Lisa asks for ケーキを {二つ|ふたつ}.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Lisa asks for ケーキを {二つ|ふたつ}."
         },
         {
           "t": "mc",
@@ -9460,8 +9453,7 @@
             "リサ",
             "リサさん"
           ],
-          "why": "Card 3 says it is not Mei’s. The umbrella is Ken’s, so the phone is Lisa’s.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Card 3 says it is not Mei’s. The umbrella is Ken’s, so the phone is Lisa’s."
         }
       ]
     },
@@ -10055,6 +10047,74 @@
             "こちら"
           ],
           "a": 0
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Excuse me, where is the toilet?",
+          "a": [
+            "すみません、トイレは どこですか。",
+            "すみません、おてあらいは どこですか。",
+            "トイレは どこですか。",
+            "おてあらいは どこですか。"
+          ],
+          "why": "すみません gets attention, then トイレは どこですか asks where it is."
+        },
+        {
+          "t": "mc",
+          "q": "The shop assistant says this about an apple. How much is it?",
+          "jp": "{百五十円|ひゃくごじゅうえん}です。",
+          "opts": [
+            "150 yen",
+            "105 yen",
+            "1,500 yen",
+            "100 yen"
+          ],
+          "a": 0,
+          "why": "ひゃく is 100 and ごじゅう is 50: 150 yen."
+        },
+        {
+          "t": "fill",
+          "q": "Type the reading of this word in kana.",
+          "jp": "{学生|がくせい}",
+          "a": [
+            "がくせい"
+          ],
+          "more": [
+            "学生"
+          ],
+          "why": "{学|がく} and {生|せい} together read がくせい: a student.",
+          "plain": 1
+        },
+        {
+          "t": "mc",
+          "q": "Which sentence means “That is not my umbrella”?",
+          "opts": [
+            "それは わたしの かさじゃありません。",
+            "それは わたしの かさです。",
+            "それは わたしの かさですか。",
+            "それも わたしの かさです。"
+          ],
+          "a": 0,
+          "why": "じゃありません makes it “is not”."
+        },
+        {
+          "t": "fill",
+          "q": "Type 2,500 yen in Japanese.",
+          "a": [
+            "{二千五百円|にせんごひゃくえん}"
+          ],
+          "why": "Two thousand and five hundred: にせん + ごひゃく + えん."
+        },
+        {
+          "t": "fill",
+          "q": "Say it in Japanese.",
+          "en": "Whose bag is this?",
+          "a": [
+            "これは だれの かばんですか。",
+            "この かばんは だれのですか。"
+          ],
+          "why": "だれの means “whose”."
         }
       ]
     },
@@ -10593,7 +10653,6 @@
           "a": [
             "ぜんぶで {千五百円|せんごひゃくえん}です。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{全部|ぜんぶ}で {千五百円|せんごひゃくえん}です。"
           ]
@@ -10944,8 +11003,7 @@
           "a": [
             "これ"
           ],
-          "why": "これ is for something near you.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "これ is for something near you."
         },
         {
           "t": "fill",
@@ -10956,8 +11014,7 @@
           "a": [
             "その"
           ],
-          "why": "その goes in front of a noun: that bag, near the listener.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "その goes in front of a noun: that bag, near the listener."
         },
         {
           "t": "fill",
@@ -10979,8 +11036,7 @@
           "a": [
             "どれ"
           ],
-          "why": "どれ is “which one?” when you choose from three or more things.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "どれ is “which one?” when you choose from three or more things."
         },
         {
           "t": "fill",
@@ -10992,7 +11048,6 @@
             "どこ"
           ],
           "why": "どこ is “where?”.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "ok": [
             {
               "a": [
@@ -11012,8 +11067,7 @@
             "あそこ",
             "あちら"
           ],
-          "why": "あそこ is “over there”, far from both of you. あちら is the polite form.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "あそこ is “over there”, far from both of you. あちら is the polite form."
         },
         {
           "t": "fill",
@@ -11024,8 +11078,7 @@
           "a": [
             "いくら"
           ],
-          "why": "いくら asks for a price.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "いくら asks for a price."
         },
         {
           "t": "fill",
@@ -11037,8 +11090,7 @@
             "ください",
             "おねがいします"
           ],
-          "why": "〜を ください is the polite way to ask for something.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "〜を ください is the polite way to ask for something."
         },
         {
           "t": "fill",
@@ -11049,8 +11101,7 @@
           "a": [
             "つ"
           ],
-          "why": "Things up to ten are counted ひとつ, ふたつ, みっつ… with つ, except ten (とお).",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Things up to ten are counted ひとつ, ふたつ, みっつ… with つ, except ten (とお)."
         },
         {
           "t": "fill",
@@ -11061,8 +11112,7 @@
           "a": [
             "ね"
           ],
-          "why": "ね asks the other person to agree.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "ね asks the other person to agree."
         },
         {
           "t": "fill",
@@ -11073,8 +11123,7 @@
           "a": [
             "よ"
           ],
-          "why": "よ gives the other person information they may not have.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "よ gives the other person information they may not have."
         },
         {
           "t": "mc",
@@ -11239,8 +11288,7 @@
           "a": [
             "りんごを {三つ|みっつ} ください。",
             "りんごを {三つ|みっつ} おねがいします。"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -11251,7 +11299,6 @@
             "コーヒーと おちゃを ください。",
             "コーヒーと おちゃを おねがいします。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "コーヒーと お{茶|ちゃ}を ください。",
             "コーヒーと お{茶|ちゃ}を おねがいします。"
@@ -11340,7 +11387,6 @@
             "ぜんぶで {七百円|ななひゃくえん}です。",
             "ぜんぶで しちひゃくえんです。"
           ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”.",
           "more": [
             "{全部|ぜんぶ}で {七百円|ななひゃくえん}です。"
           ]
@@ -11386,8 +11432,7 @@
           "a": [
             "{千三百円|せんさんびゃくえん}"
           ],
-          "why": "300 is さんびゃく, with び.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "300 is さんびゃく, with び."
         },
         {
           "t": "fill",
@@ -11396,8 +11441,7 @@
           "a": [
             "{千六百円|せんろっぴゃくえん}"
           ],
-          "why": "600 is ろっぴゃく.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "600 is ろっぴゃく."
         },
         {
           "t": "fill",
@@ -11406,8 +11450,7 @@
           "a": [
             "{二千八百円|にせんはっぴゃくえん}"
           ],
-          "why": "800 is はっぴゃく.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "800 is はっぴゃく."
         },
         {
           "t": "fill",
@@ -11415,8 +11458,7 @@
           "q": "Type 1,000 yen in Japanese.",
           "a": [
             "{千円|せんえん}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -11424,8 +11466,7 @@
           "q": "Type 2,400 yen in Japanese.",
           "a": [
             "{二千四百円|にせんよんひゃくえん}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -11434,8 +11475,7 @@
           "a": [
             "{七千円|ななせんえん}",
             "しちせんえん"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -11444,8 +11484,7 @@
           "a": [
             "{四百円|よんひゃくえん}"
           ],
-          "why": "400 is よんひゃく, with no sound change.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "400 is よんひゃく, with no sound change."
         },
         {
           "t": "fill",
@@ -11453,8 +11492,7 @@
           "q": "Type 5,300 yen in Japanese.",
           "a": [
             "{五千三百円|ごせんさんびゃくえん}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -11463,8 +11501,7 @@
           "a": [
             "{一万円|いちまんえん}"
           ],
-          "why": "10,000 is いちまん, with いち.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "10,000 is いちまん, with いち."
         },
         {
           "t": "fill",
@@ -11472,8 +11509,7 @@
           "q": "Type “two things” in Japanese.",
           "a": [
             "{二つ|ふたつ}"
-          ],
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          ]
         },
         {
           "t": "fill",
@@ -11482,8 +11518,7 @@
           "a": [
             "{六つ|むっつ}"
           ],
-          "why": "Six things is むっつ.",
-          "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
+          "why": "Six things is むっつ."
         },
         {
           "t": "mc",

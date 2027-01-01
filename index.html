@@ -9832,16 +9832,40 @@ function route(){
 }
 /* go() changes page without depending on the browser's hash navigation, which some embedded previews block */
 function go(h){
+  const was=S.route;
   setRoute(h);
-  try{if(location.hash!=='#'+S.route)history.pushState(null,'','#'+S.route)}catch(e){}
+  ljPushOrReplace(was);
   render();scrollTo(0,0);
+}
+/* Learn Japanese: the chapter overview is the hub of a chapter. Going from a step to another step of the same chapter, back to its overview, or on to the overview of another chapter
+   replaces the history entry instead of adding one, so the Back button of the phone or the browser always returns to the overview, in one press. Overview to step adds an entry as usual. */
+function ljHistReplace(from,to){
+  const a=ljParse(from),b=ljParse(to);
+  if(!a||!b||!a.ch||!a.part)return false;
+  return b.ch===a.ch||(!b.part&&!!LJ.idx&&LJ.idx.some(c=>c.id===b.ch));
+}
+function ljPushOrReplace(was){
+  try{
+    if(location.hash==='#'+S.route)return;
+    const st=history.state,from=st&&st.ljFrom,A=ljParse(was),B=ljParse(S.route);
+    if(ljHistReplace(was,S.route)){
+      /* the overview is the entry right below this step: go back to it instead of stacking a second copy of it */
+      if(!B.part&&from===S.route){history.back();return}
+      history.replaceState(B.part&&from&&B.ch===A.ch?{ljFrom:from}:null,'','#'+S.route);
+    }else{
+      /* overview to a step: remember which overview is right below it */
+      const ov=A&&A.ch&&!A.part&&B&&B.part&&B.ch===A.ch&&LJ.idx&&LJ.idx.some(c=>c.id===A.ch);
+      history.pushState(ov?{ljFrom:was}:null,'','#'+S.route);
+    }
+  }catch(e){}
 }
 /* Moving between pages from a link: do the cheap part now (highlight the tab, so the browser can paint straight away)
    and build the page right after that paint. A big page then never delays the response to the tap. */
 let _navTok=0;
 function goSoft(h,push){
+  const was=S.route;
   setRoute(h);
-  try{if(push&&location.hash!=='#'+S.route)history.pushState(null,'','#'+S.route)}catch(e){}
+  if(push)ljPushOrReplace(was);
   $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===tabOf(S.route)?'page':'false'));
   const app=$('#app'),tok=++_navTok;
   app.classList.add('busy');scrollTo(0,0);
@@ -10569,8 +10593,8 @@ function ljChCards(ids){
     const facts=st.steps?`<small class="ljchf">${st.steps} steps${st.words?' · '+st.words+' words':''}</small>`:'';
     if(!ch)return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(m.id)}</div><div class="ljchb"><h3>Chapter ${esc(m.id)}: ${esc(m.title)}</h3><div class="jp ljchjp">${esc(m.jp||'')}</div>${ljChEpisode(m)}${facts}${m.short?`<p class="muted">${ljInline(m.short)}</p>`:''}<p class="muted">${LJ.err[m.id]?'This chapter could not be loaded. <button type="button" class="linkbtn" data-lj="retry">Try again</button>':'Loading…'}</p></div></section>`;
     const P=ljProg(ch),pct=Math.round(100*P.done/P.total);
-    const go=P.done&&P.next?'#learn-'+ch.id+'-'+P.next.id:'#learn-'+ch.id;
-    return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(ch.id)}</div><div class="ljchb"><h3>Chapter ${esc(ch.id)}: ${esc(ch.title)}</h3><div class="jp ljchjp">${esc(ch.jp||'')}</div>${ljChEpisode(ch.story?Object.assign({},m,{when:ch.story.when,cast:ch.story.cast}):m)}${facts}<p class="muted">${ljInline(m.short||ch.blurb||'')}</p><div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter ${esc(ch.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps</small></div></div><div class="ljchgo"><a class="btn primary" href="${go}">${!P.done?'Start chapter':P.next?'Continue':'Review chapter'}</a></div></section>`;
+    const go='#learn-'+ch.id;/*the chapter overview, never straight into a step*/
+    return`<section class="card ljch"><div class="ljchn" aria-hidden="true">${esc(ch.id)}</div><div class="ljchb"><h3>Chapter ${esc(ch.id)}: ${esc(ch.title)}</h3><div class="jp ljchjp">${esc(ch.jp||'')}</div>${ljChEpisode(ch.story?Object.assign({},m,{when:ch.story.when,cast:ch.story.cast}):m)}${facts}<p class="muted">${ljInline(m.short||ch.blurb||'')}</p><div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="Chapter ${esc(ch.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${P.done} of ${P.total} steps</small></div></div><div class="ljchgo"><a class="btn primary" href="${go}">${!P.done?'Start chapter':P.next?'Open chapter':'Review chapter'}</a></div></section>`;
   }).join('');
 }
 /* how far a Part is: null until all its chapters are loaded */
@@ -10607,7 +10631,7 @@ function ljVolPage(v){
     prog=`<div class="ljprg"><div class="ljmeter" role="progressbar" aria-label="${esc(v.name)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${pr.done} of ${pr.total} steps${pr.done===pr.total?' · complete':''}</small></div>`;
     cta=!pr.nextCh?'<a class="btn primary" href="#learn-review">Go to Review</a>'
       :!pr.done?`<a class="btn primary" href="#learn-${esc(pr.chs[0].id)}">Start with Chapter ${esc(pr.chs[0].id)}</a>`
-      :`<a class="btn primary" href="#learn-${esc(pr.nextCh.id)}-${esc(pr.next.id)}">Continue: Chapter ${esc(pr.nextCh.id)}, ${esc(pr.next.title)}</a>`;
+      :`<a class="btn primary" href="#learn-${esc(pr.nextCh.id)}">Open Chapter ${esc(pr.nextCh.id)}: ${esc(pr.nextCh.title)}</a>`;
   }else{
     prog=failed?'<p class="hint">Some chapters could not be loaded, so your progress is not shown. <button type="button" class="linkbtn" data-lj="retry">Try again</button></p>':'<p class="hint">Loading your progress…</p>';
     cta=`<a class="btn primary" href="#learn-${esc(v.chapters[0])}">Start with Chapter ${esc(v.chapters[0])}</a>`;
@@ -10732,7 +10756,7 @@ function ljPartPage(ch,part){
   const kjc=part.type==='vocab'?ljKjStepCard(ch,part):part.type==='kanji'?ljKjCard((part.kanji&&part.kanji.length?part.kanji:ljKjList(ch)).filter(c=>KWd[c]),'Add these kanji to your review','Tap a kanji to add it to your review, or add them all. In Review you type the meaning and a reading, and on the Writing page you learn to write them. You can also do this later from the chapter page.'):'';
   const tried=!!(r&&r.c&&!r.d);
   const act=n?`<div class="card ljact">${r&&r.d?`<span class="ljdone">✓ Done <span class="muted">best ${r.b}%</span></span>`:tried?`<span class="muted">${n} questions · best so far ${r.b}%, pass mark ${part.pass||80}%</span>`:`<span class="muted">${n} questions</span>`}<span class="grow"></span><button type="button" class="btn primary" data-lj="start">${r&&r.d?'Practise again':part.type==='test'?(tried?'Try the test again':'Start the test'):'Practise'}</button></div>`:'';
-  const nav=`<div class="ljnav">${pv?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(pv.id)}">← ${esc(pv.title)}</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">← Chapter ${esc(ch.id)}</a>`}${nx?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(nx.id)}">${esc(nx.title)} →</a>`:`<a class="btn" href="#learn-${esc(ch.id)}">Back to the chapter</a>${nxc?`<a class="btn" href="#learn-${esc(nxc.id)}">Chapter ${esc(nxc.id)} →</a>`:''}`}</div>`;
+  const nav=`<div class="ljnav">${pv?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(pv.id)}">← ${esc(pv.title)}</a>`:''}<a class="btn${nx||nxc?'':' primary'}" href="#learn-${esc(ch.id)}">Chapter overview</a>${nx?`<a class="btn" href="#learn-${esc(ch.id)}-${esc(nx.id)}">${esc(nx.title)} →</a>`:nxc?`<a class="btn" href="#learn-${esc(nxc.id)}">Chapter ${esc(nxc.id)} →</a>`:''}</div>`;
   return head+ljBar()+`<div class="ljbody">${body?`<section class="card ljtext">${body}</section>`:''}${kjc}${act}</div>`+nav;
 }
 function ljVocab(part,peek){
@@ -11441,7 +11465,7 @@ function ljEndHtml(){
   const kinds=Object.keys(LJ_KINDS).filter(k=>R.by&&R.by[k]);
   const by=test&&kinds.length>1?`<table class="ljby"><thead><tr><th scope="col">Part of the test</th><th scope="col">${R.test?'Right':'Right at the first try'}</th></tr></thead><tbody>${kinds.map(k=>`<tr><td>${esc(LJ_KINDS[k])}</td><td><b>${R.by[k][0]}</b> of ${R.by[k][1]}</td></tr>`).join('')}</tbody></table>`:'';
   return`<div class="ljend"><span class="ljendm" aria-hidden="true">${ljMochi(84,E.pct>=90?'happy':'smile')}</span><h3>${title}</h3><div class="ljscore" aria-label="Score">${E.pct}%</div><p>${msg}</p>${ljMochiLine(E.pct)?`<p class="muted ljmq">${ljMochiLine(E.pct)}</p>`:''}${by}${rec?`<p class="muted">Best: ${rec.b}%</p>`:''}
-    <div class="tools"><button type="button" class="btn${E.ok&&(nx||nxc)?'':' primary'}" data-lj="again">Try again</button>${E.ok&&nx?`<a class="btn primary" href="#learn-${esc(R.ch)}-${esc(nx.id)}">Next: ${esc(nx.title)} →</a>`:''}${nxc?`<a class="btn primary" href="#learn-${esc(nxc.id)}">Next: Chapter ${esc(nxc.id)}, ${esc(nxc.title)} →</a>`:''}<a class="btn" href="#learn-${esc(R.ch)}">Back to the chapter</a></div></div>`;
+    <div class="tools"><button type="button" class="btn${E.ok&&(nx||nxc)?'':' primary'}" data-lj="again">Try again</button>${E.ok&&nx?`<a class="btn primary" href="#learn-${esc(R.ch)}-${esc(nx.id)}">Next: ${esc(nx.title)} →</a>`:''}${nxc?`<a class="btn primary" href="#learn-${esc(nxc.id)}">Next: Chapter ${esc(nxc.id)}, ${esc(nxc.title)} →</a>`:''}<a class="btn" href="#learn-${esc(R.ch)}">Chapter overview</a></div></div>`;
 }
 /* ---- events ---- */
 document.addEventListener('click',e=>{
