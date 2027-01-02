@@ -1434,9 +1434,11 @@ lj-t.ljwon{background:color-mix(in srgb,var(--s1) 22%,transparent);text-decorati
 .ljnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
 .ljrun{margin-top:12px;padding:16px;display:grid;gap:14px}
 .ljrtop{display:flex;align-items:center;gap:12px}
+.ljpeekbtn{white-space:nowrap;flex:none}
+.ljpeekhint{margin:-4px 0 0}
 .ljpeek{margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--card2);overflow:hidden}
 .ljpeekh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
-.ljpeekb{max-height:min(36vh,340px);overflow:auto;padding:10px 12px;-webkit-overflow-scrolling:touch}
+.ljpeekb{max-height:min(44vh,400px);overflow:auto;padding:10px 12px;-webkit-overflow-scrolling:touch}
 .ljq{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}
 .ljqi{margin:0;font-size:16px;font-weight:600;line-height:1.45}
 .ljqjp{font-size:28px;line-height:2;max-width:100%}
@@ -10449,7 +10451,7 @@ function ljRomMode(){
 const ljKey=(c,p)=>'Lj'+c+'.'+p;
 const ljRec=(c,p)=>(S.srs&&S.srs[ljKey(c,p)])||null;
 /* the parts of a test, for the score by part at the end */
-const LJ_V='22';/* raise it when the lesson files change in a way an older page cannot read */
+const LJ_V='23';/* raise it when the lesson files change in a way an older page cannot read */
 const LJ_KINDS={w:'Words',ph:'Phrases',gr:'Grammar',tr:'Translation',nt:'Numbers and time',rd:'Reading'};
 function ljSave(c,p,pct,ok){
   ljKjSeal();
@@ -10761,7 +10763,7 @@ function ljPartPage(ch,part){
 }
 function ljVocab(part,peek){
   let h=part.intro&&!peek?`<p class="ljp">${ljInline(part.intro)}</p>`:'';
-  if(!peek)h+='<p class="hint">How to learn them: read each word and say it out loud, use “Cover the English” to test yourself, then tap “Practise” at the bottom. The practice is where the words stick, so wrong answers are fine: they come back later until you know them. Tap “Look back” during the practice to see the words and scenes again.</p>';
+  if(!peek)h+='<p class="hint">How to learn them: read each word and say it out loud, use “Cover the English” to test yourself, then tap “Practise” at the bottom. The practice is where the words stick, so wrong answers are fine: they come back later until you know them. In the practice, the questions about a scene show the scene above them (you can hide it), and “Show the words” brings this list back.</p>';
   h+=`<div class="tools"><button type="button" class="btn sm" data-lj="cover" aria-pressed="${LJ.cover}">${LJ.cover?'Show the English':'Cover the English'}</button><span class="hint">${LJ.cover?'Tap a word to peek at its meaning.':'Cover the meanings to test yourself.'}</span></div>`;
   let open=false;
   h+=`<div class="${LJ.cover?'ljcover':''}">`;
@@ -10899,19 +10901,19 @@ function ljTalk(lines,size){
   const who=[],c=ljCfg();for(const l of lines||[])if(l.who&&!who.includes(l.who))who.push(l.who);
   return'<div class="ljtalk">'+(lines||[]).map(l=>{if(!l.who)return`<p class="ljnarr">${ljInline(l.n||'')}</p>`;const k=who.indexOf(l.who);return`<div class="ljline ${k%2?'r':'l'}"><span class="ljfc" aria-hidden="true">${ljFace(l,size)}</span><div class="ljbub ${k%2?'r':'l'} c${k%3}${c.en==='all'?' on':''}" data-lj="bub" tabindex="0" role="button" aria-label="Show or hide the English"><b class="ljwho">${esc(l.who)}</b><div class="ljbt"><span class="jp"${ljWm(l.jp)}>${ljBold(ljJp(l.jp))}</span></div><div class="ljben">${ljInline(l.en)}</div></div></div>`}).join('')+'</div>';
 }
-function ljScene(part){
+function ljScene(part,compact){
   const sc=part.scene;if(!sc||!(sc.lines||[]).length)return'';
   const c=ljCfg();
-  return`<section class="ljscene"><h4 class="ljsct">${esc(sc.title||'The words in a scene')}</h4>${sc.setting?`<p class="ljset">${ljInline(sc.setting)}</p>`:''}${ljHint('line')}${ljTalk(sc.lines,36)}</section>`;
+  return`<section class="ljscene"><h4 class="ljsct">${esc(sc.title||'The words in a scene')}</h4>${sc.setting?`<p class="ljset">${ljInline(sc.setting)}</p>`:''}${compact?'':ljHint('line')}${ljTalk(sc.lines,36)}</section>`;
 }
 const ljTipBox=t=>t?`<aside class="ljtip"><span class="ljtipav" aria-hidden="true">${ljMochi(44,'smile')}</span><div><b class="ljtiph">Mochi’s tip</b><p>${ljInline(t)}</p></div></aside>`:'';
 const ljWordMore=w=>`<div class="ljwx">${w.ex&&w.ex.jp?`<div class="ljwex"><span class="jp"${ljWm(w.ex.jp)}>${ljJp(w.ex.jp)}</span><small>${ljInline(w.ex.en||'')}</small></div>`:''}${w.clue?`<p class="ljwcl"><b>Clue</b> ${ljInline(w.clue)}</p>`:''}</div>`;
 
 /* p125: blocks for grammar steps. scene/chat: {k,title,setting?,lines:[{who,jp,en}]}; sign: {k,jp,en,where?,tone?}; mochi: {k,x} */
-function ljBlockScene(b){
+function ljBlockScene(b,compact){
   const c=ljCfg(),chat=b.k==='chat';
   if(!(b.lines||[]).length)return'';
-  return`<section class="ljscene${chat?' ljchat':''}"><h4 class="ljsct">${esc(b.title||(chat?'On the phone':'A little scene'))}</h4>${b.setting?`<p class="ljset">${ljInline(b.setting)}</p>`:''}${ljHint('line')}${ljTalk(b.lines,chat?32:36)}</section>`;
+  return`<section class="ljscene${chat?' ljchat':''}"><h4 class="ljsct">${esc(b.title||(chat?'On the phone':'A little scene'))}</h4>${b.setting?`<p class="ljset">${ljInline(b.setting)}</p>`:''}${compact?'':ljHint('line')}${ljTalk(b.lines,chat?32:36)}</section>`;
 }
 function ljSign(b){
   const tones=['red','blue','green','yellow','white'],tone=tones.includes(b.tone)?b.tone:'white';
@@ -10919,20 +10921,19 @@ function ljSign(b){
   return`<figure class="ljsign ljsign-${tone}"><div class="ljsignb">${rows.map(r=>`<span class="jp"${ljWm(r)}>${ljJp(r)}</span>`).join('')}</div><figcaption>${b.where?`<b>${esc(b.where)}:</b> `:''}${ljInline(b.en)}</figcaption></figure>`;
 }
 
-function ljDialogue(part){
+function ljDialogue(part,compact){
   const c=ljCfg();
   let h=part.setting?`<p class="ljset">${ljInline(part.setting)}</p>`:'';
-  h+=ljLegend(part.lines||[]);
-  h+=ljHint('line');
+  if(!compact){h+=ljLegend(part.lines||[]);h+=ljHint('line')}
   h+=ljTalk(part.lines,42);
-  if((part.notes||[]).length)h+=`<h4 class="ljgh" style="margin-top:12px">Useful to know</h4><ul class="ljvoc">${part.notes.map(n=>`<li class="ljw"><span class="jp ljwj">${ljJp(n.jp)}</span><span class="ljwm">${ljInline(n.en)}</span></li>`).join('')}</ul>`;
+  if(!compact&&(part.notes||[]).length)h+=`<h4 class="ljgh" style="margin-top:12px">Useful to know</h4><ul class="ljvoc">${part.notes.map(n=>`<li class="ljw"><span class="jp ljwj">${ljJp(n.jp)}</span><span class="ljwm">${ljInline(n.en)}</span></li>`).join('')}</ul>`;
   return h;
 }
-function ljReading(part){
+function ljReading(part,compact){
   const c=ljCfg();
   let h=part.setting?`<p class="ljset">${ljInline(part.setting)}</p>`:'';
-  if((part.extra||[]).length)h+=`<details class="ljextra" open><summary>New words in this story (${part.extra.length})</summary><ul class="ljvoc">${part.extra.map(w=>`<li class="ljw"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul></details>`;
-  h+=ljHint('sent');
+  if((part.extra||[]).length)h+=`<details class="ljextra"${compact?'':' open'}><summary>New words in this story (${part.extra.length})</summary><ul class="ljvoc">${part.extra.map(w=>`<li class="ljw"><span class="jp ljwj">${ljJp(w.jp)}</span><span class="ljwm">${ljInline(w.en)}</span></li>`).join('')}</ul></details>`;
+  if(!compact)h+=ljHint('sent');
   (part.paras||[]).forEach((p,pi)=>{
     h+=p.h?`<h4>${esc(p.h)}</h4>`:'';
     if(c.en==='all')h+=p.s.map(s=>`<div class="ljsl"><div class="jp"${ljWm(s.jp)}>${ljJp(s.jp)}</div><div class="ljsen">${ljInline(s.en)}</div></div>`).join('');
@@ -11300,7 +11301,7 @@ function ljStart(){
   if(!list.length)return;
   const test=part.type==='test';
   LJ.run={ch:ch.id,part:part.id,pass:test?(part.pass||80):0,test,q:list.map((e,i)=>({e,i,n:0})),total:list.length,ok:0,bad:0,first:0,by:{},miss:[],rev:0,fixed:0,cur:null,fb:null,end:null};
-  LJ.kata=false;LJ.peek=false;
+  LJ.kata=false;LJ.peek=null;
   ljNext();window.scrollTo(0,0);
 }
 function ljPrep(it){
@@ -11337,13 +11338,21 @@ function ljPeekPart(R){
   const ch=LJ.ch[R.ch],part=ch&&ch.parts.find(p=>p.id===R.part);
   return part&&/^(vocab|grammar|kanji|dialogue|reading)$/.test(part.type)?part:null;
 }
-function ljPeekHtml(part){
+/* The questions of a dialogue, a story or a scene are about the text, so the text is open by default and can be hidden: it is not a memory game.
+   Questions about words, grammar or kanji keep it closed until it is asked for. LJ.peek is null until the learner chooses, then true or false for the rest of the run. */
+const LJ_PEEK_NOUN={dialogue:'dialogue',reading:'story',vocab:'words',grammar:'lesson',kanji:'kanji'};
+function ljPeekCtx(R,e){const pk=ljPeekPart(R);return!!(pk&&e&&!e.wid&&/^(dialogue|reading|vocab)$/.test(pk.type))}
+function ljPeekOn(R,e){return LJ.peek==null?ljPeekCtx(R,e):!!LJ.peek}
+function ljPeekNoun(pk,ctx){return pk.type==='vocab'&&ctx?'scenes':(LJ_PEEK_NOUN[pk.type]||'step')}
+function ljPeekHtml(part,ctx){
   let b='';
-  if(part.type==='vocab')b=ljVocab(part,true);
+  if(part.type==='vocab'&&ctx)b=(part.items||[]).map(w=>(w.blocks||[]).filter(x=>x.k==='scene'||x.k==='chat').map(x=>ljBlockScene(x,true)).join('')).join('')+ljScene(part,true);
+  if(b){}
+  else if(part.type==='vocab')b=ljVocab(part,true);
   else if(part.type==='grammar'||part.type==='kanji')b=(part.blocks||[]).map(ljBlock).join('');
-  else if(part.type==='dialogue')b=ljDialogue(part);
-  else if(part.type==='reading')b=ljReading(part);
-  return`<section class="ljpeek" id="ljpeek" aria-label="The step, to look back at"><div class="ljpeekh"><b>${esc(part.title)}</b><button type="button" class="btn sm" data-lj="peek">Close</button></div><div class="ljpeekb"><div class="ljtext">${b}</div></div></section>`;
+  else if(part.type==='dialogue')b=ljDialogue(part,ctx);
+  else if(part.type==='reading')b=ljReading(part,ctx);
+  return`<section class="ljpeek" id="ljpeek" aria-label="The text for these questions"><div class="ljpeekh"><b>${esc(part.title)}</b><button type="button" class="btn sm" data-lj="peek">Hide</button></div><div class="ljpeekb"><div class="ljtext">${b}</div></div></section>`;
 }
 function ljScrollRun(){
   const el=$('#ljrun'),h=$('header.top');if(!el)return;
@@ -11403,9 +11412,10 @@ function ljRunInner(){
     const n=R.miss.length,f=Math.min(n,R.fixed);
     h+=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button><div class="ljmeter" role="progressbar" aria-label="Revision progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${f}"><i style="width:${Math.round(100*f/n)}%"></i></div><span class="num muted">${f} / ${n}</span></div><div class="ljrevbar" role="status"><span><b>Revision.</b> Your score is final: <b>${R.final.pct}%</b>. Go over the ${n===1?'question':'questions'} you missed. This will not change your score.</span><button type="button" class="btn sm" data-lj="skiprev">Skip revision</button></div>`;
   }else{
-    const pk=ljPeekPart(R);
-    h+=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button>${pk?`<button type="button" class="btn sm" data-lj="peek" aria-expanded="${LJ.peek?'true':'false'}" aria-controls="ljpeek">${LJ.peek?'Hide the step':'Look back'}</button>`:''}<div class="ljmeter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="num muted">${R.ok} / ${R.total}</span></div>`;
-    if(pk&&LJ.peek)h+=ljPeekHtml(pk);
+    const pk=ljPeekPart(R),cx=pk&&ljPeekCtx(R,e),on=pk&&ljPeekOn(R,e),noun=pk?ljPeekNoun(pk,cx):'';
+    h+=`<div class="ljrtop"><button type="button" class="btn sm" data-lj="quit">Stop</button>${pk?`<button type="button" class="btn sm ljpeekbtn" data-lj="peek" aria-expanded="${on?'true':'false'}" aria-controls="ljpeek">${on?'Hide':'Show'} the ${noun}</button>`:''}<div class="ljmeter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="num muted">${R.ok} / ${R.total}</span></div>`;
+    if(pk&&!on&&cx)h+=`<p class="hint ljpeekhint">These questions are about the ${noun}, and you do not have to remember it. Tap “Show the ${noun}” to read it again while you answer.</p>`;
+    if(pk&&on)h+=ljPeekHtml(pk,cx);
   }
   h+='<div class="ljq">';
   if(e.ctx)h+=ljCtxHtml(e.ctx);
@@ -11502,7 +11512,7 @@ document.addEventListener('click',e=>{
     case'rvrm':ljRvRemove(d.key,1);break;
     case'rvput':ljRvRemove(d.key,0);break;
     case'start':case'again':ljStart();break;
-    case'peek':LJ.peek=!LJ.peek;ljPaintRun();break;
+    case'peek':LJ.peek=!ljPeekOn(R,R&&R.cur&&R.cur.e);ljPaintRun();break;
     case'quit':if(R&&R.test&&!R.rev&&!R.end&&R.cur&&!R.askStop){R.askStop=true;ljPaintRun();break}LJ.run=null;render();break;
     case'keep':if(R){R.askStop=false;ljPaintRun()}break;
     case'skiprev':if(R&&R.test&&R.rev&&!R.end){R.q=[];R.cur=null;R.fb=null;R.end=R.final;ljPaintRun();ljScrollRun()}break;

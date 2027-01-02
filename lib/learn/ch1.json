@@ -47,7 +47,7 @@
       "title": "Greetings and answers",
       "sub": "Say hello, thank people and answer yes or no",
       "min": 9,
-      "intro": "These are the words you will say every day. They come in four short groups, each with a little scene, so that you see when you use them and not only what they mean. Say each one out loud as you read.",
+      "intro": "These are the words you will say every day. They come in four short groups, each with a little scene, so that you see when you use them and not only what they mean. Say each one out loud as you read. In the scenes you will see people’s names with さん (san) after them, as in ケンさん (Ken-san): it is a polite “Mr” or “Ms”, and the next lesson explains it.",
       "items": [
         {
           "g": "Greetings through the day",
@@ -1371,8 +1371,8 @@
                 },
                 {
                   "who": "メイ",
-                  "jp": "わたしは **だいがくせい**です。ケンさんは **りゅうがくせい**ですね。",
-                  "en": "I am a university student. You are an international student, aren’t you?"
+                  "jp": "わたしは **だいがくせい**です。ケンさんは **りゅうがくせい**ですか。",
+                  "en": "I am a university student. Are you an international student, Ken?"
                 },
                 {
                   "who": "ケン",
@@ -1534,6 +1534,9 @@
             "who": "さとう",
             "jp": "ふふ、ひみつです！",
             "en": "Hee hee, it is a secret!"
+          },
+          {
+            "n": "Sato-san smiles and puts a finger to her lips. ひみつ (himitsu) means “secret”, and ふふ (fufu) is a soft laugh."
           },
           {
             "who": "ケン",
@@ -2616,8 +2619,8 @@
           "jp": "{日本|にほん}",
           "en": "Japan",
           "ex": {
-            "jp": "ここは {日本|にほん}です。",
-            "en": "This is Japan."
+            "jp": "わたしは {日本|にほん}の だいがくの がくせいです。",
+            "en": "I am a student at a university in Japan."
           }
         },
         {
@@ -2726,8 +2729,8 @@
           "jp": "えいご",
           "en": "English (language)",
           "ex": {
-            "jp": "ここは えいごの クラスです。",
-            "en": "This is the English class."
+            "jp": "ケンさんの せんこうは えいごです。",
+            "en": "Ken’s major is English."
           },
           "old": "{英語|えいご}",
           "ask": "Type the word for “English” (the language) in Japanese. It is not イギリスご."
@@ -2871,13 +2874,19 @@
           },
           {
             "who": "せんせい",
-            "jp": "わたしは **{日本人|にほんじん}**です。**にほんご**です。みなさん、**にほんご**の クラスです！",
-            "en": "I am Japanese. I speak Japanese. Everyone, this is a Japanese class!"
+            "jp": "わたしは **{日本人|にほんじん}**です。**にほんご**です。",
+            "en": "I am Japanese. I speak Japanese."
+          },
+          {
+            "n": "Ken looks worried. ちょっと… (chotto) is a gentle way to say “a little difficult”."
           },
           {
             "who": "ケン",
             "jp": "**にほんご**は… ちょっと。",
             "en": "Japanese is… a little (difficult)."
+          },
+          {
+            "n": "Tanaka-sensei smiles. だいじょうぶ (daijoubu) means “it is all right, do not worry”."
           },
           {
             "who": "せんせい",
@@ -4850,7 +4859,7 @@
           "k": "ex",
           "jp": "きょうは にほんごの クラスの パーティーです。",
           "en": "Today is the party for the Japanese class.",
-          "note": "クラス is “class”, and きょう is “today”. You will see both in the story."
+          "note": "クラス is “class”, パーティー is “party” and きょう is “today”. You will see all three in the story."
         },
         {
           "k": "warn",
@@ -5234,9 +5243,7 @@
             "n": "First a warm-up: the whole class counts from zero to ten together."
           },
           {
-            "who": "せんせい",
-            "jp": "みなさん、どうぞ。",
-            "en": "Everyone, go ahead."
+            "n": "Tanaka-sensei raises her hand, and the class starts."
           },
           {
             "who": "メイ",
