@@ -47,7 +47,7 @@
       "title": "Everyday verbs",
       "sub": "Eat, drink, read, watch and more",
       "min": 10,
-      "intro": "Thirteen verbs for everyday life: eating, drinking, reading, watching, studying, meeting, getting up and going to bed. In Japanese the verb always comes last, and all of these are in the polite ます form that you will use throughout the chapter. There are four short groups with scenes and notes, and a longer story at the end. In the scenes you will see を after the thing that somebody eats, reads or watches: the next lessons explain it.",
+      "intro": "Thirteen verbs for everyday life: eating, drinking, reading, watching, studying, meeting, getting up and going to bed. In Japanese the verb always comes last, and all of these are in the polite ます form that you will use throughout the chapter. There are four short groups with scenes and notes, and a longer story at the end. In the scenes you will see a few small words that the next lessons explain: を after the thing that somebody eats, reads or watches, に after a time or a person, で after a place, と (“with”) after a person, and から and まで (“from” and “until”) after a time. You will also see それから (“and then”) and いいですね (“that sounds nice”), which people say when they like what they hear. For now read each of them as a signpost: the English is always one tap away.",
       "items": [
         {
           "g": "Eating, drinking and shopping",
@@ -66,8 +66,8 @@
             "{食|た}べる"
           ],
           "ex": {
-            "jp": "まいあさ パンを {食|た}べます。",
-            "en": "I eat bread every morning."
+            "jp": "わたしは パンを {食|た}べます。",
+            "en": "I eat bread."
           }
         },
         {
@@ -78,8 +78,8 @@
             "のむ"
           ],
           "ex": {
-            "jp": "よるは おちゃを のみます。",
-            "en": "In the evening I drink tea."
+            "jp": "メイさんは おちゃを のみます。",
+            "en": "Mei drinks tea."
           },
           "old": "{飲|の}みます"
         },
@@ -107,8 +107,8 @@
                 },
                 {
                   "who": "さとう",
-                  "jp": "ケンさん、まいあさ {何|なに}を **{食|た}べます**か。",
-                  "en": "Ken, what do you eat every morning?"
+                  "jp": "ケンさん、{何|なに}を **{食|た}べます**か。",
+                  "en": "Ken, what do you eat for breakfast?"
                 },
                 {
                   "who": "ケン",
@@ -169,8 +169,8 @@
             "{見|み}る"
           ],
           "ex": {
-            "jp": "まいばん テレビを {見|み}ます。",
-            "en": "I watch TV every evening."
+            "jp": "ケンさんは テレビを {見|み}ます。",
+            "en": "Ken watches TV."
           }
         },
         {
@@ -181,8 +181,8 @@
             "きく"
           ],
           "ex": {
-            "jp": "まいばん おんがくを ききます。",
-            "en": "I listen to music every evening."
+            "jp": "リサさんは おんがくを ききます。",
+            "en": "Lisa listens to music."
           },
           "old": "{聞|き}きます"
         },
@@ -194,8 +194,8 @@
             "よむ"
           ],
           "ex": {
-            "jp": "{毎日|まいにち} {本|ほん}を よみます。",
-            "en": "I read a book every day."
+            "jp": "ジョンさんは {本|ほん}を よみます。",
+            "en": "John reads a book."
           },
           "old": "{読|よ}みます"
         },
@@ -258,8 +258,8 @@
                 },
                 {
                   "who": "さとう",
-                  "jp": "わたしは テレビを **{見|み}ます**。{日本語|にほんご}の えいがです。",
-                  "en": "I am watching television. It is a Japanese film."
+                  "jp": "わたしは テレビを **{見|み}ます**。{日本語|にほんご}の テレビです。",
+                  "en": "I am watching television. It is Japanese television."
                 },
                 {
                   "who": "ケン",
@@ -273,8 +273,8 @@
                 },
                 {
                   "who": "ジョン",
-                  "jp": "はい、ちょっと。{日本語|にほんご}の えいが、いいですね。",
-                  "en": "Yes, a little. A Japanese film, that is nice."
+                  "jp": "はい、ちょっと。",
+                  "en": "Yes, a little."
                 }
               ],
               "setting": "Evening at the share house. Everybody is at home, and everybody is doing something different."
@@ -297,13 +297,13 @@
         {
           "jp": "します",
           "en": "do, play",
-          "note": "Dictionary form: する. It is irregular. It also means “play” with sports: テニスを します.",
+          "note": "Dictionary form: する. It is irregular. It also means “play” with sports: テニスを します (“play tennis”).",
           "alt": [
             "する"
           ],
           "ex": {
-            "jp": "ケンさんは {毎日|まいにち} テニスを します。",
-            "en": "Ken plays tennis every day."
+            "jp": "リサさんは かいものを します。",
+            "en": "Lisa goes shopping."
           },
           "clue": "One verb for many jobs: テニスを します (play tennis), しゅくだいを します (do homework)."
         },
@@ -315,8 +315,8 @@
             "べんきょうする"
           ],
           "ex": {
-            "jp": "まいばん {日本語|にほんご}を べんきょうします。",
-            "en": "I study Japanese every evening."
+            "jp": "メイさんは {日本語|にほんご}を べんきょうします。",
+            "en": "Mei studies Japanese."
           },
           "old": "{勉強|べんきょう}します"
         },
@@ -354,13 +354,13 @@
                 },
                 {
                   "who": "リサ",
-                  "jp": "わたしは ともだちに **あいます**。それから テニスを **します**。",
-                  "en": "I am meeting a friend. And then we play tennis."
+                  "jp": "わたしは ともだちに **あいます**。それから かいものを **します**。",
+                  "en": "I am meeting a friend. And then I go shopping."
                 },
                 {
                   "who": "メイ",
-                  "jp": "テニスですか。いいですね！",
-                  "en": "Tennis? Nice!"
+                  "jp": "かいものですか。いいですね！",
+                  "en": "Shopping? Nice!"
                 },
                 {
                   "who": "リサ",
@@ -411,8 +411,8 @@
             "ねる"
           ],
           "ex": {
-            "jp": "よる {十一時|じゅういちじ}に ねます。",
-            "en": "I go to bed at eleven at night."
+            "jp": "{十一時|じゅういちじ}に ねます。",
+            "en": "I go to bed at eleven."
           },
           "clue": "Mochi’s favourite verb.",
           "old": "{寝|ね}ます"
@@ -439,8 +439,8 @@
           },
           {
             "who": "ジョン",
-            "jp": "ケンさん、まいばん {何時|なんじ}に **ねます**か。",
-            "en": "Ken, what time do you go to bed every night?"
+            "jp": "ケンさん、{何時|なんじ}に **ねます**か。",
+            "en": "Ken, what time do you go to bed?"
           },
           {
             "who": "ケン",
@@ -454,18 +454,18 @@
           },
           {
             "who": "ジョン",
-            "jp": "よるは {何|なに}を **します**か。",
-            "en": "What do you do at night?"
+            "jp": "{三時|さんじ}まで {何|なに}を **します**か。",
+            "en": "What do you do until three?"
           },
           {
             "who": "ケン",
-            "jp": "えいがを **{見|み}ます**。それから おんがくを **ききます**。",
-            "en": "I watch films. Then I listen to music."
+            "jp": "テレビを **{見|み}ます**。それから おんがくを **ききます**。",
+            "en": "I watch TV. Then I listen to music."
           },
           {
             "who": "メイ",
-            "jp": "いいですね。でも、あさは {何時|なんじ}に **おきます**か。",
-            "en": "That sounds nice. But what time do you get up in the morning?"
+            "jp": "そうですか。{何時|なんじ}に **おきます**か。",
+            "en": "I see. What time do you get up?"
           },
           {
             "who": "ケン",
@@ -474,39 +474,39 @@
           },
           {
             "who": "ジョン",
-            "jp": "{九時|くじ}！クラスは {九時|くじ}からですよ！",
-            "en": "Nine! The class starts at nine, you know!"
+            "jp": "{九時|くじ}！クラスは {九時|くじ}ですよ！",
+            "en": "Nine! The class is at nine, you know!"
           },
           {
             "n": "Ken puts his head in his hands. Mei laughs, but she is a kind person, and she tries to help him."
           },
           {
             "who": "ケン",
-            "jp": "あ… でも、{毎日|まいにち} {日本語|にほんご}を **べんきょうします**よ。",
-            "en": "Oh... But I study Japanese every day, you know."
+            "jp": "あ… わたしは {日本語|にほんご}を **べんきょうします**よ。",
+            "en": "Oh... But I do study Japanese, you know."
           },
           {
             "who": "メイ",
-            "jp": "よるに ですか。",
-            "en": "At night?"
+            "jp": "{何時|なんじ}に ですか。",
+            "en": "At what time?"
           },
           {
             "who": "ケン",
-            "jp": "はい、よるに。{本|ほん}を **よみます**。てがみを **かきます**。それから モチと **{話|はな}します**。",
-            "en": "Yes, at night. I read books. I write letters. And then I talk to Mochi."
+            "jp": "{三時|さんじ}に。{本|ほん}を **よみます**。てがみを **かきます**。それから モチと **{話|はな}します**。",
+            "en": "At three. I read books. I write letters. And then I talk to Mochi."
           },
           {
             "who": "ジョン",
-            "jp": "モチは よる **ねます**よ！",
-            "en": "Mochi sleeps at night, you know!"
+            "jp": "モチは {十一時|じゅういちじ}に **ねます**よ！",
+            "en": "Mochi goes to bed at eleven, you know!"
           },
           {
             "n": "Mei cannot stop laughing."
           },
           {
             "who": "メイ",
-            "jp": "ケンさん、きょうは {十一時|じゅういちじ}に **ねます**か。",
-            "en": "Ken, will you go to bed at eleven today?"
+            "jp": "ケンさん、{十一時|じゅういちじ}に **ねます**か。",
+            "en": "Ken, will you go to bed at eleven?"
           },
           {
             "who": "ケン",
@@ -546,7 +546,7 @@
             "He walks very slowly."
           ],
           "a": 0,
-          "why": "{九時|くじ}に おきます。クラスは {九時|くじ}からです。"
+          "why": "{九時|くじ}に おきます。クラスは {九時|くじ}です。"
         },
         {
           "t": "mc",
@@ -580,13 +580,13 @@
           "t": "mc",
           "q": "What does Mei ask Ken at the end?",
           "opts": [
-            "Whether he will go to bed at eleven today",
+            "Whether he will go to bed at eleven",
             "Whether he will study at night",
             "Whether he will get up at nine",
             "Whether he will meet her at the library"
           ],
           "a": 0,
-          "why": "きょうは {十一時|じゅういちじ}に ねますか。"
+          "why": "{十一時|じゅういちじ}に ねますか。"
         }
       ]
     },
@@ -819,8 +819,7 @@
           "q": "You answer no. Type your answer.",
           "jp": "{見|み}ますか。",
           "a": [
-            "いいえ、{見|み}ません。",
-            "わたしは いいえ、{見|み}ません。"
+            "いいえ、{見|み}ません。"
           ],
           "why": "You repeat the verb in the negative.",
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
@@ -1136,7 +1135,7 @@
       "title": "Days and time words",
       "sub": "Days of the week, today, tomorrow and every day",
       "min": 11,
-      "intro": "These words tell you when. The days of the week come first: every one of them ends in ようび, and only the start changes. Then come today, tomorrow and every day, and the parts of the day. There are six short groups with little scenes and notes, and a story about a holiday week at the end.",
+      "intro": "These words tell you when. The days of the week come first: every one of them ends in ようび, and only the start changes. Then come today, tomorrow and every day, and the parts of the day. There are six short groups with little scenes and notes, and a story about a holiday week at the end. Some scenes and examples use three words that the last word step of this chapter teaches properly: えいが (film), テニス (tennis) and アルバイト (part-time job).",
       "items": [
         {
           "g": "Monday to Thursday",
@@ -1299,8 +1298,8 @@
                 },
                 {
                   "who": "ケン",
-                  "jp": "いい カレンダーですね。",
-                  "en": "That is a good calendar."
+                  "jp": "わかりました。ありがとうございます、ジョンさん。",
+                  "en": "Got it. Thank you, John."
                 }
               ],
               "setting": "The kitchen of the share house. Sato-san keeps a calendar for the week on the fridge door, and Ken and John are reading what is written on it."
@@ -1402,8 +1401,8 @@
                 },
                 {
                   "who": "さとう",
-                  "jp": "いいですね。**あした**は？",
-                  "en": "Nice. And tomorrow?"
+                  "jp": "あ、パーティーですね。**あした**は？",
+                  "en": "Oh, the party. And tomorrow?"
                 },
                 {
                   "who": "ケン",
@@ -1412,13 +1411,13 @@
                 },
                 {
                   "who": "さとう",
-                  "jp": "そうですか。じゃあ、パーティーは ゆっくり どうぞ。いってらっしゃい。",
-                  "en": "I see. Then enjoy the party. Have a good day."
+                  "jp": "そうですか。じゃあ、あしたは やすみですね。",
+                  "en": "I see. Then tomorrow is a day off."
                 },
                 {
                   "who": "ケン",
-                  "jp": "いってきます！",
-                  "en": "I am off!"
+                  "jp": "はい！",
+                  "en": "Yes!"
                 }
               ],
               "setting": "Early on Friday morning at the share house. Ken is about to leave for school, and Sato-san checks his plans for the day."
@@ -1563,8 +1562,8 @@
           "jp": "ゆうがた",
           "en": "early evening, late afternoon",
           "ex": {
-            "jp": "ゆうがたに えきで あいましょう。",
-            "en": "Let’s meet at the station in the early evening."
+            "jp": "ゆうがたに えきで あいます。",
+            "en": "I meet at the station in the early evening."
           },
           "old": "{夕方|ゆうがた}",
           "near": [
@@ -1582,8 +1581,8 @@
           "en": "evening",
           "note": "You see it in こんばん, まいばん and ばんごはん. For “at night”, say よる.",
           "ex": {
-            "jp": "ばんは うちで {食|た}べます。",
-            "en": "I eat at home in the evening."
+            "jp": "ばんは レストランで {食|た}べます。",
+            "en": "In the evening I eat at a restaurant."
           },
           "old": "{晩|ばん}",
           "near": [
@@ -1600,8 +1599,8 @@
           "jp": "よる",
           "en": "night",
           "ex": {
-            "jp": "よるは おふろです。",
-            "en": "At night it is the bath."
+            "jp": "よるは テレビです。",
+            "en": "At night it is television."
           },
           "old": "{夜|よる}",
           "near": [
@@ -1650,12 +1649,12 @@
           },
           {
             "who": "メイ",
-            "jp": "そうですね。**こんしゅう**は **まいあさ** クラスですが、**らいしゅう**は **やすみ**です。",
-            "en": "Right. This week we have class every morning, but next week is a holiday."
+            "jp": "そうですね。**こんしゅう**は **まいあさ** クラスです。**らいしゅう**は **やすみ**です。",
+            "en": "Right. This week we have class every morning. Next week is a holiday."
           },
           {
             "who": "リサ",
-            "jp": "**あさ**も **ひる**も **ゆうがた**も **よる**も… ぜんぶ **やすみ**ですね！",
+            "jp": "**あさ**も **ひる**も **ゆうがた**も **よる**も… **やすみ**ですね！",
             "en": "Morning, noon, early evening and night... all of it is free!"
           },
           {
@@ -1663,13 +1662,13 @@
           },
           {
             "who": "メイ",
-            "jp": "**らいしゅう**の **よる**に えいがは どうですか。",
-            "en": "How about a film one evening next week?"
+            "jp": "**らいしゅう**の **よる**に えいがを {見|み}ます。リサさんは？",
+            "en": "Next week, in the evening, I am going to see a film. And you, Lisa?"
           },
           {
             "who": "リサ",
-            "jp": "いいですね！",
-            "en": "Nice!"
+            "jp": "いいですね！わたしも {見|み}ます！",
+            "en": "Nice! I will see it too!"
           },
           {
             "n": "Ken and John come out of the classroom. They stop when they hear the word “film”."
@@ -1686,13 +1685,13 @@
           },
           {
             "who": "ジョン",
-            "jp": "**どようび**は アルバイトですが… あ、**しゅうまつ**じゃ ありませんね。",
-            "en": "On Saturday I have my part-time job, but... oh, that is not the weekend."
+            "jp": "**げつようび**から **きんようび**ですか。アルバイトは **どようび**です。",
+            "en": "Monday to Friday? My part-time job is on Saturday."
           },
           {
             "who": "メイ",
-            "jp": "そうですよ。ジョンさんも いいですね。じゃあ、みなさんに ききます。",
-            "en": "Right. So that is fine for you too, John. Then I will ask everybody."
+            "jp": "そうですか。じゃあ、みなさんに ききます。",
+            "en": "I see. Then I will ask everybody."
           },
           {
             "n": "Mei takes out her phone and opens a new group chat for the four of them. Which evening will it be? Nobody knows yet. You will find out in the reading at the end of the chapter."
@@ -1749,7 +1748,7 @@
             "Study at the library"
           ],
           "a": 0,
-          "why": "えいがは どうですか。"
+          "why": "えいがを {見|み}ます。"
         },
         {
           "t": "mc",
@@ -2086,7 +2085,7 @@
           "blocks": [
             {
               "k": "p",
-              "x": "Five verbs for moving about. {行|い}きます and きます are a pair: {行|い}きます goes away from the place where you are talking, and きます comes towards it. かえります is going back to the place where you belong, usually home. でかけます means leaving the house to go out, and あるきます means going on foot."
+              "x": "Five verbs for moving about. {行|い}きます and きます are a pair: {行|い}きます goes away from the place where you are talking, and きます comes towards it. かえります is going back to the place where you belong, usually home (うち). でかけます means leaving the house to go out, and あるきます means going on foot."
             }
           ]
         },
@@ -2128,7 +2127,7 @@
         {
           "jp": "かえります",
           "en": "go home, go back",
-          "note": "Dictionary form: かえる. You かえります to the place where you live.",
+          "note": "Dictionary form: かえる. You かえります to the place where you live: the うち (“home”).",
           "alt": [
             "かえる"
           ],
@@ -2194,7 +2193,7 @@
                 },
                 {
                   "who": "メイ",
-                  "jp": "わたしも **あるきます**。リサさんは これから どこへ **{行|い}きます**か。",
+                  "jp": "わたしも **あるきます**。リサさんは いま どこへ **{行|い}きます**か。",
                   "en": "I walk too. Where are you going now, Lisa?"
                 },
                 {
@@ -2212,12 +2211,12 @@
                 },
                 {
                   "who": "リサ",
-                  "jp": "あ、ともだちです。いま **でかけます**。じゃあ、また あした！",
+                  "jp": "あ、ともだちです。いま **でかけます**。じゃあ、あした！",
                   "en": "Oh, it is my friend. I am leaving now. See you tomorrow!"
                 },
                 {
                   "who": "メイ",
-                  "jp": "じゃあ、また あした。",
+                  "jp": "じゃあ、あした。",
                   "en": "See you tomorrow."
                 }
               ],
@@ -2383,7 +2382,7 @@
           "blocks": [
             {
               "k": "p",
-              "x": "Four verbs for the free time. はいります means “enter”, and it is used for a room, a pool or a bath. You do not “have” a bath in Japanese: you enter it. シャワーを あびます, on the other hand, is “pour a shower over yourself”, and it is the only verb that goes with シャワー."
+              "x": "Four verbs for the free time. はいります means “enter”, and it is used for a room, a pool or a bath. プール is simply the English word “pool”, written in katakana. You do not “have” a bath in Japanese: you enter it. シャワーを あびます, on the other hand, is “pour a shower over yourself”, and it is the only verb that goes with シャワー."
             }
           ]
         },
@@ -2490,13 +2489,13 @@
                 },
                 {
                   "who": "メイ",
-                  "jp": "わたしは **およぎません**。ジョンさんと プールの よこで **あそびます**。",
-                  "en": "I do not swim. I will hang out with John next to the pool."
+                  "jp": "わたしは **およぎません**。ジョンさんと ここで **あそびます**。",
+                  "en": "I do not swim. I will hang out here with John."
                 },
                 {
                   "who": "ジョン",
-                  "jp": "いいですね。ここは しずかですね。",
-                  "en": "Nice. It is quiet here."
+                  "jp": "いいですね。ジュースを のみます。",
+                  "en": "Nice. I will drink some juice."
                 }
               ],
               "setting": "Sunday afternoon at the town pool. Ken, Lisa, John and Mei have come together, and they all have different plans."
@@ -2532,8 +2531,8 @@
           },
           {
             "who": "ジョン",
-            "jp": "{五時|ごじ}に **おわります**。それから まっすぐ うちへ **かえります**。",
-            "en": "At five. Then I go straight home."
+            "jp": "{五時|ごじ}に **おわります**。それから うちへ **かえります**。",
+            "en": "At five. Then I go home."
           },
           {
             "who": "ケン",
@@ -2552,8 +2551,8 @@
           },
           {
             "who": "ジョン",
-            "jp": "いいですね。わたしは まいしゅう どようびに **はたらきます**から、にちようびは **やすみます**。",
-            "en": "Nice. I work every Saturday, so on Sunday I rest."
+            "jp": "いいですね。わたしは まいしゅう どようびに **はたらきます**。にちようびは **やすみます**。",
+            "en": "Nice. I work every Saturday. On Sunday I rest."
           },
           {
             "who": "ケン",
@@ -2577,6 +2576,9 @@
             "who": "ケン",
             "jp": "いってらっしゃい！",
             "en": "Have a good day!"
+          },
+          {
+            "n": "いってきます (“I am off”) is what you say when you leave home, and いってらっしゃい (“have a good day”) is the answer. The next word step teaches both."
           },
           {
             "n": "Ken pours himself a coffee. Today he has nothing to do, and he is going to enjoy every minute of it. Later he will take a long bath, and then, when John comes home, they will make plans for Sunday."
@@ -2965,7 +2967,7 @@
       "title": "Daily life",
       "sub": "Meals, free time and the phrases you say at home",
       "min": 12,
-      "intro": "This step is about everyday things: meals, the bath, school, work and free time. At the end there are six phrases that every Japanese household says as the day goes by, and they come in pairs: one person says the first part and the other person answers. There are six short groups with scenes and notes, and a story about an ordinary day at the share house.",
+      "intro": "This step is about everyday things: meals, the bath, school, work and free time. At the end there are six phrases that every Japanese household says as the day goes by, and they come in pairs: one person says the first part and the other person answers. There are six short groups with scenes and notes, and a story about an ordinary day at the share house. In the scenes you will also hear いいですよ (“that is all right”), which the dialogues of this chapter explain.",
       "items": [
         {
           "g": "Three meals",
@@ -3137,8 +3139,8 @@
                 },
                 {
                   "who": "さとう",
-                  "jp": "**おふろ**の まえに **シャワー**を あびます。",
-                  "en": "Before the bath, you take a shower."
+                  "jp": "**シャワー**を あびます。それから **おふろ**に はいります。",
+                  "en": "You take a shower. Then you get into the bath."
                 },
                 {
                   "who": "ケン",
@@ -3150,17 +3152,17 @@
                 },
                 {
                   "who": "さとう",
-                  "jp": "はい。それから **おふろ**に はいります。",
-                  "en": "Yes. And then you get into the bath."
+                  "jp": "はい。**おふろ**は それからです。",
+                  "en": "Yes. The bath comes after that."
                 },
                 {
                   "who": "ケン",
-                  "jp": "わかりました。**シャワー**を あびます。ごめんなさい。",
+                  "jp": "わかりました。**シャワー**を あびます。すみません。",
                   "en": "I understand. I will take a shower. Sorry."
                 },
                 {
                   "who": "さとう",
-                  "jp": "いいですよ。ここは **うち**ですから。",
+                  "jp": "いいですよ。ここは ケンさんの **うち**ですよ。",
                   "en": "That is all right. This is your home now."
                 }
               ],
@@ -3265,13 +3267,13 @@
                 },
                 {
                   "who": "ケン",
-                  "jp": "**クラス**は げつようびの {九時|くじ}からですよ。",
-                  "en": "The class is on Monday, from nine, you know."
+                  "jp": "**クラス**は げつようびの {九時|くじ}ですよ。",
+                  "en": "The class is on Monday, at nine, you know."
                 },
                 {
                   "who": "ジョン",
-                  "jp": "そうですね。でも、**アルバイト**は {九時|くじ}に おわります。それから うちへ かえります。",
-                  "en": "Right. But my part-time job ends at nine. Then I come home."
+                  "jp": "そうですね。**アルバイト**は {九時|くじ}に おわります。それから うちへ かえります。",
+                  "en": "Right. My part-time job ends at nine. Then I come home."
                 },
                 {
                   "who": "ケン",
@@ -3280,13 +3282,13 @@
                 },
                 {
                   "who": "ジョン",
-                  "jp": "はい。どようびの よるは いつも ねます。",
-                  "en": "Yes. On Saturday evenings I always go to bed early."
+                  "jp": "はい。どようびの よるは ねます。",
+                  "en": "Yes. On Saturday evenings I sleep."
                 },
                 {
                   "who": "ケン",
-                  "jp": "じゃあ、あしたの ひるに いっしょに **しゅくだい**を します。",
-                  "en": "Then tomorrow at noon we will do the homework together."
+                  "jp": "じゃあ、あしたの ひるに わたしと **しゅくだい**を します。",
+                  "en": "Then tomorrow at noon you do your homework with me."
                 },
                 {
                   "who": "ジョン",
@@ -3384,8 +3386,8 @@
                 },
                 {
                   "who": "ケン",
-                  "jp": "ときどき {行|い}きます。メイさんは？",
-                  "en": "Sometimes. And you, Mei?"
+                  "jp": "はい、{行|い}きます。メイさんは？",
+                  "en": "Yes, I do. And you, Mei?"
                 },
                 {
                   "who": "メイ",
@@ -3399,8 +3401,8 @@
                 },
                 {
                   "who": "メイ",
-                  "jp": "はい。**さんぽ**は スポーツじゃ ありませんが、すきです。",
-                  "en": "Yes. A walk is not a sport, but I like it."
+                  "jp": "はい。**さんぽ**は スポーツじゃ ありませんね。",
+                  "en": "Yes. A walk is not a sport, is it?"
                 }
               ],
               "setting": "Saturday afternoon on a bench in the school garden. Mei and Ken talk about what they do when they have time."
@@ -3514,8 +3516,8 @@
           },
           {
             "who": "ケン",
-            "jp": "おはようございます。わあ、パンと たまごと コーヒー！ **いただきます**！",
-            "en": "Good morning. Wow, bread and eggs and coffee! Let us eat!"
+            "jp": "おはようございます。パンと たまごと コーヒー！ **いただきます**！",
+            "en": "Good morning. Bread and eggs and coffee! Let us eat!"
           },
           {
             "who": "さとう",
@@ -5540,19 +5542,9 @@
           "jp": "よく えいがを {見|み}ますか。",
           "a": [
             "いいえ、あまり {見|み}ません。",
-            "わたしは いいえ、あまり {見|み}ません。",
             "いいえ、あまり えいがを {見|み}ません。",
-            "えいがを いいえ、あまり {見|み}ません。",
-            "わたしは いいえ、あまり えいがを {見|み}ません。",
-            "わたしは えいがを いいえ、あまり {見|み}ません。",
             "いいえ、あまり えいがは {見|み}ません。",
-            "えいがは いいえ、あまり {見|み}ません。",
-            "わたしは いいえ、あまり えいがは {見|み}ません。",
-            "わたしは えいがは いいえ、あまり {見|み}ません。",
-            "いいえ、えいがは あまり {見|み}ません。",
-            "あまり いいえ、えいがは {見|み}ません。",
-            "わたしは いいえ、えいがは あまり {見|み}ません。",
-            "わたしは あまり いいえ、えいがは {見|み}ません。"
+            "いいえ、えいがは あまり {見|み}ません。"
           ],
           "hint": "Type in romaji. It turns into kana as you type, and the particle は is typed “ha”."
         }
@@ -5648,6 +5640,10 @@
         {
           "jp": "わかりました",
           "en": "Understood. I see. Said when you have taken in what the other person said."
+        },
+        {
+          "jp": "いいですよ",
+          "en": "That is fine. Said when a plan suits you. It is a little warmer than a plain “yes”."
         }
       ],
       "exercises": [
@@ -5771,6 +5767,10 @@
         {
           "jp": "いい",
           "en": "good, fine"
+        },
+        {
+          "jp": "ギター",
+          "en": "guitar"
         }
       ],
       "paras": [
@@ -7251,7 +7251,7 @@
           "q": "Where does this person study more often?",
           "ctx": [
             "わたしは ときどき としょかんで べんきょうします。",
-            "うちでは あまり べんきょうしません。"
+            "うちで あまり べんきょうしません。"
           ],
           "opts": [
             "At the library",
