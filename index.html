@@ -3796,7 +3796,22 @@ function softRefreshList(){const l=$('#xlist');if(l&&!S.lesson)l.innerHTML=xList
 /* ---------- Vocab: JLPT words (mostly) not taught by WaniKani ---------- */
 const KMd=window.KM||{},KWd=window.KW||{},KWk=window.KWK||{},KXd=window.KX||{},VMN=window.VMN||{},KMN=window.KMN||{};
 const isKanjiCh=c=>/[一-鿿]/.test(c);
-const VW=(window.VOC||[]).map(a=>{const kj=[...a[0]].filter(isKanjiCh);return{key:'v'+a[0],w:a[0],rd:a[1],m:a[2],lv:a[3],kj,ex:kj.some(c=>!KWd[c])}});
+/* the list can hold one word twice with different readings (御～ is ご～ at N4 and おん～ at N2): that is one word with two readings, and either one counts as right */
+const VW=(()=>{const by=new Map(),out=[];
+  for(const a of (window.VOC||[])){
+    const key='v'+a[0],o=by.get(key);
+    if(o){
+      if(!o.rds.includes(a[1]))o.rds.push(a[1]);
+      if(a[2]&&!o.m.split(/;\s*/).includes(a[2])&&!o.m.includes(a[2]))o.m+='; '+a[2];
+      if(a[3]>o.lv){o.lv=a[3];o.rds.splice(o.rds.indexOf(a[1]),1);o.rds.unshift(a[1])}   /* the easier list decides which reading comes first */
+    }else{
+      const kj=[...a[0]].filter(isKanjiCh),v={key,w:a[0],rds:[a[1]],m:a[2],lv:a[3],kj,ex:kj.some(c=>!KWd[c])};
+      by.set(key,v);out.push(v);
+    }
+  }
+  for(const v of out)v.rd=v.rds.join('、');
+  return out;
+})();
 const VW_BY=new Map(VW.map(v=>[v.key,v]));
 const splitMeanings=m=>{const out=[];for(const s of m.split(/,\s*|;\s*/)){const t=s.replace(/\s*\(.*?\)/g,'').trim();if(!t)continue;out.push(t);if(/^to /.test(t))out.push(t.slice(3))}return[...new Set(out)]};
 /* an entry can be two words in one (回る、回す is read まわる、まわす): the whole reading counts, and so does each part of it, and the parts typed one after the other */
@@ -3807,7 +3822,7 @@ const vAccept=(rd,w)=>{
   if(/する$/.test(rd)&&rd.length>2&&!/する$/.test(w))out.push(rd.slice(0,-2));
   return out;
 };
-const vQItem=v=>({key:v.key,sk:v.key,t:'v',ch:v.w,meanings:splitMeanings(v.m),readings:[v.rd],accept:vAccept(v.rd,v.w),extra:true,vocab:v});
+const vQItem=v=>({key:v.key,sk:v.key,t:'v',ch:v.w,meanings:splitMeanings(v.m),readings:v.rds.slice(),accept:v.rds.flatMap(r=>vAccept(r,v.w)),extra:true,vocab:v});
 
 /* what the learner has seen: WaniKani kanji they started, kanji learned here, and (when connected) every kanji up to their level */
 /* a word counts as "on WaniKani" when its spelling or its kanji skeleton matches one of the account's vocabulary words (covers 入口 / 入り口) */
@@ -9332,7 +9347,7 @@ function rvDups(){
   for(const it of rwAll()){
     const parts=[{sec:'read',key:it.key,r:it.r}];
     const vk='v'+it.w,vr=S.srs[vk],vw=VW_BY.get(vk);
-    if(vr&&!vr.x&&vw&&(!it.rd||it.rd===it.w||kata2hira(vw.rd)===kata2hira(it.rd))){parts.push({sec:'vocab',key:vk,r:vr});seen.add(vk)}
+    if(vr&&!vr.x&&vw&&(!it.rd||it.rd===it.w||vw.rds.some(r=>kata2hira(r)===kata2hira(it.rd)))){parts.push({sec:'vocab',key:vk,r:vr});seen.add(vk)}
     const wk=wkVocabFind(it.w);if(wk)parts.push(rvWkPart(wk));
     if(parts.length>1)out.push({w:it.w,rd:it.rd,m:it.m,parts});
   }
