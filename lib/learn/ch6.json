@@ -106,8 +106,8 @@
           "jp": "にわ",
           "en": "garden",
           "ex": {
-            "jp": "にわで ねこが ねます。",
-            "en": "The cat sleeps in the garden."
+            "jp": "にわに ねこが います。",
+            "en": "There is a cat in the garden."
           },
           "old": "{庭|にわ}"
         },
@@ -115,8 +115,8 @@
           "jp": "まど",
           "en": "window",
           "ex": {
-            "jp": "この へやは まどが {大|おお}きいです。",
-            "en": "This room has a big window."
+            "jp": "この へやに まどが あります。",
+            "en": "There is a window in this room."
           },
           "old": "{窓|まど}",
           "near": [
@@ -382,7 +382,7 @@
           },
           {
             "who": "さとう",
-            "jp": "**げんかん**です。わたしが {行|い}きます。",
+            "jp": "げんかんです。わたしは {行|い}きます。",
             "en": "In the entrance hall. I will go."
           },
           {
@@ -1353,12 +1353,12 @@
           },
           {
             "who": "さとう",
-            "jp": "ケーキの みせは えきと {学校|がっこう}の **{間|あいだ}**に ありますよ。えきの **ちかく**です。かいに いきましょうか。",
-            "en": "There is a cake shop between the station and the school. It is near the station. Shall we go and buy one?"
+            "jp": "ケーキの みせは えきと {学校|がっこう}の **{間|あいだ}**に ありますよ。えきの **ちかく**です。かいましょう。",
+            "en": "There is a cake shop between the station and the school. It is near the station. Let’s buy one."
           },
           {
             "who": "ケン",
-            "jp": "いいえ！わたしが つくります！",
+            "jp": "いいえ！わたしは つくりますよ！",
             "en": "No! I will make it myself!"
           }
         ],
@@ -3265,7 +3265,7 @@
           },
           {
             "who": "リサ",
-            "jp": "カードは わたしが {書|か}きます。",
+            "jp": "わたしは カードを {書|か}きます。",
             "en": "I will write the card."
           },
           {
@@ -4423,8 +4423,8 @@
           "en": "father",
           "note": "Read おとうさん. Somebody else’s father. You also say it to your own father.",
           "ex": {
-            "jp": "お{父|とう}さんは {何|なに}を して いますか。",
-            "en": "What does your father do?"
+            "jp": "お{父|とう}さんは かいしゃいんですか。",
+            "en": "Is your father an office worker?"
           },
           "clue": "For somebody else’s father. A child also calls its own father お{父|とう}さん at home.",
           "near": [
@@ -4754,8 +4754,8 @@
           "en": "boy",
           "note": "Read おとこの こ.",
           "ex": {
-            "jp": "{男|おとこ}の{子|こ}が こうえんで あそびます。",
-            "en": "The boy plays in the park."
+            "jp": "こうえんに {男|おとこ}の{子|こ}が います。",
+            "en": "There is a boy in the park."
           },
           "near": [
             {
@@ -5663,7 +5663,7 @@
         },
         {
           "who": "メイ",
-          "jp": "いらっしゃい。どうぞ。ここが わたしの へやです。",
+          "jp": "いらっしゃい。どうぞ。ここは わたしの へやです。",
           "en": "Welcome. Please. This is my room."
         },
         {
@@ -5671,7 +5671,7 @@
         },
         {
           "who": "リサ",
-          "jp": "いい へやですね。まどが {大|おお}きいですね。",
+          "jp": "いい へやですね。まどは {大|おお}きいですね。",
           "en": "What a nice room. The window is big, is it not?"
         },
         {
@@ -5928,7 +5928,7 @@
         },
         {
           "who": "先生",
-          "jp": "これが お{父|とう}さんですか。",
+          "jp": "これは お{父|とう}さんですか。",
           "en": "Is this your father?"
         },
         {
@@ -6309,8 +6309,8 @@
               "en": "Pochi is in front of the entrance hall."
             },
             {
-              "jp": "ばんごはんは {母|はは}が つくりました。",
-              "en": "My mother made dinner."
+              "jp": "{母|はは}は ばんごはんを つくりました。",
+              "en": "My mother cooked dinner."
             },
             {
               "jp": "とても おいしかったです。",

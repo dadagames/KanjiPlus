@@ -77,8 +77,8 @@
           "en": "small, little",
           "note": "Read ちいさい. The short form {小|ちい}さな is used only in front of a noun.",
           "ex": {
-            "jp": "{小|ちい}さい へやですが、きれいです。",
-            "en": "It is a small room, but it is tidy."
+            "jp": "{小|ちい}さい くつを かいました。",
+            "en": "I bought small shoes."
           },
           "clue": "Both {大|おお}きい and {小|ちい}さい have a short form for before a noun: {大|おお}きな まち, {小|ちい}さな まち.",
           "ok": [
@@ -86,7 +86,7 @@
               "a": [
                 "ちいさな"
               ],
-              "note": "Also right: {小|ちい}さな is the short form that you use in front of a noun, as in {小|ちい}さな ねこ."
+              "note": "Also right: {小|ちい}さな is the short form that you use in front of a noun, as in {小|ちい}さな へや."
             }
           ]
         },
@@ -104,8 +104,8 @@
           "en": "old (not for a person)",
           "note": "Use ふるい for things and places, never for a person’s age.",
           "ex": {
-            "jp": "ふるい おてらですが、きれいです。",
-            "en": "It is an old temple, but it is beautiful."
+            "jp": "ふるい おてらを {見|み}ました。",
+            "en": "I saw an old temple."
           },
           "clue": "Only for things and places. About a person’s age it would sound rude.",
           "old": "{古|ふる}い"
@@ -144,8 +144,8 @@
                 },
                 {
                   "who": "ジョン",
-                  "jp": "すごいですね！",
-                  "en": "Wow!"
+                  "jp": "いいですね！",
+                  "en": "Nice!"
                 },
                 {
                   "n": "Mochi opens one eye, looks at the guitar and goes back to sleep."
@@ -219,8 +219,8 @@
                 },
                 {
                   "who": "ジョン",
-                  "jp": "ケーキは **{高|たか}い**です。でも コーヒーは **やすい**です。",
-                  "en": "The cakes are expensive. But the coffee is cheap."
+                  "jp": "ケーキは **{高|たか}い**です。コーヒーは **やすい**です。",
+                  "en": "The cakes are expensive. The coffee is cheap."
                 },
                 {
                   "n": "Lisa laughs and puts a bag of vegetables in her basket."
@@ -412,8 +412,8 @@
                 },
                 {
                   "who": "メイ",
-                  "jp": "{大学|だいがく}まで あるいて {二十分|にじゅっぷん}です。**とおい**ですが、へやは しずかですよ。",
-                  "en": "It is twenty minutes on foot to the university. That is far, but the room is quiet."
+                  "jp": "{大学|だいがく}まで あるいて {二十分|にじゅっぷん}です。ちょっと **とおい**ですね。",
+                  "en": "It is twenty minutes on foot to the university. It is a bit far."
                 },
                 {
                   "who": "ケン",
@@ -487,7 +487,7 @@
                 },
                 {
                   "who": "ケン",
-                  "jp": "すみません！でんしゃが **おそい**です！",
+                  "jp": "すみません！でんしゃは **おそい**です！",
                   "en": "Sorry! The train is slow!"
                 },
                 {
@@ -537,8 +537,8 @@
           "en": "good",
           "note": "Also said よい. Its other forms are different: you meet them in the next step.",
           "ex": {
-            "jp": "いい {天気|てんき}ですね。",
-            "en": "Nice weather, is it not?"
+            "jp": "この ペンは いいですね。",
+            "en": "This pen is good, isn’t it?"
           },
           "clue": "In the past it turns into よかった, as in よかったです from chapter 4.",
           "ok": [
@@ -554,8 +554,8 @@
           "jp": "わるい",
           "en": "bad",
           "ex": {
-            "jp": "{天気|てんき}が わるいです。",
-            "en": "The weather is bad."
+            "jp": "この じしょは わるいです。",
+            "en": "This dictionary is bad."
           },
           "clue": "Among friends わるい! also means “my bad, sorry”.",
           "old": "{悪|わる}い"
@@ -574,17 +574,17 @@
         "title": "Room hunting",
         "lines": [
           {
-            "n": "A bell rings as Mei opens the door of a small office. A man in a grey suit looks up from his desk and bows."
+            "n": "A bell rings as Mei opens the door of a small office. A man in a grey suit looks up from his desk and bows. He says いらっしゃいませ, “welcome”: every shop says it to each person who comes in."
           },
           {
             "who": "みせの人",
-            "jp": "いらっしゃいませ。どんな へやが いいですか。",
-            "en": "Welcome. What kind of room would you like?"
+            "jp": "いらっしゃいませ。",
+            "en": "Welcome."
           },
           {
             "who": "メイ",
-            "jp": "いまの へやは {大学|だいがく}から **とおい**です。**やすい** へやが いいです。{大学|だいがく}に **ちかい** へやです。",
-            "en": "My room now is far from the university. I would like a cheap room, a room near the university."
+            "jp": "いまの へやは {大学|だいがく}から **とおい**です。**やすい** へやを おねがいします。{大学|だいがく}に **ちかい** へやです。",
+            "en": "My room now is far from the university. A cheap room, please. A room near the university."
           },
           {
             "n": "The man takes a folder from the shelf and opens it on the desk."
@@ -606,16 +606,16 @@
           },
           {
             "who": "メイ",
-            "jp": "{九万円|きゅうまんえん}！？ それは **{高|たか}い**です。もっと **やすい** へやは…",
-            "en": "Ninety thousand yen?! That is expensive. A cheaper room…"
+            "jp": "{九万円|きゅうまんえん}！？ それは **{高|たか}い**です。**やすい** へやを おねがいします…",
+            "en": "Ninety thousand yen?! That is expensive. A cheaper room, please…"
           },
           {
             "n": "The man turns a page and points at a small photo."
           },
           {
             "who": "みせの人",
-            "jp": "じゃあ、この へやは どうですか。**{小|ちい}さい**です。**ふるい**です。でも {一か月|いっかげつ} {四万円|よんまんえん}です。",
-            "en": "Then how about this one? It is small. It is old. But it is forty thousand yen a month."
+            "jp": "じゃあ、この へやは どうですか。**{小|ちい}さい**です。**ふるい**です。{一か月|いっかげつ} {四万円|よんまんえん}です。",
+            "en": "Then how about this one? It is small. It is old. It is forty thousand yen a month."
           },
           {
             "who": "メイ",
@@ -634,16 +634,16 @@
           },
           {
             "who": "みせの人",
-            "jp": "はい、**せまい**です。ドアも **おもい**です。でも しずかですよ。",
-            "en": "Yes, it is cramped. The door is heavy too. But it is quiet."
+            "jp": "はい、**せまい**です。",
+            "en": "Yes, it is cramped."
           },
           {
             "n": "Mei thinks for a moment. Then she smiles."
           },
           {
             "who": "メイ",
-            "jp": "しずか… **いい**ですね。この へやに します！",
-            "en": "Quiet… that is good. I will take this room!"
+            "jp": "**やすい**… **いい**ですね。この へやに します！",
+            "en": "Cheap… that is good. I will take this room!"
           }
         ],
         "setting": "Monday 21 October. Mei’s old room is far from the university, so she is looking for a new one. She is at a small estate agent’s office near the station."
@@ -714,13 +714,13 @@
           "t": "mc",
           "q": "Which room does Mei take, and why?",
           "opts": [
-            "The small, old one: it is cheap and quiet.",
+            "The small, old one: it is cheap.",
             "The big, new one: it is near the station.",
             "The big, new one: it is cheap.",
             "Neither: she goes home."
           ],
           "a": 0,
-          "why": "この へやに します！ Mei likes it because it is やすい and しずか, even though it is せまい and ふるい."
+          "why": "この へやに します！ Mei likes it because it is やすい, even though it is せまい and ふるい."
         }
       ]
     },
@@ -1181,13 +1181,13 @@
                 },
                 {
                   "who": "ケン",
-                  "jp": "えっ！？ほんとうですか。",
-                  "en": "What?! Really?"
+                  "jp": "えっ！？やさしいですか。",
+                  "en": "What?! Is it easy?"
                 },
                 {
                   "who": "ジョン",
-                  "jp": "ほんとうです。でも どようびは **いそがしい**です。アルバイトです。",
-                  "en": "Really. But on Saturday I am busy. I have my part-time job."
+                  "jp": "はい、**やさしい**です。どようびは **いそがしい**です。アルバイトです。",
+                  "en": "Yes, it is easy. On Saturday I am busy. I have my part-time job."
                 },
                 {
                   "who": "ケン",
@@ -1296,8 +1296,8 @@
           "en": "hot (weather)",
           "note": "Only for the weather and the air: {今日|きょう}は あついです.",
           "ex": {
-            "jp": "{今日|きょう}は とても あついです。",
-            "en": "Today is very hot."
+            "jp": "{今日|きょう}は あついですね。",
+            "en": "It is hot today."
           },
           "clue": "For the weather and the air only.",
           "old": "{暑|あつ}い"
@@ -1364,8 +1364,8 @@
           "en": "cute, lovely",
           "note": "Usually written in kana.",
           "ex": {
-            "jp": "この ねこは かわいいです。",
-            "en": "This cat is cute."
+            "jp": "この くつは かわいいです。",
+            "en": "These shoes are cute."
           },
           "clue": "Mochi hears this word all day."
         },
@@ -1374,8 +1374,8 @@
           "en": "noisy; annoying",
           "note": "Usually written in kana.",
           "ex": {
-            "jp": "えきの ちかくは うるさいです。",
-            "en": "It is noisy near the station."
+            "jp": "この みせは うるさいです。",
+            "en": "This shop is noisy."
           },
           "clue": "Said to a person, うるさい! means “shut up!”, and it is very rude."
         },
@@ -1440,8 +1440,8 @@
           },
           {
             "who": "さとう",
-            "jp": "いらっしゃい。{今日|きょう}は **いそがしい**ですよ。**うるさい**ですが、どうぞ。",
-            "en": "Welcome. It is busy today. It is noisy, but please sit down."
+            "jp": "あ、メイさん、ケンさん。{今日|きょう}は **いそがしい**ですよ。**うるさい**ですよ。どうぞ。",
+            "en": "Oh, Mei, Ken. It is busy today. It is noisy. Please, come in."
           },
           {
             "who": "ケン",
@@ -1450,13 +1450,13 @@
           },
           {
             "who": "さとう",
-            "jp": "**からい**ですよ。だいじょうぶですか。",
-            "en": "It is spicy, you know. Are you sure?"
+            "jp": "**からい**ですよ。いいですか。",
+            "en": "It is spicy, you know. Is that all right?"
           },
           {
             "who": "ケン",
-            "jp": "だいじょうぶです！",
-            "en": "I am fine!"
+            "jp": "はい！",
+            "en": "Yes!"
           },
           {
             "n": "Ken takes one bite. His face turns red."
@@ -1486,8 +1486,8 @@
           },
           {
             "who": "ケン",
-            "jp": "この みせは **あかるい**ですね。あの ねこの しゃしんは **かわいい**です。",
-            "en": "This café is bright. That photo of the cat is cute."
+            "jp": "この みせは **あかるい**ですね。あの しゃしんは **かわいい**です。",
+            "en": "This café is bright. That photo is cute."
           },
           {
             "who": "さとう",
@@ -1496,23 +1496,23 @@
           },
           {
             "who": "ケン",
-            "jp": "モチは いい ねこですね！",
-            "en": "Mochi is a good cat!"
+            "jp": "モチは いつも ねますね！",
+            "en": "Mochi always sleeps, doesn’t she!"
           },
           {
             "who": "メイ",
-            "jp": "わたしの {日本語|にほんご}の しゅくだいは **むずかしい**です。でも クラスは **たのしい**です。",
-            "en": "My Japanese homework is difficult. But the class is fun."
+            "jp": "わたしの {日本語|にほんご}の しゅくだいは **むずかしい**です。クラスは **たのしい**ですよ。",
+            "en": "My Japanese homework is difficult. The class is fun."
           },
           {
             "who": "ケン",
-            "jp": "わたしは **おもしろい** えいがが すきです。**つまらない** えいがは ねます！",
-            "en": "I like interesting films. A boring film makes me fall asleep!"
+            "jp": "**おもしろい** えいがは いいですね。**つまらない** えいがは ねます！",
+            "en": "Interesting films are good. A boring film makes me fall asleep!"
           },
           {
             "who": "さとう",
-            "jp": "ケンさんは いつも ねますね。",
-            "en": "You always fall asleep, don’t you, Ken."
+            "jp": "ケンさんも いつも ねますね。",
+            "en": "You always fall asleep too, Ken."
           },
           {
             "n": "Outside the window the sky is turning dark."
@@ -1549,7 +1549,7 @@
             "The radio is on."
           ],
           "a": 0,
-          "why": "{今日|きょう}は いそがしいですよ。うるさいですが、どうぞ。 The café is busy, so it is うるさい."
+          "why": "{今日|きょう}は いそがしいですよ。うるさいですよ。どうぞ。 The café is busy, so it is うるさい."
         },
         {
           "t": "mc",
@@ -1925,7 +1925,7 @@
       "title": "People and places",
       "sub": "The second group of adjectives, and the words you need to describe a town or a person",
       "min": 11,
-      "intro": "The second kind of adjective, and the words for people and places. There are five short groups, a note on how to say “dislike” politely, a karaoke night, and a longer story in which Anna and Lisa compare their home towns. Here the thing you like or are good at takes が.",
+      "intro": "The second kind of adjective, and the words for people and places. There are five short groups, a note on how to say “dislike” politely, a karaoke night, and a longer story in which Anna and Lisa compare their home towns. Here the thing you like or are good at takes が. In the scenes you will also see a な-adjective before a noun (にぎやかな ところ) and じゃありません after one (ゆうめいじゃありません): the next grammar step explains both. The karaoke scene uses うた, “song”, which you met in chapter 4.",
       "items": [
         {
           "g": "Pretty, quiet and lively",
@@ -2201,8 +2201,8 @@
                 },
                 {
                   "who": "ケン",
-                  "jp": "わたしも **へた**です。ギターは すきですが、うたは **へた**です。",
-                  "en": "I am bad at it too. I like the guitar, but I am bad at singing."
+                  "jp": "わたしも **へた**です。ギターは すきです。うたは…",
+                  "en": "I am bad at it too. I like the guitar. But singing…"
                 },
                 {
                   "who": "ジョン",
@@ -2219,8 +2219,8 @@
                 },
                 {
                   "who": "ケン",
-                  "jp": "はい、**だいじょうぶ**です。うたは **へた**ですが、**たのしい**です！",
-                  "en": "Yes, I am fine. I am bad at singing, but it is fun!"
+                  "jp": "はい、**だいじょうぶ**です。うたは **へた**です。**たのしい**です！",
+                  "en": "Yes, I am fine. I am bad at singing. It is fun!"
                 },
                 {
                   "who": "メイ",
@@ -2306,8 +2306,8 @@
           },
           {
             "who": "アンナ",
-            "jp": "いいえ、**ゆうめい**じゃありません。でも {人|ひと}が **しんせつ**です。",
-            "en": "No, it is not famous. But the people are kind."
+            "jp": "いいえ、**ゆうめい**じゃありません。{人|ひと}は **しんせつ**ですよ。",
+            "en": "No, it is not famous. The people are kind."
           },
           {
             "who": "リサ",
@@ -2316,8 +2316,8 @@
           },
           {
             "who": "アンナ",
-            "jp": "**にぎやか**です。そして **べんり**です。リサさんは **にぎやか**な ところが **すき**ですか。",
-            "en": "It is lively. And convenient. Lisa, do you like lively places?"
+            "jp": "**にぎやか**です。**べんり**です。リサさんは **にぎやか**な ところが **すき**ですか。",
+            "en": "It is lively. It is convenient. Lisa, do you like lively places?"
           },
           {
             "who": "リサ",
@@ -2331,8 +2331,8 @@
           },
           {
             "who": "リサ",
-            "jp": "はい、**だいすき**です。でも にくは…",
-            "en": "Yes, I love it. But meat…"
+            "jp": "はい、**だいすき**です。にくは…",
+            "en": "Yes, I love it. Meat…"
           },
           {
             "n": "Lisa pushes the meat out of her curry and puts it on the side of the plate."
@@ -2395,7 +2395,7 @@
             "Big, quiet and far from everything"
           ],
           "a": 0,
-          "why": "{小|ちい}さい まちです。しずかです。きれいです。{人|ひと}が しんせつです。"
+          "why": "{小|ちい}さい まちです。しずかです。きれいです。{人|ひと}は しんせつですよ。"
         },
         {
           "t": "mc",
@@ -2407,7 +2407,7 @@
             "Anna does not say."
           ],
           "a": 0,
-          "why": "いいえ、ゆうめいじゃありません。でも {人|ひと}が しんせつです。"
+          "why": "いいえ、ゆうめいじゃありません。{人|ひと}は しんせつですよ。"
         },
         {
           "t": "mc",
@@ -2431,7 +2431,7 @@
             "She has never tried it."
           ],
           "a": 0,
-          "why": "{日本|にほん}の {食|た}べものが だいすきです。でも にくは… Lisa does not like meat."
+          "why": "{日本|にほん}の {食|た}べものが だいすきです。にくは… Lisa does not like meat."
         },
         {
           "t": "mc",
@@ -3440,7 +3440,7 @@
       "title": "Weather, seasons and colours",
       "sub": "Talk about the weather and the four seasons, and name the colours",
       "min": 11,
-      "intro": "The last word lesson of the chapter is about the weather, the seasons and colours. There are five short groups with a weather forecast on television, a note on the four seasons, and a long scene about choosing a new collar for Mochi. The colours at the end are a good test of what you have learnt about adjectives.",
+      "intro": "The last word lesson of the chapter is about the weather, the seasons and colours. There are five short groups with a weather forecast on television, a note on the four seasons, and a long scene about choosing a new collar for Mochi. The colours at the end are a good test of what you have learnt about adjectives. The examples of this step also put が before some weather words, as in ゆきが ふります (“it snows”) and {人|ひと}が おおいです: the next grammar step explains that が and the verb ふります.",
       "items": [
         {
           "g": "The weather today",
@@ -3529,8 +3529,8 @@
                 },
                 {
                   "who": "おんなのひと",
-                  "jp": "あしたも **はれ**です。もくようびは **くもり**です。そして よるは **{雨|あめ}**です。",
-                  "en": "Tomorrow it is fine again. On Thursday it is cloudy. And at night it will rain."
+                  "jp": "あしたも **はれ**です。もくようびは **くもり**です。よるは **{雨|あめ}**です。",
+                  "en": "Tomorrow it is fine again. On Thursday it is cloudy. At night it will rain."
                 },
                 {
                   "who": "ジョン",
@@ -3744,8 +3744,8 @@
           "en": "white",
           "note": "Read しろい.",
           "ex": {
-            "jp": "モチは {白|しろ}い ねこです。",
-            "en": "Mochi is a white cat."
+            "jp": "モチは {白|しろ}いです。",
+            "en": "Mochi is white."
           }
         },
         {
@@ -3819,13 +3819,13 @@
           },
           {
             "who": "メイ",
-            "jp": "らいしゅうは **くもり**です。そして **{雨|あめ}**です。",
-            "en": "Next week it is cloudy. And then rain."
+            "jp": "らいしゅうは **くもり**です。よるは **{雨|あめ}**です。",
+            "en": "Next week it is cloudy. At night there is rain."
           },
           {
             "who": "さとう",
-            "jp": "**ふゆ**は さむいです。とうきょうは **ゆき**が **すくない**ですが、ほっかいどうは **おおい**です。モチも さむいですね。**あたたかい** くびわを かいましょう。",
-            "en": "Winter is cold. In Tokyo there is little snow, but in Hokkaido there is a lot. Mochi will be cold too. Let’s buy a warm collar."
+            "jp": "**ふゆ**は さむいです。とうきょうは ゆきが **すくない**です。ほっかいどうは ゆきが **おおい**です。モチも さむいですね。**あたたかい** くびわを かいましょう。",
+            "en": "Winter is cold. In Tokyo there is little snow. In Hokkaido there is a lot. Mochi will be cold too. Let’s buy a warm collar."
           },
           {
             "who": "ケン",
@@ -3839,8 +3839,8 @@
           },
           {
             "who": "さとう",
-            "jp": "モチは **{白|しろ}い** ねこです。**あかい** くびわは かわいいですよ。",
-            "en": "Mochi is a white cat. A red collar is cute."
+            "jp": "モチは **{白|しろ}い**ですね。**あかい** くびわは かわいいですよ。",
+            "en": "Mochi is white. A red collar is cute."
           },
           {
             "who": "ケン",
@@ -3894,13 +3894,13 @@
           "t": "mc",
           "q": "What will the weather be like next week, Mei says?",
           "opts": [
-            "Cloudy, and then rain",
+            "Cloudy, with rain at night",
             "Fine all week",
             "Snow",
             "Very hot"
           ],
           "a": 0,
-          "why": "らいしゅうは くもりです。そして {雨|あめ}です。"
+          "why": "らいしゅうは くもりです。よるは {雨|あめ}です。"
         },
         {
           "t": "mc",
@@ -3924,7 +3924,7 @@
             "Brown"
           ],
           "a": 0,
-          "why": "モチは {白|しろ}い ねこです。"
+          "why": "モチは {白|しろ}いですね。"
         },
         {
           "t": "mc",
@@ -4369,8 +4369,8 @@
               "en": "small"
             },
             {
-              "jp": "{小|ちい}さな ねこ",
-              "en": "a small cat"
+              "jp": "{小|ちい}さな へや",
+              "en": "a small room"
             },
             {
               "jp": "{小学校|しょうがっこう}",
@@ -4435,8 +4435,8 @@
               "en": "white"
             },
             {
-              "jp": "{白|しろ}い ねこ",
-              "en": "a white cat"
+              "jp": "{白|しろ}い くつ",
+              "en": "white shoes"
             }
           ]
         },
@@ -5167,6 +5167,14 @@
         {
           "jp": "{三人|さんにん}で",
           "en": "“the three of us (together)”: {三人|さんにん}で {五万円|ごまんえん} is 50,000 yen for the three of us."
+        },
+        {
+          "jp": "{三人|さんにん}",
+          "en": "“three people”. 人 counts people: ひとり, ふたり, {三人|さんにん}. Chapter 6 teaches how to count them."
+        },
+        {
+          "jp": "さくら",
+          "en": "“cherry blossom”. Hotel Sakura is named after the flower that Japan loves most."
         }
       ],
       "paras": [
@@ -5371,7 +5379,7 @@
           "h": "Which one?",
           "s": [
             {
-              "jp": "{三人|さんにん}の いい ホテルは どれでしょう。",
+              "jp": "{三人|さんにん}の いい ホテルは どれですか。",
               "en": "Which hotel is the best one for the three of us?"
             },
             {
